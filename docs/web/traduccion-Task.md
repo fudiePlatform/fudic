@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 24 / 31
+Spec: [traduccion.md](traduccion.md). Progreso: 25 / 31
 
 ## Relevo (2026-12-18, tarde) — léelo primero
 
@@ -222,7 +222,8 @@ se cierra con `pnpm translate` en su app y su catálogo `en` traducido con el m�
   `fudic preview` (Worker local) y lo dio por bueno; tests reescritos y nuevos en `server`,
   `config`, `diagnostics`, `i18n`, `compiler`, `vite`, `testing` y `cli`, en verde. Cobertura de
   los ligeros (server, config, i18n, diagnostics) al 100; la del resto, en el `close`.
-- [ ] 7.2 Enmienda de la SDD-58 (§4.5, §4.7, criterios) y su registro en el INDEX.
+- [x] 7.2 Enmienda de la SDD-58 (§3.1, §3.4, §4.5, §4.7, §4.8, §7; criterios 25, 26, 28, 29 y 38;
+  39 y 40 nuevos) y su registro en el INDEX. Ninguna otra spec citaba la regla de antes.
 - [ ] 7.3 Documentación (skill `capitulo-web`): «Idiomas y URLs», referencia de `fudic.json` y de
   `@fudic/i18n`, guía del MCP y README de `@fudic/i18n`. Notas a Pedro antes de escribir.
 - [ ] 7.4 Tutoriales (skill `tutorial-web`): `two-languages`, `localized-urls` y

@@ -9,7 +9,10 @@
 > 41 (configuración), 43 (librerías), 45 (runtime publicado), 50 (diagnósticos), 51 (expresiones
 > de la vista)
 > **Rango de diagnósticos:** `FUD1020`–`FUD1039` (usa `FUD1020`–`FUD1027`). `FUD0725` gana los
-> problemas `locales` y `site`.
+> problemas `locales`, `site` y `prefix-first-locale`.
+> **Enmienda del 2026-12-19** (hallazgos 170 y 171): el primer idioma se sirve en la raíz, sin
+> redirección, y `prefixFirstLocale` vuelve al prefijo en todos; la portada de un idioma, sin barra
+> final. Toca §3.1, §3.4, §4.5, §4.7, §4.8, §7 y los criterios 25, 26, 28, 29, 38, 39 y 40.
 > **Decisiones:** 158–161 (nuevas). La 158 enmienda SDD-51 §3.2: en la vista `|` deja de ser el
 > OR de bits. Especifica la §4 de [IDEA-03](./ideas/IDEA-03-backend-poliglota.md) (pipes como datos).
 >
@@ -31,7 +34,9 @@
 >   `pnpm dev`, `pnpm build` y `pnpm preview` no extraen, no escriben catálogos y no avisan de
 >   nada: solo los leen. Lo que falta sale con el texto original. Si no se ejecuta el comando, es
 >   cosa del desarrollador.
-> - **Idiomas en la config** y prefijo automático en todas las rutas.
+> - **Idiomas en la config.** El primero se sirve en la raíz y los demás con su prefijo, automático
+>   en todas las rutas (enmienda del 2026-12-19, hallazgos 170 y 171: antes todos llevaban prefijo
+>   y `/` redirigía; queda como opción, `prefixFirstLocale`).
 
 ---
 
@@ -49,15 +54,15 @@ Esta spec añade tres cosas que solo funcionan juntas:
    módulo una vez **por idioma**, con el texto ya traducido dentro.
 2. **Formatear.** Pipes en la vista, `@(precio | euros)`, sobre un catálogo cerrado de `Intl`. El
    preset es un dato; el locale lo pone el compilador.
-3. **Servir.** `"locales": ["es", "en"]` en `fudic.json`. Cada ruta sale bajo `/es/…` y `/en/…`,
-   y `/` redirige.
+3. **Servir.** `"locales": ["es", "en"]` en `fudic.json`. Cada ruta sale en la raíz en el primer
+   idioma (`/about`) y bajo su prefijo en los demás (`/en/about`).
 
 | | Antes | Ahora |
 |---|---|---|
 | Texto de la vista | Literal, en un idioma | Lo extrae `fudic translate`; el build lo compila ya traducido por idioma |
 | Texto en props y en TS | Literal | `t("…")`, extraído y compilado igual |
 | Formatear | `Intl` con el locale a mano | `@(x \| pipe)`; el locale lo pone el compilador |
-| URL | `/about` | `/es/about`, `/en/about`; `/` redirige |
+| URL | `/about` | `/about` en el primer idioma, `/en/about` en los demás |
 | `<html lang>` | Lo escribe el layout | El del idioma, si el layout no escribe el suyo |
 | Runtime en el navegador | — | Solo si se usa un pipe o un plural: piezas de `@fudic/i18n` |
 
@@ -137,6 +142,15 @@ los paga.
 - **Cuándo hace falta.** Solo en el build, y solo con dos idiomas o más: una página
   prerenderizada no tiene petición de la que sacar el origen. Sin él, el build para con
   `FUD1027`. `pnpm dev` no lo usa: escribe el origen de cada petición.
+
+**`prefixFirstLocale`** (enmienda del 2026-12-19, hallazgo 170):
+
+- **Forma.** `true` o `false`. Ausente es `false`: el primer idioma de `locales` se sirve en la
+  raíz (`/about`) y los demás bajo su prefijo (`/en/about`). Con `true`, todos llevan prefijo y una
+  URL sin él redirige al idioma del navegador (§4.5).
+- **Error.** Cualquier otro valor es `FUD0725` con `problem: 'prefix-first-locale'`.
+- **Quién decide la raíz.** El primero de `locales`, no `sourceLocale`, que solo dice en qué idioma
+  está escrito el código.
 
 ### 3.2 `@fudic/i18n`
 
@@ -247,8 +261,9 @@ Sin opciones nuevas: lo decide `fudic.json`. Lo que cambia por fuera:
 - **Módulos por idioma.** Un id `x.fud?locale=en` o `x.ts?locale=en` es ese módulo compilado para
   `en`. El plugin propaga el sufijo a lo que importa (§4.6).
 - **Catálogos.** Lee `src/locales/<locale>/` y nunca los escribe (§4.10).
-- **Rutas.** Cada ruta existe una vez por idioma con el patrón prefijado (`/en/about`). El
-  manifiesto, el prerender, el endpoint de datos y el SW ven esos patrones y no otros.
+- **Rutas.** Cada ruta existe una vez por idioma: tal cual en el primero (`/about`) y con el patrón
+  prefijado en los demás (`/en/about`). El manifiesto, el prerender, el endpoint de datos y el SW
+  ven esos patrones y no otros.
 
 ### 3.5 `@fudic/cli`: `fudic translate`
 
@@ -445,8 +460,9 @@ lenguaje (IDEA-03) lo formatea con su ICU sin ejecutar JS.
 **Dos o más:**
 
 - **Patrones.** Cada ruta se descubre una vez y se expande en `discoverRoutes`, justo después de
-  `routesFromFiles`, a **un patrón literal por idioma**: `/about` → `/es/about` y `/en/about`;
-  `/blog/:slug` → `/es/blog/:slug` y `/en/blog/:slug`. Son literales y no un parámetro `:locale`,
+  `routesFromFiles`, a **un patrón literal por idioma**. El primero de `locales` se sirve en la
+  raíz, sin prefijo, y los demás bajo el suyo: `/about` → `/about` y `/en/about`; `/blog/:slug` →
+  `/blog/:slug` y `/en/blog/:slug`; `/` → `/` y `/en`. Son literales y no un parámetro `:locale`,
   para que no choquen con los parámetros del autor. A partir de ahí todo lee el patrón como hoy:
   - el matcher de dev y de preview;
   - `buildManifest`;
@@ -454,7 +470,15 @@ lenguaje (IDEA-03) lo formatea con su ICU sin ejecutar JS.
   - el prerender;
   - el endpoint de datos (`/_fudic/data/en/about`);
   - el router del SW.
-- **`/` y cada página sin prefijo** (`/blog/hola`). Son el `x-default` de su página (§4.7).
+- **`/` y cada página sin prefijo** (`/blog/hola`) son la página del primer idioma, y su
+  `x-default` (§4.7). Responden `200` sin mirar `Accept-Language`, como una URL con prefijo: nadie
+  ve una página en blanco que salta a otra, y Google tiene una URL fija por idioma. `/es/blog/hola`,
+  con el nombre del idioma de la raíz como prefijo, no es ninguna página.
+- **La portada de un idioma** es `/en`, la URL de su patrón, sin barra final; con `base`,
+  `/mcp/en`. Así la escriben los enlaces (§4.8), las alternativas (§4.7) y la redirección de abajo:
+  un host que sirve `en.html` en `/en` respondería a `/en/` con un salto más.
+- **Con `prefixFirstLocale`** todos los idiomas llevan prefijo, también el primero (`/es/about`), y
+  `/` y cada página sin prefijo pasan a ser el `x-default` que redirige:
   - En dev, preview y edge responden `302` a la misma página en el idioma del
     `Accept-Language` que mejor encaja, con `Vary: Accept-Language`. Encajar es igualdad de
     etiqueta y, si no hay, igualdad de idioma base; si nada encaja, el primero de la lista.
@@ -466,7 +490,8 @@ lenguaje (IDEA-03) lo formatea con su ICU sin ejecutar JS.
     `<link rel="alternate" hreflang>`. `/` lo tiene siempre.
 - **`paths()`.** Se llama una vez por idioma, dentro del grafo de ese idioma, así que puede leer
   `locale` para enumerar slugs distintos. Las entradas no llevan el prefijo; lo pone el prerender.
-- **`_error.fud`.** También se compila una vez por idioma, bajo `/<idioma>/_fudic/error/:status`.
+- **`_error.fud`.** También se compila una vez por idioma, bajo `/_fudic/error/:status` en el
+  primero y `/<idioma>/_fudic/error/:status` en los demás.
   - Una página que falla pinta la de su idioma.
   - `/_fudic/error/N`, adonde `errorPages` manda una llamada que falló, no lleva prefijo: pinta la
     del idioma de la página de la que viene (`Referer`) y, si no se sabe, la del primero.
@@ -510,8 +535,8 @@ El plugin compila la app una vez por idioma **dentro de un solo build**:
   bloque en todas sus versiones, con la propia incluida:
   - `<link rel="canonical">` a sí misma, nunca a otra versión;
   - un `<link rel="alternate" hreflang="xx">` por idioma;
-  - `hreflang="x-default"` apuntando a la misma página sin prefijo (`/blog/hola`), que
-    redirige por idioma (§4.5).
+  - `hreflang="x-default"` apuntando a la misma página sin prefijo (`/blog/hola`): la del primer
+    idioma o, con `prefixFirstLocale`, la que redirige por idioma (§4.5).
   - **URLs absolutas**, como pide Google: sobre `site` en el build y en lo que el build deja
     (preview, edge, SW), y sobre el origen de la petición en dev.
   - El `href` es la URL de la petición con el prefijo cambiado, así que una ruta con parámetros
@@ -522,18 +547,23 @@ El plugin compila la app una vez por idioma **dentro de un solo build**:
 ### 4.8 Enlaces
 
 Con dos o más idiomas, un `href` de `<a>` o `<area>` y un `action` de `<form>` que empiezan por `/`
-reciben el prefijo del idioma de la página. Así `<a href="/about">` en `/en/…` va a `/en/about`.
-Quedan como están:
+reciben el prefijo del idioma de la página. Así `<a href="/about">` en `/en/…` va a `/en/about`, y
+`/` va a `/en`. En una página del primer idioma, que no tiene prefijo, quedan como están.
 
-- los que ya empiezan por un prefijo de idioma configurado: así se escribe un selector de idioma,
-  `<a href="/en/about">`;
+Un enlace que ya nombra un idioma va a ese idioma: así se escribe un selector. `<a href="/en/about">`
+queda como está, y `<a href="/es/about">`, si `es` se sirve en la raíz, sale `/about`.
+
+Quedan como están, además:
+
 - los que empiezan por `/_fudic/`;
 - los que empiezan por `//`;
 - los que tienen extensión de fichero en el último segmento (`/doc.pdf`).
 
 Un `href` estático se prefija al compilar. Uno dinámico pasa por la misma regla en runtime: el emit
 envuelve el valor en `$href(valor, "en", ["es","en"])`, otra pieza de `@fudic/i18n/runtime`, antes
-del guardia de URL de SDD-51.
+del guardia de URL de SDD-51. Con `prefixFirstLocale` la llamada lo dice también
+(`$href(valor, "en", ["es","en"], bases, site, true)`), y el primer idioma recibe su prefijo como
+los demás.
 
 ### 4.9 Clave y contexto
 
@@ -711,24 +741,27 @@ pagan esta pasada.
 **Rutas y build**
 
 25. Con `"locales": ["es", "en"]`, `routes/about.fud` y `routes/blog/[slug].fud` dan cuatro
-    patrones, y el manifiesto lleva los cuatro.
+    patrones, `/about`, `/blog/:slug`, `/en/about` y `/en/blog/:slug`, y el manifiesto lleva los
+    cuatro.
     - `/en/blog/x` pide `/_fudic/data/en/blog/x`.
-    - Un `paths()` que devuelve `['a']` prerenderiza `es/blog/a/index.html` y
+    - Un `paths()` que devuelve `['a']` prerenderiza `blog/a/index.html` y
       `en/blog/a/index.html`.
-26. `/`:
-    - en dev, con `Accept-Language: en-GB,en;q=0.9` responde `302` a `/en/`, y sin cabecera a
-      `/es/`, con `Vary: Accept-Language`;
-    - en SSG, `dist/index.html` tiene el `meta refresh` a `/es/`.
+26. Con `prefixFirstLocale`, `/`:
+    - en dev, con `Accept-Language: en-GB,en;q=0.9` responde `302` a `/en`, y sin cabecera a
+      `/es`, con `Vary: Accept-Language`;
+    - en SSG, `dist/index.html` tiene el `meta refresh` a `/es`.
 27. El `<html>` de `/en/about` lleva `lang="en"` cuando el layout no escribe `lang`. Con
     `<html lang="@culture">` manda el layout. Con `"locales": ["es", "ar"]`, `/ar/…` lleva
     `dir="rtl"`.
-28. La cabecera de `/es/blog/hola` y la de `/en/blog/hola` llevan el mismo bloque, con URLs
+28. La cabecera de `/blog/hola` y la de `/en/blog/hola` llevan el mismo bloque, con URLs
     absolutas sobre `site` en el build y sobre el origen de la petición en dev:
-    `hreflang="es"` a `…/es/blog/hola`, `"en"` a `…/en/blog/hola` y `"x-default"` a
-    `…/blog/hola`. Cada una lleva además su `canonical` a sí misma.
+    `hreflang="es"` a `…/blog/hola`, `"en"` a `…/en/blog/hola` y `"x-default"` a
+    `…/blog/hola`. Cada una lleva además su `canonical` a sí misma. Con `prefixFirstLocale`,
+    `"es"` apunta a `…/es/blog/hola`.
 29. Enlaces:
-    - `<a href="/about">` sale `/en/about` en `en`;
-    - `<a href="/es/about">`, `<a href="/doc.pdf">` y `<a href="/_fudic/x">` salen como están;
+    - `<a href="/about">` sale `/en/about` en `en`, y `/about` en `es`;
+    - `<a href="/es/about">` sale `/about`, y `<a href="/doc.pdf">` y `<a href="/_fudic/x">` salen
+      como están;
     - un `href=@url()` dinámico con `/about` sale `/en/about` en SSR y en el cliente.
 30. Al cliente de `/en/about` solo le llegan chunks compilados para `en`. Un componente N1 con
     `@(precio | euros)` no descarga `@fudic/i18n/runtime`.
@@ -773,10 +806,20 @@ pagan esta pasada.
 37. `"site": "https://Example.COM/"` se lee como `https://example.com`; uno con ruta, query,
     fragmento u otro protocolo es `FUD0725` con `problem: 'site'`. Un build con dos idiomas y
     sin `site` para con `FUD1027`; con uno solo, o en dev, no hace falta.
-38. `/blog/hola` con `Accept-Language: en` responde `302` a `/en/blog/hola` con
-    `Vary: Accept-Language` en dev y en preview; `/en/about` con `Accept-Language: es` responde
-    `200`; una URL que no es página no redirige. En SSG existe `blog/hola/index.html` con el
-    `meta refresh` al primer idioma en que la página existe.
+38. Con `prefixFirstLocale`, `/blog/hola` con `Accept-Language: en` responde `302` a
+    `/en/blog/hola` con `Vary: Accept-Language` en dev y en preview; `/en/about` con
+    `Accept-Language: es` responde `200`; una URL que no es página no redirige. En SSG existe
+    `blog/hola/index.html` con el `meta refresh` al primer idioma en que la página existe.
+
+**Tras publicar la web (2026-12-19, hallazgos 170 y 171)**
+
+39. Sin `prefixFirstLocale`, `/blog/hola` responde `200` con la página en `es`, mande lo que mande
+    `Accept-Language`, en dev, en preview y en el edge; `/es/blog/hola` no es ninguna página; el
+    build no escribe ninguna página con `meta refresh`. `"prefixFirstLocale": "sí"` es `FUD0725`
+    con `problem: 'prefix-first-locale'`.
+40. La portada de un idioma no lleva barra final: `$href('/', 'en', …)` es `/en`, con `base`
+    `/mcp/en`; los `hreflang` y la redirección de `/` también. En el idioma de la raíz, `/mcp` es
+    `/mcp/`, la base de su app.
 
 ## 7. Fuera de alcance
 
@@ -786,9 +829,11 @@ pagan esta pasada.
   las librerías `.fud` (SDD-43).
 - **Traducción automática** y cualquier servicio externo de traducción.
 - **XLIFF y `.po`.** Las herramientas profesionales importan JSON con ICU.
-- **Negociar el idioma en una URL con prefijo.** Una URL con prefijo manda siempre; solo se lee
-  `Accept-Language` en `/` y en las páginas sin prefijo (§4.5), y nunca una cookie.
-- **Un selector de idioma del framework.** Es un `<a href="/en/…">` del autor; §4.8 lo deja intacto.
+- **Negociar el idioma en una URL fija.** Una URL con prefijo, o una sin él con el primer idioma
+  en la raíz, manda siempre; solo con `prefixFirstLocale` se lee `Accept-Language`, en `/` y en las
+  páginas sin prefijo (§4.5), y nunca una cookie.
+- **Un selector de idioma del framework.** Es un `<a href="/en/…">` del autor; §4.8 lo lleva a la
+  URL de ese idioma.
 - **Portar `$format` y `$message` a otros lenguajes de servidor.** Es IDEA-03. Aquí se garantiza la
   condición que esa idea necesita: preset y catálogo son datos.
 - **Estilos de derecha a izquierda.** El framework pone `dir`; el CSS lógico es del autor.
