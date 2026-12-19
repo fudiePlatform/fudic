@@ -56,8 +56,11 @@ export interface HtmlWriter {
   endOption(): void;
   /** The next `data-fud-id`, with its slice reserved. */
   claim(): number;
-  /** The slice of instance `id`; an instance never claimed (`undefined`) has none. */
-  state(id: number | undefined, values: readonly unknown[], cells?: readonly CellDecl[], ioc?: number): void;
+  /**
+   * The slice of instance `id`, or of the host whose tag carries it; an instance never claimed
+   * (`undefined`, a host with no `data-fud-id`) has none.
+   */
+  state(id: number | StartTag | undefined, values: readonly unknown[], cells?: readonly CellDecl[], ioc?: number): void;
   /** The state claimed so far. */
   hydrationState(): HydrationState;
   /** The state claimed since the last part. */
@@ -285,9 +288,10 @@ class Writer implements HtmlWriter {
   claim(): number {
     return this.#slices.claim();
   }
-  state(id: number | undefined, values: readonly unknown[], cells?: readonly CellDecl[], ioc?: number): void {
+  state(of: number | StartTag | undefined, values: readonly unknown[], cells?: readonly CellDecl[], ioc?: number): void {
+    const id = typeof of === 'object' ? of.get('data-fud-id') : of;
     if (id === undefined) return;
-    this.#slices.fill(id, values, cells, ioc);
+    this.#slices.fill(+id, values, cells, ioc);
   }
   hydrationState(): HydrationState {
     return this.#slices.state();

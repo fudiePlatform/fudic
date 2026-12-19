@@ -581,7 +581,7 @@ function buildComponentModule(
     // A gathered key travels in its own slot, read off the rest object it landed in.
     const slice = props.map((p) => (p.rest === undefined ? p.name : `${p.rest}.${p.name}`)).join(', ');
     // The id its parent claimed for its host, if the tag hydrates; with none, there is no slice.
-    w.line(`{ const $id = $host.get('data-fud-id'); $w.state($id && +$id, [${slice}]${trailing}); }`);
+    w.line(`$w.state($host, [${slice}]${trailing});`);
   };
   if (cells.length === 0) writeState();
   for (const s of signals) {
