@@ -679,8 +679,8 @@ export function writeHeadElements(
     readonly injectAt?: HtmlContent;
     readonly onInject?: () => void;
     /**
-     * What the `fudic:runtime` marker becomes here (BUG-31 §T1). A whole page writes the tags
-     * (`writeRuntimeTags`); a layout writes a call to the route's `runtime()` slot, because
+     * What the `fudic:runtime` marker becomes here (BUG-31 §T1). A layout writes a call to the
+     * route's `runtime()` slot, which asks the renderer for the tags (`io.head`), because
      * whether THIS page hydrates is the route's fact and a layout is shared by many.
      *
      * Absent means no marker is honoured: a head that is only a contribution has nowhere to

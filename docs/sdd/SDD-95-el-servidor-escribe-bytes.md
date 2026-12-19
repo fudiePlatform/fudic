@@ -782,3 +782,6 @@ escritor, que no toca esas URL; comparadas como conjunto, las 1 020 páginas son
 builtin, y el router del worker ya entrega el `ReadableStream` que devuelve. El renderer publicado
 es el `runtime/` de `@fudic/ssr`, construido desde el nuevo. El `close` de las fases 2–4 (run
 50554331713) pasó todos los e2e, los de `examples/workspace` con su worker incluidos.
+Arreglado en la sesión: `loadedPieces` ordena ahora por la ruta de la pieza sin su carpeta de
+versión (y, a igualdad, por la URL entera), así que reconstruir el runtime ya no cambia el orden
+de las precargas de ninguna página: solo lo cambia una pieza nueva o una que deja de estar.

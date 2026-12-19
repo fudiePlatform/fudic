@@ -396,8 +396,11 @@ export function loadedPieces(code: string, linkage: RuntimeLinkage): readonly st
   // not — a branch no input can reach, which is surplus code and not a missing test.
   for (const piece of queue) take(piece.code);
   // In the order the head will write them, which is stable across builds for the same reason
-  // the shim's is: two builds of one application must produce the same bytes.
-  return [...seen].toSorted((a, b) => a.localeCompare(b));
+  // the shim's is: two builds of one application must produce the same bytes. By the piece's
+  // path without its version folder, which carries a hash of the package: sorted with it, a
+  // rebuilt runtime that names the same pieces would swap them in every page.
+  const key = (url: string): string => url.replace(/^\/_fudic\/[^/]+\//u, '');
+  return [...seen].toSorted((a, b) => key(a).localeCompare(key(b)) || a.localeCompare(b));
 }
 
 export function linkedPieces(

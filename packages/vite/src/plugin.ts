@@ -788,9 +788,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // URL in one world and the module graph asks for it in the other, so the file is
       // downloaded twice and the preload is thrown away — on every controlled load.
       //
-      // It is the same wall `writeRuntimeTags` hit for the two entries, written down there
-      // since BUG-31: «under the Service Worker the two requests land in different worlds and
-      // do not match». And with a worker the preload has almost nothing to buy: from the
+      // It is the same wall the two entries hit, which is why the renderer preloads neither
+      // (BUG-31): «under the Service Worker the two requests land in different worlds and do
+      // not match». And with a worker the preload has almost nothing to buy: from the
       // second visit the pieces are a cache read, so what it would flatten is the chain of
       // ONE uncontrolled load — a round trip against a duplicated download of every piece,
       // every load, forever.
