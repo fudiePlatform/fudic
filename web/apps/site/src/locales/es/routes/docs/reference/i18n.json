@@ -114,9 +114,9 @@
       "where": "src/routes/docs/reference/i18n.fud",
       "at": 18
     },
-    "2c4b639a": {
-      "source": "En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <0>href</0> que empieza por <1>/</1>: <2>/blog</2> se escribe <3>/es/blog</3> en la versión en español. Hace lo mismo con una URL absoluta del <4>site</4> de la app, y con el <5>content</5> de las <6><meta></6> de la lista <7>url</7> de <8>i18nMeta</8>, como <9>og:url</9>. Guía: <10>URLs por idioma</10>.",
-      "translation": "En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <0>href</0> que empieza por <1>/</1>: <2>/blog</2> se escribe <3>/es/blog</3> en la versión en español. Hace lo mismo con una URL absoluta del <4>site</4> de la app, y con el <5>content</5> de las <6><meta></6> de la lista <7>url</7> de <8>i18nMeta</8>, como <9>og:url</9>. Guía: <10>URLs por idioma</10>.",
+    "6ab7e366": {
+      "source": "En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <0>href</0> que empieza por <1>/</1>: con <2>\"locales\": [\"es\", \"en\"]</2>, <3>/blog</3> se escribe <4>/en/blog</4> en la versión en inglés y se queda como está en la española, que vive en la raíz. Con <5>prefixFirstLocale</5>, el primer idioma lleva su prefijo también, <6>/es/blog</6>. La portada de un idioma no lleva barra final: <7>/</7> es <8>/en</8>. Hace lo mismo con una URL absoluta del <9>site</9> de la app, y con el <10>content</10> de las <11><meta></11> de la lista <12>url</12> de <13>i18nMeta</13>, como <14>og:url</14>. Guía: <15>Idiomas y URLs</15>.",
+      "translation": "En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <0>href</0> que empieza por <1>/</1>: con <2>\"locales\": [\"es\", \"en\"]</2>, <3>/blog</3> se escribe <4>/en/blog</4> en la versión en inglés y se queda como está en la española, que vive en la raíz. Con <5>prefixFirstLocale</5>, el primer idioma lleva su prefijo también, <6>/es/blog</6>. La portada de un idioma no lleva barra final: <7>/</7> es <8>/en</8>. Hace lo mismo con una URL absoluta del <9>site</9> de la app, y con el <10>content</10> de las <11><meta></11> de la lista <12>url</12> de <13>i18nMeta</13>, como <14>og:url</14>. Guía: <15>Idiomas y URLs</15>.",
       "where": "src/routes/docs/reference/i18n.fud",
       "at": 19
     },
@@ -132,9 +132,9 @@
       "where": "src/routes/docs/reference/i18n.fud",
       "at": 21
     },
-    "9b492422": {
-      "source": "las que ya llevan uno de los idiomas del proyecto;",
-      "translation": "las que ya llevan uno de los idiomas del proyecto;",
+    "f8c280ef": {
+      "source": "las que ya llevan uno de los idiomas del proyecto, salvo el que vive en la raíz: <0>/es/blog</0> se escribe <1>/blog</1>, su URL;",
+      "translation": "las que ya llevan uno de los idiomas del proyecto, salvo el que vive en la raíz: <0>/es/blog</0> se escribe <1>/blog</1>, su URL;",
       "where": "src/routes/docs/reference/i18n.fud",
       "at": 22
     },

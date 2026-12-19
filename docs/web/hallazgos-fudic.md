@@ -3314,4 +3314,6 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** La portada de un idioma, escrita siempre como se sirve: `/es`, `/mcp/es`.
 - **Resuelto el 2026-12-19.** `$href`, los `hreflang`, el `302` de `/` y la página que redirige
   escriben `/es` y `/mcp/es`; en el idioma de la raíz, `/mcp` es `/mcp/`, la base de su app
-  (`i18n/test/href.test.ts`, `vite/test/i18n.test.ts`, `server/test/server.test.ts`).
+  (`i18n/test/href.test.ts`, `vite/test/i18n.test.ts`, `server/test/server.test.ts`). Y `visit('/')`
+  de `@fudic/testing`, con `prefixFirstLocale`, dice que vayas a `/es` y no a `/es/`
+  (`testing/test/locales-first-app`).

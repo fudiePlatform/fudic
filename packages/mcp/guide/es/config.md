@@ -16,7 +16,9 @@ conoce es `FUD0725`, y también lo es un valor con otra forma.
 | `prefix` | minúsculas, con guiones | `""` | Con qué se nombran los componentes nuevos: `card` es `<app-card>` con `"prefix": "app"`. Propone, no prohíbe. |
 | `globalStyles` | `{ "nombre": "ruta.css" }` | `{}` | Las hojas que adopta cada componente del proyecto, en este orden, antes de las suyas. |
 | `styles` | `{ "nombre": "ruta.css" }` | `{}` | Las hojas que un componente puede adoptar por nombre en el `shadowrootadoptedstylesheets` de su template raíz. |
-| `locales` | etiquetas BCP 47, al menos una | `["en"]` | Los idiomas de la app; el primero es el idioma en que está escrito el código. Ver `pages`. |
+| `locales` | etiquetas BCP 47, al menos una | `["en"]` | Los idiomas de la app; el primero se sirve en la raíz y es el idioma en que está escrito el código. Ver `pages`. |
+| `sourceLocale` | uno de `locales` | el primero de `locales` | El idioma en que está escrito el código, cuando no es el primero: `"locales": ["en", "es"], "sourceLocale": "es"`. |
+| `prefixFirstLocale` | `true` o `false` | `false` | Si el primer idioma lleva también su prefijo; con `true`, `/` redirige según `Accept-Language`. Ver `pages`. |
 | `site` | un origen, `https://example.com` | ninguno | Dónde se publica la app: las URL absolutas de `canonical` y `hreflang`. |
 | `i18nMeta` | `{ "text": [nombres], "url": [nombres] }` | ninguno | Las `<meta>` que se traducen además de `description`, por `name` o `property`: `text` como `og:title`, `url` como `og:url` (recibe el idioma). Ver `pages`. |
 | `server` | una carpeta del proyecto | `"src/server"` | Dónde viven los handlers de los `.fudapi`: código que solo corre en el servidor. |

@@ -61,7 +61,7 @@
   </thead>
   <tbody>
     <tr><td><code>--project &lt;name&gt;</code></td><td>La app o la librería a la que se añade. Por defecto, la que tiene la carpeta en la que estás.</td></tr>
-    <tr><td><code>--locales &lt;a,b&gt;</code></td><td>Con <code>i18n</code>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <code>visit('/')</code> queda <code>visit('/es/')</code>. Además quita el <code>lang</code> del <code>&lt;html&gt;</code> de los layouts de la app: Fudic escribe el idioma de cada página.</td></tr>
+    <tr><td><code>--locales &lt;a,b&gt;</code></td><td>Con <code>i18n</code>, los idiomas de la app. El primero es el idioma en el que está escrito el código, y el que vive en la raíz: sus páginas siguen en las URL de siempre, y los demás idiomas van bajo su prefijo. Si el proyecto tiene <code>"prefixFirstLocale": true</code>, el primero también gana su prefijo, y los tests que visitan una página sin él pasan a visitarla en el primero: <code>visit('/')</code> queda <code>visit('/es/')</code>. Además quita el <code>lang</code> del <code>&lt;html&gt;</code> de los layouts de la app: Fudic escribe el idioma de cada página.</td></tr>
     <tr><td><code>--site &lt;url&gt;</code></td><td>Con <code>i18n</code>, el origen público de la app, <code>"site"</code> en <code>fudic.json</code>. El build lo necesita para los enlaces a cada idioma. Sin ella, si la app no tiene <code>site</code>, escribe <code>https://example.com</code> y avisa de que lo cambies antes de desplegar.</td></tr>
     <tr><td><code>--group &lt;name&gt;</code></td><td>Con un destino, el grupo de la app: las apps de un grupo se publican juntas (<a href="/docs/deploy#groups">Grupos</a>). Por defecto, el <code>id</code> de la app.</td></tr>
     <tr><td><code>--only</code></td><td>Con <code>agent</code>, quita el servidor de Fudic de los ficheros de los demás agentes, el de Claude Code incluido, y deja configurado solo el que nombras.</td></tr>
@@ -89,7 +89,6 @@ dry run — nothing written
   modify  package.json
   modify  fudic.json
   modify  src/layouts/_layout.fud
-  modify  src/routes/index.test.ts
   run     pnpm install (in .)
 --- package.json
 +++ package.json
@@ -101,17 +100,25 @@ dry run — nothing written
 -  "baseline": "widely"
 +  "baseline": "widely",
 +  "locales": ["es", "en"],
-+  "site": "https://example.com"
++  "site": "https://example.com",
++  "i18nMeta": &#123;
++    "text": [
++      "og:title",
++      "og:description",
++      "og:image:alt",
++      "twitter:title",
++      "twitter:description",
++      "twitter:image:alt"
++    ],
++    "url": [
++      "og:url"
++    ]
++  &#125;
 --- src/layouts/_layout.fud
 +++ src/layouts/_layout.fud
 @@@@ line 2 @@@@
 -&lt;html lang="en"&gt;
-+&lt;html&gt;
---- src/routes/index.test.ts
-+++ src/routes/index.test.ts
-@@@@ line 5 @@@@
--  const page = await visit('/');
-+  const page = await visit('/es/');</code></pre>
++&lt;html&gt;</code></pre>
 </ui-code>
 
 <p>Un destino, en una app recién creada:</p>

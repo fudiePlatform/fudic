@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 25 / 31
+Spec: [traduccion.md](traduccion.md). Progreso: 26 / 31
 
 ## Relevo (2026-12-18, tarde) — léelo primero
 
@@ -224,8 +224,12 @@ se cierra con `pnpm translate` en su app y su catálogo `en` traducido con el m�
   los ligeros (server, config, i18n, diagnostics) al 100; la del resto, en el `close`.
 - [x] 7.2 Enmienda de la SDD-58 (§3.1, §3.4, §4.5, §4.7, §4.8, §7; criterios 25, 26, 28, 29 y 38;
   39 y 40 nuevos) y su registro en el INDEX. Ninguna otra spec citaba la regla de antes.
-- [ ] 7.3 Documentación (skill `capitulo-web`): «Idiomas y URLs», referencia de `fudic.json` y de
-  `@fudic/i18n`, guía del MCP y README de `@fudic/i18n`. Notas a Pedro antes de escribir.
+- [x] 7.3 Documentación (skill `capitulo-web`): «Idiomas y URLs» (sección nueva «Un prefijo
+  también para el primero»), los campos de `fudic.json`, la referencia de `@fudic/i18n` y la de
+  testing, `fudic add` (con la salida real de `--dry-run`), la guía del MCP (`pages.md`,
+  `config.md` y sus `es/`; a `config.md` le faltaba `sourceLocale` y su test fallaba) y el README
+  de `@fudic/i18n`. Catálogos `en` de `site` traducidos: 0 sin traducir. Salió que `visit('/')` con
+  `prefixFirstLocale` mandaba a `/es/`: arreglado con su test (hallazgo 171).
 - [ ] 7.4 Tutoriales (skill `tutorial-web`): `two-languages`, `localized-urls` y
   `plurals-and-formats`, con ejecución real, solución en `tutorials/` y test.
 - [ ] 7.5 La web: builds, tests de páginas (el inglés vuelve a `/x`), e2e, anclas; publicada,

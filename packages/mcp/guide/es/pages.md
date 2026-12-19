@@ -570,7 +570,11 @@ o "Respect Strong ETags" en una Cache Rule.
 ## Traducciones, en breve
 
 `"locales": ["en", "es"]` y `"site": "https://example.com"` en `fudic.json` construyen cada página
-por locale, bajo `/en/…` y `/es/…`; el primero es el idioma del código. Los nodos de texto y
+por locale: el primero en la raíz (`/about`), los demás bajo su prefijo (`/es/about`), sin
+redirección; un enlace al primero se escribe `/en/about` o `/about`, y los dos van a `/about`, y la
+portada de un idioma es `/es`, sin barra final. `"prefixFirstLocale": true` prefija también el
+primero, y entonces `/` redirige según `Accept-Language`. El primero es el idioma del código salvo
+que `sourceLocale` diga otro. Los nodos de texto y
 atributos como `title`, `alt` no necesitan marca, ni `<meta name="description">`; un texto dentro de
 un valor (una prop, un argumento de `@render`, el `@code`) va en `t()`, que un `.fud` llama sin
 importarla: `.title=@t("About")` en la vista, `t("About")` en el `@code`. Un módulo `.ts` la importa

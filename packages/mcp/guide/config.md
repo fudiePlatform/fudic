@@ -16,7 +16,9 @@ At the root of every app and library. Every key is optional; a key fudic does no
 | `prefix` | lowercase, may contain hyphens | `""` | What new components are named with: `card` becomes `<app-card>` with `"prefix": "app"`. It proposes, it does not forbid. |
 | `globalStyles` | `{ "name": "path.css" }` | `{}` | The sheets every component of the project adopts, in this order, before its own. |
 | `styles` | `{ "name": "path.css" }` | `{}` | The sheets a component may adopt by name in the `shadowrootadoptedstylesheets` of its root template. |
-| `locales` | BCP 47 tags, at least one | `["en"]` | The languages of the app; the first is the one the code is written in. See `pages`. |
+| `locales` | BCP 47 tags, at least one | `["en"]` | The languages of the app; the first is served at the root and is the one the code is written in. See `pages`. |
+| `sourceLocale` | one of `locales` | the first of `locales` | The language the code is written in, when it is not the first: `"locales": ["en", "es"], "sourceLocale": "es"`. |
+| `prefixFirstLocale` | `true` or `false` | `false` | Whether the first locale carries its prefix too; with `true`, `/` redirects by `Accept-Language`. See `pages`. |
 | `site` | an origin, `https://example.com` | none | Where the app is published: the absolute URLs of `canonical` and `hreflang`. |
 | `i18nMeta` | `{ "text": [names], "url": [names] }` | none | The `<meta>` translated beyond `description`, by `name` or `property`: `text` like `og:title`, `url` like `og:url` (gets the language). See `pages`. |
 | `server` | a folder of the project | `"src/server"` | Where the handlers of the `.fudapi` live: code that only runs on the server. |

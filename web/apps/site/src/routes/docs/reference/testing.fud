@@ -101,7 +101,7 @@ expect(t.query("output")).toHaveTextContent("3");</code></pre>
   <li><strong><code>answers</code></strong> y <strong><code>services</code></strong>: nombres de los grupos <code>calls</code> y <code>services</code> de la fixture, respectivamente.</li>
 </ul>
 
-<p>Devuelve un <code>Visited</code>: las consultas y los gestos, <code>document</code> y <code>status</code>. Una redirección lanza un error que dice adónde. En una app con varios idiomas, una página sin el prefijo del idioma también es una redirección: <code>visit('/')</code> dice que vayas a <code>/en/</code>, el primero de la lista.</p>
+<p>Devuelve un <code>Visited</code>: las consultas y los gestos, <code>document</code> y <code>status</code>. Una redirección lanza un error que dice adónde. En una app con varios idiomas, <code>visit('/about')</code> pinta la página del primer idioma, que vive en la raíz, y <code>visit('/en/about')</code> la de otro. Con <code>prefixFirstLocale</code>, una página sin el prefijo del idioma es una redirección: <code>visit('/')</code> dice que vayas a <code>/es</code>, el primero de la lista.</p>
 
 <ui-code>
 <pre translate="no"><code>const page = await visit("/blog/hello", &#123; data: &#123; title: "Hello", lang: "en" &#125; &#125;);

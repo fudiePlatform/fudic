@@ -74,13 +74,13 @@ throw notFound(t("There is no post called &#123;slug&#125;", &#123; slug &#125;)
 
 <h2 id="links">Los enlaces</h2>
 
-<p>En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <code>href</code> que empieza por <code>/</code>: <code>/blog</code> se escribe <code>/es/blog</code> en la versión en español. Hace lo mismo con una URL absoluta del <code>site</code> de la app, y con el <code>content</code> de las <code>&lt;meta&gt;</code> de la lista <code>url</code> de <code>i18nMeta</code>, como <code>og:url</code>. Guía: <a href="/docs/i18n/urls#links">URLs por idioma</a>.</p>
+<p>En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <code>href</code> que empieza por <code>/</code>: con <code>"locales": ["es", "en"]</code>, <code>/blog</code> se escribe <code>/en/blog</code> en la versión en inglés y se queda como está en la española, que vive en la raíz. Con <code>prefixFirstLocale</code>, el primer idioma lleva su prefijo también, <code>/es/blog</code>. La portada de un idioma no lleva barra final: <code>/</code> es <code>/en</code>. Hace lo mismo con una URL absoluta del <code>site</code> de la app, y con el <code>content</code> de las <code>&lt;meta&gt;</code> de la lista <code>url</code> de <code>i18nMeta</code>, como <code>og:url</code>. Guía: <a href="/docs/i18n/urls#links">Idiomas y URLs</a>.</p>
 
 <p>Deja como están:</p>
 
 <ul>
   <li>las URLs que no empiezan por <code>/</code>, o que empiezan por <code>//</code>, salvo las del <code>site</code>;</li>
-  <li>las que ya llevan uno de los idiomas del proyecto;</li>
+  <li>las que ya llevan uno de los idiomas del proyecto, salvo el que vive en la raíz: <code>/es/blog</code> se escribe <code>/blog</code>, su URL;</li>
   <li>las de los ficheros de Fudic, y las que terminan en un fichero con extensión.</li>
 </ul>
 

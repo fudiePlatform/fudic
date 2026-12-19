@@ -567,7 +567,11 @@ make Cloudflare drop the `ETag`: they go off in its zone, or "Respect Strong ETa
 ## Translations, briefly
 
 `"locales": ["en", "es"]` and `"site": "https://example.com"` in `fudic.json` build each page
-per locale, under `/en/…` and `/es/…`; the first is the code's language. Text nodes and
+per locale: the first at the root (`/about`), the others under their prefix (`/es/about`), with no
+redirect; a link to the first is written `/en/about` or `/about`, both go to `/about`, and a
+language's home is `/es`, without a trailing slash. `"prefixFirstLocale": true` prefixes the first
+too, and `/` then redirects by `Accept-Language`. The first is the code's language unless
+`sourceLocale` names another. Text nodes and
 attributes like `title`, `alt` need no marking, nor `<meta name="description">`; a text inside a
 value (a prop, an argument of `@render`, `@code`) goes in `t()`, which a `.fud` calls without
 importing it: `.title=@t("About")` in the view, `t("About")` in `@code`. A `.ts` module imports

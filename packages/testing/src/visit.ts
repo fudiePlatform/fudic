@@ -142,7 +142,8 @@ function localeHome(pathname: string): string | null {
   const { base, routes, locales, prefixFirst } = projectOf();
   const first = locales[0];
   if (!prefixFirst || locales.length < 2 || locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return null;
-  const prefixed = `/${first!}${pathname}`;
+  // A language's home is `/es`, the URL its page is served at (finding 171).
+  const prefixed = pathname === '/' ? `/${first!}` : `/${first!}${pathname}`;
   return matchRouteBuild(routes, prefixed) === null ? null : `${base}${prefixed.slice(1)}`;
 }
 

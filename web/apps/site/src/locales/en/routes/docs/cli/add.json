@@ -156,9 +156,9 @@
       "where": "src/routes/docs/cli/add.fud",
       "at": 25
     },
-    "53b42a4b": {
-      "source": "Con <0>i18n</0>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <1>visit(''/'')</1> queda <2>visit(''/es/'')</2>. Además quita el <3>lang</3> del <4><html></4> de los layouts de la app: Fudic escribe el idioma de cada página.",
-      "translation": "With <0>i18n</0>, the languages of the app. The first is the language the code is written in. If the app goes from one language to two or more, each page gets the prefix of its language, and the tests that visit a page without it visit it in the first language instead: <1>visit(''/'')</1> becomes <2>visit(''/es/'')</2>. It also removes the <3>lang</3> from the <4><html></4> of the app''s layouts: Fudic writes the language of each page.",
+    "16df5f13": {
+      "source": "Con <0>i18n</0>, los idiomas de la app. El primero es el idioma en el que está escrito el código, y el que vive en la raíz: sus páginas siguen en las URL de siempre, y los demás idiomas van bajo su prefijo. Si el proyecto tiene <1>\"prefixFirstLocale\": true</1>, el primero también gana su prefijo, y los tests que visitan una página sin él pasan a visitarla en el primero: <2>visit(''/'')</2> queda <3>visit(''/es/'')</3>. Además quita el <4>lang</4> del <5><html></5> de los layouts de la app: Fudic escribe el idioma de cada página.",
+      "translation": "With <0>i18n</0>, the languages of the app. The first is the language the code is written in, and the one served at the root: its pages keep the URLs they always had, and the other languages go under their prefix. If the project has <1>\"prefixFirstLocale\": true</1>, the first gets its prefix too, and the tests that visit a page without one visit it in the first language instead: <2>visit(''/'')</2> becomes <3>visit(''/es/'')</3>. It also removes the <4>lang</4> from the <5><html></5> of the app''s layouts: Fudic writes the language of each page.",
       "where": "src/routes/docs/cli/add.fud",
       "at": 26
     },

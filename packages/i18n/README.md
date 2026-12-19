@@ -13,10 +13,14 @@ stays without JavaScript, and the browser downloads only its own language.
 
 The first locale is the default one, and the language the code is written in unless
 `sourceLocale` names another: `"locales": ["en", "es"], "sourceLocale": "es"` is an app written in
-Spanish whose default language is English. With two or more, every route is
-served under its prefix (`/es/about`, `/en/about`), and `/` or a page asked without its prefix
-(`/about`) redirects to the best match of `Accept-Language`. Links that start with `/` get the
-prefix of the page they are on.
+Spanish whose default language is English. With two or more, every route is served at the root
+in the first locale (`/about`) and under its prefix in the others (`/en/about`), with no redirect.
+Links that start with `/` get the prefix of the page they are on; one that names the root locale
+(`/es/about`) is its URL without it (`/about`), which is how a language switcher is written. A
+language's home has no trailing slash: `/en`.
+
+`"prefixFirstLocale": true` gives the first locale its prefix too (`/es/about`): then `/` or a page
+asked without a prefix redirects to the best match of `Accept-Language`.
 
 Every page carries its `canonical` and one `hreflang` link per locale, plus `x-default` on the
 page without a prefix, all as absolute URLs: a page writes no `canonical` of its own. `site` is the

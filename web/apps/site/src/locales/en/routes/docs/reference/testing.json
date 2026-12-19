@@ -180,9 +180,9 @@
       "where": "src/routes/docs/reference/testing.fud",
       "at": 29
     },
-    "68c9d9c3": {
-      "source": "Devuelve un <0>Visited</0>: las consultas y los gestos, <1>document</1> y <2>status</2>. Una redirección lanza un error que dice adónde. En una app con varios idiomas, una página sin el prefijo del idioma también es una redirección: <3>visit(''/'')</3> dice que vayas a <4>/en/</4>, el primero de la lista.",
-      "translation": "It returns a <0>Visited</0>: the queries and gestures, <1>document</1> and <2>status</2>. A redirect throws an error that says where to. In an app with several languages, a page without the language prefix is also a redirect: <3>visit(''/'')</3> tells you to go to <4>/en/</4>, the first in the list.",
+    "d571d5b4": {
+      "source": "Devuelve un <0>Visited</0>: las consultas y los gestos, <1>document</1> y <2>status</2>. Una redirección lanza un error que dice adónde. En una app con varios idiomas, <3>visit(''/about'')</3> pinta la página del primer idioma, que vive en la raíz, y <4>visit(''/en/about'')</4> la de otro. Con <5>prefixFirstLocale</5>, una página sin el prefijo del idioma es una redirección: <6>visit(''/'')</6> dice que vayas a <7>/es</7>, el primero de la lista.",
+      "translation": "It returns a <0>Visited</0>: the queries and gestures, <1>document</1> and <2>status</2>. A redirect throws an error that says where to. In an app with several languages, <3>visit(''/about'')</3> paints the page of the first language, which lives at the root, and <4>visit(''/en/about'')</4> that of another. With <5>prefixFirstLocale</5>, a page without the language prefix is a redirect: <6>visit(''/'')</6> tells you to go to <7>/es</7>, the first in the list.",
       "where": "src/routes/docs/reference/testing.fud",
       "at": 30
     },
