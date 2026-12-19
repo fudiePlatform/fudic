@@ -713,3 +713,24 @@ Con los módulos por contenido, los 508 `.html` del `dist` y las 512 páginas re
 `edge/` siguen idénticos a la foto. `docs-architecture.js` baja a 31 242 bytes; las siete escenas
 de `architectureArt` están en un solo chunk del build de `site`, y el `edge/` de `site` pasa de
 39 642 KB a 13 266 KB en bruto (antes de la fase 4).
+
+**Lo que se comparte (fase 4).** El polyfill pasa a `@fudic/ssr` con su fuente legible, su
+script de minificado y su test (`scripts/polyfill.source.ts`, `scripts/minify-polyfill.ts`,
+`src/polyfill.ts`); el compilador conserva solo lo que pide a la CSP (`POLYFILL_NEEDS`) y la ruta
+importa `STYLE_POLYFILL`. La ranura `runtime` de cada ruta queda en
+`return io.head($inline, hydrates, parted)`: las etiquetas las escribe `renderRoute` una vez, y
+la ruta solo dice lo que sabe al compilar, si hidrata y si sale en partes (en partes, el runtime
+va `async`). Las hojas, por contenido, con la opción `sheetModule(code)`: el enlazador de
+recursos (`AssetLinker.sheetText`) deja cada hoja literal en `fudic:sheet/<huella>` y la ruta usa
+su import; una hoja que lee un recurso importado por el propio módulo se queda donde está. Sin la
+opción, todo sale como antes. Los módulos por contenido de las hojas y de los snippets comparten
+una tabla en `@fudic/vite`, que cada pasada que compila un `.fud` resuelve.
+
+El criterio 16 se lee así: el módulo de ruta exporta `render(ctx)` como una sola llamada a
+`renderRoute(ROUTE, ctx)`, porque es lo que importan el servidor, el prerender y el worker; no
+define cuerpo propio de `io`, `render` ni `$alternates`.
+
+Tras la fase 4, los 508 `.html` y las 512 páginas renderizadas siguen idénticos a la foto. El
+texto del polyfill está una vez en el `edge/` de cada app (en el chunk de `@fudic/ssr`).
+`docs-architecture.js` pesa 12 675 bytes; el `edge/` de `site` baja a 9 288 KB, el de `mcp` a
+1 605 KB y el de `tutorials` a 5 490 KB, en bruto y en total (la medida completa, en la fase 7).

@@ -24,10 +24,9 @@ import type { ElementNode, HtmlContent } from '../html/index.js';
 import { cssFormOf, type RouteDocument } from '../document/index.js';
 import type { SectionNode } from '../layout/index.js';
 import { CodeWriter } from './writer.js';
-import { inParts, MarkupEmitter, renderName, tpl } from './markup.js';
+import { inParts, MarkupEmitter, renderName } from './markup.js';
 import { stampOption } from './source-locations.js';
 import { AssetLinker } from './assets.js';
-import { STYLE_POLYFILL_MIN } from './polyfill.min.js';
 import { bridgeIds, entryHalf, formAssociatedTags, hydratableTags, shadowOptions } from './level.js';
 import { childTargets, entryCellSlots } from './state.js';
 import { hasDependencyInjection } from './di.js';
@@ -60,7 +59,6 @@ import {
   writeHeadElements,
   writeNonceBinding,
   writeOpenTag,
-  writeRuntimeTags,
   writeSharedHead,
   runtimeFormOf,
   runtimeNeeds,
@@ -325,6 +323,7 @@ function buildRouteModule(
     options.assetUrl,
     options.assetText,
     options.assetSheet,
+    options.sheetModule,
   );
   const route = graph.entry as RouteDocument;
   const source = graph.entrySource;
@@ -497,6 +496,9 @@ function buildRouteModule(
     'escapeText',
     'escapeAttr',
     'jsonScript',
+    // The style polyfill, inline in the head of a page that adopts sheets: its one copy is the
+    // renderer's (SDD-95 §4.8).
+    ...(moduled.size > 0 || projectStylesLine !== null ? ['STYLE_POLYFILL'] : []),
     ...(blocks?.packs === true ? ['packData'] : []),
     ...(parted ? ['PageParts'] : []),
     ...(hasDi ? ['iocRoot', 'publishedSeed'] : []),
@@ -524,10 +526,6 @@ function buildRouteModule(
   w.line('');
   w.line(`const COMPONENTS = [${componentPairs(graph, moduled).join(', ')}];`);
   if (projectStylesLine !== null) w.line(projectStylesLine);
-  // The MINIFIED form: it is inline in every page's head, once per page (BUG-07 §4.3).
-  if (moduled.size > 0 || projectStylesLine !== null) {
-    w.line(`const STYLE_POLYFILL = ${tpl(STYLE_POLYFILL_MIN)};`);
-  }
   if (!statics.empty) w.line(statics.declaration());
   snippetTable.declare(w);
   // The maps belong to the ROUTE and not to the layout, and that is not a placement choice:
@@ -555,16 +553,10 @@ function buildRouteModule(
   // The maps carry the route too — its entry in `fud-tree`, and its name in `fud-eager` when
   // it comes up without a gesture — under the name it publishes, never under a tag.
   const maps = writeMapConstants(w, graph, hydratable, blocks?.name);
-  // The route's answer to the layout's `fudic:runtime` marker (BUG-31 §T1), in its two
-  // forms: which one runs is the layout's argument, and the route carries both because it
-  // does not know which layout will call it (SDD-45 §3.6). It costs a branch in the render
-  // module and nothing at all in the page.
+  // The route's answer to the layout's `fudic:runtime` marker (BUG-31 §T1): whether this page
+  // hydrates and whether it goes out in parts. The tags themselves are the renderer's, written
+  // once (SDD-95 §4.8); which form runs is the layout's argument (SDD-45 §3.6).
   const hydrates = needsRuntime(hydratable, hasDi, blocks !== undefined);
-  const runtimeFileW = new CodeWriter();
-  const alternates = (options.i18n?.locales.length ?? 0) >= 2;
-  writeRuntimeTags(runtimeFileW, hydrates, 'file', alternates, parted);
-  const runtimeInlineW = new CodeWriter();
-  writeRuntimeTags(runtimeInlineW, hydrates, 'inline', alternates, parted);
   // Which of the two the page really carries is its layout's marker: the one this route records.
   needs.push(...runtimeNeeds(hydrates, runtimeFormOf(graph.layouts.map((l) => l.doc.head))));
   w.line('');
@@ -626,19 +618,9 @@ function buildRouteModule(
   // What the layout's `fudic:runtime` marker becomes for THIS route (BUG-31 §T1). The
   // layout says where the runtime goes; only the route knows whether there is anything to
   // hydrate, because its graph is the one that reaches the whole chain.
-  w.line('runtime($inline) {');
+  w.line(`runtime($inline) {`);
   w.indent();
-  w.line("let head = '';");
-  w.line('if ($inline) {');
-  w.indent();
-  w.appendWriter(runtimeInlineW);
-  w.dedent();
-  w.line('} else {');
-  w.indent();
-  w.appendWriter(runtimeFileW);
-  w.dedent();
-  w.line('}');
-  w.line('return head;');
+  w.line(`return io.head($inline, ${hydrates}, ${parted});`);
   w.dedent();
   w.line('},');
   // Each prunable sheet of the layout's head, as THIS page needs it (SDD-49 §4.6): a `<link>`

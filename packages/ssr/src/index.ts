@@ -53,3 +53,4 @@ export {
   type RouteModule,
   type RuntimeInfo,
 } from './route.js';
+export { STYLE_POLYFILL } from './polyfill.js';

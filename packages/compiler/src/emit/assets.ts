@@ -69,6 +69,9 @@ export class AssetLinker {
   readonly #url: AssetUrl | undefined;
   readonly #text: AssetText | undefined;
   readonly #sheet: AssetSheet | undefined;
+  readonly #sheetModule: ((code: string) => string) | undefined;
+  /** The binding of each sheet module imported, by its specifier. */
+  readonly #sheetNames = new Map<string, string>();
   readonly #imports: string[] = [];
   readonly #bySpec = new Map<string, string>();
   readonly #missing: string[] = [];
@@ -80,12 +83,34 @@ export class AssetLinker {
     url?: AssetUrl,
     text?: AssetText,
     sheet?: AssetSheet,
+    sheetModule?: (code: string) => string,
   ) {
     this.#enabled = enabled;
     this.#exists = exists;
     this.#url = url;
     this.#text = text;
     this.#sheet = sheet;
+    this.#sheetModule = sheetModule;
+  }
+
+  /**
+   * A sheet's text as an expression (SDD-95 §3.4): its template, or — when the host names
+   * modules by their content — the import of the module that holds it, so two pages with the
+   * same sheet import one module. A template that reads a binding of this module (an asset
+   * imported here) stays where it is: it means nothing anywhere else.
+   */
+  sheetText(css: string): string {
+    const before = this.#imports.length;
+    const template = this.cssTemplate(css);
+    if (this.#sheetModule === undefined || this.#imports.length !== before) return template;
+    const spec = this.#sheetModule(`export default ${template};\n`);
+    let name = this.#sheetNames.get(spec);
+    if (name === undefined) {
+      name = `$sheet${this.#sheetNames.size}`;
+      this.#sheetNames.set(spec, name);
+      this.#imports.push(`import ${name} from ${JSON.stringify(spec)};`);
+    }
+    return name;
   }
 
   get enabled(): boolean {

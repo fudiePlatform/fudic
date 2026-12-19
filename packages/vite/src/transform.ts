@@ -58,7 +58,7 @@ import {
 } from '@fudic/compiler';
 import { FUD0170, FUD0744 } from '@fudic/diagnostics';
 import { echoes } from '@fudic/typecheck/problems';
-import { snippetModule } from './snippet-modules.js';
+import { sheetModule, snippetModule } from './snippet-modules.js';
 
 /** `emitted` minus the JS syntax errors (`FUD0170`) that meet an error the parse already gave. */
 function withoutSyntaxEchoes(emitted: readonly Diagnostic[], parsed: readonly Diagnostic[]): Diagnostic[] {
@@ -345,6 +345,8 @@ function emitOptionsFor(
     linkAssets: true,
     // Each server function of a snippet, a module named by its content (SDD-95 §3.3).
     snippetModule: (code: string, mappings: EmitOutput['mappings']): string => snippetModule(code, snippetMap(code, mappings, graph.entryMap)),
+    // And each sheet a page writes whole, a module named by its content (SDD-95 §3.4).
+    sheetModule,
     assetExists: (spec: string): boolean =>
       spec.startsWith('/')
         ? assets === undefined || assets.publicFile(spec) !== undefined

@@ -50,8 +50,11 @@ export interface PageIo {
   readonly runtime: RuntimeInfo | undefined;
   /** The `<link rel="canonical">` and `alternate` links of this URL, when the page has locales. */
   readonly alternates: string | undefined;
-  /** The runtime's tags for the `<head>`: inline, or by URL with their preloads. */
-  head(inline: boolean): string;
+  /**
+   * The runtime's tags for the `<head>`: inline, or by URL with their preloads. A page that does
+   * not hydrate gets only the boot entry; one that goes out in parts runs the runtime `async`.
+   */
+  head(inline: boolean, hydrates: boolean, parted: boolean): string;
 }
 
 /** A compiled page: it paints into `w`, flushing at the end of its `<head>` and at each `@await`. */
@@ -103,21 +106,25 @@ function pageIo(route: RouteModule, ctx: RenderContext): PageIo {
     onError: ctx.onError,
     runtime,
     alternates,
-    head: (inline) => (runtime === undefined ? '' : (alternates ?? '') + runtimeHead(runtime, inline, nonce)),
+    head: (inline, hydrates, parted) =>
+      runtime === undefined ? '' : (alternates ?? '') + runtimeHead(runtime, inline, hydrates, parted, nonce),
   };
 }
 
-/** The runtime's tags: the boot entry, then the runtime inline or by URL with its preloads. */
-function runtimeHead(runtime: RuntimeInfo, inline: boolean, nonce: string): string {
-  const script = (src: string): string => `<script type="module"${nonce} src="${src}"></script>`;
-  let head = runtime.boot === '' ? '' : script(runtime.boot);
-  if (inline) {
-    return head + (runtime.inline === '' ? script(runtime.main) : `<script type="module"${nonce}>${runtime.inline}</script>`);
-  }
+/**
+ * The runtime's tags: the boot entry, then — for a page that hydrates — the runtime inline or by
+ * URL with its preloads. A page in parts runs it `async`: a plain module waits for the whole
+ * document, and the parts are the point.
+ */
+function runtimeHead(runtime: RuntimeInfo, inline: boolean, hydrates: boolean, parted: boolean, nonce: string): string {
+  const main = `<script type="module"${parted ? ' async' : ''}${nonce}`;
+  let head = runtime.boot === '' ? '' : `<script type="module"${nonce} src="${runtime.boot}"></script>`;
+  if (!hydrates) return head;
+  if (inline) return head + (runtime.inline === '' ? `${main} src="${runtime.main}"></script>` : `${main}>${runtime.inline}</script>`);
   const preload = runtime.pieces.length === 0 ? [] : [runtime.main, ...runtime.pieces];
   for (const url of preload) head += `<link rel="modulepreload"${nonce} href="${url}">`;
   for (const url of runtime.later ?? []) head += `<link rel="modulepreload" fetchpriority="low"${nonce} href="${url}">`;
-  return head + script(runtime.main);
+  return head + `${main} src="${runtime.main}"></script>`;
 }
 
 /**

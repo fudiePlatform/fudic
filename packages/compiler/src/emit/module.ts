@@ -146,6 +146,12 @@ export interface EmitOptions {
    */
   readonly snippetModule?: SnippetModule;
   /**
+   * The specifier of a module whose `code` exports a sheet's text, INJECTED: the host names it by
+   * its content, so two pages with the same sheet import one module (SDD-95 §3.4). Absent, every
+   * sheet stays in the page that writes it.
+   */
+  readonly sheetModule?: (code: string) => string;
+  /**
    * Module specifier for a linked component, INJECTED — the compiler never touches
    * `node:path`, so it cannot compute a path relative to the importing module. Default:
    * `./<tag><importExt>`, the sibling-file convention of the standalone `.mjs` emit. The

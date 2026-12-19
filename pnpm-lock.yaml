@@ -1052,6 +1052,9 @@ importers:
       '@fudic/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
+      oxc-minify:
+        specifier: 0.137.0
+        version: 0.137.0
       rolldown:
         specifier: 1.2.1
         version: 1.2.1
