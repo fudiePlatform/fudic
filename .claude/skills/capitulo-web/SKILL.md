@@ -159,7 +159,8 @@ Una página nueva se añade al menú en `web/libs/ui/src/snippets/site.fud`, en 
 3. Cada URL externa nueva, con `curl` (200).
 4. Cada fragmento de `.fudapi` que no salga del código, con el validador real.
 5. Una línea en el registro de `docs/web/README.md` §8, y el estado del capítulo en §5.2.
-6. Commit y push en la rama `web-publica`, con el mensaje en inglés, solo asunto y cuerpo, sin
+6. Commit y push en la rama en que trabaja la sesión (la de su worktree), nunca en `main`; tras
+   cada commit, push sin preguntar. El mensaje en inglés, solo asunto y cuerpo, sin
    trailers de atribución. Ejemplo: `docs(web): chapter 9, internationalization, for review`.
 
 Al entregar, di a Pedro en pocas líneas qué páginas hay, qué idea abre cada una y qué has dejado

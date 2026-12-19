@@ -55,7 +55,8 @@ en su fichero. Un hallazgo con decisión pendiente se le pregunta antes, con una
    (deshaz el cambio de `src/` a mano o con `git stash push <fichero de src>`, en primer plano, y
    recupéralo enseguida).
 7. **Márcalos y haz commit** (uno por hallazgo, o uno por tanda si son triviales) y push: en la rama
-   `web-publica` se hace commit y push al cerrar cada paso sin preguntar.
+   en que trabaja la sesión (la de su worktree, nunca `main`) se hace commit y push al cerrar cada
+   paso sin preguntar.
 
 ## Marcar un hallazgo resuelto
 
