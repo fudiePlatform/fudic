@@ -2,19 +2,14 @@
  * The `<script type="application/json">` blocks a page publishes for the hydration runtime:
  * `fud-state`, `fud-tree` and `fud-bus` (SDD-15 §3.3–§3.5).
  *
- * They hang off `$body` as REAL nodes, right before it is serialized, and not as loose text
- * yielded next to it: one serialization, one escaping discipline, and a `<script>` that the
- * parser sees where the tree says it is.
- *
- * `script` is in `RAWTEXT_ELEMENTS`, so its text comes out UNESCAPED — which is what an
+ * A `<script>` holds raw text, so its content goes out UNESCAPED — which is what an
  * `application/json` payload needs, and exactly what makes escaping it here mandatory: a
  * `</script` inside any string of the payload closes the block, and everything after it is
  * markup. Hence `escapeJson` below, and hence it lives next to the only caller that could
  * forget it.
  */
 
-import { escapeAttr, type Dom } from '@fudic/dom';
-import { type SsrNode } from './tree.js';
+import { escapeAttr } from '@fudic/dom';
 
 /**
  * The characters that must not travel raw: `<`, and the two JavaScript line terminators that
@@ -42,13 +37,4 @@ export function escapeJson(json: string): string {
 /** A `<script type="application/json" id="...">` holding `value`, as HTML. */
 export function jsonScript(id: string, value: unknown): string {
   return `<script type="application/json" id="${escapeAttr(id)}">${escapeJson(JSON.stringify(value))}</script>`;
-}
-
-/** Append to `parent` a `<script type="application/json" id="...">` holding `value`. */
-export function jsonBlock(dom: Dom<SsrNode>, parent: SsrNode, id: string, value: unknown): void {
-  const el = dom.element('script');
-  dom.setAttr(el, 'type', 'application/json');
-  dom.setAttr(el, 'id', id);
-  dom.append(el, dom.text(escapeJson(JSON.stringify(value))));
-  dom.append(parent, el);
 }

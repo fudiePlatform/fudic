@@ -2,12 +2,10 @@
  * Byte-stream serialization (SDD-16 §3.1, §4.2). `htmlToByteStream` is the seam
  * the emit's `async function*` inherits: any (sync or async) sequence of HTML
  * text pieces becomes a UTF-8 `ReadableStream<Uint8Array>` with platform
- * backpressure. `renderToStream` is that seam applied to the shared tree walk.
+ * backpressure.
  */
 
 import { STREAM_BUFFER } from '@fudic/conventions';
-import { type SsrNode } from './tree.js';
-import { serializeChunks } from './serialize.js';
 
 export interface StreamOptions {
   /**
@@ -119,16 +117,4 @@ export function htmlToByteStream(
       await iterator.return?.();
     },
   });
-}
-
-/**
- * Serialize a tree to a byte stream, lazily: the walk advances on `pull`.
- * Equivalent bytes to `new TextEncoder().encode(renderToString(root))`, produced
- * incrementally with a bounded memory ceiling.
- */
-export function renderToStream(
-  root: SsrNode,
-  options?: StreamOptions,
-): ReadableStream<Uint8Array> {
-  return htmlToByteStream(serializeChunks(root), options);
 }

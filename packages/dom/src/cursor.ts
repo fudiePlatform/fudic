@@ -3,7 +3,7 @@
  * traversal each `hydrate()` used to do by hand (`[...childNodes].find(...)`,
  * `querySelector('[data-fud-b=...]')`). It wraps the traversal primitives of a
  * `DomClient`, so it is browser-only by construction: `cursorOf` demands a
- * `DomClient<Node>`, which `SsrDom` cannot provide.
+ * `DomClient<Node>`, which only the browser provides.
  */
 
 import { type DomClient } from './dom.js';

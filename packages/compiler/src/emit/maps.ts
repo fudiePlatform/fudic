@@ -477,10 +477,9 @@ export function writeRouteClaim(w: CodeWriter, route: RouteBlocks, body: string)
  * The three `<script type="application/json">` blocks, hung off the body right before it is
  * serialized (SDD-15 §3.3–§3.5).
  *
- * They go at the END OF THE BODY and as real nodes, not as text yielded beside it. `page`
- * cedes the `<head>` first and builds the body afterwards, so `fud-state` could not live in
- * the head — it does not exist yet. And going through the tree means one serialization and
- * one escaping discipline (`jsonBlock`, `@fudic/ssr`).
+ * They go at the END OF THE BODY. `page` sends the `<head>` first and writes the body
+ * afterwards, so `fud-state` could not live in the head — it does not exist yet. And they are
+ * written by the one function that escapes them (`jsonScript`, `@fudic/ssr`).
  *
  * `fud-tree` and `fud-bus` are static and could have gone in the head. They travel with the
  * other one because the three are the SAME fact for the runtime, and splitting them by an

@@ -115,6 +115,15 @@ function pageIo(route: RouteModule, ctx: RenderContext): PageIo {
  * The runtime's tags: the boot entry, then — for a page that hydrates — the runtime inline or by
  * URL with its preloads. A page in parts runs it `async`: a plain module waits for the whole
  * document, and the parts are the point.
+ *
+ * `boot` rides every page (fudic is offline-first, so the Service Worker is registered whether or
+ * not the page has JavaScript of its own); empty means the project has no worker, and then there
+ * is no tag. Neither entry is preloaded and its PIECES are: a preload of a file whose `<script>`
+ * follows buys nothing, while what the coordinator imports the browser cannot discover until it
+ * has parsed it. No pieces is an app with a worker, which preloads nothing. What the page raises
+ * at load goes at low priority, after what the first paint waits for. Inline, there are no
+ * preloads; and with nothing to embed (dev builds nothing) the entry goes by URL. Every tag
+ * carries the response's nonce: under `'strict-dynamic'` one without it does not load.
  */
 function runtimeHead(runtime: RuntimeInfo, inline: boolean, hydrates: boolean, parted: boolean, nonce: string): string {
   const main = `<script type="module"${parted ? ' async' : ''}${nonce}`;
