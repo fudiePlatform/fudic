@@ -734,3 +734,9 @@ Tras la fase 4, los 508 `.html` y las 512 páginas renderizadas siguen idéntico
 texto del polyfill está una vez en el `edge/` de cada app (en el chunk de `@fudic/ssr`).
 `docs-architecture.js` pesa 12 675 bytes; el `edge/` de `site` baja a 9 288 KB, el de `mcp` a
 1 605 KB y el de `tutorials` a 5 490 KB, en bruto y en total (la medida completa, en la fase 7).
+
+**Lo viejo, fuera (fase 5).** Se borran `SsrDom`, `SsrNode`, el árbol y su serializador,
+`renderToString`, `renderToStream`, `serializeChunks`, `partSerializer`, `TreePageParts` y
+`writeRuntimeTags`. También `jsonBlock`, que §3.5 conservaba: colgaba el bloque de un nodo del
+árbol, y sin árbol no tiene a qué colgarlo; `jsonScript` escribe el mismo bloque como texto, con el
+mismo escapado. `ID_ATTR` deja de exportarse de `@fudic/ssr`: el runtime tiene el suyo.
