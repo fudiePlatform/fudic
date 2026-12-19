@@ -550,8 +550,9 @@ export function createFudicTagService(deps: FudicServiceContext): LanguageServic
               if (deps.apis !== undefined && contractFunctionsAt(cached, offset, deps.apis) !== undefined) return undefined;
 
               const items = scopeItems(cached, linkedFunctions(cached, deps.apis), document, binding, false, false);
-              // Incomplete: the next character decides between these names and silence.
-              return items.length === 0 ? undefined : list(items, true);
+              // Never empty, as `t` is in every scope. Incomplete: the next character decides
+              // between these names and silence.
+              return list(items, true);
             },
             undefined,
           );
