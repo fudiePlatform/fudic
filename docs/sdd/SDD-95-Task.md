@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 17 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 19 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -84,10 +84,10 @@
 
 ## Fase 4 — Nada repetido en cada página
 
-- [ ] **21. Hojas por contenido** (§3.4): el compilador emite `fudic:sheet/<huella>` para cada hoja
+- [x] **21. Hojas por contenido** (§3.4): el compilador emite `fudic:sheet/<huella>` para cada hoja
   literal (`css($layout)`, los `<style>` de `sheet(key)`, `PROJECT_STYLES`) y declara su texto;
   `@fudic/vite` resuelve y carga esos módulos.
-- [ ] **22. El módulo de ruta, sin código común** (`wrapper.ts`, §4.8): solo `RUNTIME`, `$ALT` y la
+- [x] **22. El módulo de ruta, sin código común** (`wrapper.ts`, §4.8): solo `RUNTIME`, `$ALT` y la
   llamada a `renderRoute`; el polyfill importado de `@fudic/ssr`.
 - [ ] **23. Tests de la fase** (criterios 14–16): `@fudic/vite` al 100 % en lo nuevo.
 
