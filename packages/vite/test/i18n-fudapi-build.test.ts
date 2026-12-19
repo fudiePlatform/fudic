@@ -149,7 +149,8 @@ describe('SDD-74: the texts of a .fudapi in a two-locale build', () => {
   });
 
   it('the pages of each locale paint their own words', () => {
-    const page = (locale: string): string => code(output.find((o) => o.fileName === `${locale}/index.html`)!);
+    // `es`, the first, is served at the root (finding 170).
+    const page = (locale: string): string => code(output.find((o) => o.fileName === (locale === 'es' ? 'index.html' : `${locale}/index.html`))!);
     expect(page('en')).toContain('Book a place');
     expect(page('es')).toContain('Reservar plaza');
   });

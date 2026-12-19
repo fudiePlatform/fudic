@@ -131,6 +131,11 @@ export function projectConfigSchema(): Schema {
         type: 'string',
         description: 'The language the code is written in, one of `locales`. The first of `locales` when absent.',
       },
+      prefixFirstLocale: {
+        type: 'boolean',
+        description:
+          'Whether the first of `locales` carries its prefix too (`/en/about`). `false` when absent: the first language is served at the root (`/about`) and the others under their prefix (`/es/about`).',
+      },
       i18nMeta: {
         type: 'object',
         description:

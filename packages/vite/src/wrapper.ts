@@ -86,16 +86,18 @@ export interface RenderChunkOptions {
   readonly buffer?: number;
   /**
    * The locales of a page compiled for one of two or more (SDD-58 §4.7): its head carries its
-   * own `<link rel="canonical">`, a `<link rel="alternate" hreflang>` per locale and `x-default`
-   * on the URL without a prefix. Each one is the URL of THIS request with the prefix changed —
-   * so a route with parameters points at the same page — and absolute, on `site` or, without
-   * it, on the request's origin.
+   * own `<link rel="canonical">`, a `<link rel="alternate" hreflang>` per locale and `x-default`.
+   * Each one is the URL of THIS request with the prefix changed — so a route with parameters
+   * points at the same page — and absolute, on `site` or, without it, on the request's origin.
+   * The `root` locale has no prefix, and is the `x-default`; without one, every locale carries
+   * its prefix and `x-default` is the URL without it.
    */
   readonly alternates?: {
     readonly locale: string;
     readonly locales: readonly string[];
     readonly base: string;
     readonly site?: string;
+    readonly root?: string;
   };
 }
 
@@ -106,9 +108,11 @@ function alternatesSource(a: NonNullable<RenderChunkOptions['alternates']>): str
     'function $alternates(url) {',
     '  let path = url.pathname;',
     '  if (path.startsWith($ALT.base)) path = path.slice($ALT.base.length - 1);',
-    "  const rest = path.slice($ALT.locale.length + 1);",
+    // The path without the page's own prefix, `/` for its home: `/es/about` and `/about` are `/about`.
+    "  const rest = path.slice($ALT.locale === $ALT.root ? 0 : $ALT.locale.length + 1) || '/';",
     '  const at = ($ALT.site ?? url.origin) + $ALT.base;',
-    "  const href = (l) => at + l + (rest === '' ? '/' : rest);",
+    // A language's home is `/es`, the URL its page is served at, and the root one's is the base.
+    "  const href = (l) => (l === $ALT.root ? at + rest.slice(1) : at + l + (rest === '/' ? '' : rest));",
     "  const link = (rel, lang, to) => '<link rel=\"' + rel + '\"' + (lang === '' ? '' : ' hreflang=\"' + lang + '\"') + ' href=\"' + escapeAttr(to) + '\">';",
     "  return link('canonical', '', href($ALT.locale))",
     "    + $ALT.locales.map((l) => link('alternate', l, href(l))).join('')",

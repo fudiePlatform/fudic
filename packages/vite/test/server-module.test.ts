@@ -45,6 +45,7 @@ describe('server.mjs', () => {
     const app = mod.createApp(none);
     expect(app.base).toBe('/app/');
     expect(app.locales).toEqual([]);
+    expect(app).not.toHaveProperty('prefixFirstLocale');
     expect(app.headers.page).toEqual({ 'Content-Security-Policy': "script-src 'nonce-{nonce}'" });
     expect(app.files).toEqual({ manifest: '/fudic-routes.json', worker: '/fudic-sw.js' });
     expect(mod.config).toEqual({ trustProxy: true, uploads: { maxFiles: 3 } });
@@ -101,6 +102,11 @@ describe('server.mjs', () => {
     expect(await nameOf('en')).toBe('en');
     expect(await nameOf(undefined)).toBe('es');
     expect(await app.errorPage('fr')).toBeNull();
+  });
+
+  it('prefixFirstLocale, when the app asks for it: the server sends a URL without a prefix to its language', async () => {
+    const { mod } = await load({ locales: ['es', 'en'], prefixFirstLocale: true });
+    expect(mod.createApp(none).prefixFirstLocale).toBe(true);
   });
 
   it('no _error.fud: null, the minimal page', async () => {

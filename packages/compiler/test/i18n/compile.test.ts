@@ -195,9 +195,9 @@ describe('criterion 12, compile side: the source language rewrites its own plura
 });
 
 describe('criterion 29: links', () => {
-  it('a static href is prefixed; the exceptions are not', () => {
+  it('a static href is prefixed; the exceptions are not; one to es, at the root, is its URL', () => {
     const out = compile('<a href="/about">a</a><a href="/es/about">b</a><a href="/doc.pdf">c</a><a href="/_fudic/x">d</a>', '', {});
-    expect(out.server).toBe('<a href="/en/about">a</a><a href="/es/about">b</a><a href="/doc.pdf">c</a><a href="/_fudic/x">d</a>');
+    expect(out.server).toBe('<a href="/en/about">a</a><a href="/about">b</a><a href="/doc.pdf">c</a><a href="/_fudic/x">d</a>');
   });
 
   it('a dynamic href=@url() with "/about" is "/en/about" on the server and in the client', () => {

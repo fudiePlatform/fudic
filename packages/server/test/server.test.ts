@@ -115,9 +115,30 @@ describe('only GET and HEAD go on (step 3)', () => {
   });
 });
 
-describe('the locale redirect (step 4)', () => {
+describe('the first locale at the root (step 4)', () => {
   const app = testApp({
     locales: ['es', 'en'],
+    routes: [
+      { pattern: '/about', module: pageModule() },
+      { pattern: '/en/about', module: pageModule() },
+      { pattern: '/', module: pageModule() },
+      { pattern: '/en', module: pageModule() },
+    ],
+  });
+
+  it('a URL without a prefix is its page, whatever the browser prefers: no redirect', async () => {
+    const server = createServer(app);
+    for (const path of ['/about', '/']) {
+      expect((await server.fetch(navigate(path, { 'accept-language': 'en-GB,en;q=0.8' })))!.status).toBe(200);
+    }
+    expect((await server.fetch(navigate('/en/about')))!.status).toBe(200);
+  });
+});
+
+describe('the locale redirect, with prefixFirstLocale (step 4)', () => {
+  const app = testApp({
+    locales: ['es', 'en'],
+    prefixFirstLocale: true,
     routes: [
       { pattern: '/es/about', module: pageModule() },
       { pattern: '/en/about', module: pageModule() },
@@ -133,9 +154,9 @@ describe('the locale redirect (step 4)', () => {
     expect(response!.headers.get('vary')).toBe('Accept-Language');
   });
 
-  it('under base, and `/` too', async () => {
+  it('under base, and `/` too, to the home of the language without a trailing slash', async () => {
     const server = createServer({ ...app, base: '/app/' });
-    expect((await server.fetch(navigate('/app/')))!.headers.get('location')).toBe('/app/es/');
+    expect((await server.fetch(navigate('/app/')))!.headers.get('location')).toBe('/app/es');
   });
 
   it('a URL with its prefix, or one that is no page, is left alone', async () => {
@@ -221,13 +242,21 @@ describe('_error.fud at its own URL (step 7)', () => {
     for (const status of ['abc', '200', '600', '4.5']) expect(await server.fetch(navigate(`/_fudic/error/${status}`))).toBeNull();
   });
 
-  it('in the locale of its prefix, else of the page it comes from', async () => {
-    const server = createServer(
-      testApp({ locales: ['es', 'en'], errorPages: { en: errorModule(), es: { module: { render: () => streamOf('<p>es</p>') }, hints: [] } } }),
-    );
-    expect(await (await server.fetch(navigate('/en/_fudic/error/500')))!.text()).toContain('"status":500');
+  it('in the locale of its prefix, else of the page it comes from, else the root one', async () => {
+    const pages = { en: errorModule(), es: { module: { render: () => streamOf('<p>es</p>') }, hints: [] } };
+    const server = createServer(testApp({ locales: ['en', 'es'], errorPages: pages }));
+    expect(await (await server.fetch(navigate('/es/_fudic/error/500')))!.text()).toBe('<p>es</p>');
     expect(await (await server.fetch(navigate('/_fudic/error/500', { referer: 'http://app.test/es/about' })))!.text()).toBe('<p>es</p>');
-    // No prefix and no page to read one from: none, and this app has no page for none.
+    // No prefix and no page to read one from: the root locale's.
+    expect(await (await server.fetch(navigate('/_fudic/error/500', { referer: '::not a url' })))!.text()).toContain('"status":500');
+    expect(await (await server.fetch(navigate('/_fudic/error/500', { referer: 'http://app.test/about' })))!.text()).toContain('"status":500');
+  });
+
+  it('with prefixFirstLocale: no prefix and no page to read one from is none', async () => {
+    const pages = { en: errorModule(), es: { module: { render: () => streamOf('<p>es</p>') }, hints: [] } };
+    const server = createServer(testApp({ locales: ['es', 'en'], prefixFirstLocale: true, errorPages: pages }));
+    expect(await (await server.fetch(navigate('/en/_fudic/error/500')))!.text()).toContain('"status":500');
+    // None, and this app has no page for none.
     expect(await (await server.fetch(navigate('/_fudic/error/500', { referer: '::not a url' })))!.text()).toContain('<h1>500</h1>');
   });
 

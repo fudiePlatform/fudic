@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 23 / 25
+Spec: [traduccion.md](traduccion.md). Progreso: 24 / 31
 
 ## Relevo (2026-12-18, tarde) — léelo primero
 
@@ -203,6 +203,33 @@ Lo que el usuario ya resuelve con lo que hay no es hallazgo: el `lang` de un lay
   Era: `fudic add i18n` cambió los `visit('/x')` de los tests de las páginas a `/en/x`, que
   esperan texto en español. Hay que dejarlos al día: o visitan `/es/x`, o esperan el inglés.
   También `spec` y los e2e de `web/tests`.
+
+## Fase 7 — El primer idioma sin prefijo (decidido con Pedro el 2026-12-19)
+
+Publicada, `GET /` daba `200` con una página en blanco (`meta refresh` a `/en/`) y luego `/en/`
+daba `307` a `/en` (Cloudflare quita la barra). El usuario ve el salto. Decisión: el primer idioma
+de `locales` va en la raíz (`/docs/x`) y los demás con prefijo (`/es/docs/x`); `/en/x` no existe.
+`"prefixFirstLocale": true` en `fudic.json` vuelve a lo de antes (todos con prefijo y la
+redirección en `/`); por defecto, `false`, y ni las apps ni `fudic add i18n` la escriben. La raíz
+la decide el primer idioma de `locales`, no `sourceLocale`. Sin redirigir por `Accept-Language`
+en las URLs del primer idioma. **Las traducciones, al día:** toda página o tutorial que se toque
+se cierra con `pnpm translate` en su app y su catálogo `en` traducido con el método de
+[traduccion-catalogos.md](traduccion-catalogos.md): 0 sin traducir, 0 inválidos. Por pasos, parando con Pedro tras cada uno; sin agentes salvo que
+él los autorice.
+
+- [x] 7.1 Framework (skill `arreglar-hallazgos`): hallazgos 170 (primer idioma sin prefijo,
+  `prefixFirstLocale`) y 171 (la portada de un idioma sin barra final). Pedro lo vio en
+  `fudic preview` (Worker local) y lo dio por bueno; tests reescritos y nuevos en `server`,
+  `config`, `diagnostics`, `i18n`, `compiler`, `vite`, `testing` y `cli`, en verde. Cobertura de
+  los ligeros (server, config, i18n, diagnostics) al 100; la del resto, en el `close`.
+- [ ] 7.2 Enmienda de la SDD-58 (§4.5, §4.7, criterios) y su registro en el INDEX.
+- [ ] 7.3 Documentación (skill `capitulo-web`): «Idiomas y URLs», referencia de `fudic.json` y de
+  `@fudic/i18n`, guía del MCP y README de `@fudic/i18n`. Notas a Pedro antes de escribir.
+- [ ] 7.4 Tutoriales (skill `tutorial-web`): `two-languages`, `localized-urls` y
+  `plurals-and-formats`, con ejecución real, solución en `tutorials/` y test.
+- [ ] 7.5 La web: builds, tests de páginas (el inglés vuelve a `/x`), e2e, anclas; publicada,
+  `curl` a `/` y `/es` da `200`, sin `307`.
+- [ ] 7.6 Las skills `capitulo-web` y `tutorial-web` al día con la regla.
 
 ## Cierre
 

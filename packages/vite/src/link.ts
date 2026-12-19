@@ -127,7 +127,7 @@ function linkPlugin(
         withLoad: false, // server code never ships to the client (§4.5)
         ...(rb.analysis.buffer !== undefined ? { buffer: rb.analysis.buffer } : {}),
         runtime: runtimeFor(pattern),
-        ...alternatesOf(rb, locale?.locales, base, locale?.site),
+        ...alternatesOf(rb, locale?.locales, base, locale?.site, locale?.prefixFirst),
       });
     },
     async transform(_code, id) {

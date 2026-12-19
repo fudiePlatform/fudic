@@ -239,6 +239,30 @@ describe('readProjectConfig', () => {
       });
     });
 
+    describe('prefixFirstLocale (finding 170)', () => {
+      it('is absent when the file declares none: the first language at the root', () => {
+        expect(readProjectConfig(ROOT, io('{"locales":["en","es"]}')).config).not.toHaveProperty('prefixFirstLocale');
+      });
+
+      it.each([true, false])('is %s as written', (value) => {
+        const result = readProjectConfig(ROOT, io(`{"locales":["en","es"],"prefixFirstLocale":${value}}`));
+
+        expect(result.config?.prefixFirstLocale).toBe(value);
+        expect(result.diagnostics).toEqual([]);
+      });
+
+      it('what is not a boolean is FUD0725 problem prefix-first-locale', () => {
+        const text = '{"locales":["en","es"],"prefixFirstLocale":"yes"}';
+        const result = readProjectConfig(ROOT, io(text));
+
+        expect(result.config).toBeNull();
+        const d = result.diagnostics[0]!;
+        expect(d.code).toBe('FUD0725');
+        expect(d.message).toBe('fudic.json "prefixFirstLocale" must be true or false');
+        expect(text.slice(d.span!.start, d.span!.end)).toBe('"prefixFirstLocale"');
+      });
+    });
+
     describe('i18nMeta (findings 163 and 164)', () => {
       it('is absent when the file declares none', () => {
         expect(readProjectConfig(ROOT, io('{"locales":["en","es"]}')).config).not.toHaveProperty('i18nMeta');

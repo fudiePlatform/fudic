@@ -83,10 +83,11 @@ function addModule(module: string, pkg: string, target: Target, opts: AddOptions
       changes.push(layout.change);
       lines.push(`  ${layout.file}: no lang on <html>, fudic writes the locale of each page`);
     }
-    // From one language to two: every page gains its prefix, and a test that visits it without
-    // one would only be told it redirects (finding 88).
+    // From one language to two with `prefixFirstLocale`: every page gains its prefix, and a test
+    // that visits it without one would only be told it redirects (finding 88). Without it the
+    // first language stays at the root, and every visit still goes to its page.
     const before = Array.isArray(config['locales']) ? config['locales'].length : 0;
-    if (before < 2 && opts.locales.length >= 2) {
+    if (before < 2 && opts.locales.length >= 2 && config['prefixFirstLocale'] === true) {
       const moved = prefixedVisits(target, opts.locales, opts.cwd, io);
       changes.push(...moved.changes);
       lines.push(...moved.lines);

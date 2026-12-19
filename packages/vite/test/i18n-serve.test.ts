@@ -1,6 +1,7 @@
 /**
- * SDD-58 served: the dev server and `vite preview` over one app in `es` and `en`. `/` sends the
- * browser to its language (criterion 26), the data endpoint answers under the prefixed pattern
+ * SDD-58 served: the dev server and `vite preview` over one app in `es` and `en`. By default `es`,
+ * the first, is served at the root and only `en` has a prefix (finding 170); with
+ * `prefixFirstLocale` both have one and `/` sends the browser to its language (criterion 26), the data endpoint answers under the prefixed pattern
  * (criterion 25), `_error.fud` speaks the language of the page that failed (§4.5), and in dev a
  * saved catalog is seen without a restart (criterion 34).
  */
@@ -92,19 +93,51 @@ const EN = { 'Hola mundo': 'Hello world', 'Error {status}': 'Failure {status}', 
 const html = (origin: string, path: string, headers: Record<string, string> = {}): Promise<Response> =>
   fetch(`${origin}${path}`, { headers: { accept: 'text/html', ...headers }, redirect: 'manual' });
 
-/** The checks dev and preview share: they answer the same requests the same way. */
+/**
+ * What dev and preview answer with the first locale at the root, the default (finding 170): a URL
+ * without a prefix is the page in `es`, whatever the browser prefers, and `en` has its prefix.
+ */
+function servesAtRoot(name: string, origin: () => string): void {
+  describe(`${name}: the first locale at the root`, () => {
+    it('a URL without a prefix is its page in es, with no redirect', async () => {
+      const res = await html(origin(), '/about', { 'accept-language': 'en-GB,en;q=0.9' });
+      expect(res.status).toBe(200);
+      expect(await res.text()).toContain('Hola mundo');
+      expect((await html(origin(), '/blog/hola', { 'accept-language': 'en' })).status).toBe(200);
+    });
+
+    it('en under its prefix; /es/… is no page', async () => {
+      expect(await (await html(origin(), '/en/about')).text()).toContain('Hello world');
+      expect((await html(origin(), '/es/about')).status).toBe(404);
+    });
+
+    it('the data endpoint under each pattern', async () => {
+      expect(await framed(await fetch(`${origin()}/_fudic/data/blog/x`), { fields: { slug: 'str' } })).toEqual({ data: { slug: 'x' } });
+      expect(await framed(await fetch(`${origin()}/_fudic/data/en/blog/x`), { fields: { slug: 'str' } })).toEqual({ data: { slug: 'x' } });
+    });
+
+    it('_error.fud in the language of the page, the root one for a page in none', async () => {
+      expect(await (await html(origin(), '/missing')).text()).toContain('Error 404');
+      expect(await (await html(origin(), '/en/missing')).text()).toContain('Failure 404');
+      expect(await (await html(origin(), '/_fudic/error/404', { referer: `${origin()}/en/about` })).text()).toContain('Failure 404');
+      expect(await (await html(origin(), '/_fudic/error/404')).text()).toContain('Error 404');
+    });
+  });
+}
+
+/** The checks dev and preview share with `prefixFirstLocale`: they answer the same requests the same way. */
 function servesLocales(name: string, origin: () => string): void {
   describe(`${name}: criterion 26, \`/\``, () => {
     it('302 to the locale of Accept-Language that fits', async () => {
       const res = await html(origin(), '/', { 'accept-language': 'en-GB,en;q=0.9' });
       expect(res.status).toBe(302);
-      expect(res.headers.get('location')).toBe('/en/');
+      expect(res.headers.get('location')).toBe('/en');
     });
 
     it('302 to the first locale with no header', async () => {
       const res = await html(origin(), '/');
       expect(res.status).toBe(302);
-      expect(res.headers.get('location')).toBe('/es/');
+      expect(res.headers.get('location')).toBe('/es');
       expect(res.headers.get('vary')).toContain('Accept-Language');
     });
   });
@@ -158,12 +191,54 @@ function servesLocales(name: string, origin: () => string): void {
   });
 }
 
-describe('dev', () => {
+describe('dev, the first locale at the root', () => {
+  let server: ViteDevServer;
+  let origin = '';
+  beforeAll(async () => {
+    const root = writeI18nProject({ locales: ['es', 'en'], files: FILES, catalogs: { en: EN } });
+    server = await createServer({ root, logLevel: 'silent', plugins: [fudic({ liveCheck: false })], server: { port: 0 } });
+    await server.listen();
+    origin = `http://localhost:${(server.httpServer!.address() as AddressInfo).port}`;
+  }, 120000);
+  afterAll(async () => {
+    await server.close();
+  });
+
+  servesAtRoot('dev', () => origin);
+
+  it('the head names the root page as en’s alternate and as x-default', async () => {
+    const page = await (await html(origin, '/en/about')).text();
+    expect(page).toContain(`<link rel="canonical" href="${origin}/en/about">`);
+    expect(page).toContain(`<link rel="alternate" hreflang="es" href="${origin}/about">`);
+    expect(page).toContain(`<link rel="alternate" hreflang="en" href="${origin}/en/about">`);
+    expect(page).toContain(`<link rel="alternate" hreflang="x-default" href="${origin}/about">`);
+    expect(await (await html(origin, '/about')).text()).toContain(`<link rel="canonical" href="${origin}/about">`);
+  });
+});
+
+describe('preview, the first locale at the root', () => {
+  let server: PreviewServer;
+  let origin = '';
+  beforeAll(async () => {
+    const root = writeI18nProject({ locales: ['es', 'en'], files: FILES, catalogs: { en: EN } });
+    const config = { root, logLevel: 'silent' as const, plugins: [fudic()], preview: { port: 0 } };
+    await build({ ...config, build: { minify: false } });
+    server = await preview(config);
+    origin = `http://localhost:${(server.httpServer.address() as AddressInfo).port}`;
+  }, 240000);
+  afterAll(async () => {
+    await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
+  });
+
+  servesAtRoot('preview', () => origin);
+});
+
+describe('dev, prefixFirstLocale', () => {
   let root: string;
   let server: ViteDevServer;
   let origin = '';
   beforeAll(async () => {
-    root = writeI18nProject({ locales: ['es', 'en'], files: FILES, catalogs: { en: EN } });
+    root = writeI18nProject({ locales: ['es', 'en'], prefixFirstLocale: true, files: FILES, catalogs: { en: EN } });
     // Not about the live typecheck, whose child is a whole TypeScript per server (BUG-51).
     server = await createServer({ root, logLevel: 'silent', plugins: [fudic({ liveCheck: false })], server: { port: 0 } });
     await server.listen();
@@ -214,11 +289,11 @@ describe('dev', () => {
   });
 });
 
-describe('preview', () => {
+describe('preview, prefixFirstLocale', () => {
   let server: PreviewServer;
   let origin = '';
   beforeAll(async () => {
-    const root = writeI18nProject({ locales: ['es', 'en'], files: FILES, catalogs: { en: EN } });
+    const root = writeI18nProject({ locales: ['es', 'en'], prefixFirstLocale: true, files: FILES, catalogs: { en: EN } });
     const config = { root, logLevel: 'silent' as const, plugins: [fudic()], preview: { port: 0 } };
     await build({ ...config, build: { minify: false } });
     server = await preview(config);

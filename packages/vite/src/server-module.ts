@@ -16,6 +16,8 @@ import type { ManifestHeaders } from '@fudic/transport';
 export interface ServerModuleInput {
   readonly base: string;
   readonly locales: readonly string[];
+  /** Whether the first locale carries its prefix too (`prefixFirstLocale`); absent, it is at the root. */
+  readonly prefixFirstLocale?: boolean;
   /** The app's headers, as the manifest carries them (SDD-84 §3.7). */
   readonly headers: ManifestHeaders;
   /** The manifest and the worker, by path without `base`: the files that govern updates. */
@@ -55,6 +57,7 @@ export function emitServerModule(input: ServerModuleInput): string {
   const app = [
     `    base: ${JSON.stringify(input.base)},`,
     '    locales: LOCALES,',
+    ...(input.prefixFirstLocale === true ? ['    prefixFirstLocale: true,'] : []),
     `    headers: ${JSON.stringify(input.headers)},`,
     `    files: ${JSON.stringify(input.files)},`,
     '    routes: () => table,',

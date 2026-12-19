@@ -73,6 +73,8 @@ export type FUD0725Problem =
     }
   /** `earlyHints` that is not a boolean (SDD-70 §3.10). */
   | { readonly problem: 'early-hints' }
+  /** `prefixFirstLocale` that is not a boolean. */
+  | { readonly problem: 'prefix-first-locale' }
   /** `css` that is neither `"inline"` nor `"link"` (SDD-73 §3.5). */
   | { readonly problem: 'css' }
   /** `guide` that is not `{ sheet }` or `{ pieces }`, with `icon?` and paths inside the project (SDD-89 §3.5). */
@@ -147,6 +149,8 @@ function describe(p: FUD0725Problem): string {
       return `fudic.json "${p.field}" must be a folder inside the project, like "src/${p.field}": ${p.reason}`;
     case 'early-hints':
       return 'fudic.json "earlyHints" must be true or false';
+    case 'prefix-first-locale':
+      return 'fudic.json "prefixFirstLocale" must be true or false';
     case 'css':
       return 'fudic.json "css" must be "inline" (the CSS inside the page) or "link" (a file per sheet)';
     case 'guide':

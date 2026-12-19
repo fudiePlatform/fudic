@@ -3284,3 +3284,34 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-18.** `fudicTest()` le pide al plugin que lea la base de la app de su
   `vite.config.ts`, como ya hace para las otras apps del grupo (`testing/test/locales-base-app`,
   `vite/test/i18n.test.ts`).
+
+## 170. El primer idioma también lleva prefijo, y `/` es una página en blanco
+
+- **Qué pasó.** Con la web publicada, `GET /` respondía `200` con una página sin contenido: un
+  `meta refresh` a `/en/` y un enlace. El navegador la pinta en blanco y salta a la de inglés, y
+  el usuario lo ve. Cada página tenía además su copia sin prefijo, con esa redirección. Todos los
+  idiomas llevaban prefijo, y una URL sin él solo redirigía (en `dev`, con `302` por
+  `Accept-Language`; en un build estático, con `meta refresh`).
+- **Qué debería hacer.** El primer idioma de `locales`, en la raíz (`/docs/x`), y los demás con su
+  prefijo (`/es/docs/x`), sin redirecciones: es lo que espera quien llega y lo que pide Google (una
+  URL fija por idioma, `hreflang` y `x-default` a la del primer idioma). Quien quiera el prefijo
+  en todos, con `"prefixFirstLocale": true` en `fudic.json`.
+- **Resuelto el 2026-12-19.** El primer idioma se sirve en la raíz y los demás con prefijo; una
+  URL sin prefijo es ya su página, sin redirección, y el build no escribe copias sin prefijo. Un
+  enlace escrito con el idioma de la raíz (`/en/x`) sale sin él (`/x`), que es como se escribe un
+  selector. `"prefixFirstLocale": true` vuelve al prefijo en todos, con la redirección; con él,
+  `fudic add i18n` sigue moviendo los `visit` de los tests (`server/test/locale.test.ts`,
+  `i18n/test/href.test.ts`, `vite/test/i18n-build.test.ts`, `vite/test/i18n-serve.test.ts`,
+  `testing/test/locales-first-app`, `cli/test/workspace/add-and-pieces.test.ts`).
+
+## 171. La portada de un idioma se enlaza con barra final, y Cloudflare responde `307`
+
+- **Qué pasó.** Con curl sobre la web publicada: `GET /en/` respondía `307` a `/en`, igual que
+  `/mcp/es/` a `/mcp/es`. Fudic sirve la portada de un idioma en `/en` (su ruta), pero la
+  escribía como `/en/` en los enlaces (`$href`), en los `hreflang` y en la redirección de `/`.
+  Cloudflare la publica en `en.html`, así que cada visita a una portada pagaba un salto, y Google
+  veía dos URLs para una página.
+- **Qué debería hacer.** La portada de un idioma, escrita siempre como se sirve: `/es`, `/mcp/es`.
+- **Resuelto el 2026-12-19.** `$href`, los `hreflang`, el `302` de `/` y la página que redirige
+  escriben `/es` y `/mcp/es`; en el idioma de la raíz, `/mcp` es `/mcp/`, la base de su app
+  (`i18n/test/href.test.ts`, `vite/test/i18n.test.ts`, `server/test/server.test.ts`).

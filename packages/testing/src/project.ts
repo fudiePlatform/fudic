@@ -43,6 +43,8 @@ export interface Project {
   readonly lang: string;
   /** Its locales, as `fudic.json` declares them; empty when it declares none. */
   readonly locales: readonly string[];
+  /** Whether its first locale carries its prefix too (`prefixFirstLocale`); else it is at the root. */
+  readonly prefixFirst: boolean;
 }
 
 let project: Project | undefined;
@@ -52,17 +54,24 @@ export function projectOf(): Project {
   if (project === undefined) {
     const root = inject(ROOT_KEY);
     const { base, ...options } = inject(OPTIONS_KEY);
-    const locales = readProject(root, false, nodeConfigIo()).config?.locales;
+    const config = readProject(root, false, nodeConfigIo()).config;
+    const locales = config?.locales;
+    const prefixFirst = config?.prefixFirstLocale === true;
     // What each route's `.fudapi` declares, as the plugin reads it: `load`, `paths`, `layout`.
     const contracts = new ApiProject(root);
-    const found = discoverRoutes(root, resolveOptions(options, base).options, locales, (fud) => (href) =>
-      contracts.page(resolve(dirname(fud), href)),
+    const found = discoverRoutes(
+      root,
+      resolveOptions(options, base).options,
+      locales,
+      (fud) => (href) => contracts.page(resolve(dirname(fud), href)),
+      undefined,
+      prefixFirst,
     );
     // A `.fudapi` of only pipes needs no root (SDD-71 §3.3), the plugin's own rule.
     const api = contracts.hasRoot();
     // One locale tags nothing (SDD-71): the plugin compiles the untagged module for it.
     const locale = locales === undefined || locales.length < 2 ? undefined : locales[0];
-    project = { root, base, routes: found.routes, errorPage: found.errorPage, api, locale, lang: locales?.[0] ?? DEFAULT_LOCALE, locales: locales ?? [] };
+    project = { root, base, routes: found.routes, errorPage: found.errorPage, api, locale, lang: locales?.[0] ?? DEFAULT_LOCALE, locales: locales ?? [], prefixFirst };
   }
   return project;
 }

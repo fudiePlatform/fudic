@@ -16,7 +16,7 @@
     </nav>
     @* Each language's name in its own language, untranslated. *@
     <nav class="lang" aria-label="Idioma">
-      <ui-lang><a href="/en/" hreflang="en" lang="en" translate="no">English</a> <a href="/es/" hreflang="es" lang="es" translate="no">Español</a></ui-lang>
+      <ui-lang><a href="/en" hreflang="en" lang="en" translate="no">English</a> <a href="/es" hreflang="es" lang="es" translate="no">Español</a></ui-lang>
     </nav>
     <ui-theme></ui-theme>
   </header>

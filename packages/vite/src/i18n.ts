@@ -16,10 +16,10 @@ import { catalogPathOf, compileMessage, joinCatalogs, parseCatalog, type Catalog
 import { buildIo } from './build-memory.js';
 import { ERROR_FILE, LOCALES_DIR } from '@fudic/conventions';
 import type { RouteBuild } from './discover.js';
-import { errorLocaleOf, localeOfPath, localeRedirect, negotiate, prefixPattern, withoutLocalePrefix } from '@fudic/server';
+import { errorLocaleOf, localeOfPath, localeRedirect, negotiate, prefixPattern, rootLocale, withoutLocalePrefix } from '@fudic/server';
 
 /** The language of a URL as the server answers it: `@fudic/server`'s since SDD-81, read from here too. */
-export { errorLocaleOf, localeOfPath, localeRedirect, negotiate, prefixPattern, withoutLocalePrefix };
+export { errorLocaleOf, localeOfPath, localeRedirect, negotiate, prefixPattern, rootLocale, withoutLocalePrefix };
 
 /** The query parameter that names the locale a module is compiled for: `x.fud?locale=en`. */
 export const LOCALE_PARAM = 'locale';
@@ -128,13 +128,17 @@ export function hasQuery(id: string, flag: string): boolean {
  * chunks stay the ones an app without `locales` always had. What a module without a tag is
  * compiled for is that one locale (`soleLocale`).
  */
-export function localizeRoutes(builds: readonly RouteBuild[], locales: readonly string[] | undefined): RouteBuild[] {
+export function localizeRoutes(
+  builds: readonly RouteBuild[],
+  locales: readonly string[] | undefined,
+  prefixFirst = false,
+): RouteBuild[] {
   if (locales === undefined || locales.length < 2) return [...builds];
   return builds.flatMap((rb) =>
     locales.map((locale) => ({
       ...rb,
       locale,
-      route: { ...rb.route, pattern: prefixPattern(rb.route.pattern, locale, locales) },
+      route: { ...rb.route, pattern: prefixPattern(rb.route.pattern, locale, locales, prefixFirst) },
     })),
   );
 }
@@ -164,6 +168,12 @@ export interface Alternates {
    * request's own origin is the right one.
    */
   readonly site?: string;
+  /**
+   * The locale served without a prefix, the first one, and the `x-default` of every page. Absent
+   * when every locale carries one (`prefixFirstLocale`): then `x-default` is the URL without a
+   * prefix, which sends the browser to its language.
+   */
+  readonly root?: string;
 }
 
 /**
@@ -175,10 +185,19 @@ export function alternatesOf(
   locales: readonly string[] | undefined,
   base: string,
   site?: string,
+  prefixFirst = false,
 ): { readonly alternates?: Alternates } {
-  return rb.locale === undefined || locales === undefined || locales.length < 2 || rb.route.file === ERROR_FILE
-    ? {}
-    : { alternates: { locale: rb.locale, locales, base, ...(site === undefined ? {} : { site }) } };
+  if (rb.locale === undefined || locales === undefined || locales.length < 2 || rb.route.file === ERROR_FILE) return {};
+  const root = rootLocale(locales, prefixFirst);
+  return {
+    alternates: {
+      locale: rb.locale,
+      locales,
+      base,
+      ...(site === undefined ? {} : { site }),
+      ...(root === undefined ? {} : { root }),
+    },
+  };
 }
 
 /**
@@ -206,6 +225,8 @@ export class Catalogs {
     private readonly site?: string,
     /** The `<meta>` the project translates, or whose URL takes the language (`i18nMeta`). */
     private readonly meta?: I18nMeta,
+    /** Whether the first locale carries its prefix too (`prefixFirstLocale`). */
+    private readonly prefixFirst = false,
   ) {}
 
   /** The catalog of `locale`; empty when it is not there or cannot be read. */
@@ -232,6 +253,7 @@ export class Catalogs {
       bases: this.bases,
       ...(this.site === undefined ? {} : { site: this.site }),
       ...(this.meta === undefined ? {} : { meta: this.meta }),
+      ...(this.prefixFirst ? { prefixFirst: true } : {}),
       relative: (path) => relative(this.root, path).replace(/\\/gu, '/'),
       translate: (message) => {
         const entry = Object.hasOwn(catalog, message.context) ? catalog[message.context]![message.key] : undefined;
@@ -295,9 +317,10 @@ export interface UnprefixedPage {
 }
 
 /**
- * The pages of a static build without their prefix (§4.5): the `x-default` of each one. `/` is
- * always one, even in an app with no page of its own there: it is where a browser lands with no
- * language in the URL.
+ * The pages of a static build without their prefix (§4.5), when every locale carries one
+ * (`prefixFirstLocale`): the `x-default` of each one. `/` is always one, even in an app with no
+ * page of its own there: it is where a browser lands with no language in the URL. With the first
+ * locale at the root there are none: its pages are already there.
  */
 export function unprefixedPages(files: Iterable<string>, locales: readonly string[]): UnprefixedPage[] {
   const byRest = new Map<string, Set<string>>();
@@ -323,7 +346,8 @@ export function unprefixedPages(files: Iterable<string>, locales: readonly strin
  */
 export function redirectHtml(page: UnprefixedPage, base: string, site: string | undefined): string {
   const at = `${site ?? ''}${base}`;
-  const path = (l: string): string => (page.rest === '' ? `${l}/` : `${l}/${page.rest}`);
+  // A language's home is `/en`, the URL its page is served at: `/en/` would be one more redirect.
+  const path = (l: string): string => (page.rest === '' ? l : `${l}/${page.rest}`);
   const first = `${base}${path(page.locales[0]!)}`;
   const alternates = page.locales
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${at}${path(l)}">`)
@@ -358,6 +382,8 @@ export interface LocaleContext {
   readonly locales: readonly string[];
   /** `fudic.json`'s `site`: the origin of the absolute URLs of the head (§4.7). */
   readonly site?: string;
+  /** Whether the first locale carries its prefix too (`prefixFirstLocale`). */
+  readonly prefixFirst?: boolean;
   /** The folders of the libraries' implementations, compiled per locale (`compilesPerLocale`). */
   readonly implementations: readonly string[];
   ioFor(base: ResolveIo, locale: string): ResolveIo;

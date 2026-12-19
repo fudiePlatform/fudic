@@ -27,6 +27,8 @@ export interface I18nProject {
    * which a build requires; `null` leaves it out.
    */
   readonly site?: string | null;
+  /** `fudic.json`'s `prefixFirstLocale`; absent, the first locale is served at the root. */
+  readonly prefixFirstLocale?: boolean;
   /** Files under the root, by POSIX path (`src/routes/about.fud`). */
   readonly files: Readonly<Record<string, string>>;
   /** Per locale: source text → translation. `null` writes an unreadable catalog. */
@@ -57,6 +59,7 @@ export function writeI18nProject(project: I18nProject): string {
       prefix: 'app',
       ...(project.locales ? { locales: project.locales } : {}),
       ...siteOf(project),
+      ...(project.prefixFirstLocale === undefined ? {} : { prefixFirstLocale: project.prefixFirstLocale }),
     }),
   );
   for (const [locale, table] of Object.entries(project.catalogs ?? {})) {

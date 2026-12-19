@@ -55,6 +55,11 @@ export interface ServerApp {
   /** The app's locales; empty, or one, when its URLs carry no prefix. */
   readonly locales: readonly string[];
   /**
+   * Whether the first locale carries its prefix too (`prefixFirstLocale` of `fudic.json`). Absent,
+   * it is served at the root and only the others carry one.
+   */
+  readonly prefixFirstLocale?: boolean;
+  /**
    * The app's headers (SDD-84 §3.7): `page.headers` for every page and `_error`, `sw.headers` for
    * the worker, `assets.headers` for the static files. Read on each response: dev changes them.
    */

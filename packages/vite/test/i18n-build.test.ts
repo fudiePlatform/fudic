@@ -1,6 +1,7 @@
 /**
- * SDD-58 in a real `vite build`: one app in `es` and `en`, every route once per locale under its
- * prefix, each locale's graph compiled with its catalog, and `/` sending the browser to one.
+ * SDD-58 in a real `vite build`: one app in `es` and `en`, every route once per locale, each
+ * locale's graph compiled with its catalog. By default `es`, the first, is served at the root and
+ * `en` under its prefix; with `prefixFirstLocale` both have one, and `/` sends the browser to one.
  */
 
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -167,10 +168,63 @@ const text = (output: OutFile[], fileName: string): string => {
   return String(file.type === 'chunk' ? file.code : file.source);
 };
 
-describe('a build with "locales": ["es", "en"]', () => {
+describe('a build with "locales": ["es", "en"], the first at the root (finding 170)', () => {
   let output: OutFile[];
   beforeAll(async () => {
     output = await buildOf(writeI18nProject({ locales: ['es', 'en'], files: FILES, catalogs: { en: EN } }));
+  }, 240000);
+
+  it('es without a prefix and en under its own, in the manifest', () => {
+    const manifest = JSON.parse(text(output, 'fudic-routes.json')) as { routes: { pattern: string }[] };
+    expect(manifest.routes.map((r) => r.pattern).sort()).toEqual([
+      '/about',
+      '/blog/:slug',
+      '/contact',
+      '/en/about',
+      '/en/blog/:slug',
+      '/en/contact',
+      '/en/home',
+      '/en/live',
+      '/home',
+      '/live',
+    ]);
+  });
+
+  it('the pages of es at the root, those of en under en/, and no page that only redirects', () => {
+    expect(text(output, 'blog/a/index.html')).toContain('Entrada a');
+    expect(text(output, 'en/blog/b/index.html')).toContain('Post b');
+    expect(output.some((o) => o.fileName.startsWith('es/'))).toBe(false);
+    expect(output.some((o) => o.fileName === 'blog/b/index.html')).toBe(false);
+    for (const page of output.filter((o) => o.fileName.endsWith('.html'))) {
+      expect(text(output, page.fileName), page.fileName).not.toContain('http-equiv="refresh"');
+    }
+  });
+
+  it('the same absolute block in every version: es at the root is en’s alternate and the x-default', () => {
+    const block = [
+      '<link rel="alternate" hreflang="es" href="https://example.com/blog/a">',
+      '<link rel="alternate" hreflang="en" href="https://example.com/en/blog/a">',
+      '<link rel="alternate" hreflang="x-default" href="https://example.com/blog/a">',
+    ].join('');
+    expect(text(output, 'blog/a/index.html')).toContain(`<link rel="canonical" href="https://example.com/blog/a">${block}`);
+    expect(text(output, 'en/blog/a/index.html')).toContain(`<link rel="canonical" href="https://example.com/en/blog/a">${block}`);
+  });
+
+  it('a link keeps its path in es and takes the prefix in en; one to es is its URL at the root', () => {
+    const es = text(output, 'about/index.html');
+    expect(es).toContain('href="/contact"');
+    expect(es).toContain('href="/about"');
+    const en = text(output, 'en/about/index.html');
+    expect(en).toContain('href="/en/contact"');
+    expect(en).toContain('href="/about"');
+    expect(en).toMatch(/<a href="\/en\/contact"[^>]*>Otro<\/a>/u);
+  });
+});
+
+describe('a build with "locales": ["es", "en"] and prefixFirstLocale', () => {
+  let output: OutFile[];
+  beforeAll(async () => {
+    output = await buildOf(writeI18nProject({ locales: ['es', 'en'], prefixFirstLocale: true, files: FILES, catalogs: { en: EN } }));
   }, 240000);
 
   it('criterion 25: one pattern per route and locale, and the manifest names them', () => {
@@ -237,9 +291,9 @@ describe('a build with "locales": ["es", "en"]', () => {
     expect(output.some((o) => o.fileName === 'es/blog/b/index.html')).toBe(false);
   });
 
-  it('criterion 26: dist/index.html sends the browser to /es/', () => {
+  it('criterion 26: dist/index.html sends the browser to /es, the URL of its home', () => {
     const index = text(output, 'index.html');
-    expect(index).toContain('<meta http-equiv="refresh" content="0; url=/es/">');
+    expect(index).toContain('<meta http-equiv="refresh" content="0; url=/es">');
     expect(index).toContain('<link rel="alternate" hreflang="x-default" href="https://example.com/">');
   });
 

@@ -43,5 +43,5 @@ export {
   type PageOrigin,
   type PageProblem,
 } from './errors.js';
-export { errorLocaleOf, localeOfPath, localeRedirect, negotiate, prefixPattern, withoutLocalePrefix } from './locale.js';
+export { errorLocaleOf, localeOfPath, localeRedirect, negotiate, prefixPattern, rootLocale, withoutLocalePrefix } from './locale.js';
 export { forwardedOrigin, publicRequest } from './proxy.js';

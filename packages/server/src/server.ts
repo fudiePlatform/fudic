@@ -178,6 +178,7 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     ...(options.spool !== undefined ? { spool: options.spool } : {}),
   });
   const { locales } = app;
+  const prefixFirst = app.prefixFirstLocale === true;
 
   /** The path without `base`, so routes are matched at root. */
   const pathOf = (url: URL): string => (url.pathname.startsWith(app.base) ? url.pathname.slice(app.base.length - 1) : url.pathname);
@@ -353,7 +354,7 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
       return new Response(null, { status: failure.status, headers });
     }
     const origin = pageOriginOf(request, app.base, false);
-    const shown = await errorPage(request, url, failure.problem, origin, localeOfPath(pathname, locales), hooks, new Headers(pending.headers), false);
+    const shown = await errorPage(request, url, failure.problem, origin, localeOfPath(pathname, locales, prefixFirst), hooks, new Headers(pending.headers), false);
     if (tail === undefined) return shown;
     const headers = new Headers(shown.headers);
     headers.delete('content-length');
@@ -377,7 +378,7 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     if (isOwnFile(pathname)) return null;
     const routes = app.routes();
 
-    const redirect = localeRedirect(pathname, request.headers.get('accept-language') ?? undefined, locales, (path) => matchRoute(routes, path) !== null);
+    const redirect = localeRedirect(pathname, request.headers.get('accept-language') ?? undefined, locales, (path) => matchRoute(routes, path) !== null, prefixFirst);
     if (redirect !== false) {
       // It varies by `Accept-Language`, and a cache has to know.
       return new Response(null, { status: 302, headers: { location: underBase(app.base, redirect), vary: 'Accept-Language' } });
@@ -394,11 +395,11 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
 
     // `_error.fud`'s own URL, where `errorPages` sends a call that failed (SDD-56 §4.8), in the
     // locale it is asked in (SDD-58 §4.5).
-    const errorPath = withoutLocalePrefix(pathname, locales);
+    const errorPath = withoutLocalePrefix(pathname, locales, prefixFirst);
     if (errorPath.startsWith(`${ERROR_PREFIX}/`)) {
       const status = Number(errorPath.slice(ERROR_PREFIX.length + 1));
       if (!Number.isInteger(status) || status < 400 || status > 599) return null;
-      const locale = errorLocaleOf(pathname, refererPath(request), locales);
+      const locale = errorLocaleOf(pathname, refererPath(request), locales, prefixFirst);
       return errorPage(request, asked, problemOfStatus(status), pageOriginOf(request, app.base, true), locale, hooks);
     }
 
@@ -420,7 +421,7 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     const anything = accept === '' || accept === '*/*';
     if (!accept.includes('text/html') && !(anything && !/\.[^/]*$/u.test(pathname))) return null;
     const origin = pageOriginOf(request, app.base, false);
-    return errorPage(request, `${pathname}${url.search}`, problemOfStatus(404), origin, localeOfPath(pathname, locales), hooks);
+    return errorPage(request, `${pathname}${url.search}`, problemOfStatus(404), origin, localeOfPath(pathname, locales, prefixFirst), hooks);
   };
 
   /**

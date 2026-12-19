@@ -65,6 +65,13 @@ export interface ProjectConfig {
    */
   readonly sourceLocale?: string;
   /**
+   * Whether the first of `locales` carries its prefix too. Absent when the file declares none,
+   * which reads as `false`: the first language is served at the root (`/about`) and every other
+   * under its prefix (`/es/about`). With `true`, every language has one (`/en/about`), and a URL
+   * without one is sent to the language that fits the browser.
+   */
+  readonly prefixFirstLocale?: boolean;
+  /**
    * The `<meta>` the project translates beyond HTML's own, `description` and `keywords`: Open
    * Graph, Twitter, whatever a platform reads. Absent when the file declares none.
    */
@@ -215,6 +222,7 @@ export function readProjectConfig(root: string, io: ConfigIo): ConfigResult {
   const styles = readStyleMap(fields, 'styles', ctx);
   const locales = readLocales(fields, ctx);
   const sourceLocale = readSourceLocale(fields, locales, ctx);
+  const prefixFirstLocale = readPrefixFirstLocale(fields, ctx);
   const i18nMeta = readI18nMeta(fields, ctx);
   const site = readSite(fields, ctx);
   const server = readFolder(fields, 'server', SERVER_DIR, ctx);
@@ -271,6 +279,7 @@ export function readProjectConfig(root: string, io: ConfigIo): ConfigResult {
       styles,
       locales,
       ...(sourceLocale === undefined ? {} : { sourceLocale }),
+      ...(prefixFirstLocale === undefined ? {} : { prefixFirstLocale }),
       ...(i18nMeta === undefined ? {} : { i18nMeta }),
       ...(site === undefined ? {} : { site }),
       server,
@@ -557,6 +566,14 @@ function readEarlyHints(fields: Record<string, unknown>, ctx: Ctx): boolean {
     return true;
   }
   return value;
+}
+
+/** `prefixFirstLocale` absent stays absent: the first language is served at the root. */
+function readPrefixFirstLocale(fields: Record<string, unknown>, ctx: Ctx): boolean | undefined {
+  const value = fields['prefixFirstLocale'];
+  if (value === undefined || typeof value === 'boolean') return value;
+  ctx.diagnostics.push(malformed({ problem: 'prefix-first-locale' }, fieldSpan(ctx.text, 'prefixFirstLocale')));
+  return undefined;
 }
 
 /** `css` absent is `inline`, what every page did before SDD-73 §3.5. */

@@ -371,6 +371,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * declares none (SDD-71). One language has no prefixes and no catalog of its own.
    */
   let locales: readonly string[] = [DEFAULT_LOCALE];
+  /** Whether the first locale carries its prefix too (`prefixFirstLocale`); else it is at the root. */
+  let prefixFirst = false;
   /** Where the app is published (§4.7): the origin of the head's absolute URLs in a build. */
   let site: string | undefined;
   /** The catalogs, read and never written (§4.10), and the io each locale's graph reads by. */
@@ -378,7 +380,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   let localeIos: LocaleIos | undefined;
   /** The route table, one route per locale when there are locales (§4.5). */
   const discover = (): ReturnType<typeof discoverRoutes> => {
-    const found = discoverRoutes(root, options, locales, (fud) => (href) => api.page(resolvePath(dirname(fud), href)));
+    const found = discoverRoutes(root, options, locales, (fud) => (href) => api.page(resolvePath(dirname(fud), href)), undefined, prefixFirst);
     // The project's style guide as a page (CLI-43): the dev server's only, never a build's.
     return isDev ? withGuidePage(found, root) : found;
   };
@@ -414,6 +416,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           root,
           locales,
           ...(site === undefined ? {} : { site }),
+          ...(prefixFirst ? { prefixFirst } : {}),
           implementations: implementationDirs(),
           ioFor: (baseIo, locale) => localeIos!.for(baseIo, locale),
           compileFor: (locale) => catalogs!.compileFor(locale),
@@ -1124,6 +1127,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // has no prefix and no catalog, so its URLs are the ones it always had.
       locales = project.config?.locales ?? [DEFAULT_LOCALE];
       site = project.config?.site;
+      prefixFirst = project.config?.prefixFirstLocale === true;
       // Dev re-reads the catalogs and the files on every compile: a save is seen without a
       // restart (§4.10, criterion 34). A build reads each once.
       // A link takes its language after the base of the app it goes to (finding 157): only the
@@ -1135,6 +1139,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         locales.length < 2 ? ['/'] : originBases(root, userOptions.baseFromViteConfig === true ? undefined : base),
         site,
         project.config?.i18nMeta,
+        prefixFirst,
       );
       localeIos = new LocaleIos(catalogs, isDev);
       // The project's style guide (SDD-42), read here for the same reason the id is: it is
@@ -1320,6 +1325,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const devApp: ServerApp = {
         base,
         locales,
+        ...(prefixFirst ? { prefixFirstLocale: true } : {}),
         // `page.headers` without its CSP and HSTS (SDD-84 §4.5), read again when a file changes.
         get headers() {
           return devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders)));
@@ -2100,7 +2106,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           ...routeApi(rb, SERVER_ROOT_ID, isDev),
           ...(rb.analysis.buffer !== undefined ? { buffer: rb.analysis.buffer } : {}),
           // In dev the origin is the request's: a page served at localhost links to localhost.
-          ...alternatesOf(rb, locales, base, isDev ? undefined : site),
+          ...alternatesOf(rb, locales, base, isDev ? undefined : site, prefixFirst),
           // In DEV this module IS the edge: the dev server renders through the module
           // graph and resolves data in process. In BUILD it is a chunk of the client
           // output, and the client never gets `load` (BUG-09 §4.1) — the edge pass builds
@@ -2972,6 +2978,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         serverInput = {
           base,
           locales: locales.length < 2 ? [] : locales,
+          ...(prefixFirst && locales.length >= 2 ? { prefixFirstLocale: true } : {}),
           headers: file.headers,
           // The two files that govern updates (SDD-20 §4.11): never cached, and the worker
           // allowed the app's whole scope with `sw.headers`.
@@ -3089,10 +3096,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         }
       }
       reporter.report(this, prerenderDiagnostics);
-      // Every page of a static build with two or more locales, also without its prefix
+      // Every page of a static build where every locale carries its prefix, also without it
       // (SDD-58 §4.5): `/` and `/blog/hola` are the `x-default` of their pages, and a host
       // that cannot negotiate serves this one, which sends the browser to the first locale.
-      if (locales.length >= 2) {
+      // With the first locale at the root its pages are already there, and there is none.
+      if (locales.length >= 2 && prefixFirst) {
         for (const page of unprefixedPages(emitted, locales)) await writePage(page.fileName, redirectHtml(page, base, site), []);
       }
 

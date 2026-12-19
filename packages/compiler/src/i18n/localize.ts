@@ -48,6 +48,11 @@ export interface LocaleCompile {
    * language like a path does. Absent, only paths do.
    */
   readonly site?: string;
+  /**
+   * Whether the first locale carries its prefix too (`prefixFirstLocale`). Absent, it is served
+   * at the root and a link of its pages keeps the path as written.
+   */
+  readonly prefixFirst?: boolean;
   /** The `<meta>` translated, or taking the language, beyond HTML's own (`i18nMeta`). */
   readonly meta?: I18nMeta;
   /** The text for a message in `locale`, or undefined when it is missing (§4.10). */
@@ -350,12 +355,15 @@ class Rewriter {
     const quote = this.#quoteOf(attr);
     if (parts.every((p) => p.type === 'attribute-text')) {
       const href = parts.map((p) => (p as { value: string }).value).join('');
-      const prefixed = $href(href, this.i18n.locale, this.i18n.locales, this.#bases, this.i18n.site);
+      const prefixFirst = this.i18n.prefixFirst === true;
+      const prefixed = $href(href, this.i18n.locale, this.i18n.locales, this.#bases, this.i18n.site, prefixFirst);
       if (prefixed !== href) this.#edit(at, () => [{ text: attrText(prefixed, quote ?? '"') }]);
       return;
     }
     this.#runtime.add('$href');
-    const site = this.i18n.site === undefined ? '' : `,${jsString(this.i18n.site)}`;
+    // `site` and `prefixFirst` only when they say something: the call is the one it always was.
+    const siteArg = this.i18n.site === undefined ? 'undefined' : jsString(this.i18n.site);
+    const site = this.i18n.prefixFirst === true ? `,${siteArg},true` : this.i18n.site === undefined ? '' : `,${siteArg}`;
     this.#edit(at, () => [
       { text: '@($href(' },
       ...this.#template(parts),

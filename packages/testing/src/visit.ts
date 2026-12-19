@@ -133,14 +133,15 @@ interface Answer {
 }
 
 /**
- * Where the dev server sends a page asked without its locale prefix, in an app with two or more
- * (finding 88): the same page in the first locale — a visit has no `Accept-Language` — or `null`
- * when that is no page either.
+ * Where the dev server sends a page asked without its locale prefix, in an app where every locale
+ * carries one (finding 88): the same page in the first locale — a visit has no `Accept-Language`
+ * — or `null` when that is no page either. With the first locale at the root, such a URL is
+ * already its page.
  */
 function localeHome(pathname: string): string | null {
-  const { base, routes, locales } = projectOf();
+  const { base, routes, locales, prefixFirst } = projectOf();
   const first = locales[0];
-  if (locales.length < 2 || locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return null;
+  if (!prefixFirst || locales.length < 2 || locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return null;
   const prefixed = `/${first!}${pathname}`;
   return matchRouteBuild(routes, prefixed) === null ? null : `${base}${prefixed.slice(1)}`;
 }

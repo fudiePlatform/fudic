@@ -1,0 +1,8 @@
+{
+  "id": "locales-first-app",
+  "kind": "app",
+  "prefix": "lf",
+  "locales": ["es", "en"],
+  "prefixFirstLocale": true,
+  "site": "https://example.com"
+}

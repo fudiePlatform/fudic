@@ -169,7 +169,7 @@ export function edgePlugin(
         withLoad: true, // the edge resolves data in process
         ...(extras.bench === true ? { bench: true } : {}),
         runtime: runtimeFor(pattern),
-        ...alternatesOf(rb, extras.locale?.locales, base, extras.locale?.site),
+        ...alternatesOf(rb, extras.locale?.locales, base, extras.locale?.site, extras.locale?.prefixFirst),
       });
     },
     async transform(_code, id) {

@@ -143,6 +143,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0725({ file: F, problem: 'folder', field: 'server', reason: 'it is absolute' }), 'fudic.json "server" must be a folder inside the project, like "src/server": it is absolute'],
   [c.FUD0725({ file: F, problem: 'guide', reason: '"sheet" or "pieces" is missing' }), 'fudic.json "guide" must be { "sheet": "guide.css" } (a whole guide) or { "pieces": "src/guide" } (files that replace the guide\'s), with an optional "icon" and paths inside the project: "sheet" or "pieces" is missing'],
   [c.FUD0725({ file: F, problem: 'early-hints' }),'fudic.json "earlyHints" must be true or false'],
+  [c.FUD0725({ file: F, problem: 'prefix-first-locale' }),'fudic.json "prefixFirstLocale" must be true or false'],
   [c.FUD0725({ file: F, problem: 'css' }), 'fudic.json "css" must be "inline" (the CSS inside the page) or "link" (a file per sheet)'],
   [c.FUD0725({ file: F, problem: 'deploy', reason: 'it is not an object' }), 'fudic.json "deploy" must be { "target": "<target>", "group"?: "name", "<target>"?: { … } }: it is not an object'],
   [c.FUD0740({ file: F, name: 'theme', entry: 'x.css', problem: 'missing' }), '"x.css" does not exist.'],

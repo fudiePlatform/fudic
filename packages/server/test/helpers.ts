@@ -57,6 +57,7 @@ export interface RouteSpec {
 export interface AppSpec {
   readonly base?: string;
   readonly locales?: readonly string[];
+  readonly prefixFirstLocale?: boolean;
   /** The page's CSP; with the `Referrer-Policy` of the template, the page headers. */
   readonly csp?: string;
   /** All the headers, instead of `csp`. */
@@ -81,6 +82,7 @@ export function testApp(spec: AppSpec = {}): ServerApp {
   return {
     base: spec.base ?? '/',
     locales: spec.locales ?? [],
+    ...(spec.prefixFirstLocale === true ? { prefixFirstLocale: true } : {}),
     headers: spec.headers ?? {
       page: { ...(spec.csp !== undefined ? { 'Content-Security-Policy': spec.csp } : {}), 'Referrer-Policy': 'strict-origin-when-cross-origin' },
       sw: {},

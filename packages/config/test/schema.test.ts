@@ -16,7 +16,7 @@ describe('the schema of fudic.json', () => {
     expect(Object.keys(props).sort()).toEqual(
       [
         'api', 'baseline', 'browser', 'css', 'deploy', 'diagnostics', 'earlyHints', 'globalStyles', 'guide', 'i18nMeta', 'id',
-        'kind', 'locales', 'pipes', 'prefix', 'serve', 'server', 'site', 'sourceLocale', 'styles',
+        'kind', 'locales', 'pipes', 'prefix', 'prefixFirstLocale', 'serve', 'server', 'site', 'sourceLocale', 'styles',
       ].sort(),
     );
     expect(schema.additionalProperties).toBe(false);

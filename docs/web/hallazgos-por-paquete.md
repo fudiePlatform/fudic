@@ -20,13 +20,13 @@ aparece.
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
 | @fudic/compiler | 39 | 38 |  | 1 |
-| @fudic/i18n | 2 | 2 |  | 0 |
+| @fudic/i18n | 3 | 3 |  | 0 |
 | @fudic/language-core: proyección y tipos | 5 | 5 |  | 0 |
 | @fudic/typecheck | 6 | 6 |  | 0 |
 | @fudic/vite | 32 | 32 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 9 | 9 |  | 0 |
-| @fudic/server | 6 | 6 |  | 0 |
+| @fudic/server | 7 | 7 |  | 0 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
@@ -44,7 +44,7 @@ aparece.
 | @fudic/deploy | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **238** | **237** |  | **1** |
+| **Total** | **240** | **239** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -68,7 +68,8 @@ Tres cosas a tener en cuenta:
   y `cli`), 87 (`core` y `compiler`), 88 (`testing` y `cli`), 95 (`cli`, `config` y `vite`),
   96 (`config` y `vite`), 108 (`compiler` y `vite`), 99 (`language-server` y `compiler`), 120 (`mcp` y `testing`), 100 (`config` y `vite`), CLI-3
   (`cli` y `config`), CLI-26 (`cli` y `forms`), CLI-30 (`cli` y `vite`), 163 (`compiler`, `config`
-  y `cli`), 164 (`compiler`, `config` e `i18n`) , 165 (`compiler` y `language-core`), 166 (`compiler` y `language-server`) y 169 (`testing` y `vite`).
+  y `cli`), 164 (`compiler`, `config` e `i18n`) , 165 (`compiler` y `language-core`), 166 (`compiler` y `language-server`), 169 (`testing` y `vite`), 170 (`server`, `config`, `i18n`,
+  `compiler`, `vite`, `testing` y `cli`) y 171 (`i18n`, `vite` y `server`).
 - **Decisiones pendientes de Pedro.** Hay que tomarlas antes de empezar el paquete (ver más abajo).
 - **Orden.** Primero un paquete pequeño, para fijar el ritmo (`api` o `transport`). Después `vite`,
   que es lo que más se nota en los tutoriales.
@@ -142,12 +143,13 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 166 | `@t("…")` en cualquier sitio de la vista, no solo en una prop (→ `language-server`: el autocompletado tras `@`) |
 | ✅ 167 | `@t("Pintar valores con @(…)")` en un `@render` es `FUD0895`: un paréntesis dentro de la llamada la cortaba |
 
-### @fudic/i18n (2)
+### @fudic/i18n (3)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 157 | Un enlace a otra app del mismo dominio pierde el idioma (→ `config`: la lectura del workspace; → `vite`: los `base` del grupo) |
 | ✅ 164 | `$href` pone el idioma en una URL absoluta del `site` (desde `compiler`) |
+| ✅ 171 | La portada de un idioma se enlaza con barra final (`/en/`) y Cloudflare responde `307` (→ `vite`: los `hreflang` y la redirección de `/`; → `server`: el `302` de `/`) |
 
 ### @fudic/language-core: proyección y tipos (5)
 
@@ -227,7 +229,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 163 | Las `meta` que el proyecto traduce, leídas de `fudic.json` y en su schema (desde `compiler`) |
 | ✅ 164 | Las `meta` cuya URL lleva el idioma, leídas de `fudic.json` y en su schema (desde `compiler`) |
 
-### @fudic/server (6)
+### @fudic/server (7)
 
 | Nº | Hallazgo |
 |---|---|
@@ -237,6 +239,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 107 | Ninguna respuesta da un `304`: sin `ETag`, y con el nonce de por medio (SDD-91: hashes en las páginas estáticas) |
 | ✅ 123 | Si el navegador se va a mitad de una página en streaming, escribe en un stream cerrado |
 | ✅ 143 | `fudic preview --https` manda HSTS desde `localhost` y Chrome lo guarda para `fudic dev` |
+| ✅ 170 | El primer idioma también lleva prefijo y `/` es una página en blanco que redirige: ahora va en la raíz, y `prefixFirstLocale` vuelve a lo de antes (→ `config`, `i18n`, `compiler`, `vite`, `testing`, `cli`) |
 
 ### @fudic/transport (5)
 

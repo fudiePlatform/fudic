@@ -92,10 +92,14 @@ describe('patterns and prefixes', () => {
     expect(prefixPattern('/about', 'es', ['es'])).toBe('/about');
   });
 
-  it('localizeRoutes: one route per locale, or the routes as they were', () => {
+  it('localizeRoutes: one route per locale, the first at the root, or the routes as they were', () => {
     const routes = [route('/about')];
     expect(localizeRoutes(routes, undefined)).toEqual(routes);
     expect(localizeRoutes(routes, ['es', 'en']).map((r) => [r.locale, r.route.pattern])).toEqual([
+      ['es', '/about'],
+      ['en', '/en/about'],
+    ]);
+    expect(localizeRoutes(routes, ['es', 'en'], true).map((r) => [r.locale, r.route.pattern])).toEqual([
       ['es', '/es/about'],
       ['en', '/en/about'],
     ]);
@@ -106,9 +110,10 @@ describe('patterns and prefixes', () => {
     expect(pageModuleOf(route('/en/about', 'about.fud', 'en'))).toBe('C:/app/src/routes/about.fud?locale=en');
   });
 
-  it('localeOfPath: the prefix with two or more, the only one with one, none without', () => {
+  it('localeOfPath: the prefix, else the root one; the only one with one, none without', () => {
     expect(localeOfPath('/en/about', ['es', 'en'])).toBe('en');
-    expect(localeOfPath('/about', ['es', 'en'])).toBeUndefined();
+    expect(localeOfPath('/about', ['es', 'en'])).toBe('es');
+    expect(localeOfPath('/about', ['es', 'en'], true)).toBeUndefined();
     expect(localeOfPath('/about', ['es'])).toBe('es');
     expect(localeOfPath('/about', undefined)).toBeUndefined();
   });
@@ -138,14 +143,18 @@ describe('_error.fud and the alternates', () => {
     expect(errorPageFor([], 'en')).toBeUndefined();
   });
 
-  it('errorLocaleOf: the URL’s prefix, else the page it comes from', () => {
-    expect(errorLocaleOf('/en/_fudic/error/404', '/es/about', ['es', 'en'])).toBe('en');
+  it('errorLocaleOf: the URL’s prefix, else the page it comes from, else the root one', () => {
+    expect(errorLocaleOf('/en/_fudic/error/404', '/about', ['es', 'en'])).toBe('en');
     expect(errorLocaleOf('/_fudic/error/404', '/en/about', ['es', 'en'])).toBe('en');
-    expect(errorLocaleOf('/_fudic/error/404', undefined, ['es', 'en'])).toBeUndefined();
+    expect(errorLocaleOf('/_fudic/error/404', undefined, ['es', 'en'])).toBe('es');
+    expect(errorLocaleOf('/_fudic/error/404', undefined, ['es', 'en'], true)).toBeUndefined();
   });
 
-  it('alternatesOf: a route of two or more locales, never _error.fud', () => {
+  it('alternatesOf: a route of two or more locales, never _error.fud; the root one named', () => {
     expect(alternatesOf(route('/en/about', 'about.fud', 'en'), ['es', 'en'], '/')).toEqual({
+      alternates: { locale: 'en', locales: ['es', 'en'], base: '/', root: 'es' },
+    });
+    expect(alternatesOf(route('/en/about', 'about.fud', 'en'), ['es', 'en'], '/', undefined, true)).toEqual({
       alternates: { locale: 'en', locales: ['es', 'en'], base: '/' },
     });
     expect(alternatesOf(route('/about'), ['es', 'en'], '/')).toEqual({});
@@ -153,7 +162,7 @@ describe('_error.fud and the alternates', () => {
     expect(alternatesOf(route('/about', 'about.fud', 'es'), ['es'], '/')).toEqual({});
     expect(alternatesOf(pages[1]!, ['es', 'en'], '/')).toEqual({});
     expect(alternatesOf(route('/en/about', 'about.fud', 'en'), ['es', 'en'], '/', 'https://example.com')).toEqual({
-      alternates: { locale: 'en', locales: ['es', 'en'], base: '/', site: 'https://example.com' },
+      alternates: { locale: 'en', locales: ['es', 'en'], base: '/', site: 'https://example.com', root: 'es' },
     });
   });
 });
@@ -189,23 +198,24 @@ describe('a URL without a locale prefix (§4.5)', () => {
   const pages = new Set(['/es/blog/hola', '/es/about', '/es/x.y']);
   const isPage = (path: string): boolean => pages.has(path);
 
-  it('/ and every page asked without its prefix go to the same page in the language that fits', () => {
-    expect(localeRedirect('/', 'en', locales, isPage)).toBe('en/');
-    expect(localeRedirect('/', undefined, locales, isPage)).toBe('es/');
-    expect(localeRedirect('/blog/hola', 'en-GB', locales, isPage)).toBe('en/blog/hola');
+  it('with prefixFirst, / and every page asked without its prefix go to the same page in the language that fits', () => {
+    expect(localeRedirect('/', 'en', locales, isPage, true)).toBe('en');
+    expect(localeRedirect('/', undefined, locales, isPage, true)).toBe('es');
+    expect(localeRedirect('/blog/hola', 'en-GB', locales, isPage, true)).toBe('en/blog/hola');
   });
 
   it('a prefixed URL, a file, the framework’s own and a URL that is no page are left alone', () => {
-    expect(localeRedirect('/en/blog/hola', 'es', locales, isPage)).toBe(false);
-    expect(localeRedirect('/x.y', 'es', locales, isPage)).toBe(false);
-    expect(localeRedirect('/_fudic/data/blog/hola', 'es', locales, () => true)).toBe(false);
-    expect(localeRedirect('/@vite/client', 'es', locales, () => true)).toBe(false);
-    expect(localeRedirect('/nada', 'es', locales, isPage)).toBe(false);
+    expect(localeRedirect('/en/blog/hola', 'es', locales, isPage, true)).toBe(false);
+    expect(localeRedirect('/x.y', 'es', locales, isPage, true)).toBe(false);
+    expect(localeRedirect('/_fudic/data/blog/hola', 'es', locales, () => true, true)).toBe(false);
+    expect(localeRedirect('/@vite/client', 'es', locales, () => true, true)).toBe(false);
+    expect(localeRedirect('/nada', 'es', locales, isPage, true)).toBe(false);
   });
 
-  it('with fewer than two locales there is no prefix to send anyone to', () => {
-    expect(localeRedirect('/', 'en', ['es'], isPage)).toBe(false);
-    expect(localeRedirect('/', 'en', undefined, isPage)).toBe(false);
+  it('with the first locale at the root, or fewer than two locales, nobody is sent anywhere', () => {
+    expect(localeRedirect('/', 'en', locales, isPage)).toBe(false);
+    expect(localeRedirect('/', 'en', ['es'], isPage, true)).toBe(false);
+    expect(localeRedirect('/', 'en', undefined, isPage, true)).toBe(false);
   });
 
   it('unprefixedPages: one per path, with the locales it exists in, never _fudic', () => {
@@ -224,7 +234,9 @@ describe('a URL without a locale prefix (§4.5)', () => {
     expect(html).toContain('<link rel="alternate" hreflang="en" href="https://example.com/app/en/blog/b">');
     expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://example.com/app/blog/b">');
     const root = redirectHtml({ fileName: 'index.html', rest: '', locales: ['en'] }, '/', undefined);
-    expect(root).toContain('url=/en/"');
+    // A language's home without a trailing slash: the URL its page is served at (finding 171).
+    expect(root).toContain('url=/en"');
+    expect(root).toContain('<link rel="alternate" hreflang="en" href="/en">');
     expect(root).toContain('<link rel="alternate" hreflang="x-default" href="/">');
   });
 });

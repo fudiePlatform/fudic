@@ -46,6 +46,13 @@ export default defineConfig({
         root: 'test/locales-app',
         test: { name: 'locales-app', include: ['*.test.ts'] },
       },
+      // Two locales and `prefixFirstLocale`: the first carries its prefix too, and a page asked
+      // without one redirects.
+      {
+        plugins: [fudicTest()],
+        root: 'test/locales-first-app',
+        test: { name: 'locales-first-app', include: ['*.test.ts'] },
+      },
       // Two locales and a base its `vite.config.ts` names: where a link takes its language.
       {
         plugins: [fudicTest()],

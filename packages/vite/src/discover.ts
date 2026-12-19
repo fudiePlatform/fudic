@@ -79,6 +79,8 @@ export function discoverRoutes(
   apiOf?: (absPath: string) => PageApiOf,
   /** How the dependency chain is read, for the error page a library offers (SDD-87 §3.10). */
   packages: PackageFs = nodePackageFs(),
+  /** Whether the first locale carries its prefix too (`prefixFirstLocale`). */
+  prefixFirst = false,
 ): DiscoverResult {
   const analyze = (absPath: string): PageAnalysis =>
     analyzePage(readFileSync(absPath, 'utf8'), apiOf?.(absPath));
@@ -175,10 +177,10 @@ export function discoverRoutes(
 
   // One route per locale, AFTER everything above has spoken about the files: a diagnostic is
   // about a `.fud`, and the `.fud` is one whatever the number of languages it is built in.
-  // `_error.fud` too: a page that fails in `/en/…` is told so in `en` (§4.5).
-  const errorPages = errorPage === undefined ? [] : localizeRoutes([errorPage], locales);
+  // `_error.fud` too: a page that fails in `/es/…` is told so in `es` (§4.5).
+  const errorPages = errorPage === undefined ? [] : localizeRoutes([errorPage], locales, prefixFirst);
   return {
-    routes: localizeRoutes(builds, locales),
+    routes: localizeRoutes(builds, locales, prefixFirst),
     diagnostics: diags,
     parse,
     errorPages,

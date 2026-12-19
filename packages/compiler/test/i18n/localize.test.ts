@@ -348,12 +348,29 @@ describe('the document (§4.7, §4.8)', () => {
 
   it('criterion 29: a static href gets the prefix', () => {
     expect(view('<a href="/about">x</a><area href=\'/\'><form action="/send"></form>', {})).toBe(
-      '<a href="/en/about">x</a><area href=\'/en/\'><form action="/en/send"></form>',
+      '<a href="/en/about">x</a><area href=\'/en\'><form action="/en/send"></form>',
+    );
+  });
+
+  it('a link to the root language, es, is its URL without a prefix (finding 170)', () => {
+    expect(view('<a href="/es/about">a</a><a href="/es">b</a>', {})).toBe('<a href="/about">a</a><a href="/">b</a>');
+  });
+
+  it('on a page of the root language a static href keeps its path', () => {
+    expect(view('<a href="/about">x</a><a href="/en/about">y</a>', {}, '', i18nOf({}, 'es'))).toBe('<a href="/about">x</a><a href="/en/about">y</a>');
+  });
+
+  it('with prefixFirst the root language has its prefix, and a dynamic href says so to $href', () => {
+    const first: LocaleCompile = { ...i18nOf({}, 'es'), prefixFirst: true };
+    expect(view('<a href="/about">x</a>', {}, '', first)).toBe('<a href="/es/about">x</a>');
+    expect(whole(component('<a href=@u>x</a>'), {}, first)).toContain('@($href((u),`es`,[`es`,`en`],[`/`],undefined,true))');
+    expect(whole(component('<a href=@u>x</a>'), {}, { ...first, site: 'https://example.com' })).toContain(
+      '@($href((u),`es`,[`es`,`en`],[`/`],`https://example.com`,true))',
     );
   });
 
   it('criterion 29: the exceptions stay as they are', () => {
-    const body = '<a href="/es/about">a</a><a href="/doc.pdf">b</a><a href="/_fudic/x">c</a><a href="//cdn/x">d</a><a href="about">e</a><a href>f</a><a>g</a><div href="/x"></div><link href="/x">';
+    const body = '<a href="/en/about">a</a><a href="/doc.pdf">b</a><a href="/_fudic/x">c</a><a href="//cdn/x">d</a><a href="about">e</a><a href>f</a><a>g</a><div href="/x"></div><link href="/x">';
     expect(view(body, {})).toBe(body);
   });
 

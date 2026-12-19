@@ -121,9 +121,7 @@ chain
 
   it('add i18n --locales writes the app\'s languages to fudic.json; again, only updates them', async () => {
     const fs = await shop();
-    // A test of a page already in a locale, and one whose URL is no literal: neither is touched.
-    const other = "import { visit } from '@fudic/testing';\nawait visit('/es/about?tab=1');\nawait visit(`/${'x'}`);\n";
-    fs.write(`${SHOP}/apps/web/src/routes/other.test.ts`, other);
+    const test = fs.at('shop/apps/web/src/routes/index.test.ts');
     const first = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
     expect(first.out).toBe(`
 Added @fudic/i18n 0.0.1 to web
@@ -132,13 +130,9 @@ Added @fudic/i18n 0.0.1 to web
   site https://example.com in fudic.json: change it to your domain before you deploy
   i18nMeta in fudic.json: the Open Graph and Twitter <meta> translated, og:url with the language
   src/layouts/_layout.fud: no lang on <html>, fudic writes the locale of each page
-  src/routes/index.test.ts: its visits go to /es/, the first locale
 `);
-    // From one language to two, the page the test visits gained its prefix (finding 88).
-    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("visit('/es/')");
-    // And its name says the URL it visits (CLI-48).
-    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("test('answers /es/'");
-    expect(fs.at('shop/apps/web/src/routes/other.test.ts')).toBe(other);
+    // The first language stays at the root: the page the test visits is where it was (finding 170).
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toBe(test);
     expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'], site: 'https://example.com', i18nMeta: SHARED_LINK_META });
     // The page's locale is the `lang` of its <html>: the layout no longer says "en" (CLI-29).
     expect(fs.at('shop/apps/web/src/layouts/_layout.fud')).toContain('<html>\n');
@@ -149,6 +143,21 @@ Added @fudic/i18n 0.0.1 to web
     expect(second.out).toBe('\nUpdated web\n  locales fr in fudic.json: fudic translate writes their catalogs\n');
     expect(second.commands).toEqual([]);
     expect(json(fs, 'shop/apps/web/fudic.json')['locales']).toEqual(['fr']);
+  });
+
+  it('add i18n with prefixFirstLocale moves the visits of the tests to the first locale (finding 88)', async () => {
+    const fs = await shop();
+    const config = `${SHOP}/apps/web/fudic.json`;
+    fs.write(config, '{\n  "id": "web",\n  "kind": "app",\n  "prefixFirstLocale": true\n}\n');
+    // A test of a page already in a locale, and one whose URL is no literal: neither is touched.
+    const other = "import { visit } from '@fudic/testing';\nawait visit('/es/about?tab=1');\nawait visit(`/${'x'}`);\n";
+    fs.write(`${SHOP}/apps/web/src/routes/other.test.ts`, other);
+    const out = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
+    expect(out.out).toContain('  src/routes/index.test.ts: its visits go to /es/, the first locale\n');
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("visit('/es/')");
+    // And its name says the URL it visits (CLI-48).
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("test('answers /es/'");
+    expect(fs.at('shop/apps/web/src/routes/other.test.ts')).toBe(other);
   });
 
   it('add i18n keeps a site it has, takes --site, and leaves on one line what was on one line (CLI-30)', async () => {
