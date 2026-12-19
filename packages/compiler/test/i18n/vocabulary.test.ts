@@ -12,6 +12,7 @@ import {
   staticAttr,
   translatableAttr,
   translateNo,
+  translateYes,
 } from '../../src/i18n/vocabulary.js';
 
 /** The first element of `html`. */
@@ -159,6 +160,16 @@ describe('staticAttr and translateNo', () => {
     expect(translateNo(el('<code translate="NO"></code>'))).toBe(true);
     expect(translateNo(el('<code translate="yes"></code>'))).toBe(false);
     expect(translateNo(el('<code></code>'))).toBe(false);
+  });
+
+  it('translate="yes", in any case, and the empty value HTML reads as yes', () => {
+    expect(translateYes(el('<span translate="yes"></span>'))).toBe(true);
+    expect(translateYes(el('<span translate="YES"></span>'))).toBe(true);
+    expect(translateYes(el('<span translate=""></span>'))).toBe(true);
+    expect(translateYes(el('<span translate></span>'))).toBe(true);
+    expect(translateYes(el('<span translate="no"></span>'))).toBe(false);
+    expect(translateYes(el('<span translate=@mode></span>'))).toBe(false);
+    expect(translateYes(el('<span></span>'))).toBe(false);
   });
 });
 

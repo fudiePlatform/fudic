@@ -75,6 +75,16 @@ export function translateNo(el: ElementNode): boolean {
   return staticAttr(el, 'translate') === 'no';
 }
 
+/**
+ * `translate="yes"` (or the empty value, which HTML reads as yes): the element is translated again
+ * inside a `translate="no"`, as HTML's translation mode is inherited and each element may set it.
+ */
+export function translateYes(el: ElementNode): boolean {
+  const attr = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'translate');
+  if (attr === undefined) return false;
+  return attr.value.length === 0 || staticAttr(el, 'translate') === 'yes';
+}
+
 /** The `<meta>` whose `content` is text for a person by HTML's own list (§4.1). */
 const HTML_META: readonly string[] = ['description'];
 

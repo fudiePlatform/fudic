@@ -65,6 +65,50 @@ describe('the phrases map', () => {
   });
 });
 
+describe('translate="yes" inside translate="no"', () => {
+  const sources = (source: string): string[] => collect(source).messages.map((m) => m.source);
+
+  it('the element is translated again, and what is around it is not', () => {
+    const source = component(
+      '<pre translate="no"><code>const n = 1;</code> <span class="note" translate="yes">Simplificado, como dice la guía</span></pre>',
+    );
+    expect(sources(source)).toEqual(['Simplificado, como dice la guía']);
+  });
+
+  it('its attributes too, while those of what is off stay as written', () => {
+    const source = component(
+      '<div translate="no" title="Fijo"><button translate="yes" aria-label="Cerrar">Salir</button><img alt="Logo"></div>',
+    );
+    expect(sources(source)).toEqual(['Cerrar', 'Salir']);
+  });
+
+  it('a translate="no" inside it turns translation off again', () => {
+    const source = component(
+      '<div translate="no"><p translate="yes">Hola <b translate="no">Fudic</b></p></div>',
+    );
+    expect(sources(source)).toEqual(['Hola']);
+  });
+
+  it('a block inside the off part, and inside its constructs, is looked into', () => {
+    const source = component(
+      '<section translate="no"><p>Fijo <i translate="yes">uno</i></p>@if (a) { <div><p translate="yes">dos</p></div> }</section>',
+    );
+    expect(sources(source)).toEqual(['uno', 'dos']);
+  });
+
+  it('the body and the catch of an @await are looked into, off or on', () => {
+    const source = component(
+      '<div translate="no">@await data.users { <p translate="yes">Listo</p> } @catch (e) { <p translate="yes">Falló</p> }</div>@await data.users { <p>Hecho</p> }',
+    );
+    expect(sources(source)).toEqual(['Listo', 'Falló', 'Hecho']);
+  });
+
+  it('the spaces of a translated element inside a <pre> are its text', () => {
+    const source = component('<pre translate="no"><span translate="yes">a  b</span></pre>');
+    expect(sources(source)).toEqual(['a  b']);
+  });
+});
+
 describe('the attributes map', () => {
   it('a translatable attribute finds its message and its holes', () => {
     const { attributes } = collect(component('<img alt="Foto de @name" class="x">'));

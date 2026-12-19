@@ -26,6 +26,7 @@ import {
   normalizeSpace,
   translatableAttr,
   translateNo,
+  translateYes,
 } from './vocabulary.js';
 
 /** One translatable message found in a `.fud` or a `.ts` source. */
@@ -147,6 +148,11 @@ class Collector {
   readonly #conflicts: Diagnostic[] = [];
   /** How many `<pre>` the walk is inside: there, the spaces of a phrase are its text. */
   #pre = 0;
+  /**
+   * HTML's translation mode where the walk is: `translate="no"` turns it off for an element and
+   * what it holds, and a `translate="yes"` inside turns it on again.
+   */
+  #translating = true;
 
   constructor(src: CallSource, view?: MessageSource) {
     this.#src = src;
@@ -211,15 +217,20 @@ class Collector {
     // hold nothing to translate.
     const n = node as unknown as Record<string, unknown>;
     switch (node.type) {
-      case 'element':
-        if (translateNo(node) || node.kind === 'raw') return;
-        this.#attributesOf(node);
+      case 'element': {
+        if (node.kind === 'raw') return;
+        const outer = this.#translating;
+        if (translateNo(node)) this.#translating = false;
+        else if (translateYes(node)) this.#translating = true;
+        if (this.#translating) this.#attributesOf(node);
         if (node.name.toLowerCase() === 'pre') {
           this.#pre += 1;
           this.#list(node.children);
           this.#pre -= 1;
         } else this.#list(node.children);
+        this.#translating = outer;
         return;
+      }
       case 'if':
         for (const branch of n['branches'] as readonly { readonly body: readonly HtmlContent[] }[]) this.#list(branch.body);
         if (n['elseBody'] !== undefined) this.#list(n['elseBody'] as readonly HtmlContent[]);
@@ -253,6 +264,11 @@ class Collector {
   /** A run of inline content: one phrase, a list of elements, or nothing to say. */
   #run(items: readonly HtmlContent[]): void {
     if (items.length === 0) return;
+    // Inside a `translate="no"` nothing is said, but an element of the run may turn it on again.
+    if (!this.#translating) {
+      for (const item of items) if (item.type === 'element') this.#node(item);
+      return;
+    }
     // What every run owes regardless of being a phrase: the attributes of its elements and
     // the literals of what it paints.
     for (const item of items) this.#inside(item);

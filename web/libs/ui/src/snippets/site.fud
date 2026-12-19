@@ -14,9 +14,10 @@
         <li><a href="https://github.com/fudiePlatform/fudic" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </nav>
-    @* Each language's name in its own language, untranslated. *@
+    @* Each language named in the language of the page: English and Spanish on an English page,
+       inglés and español on a Spanish one. *@
     <nav class="lang" aria-label="Idioma">
-      <ui-lang><a href="/en" hreflang="en" lang="en" translate="no">English</a> <a href="/es" hreflang="es" lang="es" translate="no">Español</a></ui-lang>
+      <ui-lang><a href="/en" hreflang="en">Inglés</a> <a href="/es" hreflang="es">Español</a></ui-lang>
     </nav>
     <ui-theme></ui-theme>
   </header>

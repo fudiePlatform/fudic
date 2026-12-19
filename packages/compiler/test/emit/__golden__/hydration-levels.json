@@ -1633,6 +1633,36 @@
       "l-precio"
     ]
   },
+  "packages/testing/test/locales-base-app/src/layouts/_layout.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
+  "packages/testing/test/locales-base-app/src/routes/inicio.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
+  "packages/testing/test/locales-first-app/src/layouts/_layout.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
+  "packages/testing/test/locales-first-app/src/routes/contador.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
+  "packages/testing/test/locales-first-app/src/routes/index.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
   "packages/testing/test/render-project/src/components/x-broken.fud": {
     "kind": "component",
     "tag": "x-broken",
