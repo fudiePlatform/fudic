@@ -174,77 +174,83 @@
       "where": "src/routes/docs/i18n.fud",
       "at": 28
     },
+    "784c6134": {
+      "source": "Como en HTML, <0>translate=\"no\"</0> vale para el elemento y todo lo que lleva dentro, y un elemento con <1>translate=\"yes\"</1> dentro de él vuelve a traducirse: un bloque de código que no se traduce puede llevar una nota que sí.",
+      "translation": "As in HTML, <0>translate=\"no\"</0> applies to the element and everything inside it, and an element with <1>translate=\"yes\"</1> inside it is translated again: a code block that is not translated can carry a note that is.",
+      "where": "src/routes/docs/i18n.fud",
+      "at": 29
+    },
     "98ae4c94": {
       "source": "Tampoco se traducen el CSS, los <0><script></0>, <1>@raw</1>, los comentarios, el valor de una prop ni el argumento de un <2>@render</2>. Un string que se pasa a un componente o a un snippet puede ser un texto o un valor que se compara en un <3>@if</3>. Si es un texto, se marca con <4>@t(\"…\")</4>, que no hace falta importar. Lo explica <5>Textos en el código</5>.",
       "translation": "CSS, <0><script></0>, <1>@raw</1>, comments, a prop's value and the argument of a <2>@render</2> are not translated either. A string passed to a component or a snippet can be text or a value compared in an <3>@if</3>. If it is text, mark it with <4>@t(\"…\")</4>, which needs no import. <5>Text in code</5> explains it.",
       "where": "src/routes/docs/i18n.fud",
-      "at": 29
+      "at": 30
     },
     "c6f146c2": {
       "source": "Un mensaje no es cada trozo de texto, sino la frase entera, con lo que lleva dentro:",
       "translation": "A message is not each piece of text but the whole sentence, with everything inside it:",
       "where": "src/routes/docs/i18n.fud",
-      "at": 30
+      "at": 31
     },
     "73fd000d": {
       "source": "Es un solo mensaje:",
       "translation": "It is a single message:",
       "where": "src/routes/docs/i18n.fud",
-      "at": 31
+      "at": 32
     },
     "de587f94": {
       "source": "<0>Cada expresión es un hueco</0> con nombre: <1>@user.name</1> es <2>'{'name'}'</2>.",
       "translation": "<0>Each expression is a named hole</0>: <1>@user.name</1> is <2>'{'name'}'</2>.",
       "where": "src/routes/docs/i18n.fud",
-      "at": 32
+      "at": 33
     },
     "847e27c3": {
       "source": "<0>Cada elemento de la frase es una etiqueta numerada</0>: <1><b></1> es <2>'<'0>…'<'/0></2>. Sus atributos no viajan: quien traduce mueve la etiqueta, no la reescribe.",
       "translation": "<0>Each element of the sentence is a numbered tag</0>: <1><b></1> is <2>'<'0>…'<'/0></2>. Its attributes do not travel: the translator moves the tag, not rewrites it.",
       "where": "src/routes/docs/i18n.fud",
-      "at": 33
+      "at": 34
     },
     "96c88359": {
       "source": "<0>El orden lo decide la traducción.</0> <1>'{'count'}' mensajes para '<'0>'{'name'}<'/0></1> es igual de válida, y la página se compila en ese orden.",
       "translation": "<0>The translation decides the order.</0> <1>'{'count'}' messages for '<'0>'{'name'}<'/0></1> is just as valid, and the page is compiled in that order.",
       "where": "src/routes/docs/i18n.fud",
-      "at": 34
+      "at": 35
     },
     "41cac409": {
       "source": "Traducir trozo a trozo obliga a que todos los idiomas pongan las palabras en el mismo orden, y no lo hacen. Una frase termina donde empieza un elemento de bloque, un componente o un <0>@if</0>. Los elementos de texto, como <1><a></1>, <2><em></2> o <3><code></3>, quedan dentro de la frase.",
       "translation": "Translating piece by piece forces every language to put the words in the same order, and they do not. A sentence ends where a block element, a component or an <0>@if</0> begins. Text-level elements, such as <1><a></1>, <2><em></2> or <3><code></3>, stay inside the sentence.",
       "where": "src/routes/docs/i18n.fud",
-      "at": 35
+      "at": 36
     },
     "d049da94": {
       "source": "<0><1>translate</1></0>: qué no se traduce.",
       "translation": "<0><1>translate</1></0>: what is not translated.",
       "where": "src/routes/docs/i18n.fud",
-      "at": 36
+      "at": 37
     },
     "890f2cc5": {
       "source": "<0><1>lang</1></0>: el idioma de un documento o de un trozo.",
       "translation": "<0><1>lang</1></0>: the language of a document or of a piece of it.",
       "where": "src/routes/docs/i18n.fud",
-      "at": 37
+      "at": 38
     },
     "43cd7894": {
       "source": "<0><1>Intl</1></0>: lo que el estándar de JavaScript sabe de cada idioma, y en lo que se apoyan los pipes.",
       "translation": "<0><1>Intl</1></0>: what the JavaScript standard knows about each language, and what pipes build on.",
       "where": "src/routes/docs/i18n.fud",
-      "at": 38
+      "at": 39
     },
     "5277df3f": {
       "source": "Las cabeceras del Service Worker",
       "translation": "The Service Worker's headers",
       "where": "src/routes/docs/i18n.fud",
-      "at": 39
+      "at": 40
     },
     "e36b6e16": {
       "source": "Textos en el código",
       "translation": "Text in code",
       "where": "src/routes/docs/i18n.fud",
-      "at": 40
+      "at": 41
     }
   }
 }

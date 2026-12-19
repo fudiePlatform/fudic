@@ -37,7 +37,7 @@
           <rect class="fa" x="92" y="48" width="56" height="8" rx="4"></rect>
           <text class="mono cc tiny" x="24" y="74">JS</text>
           <rect class="ok" x="148" y="68" width="12" height="8" rx="4"></rect>
-          <text class="mono cs tiny" x="166" y="75">2,57 KiB</text>
+          <text class="mono cs tiny" x="166" y="75">2,36 KiB</text>
           <line class="crl" x1="24" y1="86" x2="216" y2="86"></line>
           <text class="mono cm tiny" x="24" y="104">al interactuar</text>
           <rect class="fcr" x="160" y="98" width="56" height="8" rx="4"></rect>

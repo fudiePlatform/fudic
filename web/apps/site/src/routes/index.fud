@@ -25,7 +25,7 @@
 
 <ul class="proofs figures" aria-label="Fudic, en cifras">
   <li><a href="#performance"><strong>100 · 100 · 100 · 100</strong><span>Lighthouse, en móvil y escritorio</span>@render homeArt("lighthouse")</a></li>
-  <li><a href="#standard"><strong>2,57 KiB</strong><span>de JavaScript en la ruta crítica</span>@render homeArt("critical-js")</a></li>
+  <li><a href="#standard"><strong>2,36 KiB</strong><span>de JavaScript en la ruta crítica</span>@render homeArt("critical-js")</a></li>
   <li><a href="#standard"><strong>0 JS</strong><span>en una página sin estado</span>@render homeArt("zero-js")</a></li>
   <li><a href="#security"><strong>155/100 · A+</strong><span>Mozilla Observatory, 12 de 12 pruebas obligatorias</span>@render homeArt("observatory")</a></li>
   <li><a href="#polyglot"><strong>Una vista, tu backend</strong><span>Hoy en TypeScript, con Node, Deno o Bun. En camino: C#, Java, Go, Rust y Python.</span>@render homeArt("polyglot")</a></li>

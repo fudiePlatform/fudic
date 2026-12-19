@@ -98,6 +98,8 @@
 
 <p>Aquí se traducen el <code>placeholder</code> y el <code>aria-label</code>. El nombre de la tienda no, porque está bajo <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/translate" target="_blank" rel="noopener"><code>translate="no"</code></a>, el atributo estándar que también respetan los traductores del navegador.</p>
 
+<p>Como en HTML, <code>translate="no"</code> vale para el elemento y todo lo que lleva dentro, y un elemento con <code>translate="yes"</code> dentro de él vuelve a traducirse: un bloque de código que no se traduce puede llevar una nota que sí.</p>
+
 <p>Tampoco se traducen el CSS, los <code>&lt;script&gt;</code>, <code>@@raw</code>, los comentarios, el valor de una prop ni el argumento de un <code>@@render</code>. Un string que se pasa a un componente o a un snippet puede ser un texto o un valor que se compara en un <code>@@if</code>. Si es un texto, se marca con <code>@@t("…")</code>, que no hace falta importar. Lo explica <a href="/docs/i18n/code">Textos en el código</a>.</p>
 
 <h2 id="sentence">La unidad es la frase</h2>
