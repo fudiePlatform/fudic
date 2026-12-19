@@ -85,6 +85,9 @@ declare function onConnect(fn: (host: HTMLElement) => $Cleanup): void;
 declare function onDisconnect(fn: (host: HTMLElement) => void): void;
 declare function onDispose(fn: (host: HTMLElement) => void): void;
 
+/** A text for a person, in the page's language: \`t("Hello {name}", { name })\`, a literal and its holes. No import in a \`.fud\`. */
+declare function t(message: string, args?: Readonly<Record<string, string | number | bigint>>): string;
+
 type $Scalar = string | number | boolean | bigint | null | undefined;
 
 type $GlobalAttrs = {

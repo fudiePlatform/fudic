@@ -36,14 +36,20 @@ describe('templateScope', () => {
       cached(component('  const { tone, size } = props<{ tone?: string; size?: number }>();')),
     );
 
-    expect([...scope.keys()]).toEqual(['tone', 'size']);
+    expect([...scope.keys()]).toEqual(['tone', 'size', 't']);
+  });
+
+  it('sees `t`, called without an import, unless the `@code` declares its own (finding 166)', () => {
+    expect(codeScope('  const x = 1;').get('t')).toBe('translate');
+    expect(codeScope('  const t = 1;').get('t')).toBe('value');
+    expect(templateScope(cached(page('  const x = 1;'))).get('t')).toBe('translate');
   });
 
   it('sees the functions of the linked `.fudapi` as functions, and the `@code` wins a name both declare', () => {
     // `@avatar.url(…)` and `@click=@login` are written in the view: the projection imports them.
     const scope = templateScope(cached(page('  const avatar = 1;')), undefined, ['avatar', 'exportar']);
 
-    expect([...scope]).toEqual([['avatar', 'value'], ['exportar', 'server'], ['data', 'value']]);
+    expect([...scope]).toEqual([['avatar', 'value'], ['exportar', 'server'], ['data', 'value'], ['t', 'translate']]);
   });
 
   it('reads the reactives and the handlers of the `@code`', () => {
@@ -122,7 +128,7 @@ describe('templateScope', () => {
     // mid-keystroke, which is exactly when the list is asked for.
     const scope = codeScope('    const = ;');
 
-    expect(scope.size).toBe(0);
+    expect([...scope.keys()]).toEqual(['t']);
   });
 });
 
@@ -196,19 +202,20 @@ describe('templateScope inside a loop', () => {
   it('adds nothing for the constructs that declare nothing', () => {
     // A `@while` holds a condition and a `@for (;;)` has no initializer at all: neither opens
     // a name, and a header the parser could not read (FUD0070) opens none either.
-    expect([...at('@while (rows.length) {\n  @|\n}').keys()]).toEqual(['rows', 'data']);
-    expect([...at('@for (;;) {\n  @|\n}').keys()]).toEqual(['rows', 'data']);
-    expect([...at('@foreach {\n  @|\n}').keys()]).toEqual(['rows', 'data']);
+    expect([...at('@while (rows.length) {\n  @|\n}').keys()]).toEqual(['rows', 'data', 't']);
+    expect([...at('@for (;;) {\n  @|\n}').keys()]).toEqual(['rows', 'data', 't']);
+    expect([...at('@foreach {\n  @|\n}').keys()]).toEqual(['rows', 'data', 't']);
   });
 
   it('adds nothing for a header that declares no name of its own', () => {
     // `for (x of xs)` assigns to something that already exists, and `for (i = 0; …)` does the
     // same: the header's left-hand side is an expression, not a declaration, so there is no
     // new name in the body and offering one would be inventing it.
-    expect([...at('@foreach (rows of rows) {\n  @|\n}').keys()]).toEqual(['rows', 'data']);
+    expect([...at('@foreach (rows of rows) {\n  @|\n}').keys()]).toEqual(['rows', 'data', 't']);
     expect([...at('@for (rows = 0; rows < 3; rows++) {\n  @|\n}').keys()]).toEqual([
       'rows',
       'data',
+      't',
     ]);
   });
 
@@ -220,7 +227,7 @@ describe('templateScope inside a loop', () => {
     // module: Oxc is invoked once per file (the golden rule), so a fragment that does not
     // parse takes the statement list down with it. `data` survives because the projection
     // declares it and no `@code` had to be read for that.
-    expect([...at('@foreach (const of) {\n  @|\n}').keys()]).toEqual(['data']);
+    expect([...at('@foreach (const of) {\n  @|\n}').keys()]).toEqual(['data', 't']);
   });
 
   it('adds nothing when no offset is asked about', () => {
@@ -229,7 +236,7 @@ describe('templateScope inside a loop', () => {
       '<link rel="layout" href="./_layout.fud">\n@code {\n' +
       '  const rows = [[1, 2]];\n}\n\n<article>\n@foreach (const item of rows) {\n  <b>x</b>\n}\n</article>\n';
 
-    expect([...templateScope(cached(source)).keys()]).toEqual(['rows', 'data']);
+    expect([...templateScope(cached(source)).keys()]).toEqual(['rows', 'data', 't']);
   });
 
   it('offers the loop variable in the body of a layout, which is markup (SDD-48 §4.1)', () => {
@@ -237,7 +244,7 @@ describe('templateScope inside a loop', () => {
       '<!DOCTYPE html>\n<html>\n<head>@RenderHead()</head>\n<body>\n' +
       '@foreach (const item of []) {\n  <b>x</b>\n}\n@RenderBody()\n</body>\n</html>\n';
 
-    expect([...templateScope(cached(layout), layout.indexOf('<b>')).keys()]).toEqual(['item']);
+    expect([...templateScope(cached(layout), layout.indexOf('<b>')).keys()]).toEqual(['t', 'item']);
   });
 });
 
@@ -250,18 +257,18 @@ describe('templateScope — a layout reads its props everywhere (BUG-44 §3.2, S
     [...templateScope(cached(layout), layout.indexOf(marker) + offset).keys()];
 
   it('offers the props in `<html>` and in the head — and never `data`', () => {
-    expect(at('@culture', 1)).toEqual(['culture', 'seccion']);
-    expect(at('<title>')).toEqual(['culture', 'seccion']);
+    expect(at('@culture', 1)).toEqual(['culture', 'seccion', 't']);
+    expect(at('<title>')).toEqual(['culture', 'seccion', 't']);
   });
 
   it('offers them in the body too, its own attributes included', () => {
-    expect(at('data-x="', 8)).toEqual(['culture', 'seccion']);
-    expect(at('<main>')).toEqual(['culture', 'seccion']);
+    expect(at('data-x="', 8)).toEqual(['culture', 'seccion', 't']);
+    expect(at('<main>')).toEqual(['culture', 'seccion', 't']);
   });
 
   it('offers the props past the `</body>`, and when no offset is asked about', () => {
-    expect(at('</html>')).toEqual(['culture', 'seccion']);
-    expect([...templateScope(cached(layout)).keys()]).toEqual(['culture', 'seccion']);
+    expect(at('</html>')).toEqual(['culture', 'seccion', 't']);
+    expect([...templateScope(cached(layout)).keys()]).toEqual(['culture', 'seccion', 't']);
   });
 });
 
@@ -277,5 +284,11 @@ describe('scopeNames', () => {
 
   it('gives only what can be called after an event’s `=`', () => {
     expect(scopeNames(scope, true)).toEqual(['onClick']);
+  });
+
+  it('gives `t` with the values, and never after an event’s `=`: it writes a text', () => {
+    const withT = new Map([...scope, ['t', 'translate']] as const);
+    expect(scopeNames(withT, false)).toEqual(['counter', 'onClick', 't']);
+    expect(scopeNames(withT, true)).toEqual(['onClick']);
   });
 });

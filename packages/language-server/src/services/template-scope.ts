@@ -35,8 +35,11 @@ import type { CachedDocument } from '../document-cache.js';
  *
  * `server` is a function of the linked `.fudapi`: callable like any other, and — unlike one of
  * the `@code` — readable in the portable view, which writes its `.url(…)` (SDD-81 §3.4).
+ *
+ * `translate` is `t`: the view calls it anywhere for a text, so it is offered with the values,
+ * but it is never a listener, so it is not offered where only a function fits.
  */
-export type ScopeKind = 'function' | 'server' | 'value';
+export type ScopeKind = 'function' | 'server' | 'value' | 'translate';
 
 /** The names the template sees, each with its kind. */
 export type TemplateScope = ReadonlyMap<string, ScopeKind>;
@@ -64,8 +67,9 @@ export function templateScope(
   // A name the `@code` declares again is the `@code`'s, whatever it holds.
   for (const name of functions) if (!names.has(name)) names.set(name, 'server');
   if (!layout && cached.document.type !== 'component-document') names.set('data', 'value');
-  // `t`, which a `.fud` calls without importing it (`fudic-globals.d.ts`), unless the file's own.
-  if (!names.has(IMPLICIT_T)) names.set(IMPLICIT_T, 'function');
+  // `t`, which a `.fud` calls without importing it (`fudic-globals.d.ts`), unless the file's own:
+  // a layout too, as every file of the graph is compiled for its language (finding 166).
+  if (!names.has(IMPLICIT_T)) names.set(IMPLICIT_T, 'translate');
   if (offset !== undefined) addLoopBindings(cached, offset, names);
   return names;
 }
@@ -150,7 +154,7 @@ export function interpolates(cached: CachedDocument): boolean {
 export function scopeNames(scope: TemplateScope, callableOnly: boolean): readonly string[] {
   const names: string[] = [];
   for (const [name, kind] of scope) {
-    if (callableOnly && kind === 'value') continue;
+    if (callableOnly && (kind === 'value' || kind === 'translate')) continue;
     names.push(name);
   }
   return names;

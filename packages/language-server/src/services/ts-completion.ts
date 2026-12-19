@@ -685,7 +685,8 @@ function allowedItems(
     const kept = visible.filter(
       (item) =>
         (open ? inTemplateScope(item, scope, portable) : scope.has(item.label)) &&
-        (!callableOnly || (item.kind !== undefined && CALLABLE_KINDS.has(item.kind))),
+        // `t` is a function, but it writes a text: never a listener.
+        (!callableOnly || (item.kind !== undefined && CALLABLE_KINDS.has(item.kind) && scope.get(item.label) !== 'translate')),
     );
     const range = anchor(document, position, value);
     return {

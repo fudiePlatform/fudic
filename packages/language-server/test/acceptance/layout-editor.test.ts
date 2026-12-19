@@ -175,13 +175,13 @@ describe('the arguments of a `@render`', () => {
   it('offers the values of this view behind their `@`, and the parameters by name', async () => {
     const got = labels(await inLayout('      @RenderBody()\n      @render foot(|)', '('));
 
-    expect(got).toEqual(['@title', 'text:']);
+    expect(got).toEqual(['@title', '@t', 'text:']);
   });
 
-  it('after a `name:` offers only values', async () => {
+  it('after a `name:` offers only values, `t` among them (finding 166)', async () => {
     const got = labels(await inLayout('      @RenderBody()\n      @render foot(text: |)'));
 
-    expect(got).toEqual(['@title']);
+    expect(got).toEqual(['@title', '@t']);
   });
 
   it('a reference with no `@` is FUD0894, and the bulb writes it', async () => {

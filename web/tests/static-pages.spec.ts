@@ -73,16 +73,18 @@ test.describe('the website as plain files (criterion 5)', () => {
       // Every language has its own page: none of them sends the reader on.
       expect(html, path).not.toMatch(/<meta http-equiv="refresh"/u);
       await page.waitForLoadState('networkidle');
+      const runtime = /<script type="module" src="\/[^"]*fudic-main-/u.test(html);
+      // The runtime starts when the browser is idle, which may come after the network is: the
+      // page's components are defined by then, and the violations are read after it.
+      if (runtime) {
+        await page.waitForFunction(() => (window as unknown as { __seen: Seen }).__seen.defined.length > 0);
+        started += 1;
+      }
       const seen = await seenOn(page);
       expect(seen.violations, path).toEqual([]);
       // Only fudic's policy, wherever one is made.
       for (const name of seen.policies) expect(name, path).toBe('fudic');
       seen.policies.forEach((name) => policies.add(name));
-      if (/<script type="module" src="\/[^"]*fudic-main-/u.test(html)) {
-        // The runtime started: the page's components are defined.
-        expect(seen.defined.length, path).toBeGreaterThan(0);
-        started += 1;
-      }
     }
     expect(started).toBeGreaterThan(0);
     // The runtime makes its policy on first use; none of these paints HTML in the browser.

@@ -241,13 +241,13 @@ describe('a `@` in a layout offers its props, head and body (BUG-44 §3.2, SDD-4
   it('`<html lang="@|">` offers the props, and neither `@()` nor `@data` nor a lib global', async () => {
     const answer = await completeAt('@|', ts(), { build: propsLayout('html') });
 
-    expect(labels(answer).sort()).toEqual(['@culture', '@seccion']);
+    expect(labels(answer).sort()).toEqual(['@culture', '@seccion', '@t']);
   });
 
   it('the same with TypeScript silent: the props come from the parse', async () => {
     const answer = await completeAt('@|', undefined, { build: propsLayout('html') });
 
-    expect(labels(answer).sort()).toEqual(['@culture', '@seccion']);
+    expect(labels(answer).sort()).toEqual(['@culture', '@seccion', '@t']);
   });
 
   it('a `@` in the text of the head offers the props, and no `@()`', async () => {
@@ -271,7 +271,7 @@ describe('a `@` in a layout offers its props, head and body (BUG-44 §3.2, SDD-4
   it('and so does an attribute of the `<body>` itself', async () => {
     const answer = await completeAt('@|', ts(), { build: propsLayout('body-attr') });
 
-    expect(labels(answer).sort()).toEqual(['@culture', '@seccion']);
+    expect(labels(answer).sort()).toEqual(['@culture', '@seccion', '@t']);
   });
 });
 

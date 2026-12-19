@@ -422,16 +422,17 @@ describe('the tag plugin (BUG-15 §4.6)', () => {
     expect(titulo?.filterText).toBe('titulo');
   });
 
-  it('and offers none of them in the body of a LAYOUT', async () => {
-    // A layout's props are bindings of its head, and reading one in the body is `FUD0704`; it
-    // has no `load` either, so there is no name a `@` could reach there — `@()` included. An
-    // empty list rather than a wrong one, and the position travels on.
+  it('and offers only `t` in the body of a LAYOUT with no props', async () => {
+    // A layout with no props and no `load` has no name of its own a `@` could reach there, and
+    // never `@()`; `t` it may call anywhere, as every file of the graph is compiled for its
+    // language (finding 166).
     const { tagService, document, position } = setup(
       LAYOUT_WITH_NAV.replace('<main>', '<main><div role="|"></div>'),
       '/p/layouts/_other.fud',
     );
+    const list = await completionsOf(tagService, document, position);
 
-    expect(await completionsOf(tagService, document, position)).toBeUndefined();
+    expect(list?.items.map((item) => item.label)).toEqual(['@t']);
   });
 
   it('offers a LAYOUT’s props in an attribute of its `<html>`, and no `@()` (BUG-44 §3.2)', async () => {
@@ -442,7 +443,7 @@ describe('the tag plugin (BUG-15 §4.6)', () => {
     const { tagService, document, position } = setup(layout, '/p/layouts/_other.fud');
     const list = await completionsOf(tagService, document, position);
 
-    expect(list?.items.map((item) => item.label)).toEqual(['@culture']);
+    expect(list?.items.map((item) => item.label)).toEqual(['@culture', '@t']);
   });
 
   it('but not inside the `href` of a `<link>`, whose list is a closed set of paths', async () => {

@@ -215,8 +215,8 @@ describe('`@render` (criterion 15)', () => {
   });
 
   it('offers only values after a `name:`, and no parameter of a snippet it cannot see', async () => {
-    expect(labels(await complete(layout('@render ficha(tono: |)\n@RenderBody()')))).toEqual(['@titulo']);
-    expect(labels(await complete(layout('@render nadie(|)\n@RenderBody()')))).toEqual(['@titulo']);
+    expect(labels(await complete(layout('@render ficha(tono: |)\n@RenderBody()')))).toEqual(['@titulo', '@t']);
+    expect(labels(await complete(layout('@render nadie(|)\n@RenderBody()')))).toEqual(['@titulo', '@t']);
   });
 });
 

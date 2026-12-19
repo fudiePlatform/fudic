@@ -474,7 +474,7 @@
 
 @* ════════════════════════════════════════════════════════════════════════════════
    FUD1140 — una llamada en la vista (§3.3)
-   La única llamada es leer un valor reactivo, más `t()` en una prop y las cuatro
+   La única llamada es leer un valor reactivo, más `t()` en cualquier sitio y las cuatro
    operaciones de colección. Subrayado: el llamado.
    ════════════════════════════════════════════════════════════════════════════════ *@
 
@@ -497,9 +497,8 @@
 @* FUD1140 sobre `s.push`, `s.pop`, `s.reverse`, `mapa.delete` y `conjunto.add`: los métodos
    que escriben, que en SDD-51 eran FUD0911. *@
 <p>@(s.push(4)) @(s.pop()) @(s.reverse().length) @(mapa.delete("k")) @(conjunto.add(1).size)</p>
-@* FUD1140 sobre `t`: `t()` solo vale como valor de una prop. *@
+@* Sin diagnóstico: `t()` en cualquier sitio de la vista, en el texto o como valor de una prop. *@
 <p>@(t("Hola"))</p>
-@* Sin diagnóstico: `t()` como valor de una prop. *@
 <app-pieza .etiqueta=@t("Hola")></app-pieza>
 @* FUD1140 sobre `nombre.toUpperCase`, `n.toFixed` y `a.toLocaleString`: los métodos de
    texto y de número tampoco. *@

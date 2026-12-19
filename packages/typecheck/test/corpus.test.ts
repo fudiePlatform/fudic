@@ -49,6 +49,8 @@ const ROOTS = [
   'packages/testing/test/lib-workspace/apps/admin',
   'packages/testing/test/lib-workspace/libs/ui',
   'packages/testing/test/locales-app',
+  'packages/testing/test/locales-base-app',
+  'packages/testing/test/locales-first-app',
   'packages/testing/test/render-project',
   'packages/testing/test/run-project',
   'packages/vscode/fixtures',
