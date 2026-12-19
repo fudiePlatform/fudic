@@ -1,10 +1,10 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 26 / 31
+Spec: [traduccion.md](traduccion.md). Progreso: 27 / 31
 
 ## Relevo (2026-12-19) — léelo primero
 
-**Dónde está.** Fase 7 (el primer idioma en la raíz), 7.1–7.3 hechas, 7.4 casi. Todo empujado en
+**Dónde está.** Fase 7 (el primer idioma en la raíz), 7.1–7.4 hechas. Todo empujado en
 `worktree-web-traducir-ingles`. Pedro: **empujar tras cada commit**, sin preguntar; nunca `main`.
 
 **Lo hecho en la sesión del 2026-12-19:** hallazgos 170 y 171 resueltos con tests (framework:
@@ -258,8 +258,9 @@ se cierra con `pnpm translate` en su app y su catálogo `en` traducido con el m�
   `config.md` y sus `es/`; a `config.md` le faltaba `sourceLocale` y su test fallaba) y el README
   de `@fudic/i18n`. Catálogos `en` de `site` traducidos: 0 sin traducir. Salió que `visit('/')` con
   `prefixFirstLocale` mandaba a `/es/`: arreglado con su test (hallazgo 171).
-- [ ] 7.4 Tutoriales (skill `tutorial-web`): `two-languages`, `localized-urls` y
-  `plurals-and-formats`, con ejecución real, solución en `tutorials/` y test.
+- [x] 7.4 Tutoriales (skill `tutorial-web`): `two-languages`, `localized-urls` y
+  `plurals-and-formats`, con ejecución real, solución en `tutorials/` y test. Sus 22 mensajes
+  `en` traducidos: `0 to review · 0 untranslated`.
 - [ ] 7.5 La web: builds, tests de páginas (el inglés vuelve a `/x`), e2e, anclas; publicada,
   `curl` a `/` y `/es` da `200`, sin `307`.
 - [ ] 7.6 Las skills `capitulo-web` y `tutorial-web` al día con la regla.

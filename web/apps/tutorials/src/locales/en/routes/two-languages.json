@@ -116,8 +116,7 @@
     },
     "93518fd1": {
       "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El comando instala <1>@fudic/i18n</1> y escribe <2>\"locales\": [\"en\", \"es\"]</2> en <3>fudic.json</3>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <4>.fud</4> van en inglés, y el español es su traducción. También es el que vive en la raíz de la app. <5>i18nMeta</5> nombra las <6><meta></6> de Open Graph y Twitter, lo que enseña un enlace compartido, para que también se traduzcan. Las otras dos líneas las verás en los pasos 4 y 5.",
-      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. The command installs <1>@fudic/i18n</1> and writes <2>\"locales\": [\"en\", \"es\"]</2> into <3>fudic.json</3>. The order matters. The first one is the language you write the code in, so the texts in your <4>.fud</4> files are in English, and Spanish is their translation. <5>i18nMeta</5> names the Open Graph and Twitter <6><meta></6> tags, what a shared link shows, so that they are translated too. You will see the other three lines in steps 4 and 5.",
-      "review": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El comando instala <1>@fudic/i18n</1> y escribe <2>\"locales\": [\"en\", \"es\"]</2> en <3>fudic.json</3>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <4>.fud</4> van en inglés, y el español es su traducción. <5>i18nMeta</5> nombra las <6><meta></6> de Open Graph y Twitter, lo que enseña un enlace compartido, para que también se traduzcan. Las otras tres líneas las verás en los pasos 4 y 5.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. The command installs <1>@fudic/i18n</1> and writes <2>\"locales\": [\"en\", \"es\"]</2> into <3>fudic.json</3>. The order matters. The first one is the language you write the code in, so the texts in your <4>.fud</4> files are in English, and Spanish is their translation. It is also the one served at the root of the app. <5>i18nMeta</5> names the Open Graph and Twitter <6><meta></6> tags, what a shared link shows, so that they are translated too. You will see the other two lines in steps 4 and 5.",
       "where": "src/routes/two-languages.fud",
       "at": 19
     },
@@ -141,8 +140,7 @@
     },
     "eca51a09": {
       "source": "Abre <0>http://localhost:5173/</0>: es la página en inglés, el primer idioma. Con dos idiomas, cada página existe una vez por idioma. La del primero sigue en su dirección de siempre, y la de cada uno de los demás va bajo su prefijo. Abre <1>http://localhost:5173/es</1>: la página sigue en inglés, porque aún no hay nada traducido.",
-      "translation": "Open <0>http://localhost:5173/</0>. The browser ends up at <1>/en/</1> or <2>/es/</2>, depending on its configured language. With two languages, each page exists once per language, under its prefix, and the address without a prefix redirects to the one that fits best. Switch by hand to <3>/es/</3>: the page is still in English, because nothing is translated yet.",
-      "review": "Abre <0>http://localhost:5173/</0>. El navegador acaba en <1>/en/</1> o en <2>/es/</2>, según el idioma que tenga configurado. Con dos idiomas, cada página existe una vez por idioma, bajo su prefijo, y la dirección sin prefijo redirige a la que mejor encaja. Cambia a mano a <3>/es/</3>: la página sigue en inglés, porque aún no hay nada traducido.",
+      "translation": "Open <0>http://localhost:5173/</0>: this is the English page, the first language. With two languages, each page exists once per language. The first language''s page stays at its usual address, and each of the others goes under its prefix. Open <1>http://localhost:5173/es</1>: the page is still in English, because nothing is translated yet.",
       "where": "src/routes/two-languages.fud",
       "at": 23
     },
@@ -172,8 +170,7 @@
     },
     "cff356d8": {
       "source": "Guarda el catálogo. <0>/es</0> se recarga sola, y ya sale en español:",
-      "translation": "Save the catalog. <0>/es/</0> reloads by itself, and it now appears in Spanish:",
-      "review": "Guarda el catálogo. <0>/es/</0> se recarga sola, y ya sale en español:",
+      "translation": "Save the catalog. <0>/es</0> reloads by itself, and it now appears in Spanish:",
       "where": "src/routes/two-languages.fud",
       "at": 28
     },
@@ -191,36 +188,31 @@
     },
     "71ce4919": {
       "source": "Mira el código fuente de <0>/es</0>. Fudic ha escrito el idioma de la página en el <1><html></1>, y en el <2><head></2> un enlace a sí misma y uno a cada una de las versiones:",
-      "translation": "Look at the page source of <0>/es/</0>. Fudic has written the page''s language on the <1><html></1>, and in the <2><head></2> a link to itself and one to each of the other versions:",
-      "review": "Mira el código fuente de <0>/es/</0>. Fudic ha escrito el idioma de la página en el <1><html></1>, y en el <2><head></2> un enlace a sí misma y uno a cada una de las otras versiones:",
+      "translation": "Look at the page source of <0>/es</0>. Fudic has written the page''s language on the <1><html></1>, and in the <2><head></2> a link to itself and one to each of the versions:",
       "where": "src/routes/two-languages.fud",
       "at": 31
     },
     "c7243c16": {
       "source": "En <0>/</0>, el mismo layout sale con <1>lang=\"en\"</1>. Lo que escribe el layout manda, por eso <2>fudic add i18n</2> le quitó el <3>lang=\"en\"</3> que traía de <4>fudic new</4>: con él, <5>/es</5> diría que está en inglés, y el lector de pantalla leería el español con la voz inglesa. Los enlaces sirven para que un buscador enseñe a cada persona la versión de su idioma; <6>x-default</6>, la del primer idioma, es la que enseña a quien no habla ninguno de los dos. Los prefijos, los enlaces y el selector de idioma están en <7>Idiomas y URLs</7>.",
-      "translation": "On <0>/en/</0>, the same layout comes out with <1>lang=\"en\"</1>. What the layout writes takes precedence, which is why <2>fudic add i18n</2> removed the <3>lang=\"en\"</3> it came with from <4>fudic new</4>: with it, <5>/es/</5> would claim to be in English, and the screen reader would read the Spanish with an English voice. The links let a search engine show each person the version in their language. The prefixes, the links and the language switcher are covered in <6>Languages and URLs</6>.",
-      "review": "En <0>/en/</0>, el mismo layout sale con <1>lang=\"en\"</1>. Lo que escribe el layout manda, por eso <2>fudic add i18n</2> le quitó el <3>lang=\"en\"</3> que traía de <4>fudic new</4>: con él, <5>/es/</5> diría que está en inglés, y el lector de pantalla leería el español con la voz inglesa. Los enlaces sirven para que un buscador enseñe a cada persona la versión de su idioma. Los prefijos, los enlaces y el selector de idioma están en <6>Idiomas y URLs</6>.",
+      "translation": "On <0>/</0>, the same layout comes out with <1>lang=\"en\"</1>. What the layout writes takes precedence, which is why <2>fudic add i18n</2> removed the <3>lang=\"en\"</3> it came with from <4>fudic new</4>: with it, <5>/es</5> would claim to be in English, and the screen reader would read the Spanish with an English voice. The links let a search engine show each person the version in their language; <6>x-default</6>, the first language''s, is the one it shows to someone who speaks neither. The prefixes, the links and the language switcher are covered in <7>Languages and URLs</7>.",
       "where": "src/routes/two-languages.fud",
       "at": 32
     },
     "709ac109": {
       "source": "En <0>dist/</0> están las dos versiones de la página: la de inglés en la raíz y la de español en su carpeta.",
-      "translation": "Among what it writes to <0>dist/</0> are the two versions of the page, and a third one without a prefix:",
-      "review": "Entre lo que escribe en <0>dist/</0> están las dos versiones de la página, y una tercera sin prefijo:",
+      "translation": "<0>dist/</0> holds the two versions of the page: the English one at the root and the Spanish one in its own folder.",
       "where": "src/routes/two-languages.fud",
       "at": 33
     },
     "e7eb3798": {
       "source": "En <0>fudic dev</0>, los enlaces del paso anterior salían del origen de cada petición. Una página que se genera al construir no tiene petición, así que el build los escribe sobre el <1>site</1> de <2>fudic.json</2>, el que puso <3>fudic add i18n</3>: en <4>dist/es/index.html</4> dicen <5>https://example.com/es</5>. Antes de publicar, cámbialo por tu dominio.",
-      "translation": "A static page has no server to look at the browser''s language, so <0>dist/index.html</0> always leads to the first one in the list, <1>/en/</1>.",
-      "review": "En una página estática no hay servidor que mire el idioma del navegador, así que <0>dist/index.html</0> lleva siempre al primero de la lista, <1>/en/</1>.",
+      "translation": "In <0>fudic dev</0>, the links from the previous step came from each request''s origin. A page generated at build time has no request, so the build writes them from the <1>site</1> in <2>fudic.json</2>, the one <3>fudic add i18n</3> set: in <4>dist/es/index.html</4> they say <5>https://example.com/es</5>. Before you deploy, change it to your own domain.",
       "where": "src/routes/two-languages.fud",
       "at": 34
     },
     "4b652e26": {
       "source": "Falta el test del español. El de <0>fudic new</0> solo mira que la portada responde. Cámbialo por uno que visite cada idioma y mire su título:",
-      "translation": "In <0>fudic dev</0>, the links from the previous step came from each request''s origin. A page generated at build time has no request, so the build writes them from the <1>site</1> in <2>fudic.json</2>, the one <3>fudic add i18n</3> set: in <4>dist/es/index.html</4> they say <5>https://example.com/es/</5>. Before you deploy, change it to your own domain.",
-      "review": "En <0>fudic dev</0>, los enlaces del paso anterior salían del origen de cada petición. Una página que se genera al construir no tiene petición, así que el build los escribe sobre el <1>site</1> de <2>fudic.json</2>, el que puso <3>fudic add i18n</3>: en <4>dist/es/index.html</4> dicen <5>https://example.com/es/</5>. Antes de publicar, cámbialo por tu dominio.",
+      "translation": "The Spanish test is missing. The one from <0>fudic new</0> only checks that the home page responds. Replace it with one that visits each language and checks its title:",
       "where": "src/routes/two-languages.fud",
       "at": 35
     },
