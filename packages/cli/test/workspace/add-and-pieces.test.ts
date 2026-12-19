@@ -153,10 +153,11 @@ Added @fudic/i18n 0.0.1 to web
     const other = "import { visit } from '@fudic/testing';\nawait visit('/es/about?tab=1');\nawait visit(`/${'x'}`);\n";
     fs.write(`${SHOP}/apps/web/src/routes/other.test.ts`, other);
     const out = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
-    expect(out.out).toContain('  src/routes/index.test.ts: its visits go to /es/, the first locale\n');
-    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("visit('/es/')");
+    expect(out.out).toContain('  src/routes/index.test.ts: its visits go to /es, the first locale\n');
+    // The home of the first locale without a trailing slash (finding 171).
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("visit('/es')");
     // And its name says the URL it visits (CLI-48).
-    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("test('answers /es/'");
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("test('answers /es'");
     expect(fs.at('shop/apps/web/src/routes/other.test.ts')).toBe(other);
   });
 

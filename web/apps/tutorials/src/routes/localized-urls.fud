@@ -6,7 +6,7 @@
 
 <head>
   <title>URLs con idioma y un selector · Tutoriales de Fudic</title>
-  <meta name="description" content="En una app de Fudic con dos idiomas, escribe los enlaces una vez para todos, añade un selector de idioma con translate=&quot;no&quot; y mira cómo la dirección sin prefijo elige el idioma del navegador.">
+  <meta name="description" content="En una app de Fudic con dos idiomas, escribe los enlaces una vez para todos, añade un selector de idioma con translate=&quot;no&quot; y mira por qué la dirección sin prefijo es la del primer idioma.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="URLs con idioma y un selector · Tutoriales de Fudic">
   <meta property="og:description" content="Enlaces que siguen al idioma de la página y un selector para cambiarlo.">
@@ -27,7 +27,7 @@
         <li><a href="#links">2. Enlaces que siguen al idioma</a></li>
         <li><a href="#switcher">3. Un selector de idioma</a></li>
         <li><a href="#translate">4. Traduce el menú</a></li>
-        <li><a href="#redirect">5. La dirección sin prefijo</a></li>
+        <li><a href="#root">5. La dirección sin prefijo</a></li>
         <li><a href="#solution">Solución</a></li>
       </ul>
   </ui-toc>
@@ -44,7 +44,7 @@
   <ul>
     <li>Escribir enlaces que reciben solos el prefijo del idioma de la página.</li>
     <li>Hacer un selector de idioma con <code>lang</code> y <code>translate="no"</code>.</li>
-    <li>Saber a qué idioma lleva la dirección sin prefijo.</li>
+    <li>Saber qué idioma vive en la dirección sin prefijo.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior y pnpm. Usa <code>fudic translate</code> y los catálogos, que cuenta <a href="/tutorials/two-languages">Tu app en dos idiomas</a>.</p>
 </section>
@@ -61,7 +61,7 @@ npx fudic g page about</code></pre>
 <pre class="output" translate="no"><code>  create  src/routes/about.fud
   create  src/routes/about.test.ts</code></pre>
 
-<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La app tiene dos idiomas, inglés el del código, y dos páginas, la portada y <code>about</code>. Cada página existe una vez por idioma, bajo su prefijo: <code>src/routes/about.fud</code> se sirve como <code>/en/about</code> y como <code>/es/about</code>. La ruta no cambia; Fudic pone el prefijo.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La app tiene dos idiomas, inglés el del código, y dos páginas, la portada y <code>about</code>. Cada página existe una vez por idioma: <code>src/routes/about.fud</code> se sirve en inglés, el primer idioma, como <code>/about</code>, y en español, bajo su prefijo, como <code>/es/about</code>. La ruta no cambia; Fudic pone el prefijo.</p>
 
 <h2 id="links">2. Enlaces que siguen al idioma</h2>
 
@@ -79,29 +79,29 @@ npx fudic g page about</code></pre>
 <p>Arranca el servidor con <code>npx fudic dev</code>, abre <code>http://localhost:5173/es/about</code> y mira el código fuente. El <code>&lt;html&gt;</code> lleva el idioma de la página, porque <code>fudic add i18n</code> quitó el <code>lang="en"</code> del layout, y el menú no lleva a <code>/about</code>:</p>
 
 <pre class="output" translate="no"><code>&lt;html lang="es"&gt;
-&lt;nav&gt;&lt;a href="/es/"&gt;Home&lt;/a&gt; · &lt;a href="/es/about"&gt;About us&lt;/a&gt;&lt;/nav&gt;</code></pre>
+&lt;nav&gt;&lt;a href="/es"&gt;Home&lt;/a&gt; · &lt;a href="/es/about"&gt;About us&lt;/a&gt;&lt;/nav&gt;</code></pre>
 
-<p>Un enlace que empieza por <code>/</code> recibe el prefijo de la página en que está. En <code>/en/about</code>, el mismo menú lleva a <code>/en/</code> y a <code>/en/about</code>. Escribes los enlaces una vez, y quien entra en español sigue en español al navegar.</p>
+<p>Un enlace que empieza por <code>/</code> recibe el prefijo de la página en que está. En <code>/about</code>, la página en inglés, el mismo menú lleva a <code>/</code> y a <code>/about</code>, tal como los escribiste. Escribes los enlaces una vez, y quien entra en español sigue en español al navegar.</p>
 
 <h2 id="switcher">3. Un selector de idioma</h2>
 
-<p>Para cambiar de idioma hace falta lo contrario: un enlace que lleve a otro prefijo. Un enlace que ya lleva prefijo se queda como está. Añade el selector debajo del menú:</p>
+<p>Para cambiar de idioma hace falta lo contrario: un enlace que lleve a otro idioma. Un enlace que nombra un idioma va a ese idioma. Añade el selector debajo del menú:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
 <pre translate="no"><code>    &lt;header&gt;
       &lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt; · &lt;a href="/about"&gt;About us&lt;/a&gt;&lt;/nav&gt;
-      &lt;p translate="no"&gt;&lt;a href="/es/" lang="es"&gt;Español&lt;/a&gt; · &lt;a href="/en/" lang="en"&gt;English&lt;/a&gt;&lt;/p&gt;
+      &lt;p translate="no"&gt;&lt;a href="/es" lang="es"&gt;Español&lt;/a&gt; · &lt;a href="/en" lang="en"&gt;English&lt;/a&gt;&lt;/p&gt;
     &lt;/header&gt;</code></pre>
 </ui-code>
 
-<p>Recarga <code>/es/about</code>. Los dos enlaces del selector salen tal cual, sin un segundo prefijo:</p>
+<p>Recarga <code>/es/about</code>. El enlace al español sale tal cual, sin un segundo prefijo, y el del inglés, el primer idioma, lleva a su portada, <code>/</code>:</p>
 
-<pre class="output" translate="no"><code>&lt;p translate="no"&gt;&lt;a href="/es/" lang="es"&gt;Español&lt;/a&gt; · &lt;a href="/en/" lang="en"&gt;English&lt;/a&gt;&lt;/p&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;p translate="no"&gt;&lt;a href="/es" lang="es"&gt;Español&lt;/a&gt; · &lt;a href="/" lang="en"&gt;English&lt;/a&gt;&lt;/p&gt;</code></pre>
 
 <p>El nombre de cada idioma se escribe en ese idioma, porque quien busca el español busca «Español», no «Spanish». Por eso lleva dos atributos estándar de HTML:</p>
 
 <ul>
-  <li><strong><code>translate="no"</code></strong> dice que ese trozo no se traduce. Sin él, el inglés del código haría de «Español» un mensaje más, y en <code>/es/</code> acabaría traducido. Con él, Fudic no lo extrae, y tampoco lo tocan los traductores del navegador. Vale para todo el elemento y lo que tiene dentro.</li>
+  <li><strong><code>translate="no"</code></strong> dice que ese trozo no se traduce. Sin él, el inglés del código haría de «Español» un mensaje más, y en <code>/es</code> acabaría traducido. Con él, Fudic no lo extrae, y tampoco lo tocan los traductores del navegador. Vale para todo el elemento y lo que tiene dentro.</li>
   <li><strong><code>lang</code></strong> dice en qué idioma está cada nombre, para que el lector de pantalla diga «English» con la voz inglesa aunque la página esté en español.</li>
 </ul>
 
@@ -140,13 +140,13 @@ npx fudic g page about</code></pre>
 <p>Guarda los catálogos y mira otra vez el código fuente de <code>/es/about</code>:</p>
 
 <pre class="output" translate="no"><code>&lt;title&gt;Quiénes somos&lt;/title&gt;
-&lt;nav&gt;&lt;a href="/es/"&gt;Inicio&lt;/a&gt; · &lt;a href="/es/about"&gt;Quiénes somos&lt;/a&gt;&lt;/nav&gt;
-&lt;p translate="no"&gt;&lt;a href="/es/" lang="es"&gt;Español&lt;/a&gt; · &lt;a href="/en/" lang="en"&gt;English&lt;/a&gt;&lt;/p&gt;
+&lt;nav&gt;&lt;a href="/es"&gt;Inicio&lt;/a&gt; · &lt;a href="/es/about"&gt;Quiénes somos&lt;/a&gt;&lt;/nav&gt;
+&lt;p translate="no"&gt;&lt;a href="/es" lang="es"&gt;Español&lt;/a&gt; · &lt;a href="/" lang="en"&gt;English&lt;/a&gt;&lt;/p&gt;
 &lt;h1&gt;Quiénes somos&lt;/h1&gt;</code></pre>
 
-<p>El menú está en español y el selector sigue igual. Pulsa <strong>English</strong> y llegas a <code>/en/</code>, con el menú en inglés y sus enlaces a <code>/en/…</code>.</p>
+<p>El menú está en español y el selector sigue igual. Pulsa <strong>English</strong> y llegas a <code>/</code>, con el menú en inglés y sus enlaces sin prefijo.</p>
 
-<h2 id="redirect">5. La dirección sin prefijo</h2>
+<h2 id="root">5. La dirección sin prefijo</h2>
 
 <p>Queda <code>/about</code>, sin idioma, que es lo que alguien escribe a mano o lo que enlaza otra web. Pídela como lo haría un navegador configurado en español de México:</p>
 
@@ -154,13 +154,13 @@ npx fudic g page about</code></pre>
 <pre translate="no"><code>curl -i http://localhost:5173/about -H "Accept-Language: es-MX,es;q=0.9"</code></pre>
 </ui-code>
 
-<pre class="output" translate="no"><code>HTTP/1.1 302 Found
-vary: Accept-Language
-location: /es/about</code></pre>
+<pre class="output" translate="no"><code>HTTP/1.1 200 OK
+…
+&lt;html lang="en"&gt;</code></pre>
 
-<p>El navegador dice qué idiomas prefiere en la cabecera estándar <code>Accept-Language</code>, y Fudic elige el que mejor encaja: el mismo idioma y región, después el mismo idioma y, si no hay ninguno, el primero de <code>locales</code>. Con <code>fr-FR</code>, la misma petición lleva a <code>/en/about</code>, porque no hay francés y el inglés va primero. Una dirección con prefijo nunca redirige: <code>/en/about</code> responde <code>200</code> aunque el navegador prefiera el español, porque quien la pidió eligió ese idioma.</p>
+<p>Es la página en inglés, el primer idioma, aunque el navegador prefiera el español: la dirección sin prefijo es la del primer idioma y no redirige. Cada idioma tiene una URL fija, que es lo que pide un buscador, y nadie ve una página en blanco que salta a otra. Quien prefiere el español cambia con el selector. <code>/en/about</code> no existe: el inglés ya está en <code>/about</code>.</p>
 
-<p>Los tests que generó la CLI ya visitan cada página con su prefijo: <code>fudic add i18n</code> pasó el de la portada a <code>/en/</code>, y <code>fudic g page about</code>, en una app con dos idiomas, escribió el suyo con <code>/en/about</code>. Los de la solución visitan además <code>/es/</code> y <code>/es/about</code>. Lo que no recibe prefijo, como un enlace a un fichero, está en <a href="/docs/i18n/urls">Idiomas y URLs</a>.</p>
+<p>Los tests que generó la CLI visitan cada página en su dirección de siempre, <code>/</code> y <code>/about</code>. Los de la solución visitan además <code>/es</code> y <code>/es/about</code>. Si prefieres que también el primer idioma lleve prefijo, y que la dirección sin prefijo redirija según el navegador, está <code>prefixFirstLocale</code>, en <a href="/docs/i18n/urls#prefix-first">Un prefijo también para el primero</a>. Lo que no recibe prefijo, como un enlace a un fichero, está en <a href="/docs/i18n/urls">Idiomas y URLs</a>.</p>
 
 <h2 id="solution">Solución</h2>
 

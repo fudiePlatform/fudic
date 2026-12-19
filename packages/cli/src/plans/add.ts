@@ -152,6 +152,8 @@ function prefixedVisits(
   const first = locales[0]!;
   // Its first segment is a locale: `/en`, `/en/`, `/en/about`, `/en?x`.
   const prefixed = (path: string): boolean => locales.includes(path.slice(1).split(/[/?#]/u)[0]!);
+  // The home of the first locale is `/en`, without a trailing slash (finding 171).
+  const inFirst = (path: string): string => (path === '/' ? `/${first}` : `/${first}${path}`);
   const changes: FileChange[] = [];
   const lines: string[] = [];
   for (const file of walkFiles(target.path, io, '.test.ts')) {
@@ -160,19 +162,19 @@ function prefixedVisits(
     const visits = text.replace(VISIT, (call: string, quote: string, path: string) => {
       if (prefixed(path)) return call;
       moved.add(path);
-      return `visit(${quote}/${first}${path}${quote}`;
+      return `visit(${quote}${inFirst(path)}${quote}`;
     });
-    // A test named after the path it visits keeps saying it: `answers /` becomes `answers /en/`.
+    // A test named after the path it visits keeps saying it: `answers /` becomes `answers /en`.
     const next = visits.replace(TITLE, (call: string, quote: string, title: string) => {
       const named = title
         .split(' ')
-        .map((word) => (moved.has(word) ? `/${first}${word}` : word))
+        .map((word) => (moved.has(word) ? inFirst(word) : word))
         .join(' ');
       return call.replace(`${quote}${title}${quote}`, `${quote}${named}${quote}`);
     });
     if (next === text) continue;
     changes.push(targetChange(cwd, joinPosix(target.dir, file), next, true, io).change as FileChange);
-    lines.push(`  ${file}: its visits go to /${first}/, the first locale`);
+    lines.push(`  ${file}: its visits go to /${first}, the first locale`);
   }
   return { changes, lines };
 }

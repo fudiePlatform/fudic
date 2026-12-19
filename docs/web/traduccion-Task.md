@@ -2,7 +2,35 @@
 
 Spec: [traduccion.md](traduccion.md). Progreso: 26 / 31
 
-## Relevo (2026-12-18, tarde) — léelo primero
+## Relevo (2026-12-19) — léelo primero
+
+**Dónde está.** Fase 7 (el primer idioma en la raíz), 7.1–7.3 hechas, 7.4 casi. Todo empujado en
+`worktree-web-traducir-ingles`. Pedro: **empujar tras cada commit**, sin preguntar; nunca `main`.
+
+**Lo hecho en la sesión del 2026-12-19:** hallazgos 170 y 171 resueltos con tests (framework:
+`server/src/locale.ts` es la regla, `rootLocale`; `prefixFirstLocale` en config, i18n `$href`,
+compiler, vite, testing, cli); SDD-58 enmendada; docs, guía del MCP y README; skills corregidas
+(ya no dicen `web-publica`). Los tres tutoriales de i18n reescritos con ejecución real y sus
+soluciones en `tutorials/` al día. Salieron y se arreglaron: `fudic g page` escribía su test con
+`/en/about`, y `visit('/')` / `add i18n` con `prefixFirstLocale` usaban `/es/` con barra.
+
+**Lo que falta, en orden:**
+1. 7.4, cierre: `web/apps/tutorials` tiene **22 mensajes `en` por revisar** (los de
+   `two-languages`, `localized-urls` y `plurals-and-formats`, y quizá `index`). Traducirlos con el
+   método de [traduccion-catalogos.md](traduccion-catalogos.md): poner la `translation` nueva y
+   quitar el campo `review`, solo con Edit. `pnpm translate` en `web/apps/tutorials` hasta
+   `0 to review · 0 untranslated`. Marcar 7.4, commit, push.
+2. 7.5: los tests de las páginas de las tres apps visitan `/en/x`, que ya no existe (el inglés,
+   primer idioma de las apps, está en `/x`; el español en `/es/x`). Ponerlos al día, y los e2e de
+   `web/tests`. Builds, anclas (`node .claude/skills/capitulo-web/scripts/anchors.cjs web` →
+   `broken: 0`). Publicar con `gh workflow run deploy-web.yml --ref worktree-web-traducir-ingles` y
+   comprobar con curl en `fudic.pedrohurt.workers.dev`: `/` y `/es` dan `200`, sin `307`.
+3. 7.6 ya está hecha en lo que toca (las skills no citan la regla vieja); marcarla.
+4. El cierre (`close`), solo cuando Pedro lo pida.
+
+Cobertura: solo al cierre, en el `close`; en local, como mucho la de un paquete ligero.
+
+## Relevo (2026-12-18, tarde) — histórico
 
 **Dónde está.** Rama `worktree-web-traducir-ingles`, todo commiteado y empujado (último:
 `docs(web-i18n): the i18n chapters…`). Sin `close` lanzado: se lanza solo al cierre. Fases 1–4

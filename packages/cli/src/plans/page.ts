@@ -79,11 +79,16 @@ export function planPage(route: string, opts: PageOptions, io: ReadIo = nodeRead
     if (target.change !== undefined) changes.push(target.change);
   }
 
-  // Its unit test beside it, unless `--skip-test` (BUG-50 §4.4). In an app with two or more
-  // languages every page has the prefix of its own: the test visits it in the first (finding 88).
+  // Its unit test beside it, unless `--skip-test` (BUG-50 §4.4). The first language is served at
+  // the root, so the test visits the page at its URL (finding 170). With `prefixFirstLocale` every
+  // page has the prefix of its own: the test visits it in the first (finding 88), and the first's
+  // home is `/en`, without a trailing slash (finding 171).
   if (opts.test) {
-    const locales = resolved.target.config.locales ?? [];
-    const url = `${locales.length < 2 ? '' : `/${locales[0]!}`}${routeToUrl(mapped.file)}`;
+    const config = resolved.target.config;
+    const locales = config.locales ?? [];
+    const path = routeToUrl(mapped.file);
+    const prefix = locales.length < 2 || config.prefixFirstLocale !== true ? '' : `/${locales[0]!}`;
+    const url = prefix === '' ? path : path === '/' ? prefix : `${prefix}${path}`;
     const test = targetChange(opts.cwd, file.replace(/\.fud$/u, '.test.ts'), pageTest(url), opts.force, io);
     if (test.error !== undefined) errors.push(test.error);
     if (test.change !== undefined) changes.push(test.change);

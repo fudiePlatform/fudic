@@ -168,14 +168,18 @@ describe('g page', () => {
     expect(contentsOf(plan.changes[0])).toContain('<link rel="layout" href="../frame/main.fud">');
   });
 
-  it('in an app with two languages its test visits the page in the first; with one, as it is (finding 88)', async () => {
-    const test = async (locales: readonly string[]): Promise<string> => {
-      const fs = projectFs({ 'src/layouts/_layout.fud': LAYOUT }, CWD, { id: 'demo', kind: 'app', locales });
-      const plan = await planPage('about', options(), fs);
+  it('its test visits the page at its URL: the first language is at the root (finding 170)', async () => {
+    const test = async (name: string, config: Record<string, unknown>): Promise<string> => {
+      const fs = projectFs({ 'src/layouts/_layout.fud': LAYOUT }, CWD, { id: 'demo', kind: 'app', ...config });
+      const plan = await planPage(name, options(), fs);
       return contentsOf(plan.changes.find((c) => c.path.endsWith('.test.ts')));
     };
-    expect(await test(['es', 'en'])).toContain("visit('/es/about')");
-    expect(await test(['es'])).toContain("visit('/about')");
+    expect(await test('about', { locales: ['es', 'en'] })).toContain("visit('/about')");
+    expect(await test('about', { locales: ['es'] })).toContain("visit('/about')");
+    // With prefixFirstLocale, in the first language (finding 88); its home without a trailing slash (finding 171).
+    expect(await test('about', { locales: ['es', 'en'], prefixFirstLocale: true })).toContain("visit('/es/about')");
+    expect(await test('index', { locales: ['es', 'en'], prefixFirstLocale: true })).toContain("visit('/es')");
+    expect(await test('index', { locales: ['es', 'en'] })).toContain("visit('/')");
   });
 
   it('--dir outside src/ writes where it is told (§6.6)', async () => {

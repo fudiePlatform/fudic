@@ -22,7 +22,7 @@
   <body>
     <header>
       <nav><a href="/">Home</a> · <a href="/about">About us</a></nav>
-      <p translate="no"><a href="/es/" lang="es">Español</a> · <a href="/en/" lang="en">English</a></p>
+      <p translate="no"><a href="/es" lang="es">Español</a> · <a href="/en" lang="en">English</a></p>
     </header>
     <main>@RenderBody()</main>
   </body>

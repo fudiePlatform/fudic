@@ -96,7 +96,7 @@ npx fudic g component cart --in src/routes/index.fud</code></pre>
 &lt;myapp-cart .title="Your cart"&gt;&lt;/myapp-cart&gt;</code></pre>
 </ui-code>
 
-<p>Arranca <code>npx fudic dev</code>, abre <code>http://localhost:5173/en/</code> y pulsa <strong>Add a coffee</strong> una vez:</p>
+<p>Arranca <code>npx fudic dev</code>, abre <code>http://localhost:5173/</code>, la página en inglés, y pulsa <strong>Add a coffee</strong> una vez:</p>
 
 <pre class="output" translate="no"><code>Your cart
 Add a coffee
@@ -162,7 +162,7 @@ Total: €1.20</code></pre>
 &#125;</code></pre>
 </ui-code>
 
-<p>Pon también <code>"translation": "Inicio"</code> al mensaje «Home» de <code>src/locales/es/routes/index.json</code>. Guarda los catálogos y pulsa dos veces en <code>/en/</code>:</p>
+<p>Pon también <code>"translation": "Inicio"</code> al mensaje «Home» de <code>src/locales/es/routes/index.json</code>. Guarda los catálogos y pulsa dos veces en <code>/</code>:</p>
 
 <pre class="output" translate="no"><code>The cart is empty
 1 coffee in the cart
@@ -172,7 +172,7 @@ Total: €1.20</code></pre>
 
 <h2 id="currency">3. El precio en cada idioma</h2>
 
-<p>Abre <code>/es/</code> y pulsa una vez:</p>
+<p>Abre <code>/es</code> y pulsa una vez:</p>
 
 <pre class="output" translate="no"><code>Your cart
 Añadir un café
@@ -206,7 +206,7 @@ Total: 1,20 €</code></pre>
   en  5 messages · 1 new · 0 to review · 0 untranslated
   es  5 messages · 1 new · 0 to review · 1 untranslated</code></pre>
 
-<p>Dale <code>"translation": "Tu carrito"</code> en <code>src/locales/es/routes/index.json</code> y recarga <code>/es/</code>. El título sale en español.</p>
+<p>Dale <code>"translation": "Tu carrito"</code> en <code>src/locales/es/routes/index.json</code> y recarga <code>/es</code>. El título sale en español.</p>
 
 <p>Lo que hace <code>t()</code>:</p>
 

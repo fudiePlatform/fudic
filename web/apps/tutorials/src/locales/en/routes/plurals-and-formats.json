@@ -126,9 +126,10 @@
       "where": "src/routes/plurals-and-formats.fud",
       "at": 19
     },
-    "604c528c": {
-      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/en/</1> y pulsa <2>Add a coffee</2> una vez:",
+    "7edeaa00": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1>, la página en inglés, y pulsa <2>Add a coffee</2> una vez:",
       "translation": "Start <0>npx fudic dev</0>, open <1>http://localhost:5173/en/</1> and click <2>Add a coffee</2> once:",
+      "review": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/en/</1> y pulsa <2>Add a coffee</2> una vez:",
       "where": "src/routes/plurals-and-formats.fud",
       "at": 20
     },
@@ -150,9 +151,10 @@
       "where": "src/routes/plurals-and-formats.fud",
       "at": 23
     },
-    "fa5e8ee8": {
-      "source": "Pon también <0>\"translation\": \"Inicio\"</0> al mensaje «Home» de <1>src/locales/es/routes/index.json</1>. Guarda los catálogos y pulsa dos veces en <2>/en/</2>:",
+    "a7278a90": {
+      "source": "Pon también <0>\"translation\": \"Inicio\"</0> al mensaje «Home» de <1>src/locales/es/routes/index.json</1>. Guarda los catálogos y pulsa dos veces en <2>/</2>:",
       "translation": "Also set <0>\"translation\": \"Inicio\"</0> on the \"Home\" message in <1>src/locales/es/routes/index.json</1>. Save the catalogs and click twice on <2>/en/</2>:",
+      "review": "Pon también <0>\"translation\": \"Inicio\"</0> al mensaje «Home» de <1>src/locales/es/routes/index.json</1>. Guarda los catálogos y pulsa dos veces en <2>/en/</2>:",
       "where": "src/routes/plurals-and-formats.fud",
       "at": 24
     },
@@ -162,9 +164,10 @@
       "where": "src/routes/plurals-and-formats.fud",
       "at": 25
     },
-    "41383e1d": {
-      "source": "Abre <0>/es/</0> y pulsa una vez:",
+    "e05856cc": {
+      "source": "Abre <0>/es</0> y pulsa una vez:",
       "translation": "Open <0>/es/</0> and click once:",
+      "review": "Abre <0>/es/</0> y pulsa una vez:",
       "where": "src/routes/plurals-and-formats.fud",
       "at": 26
     },
@@ -192,9 +195,10 @@
       "where": "src/routes/plurals-and-formats.fud",
       "at": 30
     },
-    "6e77f76f": {
-      "source": "Dale <0>\"translation\": \"Tu carrito\"</0> en <1>src/locales/es/routes/index.json</1> y recarga <2>/es/</2>. El título sale en español.",
+    "a245805c": {
+      "source": "Dale <0>\"translation\": \"Tu carrito\"</0> en <1>src/locales/es/routes/index.json</1> y recarga <2>/es</2>. El título sale en español.",
       "translation": "Give it <0>\"translation\": \"Tu carrito\"</0> in <1>src/locales/es/routes/index.json</1> and reload <2>/es/</2>. The title shows in Spanish.",
+      "review": "Dale <0>\"translation\": \"Tu carrito\"</0> en <1>src/locales/es/routes/index.json</1> y recarga <2>/es/</2>. El título sale en español.",
       "where": "src/routes/plurals-and-formats.fud",
       "at": 31
     },

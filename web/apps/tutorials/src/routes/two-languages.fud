@@ -62,10 +62,9 @@ npx fudic add i18n --locales en,es</code></pre>
   locales en, es in fudic.json: fudic translate writes their catalogs
   site https://example.com in fudic.json: change it to your domain before you deploy
   i18nMeta in fudic.json: the Open Graph and Twitter &lt;meta&gt; translated, og:url with the language
-  src/layouts/_layout.fud: no lang on &lt;html&gt;, fudic writes the locale of each page
-  src/routes/index.test.ts: its visits go to /en/, the first locale</code></pre>
+  src/layouts/_layout.fud: no lang on &lt;html&gt;, fudic writes the locale of each page</code></pre>
 
-<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El comando instala <code>@@fudic/i18n</code> y escribe <code>"locales": ["en", "es"]</code> en <code>fudic.json</code>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <code>.fud</code> van en inglés, y el español es su traducción. <code>i18nMeta</code> nombra las <code>&lt;meta&gt;</code> de Open Graph y Twitter, lo que enseña un enlace compartido, para que también se traduzcan. Las otras tres líneas las verás en los pasos 4 y 5.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El comando instala <code>@@fudic/i18n</code> y escribe <code>"locales": ["en", "es"]</code> en <code>fudic.json</code>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <code>.fud</code> van en inglés, y el español es su traducción. También es el que vive en la raíz de la app. <code>i18nMeta</code> nombra las <code>&lt;meta&gt;</code> de Open Graph y Twitter, lo que enseña un enlace compartido, para que también se traduzcan. Las otras dos líneas las verás en los pasos 4 y 5.</p>
 
 <h2 id="page">2. Escribe la página</h2>
 
@@ -96,7 +95,7 @@ npx fudic add i18n --locales en,es</code></pre>
 <pre translate="no"><code>npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code>. El navegador acaba en <code>/en/</code> o en <code>/es/</code>, según el idioma que tenga configurado. Con dos idiomas, cada página existe una vez por idioma, bajo su prefijo, y la dirección sin prefijo redirige a la que mejor encaja. Cambia a mano a <code>/es/</code>: la página sigue en inglés, porque aún no hay nada traducido.</p>
+<p>Abre <code>http://localhost:5173/</code>: es la página en inglés, el primer idioma. Con dos idiomas, cada página existe una vez por idioma. La del primero sigue en su dirección de siempre, y la de cada uno de los demás va bajo su prefijo. Abre <code>http://localhost:5173/es</code>: la página sigue en inglés, porque aún no hay nada traducido.</p>
 
 <h2 id="translate">3. Extrae los textos y tradúcelos</h2>
 
@@ -160,7 +159,7 @@ npx fudic add i18n --locales en,es</code></pre>
 &#125;</code></pre>
 </ui-code>
 
-<p>Guarda el catálogo. <code>/es/</code> se recarga sola, y ya sale en español:</p>
+<p>Guarda el catálogo. <code>/es</code> se recarga sola, y ya sale en español:</p>
 
 <pre class="output" translate="no"><code>Sunrise Coffee
 Te damos la bienvenida a la tienda
@@ -175,15 +174,15 @@ Hola, Ana. Hoy tenemos café recién hecho.</code></pre>
 
 <h2 id="lang">4. El idioma de la página</h2>
 
-<p>Mira el código fuente de <code>/es/</code>. Fudic ha escrito el idioma de la página en el <code>&lt;html&gt;</code>, y en el <code>&lt;head&gt;</code> un enlace a sí misma y uno a cada una de las otras versiones:</p>
+<p>Mira el código fuente de <code>/es</code>. Fudic ha escrito el idioma de la página en el <code>&lt;html&gt;</code>, y en el <code>&lt;head&gt;</code> un enlace a sí misma y uno a cada una de las versiones:</p>
 
 <pre class="output" translate="no"><code>&lt;html lang="es"&gt;
-&lt;link rel="canonical" href="http://localhost:5173/es/"&gt;
-&lt;link rel="alternate" hreflang="en" href="http://localhost:5173/en/"&gt;
-&lt;link rel="alternate" hreflang="es" href="http://localhost:5173/es/"&gt;
+&lt;link rel="canonical" href="http://localhost:5173/es"&gt;
+&lt;link rel="alternate" hreflang="en" href="http://localhost:5173/"&gt;
+&lt;link rel="alternate" hreflang="es" href="http://localhost:5173/es"&gt;
 &lt;link rel="alternate" hreflang="x-default" href="http://localhost:5173/"&gt;</code></pre>
 
-<p>En <code>/en/</code>, el mismo layout sale con <code>lang="en"</code>. Lo que escribe el layout manda, por eso <code>fudic add i18n</code> le quitó el <code>lang="en"</code> que traía de <code>fudic new</code>: con él, <code>/es/</code> diría que está en inglés, y el lector de pantalla leería el español con la voz inglesa. Los enlaces sirven para que un buscador enseñe a cada persona la versión de su idioma. Los prefijos, los enlaces y el selector de idioma están en <a href="/docs/i18n/urls">Idiomas y URLs</a>.</p>
+<p>En <code>/</code>, el mismo layout sale con <code>lang="en"</code>. Lo que escribe el layout manda, por eso <code>fudic add i18n</code> le quitó el <code>lang="en"</code> que traía de <code>fudic new</code>: con él, <code>/es</code> diría que está en inglés, y el lector de pantalla leería el español con la voz inglesa. Los enlaces sirven para que un buscador enseñe a cada persona la versión de su idioma; <code>x-default</code>, la del primer idioma, es la que enseña a quien no habla ninguno de los dos. Los prefijos, los enlaces y el selector de idioma están en <a href="/docs/i18n/urls">Idiomas y URLs</a>.</p>
 
 <h2 id="build">5. Constrúyela y pruébala</h2>
 
@@ -191,30 +190,27 @@ Hola, Ana. Hoy tenemos café recién hecho.</code></pre>
 <pre translate="no"><code>npx fudic build</code></pre>
 </ui-code>
 
-<p>Entre lo que escribe en <code>dist/</code> están las dos versiones de la página, y una tercera sin prefijo:</p>
+<p>En <code>dist/</code> están las dos versiones de la página: la de inglés en la raíz y la de español en su carpeta.</p>
 
-<pre class="output" translate="no"><code>dist/index.html                                       0.35 kB │ gzip: 0.19 kB
-dist/en/index.html                                    3.92 kB │ gzip: 1.54 kB
-dist/es/index.html                                    3.95 kB │ gzip: 1.56 kB</code></pre>
+<pre class="output" translate="no"><code>dist/index.html                                       4.30 kB │ gzip: 1.71 kB
+dist/es/index.html                                    4.33 kB │ gzip: 1.73 kB</code></pre>
 
-<p>En una página estática no hay servidor que mire el idioma del navegador, así que <code>dist/index.html</code> lleva siempre al primero de la lista, <code>/en/</code>.</p>
+<p>En <code>fudic dev</code>, los enlaces del paso anterior salían del origen de cada petición. Una página que se genera al construir no tiene petición, así que el build los escribe sobre el <code>site</code> de <code>fudic.json</code>, el que puso <code>fudic add i18n</code>: en <code>dist/es/index.html</code> dicen <code>https://example.com/es</code>. Antes de publicar, cámbialo por tu dominio.</p>
 
-<p>En <code>fudic dev</code>, los enlaces del paso anterior salían del origen de cada petición. Una página que se genera al construir no tiene petición, así que el build los escribe sobre el <code>site</code> de <code>fudic.json</code>, el que puso <code>fudic add i18n</code>: en <code>dist/es/index.html</code> dicen <code>https://example.com/es/</code>. Antes de publicar, cámbialo por tu dominio.</p>
-
-<p>Falta el test del español. El de <code>fudic new</code>, que <code>fudic add i18n</code> pasó a <code>/en/</code>, solo mira que la portada responde. <code>/</code> ya no es una página, solo una redirección: <code>visit('/')</code> diría <code>visit('/'): redirected with 302 to /en/ — visit that URL instead</code>. Cámbialo por uno que visite cada idioma y mire su título:</p>
+<p>Falta el test del español. El de <code>fudic new</code> solo mira que la portada responde. Cámbialo por uno que visite cada idioma y mire su título:</p>
 
 <ui-code .path="src/routes/index.test.ts">
 <pre translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import &#123; visit &#125; from '@@fudic/testing';
 
-test('answers /en/ in English', async () =&gt; &#123;
-  const page = await visit('/en/');
+test('answers / in English', async () =&gt; &#123;
+  const page = await visit('/');
   expect(page.status).toBe(200);
   expect(page.getByRole('heading', &#123; level: 1 &#125;)).toHaveTextContent('Welcome to the shop');
 &#125;);
 
-test('answers /es/ in Spanish', async () =&gt; &#123;
-  const page = await visit('/es/');
+test('answers /es in Spanish', async () =&gt; &#123;
+  const page = await visit('/es');
   expect(page.status).toBe(200);
   expect(page.getByRole('heading', &#123; level: 1 &#125;)).toHaveTextContent('Te damos la bienvenida a la tienda');
 &#125;);</code></pre>

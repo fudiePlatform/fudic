@@ -1,26 +1,15 @@
 {
   "routes/localized-urls.fud": {
-    "18539944": {
-      "source": "Los tests que generó la CLI ya visitan cada página con su prefijo: <0>fudic add i18n</0> pasó el de la portada a <1>/en/</1>, y <2>fudic g page about</2>, en una app con dos idiomas, escribió el suyo con <3>/en/about</3>. Los de la solución visitan además <4>/es/</4> y <5>/es/about</5>. Lo que no recibe prefijo, como un enlace a un fichero, está en <6>Idiomas y URLs</6>.",
-      "translation": "The tests the CLI generated already visit each page with its prefix: <0>fudic add i18n</0> changed the front page''s to <1>/en/</1>, and <2>fudic g page about</2>, in an app with two languages, wrote its own with <3>/en/about</3>. The ones in the solution also visit <4>/es/</4> and <5>/es/about</5>. What does not get a prefix, such as a link to a file, is covered in <6>Languages and URLs</6>.",
-      "where": "src/routes/localized-urls.fud",
-      "at": 34
-    },
-    "92711119": {
-      "source": "El navegador dice qué idiomas prefiere en la cabecera estándar <0>Accept-Language</0>, y Fudic elige el que mejor encaja: el mismo idioma y región, después el mismo idioma y, si no hay ninguno, el primero de <1>locales</1>. Con <2>fr-FR</2>, la misma petición lleva a <3>/en/about</3>, porque no hay francés y el inglés va primero. Una dirección con prefijo nunca redirige: <4>/en/about</4> responde <5>200</5> aunque el navegador prefiera el español, porque quien la pidió eligió ese idioma.",
-      "translation": "The browser states which languages it prefers in the standard <0>Accept-Language</0> header, and Fudic picks the best match: the same language and region, then the same language and, if there is none, the first one in <1>locales</1>. With <2>fr-FR</2>, the same request goes to <3>/en/about</3>, because there is no French and English comes first. An address with a prefix never redirects: <4>/en/about</4> responds <5>200</5> even if the browser prefers Spanish, because whoever requested it chose that language.",
-      "where": "src/routes/localized-urls.fud",
-      "at": 33
-    },
     "89bb1237": {
       "source": "URLs con idioma y un selector · Tutoriales de Fudic",
       "translation": "Language URLs and a language picker · Fudic tutorials",
       "where": "src/routes/localized-urls.fud",
       "at": 0
     },
-    "0100fe5c": {
-      "source": "En una app de Fudic con dos idiomas, escribe los enlaces una vez para todos, añade un selector de idioma con translate=\"no\" y mira cómo la dirección sin prefijo elige el idioma del navegador.",
+    "9622d0a4": {
+      "source": "En una app de Fudic con dos idiomas, escribe los enlaces una vez para todos, añade un selector de idioma con translate=\"no\" y mira por qué la dirección sin prefijo es la del primer idioma.",
       "translation": "In a Fudic app with two languages, write links once for all of them, add a language picker with translate=\"no\" and see how the address without a prefix picks the browser''s language.",
+      "review": "En una app de Fudic con dos idiomas, escribe los enlaces una vez para todos, añade un selector de idioma con translate=\"no\" y mira cómo la dirección sin prefijo elige el idioma del navegador.",
       "where": "src/routes/localized-urls.fud",
       "at": 1
     },
@@ -114,9 +103,10 @@
       "where": "src/routes/localized-urls.fud",
       "at": 16
     },
-    "5701da65": {
-      "source": "Saber a qué idioma lleva la dirección sin prefijo.",
+    "2b42955e": {
+      "source": "Saber qué idioma vive en la dirección sin prefijo.",
       "translation": "Know which language the address without a prefix leads to.",
+      "review": "Saber a qué idioma lleva la dirección sin prefijo.",
       "where": "src/routes/localized-urls.fud",
       "at": 17
     },
@@ -126,9 +116,10 @@
       "where": "src/routes/localized-urls.fud",
       "at": 18
     },
-    "8e74c497": {
-      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La app tiene dos idiomas, inglés el del código, y dos páginas, la portada y <1>about</1>. Cada página existe una vez por idioma, bajo su prefijo: <2>src/routes/about.fud</2> se sirve como <3>/en/about</3> y como <4>/es/about</4>. La ruta no cambia; Fudic pone el prefijo.",
+    "583e4c59": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La app tiene dos idiomas, inglés el del código, y dos páginas, la portada y <1>about</1>. Cada página existe una vez por idioma: <2>src/routes/about.fud</2> se sirve en inglés, el primer idioma, como <3>/about</3>, y en español, bajo su prefijo, como <4>/es/about</4>. La ruta no cambia; Fudic pone el prefijo.",
       "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. The app has two languages, English being the language of the code, and two pages, the front page and <1>about</1>. Each page exists once per language, under its prefix: <2>src/routes/about.fud</2> is served as <3>/en/about</3> and as <4>/es/about</4>. The route does not change; Fudic adds the prefix.",
+      "review": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La app tiene dos idiomas, inglés el del código, y dos páginas, la portada y <1>about</1>. Cada página existe una vez por idioma, bajo su prefijo: <2>src/routes/about.fud</2> se sirve como <3>/en/about</3> y como <4>/es/about</4>. La ruta no cambia; Fudic pone el prefijo.",
       "where": "src/routes/localized-urls.fud",
       "at": 19
     },
@@ -144,21 +135,24 @@
       "where": "src/routes/localized-urls.fud",
       "at": 21
     },
-    "c65c7ec1": {
-      "source": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En <1>/en/about</1>, el mismo menú lleva a <2>/en/</2> y a <3>/en/about</3>. Escribes los enlaces una vez, y quien entra en español sigue en español al navegar.",
+    "1012033e": {
+      "source": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En <1>/about</1>, la página en inglés, el mismo menú lleva a <2>/</2> y a <3>/about</3>, tal como los escribiste. Escribes los enlaces una vez, y quien entra en español sigue en español al navegar.",
       "translation": "A link that starts with <0>/</0> gets the prefix of the page it is on. On <1>/en/about</1>, the same menu points to <2>/en/</2> and <3>/en/about</3>. You write the links once, and whoever enters in Spanish stays in Spanish while browsing.",
+      "review": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En <1>/en/about</1>, el mismo menú lleva a <2>/en/</2> y a <3>/en/about</3>. Escribes los enlaces una vez, y quien entra en español sigue en español al navegar.",
       "where": "src/routes/localized-urls.fud",
       "at": 22
     },
-    "fe039352": {
-      "source": "Para cambiar de idioma hace falta lo contrario: un enlace que lleve a otro prefijo. Un enlace que ya lleva prefijo se queda como está. Añade el selector debajo del menú:",
+    "cfbea4f8": {
+      "source": "Para cambiar de idioma hace falta lo contrario: un enlace que lleve a otro idioma. Un enlace que nombra un idioma va a ese idioma. Añade el selector debajo del menú:",
       "translation": "To switch languages you need the opposite: a link that leads to another prefix. A link that already has a prefix stays as it is. Add the picker below the menu:",
+      "review": "Para cambiar de idioma hace falta lo contrario: un enlace que lleve a otro prefijo. Un enlace que ya lleva prefijo se queda como está. Añade el selector debajo del menú:",
       "where": "src/routes/localized-urls.fud",
       "at": 23
     },
-    "026a521f": {
-      "source": "Recarga <0>/es/about</0>. Los dos enlaces del selector salen tal cual, sin un segundo prefijo:",
+    "1697ca26": {
+      "source": "Recarga <0>/es/about</0>. El enlace al español sale tal cual, sin un segundo prefijo, y el del inglés, el primer idioma, lleva a su portada, <1>/</1>:",
       "translation": "Reload <0>/es/about</0>. The picker''s two links come out as written, without a second prefix:",
+      "review": "Recarga <0>/es/about</0>. Los dos enlaces del selector salen tal cual, sin un segundo prefijo:",
       "where": "src/routes/localized-urls.fud",
       "at": 24
     },
@@ -168,9 +162,10 @@
       "where": "src/routes/localized-urls.fud",
       "at": 25
     },
-    "2f575fb1": {
-      "source": "<0><1>translate=\"no\"</1></0> dice que ese trozo no se traduce. Sin él, el inglés del código haría de «Español» un mensaje más, y en <2>/es/</2> acabaría traducido. Con él, Fudic no lo extrae, y tampoco lo tocan los traductores del navegador. Vale para todo el elemento y lo que tiene dentro.",
+    "2d47d6a2": {
+      "source": "<0><1>translate=\"no\"</1></0> dice que ese trozo no se traduce. Sin él, el inglés del código haría de «Español» un mensaje más, y en <2>/es</2> acabaría traducido. Con él, Fudic no lo extrae, y tampoco lo tocan los traductores del navegador. Vale para todo el elemento y lo que tiene dentro.",
       "translation": "<0><1>translate=\"no\"</1></0> says that this piece is not translated. Without it, the English in the code would turn \"Español\" into one more message, and on <2>/es/</2> it would end up translated. With it, Fudic does not extract it, and browser translators do not touch it either. It applies to the whole element and everything inside it.",
+      "review": "<0><1>translate=\"no\"</1></0> dice que ese trozo no se traduce. Sin él, el inglés del código haría de «Español» un mensaje más, y en <2>/es/</2> acabaría traducido. Con él, Fudic no lo extrae, y tampoco lo tocan los traductores del navegador. Vale para todo el elemento y lo que tiene dentro.",
       "where": "src/routes/localized-urls.fud",
       "at": 26
     },
@@ -198,9 +193,10 @@
       "where": "src/routes/localized-urls.fud",
       "at": 30
     },
-    "99c8c5c1": {
-      "source": "El menú está en español y el selector sigue igual. Pulsa <0>English</0> y llegas a <1>/en/</1>, con el menú en inglés y sus enlaces a <2>/en/…</2>.",
+    "4afdf9b6": {
+      "source": "El menú está en español y el selector sigue igual. Pulsa <0>English</0> y llegas a <1>/</1>, con el menú en inglés y sus enlaces sin prefijo.",
       "translation": "The menu is in Spanish and the picker stays the same. Click <0>English</0> and you arrive at <1>/en/</1>, with the menu in English and its links pointing to <2>/en/…</2>.",
+      "review": "El menú está en español y el selector sigue igual. Pulsa <0>English</0> y llegas a <1>/en/</1>, con el menú en inglés y sus enlaces a <2>/en/…</2>.",
       "where": "src/routes/localized-urls.fud",
       "at": 31
     },
@@ -209,6 +205,20 @@
       "translation": "That leaves <0>/about</0>, with no language, which is what someone types by hand or what another website links to. Request it the way a browser set to Mexican Spanish would:",
       "where": "src/routes/localized-urls.fud",
       "at": 32
+    },
+    "d75412c7": {
+      "source": "Es la página en inglés, el primer idioma, aunque el navegador prefiera el español: la dirección sin prefijo es la del primer idioma y no redirige. Cada idioma tiene una URL fija, que es lo que pide un buscador, y nadie ve una página en blanco que salta a otra. Quien prefiere el español cambia con el selector. <0>/en/about</0> no existe: el inglés ya está en <1>/about</1>.",
+      "translation": "The browser states which languages it prefers in the standard <0>Accept-Language</0> header, and Fudic picks the best match: the same language and region, then the same language and, if there is none, the first one in <1>locales</1>. With <2>fr-FR</2>, the same request goes to <3>/en/about</3>, because there is no French and English comes first. An address with a prefix never redirects: <4>/en/about</4> responds <5>200</5> even if the browser prefers Spanish, because whoever requested it chose that language.",
+      "review": "El navegador dice qué idiomas prefiere en la cabecera estándar <0>Accept-Language</0>, y Fudic elige el que mejor encaja: el mismo idioma y región, después el mismo idioma y, si no hay ninguno, el primero de <1>locales</1>. Con <2>fr-FR</2>, la misma petición lleva a <3>/en/about</3>, porque no hay francés y el inglés va primero. Una dirección con prefijo nunca redirige: <4>/en/about</4> responde <5>200</5> aunque el navegador prefiera el español, porque quien la pidió eligió ese idioma.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 33
+    },
+    "3401ef6d": {
+      "source": "Los tests que generó la CLI visitan cada página en su dirección de siempre, <0>/</0> y <1>/about</1>. Los de la solución visitan además <2>/es</2> y <3>/es/about</3>. Si prefieres que también el primer idioma lleve prefijo, y que la dirección sin prefijo redirija según el navegador, está <4>prefixFirstLocale</4>, en <5>Un prefijo también para el primero</5>. Lo que no recibe prefijo, como un enlace a un fichero, está en <6>Idiomas y URLs</6>.",
+      "translation": "The tests the CLI generated already visit each page with its prefix: <0>fudic add i18n</0> changed the front page''s to <1>/en/</1>, and <2>fudic g page about</2>, in an app with two languages, wrote its own with <3>/en/about</3>. The ones in the solution also visit <4>/es/</4> and <5>/es/about</5>. What does not get a prefix, such as a link to a file, is covered in <6>Languages and URLs</6>.",
+      "review": "Los tests que generó la CLI ya visitan cada página con su prefijo: <0>fudic add i18n</0> pasó el de la portada a <1>/en/</1>, y <2>fudic g page about</2>, en una app con dos idiomas, escribió el suyo con <3>/en/about</3>. Los de la solución visitan además <4>/es/</4> y <5>/es/about</5>. Lo que no recibe prefijo, como un enlace a un fichero, está en <6>Idiomas y URLs</6>.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 34
     },
     "bcf6102f": {
       "source": "El proyecto terminado está en <0>la solución de URLs con idioma y un selector, en GitHub</0>. Compara tu layout y tu catálogo del layout con los suyos.",
