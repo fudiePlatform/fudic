@@ -23,21 +23,21 @@ const hrefOf = (host: Element, lang: string): string | null =>
 
 test('without the versions of the page, each link goes to the home of its language', async () => {
   const t = await mount(UiLang, { props: fixture.base });
-  expect(hrefOf(t.host, 'en')).toBe('/en/');
-  expect(hrefOf(t.host, 'es')).toBe('/es/');
+  expect(hrefOf(t.host, 'en')).toBe('/');
+  expect(hrefOf(t.host, 'es')).toBe('/es');
 });
 
 test('each link goes to the same page in its language, at the section being read', async () => {
   const t = await mount(UiLang, { props: fixture.base });
   await t.settled();
-  version('en', 'https://fudic.dev/en/docs/i18n/urls');
+  version('en', 'https://fudic.dev/docs/i18n/urls');
   version('es', 'https://fudic.dev/es/docs/i18n/urls');
-  history.replaceState(null, '', '/en/docs/i18n/urls#links');
+  history.replaceState(null, '', '/docs/i18n/urls#links');
   // Connected again, as on a page that has its versions in the head when the switcher arrives.
   const parent = t.host.parentNode!;
   t.host.remove();
   parent.append(t.host);
   await t.settled();
-  expect(hrefOf(t.host, 'en')).toBe('/en/docs/i18n/urls#links');
+  expect(hrefOf(t.host, 'en')).toBe('/docs/i18n/urls#links');
   expect(hrefOf(t.host, 'es')).toBe('/es/docs/i18n/urls#links');
 });

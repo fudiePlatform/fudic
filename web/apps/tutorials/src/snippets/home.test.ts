@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest';
 import { renderSnippet } from '@fudic/testing';
 
-// A snippet renders in the app's first language, English: its links take `/en/` after the base.
+// A snippet renders in the app's first language, English, which lives at the root: no prefix.
 test('a card with a written tutorial links its title to it, under its picture', async () => {
   const t = await renderSnippet('./home.fud', 'category("first-steps", "First steps", "Create an app.", 3, true, false, false, "/tutorials/first-app")');
-  expect(t.query('h2 a')).toHaveAttribute('href', '/tutorials/en/first-app');
+  expect(t.query('h2 a')).toHaveAttribute('href', '/tutorials/first-app');
   expect(t.query('.art svg')).toHaveAttribute('aria-hidden', 'true');
   expect(t.query('.count')).toHaveTextContent('3 tutorials');
   expect(t.query('.levels')?.querySelectorAll(':scope > li')).toHaveLength(1);

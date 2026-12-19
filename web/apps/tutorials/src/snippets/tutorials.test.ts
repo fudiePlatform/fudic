@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest';
 import { renderSnippet } from '@fudic/testing';
 
-// A snippet renders in the app's first language, English: its links take `/en/` after the base.
+// A snippet renders in the app's first language, English, which lives at the root: no prefix.
 test('links a written tutorial, with its level, and marks the current one', async () => {
   const t = await renderSnippet('./tutorials.fud', 'tutorial("first-app", "Your first app", "beginner", "first-app")');
-  const link = t.query('a[href="/tutorials/en/first-app"]');
+  const link = t.query('a[href="/tutorials/first-app"]');
   expect(link).toHaveAttribute('aria-current', 'page');
   expect(link).toHaveTextContent('Beginner');
 });
@@ -18,6 +18,6 @@ test('lists a tutorial still to write without a link', async () => {
 
 test('the first steps menu leads back to the categories and lists its three tutorials', async () => {
   const t = await renderSnippet('./tutorials.fud', 'firstStepsNav("first-app")');
-  expect(t.query('a[href="/tutorials/en/"]')).toBeInTheDocument();
+  expect(t.query('a[href="/tutorials/"]')).toBeInTheDocument();
   expect(t.query('.tutorial-list')?.querySelectorAll(':scope > li')).toHaveLength(3);
 });

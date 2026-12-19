@@ -4,7 +4,7 @@ import { normalize, parts } from '../../../../server/lib/diagnostics';
 
 describe('/docs/reference/diagnostics/[code]', () => {
   test('a code shows its explanation, in English, in the colour of its severity', async () => {
-    const page = await visit('/en/docs/reference/diagnostics/FUD0010');
+    const page = await visit('/docs/reference/diagnostics/FUD0010');
     const article = page.query('article')!;
     expect(article).toHaveAttribute('lang', 'en');
     expect(article).toHaveAttribute('data-severity', 'error');
@@ -14,11 +14,11 @@ describe('/docs/reference/diagnostics/[code]', () => {
   });
 
   test('a short form of the code redirects to the canonical one', async () => {
-    await expect(visit('/en/docs/reference/diagnostics/10')).rejects.toThrow(/301 to \/docs\/reference\/diagnostics\/FUD0010/);
+    await expect(visit('/docs/reference/diagnostics/10')).rejects.toThrow(/301 to \/docs\/reference\/diagnostics\/FUD0010/);
   });
 
   test('a code that does not exist says so', async () => {
-    const page = await visit('/en/docs/reference/diagnostics/FUD9999');
+    const page = await visit('/docs/reference/diagnostics/FUD9999');
     expect(page.getByRole('status')).toHaveTextContent('FUD9999');
     expect(page.document.querySelector('article')).toBeNull();
   });

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { visit } from '@fudic/testing';
 
-test('answers /en/docs/reactivity/lifecycle', async () => {
-  const page = await visit('/en/docs/reactivity/lifecycle');
+test('answers /docs/reactivity/lifecycle', async () => {
+  const page = await visit('/docs/reactivity/lifecycle');
   expect(page.status).toBe(200);
 });
