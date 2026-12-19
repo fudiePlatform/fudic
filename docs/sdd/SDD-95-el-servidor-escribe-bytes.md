@@ -584,3 +584,43 @@ Nada.
   poco que le queda al módulo.
 
 ### 8.2. Tomadas al implementar
+
+**La foto de partida (fase 0, 2026-12-19, sobre `main` en `a6fdb8cd`).** Guardada fuera del
+repo: los `.html` del `dist` de las tres apps (508), el HTML de cada página renderizada desde
+su módulo de `edge/` (512, incluidas las de diagnósticos, que se pintan en cada petición) y la
+salida de `scripts/measure-render.mjs`.
+
+| `edge/` | Rutas `en` (bruto / gzip) | Rutas `es` | Compartido `c/` | Total |
+|---|---|---|---|---|
+| `site` | 19 334 / 3 388 KB | 19 365 / 3 437 KB | 428 / 141 KB | 39 642 / 6 973 KB |
+| `mcp` | 1 783 / 378 KB | 1 787 / 382 KB | 87 / 28 KB | 3 767 / 790 KB |
+| `tutorials` | 6 479 / 1 305 KB | 6 486 / 1 323 KB | 94 / 31 KB | 13 351 / 2 663 KB |
+
+Las rutas cuentan los tres ficheros de cada una (el módulo de render, `-server` y
+`-hydration`). `docs-architecture.js`: 1 401 384 bytes. Los chunks del service worker de
+`examples/workspace` (`dist/sw/c`): `admin`, 12 ficheros, 63 959 / 26 802 bytes (el mayor,
+`fallos`, 31 120); `tienda`, 5 ficheros, 18 562 / 8 737 bytes.
+
+Primer byte del cuerpo y página completa (mediana de 20 renders tras 3 de calentamiento, en una
+máquina con otra sesión trabajando, así que las cifras absolutas llevan ruido; la comparación de
+la fase 7 se hace en las mismas condiciones):
+
+| Página | Primer byte | Cuerpo | Completa | Trozos |
+|---|---|---|---|---|
+| `docs/architecture` | 0,13 ms | 5,43 ms | 16,26 ms | 8 |
+| `docs/cli/add` | 0,13 ms | 4,58 ms | 10,05 ms | 4 |
+| `/` | 0,13 ms | 3,42 ms | 10,91 ms | 5 |
+| `docs/reference/diagnostics/FUD0820` | 0,32 ms | 4,16 ms | 6,53 ms | 3 |
+
+**La interfaz del escritor, completada con la sesión de tests.** §3.1 nombraba lo esencial; para
+escribirlo y probarlo hicieron falta estas piezas, que no cambian nada de lo que sale:
+`raw(text)` para el texto que va tal cual (el contenido de `<style>`/`<script>`, las hojas y los
+bloques JSON); `flush()` como punto de envío, con `htmlWriter(sink)` y `htmlStream(run)` para
+crear el escritor; `mark()`/`insert(text)` para que el bloque de una parte vaya delante de ella
+(en la parte 0, justo detrás de `<body …>`); `shadow(host, init)`/`endShadow()`, que escriben el
+`<template shadowrootmode>` con las reglas de hoy y los `<link>` de `data-fud-sheets`;
+`textarea(value)`, `select(value)`/`endSelect()` y `endOption()` para las propiedades vivas, con
+una `<option>` sin `value` retenida hasta su cierre para decidir `selected` por su texto;
+`StartTag.get(name)`, para que el hijo lea su id y su `data-fud-adopt`. Los trozos se entregan
+uno a uno y solo en `flush()`; ningún code point se parte; un trozo estático de `STREAM_BUFFER`
+bytes o más sale por referencia, y uno menor que no cabe se copia en un buffer nuevo.

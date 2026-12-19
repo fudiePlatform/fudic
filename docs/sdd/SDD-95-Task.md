@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 0 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 2 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -16,11 +16,11 @@
 
 ## Fase 0 — La foto de hoy
 
-- [ ] **1. El script de medida** (`scripts/measure-render.mjs`, criterio 21): importa cada módulo
+- [x] **1. El script de medida** (`scripts/measure-render.mjs`, criterio 21): importa cada módulo
   de ruta de `web/apps/*/.fudic/edge`, renderiza cada ruta varias veces tras calentar y anota por
   ruta el tiempo hasta el primer byte del cuerpo (el primero tras el `</head>`), el tiempo total y
   los bytes. Escribe un JSON comparable.
-- [ ] **2. La foto**: `pnpm build` de la web en `main`. Se guardan fuera del repo el `dist` de las
+- [x] **2. La foto**: `pnpm build` de la web en `main`. Se guardan fuera del repo el `dist` de las
   tres apps (los `.html`), el tamaño en bruto y con gzip de cada `edge/` (por idioma y en total) y
   de los chunks de ruta del service worker, y la salida del script de la tarea 1. Las cifras van a
   §8.2.
