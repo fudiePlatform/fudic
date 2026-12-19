@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 21 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 22 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -100,7 +100,7 @@
 
 ## Fase 6 — El service worker
 
-- [ ] **25. El renderer publicado** (§4.9): el nuevo `@fudic/ssr` como builtin del worker; el
+- [x] **25. El renderer publicado** (§4.9): el nuevo `@fudic/ssr` como builtin del worker; el
   worker entrega el `ReadableStream` de `renderRoute`. Sin código de render propio.
 - [ ] **26. El worker, probado** (criterio 23): `examples/workspace` con `sw.json`; una página
   servida por el worker igual que servida por el servidor, y su primer byte de cuerpo medido.

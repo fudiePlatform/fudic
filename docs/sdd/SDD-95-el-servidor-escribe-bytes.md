@@ -776,3 +776,9 @@ cuerpo pasa de 1 846 ms a 99 ms y la de las páginas completas de 3 500 ms a 101
 runtime. `loadedPieces` las ordena por URL, y la URL lleva la huella del contenido de cada pieza:
 al reconstruir el runtime cambian las huellas y el orden alfabético se invierte. No sale del
 escritor, que no toca esas URL; comparadas como conjunto, las 1 020 páginas son idénticas.
+
+**El service worker (fase 6).** No pide código: los chunks de ruta que enlaza exportan
+`render(ctx)`, que es `renderRoute(ROUTE, ctx)` sobre el `@fudic/ssr` que el worker les da como
+builtin, y el router del worker ya entrega el `ReadableStream` que devuelve. El renderer publicado
+es el `runtime/` de `@fudic/ssr`, construido desde el nuevo. El `close` de las fases 2–4 (run
+50554331713) pasó todos los e2e, los de `examples/workspace` con su worker incluidos.
