@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 14 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 17 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -69,15 +69,15 @@
 
 ## Fase 3 — Snippets
 
-- [ ] **17. Los tramos expandidos, señalados** (§4.7): el emisor sabe, por la tabla de regiones
+- [x] **17. Los tramos expandidos, señalados** (§4.7): el emisor sabe, por la tabla de regiones
   de SDD-29, qué tramo salió de qué `@render` y con qué argumentos.
-- [ ] **18. La función del snippet**: compilada una vez desde su cuerpo y su fichero, con sus
+- [x] **18. La función del snippet**: compilada una vez desde su cuerpo y su fichero, con sus
   parámetros, sus valores por defecto y sus nombres libres (Oxc, el análisis de scope de SDD-30)
   en la firma. Cada `@render` llama a la función y pasa sus argumentos y sus nombres libres.
   Snippet que llama a snippet.
-- [ ] **19. El módulo de un documento de snippets** (§3.3): uno por documento y por idioma, que
-  exporta una función por snippet, importa los `render` de sus componentes y tiene su propio
-  source map. `@fudic/vite` lo compila como un módulo más y el bundler lo comparte.
+- [x] **19. El módulo de cada función, por contenido** (§3.3, §8.2): `fudic:snippet/<huella>`, que
+  recibe los `render` de sus componentes como parámetros y tiene su propio source map.
+  `@fudic/vite` lo resuelve en cada pasada que compila un `.fud` y el bundler lo comparte.
 - [ ] **20. Tests de la fase** (criterios 7–13): markup una vez en servidor y plantilla una vez en
   cliente, el chunk compartido sin lo que no se llama, nombres libres, anidamiento, valores por
   defecto, source map, y los tests de SDD-29 sin cambios.

@@ -262,10 +262,13 @@ $w.s($S[0]); $w.attr(cls); $w.s($S[1]); $w.text(name); $w.s($S[2]);
 
 ### 3.3. Snippets
 
-- Un `@snippet` declarado en el documento se emite como función en el módulo de ese documento.
-- Un documento de snippets (`snippet-document`) **emite módulo**: uno por documento y por
-  idioma, que exporta una función por snippet. Las páginas que lo importan llaman a esas
-  funciones y el bundler lo pone en un chunk compartido.
+- Cada `@render` es una llamada a una función. La función se compila en la página que la llama,
+  con lo que esa página sabe de ella (qué se hidrata, sus ids, su espacio en blanco), y se emite
+  como un módulo virtual con nombre por contenido, `fudic:snippet/<huella>`, igual que las hojas
+  (§3.4). Dos páginas que compilan la misma función importan el mismo módulo, y el bundler lo
+  saca a un chunk compartido.
+- Sin `@fudic/vite` (los tests del compilador), la función va en el propio módulo de la página.
+- Un documento de snippets (`snippet-document`) sigue sin emitir módulo propio.
 - SDD-29 sigue siendo la gramática, la resolución, el arrastre de componentes y sus
   diagnósticos. Cambia solo lo que se emite.
 
@@ -423,13 +426,11 @@ sabe qué tramo del árbol salió de qué `@render`.
   la añade a la firma de la función. Cada llamada pasa esos nombres tal como los ve en su
   scope. Un nombre que no existe en un punto de llamada da el mismo error de TypeScript que hoy.
 - Un snippet que llama a otro llama a su función. La recursión sigue prohibida (SDD-29 §4.6).
-- **Dónde vive.** Un `@snippet` del propio documento, en el módulo del documento. Uno de un
-  documento de snippets, en el módulo de ese documento (§3.3), que importa los `render` de los
-  componentes que usan sus snippets. El bundler elimina lo que no se llama, así que solo se
-  arrastran los componentes de los snippets usados (SDD-29 §4.5 sigue cumpliéndose).
-- **Mapa de fuentes.** El módulo de un documento de snippets tiene su propio mapa, con su fichero
-  como única fuente. Una función de snippet local va en el mapa del documento, que ya es su
-  fuente.
+- **Dónde vive.** En un módulo `fudic:snippet/<huella>` (§3.3), que recibe como parámetros los
+  `render` de los componentes que usa. Solo se compila lo que se llama, así que solo se arrastran
+  los componentes de los snippets usados (SDD-29 §4.5 sigue cumpliéndose).
+- **Mapa de fuentes.** El módulo de un snippet tiene su propio mapa, con el fichero del snippet
+  como fuente.
 
 **Cliente.** En la mitad de cliente, el markup estático de un snippet es su plantilla, y dos
 llamadas con el mismo HTML ya comparten plantilla (`Templates`, SDD-85 §4.1). El código de
@@ -480,9 +481,9 @@ descarga (SDD-45 §4.10) es el nuevo `@fudic/ssr`.
 7. Un snippet de unos 10 KB de markup estático llamado 10 veces en una página: su markup sale una
    vez en el módulo de servidor de la página y su plantilla una vez en la mitad de cliente.
 8. `docs/architecture`: las 7 escenas de `architectureArt` salen una vez en todo el build de
-   `site`, en el módulo del documento `snippets/architecture.fud`.
-9. Un documento de snippets usado por dos páginas sale en un solo chunk, que importan las dos.
-   Uno de sus snippets que nadie llama no está en ese chunk, ni los componentes que solo él usa.
+   `site`, en un módulo `fudic:snippet/<huella>`.
+9. Un snippet llamado igual desde dos páginas sale en un solo chunk, que importan las dos. Un
+   snippet que nadie llama no está en el build, ni los componentes que solo él usa.
 10. Un snippet que usa un nombre del punto de llamada (una variable de un `@foreach` del
     llamante) pinta en cada llamada el valor de su sitio.
 11. Un snippet que llama a otro, y un parámetro con valor por defecto que la llamada omite, pintan
@@ -561,9 +562,10 @@ Nada.
   nombres del punto de llamada, y con texto pegado eso funcionaba solo. Con una función, esos
   nombres tienen que entrar por algún sitio, y la lista sale del cuerpo, no de cada llamada: la
   firma es una sola.
-- **Un módulo por documento de snippets, no una copia por página que lo use.** Copiar la función
-  en cada módulo llamante quitaría la repetición dentro de una página, pero la dejaría entre las
-  140 páginas de `/docs` que usan `docsNav`.
+- **Un módulo por contenido, no una copia por página que lo use.** Copiar la función en cada
+  módulo llamante quitaría la repetición dentro de una página, pero la dejaría entre las 140
+  páginas de `/docs` que usan `docsNav`. (Al implementar, el módulo pasó de «uno por documento de
+  snippets» a «uno por contenido»: ver §8.2.)
 - **En el cliente, la adopción de un snippet se queda en cada llamada** (§4.7). La forma de
   enlazar cada hueco (suscripción o escritura única) depende de lo que el llamante sabe de cada
   argumento, y dos llamadas al mismo snippet pueden pasar una señal y una constante. El markup, que
@@ -672,3 +674,42 @@ ninguna ruta reactiva, así que §4.5 no aparece en ella; en `examples/basic` y
 `examples/workspace` las rutas reactivas salen con `<body data-fud-id="0">`.
 `docs-architecture.js` baja de 1 401 384 a 119 000 bytes antes de tocar los snippets, y el cuerpo
 de esa página sale en 0,20 ms en lugar de 5,43 ms; ninguna página tarda más que en la foto.
+
+**Los snippets, por contenido (fase 3, decisión de Pedro).** §3.3 decía un módulo por documento
+de snippets, compilado aparte. Compilado aparte no sabe lo que solo sabe la página que llama: qué
+instancias se hidratan, sus ids, el espacio en blanco que la rodea. Así que cada función se
+compila en la página que la llama, con ese contexto, y va a un módulo virtual
+`fudic:snippet/<huella>`, como las hojas. Dos páginas que compilan el mismo código importan el
+mismo módulo; dos que lo compilan distinto (porque en una se hidrata y en otra no) tienen cada una
+el suyo, que es lo correcto. Los criterios 8 y 9 pasan a «una vez en el build».
+
+**Cómo sale la función (fase 3).** La expansión de SDD-29 no cambia: además, apunta dónde cayó
+cada `@render` en el texto expandido y dónde escribió cada argumento (`snippetRegions(doc)`).
+El emisor de servidor, al llegar a una lista de hijos que cubre justo ese tramo, lo emite otra vez
+aparte, leyendo una *vista* del texto en la que cada argumento es el nombre de su parámetro,
+rellenado con espacios hasta la misma longitud, así que todos los spans siguen valiendo. Lo que
+sale es el cuerpo de la función, escrito por el mismo emisor que lo habría escrito en su sitio.
+Los nombres que ese cuerpo lee y no declara (las variables del llamante, `data`, `io`, `$ioc`,
+los `render` de los componentes, otra función de snippet) se sacan del propio código con Oxc y
+se reciben como parámetros: la lista sale del código, así que no se queda corta ni nombra algo
+que el llamante no tenga. Quedan fuera los globales del lenguaje y los del navegador o Node,
+porque pasar `window` en el servidor lanzaría donde leerlo tras un `typeof` no lo hacía. Dos
+llamadas que dan el mismo código, quitado el relleno, son una función.
+
+Un tramo se queda copiado, como hoy, cuando solo significa algo en su sitio: lleva `@{ … }` o
+`@await`, o un hueco del layout; su código usa `this`, `arguments` o `await`, o asigna a un nombre
+que recibiría; o un argumento nombra una señal del componente, porque una señal que cruza por su
+nombre cruza como su valor y tras un parámetro cruzaría como el objeto. Un argumento se evalúa una
+vez, al llamar, como en una función; copiado se evaluaba en cada lectura.
+
+Sin `@fudic/vite` (los tests del compilador) las funciones se declaran en el módulo que las llama,
+sobre su `$S`. Con él, cada una es un módulo `fudic:snippet/<huella>` con sus propios trozos y su
+mapa contra el fichero del snippet. La medida lo justifica: en un módulo de página aislado, una
+llamada con argumentos constantes copiada en su sitio la reduce el empaquetador al plegar las
+condiciones (`"architecture" === "getting-started"` es `false`), y la función no; lo que gana es
+que las 140 páginas de `/docs` importan una sola copia del menú.
+
+Con los módulos por contenido, los 508 `.html` del `dist` y las 512 páginas renderizadas desde
+`edge/` siguen idénticos a la foto. `docs-architecture.js` baja a 31 242 bytes; las siete escenas
+de `architectureArt` están en un solo chunk del build de `site`, y el `edge/` de `site` pasa de
+39 642 KB a 13 266 KB en bruto (antes de la fase 4).

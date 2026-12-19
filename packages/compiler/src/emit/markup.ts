@@ -56,7 +56,10 @@ import { awaitedField, blocksOf, loopHead, rawChild, type LoopNode } from './con
 import { EMPTY_CONTROLS, type ControlPlan, type MarkerSite } from './controls.js';
 import { SOURCE_ATTRIBUTE, type SourceStamp } from './source-locations.js';
 import { headScriptNeeds } from './parts.js';
-import type { PieceWriter } from './pieces.js';
+import { PieceWriter, StaticTable } from './pieces.js';
+import type { LinePart } from './writer.js';
+import type { SnippetRegion } from '../expand/index.js';
+import { paramMarker, receivedNames, type SnippetTable } from './snippets.js';
 
 /** `render` + PascalCase of a `prefix-name` tag: `app-button` → `renderAppButton`. */
 export const renderName = (tag: string): string =>
@@ -291,7 +294,22 @@ export interface MarkupOptions {
    * already and paints nothing.
    */
   readonly parts?: string;
+  /**
+   * Where each `@render` of the file landed (SDD-95 §4.7), and the table its functions go to.
+   * Without both, every call stays written in place, as the expansion left it.
+   */
+  readonly snippets?: { readonly regions: readonly SnippetRegion[]; readonly table: SnippetTable };
 }
+
+/** What a snippet's markup cannot hold to be a function: what only means something in place. */
+const IN_PLACE: ReadonlySet<string> = new Set(['inline-code', 'await', 'render-body', 'render-section']);
+
+/** Where an item starts and ends in the source. */
+const startOf = (item: EmitItem): number => (item.kind === 'run' ? item.at : item.node.span.start);
+const endOf = (item: EmitItem): number => (item.kind === 'run' ? item.end : item.node.span.end);
+
+/** Every identifier-like word of a text. */
+const WORDS = /[A-Za-z_$][\w$]*/gu;
 
 /**
  * Whether a list holds, at any depth, a point where the page is cut or the route writes in: an
@@ -324,8 +342,14 @@ export function inParts(entry: StructuredDocument): boolean {
 }
 
 export class MarkupEmitter {
-  readonly #source: string;
-  readonly #w: PieceWriter;
+  /** The text spans read from: the file, or — inside a snippet's function — its view. */
+  #source: string;
+  /** Where the walk writes: the module's body, or a snippet's function. */
+  #w: PieceWriter;
+  readonly #regions: ReadonlyMap<number, readonly SnippetRegion[]>;
+  readonly #snippets: SnippetTable | undefined;
+  /** The regions being written as functions now: none of them is a call inside itself. */
+  readonly #active = new Set<SnippetRegion>();
   readonly #isComponent: (tag: string) => boolean;
   readonly #linker: AssetLinker;
   readonly #slots: string | undefined;
@@ -382,6 +406,14 @@ export class MarkupEmitter {
     this.#styled = options.styled;
     this.#projectAdopt = options.projectAdopt;
     this.#sheets = options.sheets;
+    const regions = new Map<number, SnippetRegion[]>();
+    for (const region of options.snippets?.regions ?? []) {
+      const list = regions.get(region.span.start) ?? [];
+      list.push(region);
+      regions.set(region.span.start, list);
+    }
+    this.#regions = regions;
+    this.#snippets = options.snippets?.table;
   }
 
   /**
@@ -426,18 +458,113 @@ export class MarkupEmitter {
     // two runs only blocks separate come back from HTML as one text node, so the client needs a
     // boundary — and a boundary the server did not paint is a hydration that adopts nothing.
     const marks = new Set(markerSites(items).map((site) => site.at));
-    items.forEach((item, i) => {
+    for (let i = 0; i < items.length; i++) {
       if (marks.has(i)) this.#w.html('<!---->');
-      if (item.kind === 'run') this.#run(item);
-      // Where the item sits in its level is what a construct's body needs: its own edges
-      // are the container's only when nothing renders on that side of it (BUG-21 §4.2.b).
-      else {
-        // Whether text may follow it is what decides if a body of it closes with a comment.
-        const follow = isConstructNode(item.node) && textMayFollow(items, i, follows);
-        this.#emit(item.node, bodyContext(this.#at, i === 0, i === items.length - 1), follow);
+      const last = this.#call(items, i, marks, follows);
+      if (last !== undefined) {
+        i = last;
+        continue;
       }
-    });
+      this.#item(items, i, follows);
+    }
     return items;
+  }
+
+  /** One item of a list. */
+  #item(items: readonly EmitItem[], i: number, follows: boolean): void {
+    const item = items[i]!;
+    if (item.kind === 'run') {
+      this.#run(item);
+      return;
+    }
+    // Where the item sits in its level is what a construct's body needs: its own edges are the
+    // container's only when nothing renders on that side of it (BUG-21 §4.2.b). Whether text
+    // may follow it is what decides if a body of it closes with a comment.
+    const follow = isConstructNode(item.node) && textMayFollow(items, i, follows);
+    this.#emit(item.node, bodyContext(this.#at, i === 0, i === items.length - 1), follow);
+  }
+
+  /**
+   * A `@render` whose markup is items `i` to some `j` of this list, written as a call to its
+   * function (SDD-95 §4.7). The index of the last item it covers, or `undefined` when there is
+   * none there or it stays in place.
+   */
+  #call(items: readonly EmitItem[], i: number, marks: ReadonlySet<number>, follows: boolean): number | undefined {
+    const table = this.#snippets;
+    if (table === undefined) return undefined;
+    for (const region of this.#regions.get(startOf(items[i]!)) ?? []) {
+      if (this.#active.has(region)) continue;
+      let last: number | undefined;
+      for (let j = i; j < items.length && endOf(items[j]!) <= region.span.end; j++) {
+        if (endOf(items[j]!) === region.span.end) last = j;
+      }
+      if (last !== undefined && this.#asFunction(table, region, items, i, last, marks, follows)) return last;
+    }
+    return undefined;
+  }
+
+  /**
+   * Items `i` to `last`, the markup of `region`, as a call to its function — or `false`, having
+   * written nothing, when the markup only means what it means in place.
+   *
+   * The body is the same walk over the same items, but reading a VIEW of the source: each place
+   * an argument of this call went holds the name of its parameter, padded to the same length,
+   * so every span still points at what it pointed at and the code reads the parameter instead.
+   */
+  #asFunction(
+    table: SnippetTable,
+    region: SnippetRegion,
+    items: readonly EmitItem[],
+    i: number,
+    last: number,
+    marks: ReadonlySet<number>,
+    follows: boolean,
+  ): boolean {
+    const nodes = items.slice(i, last + 1).flatMap((item) => (item.kind === 'node' ? [item.node] : []));
+    if (holdsCut(nodes, IN_PLACE)) return false;
+    const source = this.#source;
+    // A signal handed over by name crosses as its value (`crossingExpr`), which is decided by the
+    // name: behind a parameter it would cross as the object.
+    const named = region.args.some((a) => (source.slice(a.at.start, a.at.end).match(WORDS) ?? []).some((word) => this.#signals.has(word)));
+    if (named) return false;
+    let view = '';
+    let cursor = 0;
+    const first = new Map<number, { readonly text: string; readonly src: number }>();
+    for (const arg of region.args) {
+      if (!first.has(arg.param)) first.set(arg.param, { text: source.slice(arg.at.start, arg.at.end), src: arg.at.start });
+      view += source.slice(cursor, arg.at.start) + paramMarker(arg.param).padEnd(arg.at.end - arg.at.start, ' ');
+      cursor = arg.at.end;
+    }
+    view += source.slice(cursor);
+    const params = [...first.keys()].sort((a, b) => a - b);
+    const markers = params.map(paramMarker);
+
+    const outer = { source, w: this.#w, id: this.#id };
+    const pieces = table.separate ? new StaticTable() : this.#w.table;
+    const body = new PieceWriter(pieces);
+    this.#source = view;
+    this.#w = body;
+    this.#id = 0;
+    this.#active.add(region);
+    for (let k = i; k <= last; k++) {
+      if (k > i && marks.has(k)) body.html('<!---->');
+      this.#item(items, k, follows);
+    }
+    body.flush();
+    this.#active.delete(region);
+    this.#source = outer.source;
+    this.#w = outer.w;
+    this.#id = outer.id;
+
+    const received = receivedNames(markers, body.toString());
+    if (received === null) return false;
+    const name = table.add([...markers, ...received], body, pieces);
+    const parts: LinePart[] = [`${name}($w`];
+    for (const param of params) parts.push(', ', first.get(param)!);
+    for (const free of received) parts.push(`, ${free}`);
+    parts.push(');');
+    this.#w.mappedLine(...parts);
+    return true;
   }
 
   /**
@@ -476,7 +603,10 @@ export class MarkupEmitter {
       this.#w.html(escapeText(run.text));
       return;
     }
-    this.#w.mappedLine('$w.text(', ...run.value, ');');
+    // Its holes are read again from the text in force: inside a snippet's function, the view.
+    const source = this.#source;
+    const value = run.value.map((part) => (typeof part === 'string' ? part : { ...part, text: source.slice(part.src, part.src + part.text.length) }));
+    this.#w.mappedLine('$w.text(', ...value, ');');
   }
 
   /**

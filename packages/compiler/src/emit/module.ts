@@ -29,6 +29,8 @@ import { hasForeignDisplay, hostDisplay, type Boxes, type Display } from './disp
 import { CodeWriter, type EmitMapping } from './writer.js';
 import { MarkupEmitter, renderName } from './markup.js';
 import { PieceWriter, StaticTable } from './pieces.js';
+import { SnippetTable, type SnippetModule } from './snippets.js';
+import { snippetRegions } from '../expand/index.js';
 import { stampOption, type SourceLocator } from './source-locations.js';
 import {
   AssetLinker,
@@ -137,6 +139,12 @@ export interface EmitOptions {
    * Absent, and the emit is what it always was, byte for byte.
    */
   readonly componentSheet?: (name: string, css: string) => string;
+  /**
+   * The specifier of a module holding `code`, the server function of a snippet, INJECTED: the
+   * host names it by its content, so two pages that compile the same function import one module
+   * (SDD-95 §3.3). Absent, each function is declared in the module that calls it.
+   */
+  readonly snippetModule?: SnippetModule;
   /**
    * Module specifier for a linked component, INJECTED — the compiler never touches
    * `node:path`, so it cannot compute a path relative to the importing module. Default:
@@ -408,6 +416,7 @@ function buildComponentModule(
   const hydratable = hydratableTags(graph);
   const statics = new StaticTable();
   const bodyW = new PieceWriter(statics);
+  const snippets = new SnippetTable(options.snippetModule);
   const space = spaceModeOf(comp.tag, componentStyleNode(comp.doc));
   // A component OWNS a container as soon as it declares one provider, whatever zone it went
   // to — the map has to have a node for it either way, because the node is what the browser
@@ -445,6 +454,7 @@ function buildComponentModule(
     styled: styledTags(graph),
     projectAdopt: projectAdoptOf(options.projectStyles, options.styleChains),
     ...withSheets(graph, options, linker),
+    snippets: { regions: snippetRegions(comp.doc), table: snippets },
   });
   // The host's own attributes FIRST, so `$host` is declared before anything below could read
   // it — and inside the markup body, which `appendWriter` puts after the props, the inert
@@ -474,6 +484,7 @@ function buildComponentModule(
   // The one function that decides a summary's list on both ends (BUG-42 §4.6).
   if (em.summaries) w.line("import { summaryEntriesOf } from '@fudic/forms';");
   for (const tag of em.used) w.line(`import { render as ${renderName(tag)} } from ${specifier(tag)};`);
+  for (const line of snippets.imports()) w.line(line);
   // The neutral zone's imports, hoisted — decision 33.c, which until SDD-34 was true of
   // `@client` alone. It is what lets a form live in its own `.ts` and be reached by BOTH
   // ends: the server renders its values into the HTML and the client hydrates the same
@@ -487,12 +498,14 @@ function buildComponentModule(
     linked.length > 0 ||
     em.summaries ||
     em.used.size > 0 ||
+    snippets.imports().length > 0 ||
     neutralImports.length > 0 ||
     linker.imports().length > 0;
   if (preamble) w.line('');
   w.line(`export const tag = ${JSON.stringify(comp.tag)};`);
   w.line(`export const css = ${css};`);
   if (!statics.empty) w.line(statics.declaration());
+  snippets.declare(w);
   w.line('');
   // The fourth parameter is the container this component resolves from, and every component
   // declares it whether or not it uses one: a component has no way of knowing whether the

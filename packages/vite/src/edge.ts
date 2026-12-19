@@ -34,6 +34,7 @@ import { EDGE_PREFIX, FUNCTIONS_FILE, FUNCTIONS_ID } from './constants.js';
 import { SERVER_ROOT_ID } from './api-root.js';
 import { nestedTarget, serializeMap, type NestedArtifact, type NestedOutputOptions } from './nested.js';
 import { LinkedAssets } from './linked-assets.js';
+import { snippetPlugin } from './snippet-modules.js';
 import { alternatesOf, idWithoutLocale, localePlugin, localeTarget, pageModuleOf, withLocale, type LocaleContext } from './i18n.js';
 
 /** The input name of `functions.mjs`. */
@@ -243,6 +244,7 @@ export async function runEdgePass(
     base,
     logLevel: 'error',
     plugins: [
+      snippetPlugin(),
       ...(extras.locale === undefined ? [] : [localePlugin(extras.locale)]),
       edgePlugin(routes, io, base, styles, assets, runtimeFor, reporter, extras),
     ],

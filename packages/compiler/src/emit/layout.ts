@@ -33,6 +33,8 @@ import { childTargets, entryCellSlots } from './state.js';
 import { hasDependencyInjection } from './di.js';
 import { needsRuntime, routeBlocksOf, writeBodyOpen, writeMapConstants, writeHydrationBlocks } from './maps.js';
 import { PieceWriter, StaticTable } from './pieces.js';
+import { SnippetTable } from './snippets.js';
+import { snippetRegions } from '../expand/index.js';
 import type { DocumentGraph, ResolvedLayout } from './resolve.js';
 import { pageHintsOf, styledTags, withSheets, type EmitOptions, type EmitOutput } from './module.js';
 import { projectAdoptOf, renderProjectStyles } from './project-styles.js';
@@ -146,6 +148,7 @@ function buildLayoutModule(
   // author wrote `@RenderBody()` (the MarkupEmitter resolves the directive nodes).
   const statics = new StaticTable();
   const bodyW = new PieceWriter(statics);
+  const snippets = new SnippetTable(options.snippetModule);
   const em = new MarkupEmitter({
     source,
     ...stampOption(options, layout.path, layout.path === graph.entryPath ? graph.entryMap : undefined),
@@ -154,6 +157,7 @@ function buildLayoutModule(
     linker,
     slots: SLOTS,
     anchors: true,
+    snippets: { regions: snippetRegions(doc), table: snippets },
     hydratable: hydratableTags(graph),
     formAssociated: formAssociatedTags(graph),
     bridges: bridgeIds(graph),
@@ -224,11 +228,13 @@ function buildLayoutModule(
   const w = new CodeWriter();
   w.line(`import { ${[...(statics.empty ? [] : ['statics']), 'startTag', 'escapeText', 'escapeAttr'].join(', ')} } from '@fudic/ssr';`);
   writeImports(w, em.used, specifierResolver(graph, options.componentSpecifier, ext), linker);
+  for (const line of snippets.imports()) w.line(line);
   // The pieces of `@fudic/i18n` the compiler imports for a language's version: a dynamic link
   // or a plural of the layout's own markup calls them.
   for (const statement of code.i18n) w.line(statement);
   w.line('');
   if (!statics.empty) w.line(statics.declaration());
+  snippets.declare(w);
 
   // The first parameter is the request's writer, which the route's slots write into too. The
   // fourth is the route's container, handed over untouched: a layout owns no container of its
@@ -372,6 +378,8 @@ function buildRouteModule(
   const parts = parted ? { parts: PARTS } : {};
   const statics = new StaticTable();
   const bodyW = new PieceWriter(statics);
+  const snippetTable = new SnippetTable(options.snippetModule);
+  const snippets = { snippets: { regions: snippetRegions(route), table: snippetTable } };
   const stamp = stampOption(options, graph.entryPath, graph.entryMap);
   // The attributes the compiler adds to a bound element — `novalidate`, `aria-describedby`, the id a
   // summary links to, `accept` — painted by the server as on a component: the client chunk of the
@@ -402,6 +410,7 @@ function buildRouteModule(
     controls,
     ...fileSheets,
     ...parts,
+    ...snippets,
   });
   // The slots the layout puts each hole in (SDD-48). Known here and not only in the layout:
   // the route builds the nodes, so the route is the one that stamps them — and a route has
@@ -434,6 +443,7 @@ function buildRouteModule(
     controls,
     ...fileSheets,
     ...parts,
+    ...snippets,
   });
   for (const section of route.sections as readonly SectionNode[]) {
     if (section.name === '') continue;
@@ -510,6 +520,7 @@ function buildRouteModule(
   // A summary painted by the page itself, in its body or in a section — the same import a
   // component module adds (BUG-42 §4.6).
   if (em.summaries || sectionEm.summaries) w.line("import { summaryEntriesOf } from '@fudic/forms';");
+  for (const line of snippetTable.imports()) w.line(line);
   w.line('');
   w.line(`const COMPONENTS = [${componentPairs(graph, moduled).join(', ')}];`);
   if (projectStylesLine !== null) w.line(projectStylesLine);
@@ -518,6 +529,7 @@ function buildRouteModule(
     w.line(`const STYLE_POLYFILL = ${tpl(STYLE_POLYFILL_MIN)};`);
   }
   if (!statics.empty) w.line(statics.declaration());
+  snippetTable.declare(w);
   // The maps belong to the ROUTE and not to the layout, and that is not a placement choice:
   // `resolveDocument(route)` reaches the components of the whole chain — the layout's own
   // included — while a layout module is emitted from its own graph and cannot see the

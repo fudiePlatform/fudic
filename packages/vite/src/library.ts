@@ -39,6 +39,7 @@ import {
 } from './runtime-link.js';
 import { transformFudClient, transformFudIoc, type ProjectStyles } from './transform.js';
 import { IOC_SUFFIX } from '@fudic/compiler';
+import { snippetPlugin } from './snippet-modules.js';
 
 /** A component of a library, by its tag. */
 export interface LibraryComponent {
@@ -363,7 +364,7 @@ async function run(
     publicDir: false,
     resolve: { alias: ctx.alias as never },
     // Ours first: it sees an import before the language does, and resolves through it.
-    plugins: [plugin, localePlugin(ctx.locale)],
+    plugins: [snippetPlugin(), plugin, localePlugin(ctx.locale)],
     build: {
       write: false,
       emptyOutDir: false,

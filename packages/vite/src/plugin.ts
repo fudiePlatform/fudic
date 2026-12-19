@@ -221,6 +221,7 @@ import { chunkNamesOf } from './names.js';
 import { LINK_DIR, runtimeUrls, SW_CONFIG_FILE, type RuntimeEntries } from './constants.js';
 import { planRename, rewriteReferences, mapNameOf, isHashedChunk } from './rename.js';
 import { keepSet, reachableChunks, type PruneItem } from './prune.js';
+import { isSnippetId, loadSnippet, resolveSnippet } from './snippet-modules.js';
 
 /** What `server.mjs` exports (SDD-81 §3.10), as preview imports it. */
 interface BuiltServer {
@@ -1937,6 +1938,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       if (id.startsWith(RUNTIME_SHIM)) {
         return id;
       }
+      // A snippet's server function, named by its content (SDD-95 §3.3).
+      const snippet = resolveSnippet(id);
+      if (snippet !== null) return snippet;
       // A generated contract and the two roots (SDD-60 §3.11, §4.4): claimed only when the
       // project has that `<id>`, so a `fudic:` nobody declared stays an unresolved import.
       // A root resolves to a FILE id inside the project, never written to disk: its
@@ -2010,6 +2014,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     },
 
     load(id, loadOptions) {
+      if (isSnippetId(id)) return loadSnippet(id);
       if (id.startsWith(RUNTIME_SHIM)) {
         const specifier = shimSpecifier(id);
         const pkg = publisherOf(specifier, runtime.packages);

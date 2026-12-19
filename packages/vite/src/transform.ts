@@ -58,6 +58,7 @@ import {
 } from '@fudic/compiler';
 import { FUD0170, FUD0744 } from '@fudic/diagnostics';
 import { echoes } from '@fudic/typecheck/problems';
+import { snippetModule } from './snippet-modules.js';
 
 /** `emitted` minus the JS syntax errors (`FUD0170`) that meet an error the parse already gave. */
 function withoutSyntaxEchoes(emitted: readonly Diagnostic[], parsed: readonly Diagnostic[]): Diagnostic[] {
@@ -141,6 +142,31 @@ function buildMap(id: string, source: string, out: EmitOutput, map: OffsetMap): 
   });
   for (const m of out.mappings) {
     builder.addMapping(m.generatedOffset, map.entryOffset(m.sourceOffset), m.name);
+  }
+  return builder.build();
+}
+
+/**
+ * The map of a snippet's server function (SDD-95 §4.7): against the file of the snippet, where
+ * its body is written, and not against the page that compiled it. The mappings speak in offsets
+ * of the page's expanded text, and `origin` sends each one to the file it was copied from; what
+ * the compiler wrote itself, and what came from another file, maps to nothing.
+ */
+function snippetMap(code: string, mappings: EmitOutput['mappings'], map: OffsetMap): SourceMapV3 | undefined {
+  const origins = mappings.map((m) => ({ m, origin: map.origin(m.sourceOffset) }));
+  const file = origins.find((o) => o.origin?.literal === true)?.origin?.file;
+  if (file === undefined) return undefined;
+  const source = readFileSync(file, 'utf8');
+  const label = file.replace(/\\/gu, '/');
+  const builder = new SourceMapBuilder({
+    file: label,
+    source: label,
+    sourceContent: source,
+    sourceLineMap: new LineMap(source),
+    generatedLineMap: new LineMap(code),
+  });
+  for (const { m, origin } of origins) {
+    if (origin?.literal === true && origin.file === file) builder.addMapping(m.generatedOffset, origin.offset, m.name);
   }
   return builder.build();
 }
@@ -317,6 +343,8 @@ function emitOptionsFor(
   return {
     importExt: IMPORT_EXT,
     linkAssets: true,
+    // Each server function of a snippet, a module named by its content (SDD-95 §3.3).
+    snippetModule: (code: string, mappings: EmitOutput['mappings']): string => snippetModule(code, snippetMap(code, mappings, graph.entryMap)),
     assetExists: (spec: string): boolean =>
       spec.startsWith('/')
         ? assets === undefined || assets.publicFile(spec) !== undefined
