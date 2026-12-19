@@ -482,7 +482,8 @@ function buildRouteModule(
   // composes text with, its JSON blocks, its parts and its container.
   const ssr = [
     ...(statics.empty ? [] : ['statics']),
-    ...(em.startTags || sectionEm.startTags ? ['startTag'] : []),
+    // Always: the head's tags with a computed attribute are filled as one too.
+    'startTag',
     'escapeText',
     'escapeAttr',
     'jsonScript',
