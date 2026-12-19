@@ -7,9 +7,8 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { SsrDom } from '@fudic/ssr';
 import { browserDom } from '@fudic/dom';
-import { renderToString } from '@fudic/ssr';
+import { componentHtml, evalLeafModule, shadowOf } from '../_render.js';
 import {
   emitComponentClientModule,
   emitComponentModule,
@@ -69,14 +68,8 @@ const comp = entryComponent(graph)!;
 
 /** The server's HTML of the shadow root, with `options`. */
 function server(props: unknown, options: EmitOptions): string {
-  const source = emitComponentModule(graph, comp, options).replace(/^import .*$/gmu, '').replace(/^export\s+/gmu, '');
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  const render = new Function(`${source}\nreturn render;`)() as (dom: unknown, shadow: unknown, props: unknown) => void;
-  const dom = new SsrDom();
-  const host = dom.element('app-list');
-  render(dom, dom.attachShadow(host), props);
-  const html = renderToString(host);
-  return html.slice(html.indexOf('>', html.indexOf('<template')) + 1, html.lastIndexOf('</template>'));
+  const { render } = evalLeafModule(emitComponentModule(graph, comp, options));
+  return shadowOf(componentHtml(render, 'app-list', props));
 }
 
 /** The tree the client fabricates, with `options`, as HTML. */
@@ -148,7 +141,8 @@ describe('a component that is not the entry of its graph', () => {
       },
     });
     expect(seen).toEqual([['/p/src/x-plain.fud', PLAIN.indexOf('<p>')]]);
-    expect(code).toContain(`'${SOURCE_ATTRIBUTE}', "here"`);
+    // A literal attribute, so it goes out in the element's static piece.
+    expect(code).toContain(`<p ${SOURCE_ATTRIBUTE}=\\"here\\">`);
   });
 });
 

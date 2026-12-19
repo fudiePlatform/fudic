@@ -1,51 +1,35 @@
 import { layout } from './l.mjs';
+import { statics, startTag, escapeText, escapeAttr, jsonScript } from '@fudic/ssr';
 
 const COMPONENTS = [];
+const $S = statics("<button>+</button><output>", "</output>");
 
-export async function* page(data, io, $ioc, $props) {
-  const { serialize, escapeText, jsonBlock } = io;
+export async function page($w, data, io, $ioc, $props) {
   const $nonce = io.nonce ? ' nonce="' + io.nonce + '"' : '';
   const n = () => (0); // inert signal (SSR; hydration is client-side)
-  yield* layout(data, io, {
+  await layout($w, data, io, {
     head() {
       let head = '';
       return head;
     },
     runtime($inline) {
-      let head = '';
-      if ($inline) {
-        if (io.runtime !== undefined) {
-          if (io.runtime.boot !== '') {
-            head += '<script type="module"' + $nonce + ' src="' + io.runtime.boot + '"></script>';
-          }
-        }
-      } else {
-        if (io.runtime !== undefined) {
-          if (io.runtime.boot !== '') {
-            head += '<script type="module"' + $nonce + ' src="' + io.runtime.boot + '"></script>';
-          }
-        }
-      }
-      return head;
+      return io.head($inline, false, false);
     },
-    *open($dom, $parent) {
+    open($w, $body) {
+      $w.start($body);
     },
-    *body($dom, $parent) {
-      const $n0 = $dom.element("button");
-      const $n1 = $dom.text("+"); $dom.append($n0, $n1);
-      $dom.append($parent, $n0);
-      const $n2 = $dom.element("output");
-      const $n3 = $dom.text(String((n()) ?? '')); $dom.append($n2, $n3);
-      $dom.append($parent, $n2);
+    body($w) {
+      $w.s($S[0]);
+      $w.text(String((n()) ?? ''));
+      $w.s($S[1]);
     },
-    *section(name, $dom, $parent) {
+    section(name, $w) {
     },
-    *close($dom, $parent) {
-      const $state = $dom.hydrationState();
+    close($w) {
+      const $state = $w.hydrationState();
       if ($state.offsets.length > 1) {
-        jsonBlock($dom, $parent, 'fud-state', [$state.offsets, $state.data]);
+        $w.raw(jsonScript('fud-state', [$state.offsets, $state.data]));
       }
-      yield* serialize($parent);
     },
   }, $ioc, $props);
 }

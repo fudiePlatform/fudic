@@ -140,10 +140,16 @@ describe('renderRoute: what the page is handed', () => {
 });
 
 describe('io.head: the runtime’s tags', () => {
-  async function head(runtime: RuntimeInfo | undefined, inline: boolean, nonce = '', alternates?: AlternatesInfo): Promise<string> {
+  async function head(
+    runtime: RuntimeInfo | undefined,
+    inline: boolean,
+    nonce = '',
+    alternates?: AlternatesInfo,
+    { hydrates = true, parted = false }: { hydrates?: boolean; parted?: boolean } = {},
+  ): Promise<string> {
     const a = recording({ runtime, alternates });
     await text(renderRoute(a.route, ctx({ nonce, url: new URL('https://x.dev/es/a') })));
-    return a.seen.io!.head(inline);
+    return a.seen.io!.head(inline, hydrates, parted);
   }
 
   const base: RuntimeInfo = { boot: '', main: '/m.js', pieces: [], inline: '' };
@@ -187,6 +193,27 @@ describe('io.head: the runtime’s tags', () => {
 
   it('inline asked but the runtime has no inline text: by URL, with no preload', async () => {
     expect(await head({ ...base, pieces: ['/a.js'] }, true)).toBe('<script type="module" src="/m.js"></script>');
+  });
+
+  it('a page with nothing to hydrate: the boot entry alone, in either form (BUG-31 §T1)', async () => {
+    const runtime = { ...base, boot: '/boot.js', pieces: ['/a.js'], later: ['/l.js'], inline: 'run()' };
+    const boot = '<script type="module" nonce="N" src="/boot.js"></script>';
+    expect(await head(runtime, false, 'N', undefined, { hydrates: false })).toBe(boot);
+    expect(await head(runtime, true, 'N', undefined, { hydrates: false })).toBe(boot);
+    // And without a boot entry, nothing at all.
+    expect(await head(base, false, '', undefined, { hydrates: false })).toBe('');
+  });
+
+  it('a page in parts runs the runtime async, by URL and inline (SDD-70)', async () => {
+    expect(await head({ ...base, boot: '/boot.js', pieces: ['/a.js'] }, false, 'N', undefined, { parted: true })).toBe(
+      '<script type="module" nonce="N" src="/boot.js"></script>' +
+        '<link rel="modulepreload" nonce="N" href="/m.js"><link rel="modulepreload" nonce="N" href="/a.js">' +
+        '<script type="module" async nonce="N" src="/m.js"></script>',
+    );
+    expect(await head({ ...base, inline: 'run()' }, true, '', undefined, { parted: true })).toBe(
+      '<script type="module" async>run()</script>',
+    );
+    expect(await head(base, true, '', undefined, { parted: true })).toBe('<script type="module" async src="/m.js"></script>');
   });
 
   it('the alternates go in front of the runtime', async () => {

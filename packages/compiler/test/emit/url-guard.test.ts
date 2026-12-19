@@ -1,6 +1,6 @@
 /**
  * SDD-51 §3.7 (criteria 15 and 16): a URL attribute whose literal prefix pins the origin is
- * written as it always was; one whose prefix does not goes through `$dom.setUrl`, the guard.
+ * written as it always was; one whose prefix does not goes through `$w.url`, the guard.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -19,6 +19,11 @@ function server(template: string): string {
   return emitComponentModule(graph, graph.components.get('x-own')!, {});
 }
 
+/** Whether a value goes through the guard: a URL hole, or a start tag's `url`. */
+const GUARDED = /\$w\.url\(|\$[th]\d+\.url\(/u;
+/** Whether a value is written as it is: an attribute hole, or a start tag's `set`. */
+const PLAIN = /\$w\.attr\(|\$[th]\d+\.set\(/u;
+
 describe('a prefix that pins the origin: written as it is (criterion 15)', () => {
   it.each([
     '<a href="/posts/@id">a</a>',
@@ -30,8 +35,8 @@ describe('a prefix that pins the origin: written as it is (criterion 15)', () =>
     '<img alt="" src="data:image/png;base64,@x">',
   ])('%s', (template) => {
     const src = server(template);
-    expect(src).not.toContain('$dom.setUrl');
-    expect(src).toContain('$dom.setAttr');
+    expect(src).not.toMatch(GUARDED);
+    expect(src).toMatch(PLAIN);
   });
 });
 
@@ -54,10 +59,10 @@ describe('a prefix that does not: through the guard (criterion 16)', () => {
     '<a href="/a" ping="/p @x">a</a>',
     '<object data=@url></object>',
   ])('%s', (template) => {
-    expect(server(template)).toContain('$dom.setUrl');
+    expect(server(template)).toMatch(GUARDED);
   });
 
   it('only on the URL attributes', () => {
-    expect(server('<p title=@url>a</p><object data-x=@url></object>')).not.toContain('$dom.setUrl');
+    expect(server('<p title=@url>a</p><object data-x=@url></object>')).not.toMatch(GUARDED);
   });
 });

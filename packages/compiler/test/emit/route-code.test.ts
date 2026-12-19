@@ -8,32 +8,18 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { resolveDocument, emitLayoutModule, emitRouteModule } from '../../src/emit/index.js';
+import { resolveDocument, emitRouteModule } from '../../src/emit/index.js';
 import type { LinkedApi, ResolveIo } from '../../src/types/io.js';
-import { drain, memoryIo, minimalSsr, type PageFn } from './_support.js';
-
-/** Evaluate an emitted module with its imports stripped and their bindings injected. */
-function evalModule(code: string, bindings: Record<string, unknown>, returns: string): unknown {
-  const body = code.replace(/^import[^\n]*\n/gmu, '').replace(/^export\s+/gmu, '') + `\nreturn ${returns};`;
-  const names = Object.keys(bindings);
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  return new Function(...names, body)(...Object.values(bindings)) as unknown;
-}
+import { drain, evalPage, memoryIo, pageIo } from './_support.js';
 
 const SHELL =
   '<!DOCTYPE html><html><head>@RenderHead()</head><body>@RenderBody()</body></html>';
 
 /** Emit route + layout from an in-memory graph, link them and run the document. */
-async function renderRoute(
-  routeSource: string,
-  bindings: Record<string, unknown> = {},
-  options: { routeName?: string } = {},
-): Promise<string> {
+async function renderRoute(routeSource: string, options: { routeName?: string } = {}): Promise<string> {
   const io = memoryIo({ '/r.fud': routeSource, '/l.fud': SHELL });
   const graph = resolveDocument('/r.fud', io).value;
-  const layout = evalModule(emitLayoutModule(graph, graph.layouts[0]!), bindings, 'layout');
-  const page = evalModule(emitRouteModule(graph, options), { ...bindings, layout }, 'page') as PageFn;
-  return drain(page({}, minimalSsr()));
+  return drain(evalPage(graph, options)({}, pageIo()));
 }
 
 describe('the `@code` of a route (§6.1)', () => {
@@ -72,7 +58,6 @@ describe('the `@code` of a route (§6.1)', () => {
         '@code { const count = signal(4); }',
         '<output>@count()</output>',
       ].join('\n'),
-      {},
       { routeName: 'ruta' },
     );
     expect(html).toContain('<body data-fud-id="0">');
@@ -122,9 +107,9 @@ describe('what the render module of a route carries (§6.2)', () => {
     const code = moduleOf();
     expect(code).toContain('import { titulo } from "./meta.js";');
     expect(code).toContain('const saludo = "hola";');
-    // Hoisted means at module scope: above the `page` generator, not inside it.
-    expect(code.indexOf('import { titulo }')).toBeLessThan(code.indexOf('export async function* page'));
-    expect(code.indexOf('const saludo')).toBeGreaterThan(code.indexOf('export async function* page'));
+    // Hoisted means at module scope: above the `page` function, not inside it.
+    expect(code.indexOf('import { titulo }')).toBeLessThan(code.indexOf('export async function page'));
+    expect(code.indexOf('const saludo')).toBeGreaterThan(code.indexOf('export async function page'));
   });
 
   it('writes a reactive as an inert one and never the browser code around it', () => {

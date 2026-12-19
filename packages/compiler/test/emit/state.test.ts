@@ -20,9 +20,9 @@ interface Payload {
 /** Render a page and hand back its HTML together with the payload it collected. */
 async function render(graph: DocumentGraph, data: unknown): Promise<{ html: string; payload: Payload }> {
   const page = await pageModuleOf(graph);
-  const { io, dom } = ssrIo();
+  const { io, writer } = ssrIo();
   const html = await drain(page(data, io));
-  return { html, payload: dom().hydrationState() };
+  return { html, payload: writer().hydrationState() };
 }
 
 /** Every `data-fud-id` of a document, in the order the bytes carry them. */

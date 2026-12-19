@@ -28,8 +28,8 @@ async function render(
   data: unknown,
 ): Promise<{ html: string; payload: { offsets: readonly number[]; data: readonly unknown[] } }> {
   const page = await pageModuleOf(graph);
-  const { io, dom } = ssrIo();
-  return { html: await drain(page(data, io)), payload: dom().hydrationState() };
+  const { io, writer } = ssrIo();
+  return { html: await drain(page(data, io)), payload: writer().hydrationState() };
 }
 
 /** The raw text of a block, exactly as it travels in the document. */

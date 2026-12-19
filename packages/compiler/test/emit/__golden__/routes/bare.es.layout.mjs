@@ -1,23 +1,23 @@
+import { statics, startTag, escapeText, escapeAttr } from '@fudic/ssr';
 
-export async function* layout(data, io, route, $ioc, $props) {
-  const { createDom, serialize, escapeText, escapeAttr } = io;
+const $S = statics("<main>", "</main>", "</body></html>");
+export async function layout($w, data, io, route, $ioc, $props) {
   let head = '';
   head += "<meta charset=\"utf-8\">";
   head += route.head();
   let $open;
   {
-    const $dom = io.createDom();
-    const $el = $dom.element("html");
-    $open = [...io.serialize($el)][0].slice(0, -1);
+    const $el = startTag("html");
+    $open = $el.html().slice(0, -1);
   }
   $open += '>';
-  yield '<!DOCTYPE html>' + $open + '<head>' + head + '</head>';
-  const $dom = createDom();
-  const $body = $dom.element('body');
-  yield* route.open($dom, $body);
-  const $n0 = $dom.element("main");
-  $dom.append($body, $n0);
-  yield* route.body($dom, $n0);
-  yield* route.close($dom, $body);
-  yield '</html>';
+  $w.raw('<!DOCTYPE html>' + $open + '<head>' + head + '</head>');
+  $w.flush();
+  const $body = startTag('body');
+  await route.open($w, $body);
+  $w.s($S[0]);
+  await route.body($w);
+  $w.s($S[1]);
+  await route.close($w);
+  $w.s($S[2]);
 }

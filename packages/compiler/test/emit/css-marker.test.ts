@@ -22,7 +22,7 @@ import {
 import { fontHintsOf, planPageSheets, type PageSheets } from '../../src/emit/page-sheets.js';
 import { joinedSheetsExpr, mergeableSheet, mergedMedia } from '../../src/emit/parts.js';
 import type { ElementNode } from '../../src/html/index.js';
-import { drain, memoryIo, minimalSsr, pageModuleOf, parse } from './_support.js';
+import { drain, memoryIo, pageIo, pageModuleOf, parse } from './_support.js';
 
 const SHEETS: Record<string, string> = {
   './guide.css': ':root { --ink: #111; }\nh1 { color: var(--ink); }\npre { tab-size: 2; }',
@@ -89,7 +89,7 @@ const evaluate = (expr: string): string => new Function('$nonce', `return ${expr
 
 async function render(graph: DocumentGraph, options: EmitOptions): Promise<string> {
   const page = await pageModuleOf(graph, options);
-  return drain(page({}, minimalSsr()));
+  return drain(page({}, pageIo()));
 }
 
 const headOf = (html: string): string => html.slice(html.indexOf('<head>'), html.indexOf('</head>'));

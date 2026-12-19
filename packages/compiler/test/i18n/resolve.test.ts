@@ -164,12 +164,12 @@ describe('the <html> of a layout, which owns the document (SDD-88)', () => {
   });
 
   it('carries the locale of the graph', () => {
-    expect(layoutOf(i18nOf({}, 'en'))).toContain('$dom.setAttr($el, "lang", "en");');
+    expect(layoutOf(i18nOf({}, 'en'))).toContain('$el.set("lang", "en");');
   });
 
   it('and dir="rtl" for a locale written right to left', () => {
     const ar = layoutOf(i18nOf({}, 'ar', ['es', 'ar']));
-    expect(ar).toContain('$dom.setAttr($el, "lang", "ar");');
-    expect(ar).toContain('$dom.setAttr($el, "dir", "rtl");');
+    expect(ar).toContain('$el.set("lang", "ar");');
+    expect(ar).toContain('$el.set("dir", "rtl");');
   });
 });

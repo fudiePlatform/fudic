@@ -9,7 +9,21 @@
 import { describe, expect, it } from 'vitest';
 import { SsrDom } from '../src/ssr-dom.js';
 import { renderToString } from '../src/serialize.js';
-import { escapeJson, jsonBlock } from '../src/json-block.js';
+import { escapeJson, jsonBlock, jsonScript } from '../src/json-block.js';
+
+describe('jsonScript — the block as text, for the writer', () => {
+  it('is the block jsonBlock builds, byte for byte', () => {
+    const value = ['</script>', 'a\u2028b', { n: 1 }];
+    const dom = new SsrDom();
+    const root = dom.element('div');
+    jsonBlock(dom, root, 'fud-state', value);
+    expect(`<div>${jsonScript('fud-state', value)}</div>`).toBe(renderToString(root));
+  });
+
+  it('escapes the id as an attribute and the payload as JSON', () => {
+    expect(jsonScript('a"b', '</script>')).toBe('<script type="application/json" id="a&quot;b">"\\u003c/script>"</script>');
+  });
+});
 
 describe('escapeJson', () => {
   it('leaves an ordinary payload untouched', () => {

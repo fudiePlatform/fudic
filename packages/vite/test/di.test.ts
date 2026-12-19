@@ -97,14 +97,14 @@ describe('the render wrapper', () => {
   it('opens ONE container per request, before load, and hands it to the page', () => {
     const code = emitRenderChunk({ ...options, hasDi: true });
 
-    expect(code).toContain('iocRoot, publishedSeed }');
+    expect(code).toContain('import { renderRoute, iocRoot } from "@fudic/ssr";');
     expect(code).not.toContain('withDi');
-    expect(code).toContain('const $root = iocRoot();');
     // `load` and the components have to inject the same instances, or a root service would
-    // be built twice for one response. `load` runs inside the request of that container
-    // (SDD-56 §4.6), so a bare `inject()` finds it: its ctx carries none.
+    // be built twice for one response. `renderRoute` opens the route's `root` once and hands
+    // it to `resolve` and, behind `ioc`, to the page. `load` runs inside the request of that
+    // container (SDD-56 §4.6), so a bare `inject()` finds it: its ctx carries none.
+    expect(code).toContain('  root: (ctx) => iocRoot(),\n  ioc: true,\n  async resolve(ctx, $root) {');
     expect(code).toContain('withRequest($root, () => $ready.then(() => $runLoad($load, $ctx, false, false)))');
-    expect(code).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), $root, layout));');
   });
 
   it('names nothing of the injector on a route without a single DI call', () => {
@@ -113,8 +113,9 @@ describe('the render wrapper', () => {
     expect(code).not.toContain('iocRoot');
     expect(code).not.toContain('withDi');
     expect(code).not.toContain('publishedSeed');
-    // The container's place is held by `undefined`, so the layout props keep theirs.
-    expect(code).toContain('yield* flushHead(page(data, io(ctx), undefined, layout));');
+    // No container at all: `renderRoute` hands the page `undefined` in its place.
+    expect(code).not.toContain('root:');
+    expect(code).not.toContain('ioc: true');
   });
 
   it('with `load` and no DI call, opens the request container for `load` alone', () => {
@@ -122,10 +123,10 @@ describe('the render wrapper', () => {
     // a container there; the page, which injects nothing, is not handed it.
     const code = emitRenderChunk(options);
 
-    expect(code).toContain('const $root = iocRoot();');
+    expect(code).toContain('  root: (ctx) => iocRoot(),\n');
     expect(code).not.toContain('withDi');
     expect(code).not.toContain('publishedSeed');
-    expect(code).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), undefined, layout));');
+    expect(code).not.toContain('ioc: true');
   });
 });
 

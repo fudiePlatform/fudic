@@ -286,13 +286,13 @@ describe('the server module', () => {
     // an `inject` of the same token in one `@code` meet.
     expect(mjs).toContain('$ioc = $own;');
     // And its node on its host, for what the browser creates inside its view later (SDD-85).
-    expect(mjs).toContain("$dom.setAttr($dom.host($shadow), 'data-fud-ioc', String($own.index));");
+    expect(mjs).toContain("$host.set('data-fud-ioc', String($own.index));");
     // An instance the browser creates opens a container of its own, with its providers in it.
     expect(emitComponentClientModule(graph, graph.components.get('x-owner')!)).toContain(
       '$ownScope($dom.host($shadow), ($o) => { const $c = $createChild($container($o), "x-owner"); $register($c); return $c; });',
     );
     expect(mjs).toContain('provideIn($own, Cart, () => new Cart());');
-    expect(mjs).toMatch(/renderXUser\(\$dom, \$n\d+, \{ {2}\}, \$own\);/u);
+    expect(mjs).toMatch(/renderXUser\(\$w, \$h\d+, \{ {2}\}, \$own\);/u);
   });
 
   it('forwards the container untouched when the component declares nothing', () => {
@@ -304,7 +304,7 @@ describe('the server module', () => {
     const mjs = emitComponentModule(graph, graph.components.get('x-mid')!);
 
     expect(mjs).not.toContain('$own');
-    expect(mjs).toMatch(/renderXUser\(\$dom, \$n\d+, \{ {2}\}, \$ioc\);/u);
+    expect(mjs).toMatch(/renderXUser\(\$w, \$h\d+, \{ {2}\}, \$ioc\);/u);
   });
 
   it('writes the container node into the slice, and only for an instance that injects', () => {
@@ -313,7 +313,7 @@ describe('the server module', () => {
       '/app/x-user.fud': component('x-user', CONSUMER, '<p>@(cart.total)</p>'),
     });
     expect(emitComponentModule(graph, graph.components.get('x-user')!)).toContain(
-      '$dom.state($shadow, [], [], $ioc.index);',
+      "{ const $id = $host.get('data-fud-id'); $w.state($id && +$id, [], [], $ioc.index); }",
     );
   });
 
@@ -369,9 +369,9 @@ describe('the server module', () => {
       '/app/x-user.fud': component('x-user', CONSUMER, '<p>@(cart.total)</p>'),
     });
     const page1 = routeModuleOf(withDi);
-    expect(page1).toContain('export async function* page(data, io, $ioc, $props) {');
+    expect(page1).toContain('export async function page($w, data, io, $ioc, $props) {');
     expect(page1).toContain('const $root = $ioc ?? iocRoot();');
-    expect(page1).toMatch(/renderXUser\(\$dom, \$n\d+, \{ {2}\}, \$root\);/u);
+    expect(page1).toMatch(/renderXUser\(\$w, \$h\d+, \{ {2}\}, \$root\);/u);
 
     const without = graphOf({
       '/app/home.fud': page(['x-plain'], '<x-plain></x-plain>'),
@@ -426,12 +426,12 @@ describe('the published blocks', () => {
     // there are, and the compiler cannot know.
     expect(code).toContain('const $iocMap = $root.map();');
     expect(code).toContain(
-      "if ($iocMap[0].length > 1) jsonBlock($dom, $parent, 'fud-ioc', $iocMap);",
+      "if ($iocMap[0].length > 1) $w.raw(jsonScript('fud-ioc', $iocMap));",
     );
     // Asked of THIS response's container, never of the module: two responses rendered at
     // the same time publish into two containers, and a page must write its own.
     expect(code).toContain('const $seed = publishedSeed($root);');
-    expect(code).toContain("if ($seed !== null) jsonBlock($dom, $parent, 'fud-di', $seed);");
+    expect(code).toContain("if ($seed !== null) $w.raw(jsonScript('fud-di', $seed));");
   });
 
   it('writes neither on a page without a single DI call', () => {
@@ -466,12 +466,12 @@ describe('a route with a layout', () => {
 
     const route = emitRouteModule(graph);
     expect(route).toContain('const $root = $ioc ?? iocRoot();');
-    expect(route).toMatch(/renderXUser\(\$dom, \$n\d+, \{ {2}\}, \$root\);/u);
+    expect(route).toMatch(/renderXUser\(\$w, \$h\d+, \{ {2}\}, \$root\);/u);
     // A layout owns no container: it hands on the one the route opened. The layout props
     // ride behind it (SDD-40 §3.4) and are as much not the layout's own.
     expect(route).toContain('}, $root, $props);');
     expect(emitLayoutModule(graph, graph.layouts[0]!)).toContain(
-      'export async function* layout(data, io, route, $ioc, $props) {',
+      'export async function layout($w, data, io, route, $ioc, $props) {',
     );
   });
 });

@@ -59,15 +59,19 @@ describe('the emitted text', () => {
   const server = emitComponentModule(graph, graph.components.get('x-raw')!);
   const client = emitComponentClientModuleMapped(graph, graph.components.get('x-raw')!).code;
 
-  it('the server writes the content with setHtml, not as children', () => {
-    expect(server).toMatch(/\$dom\.setHtml\(\$n\d+, \(post\(\)\)\);/u);
-    expect(server).toMatch(/\$dom\.setHtml\(\$n\d+, \(falsa\)\);/u);
-    // The blank text around the `@raw` is formatting: no text node is built for it.
-    expect(server).not.toContain('$dom.text("\\n');
+  it('the server writes the content with $w.html, not as children', () => {
+    expect(server).toContain('$w.html((post()));');
+    expect(server).toContain('$w.html((falsa));');
+    // The blank text around the `@raw` is formatting: it is not written.
+    expect(server).toContain('<article class=\\"post\\">"');
+    expect(server).not.toContain('<article class=\\"post\\">\\n');
   });
 
   it('the server writes it into the light DOM of a host too', () => {
-    expect(server).toMatch(/\$dom\.element\("x-b"\);\n\s*\$dom\.setHtml\(\$n\d+, \(uno\)\);/u);
+    // The static piece written right before the hole is the one that opens `<x-b>`.
+    const pieces = JSON.parse(`[${/const \$S = statics\((.*)\);/u.exec(server)![1]}]`) as string[];
+    const before = /\$w\.s\(\$S\[(\d+)\]\);\n\s*\$w\.html\(\(uno\)\);/u.exec(server);
+    expect(pieces[Number(before![1])]!.endsWith('<x-b>')).toBe(true);
   });
 
   it('the client makes it one guarded value write in $a', () => {

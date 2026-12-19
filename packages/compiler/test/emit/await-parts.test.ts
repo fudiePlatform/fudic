@@ -4,8 +4,8 @@
  * A page with `@await` goes out in parts: part 0 is the `<head>` and the body up to the first
  * `@await`, and each `@await` starts a new one, with its block in front and `<!--fud-end-->`
  * behind. Every case runs the REAL emitted modules (page, layout, components) against the real
- * `@fudic/ssr`, `TreePageParts` included, and reads the `ReadableStream` of `htmlToByteStream` chunk
- * by chunk. The `later` fields are promises resolved by hand — already settled the way
+ * `@fudic/ssr`, `PageParts` included, and reads the `ReadableStream` the route answers with,
+ * one delivery at a time. The `later` fields are promises resolved by hand — already settled the way
  * `runLoad` settles them (`{ ok }` or `{ error, cause }`) — so no test waits on a real timer.
  *
  * Both shapes of a route (every page links a layout since SDD-88): one under a layout that is
@@ -13,19 +13,10 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { htmlToByteStream, TreePageParts, type HtmlPiece } from '@fudic/ssr';
 import { resolveDocument } from '../../src/emit/resolve.js';
-import {
-  emitComponentModule,
-  emitLayoutModule,
-  emitRouteModule,
-} from '../../src/emit/index.js';
+import { emitComponentModule, emitRouteModule } from '../../src/emit/index.js';
 import type { LinkedApi, ResolveIo } from '../../src/types/io.js';
-import { memoryIo, ssrIo, type PageFn, type Pieces } from './_support.js';
+import { evalPage, memoryIo, type PageFn, type PageRun, type TestIo } from './_support.js';
 
 // ── fixtures ────────────────────────────────────────────────────────────────
 
@@ -104,10 +95,7 @@ const API: LinkedApi = {
 /** Under {@link SHELL}, or under {@link LAYOUT} (or the layout a test passes). */
 type Shape = 'shell' | 'layout';
 
-/**
- * Emit every module of the graph to a temp dir and import the route's `page`: the components,
- * the layout and the route, as `build.ts` lays them out, each importing the next by specifier.
- */
+/** The route's `page`, with its layout and its components, all emitted from the graph. */
 async function pageOf(
   shape: Shape,
   source: string,
@@ -121,32 +109,18 @@ async function pageOf(
     api: (path) => (path === '/r.fudapi' ? api : undefined),
   };
   const graph = resolveDocument('/r.fud', io).value;
-  const dir = mkdtempSync(join(tmpdir(), 'fudic-parts-'));
-  for (const comp of graph.components.values()) {
-    writeFileSync(join(dir, `${comp.tag}.mjs`), emitComponentModule(graph, comp), 'utf8');
-  }
   const options = routeName === undefined ? {} : { routeName };
-  writeFileSync(join(dir, 'l.mjs'), emitLayoutModule(graph, graph.layouts[0]!), 'utf8');
-  const module = emitRouteModule(graph, options);
-  writeFileSync(join(dir, 'entry.mjs'), module, 'utf8');
-  const mod = (await import(pathToFileURL(join(dir, 'entry.mjs')).href)) as { page: PageFn };
-  return { page: mod.page, module };
+  return { page: evalPage(graph, options), module: emitRouteModule(graph, options) };
 }
 
-/** What `page` yields, as the wrapper streams it. */
-const streamOf = (pieces: Pieces): ReadableStream<Uint8Array> =>
-  htmlToByteStream(pieces as AsyncIterable<HtmlPiece>);
+/** The bytes the route answers with. */
+const streamOf = (run: PageRun): ReadableStream<Uint8Array> => run.stream;
 
 const RUNTIME = { boot: '', main: '/main.js', pieces: [], inline: '' };
 
-/** The real `@fudic/ssr` as `io`, with the parts and where an uncaught `later` failure goes. */
-function partsIo(errors: unknown[] = []): Record<string, unknown> {
-  return {
-    ...(ssrIo().io as Record<string, unknown>),
-    parts: (dom: never, body: never, options: never) => new TreePageParts(dom, body, options),
-    onError: (error: unknown) => errors.push(error),
-    runtime: RUNTIME,
-  };
+/** The request's `io`: the runtime, and where an uncaught `later` failure goes. */
+function partsIo(errors: unknown[] = []): TestIo {
+  return { onError: (error: unknown) => errors.push(error), runtime: RUNTIME };
 }
 
 interface Deferred<T> {
@@ -165,18 +139,37 @@ function deferred<T>(): Deferred<T> {
 /** A `later` field, settled the way `runLoad` settles it, resolved by hand. */
 const later = (): Deferred<unknown> => deferred<unknown>();
 
-/** Reads a byte stream one chunk at a time; `next` resolves with `null` at the end. */
+/**
+ * Reads a byte stream one delivery at a time: `next` gives every chunk that arrives before the
+ * render waits — what one or more flushes in a row handed on — and `null` at the end.
+ */
 function chunks(stream: ReadableStream<Uint8Array>): { next: () => Promise<string | null>; pending: () => Promise<boolean> } {
   const reader = stream.getReader();
   const decoder = new TextDecoder();
   let inFlight: Promise<string | null> | undefined;
   const read = (): Promise<string | null> =>
-    reader.read().then(({ done, value }) => (done ? null : decoder.decode(value)));
+    reader.read().then(({ done, value }) => (done ? null : decoder.decode(value, { stream: true })));
   return {
-    next: () => {
-      const p = inFlight ?? read();
+    next: async () => {
+      const first = await (inFlight ?? read());
       inFlight = undefined;
-      return p;
+      if (first === null) return null;
+      let out = first;
+      for (;;) {
+        const step = read();
+        let arrived = false;
+        let value: string | null = null;
+        void step.then((v) => {
+          arrived = true;
+          value = v;
+        });
+        await new Promise<void>((r) => setImmediate(r));
+        if (!arrived || value === null) {
+          inFlight = step;
+          return out;
+        }
+        out += value;
+      }
     },
     /** Whether the next chunk is still not there after the microtasks have drained. */
     pending: async () => {
@@ -247,12 +240,12 @@ describe.each(SHAPES)('criterion 10 — in order (%s)', (shape) => {
     expect(await reader.pending()).toBe(true);
 
     users.resolve({ ok: ['Ana', 'Luis'] });
-    const second = (await reader.next())!;
-    // A row that ends with text closes with a comment, the next one opening with text (`marker.ts`).
-    expect(second).toMatch(/<li>Ana<\/li>\s*(<!---->)?\s*<li>Luis<\/li>/u);
-    expect(second).not.toContain('class="stats"');
-
     const tail = await rest(reader);
+    // A row that ends with text closes with a comment, the next one opening with text (`marker.ts`).
+    expect(tail).toMatch(/<li>Ana<\/li>\s*(<!---->)?\s*<li>Luis<\/li>/u);
+    // The part of the first field, whole and closed, before anything of the second.
+    expect(tail.indexOf('<!--fud-end-->')).toBeGreaterThan(tail.indexOf('<li>Luis</li>'));
+    expect(tail.indexOf('<!--fud-end-->')).toBeLessThan(tail.indexOf('class="stats"'));
     expect(tail).toContain('<p class="stats">12 personas</p>');
     expect(tail).toContain('<p class="after">fin');
   });
@@ -391,8 +384,7 @@ describe.each(SHAPES)('criterion 13 — the errors (%s)', (shape) => {
 
   it('without onError in io, the failure is simply not painted', async () => {
     const { page } = await pageOf(shape, sourceOf(shape));
-    const io = partsIo();
-    delete io['onError'];
+    const io: TestIo = { runtime: RUNTIME };
     const html = await rest(
       chunks(streamOf(page({ users: Promise.resolve({ ok: [] }), stats: Promise.resolve({ error: { status: 500, title: 'x' }, cause: 1 }) }, io))),
     );
@@ -505,7 +497,7 @@ describe('the opening of a page in parts (§3.5)', () => {
   const CODE = '@code { const count = signal(1); effect(() => { count(); }); }';
   const AWAIT = '@await data.users { <p>ok</p> }';
 
-  const openingOf = (module: string): string => /\$parts = io\.parts\((.*)\);/u.exec(module)?.[1] ?? '';
+  const openingOf = (module: string): string => /\$parts = new PageParts\(\$w, (.*)\);/u.exec(module)?.[1] ?? '';
   // The client half reads `data` through its `@await` alone (SDD-70 §4.4): the field travels in
   // the `fields` of its part, and part 0 writes no empty `data`.
 
@@ -513,14 +505,14 @@ describe('the opening of a page in parts (§3.5)', () => {
     const route = ['<link rel="layout" href="./l.fud">', LINKS, CODE, '<signal-display .count=@count></signal-display>', TAGS, AWAIT].join('\n');
     const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': route, ...FILES })).value;
     const opening = openingOf(emitRouteModule(graph, { routeName: 'ruta' }));
-    expect(opening).toBe('$dom, $parent, { first: { tree: FUD_TREE, bus: FUD_BUS, eager: FUD_EAGER, route: "ruta" }, fields: true, ioc: $root }');
+    expect(opening).toBe('{ first: { tree: FUD_TREE, bus: FUD_BUS, eager: FUD_EAGER, route: "ruta" }, fields: true, ioc: $root }');
   });
 
   it('a route under the bare shell: the same, from the body its layout gives it', () => {
     const route = ['<link rel="layout" href="./l.fud">', LINKS, CODE, '<signal-display .count=@count></signal-display>', TAGS, AWAIT].join('\n');
     const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': route, ...FILES, '/l.fud': SHELL })).value;
     const opening = openingOf(emitRouteModule(graph, { routeName: 'pagina' }));
-    expect(opening).toBe('$dom, $parent, { first: { tree: FUD_TREE, bus: FUD_BUS, eager: FUD_EAGER, route: "pagina" }, fields: true, ioc: $root }');
+    expect(opening).toBe('{ first: { tree: FUD_TREE, bus: FUD_BUS, eager: FUD_EAGER, route: "pagina" }, fields: true, ioc: $root }');
   });
 
   it('an `@await` in the light DOM of a component: the host is in the tree before the cut', async () => {

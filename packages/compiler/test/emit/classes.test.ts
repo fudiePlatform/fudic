@@ -84,7 +84,8 @@ describe('the emitted code (criterion 19)', () => {
   const client = emitComponentClientModule(orderGraph, orderGraph.components.get(ORDER)!);
 
   it('a static class is a literal, on the server and on the client, with no filter or join', () => {
-    expect(server).toMatch(/\$dom\.setAttr\(\$n\d+, 'class', "panel"\);/u);
+    // On the server it is in the element's static piece.
+    expect(server).toContain('<p id=\\"lit\\" class=\\"panel\\"></p>');
     // On the client it is in the template, and nowhere else (SDD-85 §4.5).
     expect(client).toMatch(/\$template`[^`]*<p id="lit" class="panel">/u);
     expect(client).not.toContain(`'class', "panel"`);
@@ -95,14 +96,14 @@ describe('the emitted code (criterion 19)', () => {
   });
 
   it('a `class:` toggles its token, and `class=@expr` swaps its tokens', () => {
-    expect(server).toMatch(/\$dom\.toggleClass\(\$n\d+, "activo", !!\(\(on\)\)\);/u);
-    expect(server).toMatch(/\$dom\.swapClass\(\$n\d+, \(expr\), undefined\);/u);
+    expect(server).toMatch(/\$t\d+\.toggleClass\("activo", !!\(\(on\)\)\);/u);
+    expect(server).toMatch(/\$t\d+\.swapClass\(\(expr\), undefined\);/u);
     expect(client).toMatch(/\$dom\.toggleClass\(\$n\d+, "activo", \$v\);/u);
     expect(client).toMatch(/\$dom\.swapClass\(\$n\d+, \$v, \$o\);/u);
   });
 
   it('the token a `class:` owns is out of the static literal (rule 1)', () => {
-    expect(server).toMatch(/\$dom\.setAttr\(\$n\d+, 'class', "fijo"\);/u);
+    expect(server).toMatch(/\$t\d+\.set\('class', "fijo"\);/u);
   });
 
   it('a change of the swap makes the toggles behind it run again (rule 5)', () => {

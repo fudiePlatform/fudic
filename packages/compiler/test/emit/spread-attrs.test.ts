@@ -52,9 +52,9 @@ describe('the emitted text', () => {
   const client = emitComponentClientModuleMapped(graph, graph.components.get('x-field')!).code;
 
   it('the server writes the objects once, with no previous, the explicit names excepted', () => {
-    expect(server).toMatch(/\$dom\.setAttrs\(\$n\d+, \[\(resto\)\], undefined, \["class"\]\);/u);
-    expect(server).toMatch(/\$dom\.setAttrs\(\$n\d+, \[\(resto\)\], undefined, \["class","placeholder"\]\);/u);
-    expect(server).toMatch(/\$dom\.setAttrs\(\$n\d+, \[\(x\)\], undefined, \[\]\);/u);
+    expect(server).toMatch(/\$t\d+\.setAttrs\(\[\(resto\)\], undefined, \["class"\]\);/u);
+    expect(server).toMatch(/\$t\d+\.setAttrs\(\[\(resto\)\], undefined, \["class","placeholder"\]\);/u);
+    expect(server).toMatch(/\$t\d+\.setAttrs\(\[\(x\)\], undefined, \[\]\);/u);
   });
 
   it('the client keeps what it wrote last and hands it over as the previous', () => {
@@ -82,7 +82,7 @@ describe('the emitted text', () => {
       return emitComponentModule(g, g.components.get('x-bad')!);
     };
     expect(field('...r="x"')).not.toContain('setAttrs');
-    expect(field('...r-x ...r')).toMatch(/\$dom\.setAttrs\(\$n\d+, \[\(r\)\], undefined, \[\]\);/u);
+    expect(field('...r-x ...r')).toMatch(/\$t\d+\.setAttrs\(\[\(r\)\], undefined, \[\]\);/u);
   });
 
   it('a spread on a component host hands props over and writes no attribute', () => {

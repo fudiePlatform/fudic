@@ -54,7 +54,11 @@ describe('a component that renders a snippet', () => {
   it('composes the component the snippet declares, which it never declared itself (criterion 21)', () => {
     const result = transformFud(join(dir, 'card.fud'), nodeIo())!;
     expect(result.code).toContain("import { render as renderAppButton } from './app-button.fud';");
-    expect(result.code).toContain('renderAppButton(');
+    // The snippet is a function in a module of its own (SDD-95 §4.7): the component's `render`
+    // reaches it as an argument of the call, since that module imports no component.
+    const markup = /import (\$markup\d+) from "fudic:snippet\/[0-9a-f]+";/u.exec(result.code);
+    expect(markup).not.toBeNull();
+    expect(result.code).toMatch(new RegExp(`\\${markup![1]}\\(\\$w, "Save", renderAppButton, \\$ioc\\);`, 'u'));
   });
 
   it('does not drag the component of the snippet it did not call (criterion 23)', () => {

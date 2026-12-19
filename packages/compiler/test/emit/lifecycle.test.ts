@@ -193,7 +193,8 @@ describe('the server and the Service Worker never see a hook (task 14, criterion
       // A hook makes a component hydrate (criterion 14): a parent then claims the host of a
       // child that has hooks, which the same child without them did not need. That one line is
       // the whole difference; nothing of the hooks themselves is in it.
-      const unclaimed = (code: string): string => code.replace(/^ *\$dom\.claim\(\$n\d+\);\n/gmu, '');
+      const unclaimed = (code: string): string =>
+        code.replace(/^ *\$h\d+\.set\('data-fud-id', String\(\$w\.claim\(\)\)\);\n/gmu, '');
       expect(unclaimed(server(graph, tag))).toBe(unclaimed(server(stripped, tag)));
     });
   }
@@ -204,7 +205,7 @@ describe('the server and the Service Worker never see a hook (task 14, criterion
 
   it('the only extra line in the parent is the claim of the row that now hydrates', () => {
     const extra = server(graph, 'app-lifecycle').split('\n').filter((l) => !server(stripped, 'app-lifecycle').split('\n').includes(l));
-    expect(extra.map((l) => l.trim())).toEqual(['$dom.claim($n1);']);
+    expect(extra.map((l) => l.trim())).toEqual(["$h0.set('data-fud-id', String($w.claim()));"]);
   });
 
   it('the fixture without its hooks is still a valid component (sanity of the comparison)', () => {

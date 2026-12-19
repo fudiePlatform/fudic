@@ -71,8 +71,9 @@ describe('@switch — one arm per case, with braces and no fall-through (§6.1, 
     // One `break` per arm, the last one included: `SwitchCase` bodies are independent
     // (decision 14), and without it a match would paint the arms below it too.
     expect(code.match(/break;/gu)).toHaveLength(3);
-    expect(code).toContain('$dom.element("p")');
-    expect(code).toContain('$dom.element("i")');
+    // Each arm writes its own static piece.
+    expect(code).toContain('" <p>A</p> "');
+    expect(code).toContain('" <i>D</i> "');
   });
 
   it('renders the arm that matches, and only it', async () => {
@@ -206,7 +207,7 @@ describe('the walk the three constructs used to skip (§6.8, §6.9)', () => {
     const code = emitComponentModule(graph, graph.components.get('x-host')!);
 
     expect(code).toContain("import { render as renderAppX } from './app-x.mjs';");
-    expect(code).toContain('renderAppX($dom,');
+    expect(code).toContain('renderAppX($w,');
   });
 
   it('imports a component that only appears inside a @for or a @while', () => {
@@ -274,6 +275,6 @@ describe('the walk the three constructs used to skip (§6.8, §6.9)', () => {
 
     // The build does not abort: the URL stays a literal and the plugin reports FUD0363.
     expect(out.missingAssets).toEqual(['./gone.png', './also-gone.png']);
-    expect(out.code).toContain('"src", "./gone.png"');
+    expect(out.code).toContain('src=\\"./gone.png\\"');
   });
 });

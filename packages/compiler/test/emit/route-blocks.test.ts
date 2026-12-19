@@ -8,10 +8,9 @@
 
 import { describe, expect, it } from 'vitest';
 import { resolveDocument } from '../../src/emit/resolve.js';
-import { emitLayoutModule, emitRouteModule, emitRouteModuleMapped } from '../../src/emit/index.js';
-import { drain, memoryIo, ssrIo, type PageFn } from './_support.js';
+import { emitRouteModule, emitRouteModuleMapped } from '../../src/emit/index.js';
+import { drain, evalPage, memoryIo, ssrIo } from './_support.js';
 import type { LinkedApi, ResolveIo } from '../../src/types/io.js';
-import type { SsrDom } from '@fudic/ssr';
 import { viewDiagnostics } from '../semantic/_view.js';
 
 /** What the semantic pass is told when the file's links are known and none declares `load`. */
@@ -37,50 +36,16 @@ const CHILD = [
   '</template></signal-display>',
 ].join('\n');
 
-function evalModule(code: string, bindings: Record<string, unknown>, returns: string): unknown {
-  const body = code.replace(/^import[^\n]*\n/gmu, '').replace(/^export\s+/gmu, '') + `\nreturn ${returns};`;
-  const names = Object.keys(bindings);
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  return new Function(...names, body)(...Object.values(bindings)) as unknown;
-}
-
-/** A component stand-in that claims its host and fills a slice, as a real `render` does. */
-function childRender(tag: string) {
-  return (
-    $dom: {
-      claim: (n: unknown) => void;
-      state: (s: unknown, v: readonly unknown[]) => void;
-      element: (t: string) => unknown;
-      append: (p: unknown, c: unknown) => void;
-      text: (s: string) => unknown;
-      attachShadow: (h: unknown) => unknown;
-    },
-    $shadow: unknown,
-    props: Record<string, unknown>,
-  ): void => {
-    $dom.append($shadow, $dom.text(`[${tag}]`));
-    $dom.state($shadow, Object.values(props ?? {}));
-  };
-}
-
-/** Render a route with its layout through the REAL `@fudic/ssr`, keeping the adapter. */
+/** Render a route with its layout and its components through the REAL `@fudic/ssr`. */
 async function render(
   route: string,
   options: { routeName?: string } = {},
   extra: Record<string, string> = {},
-): Promise<{ html: string; dom: SsrDom }> {
+): Promise<{ html: string }> {
   const io = routeIo({ '/r.fud': route, '/l.fud': LAYOUT, ...extra });
   const graph = resolveDocument('/r.fud', io).value;
-  const bindings: Record<string, unknown> = {
-    renderSignalDisplay: childRender('signal-display'),
-    renderSignalDisplayTag: 'signal-display',
-    renderSignalDisplayCss: '',
-  };
-  const layout = evalModule(emitLayoutModule(graph, graph.layouts[0]!), bindings, 'layout');
-  const page = evalModule(emitRouteModule(graph, options), { ...bindings, layout }, 'page') as PageFn;
-  const { io: ssr, dom } = ssrIo();
-  const html = await drain(page({ user: 'pedro', token: 'x', items: [1] }, ssr));
-  return { html, dom: dom() };
+  const page = evalPage(graph, options);
+  return { html: await drain(page({ user: 'pedro', token: 'x', items: [1] }, ssrIo().io)) };
 }
 
 const blockOf = (html: string, id: string): string | null => {
@@ -90,8 +55,8 @@ const blockOf = (html: string, id: string): string | null => {
   return html.slice(start, html.indexOf('</script>', start));
 };
 
-describe('the `<body>` claims its id, and it is the last (§6.7, §4.2)', () => {
-  it('takes the highest id of the page and fills its slice through `stateOf`', async () => {
+describe('the `<body>` claims its id when it opens, and it is 0 (§6.7, SDD-95 §4.5)', () => {
+  it('takes id 0 before anything in the body claims one, and its children count from 1', async () => {
     const route = [
       '<link rel="layout" href="./l.fud">',
       '<link rel="component" href="./d.fud">',
@@ -99,9 +64,9 @@ describe('the `<body>` claims its id, and it is the last (§6.7, §4.2)', () => 
       '<signal-display .count=@count></signal-display>',
     ].join('\n');
     const { html } = await render(route, { routeName: 'ruta' }, { '/d.fud': CHILD });
-    // The child claimed 0 while the body was being built; the route claims when it ends.
-    expect(html).toContain('<signal-display data-fud-id="0"');
-    expect(html).toContain('<body data-fud-id="1">');
+    // The `<body>` goes out before its content is painted, so it claims first.
+    expect(html).toContain('<body data-fud-id="0">');
+    expect(html).toContain('<signal-display data-fud-id="1"');
   });
 
   it('hands the child THE SAME cell: one address, written down once', async () => {
@@ -113,10 +78,10 @@ describe('the `<body>` claims its id, and it is the last (§6.7, §4.2)', () => 
     ].join('\n');
     const { html } = await render(route, { routeName: 'ruta' }, { '/d.fud': CHILD });
     const [offsets, data] = JSON.parse(blockOf(html, 'fud-state')!) as [number[], unknown[]];
-    // Instance 0 is the child: its one slot is a marker pointing at the route's cell.
-    expect(data.slice(offsets[0], offsets[1])).toEqual([{ $: [1, 0] }]);
-    // Instance 1 is the `<body>`: no props, one cell, carrying the value it was painted with.
-    expect(data.slice(offsets[1], offsets[2])).toEqual([7]);
+    // Instance 0 is the `<body>`: no props, one cell, carrying the value it was painted with.
+    expect(data.slice(offsets[0], offsets[1])).toEqual([7]);
+    // Instance 1 is the child: its one slot is a marker pointing at the route's cell.
+    expect(data.slice(offsets[1], offsets[2])).toEqual([{ $: [0, 0] }]);
   });
 
   it('publishes the route name, and it is what the runtime derives the URL from', async () => {
@@ -371,7 +336,7 @@ describe('`fud-data`: only what the client half reads (§6.15, §6.16)', () => {
     const io = routeIo({ '/r.fud': route, '/l.fud': LAYOUT, '/b.fud': BTN });
     const code = emitRouteModule(resolveDocument('/r.fud', io).value, { routeName: 'ruta' });
     // A callback has no value to serialise, so its declaration carries `of` alone.
-    expect(code).toContain('$dom.stateOf($parent, [], [{ of: guarda }]);');
+    expect(code).toContain('$w.state($route, [], [{ of: guarda }]);');
   });
 
   it('stays silent when the route declares `paths` but the client reads nothing', () => {

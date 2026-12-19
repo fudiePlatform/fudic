@@ -20,12 +20,10 @@ import { browserDom, type DomClient } from '@fudic/dom';
 import { resolveDocument } from '../../../src/emit/resolve.js';
 import {
   emitComponentClientModule,
-  emitLayoutModule,
   emitRouteClientModule,
-  emitRouteModule,
   resolveComponents,
 } from '../../../src/emit/index.js';
-import { drain, fixturesDir, memoryIo, ssrIo, type PageFn } from '../_support.js';
+import { drain, evalPage, fixturesDir, memoryIo, ssrIo } from '../_support.js';
 
 type Modules = Readonly<Record<string, Record<string, unknown>>>;
 
@@ -294,15 +292,7 @@ describe('criterion 14 — a task on the server never calls, and the page hydrat
     const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': ROUTE, '/l.fud': LAYOUT })).value;
 
     // The server: layout and route evaluated, the route's own imports answered for real.
-    const layoutSource = emitLayoutModule(graph, graph.layouts[0]!).replace(/^export\s+/gmu, '');
-    // eslint-disable-next-line @typescript-eslint/no-implied-eval
-    const layout = new Function(`${layoutSource}\nreturn layout;`)() as unknown;
-    const routeSource = bindImports(
-      emitRouteModule(graph).replace(/^import \{ layout \} from '\.\/l\.mjs';$/mu, ''),
-      modules,
-    ).replace(/^export\s+/gmu, '');
-    // eslint-disable-next-line @typescript-eslint/no-implied-eval
-    const page = new Function('$m', 'layout', `${routeSource}\nreturn page;`)(modules, layout) as PageFn;
+    const page = evalPage(graph, {}, Object.assign({}, ...Object.values(modules)));
     const html = await drain(page({}, ssrIo().io));
     expect(calls).toHaveLength(0);
     const body = html.slice(html.indexOf('>', html.indexOf('<body')) + 1, html.lastIndexOf('</body>'));

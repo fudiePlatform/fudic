@@ -15,9 +15,9 @@ import type { Controller } from '@fudic/core';
 import * as dom from '@fudic/dom';
 import { browserDom } from '@fudic/dom';
 import { resolveDocument } from '../../../src/emit/resolve.js';
-import { emitLayoutModule, emitRouteClientModule, emitRouteModule } from '../../../src/emit/index.js';
+import { emitRouteClientModule } from '../../../src/emit/index.js';
 import type { DataShape, LinkedApi } from '../../../src/types/io.js';
-import { drain, memoryIo, ssrIo, type PageFn } from '../_support.js';
+import { drain, evalPage, memoryIo, ssrIo } from '../_support.js';
 
 const DATA_STALE_EVENT = 'fudic:data-stale';
 
@@ -99,15 +99,7 @@ async function served(): Promise<{
     '@fudic/dom': dom,
     'fudic:routes/usuarios': { load: { fetch: async () => next } },
   };
-  const layoutSource = emitLayoutModule(graph, graph.layouts[0]!).replace(/^export\s+/gmu, '');
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  const layout = new Function(`${layoutSource}\nreturn layout;`)() as unknown;
-  const routeSource = bindImports(
-    emitRouteModule(graph, { routeName: 'usuarios' }).replace(/^import \{ layout \} from '\.\/l\.mjs';$/mu, ''),
-    modules,
-  ).replace(/^export\s+/gmu, '');
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  const page = new Function('$m', 'layout', `${routeSource}\nreturn page;`)(modules, layout) as PageFn;
+  const page = evalPage(graph, { routeName: 'usuarios' }, Object.assign({}, ...Object.values(modules)));
   const html = await drain(page({ users: [ANA, EVA], secret: 'x' }, ssrIo().io));
   return { html, chunk: emitRouteClientModule(graph)!, modules };
 }

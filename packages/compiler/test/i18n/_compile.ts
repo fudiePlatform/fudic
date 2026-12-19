@@ -10,7 +10,7 @@
 import * as i18nPackage from '@fudic/i18n';
 import * as core from '@fudic/core';
 import { compileMessage } from '@fudic/i18n';
-import { SsrDom, renderToString } from '@fudic/ssr';
+import { componentHtml, evalModule, shadowOf, type ServerRender } from '../emit/_render.js';
 import {
   FudicElement,
   computed,
@@ -97,25 +97,14 @@ function bindI18n(source: string): string {
 }
 
 /** The server render of `tag`, evaluated with the package behind its i18n imports. */
-export function serverRender(graph: ComponentGraph, tag: string): (dom: unknown, shadow: unknown, props: unknown) => void {
+export function serverRender(graph: ComponentGraph, tag: string): ServerRender {
   const source = emitComponentModule(graph, componentOf(graph, tag)!);
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  return new Function('$i18n', `${bindI18n(source)}\nreturn render;`)(PACKAGES) as (
-    dom: unknown,
-    shadow: unknown,
-    props: unknown,
-  ) => void;
+  return evalModule(source, ['render'], new Map(), PACKAGES)['render'] as ServerRender;
 }
 
 /** The inside of the shadow root the server paints for `tag`. */
 export function serverHtml(graph: ComponentGraph, tag: string, props: unknown = {}): string {
-  const dom = new SsrDom();
-  const host = dom.element(tag);
-  const shadow = dom.attachShadow(host);
-  serverRender(graph, tag)(dom, shadow, props);
-  const html = renderToString(host);
-  const open = html.indexOf('>', html.indexOf('<template')) + 1;
-  return html.slice(open, html.lastIndexOf('</template>'));
+  return shadowOf(componentHtml(serverRender(graph, tag), tag, props));
 }
 
 /** The emitted client factory of `tag`, its i18n imports bound to the package. */

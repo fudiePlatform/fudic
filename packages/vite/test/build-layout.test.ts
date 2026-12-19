@@ -95,16 +95,16 @@ describe('transform (§6.15, SDD-21 §3.4)', () => {
     expect(out).not.toBeNull();
     // The layout lives outside routesDir: only an injected specifier can reach it.
     expect(out!.code).toContain("import { layout } from '../layouts/_layout.fud';");
-    expect(out!.code).toContain('export async function* page(data, io, $ioc, $props) {');
+    expect(out!.code).toContain('export async function page($w, data, io, $ioc, $props) {');
     expect(out!.diagnostics).toEqual([]);
   });
 
   it('emits the layout module itself, owning the shell', () => {
     const root = project();
     const out = transformFud(join(root, 'src', 'layouts', '_layout.fud'), nodeIo());
-    expect(out!.code).toContain('export async function* layout(data, io, route, $ioc, $props) {');
+    expect(out!.code).toContain('export async function layout($w, data, io, route, $ioc, $props) {');
     expect(out!.code).toContain('<!DOCTYPE html>');
-    expect(out!.code).toContain('route.body($dom, ');
+    expect(out!.code).toContain('route.body($w');
   });
 
   it('surfaces a broken chain as a graph diagnostic instead of emitting silence', () => {

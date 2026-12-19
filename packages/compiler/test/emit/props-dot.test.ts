@@ -49,6 +49,12 @@ const page = (host: string, links: string): string => `${LINK_LAYOUT}${links}\n$
 
 const BADGE_LINK = '<link rel="component" href="./app-badge.fud">';
 
+/**
+ * An attribute `name` written by either branch: a client `setAttr`, or a server start tag's
+ * `set` (SDD-95 §4.2). The host of a component is always a start tag on the server.
+ */
+const writes = (name: string): RegExp => new RegExp(`(?:setAttr\\([^)]*|\\$[th]\\d+\\.set\\()"${name}"`, 'u');
+
 /** Emit the three outputs a host can appear in: route, server component, client chunk. */
 function outputs(host: string): { page: string; server: string; client: string } {
   const io = memoryIo(withLayout({
@@ -76,7 +82,7 @@ const all = (host: string): readonly [string, string, string] => {
 describe('a `.prop` on a component host reaches the CHILD, not the host (BUG-32 T1)', () => {
   it('writes no attribute for a static value, in any of the three outputs', () => {
     for (const src of all('<app-badge .tone="info"></app-badge>')) {
-      expect(src).not.toMatch(/setAttr\([^)]*"tone"/u);
+      expect(src).not.toMatch(writes('tone'));
     }
   });
 
@@ -93,9 +99,9 @@ describe('a `.prop` on a component host reaches the CHILD, not the host (BUG-32 
 
   it('writes no attribute for an interpolated value either, and drops the omit-if-falsy branch', () => {
     for (const src of all('<app-badge .tone="@(t)"></app-badge>')) {
-      expect(src).not.toMatch(/setAttr\([^)]*"tone"/u);
+      expect(src).not.toMatch(writes('tone'));
       // The whole reflect machinery goes with it: no `$v` triple for this binding.
-      expect(src).not.toMatch(/if \(\$v === true\) \$dom\.setAttr\(\$n\d+, "tone", ''\);/u);
+      expect(src).not.toMatch(/if \(\$v === true\) [^\n]*"tone", ''\);/u);
     }
   });
 });
@@ -104,7 +110,7 @@ describe('a bare `.prop` is `true` (decision 44)', () => {
   it('crosses as true, and writes no attribute at all', () => {
     const { page: p, server, client } = outputs('<app-badge .featured></app-badge>');
     for (const src of [p, server, client]) {
-      expect(src).not.toMatch(/setAttr\([^)]*"featured"/u);
+      expect(src).not.toMatch(writes('featured'));
     }
     // `true` and not `""`: the prop is a value the child destructures, not markup.
     expect(p).toContain('{ "featured": true }');
@@ -159,7 +165,7 @@ describe('a plain attribute on a component host is an HTML attribute (§4.2)', (
   it('is written on the host and is NOT a prop of the child', () => {
     const { page: p, server, client } = outputs('<app-badge slot="meta"></app-badge>');
     for (const src of [p, server]) {
-      expect(src).toMatch(/\$dom\.setAttr\(\$n\d+, "slot", "meta"\);/u);
+      expect(src).toMatch(/\$h\d+\.set\("slot", "meta"\);/u);
     }
     expect(client).toContain('<app-badge slot="meta"');
     // `slot` is HTML's own vocabulary, never a prop the child declares.
@@ -171,7 +177,7 @@ describe('a plain attribute on a component host is an HTML attribute (§4.2)', (
 describe('a `.prop` on a NATIVE tag is unchanged (§6.3)', () => {
   it('writes no attribute: absent from SSR, and the client assigns the property (finding 60)', () => {
     for (const src of all('<input .value="@(t)">')) {
-      expect(src).not.toMatch(/setAttr\([^)]*"value"/u);
+      expect(src).not.toMatch(writes('value'));
     }
     const [page, server, client] = all('<input .value="@(t)">');
     expect(page).not.toContain('"value"');
@@ -184,9 +190,9 @@ describe('reflecting is still available — spelled as what it is (BUG-32 T1)', 
   it('a plain attribute with an expression is written on the child host', () => {
     // This is the replacement for the automatic reflect: the author says so, in HTML's own
     // vocabulary, and the same pass that wrote the implicit copy writes this one.
-    for (const src of all('<app-badge data-tone="@(t)"></app-badge>')) {
-      expect(src).toMatch(/\$dom\.setAttr\(\$n\d+, "data-tone", String\(\$v\)\);/u);
-    }
+    const [page, server, client] = all('<app-badge data-tone="@(t)"></app-badge>');
+    for (const src of [page, server]) expect(src).toMatch(/\$h\d+\.set\("data-tone", String\(\$v\)\);/u);
+    expect(client).toMatch(/\$dom\.setAttr\(\$n\d+, "data-tone", String\(\$v\)\);/u);
   });
 
   it('and it is NOT a prop of the child: the two channels stay separate', () => {
@@ -204,11 +210,11 @@ describe('reflecting is still available — spelled as what it is (BUG-32 T1)', 
   it('reflect and prop together: the same value down both, written once each', () => {
     const { server } = outputs('<app-badge .tone="@(t)" data-tone="@(t)"></app-badge>');
     expect(server).toContain('{ "tone": (t) }');
-    expect(server).toMatch(/setAttr\(\$n\d+, "data-tone"/u);
+    expect(server).toMatch(writes('data-tone'));
     // ONE attribute name written, not two: the prop is not reflected on top of the explicit
     // one. (The name appears twice — the omit-if-falsy branch writes `''` and `String($v)` —
     // so what is counted is the set of names, not the number of calls.)
-    const names = new Set([...server.matchAll(/setAttr\(\$n\d+, "([^"]+)"/gu)].map((m) => m[1]));
+    const names = new Set([...server.matchAll(/\$h\d+\.set\("([^"]+)"/gu)].map((m) => m[1]));
     expect([...names]).toEqual(['data-tone']);
   });
 });

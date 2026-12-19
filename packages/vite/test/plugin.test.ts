@@ -182,7 +182,8 @@ describe('load — with and without sw.json', () => {
     expect(p.load(MAIN_ID)).not.toContain('$graph');
     expect(p.load(SW_ID)).toContain('createRouter');
     expect(p.load(SW_ID)).toContain('"/style.css"');
-    expect(p.load(WRAPPER_PREFIX + '/home')).toContain('htmlToByteStream');
+    // The route chunk the worker renders with: the same `renderRoute` the server uses (SDD-95 §4.9).
+    expect(p.load(WRAPPER_PREFIX + '/home')).toContain('return renderRoute(ROUTE, ctx);');
   });
 
   it('dev does not register the SW unless sw.json asks for it (§4.11), but does hydrate', () => {

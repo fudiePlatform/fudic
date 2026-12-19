@@ -18,18 +18,21 @@ import { memoryIo } from './_support.js';
 
 /** A one-component graph whose template is the given markup, with a form imported as a slice. */
 /**
- * The literal attributes a module writes, as `name=value`: the server's `setAttr` calls, and the
- * attributes of the client's templates (SDD-85 §4.1) — on the client a literal is part of the
- * HTML it clones, and asking both branches the same question is what these nets are about.
+ * The literal attributes a module writes, as `name=value`: on the server those of its static
+ * pieces and of the start tags it builds (SDD-95 §4.1–§4.2), on the client the `setAttr` calls
+ * and the attributes of its templates (SDD-85 §4.1) — a literal is part of the HTML both branches
+ * write, and asking both the same question is what these nets are about.
  */
 function literals(out: string): string[] {
   const found: string[] = [];
-  for (const m of out.matchAll(/setAttr\(\$n\d+, (?:'([^']*)'|"([^"]*)"), (?:'([^']*)'|"([^"]*)")\)/gu)) {
+  const pair = /(?:'([^']*)'|"([^"]*)"), (?:'([^']*)'|"([^"]*)")\)/u.source;
+  for (const m of out.matchAll(new RegExp(`(?:setAttr\\(\\$n\\d+, |\\$[th]\\d+\\.set\\()${pair}`, 'gu'))) {
     found.push(`${m[1] ?? m[2]}=${m[3] ?? m[4]}`);
   }
-  for (const t of out.matchAll(/\$template(?:In)?`((?:[^`\\]|\\.)*)`/gu)) {
-    for (const a of t[1]!.matchAll(/\s([^\s="<>]+)="([^"]*)"/gu)) found.push(`${a[1]}=${a[2]}`);
-  }
+  const html = [...out.matchAll(/\$template(?:In)?`((?:[^`\\]|\\.)*)`/gu)].map((t) => t[1]!);
+  const table = /const \$S = statics\((.*)\);/u.exec(out);
+  if (table !== null) html.push(...(JSON.parse(`[${table[1]}]`) as string[]));
+  for (const t of html) for (const a of t.matchAll(/\s([^\s="<>]+)="([^"]*)"/gu)) found.push(`${a[1]}=${a[2]}`);
   return found;
 }
 
@@ -291,7 +294,7 @@ describe('§6.7 — the switch is spent at compile time', () => {
     expect(client).not.toContain('@fudic/forms/dom');
     expect(client).not.toContain('data-fud-err');
     // The rest of the file is there: the emit reports and goes on (§5).
-    expect(server).toContain('$dom.element("p")');
+    expect(server).toContain('<p>resto</p>');
   });
 });
 
@@ -323,16 +326,15 @@ describe('§6.8 — the message lives in the author’s marker (BUG-41 §4.3)', 
   it('both branches give the marker the same derived id, and point at it (criterion 13)', () => {
     const { server, client } = emit('<input control="@f.seo.canonical"><p error="@f.seo.canonical"></p>');
     const id = 'fud-e-f-seo-canonical';
-    expect(server).toContain(`$dom.setAttr($n0, 'aria-describedby', "${id}");`);
-    expect(server).toContain(`$dom.setAttr($n1, 'id', "${id}");`);
-    expect(server).toContain('$dom.element("p")');
+    expect(server).toContain(`<input aria-describedby=\\"${id}\\"`);
+    expect(server).toContain(`<p id=\\"${id}\\">`);
     expect(client).toContain(`<input aria-describedby="${id}"><p id="${id}"></p>`);
   });
 
   it('the marker goes where the author put it — before the field too (criterion 13)', () => {
     const { server, client } = emit('<small error="@f.title"></small><input control="@f.title">');
-    expect(server).toContain(`$dom.setAttr($n0, 'id', "fud-e-f-title");`);
-    expect(server).toContain(`$dom.setAttr($n1, 'aria-describedby', "fud-e-f-title");`);
+    expect(server).toContain('<small id=\\"fud-e-f-title\\">');
+    expect(server).toContain('</small><input aria-describedby=\\"fud-e-f-title\\"');
     expect(client).toContain('<small id="fud-e-f-title"></small><input aria-describedby="fud-e-f-title">');
     // The call waited for the marker it names, and names the element and the marker both.
     expect(client).toContain('$n1 && $n0 && $d.push(bindText($n1, f.title, $n0));');
@@ -371,10 +373,10 @@ describe('§6.8 — the message lives in the author’s marker (BUG-41 §4.3)', 
 
   it('the server writes `aria-invalid` and the message when the form renders with errors', () => {
     const { server } = emit('<input control="@f.title"><p error="@f.title"></p>');
-    expect(server).toContain('if (f.title.touched() && f.title.errors())');
-    expect(server).toContain("$dom.setAttr($n0, 'aria-invalid', 'true')");
+    expect(server).toMatch(/if \(f\.title\.touched\(\) && f\.title\.errors\(\)\) \$w\.s\(\$S\[\d+\]\);/u);
+    expect(server).toContain('" aria-invalid=\\"true\\""');
     expect(server).toContain("const $e = (f.title.touched() ? f.title.message() : '');");
-    expect(server).toContain('if ($e) $dom.append($n1, $dom.text($e));');
+    expect(server).toContain('if ($e) $w.text($e);');
     // The text is the model's own: nothing to import for it.
     expect(server).not.toContain('@fudic/forms');
   });
@@ -390,7 +392,7 @@ describe('§6.8 — the message lives in the author’s marker (BUG-41 §4.3)', 
     for (const out of [server, client]) {
       expect(literals(out)).toEqual(expect.arrayContaining(['id=fud-s-f', 'aria-live=polite', 'aria-describedby=fud-s-f']));
     }
-    expect(server).toContain(`$dom.setAttr($n0, 'aria-describedby', "fud-s-f");`);
+    expect(server).toContain('<form aria-describedby=\\"fud-s-f\\"');
     expect(client).toContain('<form aria-describedby="fud-s-f" novalidate=""><div id="fud-s-f" aria-live="polite">');
     expect(server).toContain('const $l = summaryEntriesOf(f, "fud-s-f", null);');
     expect(server).toContain("import { summaryEntriesOf } from '@fudic/forms';");
@@ -408,7 +410,7 @@ describe('§6.8 — the message lives in the author’s marker (BUG-41 §4.3)', 
 
   it('a bound `<form>` gets `novalidate`: the browser must not stop the submit first', () => {
     const { server, client } = emit('<form control="@f"></form><input control="@f.title">');
-    expect(server).toContain(`$dom.setAttr($n0, 'novalidate', '');`);
+    expect(server).toContain('<form novalidate=\\"\\">');
     expect(client).toMatch(/<form [^>]*novalidate=""/u);
     for (const out of [server, client]) {
       // Only the form: a field has no constraint validation of its own to switch off.
@@ -506,7 +508,7 @@ describe('BUG-42 — a summary with `fields` (criterion 18)', () => {
 
   it('`fields` on an element with no summary is an attribute like any other', () => {
     const { server } = emit('<div fields></div>');
-    expect(server).toContain('"fields", ""');
+    expect(literals(server)).toContain('fields=');
   });
 });
 

@@ -18,13 +18,12 @@ import {
   emitComponentClientModuleMapped,
   emitComponentModule,
   emitLayoutModule,
-  emitRouteModule,
   hydratableTags,
   contractDiagnostics,
   type ComponentGraph,
 } from '../../src/emit/index.js';
 import { reactiveScope } from '../../src/emit/state.js';
-import { drain, memoryIo, minimalSsr, type Pieces } from './_support.js';
+import { drain, evalPage, memoryIo, pageIo } from './_support.js';
 import { clientFactory, controller, mountAsDsd, serverShadowHtml } from './hydrate/_harness.js';
 
 const CAMPO =
@@ -52,7 +51,7 @@ describe('the server', () => {
 
   it('keeps the rest in the pattern and slices each gathered key into the state', () => {
     expect(server).toContain('const { label, ...resto } = props ?? {};');
-    expect(server).toContain('$dom.state($shadow, [label, resto.placeholder, resto.required, resto.maxlength]);');
+    expect(server).toContain("$w.state($id && +$id, [label, resto.placeholder, resto.required, resto.maxlength]);");
   });
 
   it('paints what the rest gathered', () => {
@@ -74,18 +73,8 @@ describe('the server', () => {
     const code = emitLayoutModule(graph, graph.layouts[0]!);
     expect(code).toContain('const { culture, ...resto } = $props ?? {};');
 
-    const evaluate = (text: string, bindings: Record<string, unknown>, returns: string): unknown =>
-      // eslint-disable-next-line @typescript-eslint/no-implied-eval
-      new Function(...Object.keys(bindings), text.replace(/^import[^\n]*\n/gmu, '').replace(/^export\s+/gmu, '') + `\nreturn ${returns};`)(
-        ...Object.values(bindings),
-      );
-    const page = evaluate(emitRouteModule(graph), { layout: evaluate(code, {}, 'layout') }, 'page') as (
-      d: unknown,
-      io: unknown,
-      ioc: unknown,
-      props: unknown,
-    ) => Pieces;
-    const html = await drain(page({}, { ...minimalSsr(), nonce: '' }, undefined, { culture: 'es', theme: 'oscuro' }));
+    const page = evalPage(graph);
+    const html = await drain(page({}, pageIo(), undefined, { culture: 'es', theme: 'oscuro' }));
     expect(html).toContain('data-theme="oscuro"');
   });
 });

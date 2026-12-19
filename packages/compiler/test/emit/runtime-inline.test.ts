@@ -196,7 +196,7 @@ describe('`?inline` on a stylesheet (§3.6)', () => {
     const module = emitRouteModule(graph, { linkAssets: true, assetExists: () => true });
     expect(module).not.toContain("'<style'");
     expect(module).not.toContain('@sheetUrl');
-    expect(module).toContain('const $el = $dom.element("link");');
+    expect(module).toContain('const $el = startTag("link");');
   });
 
   it('a `<link rel="stylesheet">` with no `href` is not one either', () => {
