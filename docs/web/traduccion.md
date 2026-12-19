@@ -1,6 +1,6 @@
 # La web en inglés
 
-**Estado:** Listo · **Rama sugerida:** `worktree-web-traducir-ingles` · **Task:**
+**Estado:** Hecho (2026-12-19) · **Rama sugerida:** `worktree-web-traducir-ingles` · **Task:**
 [traduccion-Task.md](traduccion-Task.md)
 
 Paso 6 del orden de trabajo de la web ([README.md](README.md) §4 y §7): la web se traduce al

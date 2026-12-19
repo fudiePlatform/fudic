@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 29 / 31
+Spec: [traduccion.md](traduccion.md). Progreso: 31 / 31 — cerrada el 2026-12-19, mergeada a `main`.
 
 ## Relevo (2026-12-19) — léelo primero
 
@@ -270,6 +270,10 @@ se cierra con `pnpm translate` en su app y su catálogo `en` traducido con el m�
 
 ## Cierre
 
-- [ ] Workflow `close` en verde (`gh workflow run close --ref worktree-web-traducir-ingles`, tras
-  empujar la rama cuando Pedro lo pida); cobertura sin bajar de su suelo.
-- [ ] Hallazgos al día; README de la web (§4, §7 y registro) y estado de la spec.
+- [x] Workflow `close` en verde sobre `main` (run 50520050591, 2026-12-19). El primero falló por
+  cambios de la 7.1 y del hallazgo 166 que no habían pasado por `close` (corpus del typecheck,
+  `vista-errores`, snapshot de `fudic new`, `t` en el editor, e2e de páginas estáticas), y el
+  segundo por una rama muerta en `language-server` (la lista de nombres ya nunca está vacía,
+  porque `t` está en todo ámbito). Cobertura en su suelo.
+- [x] Hallazgos al día; la web publicada de nuevo desde `main`: `/`, `/es`, `/mcp/`, `/mcp/es`,
+  `/tutorials/` y `/tutorials/es` dan `200`.
