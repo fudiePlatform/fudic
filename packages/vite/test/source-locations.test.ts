@@ -37,7 +37,10 @@ afterEach(async () => {
   server = undefined;
 });
 
-/** The SSR module `vite dev` serves for `file`. */
+/**
+ * The SSR module `vite dev` serves for `file`, followed by the modules of the snippet functions
+ * it imports: a snippet's markup is written by its function, in a module of its own (SDD-95 §4.7).
+ */
 async function served(root: string, file: string, options: FudicOptions): Promise<string> {
   server = await createServer({
     root,
@@ -46,11 +49,19 @@ async function served(root: string, file: string, options: FudicOptions): Promis
     server: { middlewareMode: true, ws: false },
     plugins: [fudic({ liveCheck: false, ...options })],
   });
-  const result = await server.environments['ssr']!.transformRequest(file);
-  return result!.code;
+  const ssr = server.environments['ssr']!;
+  const code = (await ssr.transformRequest(file))!.code;
+  // Served as `"/@id/__x00__fudic:snippet/<hash>"`, and asked for by the name the plugin resolves.
+  const snippets = [...code.matchAll(/(fudic:snippet\/[0-9a-f]+)"/gu)].map((m) => m[1]!);
+  const modules = await Promise.all(snippets.map(async (id) => (await ssr.transformRequest(id))!.code));
+  return [code, ...modules].join('\n');
 }
 
-const stamps = (code: string) => [...code.matchAll(/"data-fud-src", "([^"]+)"/gu)].map((m) => m[1]);
+/**
+ * The stamps, in either form the server writes one: inside a static piece (`data-fud-src=\"…\"`
+ * in the module's table) or on a tag built when painting (`.set("data-fud-src", "…")`).
+ */
+const stamps = (code: string) => [...code.matchAll(/data-fud-src(?:=\\"|", ")([^"\\]+)/gu)].map((m) => m[1]);
 
 describe('fudic({ sourceLocations: true }) under vite dev', () => {
   it('a component of the project: each element at its tag, the child host included, relative to the root', async () => {

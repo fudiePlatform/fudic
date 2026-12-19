@@ -6,7 +6,7 @@ const $S = statics(" <slot></slot> </span></template>");
 
 export function render($w, $host, props, $ioc) {
   let { tone } = props ?? {}; tone ??= ('neutral');
-  { const $id = $host.get('data-fud-id'); $w.state($id && +$id, [tone]); }
+  $w.state($host, [tone]);
   $w.start($host);
   $w.shadow($host);
   const $t0 = startTag("span");

@@ -7,7 +7,7 @@ const $S = statics("<header><h2>", "</h2></header> <!---->", " <div class=\"body
 
 export function render($w, $host, props, $ioc) {
   let { title, variant } = props ?? {}; variant ??= ('default');
-  { const $id = $host.get('data-fud-id'); $w.state($id && +$id, [title, variant]); }
+  $w.state($host, [title, variant]);
   const expanded = () => (false); // inert signal (SSR; hydration is client-side)
   $w.start($host);
   $w.shadow($host);

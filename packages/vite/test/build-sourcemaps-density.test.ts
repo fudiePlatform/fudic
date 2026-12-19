@@ -207,17 +207,36 @@ describe('vite build — the hydration chunk is mapped, not merely accompanied',
     }
   });
 
-  it('the LINK chunks are dense too, which is what `inMap` bought', () => {
+  it('the LINK chunks describe their code, which is what `inMap` bought', () => {
     // The three passes used to return the emit's `.fud` map beside code Oxc had already
     // stripped: a map that resolves, names the right file, and describes a text that no
     // longer exists. These chunks came out with a handful of mappings each, or none.
+    //
+    // Not measured as density: since SDD-95 a render chunk is mostly the writer's own lines
+    // (`$w.s($S[n])`), which copy nothing of the `.fud` and map nowhere, and the route's
+    // wrapper — once long and mapped line by line — is three constants. What is asserted is the
+    // thing a stale map gets wrong: every line that copies the author's text is mapped, to the
+    // line of the `.fud` that text is on.
     const chunks = output.filter((o) => o.fileName.startsWith('sw/c/') && o.fileName.endsWith('.js'));
     expect(chunks.length).toBeGreaterThan(0);
-    for (const chunk of chunks) {
-      const map = mapOf(output, chunk.fileName);
-      expect(map.mappings).not.toBe('');
-      expect(density(textOf(chunk), map.mappings)).toBeGreaterThan(1);
+    const lineOf = (source: string, text: string): number => source.split('\n').findIndex((l) => l.includes(text));
+    const copied: readonly (readonly [needle: string, file: string, line: number])[] = [
+      ['const title =', 'index.fud', lineOf(PAGE, 'const title')],
+      ['String(greeting)', 'index.fud', lineOf(PAGE, '@greeting')],
+      ['String(count()', 'app-counter.fud', lineOf(COUNTER, '@count()')],
+    ];
+    const route = chunks.find((c) => textOf(c).includes('String(greeting)'))!;
+    const lines = textOf(route).split('\n');
+    const map = mapOf(output, route.fileName);
+    const positions = decodeMappings(map.mappings);
+    for (const [needle, file, line] of copied) {
+      const at = lines.findIndex((l) => l.includes(needle));
+      expect(at, needle).toBeGreaterThan(-1);
+      const here = positions.filter((p) => p.generatedLine === at && p.sourceIndex !== undefined);
+      expect(here.length, needle).toBeGreaterThan(0);
+      expect(here.some((p) => (map.sources[p.sourceIndex!] ?? '').includes(file) && p.sourceLine === line), needle).toBe(true);
     }
+    for (const chunk of chunks) expect(mapOf(output, chunk.fileName).mappings).not.toBe('');
   });
 
   it('the mapping reaches the END of the chunk, not only its first lines', () => {

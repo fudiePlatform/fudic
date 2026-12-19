@@ -6,7 +6,7 @@ const $S = statics("<ul class=\"list\"> <!---->", " <li class=\"row\"> <span>", 
 
 export function render($w, $host, props, $ioc) {
   let { rows, empty } = props ?? {}; rows ??= ([]); empty ??= ('Sin elementos');
-  { const $id = $host.get('data-fud-id'); $w.state($id && +$id, [rows, empty]); }
+  $w.state($host, [rows, empty]);
   $w.start($host);
   $w.shadow($host);
   $w.s($S[0]);

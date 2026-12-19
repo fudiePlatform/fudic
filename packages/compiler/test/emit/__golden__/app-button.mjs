@@ -6,7 +6,7 @@ const $S = statics("<slot></slot></button></template>");
 
 export function render($w, $host, props, $ioc) {
   let { variant, disabled } = props ?? {}; variant ??= ('primary'); disabled ??= (false);
-  { const $id = $host.get('data-fud-id'); $w.state($id && +$id, [variant, disabled]); }
+  $w.state($host, [variant, disabled]);
   $w.start($host);
   $w.shadow($host);
   const $t0 = startTag("button");

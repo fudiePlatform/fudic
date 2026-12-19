@@ -7,7 +7,7 @@ const $S = statics("<div class=\"box\">", "</app-lifecycle-row>", "</div></templ
 
 export function render($w, $host, props, $ioc) {
   let { variant, rows } = props ?? {}; variant ??= ('default'); rows ??= ([]);
-  { const $id = $host.get('data-fud-id'); $w.state($id && +$id, [variant, rows]); }
+  $w.state($host, [variant, rows]);
   $host.set("role", "group");
   { const $v = (variant); if ($v === true) $host.set("variant", ''); else if ($v !== false && $v != null) $host.set("variant", String($v)); }
   $w.start($host);

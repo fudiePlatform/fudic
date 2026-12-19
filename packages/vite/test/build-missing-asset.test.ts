@@ -70,10 +70,12 @@ describe('vite build — missing asset (FUD0363)', () => {
 
   it('leaves the missing URL as a literal but links the existing asset', () => {
     const code = allCode(output);
-    expect(code).toContain('"./missing.png"'); // kept as a literal (not an import → no abort)
+    // Kept as a literal (not an import → no abort): in a static piece of the server module,
+    // where its quotes are escaped (SDD-95 §4.1), or as a string of its own.
+    expect(code).toMatch(/src=\\"\.\/missing\.png\\"|"\.\/missing\.png"/u);
     // The sibling is gone from the output as the author wrote it, which is what "linked"
     // means: only the missing one was skipped.
-    expect(code).not.toContain('"./present.png"');
+    expect(code).not.toContain('./present.png');
     const present = output.find((o) => /^assets\/present-[\w-]{8}\.png$/u.test(o.fileName));
     expect(present).toBeDefined();
   });

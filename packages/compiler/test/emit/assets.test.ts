@@ -200,8 +200,8 @@ describe('AssetLinker.textOf', () => {
   });
 
   it('answers null when nobody can read here: linking off, or no reader at all', () => {
-    // Two of the three «no»s, and they are the ordinary ones: a golden render and
-    // `renderToString` have no filesystem, and a project with `linkAssets` off has no
+    // Two of the three «no»s, and they are the ordinary ones: a golden render and a test
+    // render have no filesystem, and a project with `linkAssets` off has no
     // business rewriting anything.
     const off = new AssetLinker(false, undefined, undefined, () => ':root{}');
     expect(off.textOf('./tokens.css?inline')).toBeNull();

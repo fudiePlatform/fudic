@@ -2,7 +2,7 @@
  * The runtime emitter, run over a `.fud` in memory (acceptance criterion 3).
  *
  * The emit is what turns a `.fud` into the DOM a browser builds, and every whitespace the
- * author wrote reaches it VERBATIM — `emit/markup.ts` produces `$dom.text("\n    ")`. That
+ * author wrote reaches it VERBATIM, in the static pieces and the runs around a hole. That
  * is why criterion 3 cannot be a byte comparison of the two emits: any reindent changes it,
  * and no formatter in the world would pass.
  *
@@ -13,8 +13,8 @@
  * empty string does not collapse to a space. That is the printer's invariant, measured on
  * the far side of the compiler.
  *
- * The comparison is over the STATIC TEXT the emitter bakes into the module, and over the
- * calls that build the tree. Not over the module's own source: the JS of `@code`, the
+ * The comparison is over the STATIC HTML the emitter bakes into the module, and over the
+ * holes and tags it writes between. Not over the module's own source: the JS of `@code`, the
  * interpolated expressions and the CSS are delegated to formatters that legitimately
  * rewrite them, and they reach the page by being executed, not by being read.
  */
@@ -70,15 +70,18 @@ export function emitModule(path: string, source: string, read: (p: string) => st
 }
 
 /**
- * A baked text node, in either form the emit writes it: a plain literal, or the template
- * literal of a RUN — a stretch of text and interpolation that becomes ONE node, because
- * that is the node the browser hands back after the markup goes through HTML. The run form
- * is the one that carries the whitespace AROUND an interpolation, which is exactly the
- * whitespace this criterion is here to watch.
+ * The server emit writes bytes (SDD-95 §4.1): the static HTML is the module's table of pieces
+ * (`const $S = statics(…)`), written with `$w.s($S[n])`, and each value is a hole between them
+ * (`$w.text(…)`, `$w.html(…)`, `$w.textarea(…)`). A tag whose attributes are only known when
+ * painting is a `startTag("x")` with `.set("name", …)` on it. Those, in source order, are what
+ * the module says about the DOM.
  */
-const TEXT_CALL = /\$dom\.text\((".*?(?<!\\)"|`(?:[^`\\]|\\.)*`)\)/gu;
-const BUILD_CALL = /\$dom\.(element|attachShadow)\("([^"]*)"/gu;
-const ATTR_CALL = /\$dom\.setAttr\(\$n\d+, '([^']*)'/gu;
+const PIECES = /const \$S = statics\((.*)\);/u;
+const EVENT =
+  /\$w\.s\(\$S\[(\d+)\]\)|\$w\.(?:text|html|textarea)\((`(?:[^`\\]|\\.)*`)?|startTag\("([^"]+)"\)|\$[th]\d+\.set\("([^"]+)"/gu;
+/** A tag of a static piece, or the text between two. */
+const TOKEN = /<(\/?)([a-zA-Z!][^\s/>]*)([^>]*)>|([^<]+)/gu;
+const ATTR_NAME = /\s([^\s=/>]+)/gu;
 
 /** The end of a `${…}` hole: the index of its closing brace, braces inside it counted. */
 function endOfHole(body: string, from: number): number {
@@ -91,9 +94,9 @@ function endOfHole(body: string, from: number): number {
 }
 
 /**
- * The STATIC text of a run's template literal, with each interpolation reduced to a mark.
- * What an expression evaluates to is not this criterion's business; whether there is a
- * space beside it is.
+ * The STATIC text of a RUN's template literal — a stretch of text and interpolation the emit
+ * writes as one hole, which is the form that carries the whitespace AROUND an interpolation —
+ * with each interpolation reduced to `@`.
  */
 function runText(literal: string): string {
   const body = literal.slice(1, -1);
@@ -115,17 +118,44 @@ function runText(literal: string): string {
 /**
  * What the emit says about the DOM, with the runs collapsed.
  *
- * Three sequences, in source order: the static text nodes, the elements built, and the
- * attributes set. Everything else in the module is code that will be executed.
+ * One sequence, in source order: each text run (static text and the holes inside it, a hole
+ * reduced to `@`: what an expression evaluates to is not this criterion's business, whether
+ * there is a space beside it is), each element opened and each attribute named. Everything else
+ * in the module is code that will be executed.
  */
 export function domSignature(module: string): readonly string[] {
+  const table = PIECES.exec(module);
+  const pieces = table === null ? [] : (JSON.parse(`[${table[1]}]`) as string[]);
   const out: string[] = [];
-  const collapse = (literal: string): string =>
-    (literal.startsWith('`') ? runText(literal) : (JSON.parse(literal) as string)).replace(/\s+/gu, ' ');
-
-  for (const match of module.matchAll(TEXT_CALL)) out.push(`text:${collapse(match[1]!)}`);
-  for (const match of module.matchAll(BUILD_CALL)) out.push(`${match[1]!}:${match[2]!}`);
-  for (const match of module.matchAll(ATTR_CALL)) out.push(`attr:${match[1]!}`);
+  let text = '';
+  const flush = (): void => {
+    if (text !== '') out.push(`text:${text.replace(/\s+/gu, ' ')}`);
+    text = '';
+  };
+  for (const event of module.matchAll(EVENT)) {
+    const [, piece, run, tag, attr] = event;
+    if (piece !== undefined) {
+      for (const [, close, name, attrs, between] of pieces[Number(piece)]!.matchAll(TOKEN)) {
+        if (between !== undefined) {
+          text += between;
+          continue;
+        }
+        flush();
+        if (close === '' && !name!.startsWith('!')) {
+          out.push(`element:${name!}`);
+          for (const [, a] of attrs!.matchAll(ATTR_NAME)) out.push(`attr:${a!}`);
+        }
+      }
+    } else if (tag !== undefined) {
+      flush();
+      out.push(`element:${tag}`);
+    } else if (attr !== undefined) {
+      out.push(`attr:${attr}`);
+    } else {
+      text += run === undefined ? '@' : runText(run);
+    }
+  }
+  flush();
   return out;
 }
 

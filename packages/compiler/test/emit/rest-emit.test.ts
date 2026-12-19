@@ -51,7 +51,7 @@ describe('the server', () => {
 
   it('keeps the rest in the pattern and slices each gathered key into the state', () => {
     expect(server).toContain('const { label, ...resto } = props ?? {};');
-    expect(server).toContain("$w.state($id && +$id, [label, resto.placeholder, resto.required, resto.maxlength]);");
+    expect(server).toContain('$w.state($host, [label, resto.placeholder, resto.required, resto.maxlength]);');
   });
 
   it('paints what the rest gathered', () => {

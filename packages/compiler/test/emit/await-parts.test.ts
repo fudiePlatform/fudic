@@ -545,3 +545,54 @@ describe('the opening of a page in parts (§3.5)', () => {
     expect(module).not.toContain('"a"');
   });
 });
+
+/**
+ * SDD-95 criterion 5: an `@await` inside open elements. The writer writes in order and has not
+ * written their closing tags when the part ends, so the marker falls where the tree's
+ * `partSerializer` put it. The expected documents are what `main` rendered with the tree
+ * (2026-12-20), byte for byte.
+ */
+describe('an @await inside nested elements: blocks and markers where the tree put them (SDD-95 criterion 5)', () => {
+  const NESTED = [
+    '<section class="s"><div id="d">',
+    '<h1>x</h1>',
+    '@await data.users {',
+    '  <ul>@foreach (const u of data.users) key (u) { <li>@u</li> }</ul>',
+    '  <app-counter></app-counter>',
+    '}',
+    '<p class="mid">m</p>',
+    '</div>',
+    '<article>@await data.stats { <b>@data.stats</b> } <i>tail</i></article>',
+    '</section>',
+    '<p class="after">fin</p>',
+  ].join('\n');
+
+  const BODY =
+    '<section class="s"><div id="d"> <h1>x</h1> <!----><!--fud-end-->' +
+    '<script type="application/json" data-fud-part="1">{"state":[0,[0,0],[]]}</script>' +
+    ' <ul> <li>a</li> <!----> <li>b</li> <!----></ul> ' +
+    '<app-counter data-fud-id="0"><template shadowrootmode="open"> <button>+1</button> </template></app-counter>' +
+    ' <!----> <p class="mid">m</p> </div> <article><!--fud-end--> <b>3</b> <!----> <i>tail</i></article>' +
+    ' </section><p class="after">fin</p></main>';
+
+  it.each<[Shape, string]>([
+    [
+      'shell',
+      '<!DOCTYPE html><html><head><title>t</title><script type="module" async src="/main.js"></script></head><body><main>' +
+        BODY +
+        '<!--fud-end--></body></html>',
+    ],
+    [
+      'layout',
+      '<!DOCTYPE html><html><head><script type="module" async src="/main.js"></script></head><body><nav>menu</nav> <main>' +
+        BODY +
+        ' <footer>pie</footer> <!--fud-end--></body></html>',
+    ],
+  ])('under the %s', async (shape, expected) => {
+    const { page } = await pageOf(shape, sourceOf(shape, NESTED));
+    const html = await rest(
+      chunks(streamOf(page({ users: Promise.resolve({ ok: ['a', 'b'] }), stats: Promise.resolve({ ok: 3 }) }, partsIo()))),
+    );
+    expect(html).toBe(expected);
+  });
+});

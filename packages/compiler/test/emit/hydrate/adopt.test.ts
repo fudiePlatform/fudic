@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 /**
- * SDD-15 §6.14 — one controller, two adapters.
+ * SDD-15 §6.14 — one controller, two paths.
  *
- * The same `static c($props)` run against `SsrDom` produces markup the browser path adopts
+ * The markup the server writes for a component is markup the browser path adopts
  * WITHOUT MOVING A NODE. Equivalence (§6.7) says the two paths agree on the result; this
  * says the hydrate path never builds anything to get there — which is the property that
  * actually pays for itself, because a hydration that silently rebuilds looks identical in
@@ -103,8 +103,8 @@ describe('one controller, two adapters — with hookup (§6.14)', () => {
   const painted = serverShadowHtml(graph, 'app-actions', { rows });
 
   it('the hookup leaves no trace in the HTML the server serializes', () => {
-    // `$dom.event` / `$dom.bus` are no-ops in SSR and touch no node, so `renderToString`
-    // cannot see them. The markup is the same one the client will adopt.
+    // The hookup is the client's alone: the server writes no handler and no bus, so the
+    // HTML cannot carry them. The markup is the same one the client will adopt.
     expect(painted).toContain('class="both"');
     expect(painted).not.toContain('onclick');
     expect(painted).not.toContain('bus');

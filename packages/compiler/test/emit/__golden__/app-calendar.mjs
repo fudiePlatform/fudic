@@ -6,7 +6,7 @@ const $S = statics("<div class=\"grid\"> <!---->", " <div class=\"cell\"> <span>
 
 export function render($w, $host, props, $ioc) {
   let { days } = props ?? {}; days ??= ([]);
-  { const $id = $host.get('data-fud-id'); $w.state($id && +$id, [days]); }
+  $w.state($host, [days]);
   $w.start($host);
   $w.shadow($host);
   $w.s($S[0]);

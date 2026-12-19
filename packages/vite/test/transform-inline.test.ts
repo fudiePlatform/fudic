@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { transformFud } from '../src/transform.js';
 import { nodeIo } from '../src/io.js';
 import { LinkedAssets } from '../src/linked-assets.js';
+import { loadSnippet, resolveSnippet } from '../src/snippet-modules.js';
 import { policyDeclaresNonce } from '../src/diagnostics.js';
 
 /** A project on disk: a layout, a route that hydrates, and whatever else is given. */
@@ -72,7 +73,7 @@ function page(
 }
 
 describe('assetText — the bytes of a resource the author asked to embed', () => {
-  it('reads a relative sheet and puts it in the document', () => {
+  it('reads a relative sheet and puts it in the document', async () => {
     // A RELATIVE sheet is pruned against the page (SDD-49), so its token has to be used for
     // anything to be embedded: a `?inline` sheet that ends empty writes nothing.
     const { root, id } = page('<link rel="stylesheet" href="./tokens.css?inline">', {
@@ -80,11 +81,14 @@ describe('assetText — the bytes of a resource the author asked to embed', () =
     });
     const result = transformFud(id, nodeIo(), 'ruta', undefined, new LinkedAssets('/', root));
 
+    // The text lives in a module named by its content (SDD-95 §3.4), which the page imports
+    // and writes inside its `<style>`.
+    const sheet = /import (\$sheet\d+) from "(fudic:sheet\/[0-9a-f]+)";/u.exec(result!.code)!;
+    expect(result?.code).toContain(`'<style' + $nonce + '>' + ${sheet[1]!} + '</style>'`);
     // Compacted on the way in, like every other stylesheet in this framework: there is one
     // path for CSS on purpose, because the day there are two, one of the outputs stops being
     // minified and nobody notices.
-    expect(result?.code).toContain('--gap:1rem');
-    expect(result?.code).toContain("'<style' + $nonce + '>'");
+    expect((await loadSnippet(resolveSnippet(sheet[2]!)!))!.code).toContain('--gap:1rem');
   });
 
   it('reads a PUBLIC sheet through the registry that owns public files', () => {

@@ -1,5 +1,5 @@
 /**
- * `jsonBlock` / `escapeJson` — the `<script type="application/json">` a page publishes for
+ * `jsonScript` / `escapeJson` — the `<script type="application/json">` a page publishes for
  * the hydration runtime (SDD-15 §3.3–§3.5).
  *
  * The subject is the one bug these blocks can have: `script` is rawtext, so its text is
@@ -7,17 +7,20 @@
  * rest into markup.
  */
 import { describe, expect, it } from 'vitest';
-import { SsrDom } from '../src/ssr-dom.js';
-import { renderToString } from '../src/serialize.js';
-import { escapeJson, jsonBlock, jsonScript } from '../src/json-block.js';
+import { escapeJson, jsonScript } from '../src/json-block.js';
 
 describe('jsonScript — the block as text, for the writer', () => {
-  it('is the block jsonBlock builds, byte for byte', () => {
-    const value = ['</script>', 'a\u2028b', { n: 1 }];
-    const dom = new SsrDom();
-    const root = dom.element('div');
-    jsonBlock(dom, root, 'fud-state', value);
-    expect(`<div>${jsonScript('fud-state', value)}</div>`).toBe(renderToString(root));
+  it('a typed, identified script holding the value', () => {
+    expect(jsonScript('fud-tree', { 'app-card': ['app-button'] })).toBe(
+      '<script type="application/json" id="fud-tree">{"app-card":["app-button"]}</script>',
+    );
+  });
+
+  it('a hostile string cannot close the block, and the value survives', () => {
+    const html = jsonScript('fud-state', [[0, 1], ['</script><img src=x>', 'a\u2028b']]);
+    expect(html.match(/<\/script>/gu)).toHaveLength(1);
+    const text = /id="fud-state">(.*?)<\/script>/su.exec(html)![1]!;
+    expect(JSON.parse(text)).toEqual([[0, 1], ['</script><img src=x>', 'a\u2028b']]);
   });
 
   it('escapes the id as an attribute and the payload as JSON', () => {
@@ -43,26 +46,5 @@ describe('escapeJson', () => {
   it('the escape is a JSON escape, so the value survives the round trip', () => {
     const value = ['</script><img src=x onerror="alert(1)">', 'a\u2028b'];
     expect(JSON.parse(escapeJson(JSON.stringify(value)))).toEqual(value);
-  });
-});
-
-describe('jsonBlock', () => {
-  it('appends a typed, identified script holding the value', () => {
-    const dom = new SsrDom();
-    const body = dom.element('body');
-    jsonBlock(dom, body, 'fud-tree', { 'app-card': ['app-button'] });
-    expect(renderToString(body)).toBe(
-      '<body><script type="application/json" id="fud-tree">{"app-card":["app-button"]}</script></body>',
-    );
-  });
-
-  it('a hostile string cannot close the block', () => {
-    const dom = new SsrDom();
-    const body = dom.element('body');
-    jsonBlock(dom, body, 'fud-state', [[0, 1], ['</script><img src=x>']]);
-    const html = renderToString(body);
-    expect(html.match(/<\/script>/gu)).toHaveLength(1);
-    const text = /id="fud-state">(.*?)<\/script>/su.exec(html)![1]!;
-    expect(JSON.parse(text)).toEqual([[0, 1], ['</script><img src=x>']]);
   });
 });

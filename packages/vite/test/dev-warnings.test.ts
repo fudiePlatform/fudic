@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { createLogger, createServer } from 'vite';
 import { describe, expect, it } from 'vitest';
 import { fudic } from '../src/index.js';
+import { runtimeAlias } from './helpers/alias.js';
 
 const CARD = `<x-card>
   <template shadowrootmode="open">
@@ -31,6 +32,9 @@ describe('a warning of the compiler in fudic dev (finding 132)', () => {
       root,
       customLogger,
       configFile: false,
+      // The component's render imports the writer (SDD-95 §4.1), which a temporary folder
+      // resolves only through the alias.
+      resolve: { alias: { ...runtimeAlias } },
       server: { middlewareMode: true, ws: false },
       plugins: [fudic({ liveCheck: false })],
     });

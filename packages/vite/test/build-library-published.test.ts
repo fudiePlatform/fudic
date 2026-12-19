@@ -344,8 +344,9 @@ describe('an app with a Service Worker (§4.2)', () => {
     expect(deps).toContain(`${dir}r/ui-theme.js`);
     const route = output.find((o) => /^sw\/c\/index-[^/]+\.js$/u.test(o.fileName))!;
     expect(text(route)).toContain(`${dir}r/ui-theme.js`);
-    // The library's render is not compiled into the app's.
-    expect(text(route)).not.toContain('ui-theme>');
+    // The library's render is not compiled into the app's: its shadow content is not in it. (The
+    // host's closing tag is, since SDD-95 §4.3: the parent writes it.)
+    expect(text(route)).not.toContain('tema');
   });
 
   it('the library is not precached in the app’s shell: it lives in the origin’s runtime cache', () => {

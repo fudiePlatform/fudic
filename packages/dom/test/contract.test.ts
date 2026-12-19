@@ -5,8 +5,8 @@ import { type Dom, type DomClient } from '../src/dom.js';
 /**
  * Type-level segregation (SDD-14 §6.4). These assertions are checked by `tsc`
  * (the `typecheck` script covers `test/`), not at runtime: they lock the ISP/LSP
- * split so it cannot silently regress. The complementary "SsrDom satisfies Dom
- * but not DomClient" assertion lives in `@fudic/ssr`, where `SsrDom` is defined.
+ * split so it cannot silently regress. `Dom` is the browser's contract alone: the
+ * server writes bytes and implements neither (SDD-95 §3.5).
  */
 describe('contract segregation', () => {
   it('browserDom implements the client contract', () => {

@@ -313,7 +313,7 @@ describe('the server module', () => {
       '/app/x-user.fud': component('x-user', CONSUMER, '<p>@(cart.total)</p>'),
     });
     expect(emitComponentModule(graph, graph.components.get('x-user')!)).toContain(
-      "{ const $id = $host.get('data-fud-id'); $w.state($id && +$id, [], [], $ioc.index); }",
+      '$w.state($host, [], [], $ioc.index);',
     );
   });
 
