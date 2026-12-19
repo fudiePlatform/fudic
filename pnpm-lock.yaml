@@ -537,9 +537,6 @@ importers:
       happy-dom:
         specifier: 20.10.6
         version: 20.10.6
-      oxc-minify:
-        specifier: 0.137.0
-        version: 0.137.0
       rolldown:
         specifier: 1.2.1
         version: 1.2.1
