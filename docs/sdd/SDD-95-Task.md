@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 7 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 14 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -42,25 +42,25 @@
 - [x] **7. `renderRoute` y `STYLE_POLYFILL`** (§3.1, §4.8): lo que hoy hacen `io`, `render`,
   `$alternates` y la ranura `runtime` de cada módulo. El texto del polyfill pasa de
   `@fudic/compiler` a `@fudic/ssr` con la tarea 22 (§8.2).
-- [ ] **8. Tests de la fase**: lo nuevo de `@fudic/ssr` al 100 % en las cuatro métricas.
+- [x] **8. Tests de la fase**: lo nuevo de `@fudic/ssr` al 100 % en las cuatro métricas.
 
 ## Fase 2 — El emisor de servidor
 
-- [ ] **9. Trozos y huecos** (`markup.ts`, §4.1): el emisor escribe en `TemplateHtml` y emite una
+- [x] **9. Trozos y huecos** (`markup.ts`, §4.1): el emisor escribe en `TemplateHtml` y emite una
   llamada por hueco: texto, atributo, atributo que puede no estar, URL y `@Html`. Control de flujo
   con sus trozos dentro.
-- [ ] **10. Etiquetas calculadas** (§4.2): spreads, `class:`, `style:`, atributo escrito dos
+- [x] **10. Etiquetas calculadas** (§4.2): spreads, `class:`, `style:`, atributo escrito dos
   veces, propiedades vivas (`<input>`, `<textarea>`, `<select>` y sus `<option>`).
-- [ ] **11. Componentes** (§4.3): `render($w, $host, props, $ioc)`; el padre prepara `$host`
+- [x] **11. Componentes** (§4.3): `render($w, $host, props, $ioc)`; el padre prepara `$host`
   (id, `data-fud-adopt`, sus atributos); el hijo pone sus atributos de host, escribe la etiqueta,
   el `<template shadowrootmode>` con los atributos de `attachShadow`, su contenido y
   `</template>`; el padre escribe el light DOM y el cierre. `state` con el id de `$host`.
-- [ ] **12. Layout y ranuras** (`layout.ts`, §4.4): `<!DOCTYPE html>`, `<html>` por `startTag`, el
+- [x] **12. Layout y ranuras** (`layout.ts`, §4.4): `<!DOCTYPE html>`, `<html>` por `startTag`, el
   `<head>` y las ranuras `open`, `body`, `section` y `close` con `$w`.
-- [ ] **13. Hidratación y partes** (`maps.ts`, §4.5, §4.6): toda ruta reactiva reclama su
+- [x] **13. Hidratación y partes** (`maps.ts`, §4.5, §4.6): toda ruta reactiva reclama su
   `<body>` en `open`; los bloques al final del cuerpo de una página sin `@await`; los cortes de
   `@await` con `PageParts`.
-- [ ] **14. La página de error** (SDD-87) por el mismo camino.
+- [x] **14. La página de error** (SDD-87) por el mismo camino.
 - [ ] **15. Los tests del compilador con el escritor** (criterio 3): cambia solo cómo renderizan;
   su HTML esperado no se toca. Si uno cambia de HTML, se para y se cuenta.
 - [ ] **16. La comprobación contra la foto** (criterios 1, 2, 4, 5): `pnpm build` de la web y

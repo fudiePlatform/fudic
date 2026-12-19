@@ -643,3 +643,32 @@ falta, `buffer`, `root` (el contenedor de la petición), `ioc` (si la página lo
 eso la escribe el envoltorio de cada ruta). La página recibe `io` con `nonce`, `onError`,
 `runtime`, `alternates` y `head(inline)`, que es el cuerpo de la ranura `runtime` escrito una vez.
 La firma de la página pasa a ser `page(w, data, io, ioc, props)`.
+
+**El emisor de servidor (fase 2).** Una etiqueta se escribe en su sitio, como trozo y huecos,
+cuando cada atributo sale una sola vez y en el orden en que hoy se pone en el mapa: literales,
+valores (con la regla de omitir `false` y nulos, la de ARIA y la guarda de URL) y lo que añade el
+compilador (el sello de fuente, el `nonce`, el `id`, `aria-describedby`, `aria-invalid`, el `slot`
+del hueco). Pasa por `startTag`, con el mismo `writeElementAttrs` que escribe el cliente (que ahora
+recibe cómo se escribe cada llamada, `$dom.…` o sobre la etiqueta), cuando hay un spread, un
+`class:`, un `style:`, un `class` calculado, una propiedad viva, un nombre repetido o una
+`<option>` de un `<select>` con valor vivo. Así el mapa resultante es el de hoy. Los trozos de un
+módulo son las constantes de `$S`, sin repetidos; el layout y la ruta comparten la tabla de su
+módulo.
+
+El `slot` de un host que es raíz de un hueco del layout iba detrás de los atributos que el hijo
+pone en su `render`; como ahora el hijo escribe la etiqueta, el padre lo da con
+`StartTag.last(name, value)`, que se aplica al escribirla con la semántica del mapa. Las etiquetas
+del `<head>` se siguen componiendo como texto (`StartTag.html()` para las que tienen atributos
+calculados) y salen con `raw`; los bloques `fud-*` salen con `jsonScript(id, value)`.
+
+El `<head>` se entrega con `flush()` al cerrarlo, y sale en cuanto el render cede el control por
+primera vez: los `await` del layout sobre las ranuras de la ruta (`open`, `body`, `close`), que
+existen porque el layout es asíncrono, no esperas añadidas.
+
+Primera comparación, con los paquetes construidos y la web reconstruida: los 508 `.html` del
+`dist` de las tres apps y las 512 páginas renderizadas desde `edge/` (las de diagnósticos
+incluidas) son idénticos byte a byte a la foto, quitando los hashes del build. La web no tiene
+ninguna ruta reactiva, así que §4.5 no aparece en ella; en `examples/basic` y
+`examples/workspace` las rutas reactivas salen con `<body data-fud-id="0">`.
+`docs-architecture.js` baja de 1 401 384 a 119 000 bytes antes de tocar los snippets, y el cuerpo
+de esa página sale en 0,20 ms en lugar de 5,43 ms; ninguna página tarda más que en la foto.

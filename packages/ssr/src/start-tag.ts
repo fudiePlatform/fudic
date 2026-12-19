@@ -31,6 +31,13 @@ export interface StartTag {
   remove(name: string): void;
   /** A live property of an `<input>` or an `<option>`: the attribute it writes, or none. */
   live(name: LiveProperty, value: unknown): void;
+  /**
+   * An attribute set after everything else is: the `slot` a parent gives a component host,
+   * which the host's own `render` writes after adding its attributes.
+   */
+  last(name: string, value: string): void;
+  /** The tag as HTML, for a `<head>` composed as text. */
+  html(): string;
 }
 
 /** The writer's side of a start tag: what it holds, and how it is written. */
@@ -68,10 +75,19 @@ export class StartTagImpl implements StartTag {
     if (text === undefined) this.attrs.delete(name);
     else this.attrs.set(name, text);
   }
+  last(name: string, value: string): void {
+    this.#last.push([name, value]);
+  }
+  /** What `last` set, applied when the tag is written. */
+  readonly #last: (readonly [string, string])[] = [];
 
   /** The tag as HTML; `chosen` is what a `<select>`'s value decided for an `<option>`. */
   html(chosen?: boolean): string {
-    return startTagHtml(this.tag, this.attrs, chosen);
+    if (this.#last.length === 0) return startTagHtml(this.tag, this.attrs, chosen);
+    // Set after everything else, as a map sets: a name already there keeps its place.
+    const attrs = new Map(this.attrs);
+    for (const [name, value] of this.#last) attrs.set(name, value);
+    return startTagHtml(this.tag, attrs, chosen);
   }
 }
 

@@ -13,7 +13,7 @@
  * forget it.
  */
 
-import { type Dom } from '@fudic/dom';
+import { escapeAttr, type Dom } from '@fudic/dom';
 import { type SsrNode } from './tree.js';
 
 /**
@@ -37,6 +37,11 @@ const UNSAFE = new RegExp('[<\\u2028\\u2029]', 'gu');
  */
 export function escapeJson(json: string): string {
   return json.replace(UNSAFE, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+}
+
+/** A `<script type="application/json" id="...">` holding `value`, as HTML. */
+export function jsonScript(id: string, value: unknown): string {
+  return `<script type="application/json" id="${escapeAttr(id)}">${escapeJson(JSON.stringify(value))}</script>`;
 }
 
 /** Append to `parent` a `<script type="application/json" id="...">` holding `value`. */

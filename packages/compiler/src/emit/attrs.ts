@@ -497,6 +497,49 @@ export interface ValueSink {
   live?(expr: string, write: (value: string) => string, initial: (value: string) => string, select: boolean): void;
 }
 
+/** The writes an element's attributes are made of. */
+export type AttrMethod =
+  | 'setAttr'
+  | 'setUrl'
+  | 'setAttrs'
+  | 'toggleClass'
+  | 'swapClass'
+  | 'setStyle'
+  | 'removeAttr'
+  | 'setLive';
+
+/**
+ * How one write is spelled: the browser's `$dom.<method>(el, …)`, or the server's call on the
+ * start tag it is filling. The decisions — what is written, in which order — stay here, shared.
+ */
+export type AttrCall = (method: AttrMethod, v: string, ...args: string[]) => string;
+
+/** The browser's spelling: a call on the `Dom` adapter. */
+export const DOM_CALL: AttrCall = (method, v, ...args) => `$dom.${method}(${[v, ...args].join(', ')})`;
+
+const TAG_METHODS: Readonly<Record<AttrMethod, string>> = {
+  setAttr: 'set',
+  setUrl: 'url',
+  setAttrs: 'setAttrs',
+  toggleClass: 'toggleClass',
+  swapClass: 'swapClass',
+  setStyle: 'setStyle',
+  removeAttr: 'remove',
+  setLive: 'live',
+};
+
+/**
+ * The server's spelling: a call on the `StartTag` named `v`. `live` may take a live property
+ * aside instead — a `<select>`'s value and a `<textarea>`'s are no attribute of their tag.
+ */
+export const tagCall =
+  (live: (v: string, args: readonly string[]) => string | undefined): AttrCall =>
+  (method, v, ...args) =>
+    (method === 'setLive' ? live(v, args) : undefined) ?? `${v}.${TAG_METHODS[method]}(${args.join(', ')})`;
+
+/** A start tag with no live property to keep aside. */
+export const TAG_CALL: AttrCall = tagCall(() => undefined);
+
 /**
  * Where a LITERAL attribute goes instead of its `setAttr` line: its name and its value — the
  * client's template carries it (SDD-85 §4.1).
@@ -546,6 +589,7 @@ export function writeElementAttrs(
   host: HostContext,
   values: ValueSink = inlineSink(fixed),
   literals?: LiteralSink,
+  call: AttrCall = DOM_CALL,
 ): void {
   // A literal attribute: its `setAttr` line, or — for the client, whose template carries it
   // (SDD-85 §4.1) — the sink that takes it instead.
@@ -558,7 +602,7 @@ export function writeElementAttrs(
   // The toggles go right behind the swap when there is one, and at the end when there is none.
   const writeToggles = (): void => {
     for (const { token, condition } of toggles) {
-      values.once(`!!(${condition})`, ($v) => `$dom.toggleClass(${v}, ${JSON.stringify(token)}, ${$v});`);
+      values.once(`!!(${condition})`, ($v) => `${call('toggleClass', v, JSON.stringify(token), $v)};`);
     }
   };
   let swapped = false;
@@ -570,7 +614,7 @@ export function writeElementAttrs(
     // The spreads of a native element are written together, where the FIRST of them sits
     // (SDD-61 §3.8): the explicit attributes keep their places around them.
     if (b.type === 'spread' && !host.isComponent) {
-      if (!spread) writeSpreadAttrs(source, el, v, values);
+      if (!spread) writeSpreadAttrs(source, el, v, values, call);
       spread = true;
       continue;
     }
@@ -582,7 +626,7 @@ export function writeElementAttrs(
       if (written.name === 'class') {
         // In its place, like any other literal; what is left once the toggled tokens are out.
         const kept = staticClass(text, toggled);
-        if (kept !== null) literal('class', kept, `$dom.setAttr(${v}, 'class', ${JSON.stringify(kept)});`);
+        if (kept !== null) literal('class', kept, `${call('setAttr', v, "'class'", JSON.stringify(kept))};`);
         continue;
       }
       const name = JSON.stringify(written.name);
@@ -590,8 +634,8 @@ export function writeElementAttrs(
       // missing/absolute one stays a literal (`maybeRef` → null, missing → FUD0363). The
       // reference is a value of the module, not text: it is never a literal of a template.
       const binding = linker.enabled && isAssetAttr(el.name, written.name) ? linker.maybeRef(text) : null;
-      if (binding !== null) fixed.mappedLine(here(el.openSpan.start), `$dom.setAttr(${v}, ${name}, ${binding});`);
-      else literal(written.name, text, `$dom.setAttr(${v}, ${name}, ${JSON.stringify(text)});`);
+      if (binding !== null) fixed.mappedLine(here(el.openSpan.start), `${call('setAttr', v, name, binding)};`);
+      else literal(written.name, text, `${call('setAttr', v, name, JSON.stringify(text))};`);
     } else if (written.name === 'class') {
       // `class=@expr`, and a `class="card @(x)"` that mixes in a literal: one value, written
       // by tokens, in its place — where the server always wrote it. Its value goes over as it
@@ -601,7 +645,7 @@ export function writeElementAttrs(
       // The toggles right behind it, so a token both write ends up as its toggle says
       // (rule 5): on every pass where the swap runs, the toggles run again.
       const swap = crossingExpr(source, attr, written.value, host.signals);
-      values.diff(swap, ($v, prev) => `$dom.swapClass(${v}, ${$v}, ${prev});`, toggles.length);
+      values.diff(swap, ($v, prev) => `${call('swapClass', v, $v, prev)};`, toggles.length);
       writeToggles();
       swapped = true;
     } else {
@@ -616,7 +660,7 @@ export function writeElementAttrs(
       // text, the `selected` of an `<option>`), the browser the property.
       if (isLiveProp(el.name, written.name)) {
         const expr = crossingExpr(source, attr, written.value, host.signals);
-        const write = ($v: string): string => `$dom.setLive(${v}, ${name}, ${$v});`;
+        const write = ($v: string): string => `${call('setLive', v, name, $v)};`;
         // The default of a `<select>` is its own piece, imported only where one is created: the
         // adapter every page loads carries no walk over options (decision 42).
         // `value` is the one live property a `<select>` has.
@@ -628,12 +672,12 @@ export function writeElementAttrs(
         else values.bound(expr, write);
         continue;
       }
-      const clear = values.repeats ? ` else $dom.removeAttr(${v}, ${name});` : '';
+      const clear = values.repeats ? ` else ${call('removeAttr', v, name)};` : '';
       // A URL whose prefix does not pin the origin goes through the guard (SDD-51 §3.7), and
       // goes UNSTRINGIFIED: a `trustedUrl(…)` is told apart by what it is, not by its text.
       const write = guardsUrl(source, el.name, written.name, written.value)
-        ? ($v: string): string => `$dom.setUrl(${v}, ${name}, ${$v})`
-        : ($v: string): string => `$dom.setAttr(${v}, ${name}, String(${$v}))`;
+        ? ($v: string): string => call('setUrl', v, name, $v)
+        : ($v: string): string => call('setAttr', v, name, `String(${$v})`);
       // An ARIA state is an enumeration, `"true"` or `"false"` (finding 9): HTML's boolean rule —
       // `true` empty, `false` none — writes `aria-checked=""` or no state at all. Only `null` and
       // `undefined` take it off.
@@ -643,7 +687,7 @@ export function writeElementAttrs(
         aria
           ? ($v) => `if (${$v} != null) ${write($v)};${clear}`
           : ($v) =>
-              `if (${$v} === true) $dom.setAttr(${v}, ${name}, ''); ` +
+              `if (${$v} === true) ${call('setAttr', v, name, "''")}; ` +
               `else if (${$v} !== false && ${$v} != null) ${write($v)};${clear}`,
       );
     }
@@ -656,8 +700,58 @@ export function writeElementAttrs(
     const b = classifyAttribute(attr, source).value;
     if (b.type !== 'style') continue;
     const property = JSON.stringify(b.property);
-    values.bound(crossingExpr(source, attr, [b.value], host.signals), ($v) => `$dom.setStyle(${v}, ${property}, ${$v});`);
+    values.bound(crossingExpr(source, attr, [b.value], host.signals), ($v) => `${call('setStyle', v, property, $v)};`);
   }
+}
+
+/**
+ * One attribute of a start tag the server writes in place, as static HTML and holes (SDD-95
+ * §4.1): a literal; an asset reference, which is a value of the module; or a value, written when
+ * it is not `false` or nullish — through the URL guard when its prefix does not pin the origin,
+ * and as an ARIA state, which `true` and `false` spell, when it is one.
+ */
+export type AttrWrite =
+  | { readonly kind: 'literal'; readonly name: string; readonly value: string }
+  | { readonly kind: 'ref'; readonly name: string; readonly binding: string }
+  | { readonly kind: 'value'; readonly name: string; readonly expr: string; readonly url: boolean; readonly aria: boolean };
+
+/**
+ * The attributes of a native element as writes in source order, or `null` when the tag can only
+ * be decided while painting: a spread, a `class:` or `style:`, a computed `class`, a live
+ * property. Those go through a start tag the server fills with the same `writeElementAttrs` as
+ * ever. What comes back here writes the same attributes in the same order, because each name is
+ * written once and in the place `writeElementAttrs` would first set it.
+ */
+export function attrWrites(
+  source: string,
+  el: ElementNode,
+  linker: AssetLinker,
+  host: HostContext,
+): readonly AttrWrite[] | null {
+  const writes: AttrWrite[] = [];
+  for (const attr of el.attributes) {
+    if (isSummaryFields(el, attr)) continue;
+    const b = classifyAttribute(attr, source).value;
+    if (b.type === 'class' || b.type === 'style' || (b.type === 'spread' && !host.isComponent)) return null;
+    const written = attributeOf(b);
+    if (written === null) continue;
+    if (written.value.every((p) => p.type === 'attribute-text')) {
+      const text = written.value.map((p) => attrText(p as AttributeText)).join('');
+      const binding =
+        written.name !== 'class' && linker.enabled && isAssetAttr(el.name, written.name) ? linker.maybeRef(text) : null;
+      writes.push(binding === null ? { kind: 'literal', name: written.name, value: text } : { kind: 'ref', name: written.name, binding });
+      continue;
+    }
+    if (written.name === 'class' || isLiveProp(el.name, written.name)) return null;
+    writes.push({
+      kind: 'value',
+      name: written.name,
+      expr: crossingExpr(source, attr, written.value, host.signals),
+      url: guardsUrl(source, el.name, written.name, written.value),
+      aria: /^aria-/iu.test(written.name),
+    });
+  }
+  return writes;
 }
 
 /**
@@ -705,7 +799,7 @@ export function staticClass(literal: string, toggled: ReadonlySet<string>): stri
  * writes by any of its three forms — is left out of the spread wherever it sits, as an explicit `.prop` wins
  * over a props spread.
  */
-function writeSpreadAttrs(source: string, el: ElementNode, v: string, values: ValueSink): void {
+function writeSpreadAttrs(source: string, el: ElementNode, v: string, values: ValueSink, call: AttrCall): void {
   const objects: string[] = [];
   const except = new Set<string>();
   for (const attr of el.attributes) {
@@ -719,5 +813,5 @@ function writeSpreadAttrs(source: string, el: ElementNode, v: string, values: Va
   const value = `[${objects.join(', ')}]`;
   // In the browser the static attributes come with the clone and the spread's go behind them,
   // written by `$a` (SDD-85 §4.6): the order of attributes is not something the DOM shows.
-  values.diff(value, ($v, prev) => `$dom.setAttrs(${v}, ${$v}, ${prev}, ${names});`);
+  values.diff(value, ($v, prev) => `${call('setAttrs', v, $v, prev, names)};`);
 }

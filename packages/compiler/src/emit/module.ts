@@ -6,8 +6,9 @@
  * the inline style-adoption polyfill in `polyfill.ts`.
  *
  * Component module: `export const tag`, `export const css`, and
- * `export function render($dom, $shadow, props)` that builds the shadow subtree via the
- * injected `Dom<N>` adapter. Composition is real ES imports between modules
+ * `export function render($w, $host, props, $ioc)` that writes its host's start tag — the one
+ * its parent filled, with its own attributes added — and its shadow root into the page's
+ * writer (SDD-95 §4.3). Composition is real ES imports between modules
  * (`app-card.mjs` imports `app-button.mjs`). Signals are emitted INERT in SSR — an
  * un-hydrated `signal` contributes only its initial value.
  */
@@ -27,6 +28,7 @@ import { spaceModeOf } from './space.js';
 import { hasForeignDisplay, hostDisplay, type Boxes, type Display } from './display.js';
 import { CodeWriter, type EmitMapping } from './writer.js';
 import { MarkupEmitter, renderName } from './markup.js';
+import { PieceWriter, StaticTable } from './pieces.js';
 import { stampOption, type SourceLocator } from './source-locations.js';
 import {
   AssetLinker,
@@ -404,7 +406,8 @@ function buildComponentModule(
   const { props, signals, neutral, diagnostics, di } = codeOf(comp);
   const cells = cellSlots(comp, graph);
   const hydratable = hydratableTags(graph);
-  const bodyW = new CodeWriter();
+  const statics = new StaticTable();
+  const bodyW = new PieceWriter(statics);
   const space = spaceModeOf(comp.tag, componentStyleNode(comp.doc));
   // A component OWNS a container as soon as it declares one provider, whatever zone it went
   // to — the map has to have a node for it either way, because the node is what the browser
@@ -447,7 +450,11 @@ function buildComponentModule(
   // it — and inside the markup body, which `appendWriter` puts after the props, the inert
   // reactives and the neutral zone (BUG-32 T2).
   if (comp.doc.host !== undefined) em.emitHost(comp.doc.host);
-  em.emitChildren(comp.doc.template!.children, '$shadow');
+  // Its host is complete: the tag goes out, then its shadow root.
+  em.emitShadowOpen(comp.tag);
+  em.emitChildren(comp.doc.template!.children);
+  em.emitShadowClose();
+  em.flush();
   // css uses the linker too (may register more imports), so build it before the imports.
   const css = linker.cssTemplate(componentCss(comp.doc));
 
@@ -458,6 +465,9 @@ function buildComponentModule(
   // which travels below with the rest of the zone — no longer covers what this module calls.
   const helpers = diHelpers(di, (call) => call.zone !== 'client');
   if (helpers.length > 0) w.line(`import { ${helpers.join(', ')} } from '@fudic/di';`);
+  // What the server writes with: its static pieces, and the start tags filled while painting.
+  const writer = [...(statics.empty ? [] : ['statics']), ...(em.startTags ? ['startTag'] : [])];
+  if (writer.length > 0) w.line(`import { ${writer.join(', ')} } from '@fudic/ssr';`);
   // What the `.fudapi` it links give the view, from their server variant (SDD-60 §3.14).
   const linked = apiImports(graph);
   for (const line of linked) w.line(line);
@@ -472,6 +482,7 @@ function buildComponentModule(
   for (const line of neutralImports) w.line(line);
   for (const line of linker.imports()) w.line(line);
   const preamble =
+    writer.length > 0 ||
     helpers.length > 0 ||
     linked.length > 0 ||
     em.summaries ||
@@ -481,11 +492,12 @@ function buildComponentModule(
   if (preamble) w.line('');
   w.line(`export const tag = ${JSON.stringify(comp.tag)};`);
   w.line(`export const css = ${css};`);
+  if (!statics.empty) w.line(statics.declaration());
   w.line('');
   // The fourth parameter is the container this component resolves from, and every component
   // declares it whether or not it uses one: a component has no way of knowing whether the
   // page it lands in has DI, and forwarding a container it never names costs nothing.
-  w.line('export function render($dom, $shadow, props, $ioc) {');
+  w.line('export function render($w, $host, props, $ioc) {');
   w.indent();
   if (props.length > 0) {
     // The keys a rest gathers are not named in the pattern: the `...rest` itself collects them,
@@ -505,7 +517,7 @@ function buildComponentModule(
     w.line(`const $own = $ioc.child(${JSON.stringify(comp.tag)});`);
     // And written on its host: what the browser creates inside its view later — a row of a block
     // of a component it renders — finds the container through it (SDD-85, `core/hydrate/scope.ts`).
-    w.line(`$dom.setAttr($dom.host($shadow), 'data-fud-ioc', String($own.index));`);
+    w.line(`$host.set('data-fud-ioc', String($own.index));`);
     // From here down this component resolves from the container it owns, so a `provide` and
     // an `inject` of the same token in one `@code` meet — which is §1's property 2 read from
     // the inside.
@@ -549,7 +561,8 @@ function buildComponentModule(
       cells.length === 0 && !injects ? '' : `, [${cellDecls}]${injects ? ', $ioc.index' : ''}`;
     // A gathered key travels in its own slot, read off the rest object it landed in.
     const slice = props.map((p) => (p.rest === undefined ? p.name : `${p.rest}.${p.name}`)).join(', ');
-    w.line(`$dom.state($shadow, [${slice}]${trailing});`);
+    // The id its parent claimed for its host, if the tag hydrates; with none, there is no slice.
+    w.line(`{ const $id = $host.get('data-fud-id'); $w.state($id && +$id, [${slice}]${trailing}); }`);
   };
   if (cells.length === 0) writeState();
   for (const s of signals) {

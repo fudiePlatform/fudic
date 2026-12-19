@@ -20,7 +20,7 @@ import { compactStyleCss } from './css-compact.js';
 import { TRUSTED_TYPES_NEEDS } from '@fudic/dom';
 import { isLiteralText, literalText } from './runs.js';
 import type { ExtractedCode, Reactive } from './oxc-code.js';
-import { NO_SIGNALS, writeElementAttrs } from './attrs.js';
+import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js';
 import type { CspNeed } from '@fudic/config';
 import { POLYFILL_NEEDS } from './polyfill.js';
 
@@ -524,12 +524,9 @@ const OPEN = '$open';
  * (SDD-40 §4.4): decision 21's omitted nullish attribute, the class list token by token
  * (SDD-85 §4.5), a spread, the URL guard, the asset linker, and the serializer's escaping.
  *
- * Through the very adapter, too: `writeElementAttrs` writes `$dom.…` calls, and here `$dom` is
- * a server dom of its own (`io.createDom()`), in a block of its own, with the element alone in
- * it. The serializer yields an element's start tag as its first piece, so what the block leaves
- * in `$open` is that tag without its `>` — where the nonce goes in. A `$dom` of one method
- * reimplemented here was a second copy of the class rules, and a spread on the tag had no
- * `setAttrs` to call.
+ * Through the very start tag the body fills (SDD-95 §4.2), in a block of its own: what the block
+ * leaves in `$open` is that tag without its `>` — where the nonce goes in. A copy of the rules
+ * here was a second copy of the class rules, and a spread on the tag had no `setAttrs` to call.
  */
 export function writeOpenTag(
   w: CodeWriter,
@@ -541,10 +538,9 @@ export function writeOpenTag(
   w.line(`let ${OPEN};`);
   w.line('{');
   w.indent();
-  w.line('const $dom = io.createDom();');
-  w.line(`const $el = $dom.element(${JSON.stringify(el.name)});`);
-  writeElementAttrs(source, el, '$el', w, linker, NO_SIGNALS);
-  w.line(`${OPEN} = [...io.serialize($el)][0].slice(0, -1);`);
+  w.line(`const $el = startTag(${JSON.stringify(el.name)});`);
+  writeElementAttrs(source, el, '$el', w, linker, NO_SIGNALS, inlineSink(w), undefined, TAG_CALL);
+  w.line(`${OPEN} = $el.html().slice(0, -1);`);
   w.dedent();
   w.line('}');
   // The response's nonce, on a head script the page runs or its import map (SDD-84 §4.7).
