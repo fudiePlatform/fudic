@@ -740,3 +740,39 @@ texto del polyfill está una vez en el `edge/` de cada app (en el chunk de `@fud
 `writeRuntimeTags`. También `jsonBlock`, que §3.5 conservaba: colgaba el bloque de un nodo del
 árbol, y sin árbol no tiene a qué colgarlo; `jsonScript` escribe el mismo bloque como texto, con el
 mismo escapado. `ID_ATTR` deja de exportarse de `@fudic/ssr`: el runtime tiene el suyo.
+
+**El estado de un componente, por su host (fase 7).** Al medir los chunks del worker, dos chunks
+de componente crecían un byte. La línea que guarda la porción de cada instancia leía el id del
+host a mano; `HtmlWriter.state` acepta ahora el `StartTag` del host y lo lee él
+(`$w.state($host, […])`), y todos los componentes adelgazan.
+
+**El peso y el primer byte (fase 7, 2026-12-20).** Medidos con todos los paquetes, la web y los
+ejemplos reconstruidos desde la rama, con el mismo criterio que la foto (solo `.js`):
+
+| `edge/` | Antes (bruto / gzip) | Después | Proporción |
+|---|---|---|---|
+| `site` | 39 642 / 6 973 KB | 4 644 / 1 513 KB | 11,7 % / 21,7 % |
+| `mcp` | 3 767 / 790 KB | 824 / 262 KB | 21,9 % / 33,2 % |
+| `tutorials` | 13 351 / 2 663 KB | 2 761 / 898 KB | 20,7 % / 33,7 % |
+
+`docs-architecture.js`: 1 401 384 → 12 675 bytes. Chunks del worker de `examples/workspace`:
+`admin` 63 959 / 26 802 → 53 666 / 22 824 bytes (`fallos` 31 120 → 29 155), `tienda`
+18 562 / 8 737 → 10 468 / 5 513; ninguno crece (los dos de componente, 713 → 682 y 721 → 690), y
+aparece el chunk compartido de los módulos por contenido (419 y 1 101 bytes).
+
+Primer byte del cuerpo y página completa, mediana de 20 renders tras 3 de calentamiento, desde
+el módulo de `edge/`: ninguna de las 512 páginas tarda más; la suma de los 512 primeros bytes de
+cuerpo pasa de 1 846 ms a 99 ms y la de las páginas completas de 3 500 ms a 101 ms.
+
+| Página | Cuerpo (antes → después) | Completa |
+|---|---|---|
+| `docs/architecture` | 5,43 → 0,19 ms | 16,26 → 0,19 ms |
+| `docs/cli/add` | 4,58 → 0,20 ms | 10,05 → 0,20 ms |
+| `/` | 3,42 → 0,21 ms | 10,91 → 0,21 ms |
+| `docs/reference/diagnostics/FUD0820` | 4,16 → 0,31 ms | 6,53 → 0,32 ms |
+
+**El orden de las precargas del runtime.** Con los paquetes reconstruidos, los 508 `.html` y las
+512 páginas difieren de la foto en una sola cosa: el orden de dos `<link rel="modulepreload">` del
+runtime. `loadedPieces` las ordena por URL, y la URL lleva la huella del contenido de cada pieza:
+al reconstruir el runtime cambian las huellas y el orden alfabético se invierte. No sale del
+escritor, que no toca esas URL; comparadas como conjunto, las 1 020 páginas son idénticas.

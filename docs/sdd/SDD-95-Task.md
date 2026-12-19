@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 19 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 21 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -107,9 +107,9 @@
 
 ## Fase 7 — Cierre
 
-- [ ] **27. El peso** (criterios 17–20): `pnpm build` de la web; tamaños en bruto y con gzip de
+- [x] **27. El peso** (criterios 17–20): `pnpm build` de la web; tamaños en bruto y con gzip de
   `edge/` y de los chunks del worker, comparados con la fase 0 y anotados en §8.2.
-- [ ] **28. El primer byte** (criterios 21–22): el script de la tarea 1 sobre el build nuevo,
+- [x] **28. El primer byte** (criterios 21–22): el script de la tarea 1 sobre el build nuevo,
   comparado con la fase 0 y anotado en §8.2.
 - [ ] **29. Verde** (criterio 24): `pnpm typecheck`, `pnpm test`, `pnpm build` y el workflow
   `close` completo.
