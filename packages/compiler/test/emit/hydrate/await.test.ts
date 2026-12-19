@@ -15,7 +15,7 @@
 import { describe, expect, it } from 'vitest';
 import { browserDom, emit, type DomClient } from '@fudic/dom';
 import { signal, computed, effect, live, owned, painted, subscribe, written, writtenIf } from '@fudic/core';
-import { PageParts } from '@fudic/ssr';
+import { TreePageParts } from '@fudic/ssr';
 import { resolveDocument } from '../../../src/emit/resolve.js';
 import { emitLayoutModule, emitRouteModule, emitRouteClientModule } from '../../../src/emit/index.js';
 import type { LinkedApi, ResolveIo } from '../../../src/types/io.js';
@@ -142,7 +142,7 @@ async function hydrate(route: string, data: Record<string, unknown>): Promise<Hy
   const errors: unknown[] = [];
   const parts = {
     ...(ssrIo().io as Record<string, unknown>),
-    parts: (dom: never, body: never, options: never) => new PageParts(dom, body, options),
+    parts: (dom: never, body: never, options: never) => new TreePageParts(dom, body, options),
     onError: (error: unknown) => errors.push(error),
     runtime: { boot: '', main: '/main.js', pieces: [], inline: '' },
   };

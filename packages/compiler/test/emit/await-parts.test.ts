@@ -4,7 +4,7 @@
  * A page with `@await` goes out in parts: part 0 is the `<head>` and the body up to the first
  * `@await`, and each `@await` starts a new one, with its block in front and `<!--fud-end-->`
  * behind. Every case runs the REAL emitted modules (page, layout, components) against the real
- * `@fudic/ssr`, `PageParts` included, and reads the `ReadableStream` of `htmlToByteStream` chunk
+ * `@fudic/ssr`, `TreePageParts` included, and reads the `ReadableStream` of `htmlToByteStream` chunk
  * by chunk. The `later` fields are promises resolved by hand — already settled the way
  * `runLoad` settles them (`{ ok }` or `{ error, cause }`) — so no test waits on a real timer.
  *
@@ -17,7 +17,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { htmlToByteStream, PageParts, type HtmlPiece } from '@fudic/ssr';
+import { htmlToByteStream, TreePageParts, type HtmlPiece } from '@fudic/ssr';
 import { resolveDocument } from '../../src/emit/resolve.js';
 import {
   emitComponentModule,
@@ -143,7 +143,7 @@ const RUNTIME = { boot: '', main: '/main.js', pieces: [], inline: '' };
 function partsIo(errors: unknown[] = []): Record<string, unknown> {
   return {
     ...(ssrIo().io as Record<string, unknown>),
-    parts: (dom: never, body: never, options: never) => new PageParts(dom, body, options),
+    parts: (dom: never, body: never, options: never) => new TreePageParts(dom, body, options),
     onError: (error: unknown) => errors.push(error),
     runtime: RUNTIME,
   };
