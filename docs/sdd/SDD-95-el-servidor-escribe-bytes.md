@@ -1,0 +1,586 @@
+# SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página
+
+> **Estado:** `Listo` (2026-12-19) — [tareas](./SDD-95-Task.md).
+> **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
+> cuyos tests renderizan en servidor
+> **Depende de:** SDD-14, SDD-15 y SDD-16 (el render de servidor y su serialización), SDD-18 (el
+> polyfill de hojas adoptadas), SDD-29 (snippets), SDD-39 (la identidad de la ruta), SDD-45 (el
+> renderer del service worker), SDD-49 y SDD-89 (las hojas recortadas por página), SDD-70
+> (páginas en partes), SDD-74 (propiedades vivas), SDD-85 (crear clonando), SDD-86 (props
+> reflejadas en el host), SDD-87 (página de error) — todas en `Hecho`.
+> **Rango de diagnósticos:** ninguno. Nada de lo que cambia puede romper un proyecto (§8.1).
+> **Decisiones de gramática:** ninguna.
+> **Origen:** conversación con Pedro del 2026-12-19, mirando `docs-architecture.js` de la web
+> (1,4 MB de código de servidor para 73 KB de HTML).
+>
+> **Qué cambia en una frase.** El código de servidor deja de construir un árbol nodo a nodo y
+> pasa a escribir bytes: el HTML estático sale como trozos ya codificados y solo los huecos se
+> calculan. Un snippet es una función que se llama, no un texto que se copia. Y lo que hoy se
+> repite en cada módulo de página (el polyfill, las hojas, el código común) vive una sola vez.
+
+## 1. Contexto y objetivo
+
+### 1.1. Lo que hay hoy
+
+El servidor pinta una página construyendo un árbol (`SsrDom`, la implementación de servidor de
+`Dom<N>`) y serializándolo al final. El compilador emite una llamada por cada hecho del árbol:
+
+```js
+const $n4 = $dom.element("h2");
+$dom.setAttr($n4, "id", "outputs");
+const $n5 = $dom.text("One component, four outputs");
+$dom.append($n4, $n5);
+$dom.append($parent, $n4);
+```
+
+190 bytes de código para escribir 41 de HTML:
+
+```html
+<h2 id="outputs">One component, four outputs</h2>
+```
+
+Tres cosas más inflan cada módulo de página:
+
+- **El snippet se copia.** SDD-29 §4.8 y §4.10 expanden cada `@render` pegando el cuerpo del
+  snippet como texto antes del análisis semántico. `docs/architecture.fud` llama 4 veces a
+  `architectureArt`, un snippet con un `@switch` de 7 escenas SVG, y su módulo lleva las 7
+  escenas 4 veces: 28 copias, de las que se ejecutan 4.
+- **Lo que es igual en todas las páginas se repite en cada una.** El polyfill de SDD-18
+  (`STYLE_POLYFILL`, 1,3 KB), los estilos de proyecto (`PROJECT_STYLES`), la función de la
+  ranura `runtime`, `$alternates`, `io(ctx)` y `render(ctx)`.
+- **Las hojas recortadas se repiten aunque coincidan.** La ranura `css()` lleva la hoja del
+  layout recortada para esa página (SDD-49 §4.6, SDD-89 §3.6), de 11 a 23 KB. En `site` hay
+  más de diez variantes, pero 49 páginas comparten una y 44 otra: cada una la lleva entera.
+
+El service worker pinta con estos mismos módulos: los descarga como chunks de ruta (`r/`) y los
+enlaza con `@fudic/ssr` como builtin (SDD-45 §4.10). Todo lo que pesa el código de servidor lo
+paga también el navegador que tiene worker.
+
+Y el primer byte del cuerpo: el `<head>` sale en cuanto se escribe (`flushHead`, SDD-70 §3.9),
+pero el cuerpo de una página sin `@await` no sale hasta que su árbol entero está construido;
+después se serializa y sale en trozos de `STREAM_BUFFER`. En `docs/architecture` eso son 4 256
+elementos, 15 437 atributos y 5 194 textos antes del primer byte del cuerpo. Medido en Node, en
+caliente, mediana de 50 renders:
+
+| Página | Primer byte | Primer byte del cuerpo | Página completa | Trozos |
+|---|---|---|---|---|
+| `docs/architecture` | 0,12 ms | 2,48 ms | 10,03 ms | 8 |
+| `docs/cli/add` | 0,09 ms | 2,41 ms | 4,84 ms | 4 |
+| `/` | 0,10 ms | 1,51 ms | 5,14 ms | 5 |
+
+El primer byte (el `<head>`) ya sale enseguida. Lo que se adelanta es el del cuerpo y el final de
+la página, que hoy son construir y recorrer el árbol.
+
+### 1.2. Lo que decidió la conversación
+
+- **Plantilla con huecos, como ya hace el cliente.** SDD-85 dejó de crear nodo a nodo en el
+  navegador: clona el HTML que el compilador escribió y rellena los huecos. El servidor hace lo
+  equivalente: escribe ese mismo HTML y calcula solo los huecos. `TemplateHtml`
+  (`emit/template-html.ts`) ya serializa con las reglas del servidor.
+- **Bytes, no texto concatenado.** Pedro: concatenar texto y entregarlo con `yield` no adelanta
+  el primer byte. El mecanismo es otro: cada trozo estático se codifica a bytes una vez por
+  isolate, el render copia bytes a un buffer y solo codifica los huecos, y los bytes salen en
+  los puntos donde el render cede el control (§4.6).
+- **Un snippet no se copia.** Pedro: «no podemos permitirnos que si un usuario opta por hacer
+  snippet corra este riesgo». Se emite como función y cada `@render` es una llamada.
+- **Lo repetido en cada módulo, a su sitio.** Pedro: «el polyfill duplicado en todos los js me
+  parece una chapuza».
+- **SSR y service worker, iguales.** Un solo módulo de render y un solo escritor; el worker no
+  tiene rama propia.
+- **Todo, de una vez.** Pedro: el framework está terminado y esto es optimizar; se afronta
+  entero y se cierra. `SsrDom` se borra y no quedan dos caminos.
+
+### 1.3. Lo medido
+
+Medido sobre `main` (2026-12-19), en `web/apps/*/.fudic/edge`, solo los módulos de un idioma
+(los `es-*` doblan las cifras). «HTML equivalente» es lo que ocuparían las llamadas de
+construcción escritas como HTML: cada `element`, `setAttr` y `text` convertido a su texto.
+
+| App | Módulos | Código hoy | Llamadas de construcción | Su HTML equivalente | Resto del módulo |
+|---|---|---|---|---|---|
+| `site` | 141 | 16 994 KB | 14 198 KB | 2 632 KB | 2 784 KB |
+| `mcp` | 31 | 1 678 KB | 1 068 KB | 214 KB | 608 KB |
+| `tutorials` | 81 | 5 955 KB | 4 033 KB | 912 KB | 1 915 KB |
+
+Comprimido con gzip, `site` pesa hoy 3 043 KB: el código de construcción se repite mucho y se
+comprime bien, así que el ahorro comprimido será menor que el ahorro en bruto. Por eso los
+criterios (§5) miden las dos cosas.
+
+`docs/architecture`, la página que lo destapó:
+
+| | Bytes |
+|---|---|
+| Módulo de servidor (`docs-architecture.js`) | 1 396 373 |
+| Su HTML renderizado | 73 068 |
+| Llamadas de construcción en él | 34 600 líneas, de 34 685 |
+| Escenas del snippet que se ejecutan | 4 de 28 |
+
+Los métodos de `Dom` que llama el código de servidor emitido en las tres apps: `append`
+(217 392), `text` (121 535), `element` (93 033), `setAttr` (89 068), `comment` (2 837),
+`attachShadow` (1 489), `claim` (1 454), `setUrl` (1 042), `hydrationState` (252), `state` (15),
+`host` (5) y `setLive` (2). El compilador puede emitir además `setAttrs`, `toggleClass`,
+`setStyle`, `swapClass`, `removeAttr` y `setHtml`.
+
+### 1.4. El objetivo
+
+- El código de servidor de una página pesa lo que su HTML estático más sus huecos, no cuatro o
+  cinco veces más.
+- Un snippet llamado N veces lleva su markup una vez.
+- Nada que sea igual en todas las páginas vive en cada una.
+- El primer byte del cuerpo sale antes que hoy, en servidor y en service worker.
+- El HTML que recibe el navegador es el de hoy, byte a byte, con una única excepción acotada
+  (§4.5).
+
+## 2. Dependencias
+
+- **SDD-14 §3.2, SDD-16 §3.1 y §4.1–§4.2.** `serialize.ts`: elementos vacíos, texto crudo en
+  `<script>` y `<style>`, el `<template shadowrootmode="open" shadowrootadoptedstylesheets="…">`
+  primero dentro del host, comentarios neutralizados, el `selected` de la opción que tiene el
+  valor de un `<select>`. `escapeText` y `escapeAttr` (`@fudic/dom`). `htmlToByteStream`,
+  `FLUSH`, `flushHead`, `STREAM_BUFFER` (8 192).
+- **SDD-15 §3.2–§3.5.** El render de una página: `page(data, io, $ioc, $props)` compuesto con su
+  layout por las ranuras `head`, `css`, `runtime`, `sheet`, `guide`, `open`, `body`, `section` y
+  `close`. Los bloques `fud-state`, `fud-tree`, `fud-bus`, `fud-eager`, `fud-around`, colgados al
+  final del `<body>` y solo si la página reclamó alguna instancia (`writeHydrationBlocks`).
+- **SDD-39 §4.2.** Una ruta reactiva reclama su `<body>` (`claim` + `stateOf`) y publica
+  `fud-route` y `fud-data`. Sin `@await`, lo reclama al cerrar el cuerpo y recibe el último id.
+  Con `@await`, lo reclama en `open` y recibe el 0. El runtime lee el id del atributo
+  (`idOf`), `fud-state` es posicional por id y una celda se direcciona como `[id, slot]`.
+- **SDD-70 §3.5–§3.6 y §4.2.** `PageParts`: cada parte lleva delante su bloque
+  `data-fud-part` (estado de las instancias que reclamó, campos `later`, contenedor, y en la
+  parte 0 lo que la página publica una vez) y detrás `<!--fud-end-->`. La parte 0 abre el
+  `<body>` y su bloque va dentro.
+- **SDD-29 §4.1–§4.10.** `@snippet` y `@render`. Los parámetros son el único scope declarativo
+  del cuerpo; el resto de nombres los resuelve el scope del punto de llamada. Expansión por
+  fuente sintética, con tabla de regiones que devuelve cada posición a su fichero.
+  `FUD0820`–`FUD0849`. Un documento de snippets (`snippet-document`) hoy no emite módulo.
+- **SDD-85 §4.1.** `TemplateHtml` y `Templates`: el HTML de una pieza de vista con cada valor
+  vacío y cada bloque cerrado, serializado con las reglas del servidor; dos piezas con el mismo
+  HTML comparten plantilla.
+- **SDD-86.** El `render` de servidor de un componente escribe atributos en su propio host
+  (`$host = $dom.host($shadow)`): props reflejadas y atributos propios como `role`.
+- **SDD-74 §4.4.** `setLive`: `<input>` y `<option>` toman el atributo; `<textarea>` toma su
+  texto (con un salto de línea extra si empieza por uno); `<select>` marca `selected` en la
+  opción que tiene el valor.
+- **SDD-49 §4.6 y SDD-89 §3.6.** Cada página recibe sus hojas recortadas; el layout pide cada una
+  por clave (`sheet(key)`) y la ruta responde con el elemento terminado. La hoja del marcador
+  `fudic:css` llega por `css($layout)`.
+- **SDD-45 §4.10.** El service worker enlaza los chunks de ruta con `createLinker` y les da
+  `@fudic/ssr` como builtin, evaluado una vez.
+- **SDD-18.** El polyfill de `shadowrootadoptedstylesheets`, en línea en el `<head>` de cada
+  página.
+- **SDD-87.** La página de error comparte el mismo render.
+
+## 3. Interfaz pública
+
+### 3.1. El escritor (`@fudic/ssr`)
+
+```ts
+/** Static HTML the compiler wrote, encoded to UTF-8 once, when the module loads. */
+export function statics(...pieces: readonly string[]): readonly Uint8Array[];
+
+/** Where a render writes. One per request. */
+export interface HtmlWriter {
+  /** A static piece, as `statics` encoded it. */
+  s(piece: Uint8Array): void;
+  /** A value in text context: escaped as `escapeText` does. */
+  text(value: string): void;
+  /** A value inside an attribute's quotes: escaped as `escapeAttr` does. */
+  attr(value: string): void;
+  /** A URL attribute's value, through `guardUrl(tag, name, value)` and then escaped. */
+  url(tag: string, name: string, value: unknown): void;
+  /** Trusted HTML, as `htmlOf` decides: markup when trusted, escaped text when not. */
+  html(value: unknown): void;
+  /** A start tag whose attributes are only known when painting (§4.2). */
+  start(tag: StartTag): void;
+  /** The next `data-fud-id`, with its slice reserved. */
+  claim(): number;
+  /** The slice of instance `id`: the same contract `SsrDom.stateOf` has today. */
+  state(id: number, values: readonly unknown[], cells?: readonly CellDecl[], ioc?: number): void;
+  /** The state claimed so far, or since the last part. */
+  hydrationState(): HydrationState;
+  hydrationPart(): HydrationPart;
+}
+
+/** The start tag of one element, built when painting. Same semantics as `SsrDom` today. */
+export interface StartTag {
+  readonly tag: string;
+  set(name: string, value: string): void;
+  url(name: string, value: unknown): void;
+  setAttrs(next: readonly unknown[], prev: readonly unknown[] | undefined, except: readonly string[]): void;
+  toggleClass(token: string, on: boolean): void;
+  setStyle(property: string, value: unknown): void;
+  swapClass(next: unknown, prev: unknown): void;
+  remove(name: string): void;
+  live(name: LiveProperty, value: unknown): void;
+}
+export function startTag(tag: string): StartTag;
+```
+
+Y lo que hoy repite cada módulo de página:
+
+```ts
+/** The SDD-18 polyfill, the one copy every page writes into its `<head>`. */
+export const STYLE_POLYFILL: string;
+
+/** What a route module hands over; everything else is the same for every page. */
+export interface RouteModule {
+  readonly page: PageRender;
+  readonly runtime: RuntimeInfo | undefined;
+  readonly alternates: AlternatesInfo | undefined;
+}
+/** The `render(ctx)` every route module exported, written once. */
+export function renderRoute(route: RouteModule, ctx: RenderContext): ReadableStream<Uint8Array>;
+```
+
+`renderRoute` hace lo que hoy hacen, en cada módulo, `io(ctx)`, `render(ctx)`, `$alternates`
+y el cuerpo de la ranura `runtime`. La forma exacta de `PageRender`, `RuntimeInfo`,
+`AlternatesInfo` y `RenderContext` la fija la implementación; los campos son los que hoy llevan
+`RUNTIME`, `$ALT`, `io` y `ctx`.
+
+### 3.2. Lo que emite el compilador
+
+Un trozo estático es una constante de módulo y un hueco es una llamada:
+
+```js
+const $S = statics(
+  "<h2 id=\"outputs\">One component, four outputs</h2><p class=\"",
+  "\">",
+  "</p>",
+);
+// …
+$w.s($S[0]); $w.attr(cls); $w.s($S[1]); $w.text(name); $w.s($S[2]);
+```
+
+- **El `render` de un componente**: `render($w, $host, props, $ioc)`. `$host` es la
+  etiqueta de apertura de su host, con lo que el padre ya puso. El hijo añade sus atributos y la
+  escribe, y después escribe su `<template shadowrootmode…>`, su contenido y `</template>`
+  (§4.3).
+- **Un snippet**: una función `(w, …params, …libres)` (§4.7).
+- **Una página y un layout** mantienen sus ranuras de SDD-15 y SDD-70, con `$w` en lugar de
+  `$dom`.
+
+### 3.3. Snippets
+
+- Un `@snippet` declarado en el documento se emite como función en el módulo de ese documento.
+- Un documento de snippets (`snippet-document`) **emite módulo**: uno por documento y por
+  idioma, que exporta una función por snippet. Las páginas que lo importan llaman a esas
+  funciones y el bundler lo pone en un chunk compartido.
+- SDD-29 sigue siendo la gramática, la resolución, el arrastre de componentes y sus
+  diagnósticos. Cambia solo lo que se emite.
+
+### 3.4. Hojas compartidas por contenido
+
+Cada hoja que hoy entra literal en un módulo de página (lo que devuelve `css($layout)`, cada
+caso de `sheet(key)` que es un `<style>`, cada entrada de `PROJECT_STYLES`) se emite como un
+import de un módulo virtual con nombre por contenido:
+
+```js
+import $css0 from "fudic:sheet/3f9a1c07";
+```
+
+`@fudic/vite` resuelve `fudic:sheet/<huella>` y devuelve el texto de la hoja. Dos páginas con
+la misma hoja importan el mismo módulo, y el bundler lo saca a un chunk compartido.
+
+### 3.5. Lo que desaparece
+
+De `@fudic/ssr`: `SsrDom`, `SsrNode`, `renderToString`, `renderToStream`, `serializeChunks`,
+`partSerializer` y `PartSerializer`. `PageParts` se queda con otra forma (§4.6). `escapeText`,
+`escapeAttr`, `neutralizeComment`, `jsonBlock`, `escapeJson`, `packData`, `guardUrl`, lo de
+`ioc.ts` y `seed.ts`, `htmlToByteStream`, `FLUSH` y `flushHead` se quedan. Del módulo de página
+desaparecen `STYLE_POLYFILL`, `PROJECT_STYLES` en línea, `io`, `render`, `$alternates` y el cuerpo
+de `runtime`.
+
+`Dom<N>` sigue siendo el contrato del navegador (`@fudic/dom`); el servidor deja de
+implementarlo.
+
+## 4. Comportamiento
+
+### 4.1. Trozos estáticos y huecos
+
+El emisor de servidor recorre el árbol igual que hoy, pero escribe en un `TemplateHtml` en lugar
+de emitir llamadas: cada elemento, atributo literal, texto literal y comentario separador
+(`<!---->`, SDD-30 §3.4) se añade al trozo en curso. Un hueco cierra el trozo y emite su llamada:
+
+| En la fuente | Lo que emite |
+|---|---|
+| `@expr` en texto | `$w.text(…)`, con la misma conversión a texto que hoy |
+| `attr="@expr"` con valor | `$w.s(" attr=\"")` incluido en el trozo, `$w.attr(…)`, `"\""` en el siguiente |
+| Atributo que puede no estar (`null`, `false`) | una rama que escribe el trozo del nombre y el hueco, o nada |
+| Atributo de URL | `$w.url(tag, name, value)` dentro de las comillas |
+| `@Html(…)` | `$w.html(…)` |
+| `@if`, `@foreach`, `@for`, `@while`, `@switch` | el control de flujo de JS con sus trozos dentro |
+| `@await` | el corte de parte de §4.6 |
+
+Las reglas de serialización son las de `TemplateHtml`, que son las de `serialize.ts`: un trozo
+estático se escribe con las mismas comillas, el mismo escapado y los mismos elementos vacíos que
+hoy salen del árbol. Dos textos seguidos salen pegados, como hoy.
+
+`statics` codifica todos los trozos de un módulo al evaluarse ese módulo. Un trozo se escribe
+copiando sus bytes. Un hueco se escapa y se codifica en el buffer con `encodeInto`.
+
+### 4.2. Etiquetas de apertura que solo se saben al pintar
+
+Casi todas se escriben como trozo más huecos. Una etiqueta pasa por `startTag` cuando su
+contenido depende de un orden o de una mezcla que solo se resuelve al pintar:
+
+- un spread de atributos (`setAttrs`): el diff de hoy, con `class` en su sitio por nombre;
+- `class:foo`, `style:foo` o un `class` calculado sobre otro literal;
+- un atributo que la fuente escribe dos veces (conserva el primer sitio y el último valor, como
+  el mapa de `SsrDom`);
+- el host de un componente (§4.3);
+- un `<option>` dentro de un `<select>` con valor vivo.
+
+`StartTag` guarda los atributos en un mapa ordenado con las mismas operaciones que `SsrDom` y
+escribe la etiqueta con las reglas de `serialize.ts`. El compilador escribe los atributos
+literales con `set` en el orden de la fuente, así que el resultado es el mismo mapa que hoy.
+
+**Propiedades vivas.** `<input>`: el atributo. `<textarea>`: su texto, como hueco de texto con la
+regla del salto de línea. `<select>`: el escritor guarda el valor hasta su `</select>`, y cada
+`<option>` de dentro recibe `selected` con la regla que hoy aplica `serialize.ts`.
+
+### 4.3. Componentes: el hijo escribe su host
+
+Hoy el padre crea el host, le pone atributos, reclama su id y llama al `render` del hijo, que
+puede añadir más atributos al host (SDD-86). Con bytes, la etiqueta del host no puede salir
+hasta que el hijo ha puesto los suyos. Por eso:
+
+1. El padre crea `startTag("ui-theme")` y, en el orden de hoy, reclama el id (`data-fud-id`, si
+   el tag se hidrata) y pone `data-fud-adopt` y sus propios atributos.
+2. Llama a `render($w, $host, props, $ioc)`.
+3. El hijo ejecuta su código, pone sus atributos de host sobre `$host` y escribe la etiqueta
+   (`$w.start($host)`). Después escribe `<template shadowrootmode="open"` con los atributos que
+   hoy pone `attachShadow` (`shadowrootdelegatesfocus`, el `referenceTarget`, `clonable`,
+   `serializable`, `shadowrootadoptedstylesheets`), su contenido y `</template>`.
+4. El padre sigue con los hijos del host en light DOM y escribe `</ui-theme>`.
+
+El hijo llama a `$w.state(id, …)` con el id que el padre reclamó, que lee de `$host`. Un host sin
+id (tag que no se hidrata) no tiene porción, y `state` no hace nada, como hoy.
+
+### 4.4. Layout, `<head>` y cuerpo
+
+El layout escribe `<!DOCTYPE html>`, la etiqueta `<html>` y el `<head>` completo como hoy, en el
+mismo orden de ranuras, y después el cuerpo por las ranuras `open`, `body`, `section` y `close`
+de la ruta. La etiqueta `<html>`, que hoy se obtiene serializando un nodo suelto, pasa por
+`startTag`. Las hojas de la ranura `css()` y los casos de `sheet(key)` escriben el texto que
+importan de su módulo de hoja (§3.4), con el mismo `nonce` que hoy. Los estilos de proyecto y los
+de componentes se escriben como hoy, en el mismo orden.
+
+Los bloques de hidratación de una página sin `@await` se escriben al final del cuerpo, antes de
+`</body>`, en el sitio y el orden de hoy, y solo si la página reclamó alguna instancia.
+
+### 4.5. La identidad de una ruta reactiva
+
+Una ruta reactiva sin `@await` reclama hoy su `<body>` al terminar, con el último id, y el
+atributo se escribe en `<body>` porque el árbol se serializa después. Con bytes, `<body>` sale
+antes de que se sepa ese número.
+
+**Toda ruta reactiva reclama su `<body>` en `open`, con el id 0**, como ya hacen las rutas con
+`@await` (SDD-39 §4.2 lo admite: el id se lee del atributo, el estado es posicional por id y una
+celda es `[id, slot]`). Es la única diferencia de bytes de esta SDD: en esas páginas, `<body>`
+lleva `data-fud-id="0"`, cada instancia lleva un id más que hoy y `fud-state` lleva la porción de
+la ruta primero. El runtime no cambia.
+
+### 4.6. Cuándo salen los bytes
+
+El escritor acumula bytes en buffers de `STREAM_BUFFER`. Un trozo estático mayor que el espacio
+libre se entrega tal cual, sin copiarlo (es una constante que nadie modifica).
+
+Los bytes salen en los puntos donde el render cede el control:
+
+1. **Al cerrar el `</head>`**, como hoy.
+2. **En cada `@await`**: la parte termina. El escritor entrega su bloque `data-fud-part` (con el
+   estado de las instancias que reclamó, los campos `later` y el contenedor, como hoy), después
+   los bytes de la parte y después `<!--fud-end-->`. El contenido de la parte se ha escrito sin
+   ceder el control, así que su estado está completo cuando se escribe su bloque. Los elementos
+   que siguen abiertos en el corte son los que envuelven el `@await`, porque el escritor escribe
+   en orden y aún no ha escrito sus cierres: el marcador cae donde lo pone hoy `partSerializer`.
+3. **Al terminar.**
+
+Entre dos de estos puntos el render es síncrono y no cede el control: es copiar bytes y escapar
+huecos. No se intercalan esperas artificiales para soltar bytes a mitad de una parte (§8.1).
+
+`PageParts` deja de recorrer un árbol: guarda los campos, el contenedor y el índice de parte, y
+pide el estado al escritor.
+
+### 4.7. Snippets
+
+**Análisis igual que hoy.** La expansión de SDD-29 sigue produciendo el árbol con los cuerpos en
+su sitio, y sobre él siguen corriendo el análisis semántico, la inferencia de nivel, el arrastre
+de componentes, `FUD0820`–`FUD0849`, `FUD1445` y el editor. La tabla de regiones de §4.10 ya
+sabe qué tramo del árbol salió de qué `@render`.
+
+**Emisión de servidor: una función.**
+
+- Al llegar a un tramo expandido, el emisor escribe una llamada a la función del snippet con los
+  argumentos de ese `@render` y salta el tramo.
+- La función se compila **una vez**, desde el cuerpo del snippet en su propio fichero y con sus
+  parámetros como parámetros de verdad, con el mismo emisor de §4.1. Sus valores por defecto son
+  los de la firma.
+- **Nombres libres.** Un nombre del cuerpo que no es un parámetro, ni un global, ni algo que el
+  módulo del snippet importa, lo resuelve hoy el punto de llamada (SDD-29 §4.7). El compilador
+  saca la lista de esos nombres del cuerpo con Oxc (el mismo análisis de scope de SDD-30 §3.3) y
+  la añade a la firma de la función. Cada llamada pasa esos nombres tal como los ve en su
+  scope. Un nombre que no existe en un punto de llamada da el mismo error de TypeScript que hoy.
+- Un snippet que llama a otro llama a su función. La recursión sigue prohibida (SDD-29 §4.6).
+- **Dónde vive.** Un `@snippet` del propio documento, en el módulo del documento. Uno de un
+  documento de snippets, en el módulo de ese documento (§3.3), que importa los `render` de los
+  componentes que usan sus snippets. El bundler elimina lo que no se llama, así que solo se
+  arrastran los componentes de los snippets usados (SDD-29 §4.5 sigue cumpliéndose).
+- **Mapa de fuentes.** El módulo de un documento de snippets tiene su propio mapa, con su fichero
+  como única fuente. Una función de snippet local va en el mapa del documento, que ya es su
+  fuente.
+
+**Cliente.** En la mitad de cliente, el markup estático de un snippet es su plantilla, y dos
+llamadas con el mismo HTML ya comparten plantilla (`Templates`, SDD-85 §4.1). El código de
+adopción de cada llamada se queda en su sitio, porque depende de lo que el análisis del llamante
+sabe de cada argumento (si se mueve o es constante), y pesa lo que sus huecos, no lo que su
+markup (§8.1).
+
+### 4.8. Lo que se comparte
+
+- `STYLE_POLYFILL` se importa de `@fudic/ssr`. El texto del polyfill pasa de
+  `@fudic/compiler` (`emit/polyfill.min.ts`) a `@fudic/ssr`, y el compilador solo emite su
+  import.
+- `renderRoute` sustituye a `io`, `render`, `$alternates` y al cuerpo de `runtime` de cada
+  módulo. El envoltorio de ruta de `@fudic/vite` (`wrapper.ts`) emite solo las constantes de la
+  ruta (`RUNTIME`, `$ALT`) y la llamada.
+- Las hojas, por contenido (§3.4).
+
+### 4.9. El service worker
+
+El worker enlaza los mismos chunks de ruta y les da el mismo `@fudic/ssr` como builtin. Su
+`renderRoute` devuelve un `ReadableStream` que el worker entrega como respuesta, igual que el del
+servidor. No hay código de render propio del worker. El renderer publicado que el worker
+descarga (SDD-45 §4.10) es el nuevo `@fudic/ssr`.
+
+## 5. Criterios de aceptación
+
+**El mismo HTML**
+
+1. Antes de tocar nada se guarda el `dist` de `site`, `mcp` y `tutorials`, todas sus páginas
+   `ssg` y en los dos idiomas. Tras el cambio, `diff -r` sobre los `.html` no da diferencias,
+   salvo en las rutas reactivas sin `@await`. En esas, la única diferencia es la de §4.5,
+   comprobada página a página.
+2. Las páginas que se pintan en cada petición (las de diagnósticos de `site`) y la página de
+   error dan el mismo HTML que antes, salvo §4.5, comparado con un test que renderiza las dos
+   versiones.
+3. Los tests de `@fudic/compiler` y `@fudic/ssr` que comprueban HTML conservan su HTML esperado.
+   Lo único que cambia en ellos es cómo renderizan (con el escritor en lugar de `SsrDom`).
+4. Un componente con props reflejadas y `role` en su host, un spread de atributos, `class:` y
+   `style:` sobre un literal, un atributo escrito dos veces, un `<select>` con valor vivo, un
+   `<textarea>` cuyo valor empieza por salto de línea y un `@Html` dan el mismo HTML que hoy.
+5. Una página con `@await` dentro de elementos anidados: sus bloques `data-fud-part` y sus
+   `<!--fud-end-->` salen en el mismo sitio que hoy.
+6. Los e2e de hidratación de `examples/basic` y `examples/workspace`, y los de la web, pasan:
+   una ruta reactiva con el `<body>` en el id 0 se hidrata y sus celdas funcionan.
+
+**Snippets**
+
+7. Un snippet de unos 10 KB de markup estático llamado 10 veces en una página: su markup sale una
+   vez en el módulo de servidor de la página y su plantilla una vez en la mitad de cliente.
+8. `docs/architecture`: las 7 escenas de `architectureArt` salen una vez en todo el build de
+   `site`, en el módulo del documento `snippets/architecture.fud`.
+9. Un documento de snippets usado por dos páginas sale en un solo chunk, que importan las dos.
+   Uno de sus snippets que nadie llama no está en ese chunk, ni los componentes que solo él usa.
+10. Un snippet que usa un nombre del punto de llamada (una variable de un `@foreach` del
+    llamante) pinta en cada llamada el valor de su sitio.
+11. Un snippet que llama a otro, y un parámetro con valor por defecto que la llamada omite, pintan
+    lo mismo que hoy.
+12. Los tests de SDD-29 (`FUD0820`–`FUD0849`, arrastre, recursión, posiciones) siguen en verde
+    sin cambios.
+13. Una posición dentro del cuerpo de un snippet importado se mapea a su fichero en el source map
+    de su módulo.
+
+**Nada repetido**
+
+14. Ningún módulo de `edge/` contiene el texto del polyfill. Está una sola vez, en `@fudic/ssr`.
+15. Dos páginas con la misma hoja recortada importan el mismo `fudic:sheet/<huella>`, y el texto
+    de esa hoja está una sola vez en el build.
+16. Ningún módulo de ruta define `io`, `render` ni `$alternates`.
+
+**Peso**
+
+17. Se miden, antes y después, el tamaño en bruto y con gzip de `edge/` de las tres apps (por
+    idioma y en total) y de los chunks de ruta del service worker, y se anotan en §8.2.
+18. `docs-architecture.js` pesa como máximo 150 KB (hoy, 1 396 KB).
+19. El `edge/` de `site` pesa como máximo el 35 % de hoy, y los de `mcp` y `tutorials` como máximo
+    el 50 %. Con gzip, ninguno crece.
+20. Ningún chunk de ruta del service worker crece.
+
+**Primer byte**
+
+21. Un script de medida (`scripts/measure-render.mjs`) renderiza cada ruta de las tres apps desde
+    su módulo de `edge/`, varias veces tras calentar, y anota para cada una el tiempo hasta el
+    primer byte del cuerpo, el tiempo total y los bytes. Se ejecuta antes y después.
+22. Después, ninguna página tarda más que antes en dar su primer byte de cuerpo ni en terminar, y
+    las cifras se anotan en §8.2.
+23. En el service worker, con `examples/workspace` y `sw.json`, una página servida por el worker
+    se pinta igual que servida por el servidor, y su primer byte de cuerpo se mide con el mismo
+    criterio.
+
+**Cierre**
+
+24. `pnpm typecheck`, `pnpm test` y `pnpm build` en verde, y el workflow `close` completo en verde.
+25. Pedro prueba la web en Chrome, Edge y Firefox, con y sin service worker: las páginas se pintan
+    y se hidratan como antes.
+
+## 6. Cobertura
+
+No nace ningún paquete. El código nuevo de `@fudic/ssr`, `@fudic/compiler` y `@fudic/vite` va al
+100 % en las cuatro métricas, y ningún paquete baja de su umbral.
+
+## 7. Fuera de alcance
+
+Nada.
+
+## 8. Decisiones
+
+### 8.1. Tomadas al redactar
+
+- **El escritor no implementa `Dom<N>`.** `Dom` es un contrato para construir y mover nodos, y el
+  servidor ya no tiene nodos. Mantenerlo obligaría a que `append`, `before` o `remove` significaran
+  algo sobre bytes ya escritos.
+- **Trozos codificados al cargar el módulo, no en el primer uso.** Un módulo de ruta se carga
+  cuando se pinta su ruta por primera vez, así que codificar al cargar y codificar en el primer
+  render son el mismo momento, y lo primero no añade una comprobación en cada escritura.
+- **Sin esperas artificiales dentro de una parte.** Para que salgan bytes antes de terminar, el
+  render tiene que ceder el control al bucle de eventos, y cada cesión cuesta más que pintar la
+  página entera copiando bytes. El primer byte del cuerpo se adelanta haciendo el render casi
+  instantáneo, no partiéndolo. Los criterios 21 y 22 lo comprueban con cifras.
+- **El `<body>` de una ruta reactiva, siempre en el id 0** (§4.5). Era la única forma de escribir
+  `<body>` antes de terminar el cuerpo sin guardar el cuerpo entero en memoria. Ya era el
+  comportamiento de las rutas con `@await`, así que no añade un caso: quita uno.
+- **El hijo escribe la etiqueta de su host** (§4.3). Es la consecuencia de SDD-86: el hijo es
+  quien sabe qué refleja. El padre sigue poniendo primero lo suyo, así que el orden de atributos no
+  cambia.
+- **Los snippets se analizan expandidos y se emiten como función** (§4.7). La expansión de SDD-29
+  es lo que hace que el análisis, los diagnósticos y el editor no necesiten saber que existen los
+  snippets, y eso se conserva. Lo que no se conserva es copiar el resultado en la salida.
+- **Los nombres libres de un snippet, como parámetros ocultos.** SDD-29 deja que el cuerpo use
+  nombres del punto de llamada, y con texto pegado eso funcionaba solo. Con una función, esos
+  nombres tienen que entrar por algún sitio, y la lista sale del cuerpo, no de cada llamada: la
+  firma es una sola.
+- **Un módulo por documento de snippets, no una copia por página que lo use.** Copiar la función
+  en cada módulo llamante quitaría la repetición dentro de una página, pero la dejaría entre las
+  140 páginas de `/docs` que usan `docsNav`.
+- **En el cliente, la adopción de un snippet se queda en cada llamada** (§4.7). La forma de
+  enlazar cada hueco (suscripción o escritura única) depende de lo que el llamante sabe de cada
+  argumento, y dos llamadas al mismo snippet pueden pasar una señal y una constante. El markup, que
+  es lo que se disparaba, ya sale una vez en la plantilla compartida, y el criterio 7 lo
+  comprueba.
+- **Hojas compartidas por contenido, no movidas al layout.** La conversación hablaba de llevar
+  la hoja al layout, pero al medir resultó que cada página recibe su hoja recortada (SDD-49 y
+  SDD-89), con más de diez variantes en `site`. Moverla al layout desharía el recorte. Nombrarla
+  por contenido mantiene el recorte y deja cada variante una sola vez.
+- **El polyfill, en `@fudic/ssr`.** Es lo que el servidor escribe en el `<head>`, y el compilador
+  solo necesita nombrarlo. Así hay una copia en el renderer, que el service worker ya recibe como
+  builtin.
+- **Sin diagnósticos nuevos.** Ningún programa que compila hoy deja de compilar. Un nombre libre
+  que no existe en un punto de llamada ya era un error de TypeScript.
+- **Los umbrales de peso salen de lo medido** (§1.3). El HTML equivalente deja `site` en el 32 %
+  antes de contar los snippets y las hojas, y `mcp` y `tutorials` en el 49 % y el 48 %. El 150 KB
+  de `docs-architecture.js` sale de una vez su snippet (unos 68 KB de HTML), su propio cuerpo y lo
+  poco que le queda al módulo.
+
+### 8.2. Tomadas al implementar
