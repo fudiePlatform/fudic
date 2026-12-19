@@ -1,10 +1,10 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 27 / 31
+Spec: [traduccion.md](traduccion.md). Progreso: 29 / 31
 
 ## Relevo (2026-12-19) — léelo primero
 
-**Dónde está.** Fase 7 (el primer idioma en la raíz), 7.1–7.4 hechas. Todo empujado en
+**Dónde está.** Fase 7 (el primer idioma en la raíz), 7.1–7.6 hechas; solo falta el `close`, cuando Pedro lo pida. Todo empujado en
 `worktree-web-traducir-ingles`. Pedro: **empujar tras cada commit**, sin preguntar; nunca `main`.
 
 **Lo hecho en la sesión del 2026-12-19:** hallazgos 170 y 171 resueltos con tests (framework:
@@ -261,9 +261,12 @@ se cierra con `pnpm translate` en su app y su catálogo `en` traducido con el m�
 - [x] 7.4 Tutoriales (skill `tutorial-web`): `two-languages`, `localized-urls` y
   `plurals-and-formats`, con ejecución real, solución en `tutorials/` y test. Sus 22 mensajes
   `en` traducidos: `0 to review · 0 untranslated`.
-- [ ] 7.5 La web: builds, tests de páginas (el inglés vuelve a `/x`), e2e, anclas; publicada,
-  `curl` a `/` y `/es` da `200`, sin `307`.
-- [ ] 7.6 Las skills `capitulo-web` y `tutorial-web` al día con la regla.
+- [x] 7.5 La web: builds, tests de páginas (el inglés vuelve a `/x`), e2e, anclas; publicada,
+  `curl` a `/` y `/es` da `200`, sin `307`. Tests de site (169), mcp (30) y tutorials (169) en
+  verde; e2e 9/9 en Chrome, Edge y Firefox (ya no espera páginas de redirección); anclas
+  `broken: 0`. Publicada: `/`, `/es`, `/mcp/`, `/mcp/es`, `/tutorials/` y `/tutorials/es` dan
+  `200`; `/en` da `404`.
+- [x] 7.6 Las skills `capitulo-web` y `tutorial-web` al día con la regla.
 
 ## Cierre
 
