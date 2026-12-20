@@ -49,9 +49,21 @@ export interface ServerModuleInput {
 const relative = (file: string): string => JSON.stringify(`./${file}`);
 
 export function emitServerModule(input: ServerModuleInput): string {
+  // Each list of hints once: most routes of an app announce the same runtime, and the module
+  // goes to the edge whole.
+  const lists = new Map<string, number>();
+  const hintsOf = (hints: readonly string[]): string => {
+    const text = JSON.stringify(hints);
+    let index = lists.get(text);
+    if (index === undefined) {
+      index = lists.size;
+      lists.set(text, index);
+    }
+    return `HINTS[${index}]`;
+  };
   const routes = input.routes.map(
     (r) =>
-      `  { pattern: ${JSON.stringify(r.pattern)}, hints: ${JSON.stringify(r.hints)}, load: ${r.file === undefined ? 'undefined' : `() => import(${relative(r.file)})`}${r.prerenderedOnly === true ? ', prerenderedOnly: true' : ''} },`,
+      `  { pattern: ${JSON.stringify(r.pattern)}, hints: ${hintsOf(r.hints)}, load: ${r.file === undefined ? 'undefined' : `() => import(${relative(r.file)})`}${r.prerenderedOnly === true ? ', prerenderedOnly: true' : ''} },`,
   );
   const pages = input.errorPages.map((p) => `  ${JSON.stringify(p.locale)}: () => import(${relative(p.file)}),`);
   const app = [
@@ -78,6 +90,9 @@ export function emitServerModule(input: ServerModuleInput): string {
     ...(input.functions === undefined ? [] : [`import { handler } from ${relative(input.functions)};`]),
     '',
     `const LOCALES = ${JSON.stringify(input.locales)};`,
+    '',
+    '/** Each list of `Link` values the routes announce, once. */',
+    `const HINTS = [${[...lists.keys()].join(', ')}];`,
     '',
     '/** The routes, most specific first. */',
     'const ROUTES = [',
