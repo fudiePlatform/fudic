@@ -16,6 +16,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fudic } from '../src/index.js';
 import { runtimeAlias } from './helpers/alias.js';
+import { routeHints } from '@fudic/transport';
 import { manifestFile } from './helpers/manifest.js';
 
 const FONT = 'src/brand/fonts/brand.woff2';
@@ -128,8 +129,10 @@ const text = (file: OutFile | undefined): string =>
 const page = (built: Built): string => text(built.output.find((o) => o.fileName.endsWith('index.html')));
 const published = (built: Built, url: string): string => text(built.output.find((o) => url.endsWith(o.fileName)));
 const sheetsIn = (html: string): string[] => [...html.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/gu)].map((m) => m[1]!);
-const hintsOf = (built: Built): readonly string[] =>
-  manifestFile(built.output as never).routes.find((r) => r.pattern === '/')!.hints ?? [];
+const hintsOf = (built: Built): readonly string[] => {
+  const manifest = manifestFile(built.output as never);
+  return routeHints(manifest, manifest.routes.find((r) => r.pattern === '/')!);
+};
 const said = (built: Built): string => `${built.error ?? ''}\n${built.warnings.join('\n')}`;
 
 describe('fudic:css — the page links one sheet (criterion 18)', () => {

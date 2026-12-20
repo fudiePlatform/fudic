@@ -115,6 +115,18 @@ describe('headerPlan: one app', () => {
     expect(rules.find((r) => r.pattern === '/x/y')!.headers).toEqual({ Link: LINK_B });
   });
 
+  it('each list once: pages that announce the same one name the same entry of links', () => {
+    expect(SITE.links).toEqual([[LINK_A], [LINK_B, '</x.css>; rel=preload; as=style'], []]);
+    expect(SITE.pages.map((p) => p.link)).toEqual([0, 0, 1, 2]);
+  });
+
+  it('a page that names a list links does not hold announces nothing', () => {
+    const base = app({ pages: [{ path: '/', static: true, link: [LINK_A] }, { path: '/a', static: true, link: [LINK_A] }] });
+    const broken = { ...base, pages: [...base.pages, { path: '/x/y', static: true, link: 7 }] };
+    const rules = headerPlan(unit([broken])).rules;
+    expect(rules.find((r) => r.pattern === '/x/y')!.headers).toEqual({ Link: '' });
+  });
+
   it('most pages without a Link: no Link on the app rule', () => {
     const quiet = app({ pages: [{ path: '/', static: true, link: [] }, { path: '/a', static: true, link: [] }, { path: '/b', static: true, link: [LINK_A] }] });
     const rules = headerPlan(unit([quiet])).rules;

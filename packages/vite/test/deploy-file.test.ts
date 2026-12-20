@@ -37,6 +37,7 @@ describe('builtApp', () => {
       server: 'C:/apps/tienda/.fudic/edge/server.mjs',
       runtimePrefix: '/_fudic/',
       pages: [],
+      links: [],
       pageHeaders: { 'Content-Security-Policy': "frame-ancestors 'none'", 'Referrer-Policy': 'no-referrer' },
       assetsHeaders: HEADERS.assets,
       ownFiles: { manifest: '/fudic-routes.json' },
@@ -60,10 +61,18 @@ describe('builtApp', () => {
     expect(builtApp(input())).not.toHaveProperty('deploy');
   });
 
-  it('the pages sorted by path, each as given', () => {
+  it('the pages sorted by path, each naming its list of Link values, which the app holds once', () => {
     const page = (path: string, link: readonly string[] = []) => ({ path, static: true, link });
     const pages = [page('/b'), page('/'), page('/a', ['</x.css>']), { path: '/a', static: false, link: [] }];
-    expect(builtApp(input({ pages })).pages).toEqual([page('/'), page('/a', ['</x.css>']), { path: '/a', static: false, link: [] }, page('/b')]);
+    const app = builtApp(input({ pages }));
+    // Numbered in the order the sorted pages first name them.
+    expect(app.links).toEqual([[], ['</x.css>']]);
+    expect(app.pages).toEqual([
+      { path: '/', static: true, link: 0 },
+      { path: '/a', static: true, link: 1 },
+      { path: '/a', static: false, link: 0 },
+      { path: '/b', static: true, link: 0 },
+    ]);
   });
 
   it('with files and no max-size: the server’s own 10 MiB, or what serve.uploads says', () => {
