@@ -139,9 +139,7 @@ Pendiente de src:
   la causa (la raíz de la API, `runLoad`), o si los mapas de los chunks de `.fudic/prerender-*` no se
   aplican. Arreglarlo donde se pierde, no en el mensaje.
 
-Pendiente de tests: 15, 16, 20, 23, 24, 26 y los de la ampliación (ver los mensajes a la sesión de
-tests); el arnés de `test/emit/hydrate/source-locations.test.ts` tiene que inyectar
-`$templatePart`/`$templateOf`/`$templateInOf`.
+Pendiente de tests: ver el relevo de la sesión de tests, abajo.
 
 **La hidratación se prueba contra `examples/basic`, no basta con la web.** Esta SDD cambia cómo el
 servidor escribe cada página y cómo el cliente crea sus plantillas (trozos de snippet, `state`
@@ -153,3 +151,55 @@ navegador y comprobar que cada página hidrata y responde. Sin eso, la tarea 29 
 
 Cierre: tareas 29 y 30, `INDEX.md` (tabla y registro), y la CLI global por Verdaccio con
 Verdaccio apagado al acabar.
+
+**Tests** (sesión «Test sdd-95»; la que siga lee esto y la skill `implementar` §1.1: commitea por
+ruta, es la única que empuja y lanza el `close`).
+
+Estado en GitHub: el `close` completo (scope all) 50556233212, sobre 1412193d (fases 2–5 y sus
+tests), salió entero en verde, e2e de `examples/basic`, `workspace` y la web incluidos. Después
+se empujó bb4dc325 (run 50557530761, solo lo afectado): falló únicamente el criterio 7 de cliente,
+ya arreglado en e5dc2427. Lo que hay detrás de bb4dc325 se empuja al cerrar esta sesión (ver el
+último push de la rama) y no ha pasado aún por un `close`.
+
+Hecho, con sus tests:
+
+- 15 y 24, marcadas. Los tests de `@fudic/ssr` sin el árbol: `writer-diff` pasó a
+  `writer-tags.test.ts`, con lo que pintaba `SsrDom` fijado como esperado (sacado en bc7cbc8b, donde
+  los dos se comprobaron iguales). `ssr` al 100 %.
+- 16: criterios 4 y 5 contra el HTML que pintaba `main` (`compiler/test/emit/computed-tags.test.ts`
+  y el último bloque de `await-parts.test.ts`). El 1 lo comprobó la implementación contra la foto.
+- 20: criterios 7–13. `compiler/test/emit/snippet-functions.test.ts` (7 servidor y cliente, 10, 11,
+  contra el HTML de `main`), `compiler/test/emit/hydrate/snippet-parts.test.ts` (7 en cliente:
+  plantilla por trozos y la misma árbol en los dos caminos), `vite/test/build-snippets.test.ts`
+  (8, 9: un chunk compartido; lo que nadie llama, fuera, ni su componente),
+  `vite/test/transform-snippets.test.ts` (13, el mapa contra el fichero del snippet). El 12: los
+  tests de SDD-29 no cambian respecto a `main` (`git diff main -- packages/compiler/test/snippet`).
+- 23: criterio 14 y 15 en un build real (`vite/test/build-shared-sheets.test.ts`), 16 en
+  `wrapper.test.ts`; `snippet-modules.ts` al 100 %.
+- 26: `examples/workspace/tests/trabajador.spec.ts` (criterio 23: la página que pinta el worker es
+  byte a byte la del servidor, y el primer byte del cuerpo medido en los dos caminos por los
+  eventos de red del navegador). **Escrito y sin ejecutar todavía**: corre en el siguiente `close`.
+  Si pasa, se marca 26 y las cifras que anota van a §8.2.
+- Ampliación: precargas en orden de dependencias (`runtime-link.test.ts`); cada lista de `Link` una
+  vez (`deploy` y `cloudflare` al 100 %, `routeHints` en `transport`, `manifest`, `deploy-file`,
+  `server-module`); el markup del snippet una vez en cliente (`dom` al 100 %, `templatePart`,
+  `templateOf`, `templateInOf`).
+
+Pendiente:
+
+- **Rojo a propósito**: `vite/test/build-prerender-errors.test.ts`, «a load that throws, with the
+  edge minified» — espera que `FUD0620` nombre `server/boom.ts:4`. Lo arregla la implementación
+  (arriba). No se toca el test.
+- **`compiler/src/emit/template-html.ts` por debajo de su 100 %**: con solo `test/emit`, 99,13 %
+  sentencias y 90,54 % ramas (líneas 207–210, 222, 235 y otras): es el código nuevo de las regiones
+  de e5dc2427. Medirlo con la batería entera del compilador y cubrir lo que falte (o, si una rama
+  no se puede provocar, decírselo a la implementación: sobra código).
+- Criterio 2 como test: la página de error y las de diagnósticos de `site` comparadas con lo que
+  pintaba `main`, salvo §4.5. Para el HTML de referencia sirve un worktree de `main` aparte (con
+  `pnpm install` y el build de las dependencias del compilador) donde se ejecuta el mismo test.
+- Cobertura de lo nuevo en `@fudic/vite` (`transform.ts` y `plugin.ts` de snippets y hojas,
+  `server-module.ts`, `manifest.ts`, `deploy-file.ts`, `error-location.ts`) y en `@fudic/transport`
+  (`routeHints`): medida por fichero con `--coverage.include`.
+- 29: un `close` completo en verde con todo lo anterior, con `examples/basic` en todas sus variantes
+  (lo exige Pedro para la hidratación). Los suelos de los paquetes con deuda, en la línea
+  `COVERAGE` del log.
