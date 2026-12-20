@@ -373,34 +373,29 @@ export function runtimeCacheOf(linkage: RuntimeLinkage): string {
 }
 
 export function loadedPieces(code: string, linkage: RuntimeLinkage): readonly string[] {
-  const seen = new Set<string>();
-  const queue: LinkedPiece[] = [];
-
-  const take = (text: string): void => {
-    for (const match of text.matchAll(
-      /(?:^|[^.$\w])(?:from|import)\s*["'`](\/_fudic\/[^"'`]+\.js)["'`]/gu,
-    )) {
-      const url = match[1];
-      if (url === undefined || seen.has(url)) continue;
-      const piece = linkage.byUrl.get(url);
-      if (piece === undefined) continue;
-      seen.add(url);
-      queue.push(piece);
-    }
-  };
-
-  take(code);
-  // `for…of` over the array `take` keeps appending to: the iterator reads `length` at every
-  // step, so the walk ends on the round that adds nothing. Not a `shift()` loop, because the
-  // type of `shift()` says the queue may be empty inside a loop that has just checked it is
-  // not — a branch no input can reach, which is surplus code and not a missing test.
-  for (const piece of queue) take(piece.code);
-  // In the order the head will write them, which is stable across builds for the same reason
-  // the shim's is: two builds of one application must produce the same bytes. By the piece's
-  // path without its version folder, which carries a hash of the package: sorted with it, a
-  // rebuilt runtime that names the same pieces would swap them in every page.
+  // Siblings by the piece's path without its version folder, which carries a hash of the
+  // package: sorted with it, a rebuilt runtime that names the same pieces would swap them in
+  // every page — two builds of one application must produce the same bytes.
   const key = (url: string): string => url.replace(/^\/_fudic\/[^/]+\//u, '');
-  return [...seen].toSorted((a, b) => key(a).localeCompare(key(b)) || a.localeCompare(b));
+  const imports = (text: string): readonly string[] => {
+    const out = new Set<string>();
+    for (const match of text.matchAll(/(?:^|[^.$\w])(?:from|import)\s*["'`](\/_fudic\/[^"'`]+\.js)["'`]/gu)) {
+      if (linkage.byUrl.has(match[1]!)) out.add(match[1]!);
+    }
+    return [...out].toSorted((a, b) => key(a).localeCompare(key(b)) || a.localeCompare(b));
+  };
+  // In the order of their dependencies: what a piece imports goes before it, so the browser asks
+  // first for what everything else waits on. Each piece once, where its first importer meets it.
+  const order: string[] = [];
+  const seen = new Set<string>();
+  const visit = (url: string): void => {
+    if (seen.has(url)) return;
+    seen.add(url);
+    for (const dep of imports(linkage.byUrl.get(url)!.code)) visit(dep);
+    order.push(url);
+  };
+  for (const url of imports(code)) visit(url);
+  return order;
 }
 
 export function linkedPieces(
