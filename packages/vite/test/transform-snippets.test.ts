@@ -13,6 +13,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { transformFud } from '../src/transform.js';
 import { nodeIo } from '../src/io.js';
+import { loadSnippet, resolveSnippet } from '../src/snippet-modules.js';
+import { decodeMappings } from './helpers/vlq.js';
 
 let dir: string;
 
@@ -73,6 +75,24 @@ describe('a component that renders a snippet', () => {
 
   it('compiles with nothing to report', () => {
     expect(transformFud(join(dir, 'card.fud'), nodeIo())!.diagnostics).toEqual([]);
+  });
+
+  it('the module of the snippet’s function maps to the snippet’s own file (SDD-95 criterion 13)', async () => {
+    const result = transformFud(join(dir, 'card.fud'), nodeIo())!;
+    const spec = /from "(fudic:snippet\/[0-9a-f]+)"/u.exec(result.code)![1]!;
+    const loaded = (await loadSnippet(resolveSnippet(spec)!))!;
+    const ui = join(dir, 'ui.fud').replace(/\\/gu, '/');
+    const map = loaded.map as { sources: readonly string[]; sourcesContent?: readonly (string | null)[]; mappings: string };
+    const at = map.sources.findIndex((s) => s.replace(/\\/gu, '/').endsWith(ui) || s.replace(/\\/gu, '/') === ui);
+    expect(at, map.sources.join(', ')).toBeGreaterThan(-1);
+    expect(map.sourcesContent?.[at]).toContain('@snippet action(label: string)');
+    // The line that writes the argument maps to the snippet's line, where `@label` is.
+    const lines = loaded.code.split('\n');
+    const hole = lines.findIndex((l) => l.includes('$w.text('));
+    const positions = decodeMappings(map.mappings).filter((p) => p.generatedLine === hole && p.sourceIndex === at);
+    expect(positions.length).toBeGreaterThan(0);
+    const uiLines = (map.sourcesContent![at] ?? '').split('\n');
+    expect(uiLines[positions[0]!.sourceLine!]).toContain('@label');
   });
 
   it('maps the emitted module back to the file on disk, not to the expanded text', () => {

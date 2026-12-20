@@ -439,6 +439,31 @@ describe('loadedPieces — what a route pays for at LOAD', () => {
     expect(loadedPieces('import"/_fudic/0.0.1/core/ghost.js";', linkage())).toEqual([]);
   });
 
+  it('in the order of their paths, whatever the hash in each version folder says', () => {
+    // The version folder carries a hash of its package. Sorted by the whole URL, a runtime
+    // rebuilt with the same pieces would swap them in every page; by the path, it does not.
+    const l = runtimeLinkage(
+      [piece('@fudic/core', 'hydrate', '0.0.1-ffffffff'), piece('@fudic/dom', 'browser', '0.0.1-00000000')],
+      io({
+        '/repo/node_modules/@fudic/core/runtime/hydrate.js': 'import"/_fudic/0.0.1-00000000/dom/browser.js";export{h};',
+        '/repo/node_modules/@fudic/dom/runtime/browser.js': 'export{b};',
+      }),
+    );
+    expect(loadedPieces('import"/_fudic/0.0.1-ffffffff/core/hydrate.js";', l)).toEqual([
+      '/_fudic/0.0.1-ffffffff/core/hydrate.js',
+      '/_fudic/0.0.1-00000000/dom/browser.js',
+    ]);
+  });
+
+  it('one path in two version folders: by the whole URL, so the order is still the same twice', () => {
+    const l = runtimeLinkage(
+      [piece('@fudic/core', 'signal', '0.0.2-bbbbbbbb'), piece('@fudic/core', 'signal', '0.0.1-aaaaaaaa')],
+      io({ '/repo/node_modules/@fudic/core/runtime/signal.js': 'export{s};' }),
+    );
+    const code = 'import"/_fudic/0.0.2-bbbbbbbb/core/signal.js";import"/_fudic/0.0.1-aaaaaaaa/core/signal.js";';
+    expect(loadedPieces(code, l)).toEqual(['/_fudic/0.0.1-aaaaaaaa/core/signal.js', '/_fudic/0.0.2-bbbbbbbb/core/signal.js']);
+  });
+
   it('is in the order the head will write them, stable across builds, and deduped', () => {
     const code =
       'import"/_fudic/0.0.1/core/signal.js";import"/_fudic/0.0.1/core/registry.js";' +
