@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 22 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 24 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -61,7 +61,7 @@
   `<body>` en `open`; los bloques al final del cuerpo de una página sin `@await`; los cortes de
   `@await` con `PageParts`.
 - [x] **14. La página de error** (SDD-87) por el mismo camino.
-- [ ] **15. Los tests del compilador con el escritor** (criterio 3): cambia solo cómo renderizan;
+- [x] **15. Los tests del compilador con el escritor** (criterio 3): cambia solo cómo renderizan;
   su HTML esperado no se toca. Si uno cambia de HTML, se para y se cuenta.
 - [ ] **16. La comprobación contra la foto** (criterios 1, 2, 4, 5): `pnpm build` de la web y
   `diff -r` contra la fase 0. Las rutas reactivas sin `@await`, página a página, con la única
@@ -93,7 +93,7 @@
 
 ## Fase 5 — Lo viejo, fuera
 
-- [ ] **24. Borrar** (§3.5): `SsrDom`, `SsrNode`, `tree.ts`, `renderToString`, `renderToStream`,
+- [x] **24. Borrar** (§3.5): `SsrDom`, `SsrNode`, `tree.ts`, `renderToString`, `renderToStream`,
   `serializeChunks`, `partSerializer` y `PartSerializer`, con sus tests, que se reescriben sobre el
   escritor si comprueban HTML. Las menciones en comentarios de `@fudic/dom` y del compilador, al
   día. Ningún paquete ni ejemplo importa lo borrado.
