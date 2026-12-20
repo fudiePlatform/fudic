@@ -74,7 +74,8 @@ import { adoptListOf, type ProjectAdopt } from './project-styles.js';
 import { SOURCE_ATTRIBUTE, type SourceStamp } from './source-locations.js';
 import { childrenNamespace, elementNamespace, TemplateHtml, type Namespace } from './template-html.js';
 import { bodyContext, childrenContext, type RunContext } from './display.js';
-import { emitItems, type EmitItem, type TextRun } from './runs.js';
+import { emitItems, itemEnd, itemStart, type EmitItem, type TextRun } from './runs.js';
+import type { SnippetRegion } from '../expand/index.js';
 import type { Prop } from './oxc-code.js';
 import {
   busHandler,
@@ -450,6 +451,11 @@ export function coreUsage(): CoreUsage {
 
 export interface MarkupOptions {
   readonly source: string;
+  /**
+   * Where each `@render` of the file landed (SDD-95 §4.7): the markup of a call is one piece of
+   * the template, the same for every call of its snippet, so the module writes it once.
+   */
+  readonly regions?: readonly SnippetRegion[];
   readonly bodies: ClientBodies;
   readonly scope: ClientScope;
   readonly linker: AssetLinker;
@@ -499,6 +505,8 @@ export interface MarkupOptions {
 
 export class ClientMarkupEmitter {
   readonly #source: string;
+  /** The `@render` regions of the file, by the offset each starts at, longest first. */
+  readonly #regions = new Map<number, SnippetRegion[]>();
   readonly #bodies: ClientBodies;
   readonly #create: CodeWriter;
   readonly #adopt: CodeWriter;
@@ -553,6 +561,11 @@ export class ClientMarkupEmitter {
 
   constructor(options: MarkupOptions) {
     this.#source = options.source;
+    for (const region of options.regions ?? []) {
+      const list = this.#regions.get(region.span.start) ?? [];
+      list.push(region);
+      this.#regions.set(region.span.start, list);
+    }
     this.#bodies = options.bodies;
     this.#create = options.bodies.create;
     this.#adopt = options.bodies.adopt;
@@ -916,6 +929,24 @@ export class ClientMarkupEmitter {
   }
 
   /**
+   * The `@render` regions whose markup is items `i` to some `j` of this level, as each one's
+   * last index: what the template names as one piece. A region that shares its edges with text
+   * of the level, or covers part of an item, is no piece and stays in its place.
+   */
+  #regionsAt(items: readonly EmitItem[], i: number): readonly number[] {
+    const out: number[] = [];
+    for (const region of this.#regions.get(itemStart(items[i]!)) ?? []) {
+      for (let j = i; j < items.length && itemEnd(items[j]!) <= region.span.end; j++) {
+        if (itemEnd(items[j]!) === region.span.end) {
+          out.push(j);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  /**
    * Walk the items of a level.
    *
    * Two passes, and the first is not an optimization. Node variables are handed out BEFORE
@@ -973,12 +1004,18 @@ export class ClientMarkupEmitter {
     );
     this.#levels.set(level, siblings);
     const markAt = new Map(markers.map((m) => [m.at, m]));
+    // Where the markup of each `@render` of this level ends, by the index of its last item.
+    const regionEnds = new Map<number, number>();
     items.forEach((item, i) => {
       const at = tails[i]!;
       const mark = markAt.get(i);
       if (mark !== undefined) {
         this.#template.comment();
         if (mark.name !== undefined) this.#rootItems.push({ kind: 'node', name: mark.name });
+      }
+      for (const last of this.#regionsAt(items, i)) {
+        this.#template.startRegion();
+        regionEnds.set(last, (regionEnds.get(last) ?? 0) + 1);
       }
       if (item.kind === 'run') {
         this.#run(item, level, names[i]);
@@ -997,6 +1034,7 @@ export class ClientMarkupEmitter {
       }
       const name = names[i];
       if (name !== undefined && tracked) this.#rootItems.push({ kind: 'node', name });
+      for (let n = regionEnds.get(i) ?? 0; n > 0; n -= 1) this.#template.endRegion();
     });
     if (closing !== undefined) {
       this.#template.comment();

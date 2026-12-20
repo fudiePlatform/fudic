@@ -59,3 +59,42 @@ export function template(strings: TemplateStringsArray): Template {
 export function templateIn(strings: TemplateStringsArray): Template {
   return cloner(literalOf(strings), true);
 }
+
+/**
+ * A piece of a template's HTML, as the compiler wrote it: a literal with no holes, like the one
+ * `template` takes. A view that writes the same markup several times — a snippet called ten
+ * times — names that piece once and joins it where it goes (`templateOf`).
+ */
+export interface TemplatePart {
+  readonly html: string;
+}
+
+/** The pieces `templatePart` made: `templateOf` joins nothing else. */
+const PARTS = new WeakSet<TemplatePart>();
+
+/** A piece of a template: `` templatePart`<p>Hola </p>` ``. */
+export function templatePart(strings: TemplateStringsArray): TemplatePart {
+  const part = Object.freeze({ html: literalOf(strings) });
+  PARTS.add(part);
+  return part;
+}
+
+/** The HTML of pieces `templatePart` made, joined, or `TypeError`. */
+function joined(parts: readonly TemplatePart[]): string {
+  let html = '';
+  for (const part of parts) {
+    if (!PARTS.has(part)) throw new TypeError('A fudic template joins only pieces of templatePart.');
+    html += part.html;
+  }
+  return html;
+}
+
+/** A template of HTML made of pieces, joined in order: what `template` is for one literal. */
+export function templateOf(...parts: readonly TemplatePart[]): Template {
+  return cloner(joined(parts), false);
+}
+
+/** As `templateOf`, for a piece inside `<svg>` or `<math>`: its first piece opens the wrapper. */
+export function templateInOf(...parts: readonly TemplatePart[]): Template {
+  return cloner(joined(parts), true);
+}

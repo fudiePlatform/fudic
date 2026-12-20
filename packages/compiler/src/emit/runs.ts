@@ -58,6 +58,12 @@ export interface NodeItem {
 
 export type EmitItem = TextRun | NodeItem;
 
+/** Where an item starts in the source. */
+export const itemStart = (item: EmitItem): number => (item.kind === 'run' ? item.at : item.node.span.start);
+
+/** Where an item ends in the source. */
+export const itemEnd = (item: EmitItem): number => (item.kind === 'run' ? item.end : item.node.span.end);
+
 /** What a piece of content is, seen from a text run. */
 type ContentRole =
   /** Literal text the author wrote. It goes into the run as characters. */

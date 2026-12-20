@@ -24,6 +24,7 @@ import { CodeWriter, here, type MappedPart } from './writer.js';
 import { ClientMarkupEmitter, coreUsage, nodeIds, renderPass } from './markup-client.js';
 import { BlockEmitter, blockContext, newBodies, releaseCalls } from './block.js';
 import { Templates, writeTemplates } from './template-html.js';
+import { snippetRegions } from '../expand/index.js';
 import { AssetLinker } from './assets.js';
 import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, type Prop } from './oxc-code.js';
 import { localOf, propDefaults, restAssignments, restGroups } from './rest.js';
@@ -312,9 +313,11 @@ function buildComponentClientModule(
   // What a walk watches a member of: those, and the forms it binds (`ClientScope.through`).
   const watched = [...new Set([...imported, ...scope.through])];
   const templates = new Templates();
-  const ctx = blockContext(comp.source, scope, linker, ids, usage, hookup, watched, templates);
+  const regions = snippetRegions(comp.doc);
+  const ctx = blockContext(comp.source, scope, linker, ids, usage, hookup, watched, templates, regions);
   const em = new ClientMarkupEmitter({
     source: comp.source,
+    regions,
     bodies,
     scope,
     linker,

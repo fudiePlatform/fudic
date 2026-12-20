@@ -49,7 +49,7 @@ import {
   type Display,
   type RunContext,
 } from './display.js';
-import { emitItems, type EmitItem, type TextRun } from './runs.js';
+import { emitItems, itemEnd as endOf, itemStart as startOf, type EmitItem, type TextRun } from './runs.js';
 import { closesBody, isConstructNode, markerSites, textMayFollow } from './marker.js';
 import { adoptListOf, type ProjectAdopt } from './project-styles.js';
 import { awaitedField, blocksOf, loopHead, rawChild, type LoopNode } from './constructs.js';
@@ -304,9 +304,6 @@ export interface MarkupOptions {
 /** What a snippet's markup cannot hold to be a function: what only means something in place. */
 const IN_PLACE: ReadonlySet<string> = new Set(['inline-code', 'await', 'render-body', 'render-section']);
 
-/** Where an item starts and ends in the source. */
-const startOf = (item: EmitItem): number => (item.kind === 'run' ? item.at : item.node.span.start);
-const endOf = (item: EmitItem): number => (item.kind === 'run' ? item.end : item.node.span.end);
 
 /** Every identifier-like word of a text. */
 const WORDS = /[A-Za-z_$][\w$]*/gu;
