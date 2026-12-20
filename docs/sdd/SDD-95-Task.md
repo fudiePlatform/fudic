@@ -115,3 +115,41 @@
   `close` completo.
 - [ ] **30. Pedro lo prueba** (criterio 25): la web en Chrome, Edge y Firefox, con y sin service
   worker. Con su visto bueno, la SDD pasa a `Hecho` y se anota en el registro del índice.
+
+---
+
+## Relevo (2026-12-20) — por dónde va
+
+**Implementación** (la sesión que siga lee esto y el §8.2 de la spec; tests = la sesión «Test sdd-95»).
+
+Hecho y commiteado, además de las tareas marcadas: snippets en cliente con la plantilla por trozos
+(`templatePart`/`templateOf` en `@fudic/dom`, e5dc2427); precargas en orden de dependencias
+(29098c8a); cada lista de `Link` una vez en `fudic-routes.json`, `deploy.json` y `server.mjs`
+(51d5849a y el anterior); el edge minificado en el build para todos los conectores, con mapas
+(a3a460ae); el mapa del módulo de un snippet contra su fichero (b3985ee3).
+
+Pendiente de src:
+
+- **La ubicación de un error del prerender** (petición de Pedro: con el edge minificado, los mapas
+  tienen que seguir llevando al fichero y la línea). Hay `vite/src/error-location.ts` (primer
+  marco de la pila que es fichero del proyecto, siguiendo `cause`) y `FUD0620` acepta `at`, pero el
+  test de la sesión de tests (`vite/test/build-prerender-errors.test.ts`, «a load that throws, with
+  the edge minified») sigue en rojo: el mensaje no trae ubicación. Falta averiguar por qué la pila
+  que llega no tiene el marco de `server/boom.ts`: si el `load` corre en otra capa que tira la pila o
+  la causa (la raíz de la API, `runLoad`), o si los mapas de los chunks de `.fudic/prerender-*` no se
+  aplican. Arreglarlo donde se pierde, no en el mensaje.
+
+Pendiente de tests: 15, 16, 20, 23, 24, 26 y los de la ampliación (ver los mensajes a la sesión de
+tests); el arnés de `test/emit/hydrate/source-locations.test.ts` tiene que inyectar
+`$templatePart`/`$templateOf`/`$templateInOf`.
+
+**La hidratación se prueba contra `examples/basic`, no basta con la web.** Esta SDD cambia cómo el
+servidor escribe cada página y cómo el cliente crea sus plantillas (trozos de snippet, `state`
+por host, el `<body>` de una ruta reactiva en el id 0). La web no tiene rutas reactivas ni
+componentes que hidraten con snippets repetidos, así que compararla con la foto no prueba la
+hidratación. `examples/basic` usa todo lo que el framework permite y es donde puede romperse: sus
+e2e (todas sus variantes) tienen que pasar en el `close`, y antes de cerrar hay que abrirlo en el
+navegador y comprobar que cada página hidrata y responde. Sin eso, la tarea 29 no se marca.
+
+Cierre: tareas 29 y 30, `INDEX.md` (tabla y registro), y la CLI global por Verdaccio con
+Verdaccio apagado al acabar.

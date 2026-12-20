@@ -222,6 +222,7 @@ import { LINK_DIR, runtimeUrls, SW_CONFIG_FILE, type RuntimeEntries } from './co
 import { planRename, rewriteReferences, mapNameOf, isHashedChunk } from './rename.js';
 import { keepSet, reachableChunks, type PruneItem } from './prune.js';
 import { isSnippetId, loadSnippet, resolveSnippet } from './snippet-modules.js';
+import { errorLocation } from './error-location.js';
 
 /** What `server.mjs` exports (SDD-81 §3.10), as preview imports it. */
 interface BuiltServer {
@@ -3096,7 +3097,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               // file, which shipped a site with one page missing and CI in green — a route
               // that throws while rendering is not a degradation, it is a page that does not
               // exist. No span: this is the build's diagnostic and not the file's.
-              prerenderDiagnostics.push(FUD0620({ pattern: rb.route.pattern, reason: (err as Error).message }));
+              const at = errorLocation(err, root);
+              prerenderDiagnostics.push(FUD0620({ pattern: rb.route.pattern, reason: (err as Error).message, ...(at === undefined ? {} : { at }) }));
             }
           }
         } finally {
