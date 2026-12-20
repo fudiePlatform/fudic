@@ -255,14 +255,12 @@ export async function runEdgePass(
     build: {
       write: false,
       emptyOutDir: false,
-      // The one nested build that does NOT inherit `nested.minify`, and the reason is
-      // written down because that is the rule (BUG-06 §5). This output is never
-      // published — it is written outside `outDir` and read by Node, for the prerender
-      // and for `vite preview` (BUG-09 §4.1). `build.minify` is a decision about the
-      // bytes a user downloads, and no user downloads these. What minifying them would
-      // cost is real: a `@server load` that throws during the prerender is a stack trace
-      // someone has to read.
-      minify: false,
+      // The host's, as every nested build (BUG-06 §5): this output is what every connector
+      // deploys to the edge, where each byte is uploaded, counted against a limit and parsed
+      // when the server starts. Minified in one place, the build, so no connector has to do it.
+      // A `@server load` that throws still names the line someone wrote: the map below goes
+      // with every chunk, and whoever runs it in Node turns source maps on.
+      minify: nested.minify,
       // The host's target, as the other nested builds (SDD-83 §3.9): the same `@code` is lowered
       // the same way for the page that renders it and for the browser that hydrates it.
       ...nestedTarget(nested),

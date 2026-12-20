@@ -785,3 +785,21 @@ es el `runtime/` de `@fudic/ssr`, construido desde el nuevo. El `close` de las f
 Arreglado en la sesión: `loadedPieces` ordena ahora por la ruta de la pieza sin su carpeta de
 versión (y, a igualdad, por la URL entera), así que reconstruir el runtime ya no cambia el orden
 de las precargas de ninguna página: solo lo cambia una pieza nueva o una que deja de estar.
+
+**Ampliación pedida por Pedro (2026-12-20): lo que aún se repetía o pesaba.**
+
+- *Las precargas del runtime, en orden de dependencias.* `loadedPieces` devuelve primero lo que
+  cada pieza importa, y los hermanos por su ruta sin la carpeta de versión (que lleva una huella
+  del paquete). El navegador pide antes lo que el resto espera, y reconstruir el runtime no mueve
+  nada de ninguna página. Cambia el orden de los `modulepreload` respecto a la foto; comparadas
+  como conjunto, las páginas son las mismas.
+- *Cada lista de `Link` una vez.* `fudic-routes.json`, que descarga todo navegador con worker,
+  llevaba la lista entera en cada ruta (en `site`, 290 copias): ahora `hints` arriba y cada ruta su
+  índice (`routeHints` de `@fudic/transport` la lee). En `site` pasa de 508 KB a 37 KB. Igual
+  `deploy.json` (`links` y cada página su índice): de 562 KB a 39 KB. Y `server.mjs`, que va al
+  edge, declara `HINTS` una vez.
+- *El edge, minificado en el build.* El build del edge sigue a `build.minify` como los demás builds
+  anidados, en un solo sitio para todos los conectores. Los mapas siguen saliendo siempre, y el
+  prerender y el `server.mjs` activan los mapas de Node: un error sigue nombrando la línea que se
+  escribió. `edge/` total (bruto / gzip): `site` 3 903 / 1 353 KB, `mcp` 648 / 223 KB,
+  `tutorials` 2 308 / 805 KB. Los 508 `.html` y las 512 páginas renderizadas, iguales.
