@@ -99,10 +99,16 @@ export interface RouteRecord {
   readonly buffer?: number;
   /**
    * The `Link` values to send before the page (SDD-70 §3.10): as a `103 Early Hints` while
-   * `load` runs, and on the final response. Ready to use, in order; absent when there are none
-   * or the app turned them off (`earlyHints: false`).
+   * `load` runs, and on the final response. The index of its list in the file's `hints`, which
+   * holds each list once — most routes of an app announce the same runtime. Absent when there
+   * are none or the app turned them off (`earlyHints: false`). `routeHints` reads it.
    */
-  readonly hints?: readonly string[];
+  readonly hints?: number;
+}
+
+/** The `Link` values a route announces, ready to use and in order. */
+export function routeHints(file: Pick<ManifestFile, 'hints'>, route: Pick<RouteRecord, 'hints'>): readonly string[] {
+  return route.hints === undefined ? [] : (file.hints?.[route.hints] ?? []);
 }
 
 export interface ManifestFile {
@@ -117,6 +123,8 @@ export interface ManifestFile {
   readonly headers: ManifestHeaders;
   /** Ordered by DESCENDING specificity: `match` returns the FIRST hit. */
   readonly routes: readonly RouteRecord[];
+  /** Each list of `Link` values the routes announce, once; a route names its list by index. */
+  readonly hints?: readonly (readonly string[])[];
   /**
    * Component tag → the chunks its hydration chunk statically imports, transitively
    * (SDD-17 §4.7), and after them the published runtime pieces under all of those, by their

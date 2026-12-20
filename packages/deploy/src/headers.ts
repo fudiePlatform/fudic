@@ -63,7 +63,7 @@ function foldersOf(paths: readonly string[]): readonly string[] {
  * another than its folder.
  */
 function linkRules(app: BuiltApp): { readonly common: string; readonly rules: readonly (readonly [string, string])[] } {
-  const pages = app.pages.map((page) => ({ path: page.path, link: linkValue(page.link) }));
+  const pages = app.pages.map((page) => ({ path: page.path, link: linkValue(app.links[page.link] ?? []) }));
   const common = mostCommon(tally(pages.map((page) => page.link)));
   const inherited = new Map(pages.map((page) => [page.path, common]));
   const rules: (readonly [string, string])[] = [];

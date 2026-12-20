@@ -36,6 +36,7 @@ export {
   type HydrateGraph,
   compileManifest,
   hydrateGraphOf,
+  routeHints,
   loadManifest,
   fillParams,
   segmentsOf,

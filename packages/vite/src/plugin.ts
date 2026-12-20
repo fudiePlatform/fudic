@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dirname, join, relative, resolve as resolvePath, sep } from 'node:path';
 import { type EnvironmentModuleGraph, type Logger, type Plugin, type ViteDevServer, transformWithOxc } from 'vite';
-import { createUrlResolver, finishPage, LINKER_NEEDS, staticPageHeaders, wantsNonce, type ManifestHeaders } from '@fudic/transport';
+import { createUrlResolver, finishPage, LINKER_NEEDS, routeHints as manifestHints, staticPageHeaders, wantsNonce, type ManifestHeaders } from '@fudic/transport';
 import { builtApp, pagePathOf } from './deploy-file.js';
 import { platformOf, registerAliases, type Platform } from './platform.js';
 import { type FudicOptions, type ResolvedOptions, resolveOptions } from './options.js';
@@ -2994,7 +2994,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
             const chunk = rendersOnRequest(record.pattern) ? edge.entries.get(record.pattern) : undefined;
             return {
               pattern: record.pattern,
-              hints: record.hints ?? [],
+              hints: manifestHints(file, record),
               ...(chunk !== undefined ? { file: chunk } : {}),
               // `ssg` is what the build wrote and nothing else: with params, `paramFallback:
               // 'notFound'` (finding 16), whose other values are a 404 on the server too.
@@ -3034,7 +3034,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         emitted.add(fileName);
         writtenPages.push({ path: pagePathOf(fileName), static: page.static, link });
       };
-      const linkOf = (pattern: string): readonly string[] => file.routes.find((r) => r.pattern === pattern)?.hints ?? [];
+      const linkOf = (pattern: string): readonly string[] => {
+        const route = file.routes.find((r) => r.pattern === pattern);
+        return route === undefined ? [] : manifestHints(file, route);
+      };
       // Every route that broke, and not only the first: one build tells all of them (SDD-35).
       const prerenderDiagnostics: FudDiagnostic[] = [];
       if (prerenders.length > 0 || edge.root !== undefined) {

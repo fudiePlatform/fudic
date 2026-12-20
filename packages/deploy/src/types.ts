@@ -14,8 +14,11 @@ export interface BuiltPage {
   readonly path: string;
   /** `false`: it kept its nonce token, and only a server that fills one serves it. */
   readonly static: boolean;
-  /** Its `Link` values: what its `103` and its response announce. */
-  readonly link: readonly string[];
+  /**
+   * Its `Link` values — what its `103` and its response announce — as the index of their list in
+   * the app's `links`, which holds each list once: most pages announce the same runtime.
+   */
+  readonly link: number;
 }
 
 /** The app as built: `.fudic/edge/deploy.json`. */
@@ -33,6 +36,8 @@ export interface BuiltApp {
   /** Where the shared runtime and the libraries' publications live on the origin: `/_fudic/`. */
   readonly runtimePrefix: string;
   readonly pages: readonly BuiltPage[];
+  /** Each list of `Link` values the pages announce, once; a page names its list by index. */
+  readonly links: readonly (readonly string[])[];
   /** What every page response carries besides its own `<meta>`: `page.headers` without the policy's `<meta>` part. */
   readonly pageHeaders: Readonly<Record<string, string>>;
   readonly assetsHeaders: readonly AssetHeaders[];
