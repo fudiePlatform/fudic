@@ -152,9 +152,22 @@ function buildMap(id: string, source: string, out: EmitOutput, map: OffsetMap): 
  * of the page's expanded text, and `origin` sends each one to the file it was copied from; what
  * the compiler wrote itself, and what came from another file, maps to nothing.
  */
-function snippetMap(code: string, mappings: EmitOutput['mappings'], map: OffsetMap): SourceMapV3 | undefined {
-  const origins = mappings.map((m) => ({ m, origin: map.origin(m.sourceOffset) }));
-  const file = origins.find((o) => o.origin?.literal === true)?.origin?.file;
+function snippetMap(code: string, mappings: EmitOutput['mappings'], map: OffsetMap, entry: string): SourceMapV3 | undefined {
+  // A hole of the body starts where an argument was written, and an argument is the CALLER's
+  // text; what the expansion wrote just before it — the `(` or the `@` around it, or the
+  // snippet's own `@(` — is anchored at the place the snippet reads that parameter. So a
+  // mapping that lands in the page that compiled is asked one character earlier.
+  const origins = mappings.map((m) => {
+    const own = map.origin(m.sourceOffset);
+    if (own?.file !== entry) return { m, origin: own };
+    const before = map.origin(m.sourceOffset - 1);
+    return { m, origin: before?.file === entry ? own : before };
+  });
+  const counts = new Map<string, number>();
+  for (const { origin } of origins) {
+    if (origin !== undefined && origin.file !== entry) counts.set(origin.file, (counts.get(origin.file) ?? 0) + 1);
+  }
+  const file = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
   if (file === undefined) return undefined;
   const source = readFileSync(file, 'utf8');
   const label = file.replace(/\\/gu, '/');
@@ -166,7 +179,7 @@ function snippetMap(code: string, mappings: EmitOutput['mappings'], map: OffsetM
     generatedLineMap: new LineMap(code),
   });
   for (const { m, origin } of origins) {
-    if (origin?.literal === true && origin.file === file) builder.addMapping(m.generatedOffset, origin.offset, m.name);
+    if (origin?.file === file) builder.addMapping(m.generatedOffset, origin.offset, m.name);
   }
   return builder.build();
 }
@@ -344,7 +357,7 @@ function emitOptionsFor(
     importExt: IMPORT_EXT,
     linkAssets: true,
     // Each server function of a snippet, a module named by its content (SDD-95 §3.3).
-    snippetModule: (code: string, mappings: EmitOutput['mappings']): string => snippetModule(code, snippetMap(code, mappings, graph.entryMap)),
+    snippetModule: (code: string, mappings: EmitOutput['mappings']): string => snippetModule(code, snippetMap(code, mappings, graph.entryMap, graph.entryPath)),
     // And each sheet a page writes whole, a module named by its content (SDD-95 §3.4).
     sheetModule,
     assetExists: (spec: string): boolean =>
