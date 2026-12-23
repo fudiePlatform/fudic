@@ -55,18 +55,18 @@ de `@switch`): unos 116 ms son solo de parseo.
 **Sin medir.** `/` en frío (`devStart` la prepara al arrancar) y el typecheck de dev, que va en otro
 proceso.
 
-**Cómo repetirlo.** Los scripts quedaron en el scratchpad de la sesión que midió (temporal: se
-pierden al limpiarlo):
+**Cómo repetirlo.** Los scripts están en [`scripts/`](./scripts/), al lado de este documento.
+Escriben sus perfiles (`.cpuprofile`) y la lista de módulos de cada visita (`.loads.txt`) donde
+diga el prefijo de salida: que sea una carpeta fuera del repositorio.
 
 - `first-page.mjs`: arranca Vite en el proceso, espera `SETTLE` ms y perfila la primera y la segunda
   visita de cada página. En Git Bash, con `MSYS_NO_PATHCONV=1`:
-  `SETTLE=60000 MSYS_NO_PATHCONV=1 node first-page.mjs <ruta>/web/apps/site fs /docs/cli/dev /docs/cli/fmt`
-- `tree.mjs`: árbol de llamadas bajo una función.
-- `buckets.mjs`: tiempo propio por paquete.
-- `analyze.mjs`: tiempo propio e inclusivo por función.
-
-Estaban en `C:\Users\Home\AppData\Local\Temp\claude\s\653019915514\scratchpad\`, con los perfiles
-(`fs-0.cpuprofile`) y los módulos de cada visita (`fs-0.loads.txt`).
+  `SETTLE=60000 MSYS_NO_PATHCONV=1 node first-page.mjs <ruta>/web/apps/site <salida>/fs /docs/cli/dev /docs/cli/fmt`
+  (Vite en el puerto 5199, que no choca con los de los e2e ni con un `fudic preview`).
+- `tree.mjs`: árbol de llamadas bajo una función: `node tree.mjs <perfil> <regex de función> [ms mínimos] [profundidad]`.
+- `buckets.mjs`: tiempo propio por dueño (compilador, plugin de Vite, otros paquetes, Vite, GC…):
+  `node buckets.mjs <perfil>…`.
+- `analyze.mjs`: tiempo propio e inclusivo por función y por fichero: `node analyze.mjs <perfil>`.
 
 ## 2. La CPU del Worker en Cloudflare (2026-12-23)
 
