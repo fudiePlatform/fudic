@@ -159,9 +159,12 @@ describe('fudic new → vite build (§6.1)', () => {
 
   it('hints the font with as=font, its type and crossorigin, and never the favicon (SDD-89 criterion 3)', () => {
     const manifest = JSON.parse(String(output.find((file) => file.fileName === 'fudic-routes.json')!.source)) as {
-      routes: { pattern: string; hints?: string[] }[];
+      hints?: string[][];
+      routes: { pattern: string; hints?: number }[];
     };
-    const hints = manifest.routes.find((r) => r.pattern === '/')!.hints ?? [];
+    // Each list once, at the top; a route names its list by index.
+    const at = manifest.routes.find((r) => r.pattern === '/')!.hints;
+    const hints = at === undefined ? [] : manifest.hints![at]!;
     expect(hints.some((h) => /^<\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2>; rel=preload; as=font; type="font\/woff2"; crossorigin$/u.test(h))).toBe(true);
     expect(hints.join('\n')).not.toContain('favicon');
     // The sheet is in the page: no hint of one.

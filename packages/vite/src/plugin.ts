@@ -108,7 +108,8 @@ import { compression } from './compress.js';
 import { runtimePieces } from './runtime-pieces.js';
 import {
   coordinatorFor,
-  GRAPH_TOKEN_RE,
+  type Graphs,
+  fillGraphs,
   type ChunkResolution,
   type Coordinator,
   type CoordinatorParams,
@@ -2731,7 +2732,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //     And nothing the head already preloads: what the runtime asks for at idle, and the
       //     files of what the page raises at load (the token's second list).
       const idleAll = idlePieces('');
-      const graphLiteral = (list: string): string => {
+      const graphOf = (list: string): Graphs => {
         const [warmList = '', loadList = ''] = list.split('|');
         const tags = warmList.split(',').filter((tag) => tag !== '');
         const preloaded = new Set([
@@ -2747,20 +2748,13 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           // Keyed as the channel is asked: the tag, without the directory of its language.
           return files.length === 0 ? [] : [[tag.slice(tag.lastIndexOf('/') + 1), files] as const];
         });
-        return JSON.stringify(
-          JSON.stringify(Object.fromEntries([...(pieces.length === 0 ? [] : [['*', pieces] as const]), ...entries])),
-        );
+        return Object.fromEntries([...(pieces.length === 0 ? [] : [['*', pieces] as const]), ...entries]);
       };
-      // Inside a coordinator, and inside a head that inlines one, where the source is itself a
-      // string literal and the placeholder's quotes arrive escaped.
-      const fillGraph = (code: string): string =>
-        code
-          .replace(/\\(["'])__fudic_graph__:([^"'`\\]*)\\\1/gu, (_m, _q: string, tags: string) =>
-            JSON.stringify(graphLiteral(tags)).slice(1, -1),
-          )
-          .replace(GRAPH_TOKEN_RE, (_m, _q: string, tags: string) => graphLiteral(tags));
+      // In a coordinator, a literal of its code; in the head a link or an edge chunk renders, the
+      // text of a string literal that inlines one.
+      const fillGraph = (code: string): string => fillGraphs(code, graphOf, true);
       for (const item of Object.values(bundle)) {
-        if (item.type === 'chunk' && isCoordinatorChunk(item.facadeModuleId)) item.code = fillGraph(item.code);
+        if (item.type === 'chunk' && isCoordinatorChunk(item.facadeModuleId)) item.code = fillGraphs(item.code, graphOf, false);
       }
 
       for (const chunk of link.chunks) {

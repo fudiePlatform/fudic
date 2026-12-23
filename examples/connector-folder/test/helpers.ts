@@ -36,6 +36,7 @@ export function builtApp(root: string, over: Partial<BuiltApp> = {}, options: Re
     server: join(root, '.fudic', 'edge', 'server.mjs'),
     runtimePrefix: '/_fudic/',
     pages: [],
+    links: [],
     pageHeaders: {},
     assetsHeaders: [],
     ownFiles: { manifest: '/fudic-routes.json' },

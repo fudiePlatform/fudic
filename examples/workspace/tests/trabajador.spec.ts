@@ -99,7 +99,10 @@ test('a page the worker paints is the page the server paints, and both give thei
 
   const worker = await navigate(page, PAGE);
   expect(worker.fromWorker).toBe(true);
-  expect(worker.html).toBe(server.html);
+  // Byte for byte, but for the nonce: every response, from either road, carries a fresh one.
+  const unnonced = (html: string): string => html.replace(/ nonce="[^"]*"/gu, ' nonce=""');
+  expect(server.html).toContain(' nonce="');
+  expect(unnonced(worker.html)).toBe(unnonced(server.html));
 
   for (const [road, t] of [['server', server], ['worker', worker]] as const) {
     expect(Number.isFinite(t.bodyMs), road).toBe(true);

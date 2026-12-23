@@ -37,6 +37,8 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0291({ span: S, by: 'analysis' }), 'an event handler must be a reference, a call, a lambda or a function'],
   [c.FUD0295({ span: S, name: 'cart-ad', closest: 'cart-add' }), 'did you mean "cart-add"?'],
   [c.FUD0295({ span: S, name: 'checkout' }), 'bus:checkout never fires'],
+  [c.FUD0620({ pattern: '/boom', reason: 'boom' }), '/boom failed to prerender: boom'],
+  [c.FUD0620({ pattern: '/boom', reason: 'boom', at: 'src/server/boom.ts:4:9' }), '(at src/server/boom.ts:4:9)'],
   [c.FUD0360({ file: F, problem: 'malformed', name: 'id' }), `Malformed route param segment "[id]" in ${F}`],
   [c.FUD0360({ file: F, problem: 'duplicate', name: 'id' }), `Duplicate route param ":id" in ${F}`],
   [c.FUD0390({ file: F, problem: 'not-json', reason: 'eof' }), `${F} is not valid JSON: eof`],
