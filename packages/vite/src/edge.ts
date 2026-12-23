@@ -81,6 +81,11 @@ export interface EdgeExtras {
    * for the requests of its criteria.
    */
   readonly bench?: boolean;
+  /**
+   * The folder the output is written to. Each map names its sources relative to it, so a map
+   * read from any other depth sends a stack frame to a file that does not exist.
+   */
+  readonly outDir?: string;
 }
 
 const BUILTINS = new Set(builtinModules);
@@ -254,6 +259,7 @@ export async function runEdgePass(
     ...(alias === undefined ? {} : { resolve: { alias: alias as never } }),
     build: {
       write: false,
+      ...(extras.outDir === undefined ? {} : { outDir: extras.outDir }),
       emptyOutDir: false,
       // The host's, as every nested build (BUG-06 §5): this output is what every connector
       // deploys to the edge, where each byte is uploaded, counted against a limit and parsed

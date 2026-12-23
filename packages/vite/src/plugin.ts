@@ -2364,6 +2364,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           ...(contracts ? { root: SERVER_ROOT_ID } : {}),
           ...(benchBuild ? { bench: true } : {}),
           ...(platform !== null ? { external: platform.external } : {}),
+          outDir: edgeDir,
         };
       };
       const [link, edge] = await Promise.all([
@@ -3044,9 +3045,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       if (prerenders.length > 0 || edge.root !== undefined) {
         // Inside the project, as the preview runs `.fudic/edge` (finding 52): from a folder of the
         // system's, what `src/server` resolves at run time — a `require.resolve` of a package — found
-        // nothing, or found it only when `npx` happened to lend its own paths.
-        mkdirSync(join(root, '.fudic'), { recursive: true });
-        const dir = mkdtempSync(join(root, '.fudic', 'prerender-'));
+        // nothing, or found it only when `npx` happened to lend its own paths. Next to `edgeDir`,
+        // at its depth: the edge maps name their sources relative to it, and from any other
+        // folder an error thrown in `src/server` would point at a file that does not exist.
+        mkdirSync(dirname(edgeDir), { recursive: true });
+        const dir = mkdtempSync(join(dirname(edgeDir), 'prerender-'));
         try {
           materializeBundle(bundle as unknown as Record<string, BundleItem>, dir);
           // The wrapper it runs is the EDGE one, which is no longer in the bundle: it is
