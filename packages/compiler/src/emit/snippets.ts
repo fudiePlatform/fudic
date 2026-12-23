@@ -33,7 +33,7 @@ export const paramMarker = (index: number): string => String.fromCharCode(0x1401
 const unpadded = (body: string): string => unpad(body).text;
 
 /** `unpadded`, and where each offset of the text went: what keeps a source map true. */
-function unpad(text: string): { readonly text: string; readonly at: (offset: number) => number } {
+export function unpad(text: string): { readonly text: string; readonly at: (offset: number) => number } {
   /** Where each run of padding was taken out, and how much had been taken out up to its end. */
   const cuts: { readonly end: number; readonly removed: number }[] = [];
   let removed = 0;

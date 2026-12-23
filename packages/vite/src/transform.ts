@@ -152,7 +152,7 @@ function buildMap(id: string, source: string, out: EmitOutput, map: OffsetMap): 
  * of the page's expanded text, and `origin` sends each one to the file it was copied from; what
  * the compiler wrote itself, and what came from another file, maps to nothing.
  */
-function snippetMap(code: string, mappings: EmitOutput['mappings'], map: OffsetMap, entry: string): SourceMapV3 | undefined {
+export function snippetMap(code: string, mappings: EmitOutput['mappings'], map: Pick<OffsetMap, 'origin'>, entry: string): SourceMapV3 | undefined {
   // A hole of the body starts where an argument was written, and an argument is the CALLER's
   // text; what the expansion wrote just before it — the `(` or the `@` around it, or the
   // snippet's own `@(` — is anchored at the place the snippet reads that parameter. So a

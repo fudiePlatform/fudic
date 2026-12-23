@@ -101,7 +101,7 @@ export function blockContext(
   hookup: HookupContext,
   imported: readonly string[],
   templates: Templates,
-  regions: readonly SnippetRegion[] = [],
+  regions: readonly SnippetRegion[],
 ): BlockContext {
   let blocks = 0;
   let constructs = 0;

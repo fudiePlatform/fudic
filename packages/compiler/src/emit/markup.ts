@@ -65,9 +65,6 @@ import { paramMarker, receivedNames, type SnippetTable } from './snippets.js';
 export const renderName = (tag: string): string =>
   'render' + tag.split('-').map((s) => (s ? s[0]!.toUpperCase() + s.slice(1) : '')).join('');
 
-/** Wrap a CSS/text body in a template literal, escaping backticks, backslashes and `${`. */
-export const tpl = (s: string): string => '`' + s.replace(/[`\\$]/gu, '\\$&') + '`';
-
 export { isAssetAttr } from './attrs.js';
 
 // A control construct is stored as its base RazorConstruct; recover the concrete node.
@@ -254,10 +251,10 @@ export interface MarkupOptions {
   readonly formAssociated: ReadonlySet<string>;
   /**
    * The id each control-component's shadow root forwards references to — its FIELD (decision
-   * 132) — written as `shadowrootreferencetarget` on the template. Empty by default: a tag with
+   * 132) — written as `shadowrootreferencetarget` on the template. A tag with
    * no entry opens its shadow root with no bridge.
    */
-  readonly bridges?: ReadonlyMap<string, string>;
+  readonly bridges: ReadonlyMap<string, string>;
   /**
    * The options each component's author wrote on its root template (SDD-57 §6.9), written back
    * on the template it opens. Required, as the sets above are: a fact about the whole graph
@@ -296,9 +293,9 @@ export interface MarkupOptions {
   readonly parts?: string;
   /**
    * Where each `@render` of the file landed (SDD-95 §4.7), and the table its functions go to.
-   * Without both, every call stays written in place, as the expansion left it.
+   * A region that cannot be a function stays written in place, as the expansion left it.
    */
-  readonly snippets?: { readonly regions: readonly SnippetRegion[]; readonly table: SnippetTable };
+  readonly snippets: { readonly regions: readonly SnippetRegion[]; readonly table: SnippetTable };
 }
 
 /** What a snippet's markup cannot hold to be a function: what only means something in place. */
@@ -344,9 +341,7 @@ export class MarkupEmitter {
   /** Where the walk writes: the module's body, or a snippet's function. */
   #w: PieceWriter;
   readonly #regions: ReadonlyMap<number, readonly SnippetRegion[]>;
-  readonly #snippets: SnippetTable | undefined;
-  /** The regions being written as functions now: none of them is a call inside itself. */
-  readonly #active = new Set<SnippetRegion>();
+  readonly #snippets: SnippetTable;
   readonly #isComponent: (tag: string) => boolean;
   readonly #linker: AssetLinker;
   readonly #slots: string | undefined;
@@ -398,19 +393,19 @@ export class MarkupEmitter {
     this.#ioc = options.ioc ?? '$ioc';
     this.#controls = options.controls ?? EMPTY_CONTROLS;
     this.#formAssociated = options.formAssociated;
-    this.#bridges = options.bridges ?? new Map();
+    this.#bridges = options.bridges;
     this.#shadowOptions = options.shadowOptions;
     this.#styled = options.styled;
     this.#projectAdopt = options.projectAdopt;
     this.#sheets = options.sheets;
     const regions = new Map<number, SnippetRegion[]>();
-    for (const region of options.snippets?.regions ?? []) {
+    for (const region of options.snippets.regions) {
       const list = regions.get(region.span.start) ?? [];
       list.push(region);
       regions.set(region.span.start, list);
     }
     this.#regions = regions;
-    this.#snippets = options.snippets?.table;
+    this.#snippets = options.snippets.table;
   }
 
   /**
@@ -488,9 +483,7 @@ export class MarkupEmitter {
    */
   #call(items: readonly EmitItem[], i: number, marks: ReadonlySet<number>, follows: boolean): number | undefined {
     const table = this.#snippets;
-    if (table === undefined) return undefined;
     for (const region of this.#regions.get(startOf(items[i]!)) ?? []) {
-      if (this.#active.has(region)) continue;
       let last: number | undefined;
       for (let j = i; j < items.length && endOf(items[j]!) <= region.span.end; j++) {
         if (endOf(items[j]!) === region.span.end) last = j;
@@ -542,13 +535,11 @@ export class MarkupEmitter {
     this.#source = view;
     this.#w = body;
     this.#id = 0;
-    this.#active.add(region);
     for (let k = i; k <= last; k++) {
       if (k > i && marks.has(k)) body.html('<!---->');
       this.#item(items, k, follows);
     }
     body.flush();
-    this.#active.delete(region);
     this.#source = outer.source;
     this.#w = outer.w;
     this.#id = outer.id;

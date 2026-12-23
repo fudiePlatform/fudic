@@ -455,7 +455,7 @@ export interface MarkupOptions {
    * Where each `@render` of the file landed (SDD-95 §4.7): the markup of a call is one piece of
    * the template, the same for every call of its snippet, so the module writes it once.
    */
-  readonly regions?: readonly SnippetRegion[];
+  readonly regions: readonly SnippetRegion[];
   readonly bodies: ClientBodies;
   readonly scope: ClientScope;
   readonly linker: AssetLinker;
@@ -561,7 +561,7 @@ export class ClientMarkupEmitter {
 
   constructor(options: MarkupOptions) {
     this.#source = options.source;
-    for (const region of options.regions ?? []) {
+    for (const region of options.regions) {
       const list = this.#regions.get(region.span.start) ?? [];
       list.push(region);
       this.#regions.set(region.span.start, list);

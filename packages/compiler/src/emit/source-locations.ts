@@ -13,7 +13,6 @@
 
 import type { OffsetMap } from '../expand/offsets.js';
 import type { ElementNode } from '../html/index.js';
-import type { CodeWriter } from './writer.js';
 
 /** The attribute; `data-fud-*` is reserved, so an author can never write it. */
 export const SOURCE_ATTRIBUTE = 'data-fud-src';
@@ -46,10 +45,4 @@ export function stampOption(
   map?: OffsetMap,
 ): { readonly stamp?: SourceStamp } {
   return options.sourceLocations === undefined ? {} : { stamp: sourceStamp(path, map, options.sourceLocations) };
-}
-
-/** The line that stamps `v`, when there is a stamp. */
-export function writeStamp(w: CodeWriter, stamp: SourceStamp | undefined, el: ElementNode, v: string): void {
-  if (stamp === undefined) return;
-  w.line(`$dom.setAttr(${v}, '${SOURCE_ATTRIBUTE}', ${JSON.stringify(stamp(el))});`);
 }

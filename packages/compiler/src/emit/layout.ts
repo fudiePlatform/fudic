@@ -224,14 +224,15 @@ function buildLayoutModule(
   const needs = [...headNeeds, ...(devJoined?.needs ?? []), ...bodyScriptNeeds(doc.body.children)];
 
   const w = new CodeWriter();
-  w.line(`import { ${[...(statics.empty ? [] : ['statics']), 'startTag', 'escapeText', 'escapeAttr'].join(', ')} } from '@fudic/ssr';`);
+  // Its pieces — a layout has at least its `</body></html>` — its start tags and its escaping.
+  w.line("import { statics, startTag, escapeText, escapeAttr } from '@fudic/ssr';");
   writeImports(w, em.used, specifierResolver(graph, options.componentSpecifier, ext), linker);
   for (const line of snippets.imports()) w.line(line);
   // The pieces of `@fudic/i18n` the compiler imports for a language's version: a dynamic link
   // or a plural of the layout's own markup calls them.
   for (const statement of code.i18n) w.line(statement);
   w.line('');
-  if (!statics.empty) w.line(statics.declaration());
+  w.line(statics.declaration());
   snippets.declare(w);
 
   // The first parameter is the request's writer, which the route's slots write into too. The

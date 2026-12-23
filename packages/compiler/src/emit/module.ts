@@ -481,9 +481,9 @@ function buildComponentModule(
   // which travels below with the rest of the zone — no longer covers what this module calls.
   const helpers = diHelpers(di, (call) => call.zone !== 'client');
   if (helpers.length > 0) w.line(`import { ${helpers.join(', ')} } from '@fudic/di';`);
-  // What the server writes with: its static pieces, and the start tags filled while painting.
-  const writer = [...(statics.empty ? [] : ['statics']), ...(em.startTags ? ['startTag'] : [])];
-  if (writer.length > 0) w.line(`import { ${writer.join(', ')} } from '@fudic/ssr';`);
+  // What the server writes with: its static pieces — a component has at least its
+  // `</template>` — and the start tags filled while painting.
+  w.line(`import { ${['statics', ...(em.startTags ? ['startTag'] : [])].join(', ')} } from '@fudic/ssr';`);
   // What the `.fudapi` it links give the view, from their server variant (SDD-60 §3.14).
   const linked = apiImports(graph);
   for (const line of linked) w.line(line);
@@ -498,19 +498,10 @@ function buildComponentModule(
   const neutralImports = neutral.flatMap((s) => (s.hoisted ? [s.text] : []));
   for (const line of neutralImports) w.line(line);
   for (const line of linker.imports()) w.line(line);
-  const preamble =
-    writer.length > 0 ||
-    helpers.length > 0 ||
-    linked.length > 0 ||
-    em.summaries ||
-    em.used.size > 0 ||
-    snippets.imports().length > 0 ||
-    neutralImports.length > 0 ||
-    linker.imports().length > 0;
-  if (preamble) w.line('');
+  w.line('');
   w.line(`export const tag = ${JSON.stringify(comp.tag)};`);
   w.line(`export const css = ${css};`);
-  if (!statics.empty) w.line(statics.declaration());
+  w.line(statics.declaration());
   snippets.declare(w);
   w.line('');
   // The fourth parameter is the container this component resolves from, and every component

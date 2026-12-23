@@ -68,11 +68,6 @@ export class PieceWriter extends CodeWriter {
     this.flush();
     return super.mappedLine(...parts);
   }
-  override appendWriter(other: CodeWriter): this {
-    this.flush();
-    if (other instanceof PieceWriter) other.flush();
-    return super.appendWriter(other);
-  }
   override indent(): this {
     this.flush();
     return super.indent();

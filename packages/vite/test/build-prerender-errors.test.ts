@@ -97,6 +97,20 @@ paths.handle(() => ['1', { wrong: 'x' } as unknown as string]);
 `;
       await expect(buildRoutes({ 'routes/boom.fud': page })).rejects.toThrow(/FUD0620/u);
     }, 120000);
+
+    it('with nothing that names a line — a load that throws a string — it says no place', async () => {
+      const server = "import { load, paths } from 'fudic:routes/odd/[id]';\n\nload.handle(() => { throw 'odd-throw'; });\npaths.handle(() => ['1']);\n";
+      const failure = await buildRoutes({
+        'routes/odd/[id].fud': '<link rel="layout" href="../../layouts/_layout.fud">\n<link rel="server" href="./[id].fudapi">\n<h1>@data.n</h1>\n',
+        'routes/odd/[id].fudapi': 'load\n  n  str\n\npaths\n',
+        'server/odd.ts': server,
+      }).then(
+        () => '',
+        (error: unknown) => (error instanceof Error ? error.message : String(error)),
+      );
+      expect(failure).toMatch(/FUD0620/u);
+      expect(failure).not.toContain('(at ');
+    }, 120000);
   });
 
   describe('a load that throws, with the edge minified (SDD-95)', () => {
