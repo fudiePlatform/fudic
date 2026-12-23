@@ -114,8 +114,6 @@ X-Custom: anything
   X-Content-Type-Options: nosniff
   Cross-Origin-Resource-Policy: same-origin
 
-/assets/**
-/_fudic/**
 /fudic-main-*.js
 /fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable

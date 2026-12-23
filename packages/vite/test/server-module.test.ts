@@ -145,6 +145,10 @@ describe('server.mjs', () => {
     expect(text).not.toContain('handler');
     expect(bare.createApp(none).functions).toBeUndefined();
     expect(bare.createApp(none).ready).toBeUndefined();
+    // A functions.mjs without `ready`, written before it existed, still loads: no ready, same handler.
+    const { mod: older } = await load({ functions: 'functions.mjs' }, { 'functions.mjs': 'export const handler = (o) => o;\n' });
+    expect(older.createApp(none).ready).toBeUndefined();
+    expect(older.createApp(none).functions).toBeTypeOf('function');
   });
 });
 
