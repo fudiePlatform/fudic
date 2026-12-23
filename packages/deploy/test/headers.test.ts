@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { globMatches } from '@fudic/transport';
-import { headerPlan, headersAt, type HeaderPlan } from '../src/index.js';
+import { headerPlan, headersAt, type HeaderPlan, type LaidFile } from '../src/index.js';
 import { app, unit } from './helpers.js';
 
 /** What a host following the plan sends for `path`: per header, the first rule that matches and names it. */
@@ -40,6 +40,51 @@ const SITE = app({
   ],
   swHeaders: { 'Content-Security-Policy': "default-src 'self'" },
   ownFiles: { manifest: '/fudic-routes.json', worker: '/fudic-sw.js' },
+});
+
+describe('headerPlan with the files it serves: what only a page carries is off on every other file', () => {
+  const OTHER = app({ id: 'other', base: '/other/', pages: [{ path: '/', static: true, link: [LINK_B] }] });
+  const laid = (path: string, kind: LaidFile['kind'], of = SITE): LaidFile => ({ from: `dist${path}`, path, kind, app: of });
+  const files = [
+    laid('/index.html', 'page'),
+    laid('/live.html', 'dynamic-page'),
+    // Beside the pages: each file by itself.
+    laid('/logo.svg', 'other'),
+    laid('/fudic-boot-1.js', 'other'),
+    laid('/fudic-routes.json', 'own'),
+    laid('/fudic-sw.js', 'own'),
+    // In folders without a page: the shallowest one, once.
+    laid('/sw/c/a.js', 'other'),
+    laid('/sw/c/b.js', 'other'),
+    // In a folder of the same name as a page, `/docs`, but with no page in it: the folder.
+    laid('/docs/notes.txt', 'other'),
+    // Covered already by a rule of assets.headers no page matches.
+    laid('/assets/app-1.js', 'immutable'),
+    // Another app's, and outside this base: not this app's.
+    laid('/other/logo.svg', 'other', OTHER),
+  ];
+  const plan = headerPlan(unit([SITE]), files);
+
+  it('no file announces a page’s Link nor carries what only pages do; the pages keep theirs', () => {
+    for (const path of ['/logo.svg', '/fudic-boot-1.js', '/fudic-routes.json', '/fudic-sw.js', '/sw/c/a.js', '/docs/notes.txt']) {
+      expect(headersFor(plan, path)).not.toHaveProperty('Link');
+    }
+    expect(headersFor(plan, '/logo.svg')).toEqual({ 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    // The worker keeps the policy of sw.headers.
+    expect(headersFor(plan, '/fudic-sw.js')['Content-Security-Policy']).toBe("default-src 'self'");
+    expect(headersFor(plan, '/docs')).toMatchObject({ Link: LINK_A, 'Content-Security-Policy': "frame-ancestors 'none'" });
+  });
+
+  it('as few rules as that takes: a folder without pages once, a file beside a page by itself, none where a rule covers it', () => {
+    const patterns = plan.rules.map((r) => r.pattern);
+    expect(patterns).toContain('/sw/**');
+    expect(patterns.filter((p) => p.startsWith('/sw/'))).toEqual(['/sw/**']);
+    expect(patterns).toEqual(expect.arrayContaining(['/logo.svg', '/fudic-boot-1.js', '/docs/**']));
+    expect(patterns).not.toContain('/assets/app-1.js');
+    expect(patterns).not.toContain('/index.html');
+    expect(patterns).not.toContain('/live.html');
+    expect(patterns.some((p) => p.startsWith('/other'))).toBe(false);
+  });
 });
 
 describe('headerPlan: one app', () => {

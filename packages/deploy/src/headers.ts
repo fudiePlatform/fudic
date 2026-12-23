@@ -15,7 +15,7 @@
 
 import { FUD1620, type FudDiagnostic } from '@fudic/diagnostics';
 import { globMatches, orderAssetRules } from '@fudic/transport';
-import type { BuiltApp, DeployUnit, HeaderPlan, HeaderRule } from './types.js';
+import type { BuiltApp, DeployUnit, HeaderPlan, HeaderRule, LaidFile } from './types.js';
 
 /** `/admin/` + `/assets/**` → `/admin/assets/**`. */
 const underBase = (base: string, pattern: string): string => `${base}${pattern.replace(/^\//u, '')}`;
@@ -94,8 +94,27 @@ function clashes(app: BuiltApp): readonly FudDiagnostic[] {
   return out;
 }
 
+/**
+ * Where `app`'s files that are not pages are, by path without `base`, as few patterns: the
+ * shallowest folder of a file that holds no page (`/sw/**`), or the file itself where a page is
+ * beside it (`/logo.svg`).
+ */
+function fileOnlyPatterns(app: BuiltApp, files: readonly LaidFile[]): readonly string[] {
+  const patterns = new Set<string>();
+  // A rule of `assets.headers` no page matches already covers only files.
+  const filesOnly = app.assetsHeaders.filter((rule) => !app.pages.some((page) => globMatches(rule.pattern, page.path)));
+  for (const file of files) {
+    if (file.app !== app || file.kind === 'page' || file.kind === 'dynamic-page' || !file.path.startsWith(app.base)) continue;
+    const path = `/${file.path.slice(app.base.length)}`;
+    if (filesOnly.some((rule) => globMatches(rule.pattern, path))) continue;
+    const folder = foldersOf([path]).find((dir) => !app.pages.some((page) => page.path.startsWith(dir)));
+    patterns.add(folder === undefined ? path : `${folder}**`);
+  }
+  return [...patterns];
+}
+
 /** The rules of one app, before they meet the others. */
-function appRules(app: BuiltApp): HeaderRule[] {
+function appRules(app: BuiltApp, files: readonly LaidFile[]): HeaderRule[] {
   const rules = new Map<string, Record<string, string>>();
   const add = (pattern: string, headers: Readonly<Record<string, string>>): void => {
     const own = rules.get(pattern) ?? {};
@@ -118,6 +137,9 @@ function appRules(app: BuiltApp): HeaderRule[] {
     add(underBase(app.base, rule.pattern), rule.headers);
     if (!app.pages.some((page) => globMatches(rule.pattern, page.path))) add(underBase(app.base, rule.pattern), off);
   }
+  // The same for each file the unit serves that is not a page: a `Link` there would have the
+  // browser fetch what a page announces (a favicon preloading a page's stylesheet).
+  for (const pattern of fileOnlyPatterns(app, files)) add(underBase(app.base, pattern), off);
   add(`${app.base}**`, pageOnly);
   return [...rules].map(([pattern, headers]) => ({ pattern, headers }));
 }
@@ -142,9 +164,12 @@ export function headersAt(plan: HeaderPlan, path: string): Readonly<Record<strin
   return out;
 }
 
-/** The header plan of `unit`, rules most specific first. */
-export function headerPlan(unit: DeployUnit): HeaderPlan {
-  const perApp = unit.apps.map((app) => ({ app, rules: appRules(app) }));
+/**
+ * The header plan of `unit`, rules most specific first. `files` is what it serves, as
+ * `assetLayout` lays it out: what only a page carries is off on each file that is not one.
+ */
+export function headerPlan(unit: DeployUnit, files: readonly LaidFile[] = []): HeaderPlan {
+  const perApp = unit.apps.map((app) => ({ app, rules: appRules(app, files) }));
   const rules: HeaderRule[] = [];
   for (const { app, rules: own } of perApp) {
     // What an enclosing app writes and this one does not: off under this one's base.
