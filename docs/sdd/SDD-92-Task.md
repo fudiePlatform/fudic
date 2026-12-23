@@ -144,7 +144,7 @@
   que la primera visita cargó; con worker, lo que él guarda sin caché HTTP (`FUD1551` al revés); la
   web solo en fudic.dev, y `fudic deploy` da la URL de un dominio propio. **Abierto:** el criterio 42
   pide menos de 10 ms también en la primera petición de un isolate nuevo, y esa da 8–18 ms; lo
-  decide Pedro. Y el `close` de la rama, sin lanzar aún.
+  decide Pedro. El `close` completo de la rama, en verde (run 51401415442), sin bajar ningún suelo.
 
 ## Fase 7 — Documentación y cierre
 
