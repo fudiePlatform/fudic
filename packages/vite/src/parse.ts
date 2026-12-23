@@ -4,13 +4,7 @@
  * Never Vite — the parser lives in `@fudic/compiler`.
  */
 
-import {
-  atConstructs as constructs,
-  parseDocument,
-  structureDocument,
-  type Diagnostic,
-  type StructuredDocument,
-} from '@fudic/compiler';
+import { parseStructured, type Diagnostic, type StructuredDocument } from '@fudic/compiler';
 
 /** Parse a `.fud` source to its structured document. */
 export function parseFud(source: string): StructuredDocument {
@@ -20,12 +14,14 @@ export function parseFud(source: string): StructuredDocument {
 /**
  * The same parse, with what it had to say. The parser never throws, it reports; a caller that
  * keeps only the tree drops those reports on the floor (SDD-35 §1.1).
+ *
+ * The compiler's own, remembered by text: the one the graph reads a file with, so discovering a
+ * route parses it for the render too (finding 172).
  */
 export function parseFudReporting(source: string): {
   readonly document: StructuredDocument;
   readonly diagnostics: readonly Diagnostic[];
 } {
-  const html = parseDocument(source, { atConstructs: constructs });
-  const structured = structureDocument(source, html.value);
-  return { document: structured.value, diagnostics: [...html.diagnostics, ...structured.diagnostics] };
+  const parsed = parseStructured(source);
+  return { document: parsed.value, diagnostics: parsed.diagnostics };
 }

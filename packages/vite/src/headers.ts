@@ -5,7 +5,7 @@
  * (`FUD1551`–`FUD1553`).
  */
 
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import {
   checkNeeds,
@@ -110,11 +110,16 @@ export function cspNeedsJson(needs: EmittedNeeds): string {
   )}\n`;
 }
 
-/** Write `.fudic/csp-needs.json` under `root`, for the editor. */
+/**
+ * Write `.fudic/csp-needs.json` under `root`, for the editor. Only when it says something new:
+ * dev writes it on every render, and each write woke every watcher of the project for nothing.
+ */
 export function writeCspNeeds(root: string, needs: EmittedNeeds): void {
   const path = join(root, CSP_NEEDS_FILE);
+  const text = cspNeedsJson(needs);
+  if (existsSync(path) && readFileSync(path, 'utf8') === text) return;
   mkdirSync(join(path, '..'), { recursive: true });
-  writeFileSync(path, cspNeedsJson(needs));
+  writeFileSync(path, text);
 }
 
 /** Each need once, in the order first met. */

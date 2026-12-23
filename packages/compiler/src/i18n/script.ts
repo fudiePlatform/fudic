@@ -17,14 +17,19 @@ import { collectScriptMessages } from './messages.js';
 /**
  * `io` with every `.fud` it reads compiled for `i18n.locale` — the entry, its components, its
  * layout and the snippets they pull in — and `origin` answering the way back to each. Each file
- * is rewritten once per `io`.
+ * is read and rewritten once per `io`.
+ *
+ * `changing`: the host's files change while this io lives — dev keeps one per locale (finding
+ * 172) —, so each file is read through the host every time, and rewritten again when its text
+ * changed. The host is the one that knows how to read cheaply.
  */
-export function localizedIo<T extends ResolveIo>(io: T, i18n: LocaleCompile): T {
+export function localizedIo<T extends ResolveIo>(io: T, i18n: LocaleCompile, options: { readonly changing?: boolean } = {}): T {
   const cache = new Map<string, { readonly source: string; readonly localized: LocalizedSource }>();
   const get = (path: string): { readonly source: string; readonly localized: LocalizedSource } => {
     let entry = cache.get(path);
-    if (entry === undefined) {
-      const source = io.read(path);
+    if (entry !== undefined && options.changing !== true) return entry;
+    const source = io.read(path);
+    if (entry?.source !== source) {
       entry = { source, localized: localizeSource(source, path, i18n) };
       cache.set(path, entry);
     }

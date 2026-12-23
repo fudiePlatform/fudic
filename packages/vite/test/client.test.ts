@@ -13,7 +13,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { CLIENT_QUERY, clientChunkName, clientId, discoverComponents } from '../src/client.js';
+import { CLIENT_QUERY, clientChunkName, clientId, discoverComponents, discoverReactiveRoutes, routeNameLookup } from '../src/client.js';
+import type { ResolveIo } from '@fudic/compiler';
 import { transformFud, transformFudClient } from '../src/transform.js';
 import { discoverRoutes } from '../src/discover.js';
 import { resolveOptions } from '../src/options.js';
@@ -94,6 +95,22 @@ const builds = discoverRoutes(
   root,
   resolveOptions({ routesDir: 'routes', defaults: { '/hidden': { mode: 'exclude' } } }).options,
 ).routes;
+
+describe('routeNameLookup: the name of the route asked about, and only its graph walked (finding 172)', () => {
+  it('reads nothing to be built, only the graph of the route it is asked about, and agrees with discoverReactiveRoutes', () => {
+    const read: string[] = [];
+    const counting: ResolveIo = { ...io, read: (path) => (read.push(path), io.read(path)) };
+    const lookup = routeNameLookup(builds, counting);
+    expect(read).toEqual([]);
+    const viva = builds.find((rb) => rb.route.pattern === '/viva')!;
+    expect(lookup(viva.absPath)).toBe(discoverReactiveRoutes(builds, io).find((r) => r.pattern === '/viva')!.name);
+    expect(read.some((path) => path.endsWith('index.fud') || path.endsWith('about.fud'))).toBe(false);
+    // Not reactive, excluded, or no route at all: no name.
+    expect(lookup(join(root, 'routes', 'index.fud'))).toBeUndefined();
+    expect(lookup(join(root, 'routes', 'hidden.fud'))).toBeUndefined();
+    expect(lookup(join(root, 'components', 'app-card.fud'))).toBeUndefined();
+  });
+});
 
 describe('discoverComponents', () => {
   const found = discoverComponents(builds, io);

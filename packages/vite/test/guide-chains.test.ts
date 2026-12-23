@@ -69,6 +69,27 @@ describe('ProjectStyleChains and the guide', () => {
     expect(chains.iconFor(ROUTE)).toBe('../../node_modules/@acme/guide/logo.svg');
   });
 
+  it('every page of a folder shares its guide, and each file is read once (finding 172)', () => {
+    const asked = new Map<string, number>();
+    const inner = fs(WORKSPACE);
+    const counting: GuideFs = {
+      readFile: (path) => {
+        asked.set(path, (asked.get(path) ?? 0) + 1);
+        return inner.readFile(path);
+      },
+      realPath: (path) => inner.realPath(path),
+      cssFiles: (dir) => inner.cssFiles(dir),
+    };
+    const chains = new ProjectStyleChains(APP, counting);
+    const index = chains.guidesFor(ROUTE);
+    expect(chains.guidesFor(`${APP}/src/routes/about.fud`)).toBe(index);
+    // Another folder sees the guide from there: its own specs, and not one file read again.
+    const deeper = chains.guidesFor(`${APP}/src/routes/blog/post.fud`);
+    expect(deeper).not.toBe(index);
+    expect(deeper[0]?.spec).toBe('../../../node_modules/@acme/guide/guide.css');
+    expect([...asked.values()].every((times) => times === 1)).toBe(true);
+  });
+
   it('a chain with no guide links nothing and has no icon', () => {
     const chains = new ProjectStyleChains('/p', fs({ '/p/fudic.json': json({ kind: 'app', id: 'p' }) }));
     expect(chains.guidesFor('/p/a.fud')).toEqual([]);

@@ -283,6 +283,12 @@ export function routeNameLookup(
 ): (path: string, locale?: string) => string | undefined {
   // By file AND locale (SDD-58): one `.fud` is one route per locale, each under its own name.
   const key = (path: string, locale: string | undefined): string => `${posix(path)}#${locale ?? ''}`;
-  const names = new Map(discoverReactiveRoutes(builds, io).map((r) => [key(r.path, r.locale), r.name]));
-  return (path, locale) => names.get(key(path, locale));
+  // The route of each file, and whether it is reactive asked only of the one compiled: a page
+  // that needs its own name does not have to resolve every other route's graph first (finding
+  // 172). The same answer `discoverReactiveRoutes` gives, route by route.
+  const routes = new Map(builds.filter((rb) => rb.decision.mode !== 'excluded').map((rb) => [key(rb.absPath, rb.locale), rb]));
+  return (path, locale) => {
+    const rb = routes.get(key(path, locale));
+    return rb !== undefined && isReactiveRoute(graphOf(rb.absPath, io)) ? safeName(rb.route.pattern) : undefined;
+  };
 }

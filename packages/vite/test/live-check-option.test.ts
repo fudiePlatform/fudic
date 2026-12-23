@@ -42,15 +42,17 @@ async function configure(plugin: Plugin): Promise<void> {
 }
 
 describe('liveCheck', () => {
+  // Started once dev's own start is done, not inside `configureServer` (finding 172).
   it('starts the live check by default', async () => {
     started.count = 0;
     await configure(fudic());
-    expect(started.count).toBe(1);
+    await vi.waitFor(() => expect(started.count).toBe(1));
   });
 
   it('starts none with liveCheck: false', async () => {
     started.count = 0;
     await configure(fudic({ liveCheck: false }));
+    await new Promise((resolve) => setTimeout(resolve, 500));
     expect(started.count).toBe(0);
   });
 });

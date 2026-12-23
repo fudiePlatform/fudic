@@ -186,8 +186,9 @@ describe('load — with and without sw.json', () => {
     expect(p.load(WRAPPER_PREFIX + '/home')).toContain('return renderRoute(ROUTE, ctx);');
   });
 
-  it('dev does not register the SW unless sw.json asks for it (§4.11), but does hydrate', () => {
-    const main = setup('serve', {}, swRoot()).load(MAIN_ID);
+  it('dev does not register the SW unless sw.json asks for it (§4.11), but does hydrate', async () => {
+    // Awaited: in dev the coordinator waits for the graphs resolved in the background (finding 172).
+    const main = await setup('serve', {}, swRoot()).load(MAIN_ID);
     expect(main).not.toContain('registerRenderServiceWorker');
     // Dev is a first-class mode (SDD-17 §4.7.1): the resolver is the dev server's URL and
     // the warm goes through `modulepreload`, so dev is where warm is measurable at all.
@@ -473,7 +474,13 @@ describe('configureServer — the page and the live typecheck (SDD-35 §4.5)', (
     const server = {
       ...parts,
       middlewares: { use: (fn: (req: Req, res: FakeRes, next: Next) => void) => handlers.push(fn) },
-      httpServer: { once: (_event: string, fn: () => void) => (onClose = fn) },
+      // It listens at once: dev's start — the live check among it — begins then (finding 172).
+      httpServer: {
+        once: (event: string, fn: () => void) => {
+          if (event === 'listening') setImmediate(fn);
+          else onClose = fn;
+        },
+      },
       transformRequest: async () => ({ code: '' }),
       ssrLoadModule: async () => ({
         render: () =>
@@ -559,7 +566,8 @@ describe('configureServer — the page and the live typecheck (SDD-35 §4.5)', (
 
   it('checks in a child process of the project, and closing the server disposes it (BUG-51)', async () => {
     const { close } = await htmlMiddleware();
-    expect(child.roots.map((r) => toPosix(r).toLowerCase())).toEqual([toPosix(root).toLowerCase()]);
+    // Started once dev's own start is done, not with the server (finding 172).
+    await vi.waitFor(() => expect(child.roots.map((r) => toPosix(r).toLowerCase())).toEqual([toPosix(root).toLowerCase()]));
     expect(child.disposed).toBe(0);
     close();
     expect(child.disposed).toBe(1);

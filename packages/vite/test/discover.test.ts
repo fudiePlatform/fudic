@@ -4,12 +4,12 @@
  * route is flagged (FUD0364).
  */
 
-import { describe, it, expect } from 'vitest';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { afterAll, describe, it, expect } from 'vitest';
+import { mkdtempSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { discoverRoutes } from '../src/discover.js';
+import { discoverRoutes, pathsStamp,routeFolders } from '../src/discover.js';
 import { resolveOptions } from '../src/options.js';
 
 // The compiler fixtures (home.fud + its component siblings) act as a routes dir.
@@ -73,5 +73,36 @@ describe('discoverRoutes — what parsing the routes said (SDD-35 §1.1)', () =>
 
   it('a project whose routes parse has nothing to say', () => {
     expect(discoverRoutes(root, resolveOptions({ routesDir: 'fixtures' }).options).parse).toEqual([]);
+  });
+});
+
+describe('the stamp of the routes folders (finding 172)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fudic-discover-stamp-'));
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+  const turn = (ms = 20): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+  it('lists the folder and every folder under it; none when it is not there', () => {
+    mkdirSync(join(dir, 'routes', 'blog'), { recursive: true });
+    writeFileSync(join(dir, 'routes', 'index.fud'), '<p>hola</p>\n');
+    expect(routeFolders(join(dir, 'routes')).map((f) => f.replace(/\\/gu, '/'))).toEqual([
+      join(dir, 'routes').replace(/\\/gu, '/'),
+      join(dir, 'routes', 'blog').replace(/\\/gu, '/'),
+    ]);
+    expect(routeFolders(join(dir, 'nowhere'))).toEqual([]);
+  });
+
+  it('moves when a route is created or deleted in a folder, and when a folder goes', async () => {
+    const folders = routeFolders(join(dir, 'routes'));
+    const before = pathsStamp(folders);
+    expect(pathsStamp(folders)).toBe(before);
+    await turn();
+    writeFileSync(join(dir, 'routes', 'blog', 'uno.fud'), '<p>uno</p>\n');
+    const added = pathsStamp(folders);
+    expect(added).not.toBe(before);
+    await turn();
+    unlinkSync(join(dir, 'routes', 'blog', 'uno.fud'));
+    expect(pathsStamp(folders)).not.toBe(added);
+    rmSync(join(dir, 'routes', 'blog'), { recursive: true });
+    expect(pathsStamp(folders).split('\n')[1]).toBe('-');
   });
 });

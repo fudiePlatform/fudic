@@ -7,7 +7,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { errorPageOf, LIBRARY_ERROR_FILE, type ErrorPageSource } from '../src/index.js';
+import { errorPageOf, libraryErrorFiles, LIBRARY_ERROR_FILE, type ErrorPageSource } from '../src/index.js';
 import type { PackageFs } from '../src/libraries.js';
 
 const PAGE = '<h1>@data.status</h1>\n';
@@ -152,5 +152,18 @@ describe('errorPageOf in a library', () => {
 
   it('LIBRARY_ERROR_FILE is where it lives', () => {
     expect(LIBRARY_ERROR_FILE).toBe('src/_error.fud');
+  });
+});
+
+describe('libraryErrorFiles (finding 172)', () => {
+  it('names the file every library of the chain would offer, there or not, and none of the app', () => {
+    const fs = workspace(['@acme/ui', '@acme/marketing'], { [`${UI}/${LIBRARY_ERROR_FILE}`]: PAGE });
+    expect([...libraryErrorFiles(APP, fs)].sort()).toEqual(
+      [`${BASE_UI}/${LIBRARY_ERROR_FILE}`, `${MARKETING}/${LIBRARY_ERROR_FILE}`, `${UI}/${LIBRARY_ERROR_FILE}`].sort(),
+    );
+  });
+
+  it('a project with no dependency names nothing', () => {
+    expect(libraryErrorFiles(APP, workspace([]))).toEqual([]);
   });
 });
