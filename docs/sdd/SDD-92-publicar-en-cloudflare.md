@@ -1,6 +1,6 @@
 # SDD-92 — Publicar en cualquier sitio: páginas estáticas que se bastan solas, `fudic deploy` y Cloudflare
 
-> **Estado:** `Listo` (2026-12-10) — [tareas](./SDD-92-Task.md).
+> **Estado:** `Hecho` (2026-12-23) — [tareas](./SDD-92-Task.md).
 > **Paquetes:** `@fudic/vite` · `@fudic/transport` · `@fudic/server` · `@fudic/deploy` (nuevo) ·
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
