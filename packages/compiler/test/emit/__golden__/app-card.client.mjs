@@ -188,7 +188,7 @@ customElements.define("app-card", class extends FudicElement {
       const $s = () => {
         $n3 && $d.push($dom.event($n3, "press", ($event) => toggle($event.detail)));
         $d.push($sub(expanded, $u));
-        if ($written(expanded)) $u();
+        if ($written(expanded)) { for (const $i of [0, 1]) delete $w[$i]; $u(); }
       };
       const $a = () => {
         let $v;
@@ -269,6 +269,8 @@ customElements.define("app-card", class extends FudicElement {
               for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n17 = $k0[$j].t($n17);
             }
           });
+          $w[0] = !!((variant === 'highlight'));
+          $w[1] = String((title) ?? '');
           $s();
         },
         u: ($p) => { if (2 in $p) title = $p[2]; if (3 in $p) variant = $p[3] ?? ('default'); $u(); },

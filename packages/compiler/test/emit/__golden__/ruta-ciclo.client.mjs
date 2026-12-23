@@ -37,7 +37,7 @@ export default ($props) => {
     const $s = () => {
       $n0 && $d.push($dom.event($n0, "click", () => count.set(count() + 1)));
       $d.push($sub(count, $u));
-      if ($written(count)) $u();
+      if ($written(count)) { for (const $i of [0]) delete $w[$i]; $u(); }
     };
     const $a = () => {
       let $v;
@@ -60,6 +60,7 @@ export default ($props) => {
           $n2 = $dom.lastChild($n1);
           $n2 = $dom.textAt($n1, $n2, null);
         }
+        $w[0] = String((count()) ?? '');
         $s();
         $hk.run("afterHydrate", $hh);
       },

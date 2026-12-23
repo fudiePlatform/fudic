@@ -30,6 +30,8 @@ customElements.define("app-badge", class extends FudicElement {
       },
       h: () => {
         $ad($dom.firstElementChild($shadow));
+        $w[0] = !!((tone === 'success'));
+        $w[1] = !!((tone === 'warning'));
         $s();
       },
       u: ($p) => { if (2 in $p) tone = $p[2] ?? ('neutral'); $a(); },

@@ -256,6 +256,7 @@ function buildRouteClientModule(
     usage,
     hookup,
     at: rootContext('collapse', 'unknown', NO_BOXES),
+    records: true,
   });
   for (const cell of cells) {
     if (cell.kind === 'fn') bodies.hook.line(`${cellName(cell)}?.set(${cell.name});`);
@@ -280,7 +281,7 @@ function buildRouteClientModule(
     if (em.watchImports(watched, bodies.hook)) usage.subscribes = true;
     watchTasks(code.tasks, bodies.hook, usage);
     // A write before these subscriptions reached nobody: one repaint (see the component's).
-    repaintIfWritten(bodies.hook, reactive, imported);
+    repaintIfWritten(bodies.hook, reactive, imported, em.recorded);
   }
   // The new `data` replaces the old one and the pass re-applies every write that reads it, the
   // `@foreach` included, which reconciles by key. Torn down with the route.
@@ -356,6 +357,7 @@ function buildRouteClientModule(
   w.indent();
   runHooks(w, used, 'beforeHydrate');
   writeAdopt(w, bodies);
+  w.appendWriter(em.recordings);
   w.line('$s();');
   runHooks(w, used, 'afterHydrate');
   w.dedent();

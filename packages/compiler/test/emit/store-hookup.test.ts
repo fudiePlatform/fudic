@@ -25,7 +25,7 @@ describe('the hookup of a view that reads a store', () => {
   it('an imported store read by the view: $writtenIf, imported once', () => {
     const code = chunk("import { count } from './store';", '<p>@count()</p>');
     expect(code).toMatch(/import \{[^}]*writtenIf as \$writtenIf[^}]*\} from '@fudic\/core';/u);
-    expect(code).toMatch(/if \(\$writtenIf\(count\)\) \$u\(\);/u);
+    expect(code).toContain('if ($writtenIf(count)) { for (const $i of [0]) delete $w[$i]; $u(); }');
   });
 
   it('a signal of its own and a store: one condition, both asked', () => {
@@ -33,12 +33,12 @@ describe('the hookup of a view that reads a store', () => {
       "import { signal } from '@fudic/core';\nimport { count } from './store';\nconst n = signal(0);",
       '<p>@n() @count()</p>',
     );
-    expect(code).toMatch(/if \(\$written\(n\) \|\| \$writtenIf\(count\)\) \$u\(\);/u);
+    expect(code).toContain('if ($written(n) || $writtenIf(count)) { for (const $i of [0]) delete $w[$i]; $u(); }');
   });
 
   it('no import read by the view: no $writtenIf at all', () => {
     const code = chunk("import { signal } from '@fudic/core';\nconst n = signal(0);", '<p>@n()</p>');
     expect(code).not.toContain('writtenIf');
-    expect(code).toMatch(/if \(\$written\(n\)\) \$u\(\);/u);
+    expect(code).toContain('if ($written(n)) { for (const $i of [0]) delete $w[$i]; $u(); }');
   });
 });

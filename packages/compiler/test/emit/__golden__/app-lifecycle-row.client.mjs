@@ -46,6 +46,7 @@ customElements.define("app-lifecycle-row", class extends FudicElement {
         },
         h: () => {
           $ad($dom.firstElementChild($shadow));
+          $w[0] = String((label) ?? '');
           $s();
           $hk.run("afterHydrate", $hh);
         },
