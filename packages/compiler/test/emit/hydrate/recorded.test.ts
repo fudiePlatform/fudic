@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { browserDom } from '@fudic/dom';
+import { browserDom, type DomClient } from '@fudic/dom';
 import { resolveComponents, type ComponentGraph } from '../../../src/emit/index.js';
 import { memoryIo } from '../_support.js';
 import { clientFactory, controller, mountAsDsd, serverShadowHtml } from './_harness.js';
@@ -38,15 +38,19 @@ describe('an update after hydrating (finding 174)', () => {
     const painted = shadow.innerHTML;
     const server = /Cart#\d+/u.exec(painted)?.[0];
     const written: string[] = [];
-    const ctl = controller(clientFactory(g, 'x-recorded'), { ...browserDom, setText: (node, value) => {
-      written.push(value);
-      browserDom.setText(node, value);
-    } }, shadow, []);
+    const dom: DomClient<Node> = {
+      ...browserDom,
+      setText: (node, value) => {
+        written.push(value);
+        browserDom.setText(node, value);
+      },
+    };
+    const ctl = controller(clientFactory(g, 'x-recorded'), dom, shadow, []);
     ctl.h();
     // The browser's instance is another one: its id is not the painted one.
     expect(`Cart#${made.made}`).not.toBe(server);
     // An update with nothing moved writes nothing, and the server's paint stays.
-    ctl.u({});
+    ctl.u([]);
     expect(written).toEqual([]);
     expect(shadow.innerHTML).toBe(painted);
   });
