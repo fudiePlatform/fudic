@@ -3208,6 +3208,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               // What `sw.json` declares: fudic's own chunks in the shell are its business.
               shell: swConfig.shell.map((entry) => (entry.startsWith(base) ? `/${entry.slice(base.length)}` : entry)),
               cacheFirst: swConfig.resources.filter((rule) => rule.policy === 'cache-first').map((rule) => rule.pattern),
+              // The worker keeps every piece of the published runtime it serves.
+              ...(runtime.packages.length === 0 ? {} : { runtime: `/${RUNTIME_DIR}/` }),
             };
       reporter.report(this, [
         ...checkEmitted(appHeaders, needs),

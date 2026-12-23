@@ -210,71 +210,77 @@
       "where": "src/routes/docs/performance/caching.fud",
       "at": 34
     },
+    "ba50a9f0": {
+      "source": "Lo que guarda el Service Worker no lleva caché HTTP: el runtime y lo que <0>sw.json</0> cachea <1>cache-first</1>, como <2>/assets/**</2>, van con <3>no-cache</3>, y la plantilla de <4>assets.headers</4> de una app con Service Worker ya lo escribe así. Con un <5>immutable</5>, el navegador guardaría cada fichero dos veces y lo serviría de su propia caché, sin pasar por el Service Worker. Es un aviso del build, <6><7>FUD1551</7></6>.",
+      "translation": "Lo que guarda el Service Worker no lleva caché HTTP: el runtime y lo que <0>sw.json</0> cachea <1>cache-first</1>, como <2>/assets/**</2>, van con <3>no-cache</3>, y la plantilla de <4>assets.headers</4> de una app con Service Worker ya lo escribe así. Con un <5>immutable</5>, el navegador guardaría cada fichero dos veces y lo serviría de su propia caché, sin pasar por el Service Worker. Es un aviso del build, <6><7>FUD1551</7></6>.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 35
+    },
     "b4b168fe": {
       "source": "Al pulsar «atrás», el navegador puede devolver la página tal como estaba, sin pedirla ni ejecutarla otra vez: es la <0>bfcache</0>, la caché de ida y vuelta. Es la navegación más rápida que existe, pero el navegador descarta una página que escucha <1>unload</1>.",
       "translation": "Al pulsar «atrás», el navegador puede devolver la página tal como estaba, sin pedirla ni ejecutarla otra vez: es la <0>bfcache</0>, la caché de ida y vuelta. Es la navegación más rápida que existe, pero el navegador descarta una página que escucha <1>unload</1>.",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 35
+      "at": 36
     },
     "8fb54426": {
       "source": "Fudic nunca la escucha. Los hooks del ciclo de vida de una ruta responden a <0>pagehide</0> y <1>pageshow</1>: <2>onDisconnect</2> al irse, y <3>onConnect</3> otra vez al volver de la bfcache (<4>Ciclo de vida</4>). Una página de Fudic entra en la bfcache salvo que tu propio código lo impida.",
       "translation": "Fudic nunca la escucha. Los hooks del ciclo de vida de una ruta responden a <0>pagehide</0> y <1>pageshow</1>: <2>onDisconnect</2> al irse, y <3>onConnect</3> otra vez al volver de la bfcache (<4>Ciclo de vida</4>). Una página de Fudic entra en la bfcache salvo que tu propio código lo impida.",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 36
+      "at": 37
     },
     "3a3fe2b7": {
       "source": "Para comprobarlo, en la pestaña Application de sus herramientas Chrome tiene una prueba, <0>Back/forward cache</0>, que dice si la página entra y, si no, por qué.",
       "translation": "Para comprobarlo, en la pestaña Application de sus herramientas Chrome tiene una prueba, <0>Back/forward cache</0>, que dice si la página entra y, si no, por qué.",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 37
+      "at": 38
     },
     "a66491b9": {
       "source": "<0>Un <1>immutable</1> o un <2>max-age</2> de un día o más sobre un fichero sin hash</0> es un aviso del build, <3><4>FUD1552</4></3>: cuando cambie, el navegador seguirá usando el viejo.",
       "translation": "<0>Un <1>immutable</1> o un <2>max-age</2> de un día o más sobre un fichero sin hash</0> es un aviso del build, <3><4>FUD1552</4></3>: cuando cambie, el navegador seguirá usando el viejo.",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 38
+      "at": 39
     },
     "b5a807ca": {
       "source": "<0>Una respuesta que leyó la sesión</0> sale con <1>private, no-store</1>, y el Service Worker no la guarda (<2>Sesión y cookies</2>).",
       "translation": "<0>Una respuesta que leyó la sesión</0> sale con <1>private, no-store</1>, y el Service Worker no la guarda (<2>Sesión y cookies</2>).",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 39
+      "at": 40
     },
     "ae4e962d": {
       "source": "<0>La caché HTTP</0>: cómo decide el navegador qué guarda y cuánto.",
       "translation": "<0>La caché HTTP</0>: cómo decide el navegador qué guarda y cuánto.",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 40
+      "at": 41
     },
     "981aca7b": {
       "source": "<0><1>Cache-Control</1></0>: <2>immutable</2>, <3>max-age</3>, <4>no-cache</4> y <5>no-store</5>.",
       "translation": "<0><1>Cache-Control</1></0>: <2>immutable</2>, <3>max-age</3>, <4>no-cache</4> y <5>no-store</5>.",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 41
+      "at": 42
     },
     "b3a4a564": {
       "source": "<0>bfcache</0>: la página que vuelve con «atrás».",
       "translation": "<0>bfcache</0>: la página que vuelve con «atrás».",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 42
+      "at": 43
     },
     "007828b1": {
       "source": "<0><1>pageshow</1></0> y <2><3>pagehide</3></2>: los eventos de ir y volver.",
       "translation": "<0><1>pageshow</1></0> y <2><3>pagehide</3></2>: los eventos de ir y volver.",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 43
+      "at": 44
     },
     "2be6fa30": {
       "source": "Qué la hace rápida",
       "translation": "Qué la hace rápida",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 44
+      "at": 45
     },
     "ccfae865": {
       "source": "Medir con Lighthouse",
       "translation": "Medir con Lighthouse",
       "where": "src/routes/docs/performance/caching.fud",
-      "at": 45
+      "at": 46
     }
   }
 }

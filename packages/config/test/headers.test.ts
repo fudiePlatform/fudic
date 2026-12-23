@@ -8,6 +8,7 @@ import type { FileDiagnostic } from '@fudic/diagnostics';
 import {
   FUDIC_HASHED_PATHS,
   HEADERS_FILES,
+  ASSETS_HEADERS_WITH_SW,
   HEADERS_TEMPLATES,
   parseHeaders,
   readHeaders,
@@ -425,8 +426,11 @@ describe('readHeaders', () => {
     expect(read.config).toEqual({
       page: parseHeaders('page', HEADERS_TEMPLATES.page).entries,
       sw: parseHeaders('sw', HEADERS_TEMPLATES.sw).entries,
-      assets: parseHeaders('assets', HEADERS_TEMPLATES.assets).entries,
+      // With a worker, what it keeps stays no-cache.
+      assets: parseHeaders('assets', ASSETS_HEADERS_WITH_SW).entries,
     });
+    // Without one, the hashed files take their long cache.
+    expect(readHeaders('/p', memory({}), { kind: 'app', sw: false }).config.assets).toEqual(parseHeaders('assets', HEADERS_TEMPLATES.assets).entries);
   });
 
   it('a file that is there is read as it is, errors included, and gives its text and comments', () => {

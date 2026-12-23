@@ -92,7 +92,8 @@ test('the static files take the most specific rule of assets.headers', async ({ 
   const asset = /\/assets\/[^"'\s]+\.(?:js|css)/u.exec(html)?.[0];
   expect(asset).toBeTruthy();
   const hashed = await request.get(asset!);
-  expect(hashed.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  // The worker keeps /assets/** (sw.json, cache-first): it is their only cache, no HTTP one.
+  expect(hashed.headers()['cache-control']).toBe('no-cache');
   expect(hashed.headers()['content-security-policy']).toBeUndefined();
   const logo = await request.get('/logo.svg');
   expect(logo.headers()['cache-control']).toBe('no-cache');

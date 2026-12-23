@@ -8,7 +8,7 @@ import { FUD1540, FUD1554, type FileDiagnostic, type SourceComment } from '@fudi
 import type { ConfigIo } from '../read.js';
 import { HEADERS_FILES, parseHeaders, type AssetRule } from './parse.js';
 import type { HeaderEntry, HeadersKind } from './segments.js';
-import { HEADERS_TEMPLATES } from './templates.js';
+import { HEADERS_TEMPLATES, assetsHeadersTemplate } from './templates.js';
 
 export interface HeadersConfig {
   readonly page: readonly HeaderEntry[];
@@ -48,7 +48,7 @@ export function readHeaders(root: string, io: ConfigIo, options: ReadHeadersOpti
       if (there) diagnostics.push(FUD1554({ file, reason: options.kind === 'lib' ? 'lib' : 'no-sw' }));
       return [];
     }
-    let text = HEADERS_TEMPLATES[kind];
+    let text = kind === 'assets' ? assetsHeadersTemplate(options.sw) : HEADERS_TEMPLATES[kind];
     if (there) {
       try {
         text = io.read(path);

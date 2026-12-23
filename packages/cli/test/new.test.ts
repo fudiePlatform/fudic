@@ -10,7 +10,7 @@ import { parseFud } from '../src/parse.js';
 import { commandFailed } from '../src/diagnostics.js';
 import { TYPESCRIPT_VERSION } from '../src/project.js';
 import { GLOBALS_DTS } from '@fudic/language-core';
-import { HEADERS_FILES, HEADERS_TEMPLATES, PAGE_HEADERS_WITHOUT_SW } from '@fudic/config';
+import { ASSETS_HEADERS_WITH_SW, HEADERS_FILES, HEADERS_TEMPLATES, PAGE_HEADERS_WITHOUT_SW } from '@fudic/config';
 import { MemoryFs, RecordingRunner, contentsOf } from './helpers.js';
 import type { NewOptions } from '../src/types.js';
 
@@ -201,9 +201,13 @@ describe('fudic new', () => {
   it('writes the three headers files with the text of their templates (SDD-84 criterion 2)', async () => {
     const fs = new MemoryFs({}, CWD);
     const plan = await planNew('demo', options(), fs);
-    for (const kind of ['page', 'sw', 'assets'] as const) {
+    for (const kind of ['page', 'sw'] as const) {
       expect(contentsOf(plan.changes.find((change) => change.path === `demo/${HEADERS_FILES[kind]}`))).toBe(HEADERS_TEMPLATES[kind]);
     }
+    // With a worker, assets.headers leaves what it keeps no-cache; without one, the long cache.
+    expect(contentsOf(plan.changes.find((change) => change.path === `demo/${HEADERS_FILES.assets}`))).toBe(ASSETS_HEADERS_WITH_SW);
+    const bare = await planNew('demo', options({ sw: false }), new MemoryFs({}, CWD));
+    expect(contentsOf(bare.changes.find((change) => change.path === `demo/${HEADERS_FILES.assets}`))).toBe(HEADERS_TEMPLATES.assets);
   });
 
   it('without a Service Worker, page.headers does not name one (CLI-3)', async () => {

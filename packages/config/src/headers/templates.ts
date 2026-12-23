@@ -72,6 +72,32 @@ Content-Security-Policy:
 };
 
 /**
+ * `assets.headers` for an app with a Service Worker: what the worker keeps — the runtime under
+ * `/_fudic/` and `/assets/**`, which `sw.json` caches cache-first — has no HTTP cache of its own.
+ * With one, the browser would keep each of those files twice and serve it from its own cache,
+ * past the worker.
+ */
+export const ASSETS_HEADERS_WITH_SW = `# The headers of the app's static files, by path without the base.
+# The most specific path wins, header by header. An empty value sends nothing.
+# Several paths one under the other share the headers below them.
+
+/**
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
+
+# What the build names with a hash and the Service Worker does not keep: a new version is a new
+# name, so the old one can stay. What the worker keeps (/_fudic/, and what sw.json caches
+# cache-first, /assets/**) stays no-cache: the worker is its only cache.
+/fudic-main-*.js
+/fudic-boot-*.js
+  Cache-Control: public, max-age=31536000, immutable
+`;
+
+/** The `assets.headers` of an app, with a Service Worker or without. */
+export const assetsHeadersTemplate = (sw: boolean): string => (sw ? ASSETS_HEADERS_WITH_SW : HEADERS_TEMPLATES.assets);
+
+/**
  * `page.headers` as `fudic new` writes it for an app with no Service Worker (CLI-3): the same
  * headers, and a first line that does not name a worker the app does not have.
  */
