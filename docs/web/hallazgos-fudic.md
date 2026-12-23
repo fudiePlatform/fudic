@@ -3317,3 +3317,74 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   (`i18n/test/href.test.ts`, `vite/test/i18n.test.ts`, `server/test/server.test.ts`). Y `visit('/')`
   de `@fudic/testing`, con `prefixFirstLocale`, dice que vayas a `/es` y no a `/es/`
   (`testing/test/locales-first-app`).
+
+## 172. `fudic dev` tarda casi un minuto en arrancar, y cada página nueva entre 10 y 18 segundos
+
+- **Qué pasó.** Con `fudic dev` en el workspace de `web` (site, mcp y tutorials), las URLs tardan
+  51,9 s en salir; solo `web/apps/site` (145 rutas en dos idiomas), 34,9 s. Después, la primera
+  visita a cada página tarda de 10 a 18 s, y la segunda unos 0,4 s. Medido con perfiles de CPU:
+  - Cada petición vuelve a descubrir las rutas, y con una lista nueva la tabla de qué ruta lleva
+    JS de cliente se tira y se rehace: resolver el árbol entero (layout, componentes) de todas las
+    rutas, unos 14 s por página nueva. En dev no hay memoria entre ficheros, así que el layout y
+    los componentes comunes se leen y se parsean una vez por ruta.
+  - `fudic dev` da una app por arrancada cuando responde su `/`, y ese primer render hace tres
+    barridos de la app entera, uno tras otro: la tabla de rutas (14 s), si algún componente usa
+    inyección (10,5 s) y si alguna ruta se pinta por partes (9 s).
+  - Antes de escuchar, 5,4 s: recorrer el repo carpeta a carpeta para saber las bases de las otras
+    apps (6 226 carpetas en el checkout principal, que no salta `.claude/`; y cada app lo hace por
+    su cuenta), comprobar los enlaces de todas las páginas y descubrir las rutas dos veces.
+  - El typecheck (13–24 s) va en otro proceso y no bloquea.
+- **Qué debería hacer.** Escuchar en un segundo, y que una página nueva cueste lo que cuesta
+  compilar esa página, no el sitio entero.
+- **Resuelto el 2026-12-23.** El workspace de `web` dice «ready» en 1,2 s (antes 51,9 s); una
+  página nueva cuesta 0,15–0,3 s y la repetida unos 50 ms. El compilador carga cada `.fud` una vez
+  por io mientras lo que leyó y resolvió siga igual, y parsea cada texto una vez; dev recuerda lo
+  leído, lo resuelto y el árbol de cada ruta comparándolo con el disco, sin esperar al vigilante;
+  la tabla de nombres de ruta pregunta solo por la ruta que se compila; dev descubre las rutas, los
+  enlaces y el `FUD0742` después de escuchar (dichos en la terminal, sin parar el servidor),
+  resuelve los árboles de todas las páginas en segundo plano cediendo el paso a cada petición,
+  prepara la página raíz al escuchar, arranca el typecheck al acabar su arranque y con menos
+  prioridad, no vigila `.fudic/`, guarda un io por idioma, los catálogos y la guía por carpeta, y
+  rehace la tabla de rutas solo cuando cambia algo (la fecha de las carpetas de rutas ve una ruta
+  nueva al instante); la búsqueda de las otras apps solo entra en las carpetas que nombra
+  `pnpm-workspace.yaml`, y la CLI da una app por lista cuando escucha. Lo que queda, en el 173
+  (`compiler/test/emit/load-memory.test.ts`, `vite/test/dev-io.test.ts`,
+  `vite/test/dev-start.test.ts`, `config/test/workspace.test.ts`, `cli/test/serve/node-deps.test.ts`).
+
+## 173. La primera página de `fudic dev` aún tarda de 2 a 3,5 segundos
+
+- **Qué pasó.** Tras el 172, el workspace de `web` dice «ready» en 1,2 s y una página nueva cuesta
+  0,15–0,3 s; la repetida, unos 50 ms. La primera de cada app sigue lenta: `/` de `site` tarda 2,1 s
+  con la app sola y 3,5 s con las tres a la vez en 4 núcleos (`/mcp/` 1,4 s, `/tutorials/` 1,1 s),
+  y la primera página de otro layout (`/docs/architecture`) 1–1,5 s. Medido con perfiles de CPU,
+  lo que queda en la primera página de `site` es:
+  - Compilarla: más de un segundo. Emitir el módulo (`buildRouteModule`) ~0,5 s y cargar el layout
+    y sus componentes (parsear, expandir, `scopeOf` con el Oxc de cada `.ts` que importa) ~0,45 s.
+  - El vigilante de Vite (chokidar) preparando uno a uno los ficheros de la raíz: ~0,8 s, de los
+    que 310 son los catálogos de `src/locales`. Y los de las librerías que alcanza la página
+    (`addWatchFile`, las 43 hojas de `packages/guide`), también uno a uno.
+  - Leer de golpe el catálogo entero del idioma la primera vez: 0,37 s.
+- **Qué debería hacer.** Que la primera página cueste lo que cualquier otra.
+- **Las dos vías de arreglo.**
+  1. **El compilador más rápido** en una página: perfilar `@fudic/compiler` dentro de la emisión y
+     de la carga (`emitRouteModuleMapped`, `expandDocument`, `scopeOf`), que hoy rehace por página
+     trabajo que solo depende de cada fichero — el Oxc de los `.ts` importados, el plan de hojas
+     (`planPageSheets`) — y que podría guardarse por fichero y texto, como ya se guarda el parseo.
+  2. **Los catálogos fuera del vigilante de Vite**: `server.watch.ignored` para `src/locales` y un
+     solo `fs.watch` nativo y recursivo de la carpeta (Windows y macOS lo dan), que olvide los
+     catálogos e invalide los módulos con un recargo completo, como ya se hace al añadir o borrar
+     uno. Unos 0,3 s por app, y la misma idea vale para las hojas de las librerías.
+- **Otros sitios donde mejorar.**
+  - El repaso en segundo plano resuelve el árbol de todas las rutas (~3 s de CPU por app) solo para
+    contestar dos preguntas del coordinador único de dev: si algún componente inyecta y si alguna
+    ruta va por partes. Un coordinador por página en dev, como el del build, o un filtro exacto que
+    diga «no» sin parsear (nadie importa `@fudic/di`, nadie escribe `@await`), lo quitaría.
+  - El catálogo del idioma se lee entero en la primera compilación: se podría leer por fichero, el
+    del contexto que se compila.
+  - Cada app del workspace busca por su cuenta las demás, descubre sus rutas y lee su guía: la CLI
+    ya lo sabe al lanzarlas y podría pasárselo.
+  - Vite dice «Re-optimizing dependencies because vite config has changed» en cada arranque: la
+    firma de la configuración cambia entre dos arranques. Hoy no cuesta (no hay dependencias que
+    optimizar), pero es ruido y un aviso falso.
+  - La CLI global instalada por Verdaccio aún espera a pintar `/` (sin `Accept: text/html`) para
+    decir «ready»: se arregla al publicarla con el 172.

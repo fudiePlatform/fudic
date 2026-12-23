@@ -4,7 +4,7 @@
  * the ordered `RouteBuild` list the plugin turns into wrapper chunks + the manifest.
  */
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { errorPageOf, nodePackageFs, type PackageFs } from '@fudic/resolve';
 import { routesFromFiles, type Route } from './routing.js';
@@ -68,6 +68,26 @@ function listFud(dir: string): string[] {
     return []; // routesDir absent → no routes
   }
   return entries.filter((e) => e.endsWith('.fud')).map((e) => e.split(sep).join('/'));
+}
+
+/** `routesRoot` and every folder under it: what `pathsStamp` reads. Empty when it is not there. */
+export function routeFolders(routesRoot: string): readonly string[] {
+  let entries: string[];
+  try {
+    entries = readdirSync(routesRoot, { recursive: true }) as string[];
+  } catch {
+    return [];
+  }
+  return [routesRoot, ...entries.map((entry) => join(routesRoot, entry)).filter((path) => statSync(path).isDirectory())];
+}
+
+/**
+ * The time of each path: what tells dev that a route came or went — a folder's time moves when a
+ * file is created, deleted or renamed in it — or that a file it names appeared, without listing
+ * or parsing anything (finding 172). A path that is not there stamps as `-`.
+ */
+export function pathsStamp(paths: readonly string[]): string {
+  return paths.map((path) => statSync(path, { throwIfNoEntry: false })?.mtimeMs ?? '-').join('\n');
 }
 
 /** Discover the page routes under `root/routesDir` with their resolved SSG mode. */

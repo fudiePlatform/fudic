@@ -56,3 +56,15 @@ export function errorPageOf(projectRoot: string, routesDir: string, io: PackageF
   if (only === undefined) return { kind: 'none' };
   return rest.length === 0 ? { kind: 'library', ...only } : { kind: 'ambiguous', libraries };
 }
+
+/**
+ * Every file a library of the chain of `projectRoot` would offer its error page in, there or
+ * not: what a dev server looks at to learn that one came or went, without walking the chain on
+ * every request (finding 172). Absolute, POSIX.
+ */
+export function libraryErrorFiles(projectRoot: string, io: PackageFs): readonly string[] {
+  const root = io.realPath(projectRoot.replace(/\\/gu, '/')).replace(/\\/gu, '/');
+  return dependencyChain(root, io)
+    .filter((p) => p.root !== root)
+    .map((p) => `${p.root}/${LIBRARY_ERROR_FILE}`);
+}

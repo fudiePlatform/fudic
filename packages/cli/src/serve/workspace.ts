@@ -10,7 +10,7 @@
 
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { createServer as createNetServer, type AddressInfo } from 'node:net';
+import { connect, createServer as createNetServer, type AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { createProxy, type ProxyServer, type ProxyTls } from './proxy.js';
@@ -45,8 +45,12 @@ export interface ServeDeps {
    * to `line`, whole and without its newline.
    */
   start(app: ServedApp, kind: ServeKind, port: number, line: (text: string, stream: AppStream) => void, https?: boolean): AppProcess;
-  /** Resolves once something answers on `port`; rejects when nothing does in time. */
-  ready(port: number, base: string): Promise<void>;
+  /**
+   * Resolves once something listens on `port`; rejects when nothing does in time. Listening, not
+   * a page rendered: the URLs are said the moment they can be opened, and the first page is the
+   * browser's to ask for (finding 172).
+   */
+  ready(port: number): Promise<void>;
   /**
    * Listen with the proxy on `port`, or on the next one when something else has it; resolves
    * with the server once it listens, and the port it took.
@@ -154,7 +158,7 @@ export async function serveWorkspace(
           running.push(group.start(internal, say));
           // One group at a time: two platform servers starting together pick the same free port
           // for their own sockets (wrangler dev: "Address already in use").
-          await deps.ready(internal, app.base);
+          await deps.ready(internal);
         }
       }
       deps.out(`${prefix}starting\n`);
@@ -162,7 +166,7 @@ export async function serveWorkspace(
     }
     await Promise.all(
       backends.map(async (backend) => {
-        await deps.ready(backend.port, backend.base);
+        await deps.ready(backend.port);
         deps.out(`${backend.prefix}started in ${duration(deps.now() - started)}\n`);
       }),
     );
@@ -230,17 +234,22 @@ export function nodeServeDeps(): ServeDeps {
         },
       };
     },
-    ready: async (port, base) => {
+    ready: async (port) => {
       const deadline = Date.now() + 60_000;
+      const listening = (): Promise<boolean> =>
+        new Promise((resolve) => {
+          const socket = connect(port, '127.0.0.1');
+          socket.once('connect', () => {
+            socket.destroy();
+            resolve(true);
+          });
+          socket.once('error', () => resolve(false));
+        });
       while (Date.now() < deadline) {
-        try {
-          await fetch(`http://127.0.0.1:${port}${base}`);
-          return;
-        } catch {
-          await new Promise((resolve) => setTimeout(resolve, 200));
-        }
+        if (await listening()) return;
+        await new Promise((resolve) => setTimeout(resolve, 50));
       }
-      throw new Error(`nothing answered on port ${port} within 60 s`);
+      throw new Error(`nothing listened on port ${port} within 60 s`);
     },
     listen: async (server, port) => {
       // The probe misses a server on the wildcard on some systems (Windows does not refuse an

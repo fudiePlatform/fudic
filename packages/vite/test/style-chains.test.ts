@@ -156,9 +156,10 @@ describe('ProjectStyleChains — the global sheets', () => {
       specifiers(chains, `${APP}/src/${file}`);
       choosable(chains, `${APP}/src/${file}`);
     }
-    // Once for «is it there» and once for its text, and that is all: three files asking is
-    // not three reads of one sheet, which is what a build of hundreds of files turns on.
-    expect(reads.filter((path) => path === `${APP}/tienda.css`)).toHaveLength(2);
+    // Once, and that is all: «is it there» and its text are one read since finding 172, and three
+    // files asking is not three reads of one sheet, which is what a build of hundreds of files
+    // turns on.
+    expect(reads.filter((path) => path === `${APP}/tienda.css`)).toHaveLength(1);
   });
 });
 

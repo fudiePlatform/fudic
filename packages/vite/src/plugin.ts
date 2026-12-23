@@ -18,7 +18,7 @@ import { createUrlResolver, finishPage, LINKER_NEEDS, routeHints as manifestHint
 import { builtApp, pagePathOf } from './deploy-file.js';
 import { platformOf, registerAliases, type Platform } from './platform.js';
 import { type FudicOptions, type ResolvedOptions, resolveOptions } from './options.js';
-import { discoverRoutes, type DiscoverResult, type RouteBuild } from './discover.js';
+import { discoverRoutes, pathsStamp, routeFolders, type DiscoverResult, type RouteBuild } from './discover.js';
 import { appRoutes, withGuidePage } from './guide-page.js';
 import { buildManifest } from './manifest.js';
 import { routeHints } from './hints.js';
@@ -101,7 +101,7 @@ import {
   RUNTIME_DIR,
   runtimeMarkerUrl,
 } from '@fudic/conventions';
-import { nodeIo, nodeLinkCheckIo, nodeRuntimeFs } from './io.js';
+import { devIo, nodeIo, nodeLinkCheckIo, nodeRuntimeFs } from './io.js';
 import { buildIo } from './build-memory.js';
 import { compileFud } from './compile.js';
 import { compression } from './compress.js';
@@ -136,7 +136,7 @@ import { checkPeers } from './peer-check.js';
 import { readSwConfig, type ResolvedSwConfig } from './swconfig.js';
 import { baselineTarget, nodeConfigIo, readProject, type ProjectResult } from './config.js';
 import { ProjectStyleChains } from './styles.js';
-import { nodeGuideFs, nodePackageFs } from '@fudic/resolve';
+import { libraryErrorFiles, nodeGuideFs, nodePackageFs } from '@fudic/resolve';
 import { CONFIG_FILE, HEADERS_FILES, readHeaders, type CspNeed, type HeadersRead, type ServeConfig } from '@fudic/config';
 import { LinkedAssets } from './linked-assets.js';
 import { runLinkPass, safeName, type LinkResult } from './link.js';
@@ -215,6 +215,7 @@ import {
   DEV_BOOT_URL,
   DEV_SW_URL,
   DEV_SHEET_DIR,
+  FUDIC_DIR,
   bootFileName,
   PAGE_NAME_PREFIX,
 } from './constants.js';
@@ -269,6 +270,12 @@ const slash = (path: string): string => path.replace(/\\/gu, '/');
  * than the watcher's own grouping of the events of one file, and still unnoticed after a save.
  */
 const SHEETS_SETTLE_MS = 150;
+
+/**
+ * How long one request holds dev's background resolution back at most (finding 172): a page
+ * renders in well under it, and a request that never ends does not stop the resolution for good.
+ */
+const ANSWERING_MS = 5000;
 
 /** What changes under a project and is no part of its app: fudic's own folder, installs and builds. */
 const NOT_THE_APP = /[\\/](?:node_modules|\.fudic|dist)[\\/]/u;
@@ -530,9 +537,74 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   /**
    * The io every pass reads `.fud` through. A build swaps it in `buildStart` for one that
    * remembers each document graph and each compiled `.fud` (`buildIo`), fresh per build; dev
-   * keeps this plain one, because there the files change between two requests.
+   * swaps it in `configureServer` for one that remembers only what it can check against the
+   * disk (`devIo`), because there the files change between two requests.
    */
   let io: ResolveIo = nodeIo((path) => api.linked(path));
+  /**
+   * Dev's graphs of every page, resolved in the background from the start (finding 172): what
+   * dev's one coordinator asks of the whole app waits for it, and a page does not. The page
+   * paints from its HTML; what waits is only its hydration, and only the first time.
+   */
+  let warming: Promise<void> = Promise.resolve();
+  /** Whether a dev server is starting this plugin (`configureServer`): its start says the rest. */
+  let serving = false;
+  /**
+   * The source of `fudic-main` (`id`, with its locale). In dev, the coordinator, and there is ONE
+   * for the whole application (SDD-45 §4.15): dev builds nothing and optimises nothing, what it
+   * needs is a URL that does not move between reloads. So the question is the app's — if no
+   * component anywhere writes a DI call, the module does not name the injector and nothing of it
+   * is served.
+   *
+   * The same generator as a build's, which is the point: the startup has one shape in both
+   * places, and dev and build do not become two programs.
+   */
+  const mainSource = (id: string): string | null => {
+    const dir = chunkDir(localeOf(id), locales);
+    const { params } = coordinatorParams(
+      isDev ? { mode: 'dev', urlPrefix: devClientPrefix(base) + dir } : { mode: 'build', base, ...(dir === '' ? {} : { dir }) },
+    );
+    const coordinator = coordinatorFor(
+      {
+        hydrates: true,
+        injects: discoverComponents(pages(), io).some((c) => c.usesDi),
+        // One coordinator for every page in dev: it reads parts when any route has them. On a page
+        // without, the reader finds no marker and the end blocks are read as ever.
+        parted: builds.some((rb) => routeInParts(rb.absPath, io)),
+      },
+      params,
+    );
+    // `hydrates: true` above, so there is always one: in dev the tag is served at a fixed URL for
+    // every page, and which pages hydrate is still the head's decision.
+    return coordinator === null ? null : coordinator.source;
+  };
+  /** What the links of the routes name and no resolver can find (SDD-43 §4.3). */
+  const linksSaid = (): readonly FudDiagnostic[] =>
+    checkLinks(
+      builds.map((rb) => rb.absPath),
+      linkCheckIo,
+    );
+  /**
+   * FUD0742, and it is the BUILD's rather than the emit's because what it is about is the
+   * PROJECT: a sheet that nothing adopts. The emit sees one file at a time, so the same fact
+   * stated there would be one warning per route for a single mistake.
+   * THIS project's own sheets, not the chain's: a library's guide is adopted by the library's own
+   * components, and whether this project defines any says nothing about it. Nor a sheet its style
+   * guide imports (SDD-79): that one reaches every page through the guide, and a project just
+   * created has no component yet.
+   * Nor with no route at all: the components a project defines are found through the routes that
+   * link them, so with none the answer is unknown, not "none". That is the workbench opening a
+   * flow, whose pages are written after Vite starts — and under `"warnings": "error"` (SDD-83) a
+   * false warning there stopped the server. The dev server's `/_guide` (CLI-43) is no route of
+   * the project's.
+   */
+  const unadoptedSaid = (): readonly FudDiagnostic[] =>
+    appRoutes(builds).length > 0 &&
+    styleChains !== null &&
+    ownSheets(styleChains, root) > 0 &&
+    discoverComponents(pages(), io).length === 0
+      ? [FUD0742()]
+      : [];
   /**
    * The `.fudapi` of the project and of its direct dependencies (SDD-60 §3.10): the modules
    * `fudic:<id>`, their `.d.ts` and what the compiler is told about a linked file. Replaced in
@@ -1054,6 +1126,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       };
       return {
         appType: 'custom',
+        // What fudic writes inside a project is no source to watch: an app's `.fudic` holds
+        // its last build's edge and the types of its contracts, hundreds of files, and the
+        // watcher set each of them up before the first page could answer (finding 172).
+        server: { watch: { ignored: [`**/${FUDIC_DIR}/**`] } },
         build: {
           ...baselineTarget(userConfig),
           rollupOptions: {
@@ -1131,14 +1207,13 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       locales = project.config?.locales ?? [DEFAULT_LOCALE];
       site = project.config?.site;
       prefixFirst = project.config?.prefixFirstLocale === true;
-      // Dev re-reads the catalogs and the files on every compile: a save is seen without a
-      // restart (§4.10, criterion 34). A build reads each once.
+      // Dev reads the files on every compile and the catalogs again whenever one moves: a save is
+      // seen without a restart (§4.10, criterion 34). A build reads each once.
       // A link takes its language after the base of the app it goes to (finding 157): only the
       // apps of a group with two languages or more need to be looked for.
       catalogs = new Catalogs(
         root,
         locales,
-        isDev,
         locales.length < 2 ? ['/'] : originBases(root, userOptions.baseFromViteConfig === true ? undefined : base),
         site,
         project.config?.i18nMeta,
@@ -1179,7 +1254,62 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     },
 
     async configureServer(server) {
-      ({ routes: builds, errorPages } = discover());
+      // An io that remembers what it read, resolved and walked, checked against the disk (finding
+      // 172); where an `href` leads moves only when a file comes or goes, or a manifest or a
+      // contract changes. `moved` counts what the watcher saw: the route table is kept until then.
+      let moved = 0;
+      const dev = devIo((path) => api.linked(path));
+      io = dev;
+      serving = true;
+      // What fudic writes under `.fudic` never gets here: the watcher does not look there (`config`).
+      const catalogsDir = `${slash(join(root, LOCALES_DIR))}/`;
+      server.watcher.on('all', (event, file) => {
+        const path = slash(file);
+        // A catalog that moves is read again by the next compile (§4.10).
+        if (path.startsWith(catalogsDir)) {
+          catalogs?.forget();
+          localeIos?.forget();
+        }
+        moved += 1;
+        const name = path.slice(path.lastIndexOf('/') + 1);
+        if (event === 'add' || event === 'unlink' || name === 'package.json' || name === CONFIG_FILE || path.endsWith(API_EXTENSION)) dev.forget();
+      });
+      // What dev's start says and resolves, once the server listens (`devStart`, below): a
+      // middleware server has nothing to wait for.
+      let listened!: () => void;
+      const listening = new Promise<void>((resolve) => {
+        listened = resolve;
+      });
+      if (server.httpServer) server.httpServer.once('listening', listened);
+      else listened();
+      warming = listening.then(() => devStart());
+      // The background resolution steps aside while a page is being answered: whoever asks — a
+      // browser, `curl`, a test — is waiting, and comes first. Every request that reaches the
+      // app's server counts (`holding`, registered before it by the post hook) — the coordinator
+      // is answered before, and waits for the resolution itself —, each for a few seconds at
+      // most, so one that never ends — a stream — does not hold the resolution up for good.
+      let answering = 0;
+      let waiting: (() => void)[] = [];
+      const idle = (): Promise<void> => (answering === 0 ? Promise.resolve() : new Promise((resolve) => waiting.push(resolve)));
+      const holding = (_req: unknown, res: ServerResponse, next: () => void): void => {
+        answering += 1;
+        let done = false;
+        const end = (): void => {
+          if (done) return;
+          done = true;
+          clearTimeout(longest);
+          answering -= 1;
+          if (answering > 0) return;
+          const go = waiting;
+          waiting = [];
+          for (const resolve of go) resolve();
+        };
+        const longest = setTimeout(end, ANSWERING_MS);
+        longest.unref();
+        res.once('finish', end);
+        res.once('close', end);
+        next();
+      };
       // The types of `fudic:<id>`, on disk before the editor or the live check asks (SDD-60
       // §3.11), and again whenever a `.fudapi` — or the `package.json` that lists the libraries
       // — changes. What was generated from the old text is stale in every graph: the modules,
@@ -1289,8 +1419,18 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // process it held `listen` for all of it. The machine that checks is imported here only
       // if the child dies — it loads TypeScript, most of a second, and `vite preview` loads this
       // plugin without ever checking anything.
+      //
+      // Started once dev's own start is done (`devStart`): the first check builds the whole
+      // program for seconds, and in a workspace three of them took the cores the first pages
+      // needed (finding 172). The first page never waited for it — it shows on the last verdict
+      // — so it only says its verdict a little later.
       let live = NO_LIVE_CHECK;
-      if (userOptions.liveCheck !== false) {
+      let closed = false;
+      server.httpServer?.once('close', () => {
+        closed = true;
+      });
+      const startChecking = (): void => {
+        if (userOptions.liveCheck === false || closed) return;
         const checker = resilientChecker(startLiveChecker(root), async () => {
           const { createProjectChecker } = await import('@fudic/typecheck');
           return createProjectChecker({ root });
@@ -1302,7 +1442,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         });
         live = started;
         oneVoice(server, started);
-      }
+      };
       // Dev serves the bootstraps at stable root URLs (so the SW would register at root
       // scope), but registers nothing unless `sw.json` says `"dev": "preview"` (§4.11).
       const scripts = new Map<string, string>([
@@ -1322,6 +1462,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         server.ssrLoadModule(WRAPPER_PREFIX + pattern) as Promise<RenderModule>;
       // The routes of the last `routes()`, by pattern: what `prepare` checks the graph of.
       const devBuilds = new Map<string, RouteBuild>();
+      // What the last discovery found, whole: what dev's start says about it.
+      let devDiscovered: DiscoverResult | undefined;
+      // The last route table dev served, and what it was discovered from.
+      let lastRoutes:
+        | { readonly paths: readonly string[]; readonly stamp: string; readonly moved: number; readonly list: ReturnType<ServerApp['routes']>; readonly ambiguous?: FileDiagnostic }
+        | undefined;
       // In an app with languages, the first locale's root: the one its pages load, so the
       // functions and the pages read and write the same modules (as the edge pass does).
       const rootId = locales.length < 2 ? SERVER_ROOT_ID : withLocale(SERVER_ROOT_ID, locales[0]!);
@@ -1333,17 +1479,28 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         get headers() {
           return devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders)));
         },
-        // Route discovery is cheap and dev adds/removes files: re-read on each request so a new
-        // `.fud` is routable without restarting the server.
+        // Dev adds and removes files: a new `.fud` is routable without restarting the server.
         routes: () => {
+          // Discovered again only when something moved (finding 172): a file the watcher saw, a
+          // folder of the routes — a route written a moment ago moves its folder's time, and is
+          // routable before the watcher has said a word — or the error page a library of the
+          // chain offers, which no watcher of this app looks at.
+          if (lastRoutes !== undefined && lastRoutes.moved === moved && pathsStamp(lastRoutes.paths) === lastRoutes.stamp) {
+            if (lastRoutes.ambiguous !== undefined) toOverlay(server, new Error(reportText(lastRoutes.ambiguous, root)));
+            return lastRoutes.list;
+          }
+          const seen = moved;
+          const paths = [...routeFolders(join(root, options.routesDir)), ...libraryErrorFiles(root, nodePackageFs())];
+          const stamp = pathsStamp(paths);
           const discovered = discover();
+          devDiscovered = discovered;
           ({ routes: builds, errorPages } = discovered);
           // Two libraries offering an error page and none of the app's (SDD-87 §3.8): in the
           // overlay, for as long as it lasts — the next request after it is fixed shows nothing.
           const ambiguous = discovered.diagnostics.find((d) => d.code === AMBIGUOUS_ERROR_PAGE);
           if (ambiguous !== undefined) toOverlay(server, new Error(reportText(ambiguous, root)));
           devBuilds.clear();
-          return builds
+          const list = builds
             .filter((rb) => rb.decision.mode !== 'excluded')
             .map((rb) => {
               devBuilds.set(rb.route.pattern, rb);
@@ -1357,6 +1514,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
                 },
               };
             });
+          lastRoutes = { paths, stamp, moved: seen, list, ...(ambiguous === undefined ? {} : { ambiguous }) };
+          return list;
         },
         module: devLoad,
         errorPage: async (locale) => {
@@ -1371,6 +1530,53 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           hasApi()
             ? ((await server.ssrLoadModule(rootId)) as { readonly handler: ContractsHandler }).handler(fnOptions)(request)
             : noFunction(),
+      };
+      // Dev's start, once it listens: the routes — unless a request has asked for them already —
+      // what discovering them had to say, every page's graph in the background, and then what
+      // the links name and FUD0742. Said in the terminal: a dev server does not die over its
+      // start, and the overlay shows a page's own problems when it is asked for (§4.5).
+      const devStart = async (): Promise<void> => {
+        devApp.routes();
+        const discovered = devDiscovered!;
+        // A page nobody named in the app is said somewhere (SDD-87 §3.9): the build, and dev's start.
+        const fromLibrary = errorPageLine(discovered, root);
+        if (fromLibrary !== undefined) logger?.info(fromLibrary);
+        for (const d of discovered.diagnostics) logger?.warn(reportText(d, root));
+        // What the first page needs, ready before a person has opened it: the catalogs, read,
+        // and the root page's module, compiled but not run — Vite's own warmup, which a request
+        // that comes meanwhile shares rather than repeats.
+        for (const locale of locales) catalogs?.of(locale);
+        // Its page itself too: the wrapper's imports are not warmed with it, and the page is what
+        // takes the time.
+        const home = builds.find((rb) => rb.route.pattern === '/');
+        if (home !== undefined) {
+          await Promise.all([
+            server.environments.ssr.warmupRequest(WRAPPER_PREFIX + home.route.pattern),
+            server.environments.ssr.warmupRequest(pageModuleOf(home)),
+          ]);
+        }
+        await dev.warm(
+          pages()
+            .filter((rb) => rb.decision.mode !== 'excluded')
+            .map((rb) => rb.absPath),
+          idle,
+        );
+        // After the coordinator, which waits for the graphs and not for these.
+        startChecking();
+        setImmediate(saidAtStart);
+      };
+      const saidAtStart = (): void => {
+        reporter.report(
+          {
+            warn: (line) => void logger?.warn(line.message),
+            // Said, and the server goes on: the sink is the build's, which stops there.
+            error: (line): never => {
+              logger?.error(line.message);
+              return undefined as never;
+            },
+          },
+          [...linksSaid(), ...unadoptedSaid()],
+        );
       };
       const devServer = createServer(devApp, {
         dev: true,
@@ -1540,6 +1746,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // for what nothing answered, `_error.fud` as a `404` (SDD-73 §4.3). Registered with `post`
       // so it runs after Vite's own middlewares, and every file Vite serves is served first.
       return () => {
+        server.middlewares.use(holding);
         server.middlewares.use(nodeMiddleware(devServer, { notFound: true }));
         server.middlewares.use(bareNotFound);
       };
@@ -1695,36 +1902,35 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // shape, and there those rules are the correct ones.
       await report(this, styleWarnings);
 
-      const discovered = discover();
-      builds = discovered.routes;
-      errorPages = discovered.errorPages;
-      // A page nobody named in the app is said somewhere (SDD-87 §3.9): the build, and dev's start.
-      const fromLibrary = errorPageLine(discovered, root);
-      if (fromLibrary !== undefined) logger?.info(fromLibrary);
-      // With the severity each one has in a build: an error said as a warning is a build that
-      // lies (SDD-35 §1.2). And what parsing the routes said, which used to be dropped (§1.1):
-      // the typecheck already said it, so the reporter stays quiet about it.
-      //
-      // In dev, warnings as before: a dev server does not die on a typo at startup, and the
-      // parse errors are the live check's to show, in the overlay (§4.5).
-      if (!isDev) {
-        await report(this, discovered.diagnostics);
-        await report(this, discovered.parse);
-      } else {
-        for (const d of discovered.diagnostics) this.warn(reportText(d, root));
+      // A dev server says all of this once it listens (`devStart`, in `configureServer`): the
+      // routes, what they had to say, the links and FUD0742 each read every route, and a server
+      // that waits for them before it listens is a developer waiting for nothing (finding 172).
+      // The plugin in dev with no server to start says it here, as it always did.
+      if (!serving) {
+        const discovered = discover();
+        builds = discovered.routes;
+        errorPages = discovered.errorPages;
+        // A page nobody named in the app is said somewhere (SDD-87 §3.9): the build, and dev's start.
+        const fromLibrary = errorPageLine(discovered, root);
+        if (fromLibrary !== undefined) logger?.info(fromLibrary);
+        // With the severity each one has in a build: an error said as a warning is a build that
+        // lies (SDD-35 §1.2). And what parsing the routes said, which used to be dropped (§1.1):
+        // the typecheck already said it, so the reporter stays quiet about it.
+        //
+        // In dev, warnings: a dev server does not die on a typo at startup, and the parse errors
+        // are the live check's to show, in the overlay (§4.5).
+        if (!isDev) {
+          await report(this, discovered.diagnostics);
+          await report(this, discovered.parse);
+        } else {
+          for (const d of discovered.diagnostics) this.warn(reportText(d, root));
+        }
+        // What the links NAME, before anything walks them (SDD-43 §4.3). The graph walk reads
+        // every file it reaches and stops at the first one it cannot, with an `ENOENT` naming
+        // a path the author never wrote — so the questions only a resolver can answer are
+        // asked here, where there is still something to say about them.
+        await report(this, linksSaid());
       }
-
-      // What the links NAME, before anything walks them (SDD-43 §4.3). The graph walk reads
-      // every file it reaches and stops at the first one it cannot, with an `ENOENT` naming
-      // a path the author never wrote — so the questions only a resolver can answer are
-      // asked here, where there is still something to say about them.
-      await report(
-        this,
-        checkLinks(
-          builds.map((rb) => rb.absPath),
-          linkCheckIo,
-        ),
-      );
 
       // The coordinators (SDD-45 §4.4): one per route, named by its content, so two routes
       // that need the same pieces produce the same file and a route with nothing to hydrate
@@ -1808,26 +2014,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         }
       }
 
-      // FUD0742, and it is the BUILD's rather than the emit's because what it is about is
-      // the PROJECT: a sheet that nothing adopts. The emit sees one file at a time, so the
-      // same fact stated there would be one warning per route for a single mistake.
-      // THIS project's own sheets, not the chain's: a library's guide is adopted by the
-      // library's own components, and whether this project defines any says nothing about it.
-      // Nor a sheet its style guide imports (SDD-79): that one reaches every page through the
-      // guide, and a project just created has no component yet.
-      // Nor with no route at all: the components a project defines are found through the
-      // routes that link them, so with none the answer is unknown, not "none". That is the
-      // workbench opening a flow, whose pages are written after Vite starts — and under
-      // `"warnings": "error"` (SDD-83) a false warning there stopped the server. The dev server's
-      // `/_guide` (CLI-43) is no route of the project's.
-      if (
-        appRoutes(builds).length > 0 &&
-        styleChains !== null &&
-        ownSheets(styleChains, root) > 0 &&
-        discoverComponents(pages(), io).length === 0
-      ) {
-        await report(this, [FUD0742()]);
-      }
+      // A sheet nothing adopts (FUD0742): dev says it once it listens.
+      if (!serving) await report(this, unadoptedSaid());
       if (isDev) {
         // Dev has no emitFile/generateBundle: the module graph serves the wrappers and
         // bootstraps, and configureServer serves the manifest.
@@ -2040,32 +2228,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         return apiModule(bare.slice(API_SCHEME.length), side, localeOf(id)) ?? null;
       }
       if (id === MAIN_ID || id.startsWith(`${MAIN_ID}?`)) {
-        const dir = chunkDir(localeOf(id), locales);
-        // DEV's coordinator, and there is ONE for the whole application (SDD-45 §4.15): dev
-        // builds nothing and optimises nothing, what it needs is a URL that does not move
-        // between reloads. So the question is the app's — if no component anywhere writes a
-        // DI call, the module does not name the injector and nothing of it is served.
-        //
-        // The same generator as a build's, which is the point: the startup has one shape in
-        // both places, and dev and build do not become two programs.
-        const { params } = coordinatorParams(
-          isDev
-            ? { mode: 'dev', urlPrefix: devClientPrefix(base) + dir }
-            : { mode: 'build', base, ...(dir === '' ? {} : { dir }) },
-        );
-        const coordinator = coordinatorFor(
-          {
-            hydrates: true,
-            injects: discoverComponents(pages(), io).some((c) => c.usesDi),
-            // One coordinator for every page in dev: it reads parts when any route has them. On
-            // a page without, the reader finds no marker and the end blocks are read as ever.
-            parted: builds.some((rb) => routeInParts(rb.absPath, io)),
-          },
-          params,
-        );
-        // `hydrates: true` above, so there is always one: in dev the tag is served at a fixed
-        // URL for every page, and which pages hydrate is still the head's decision.
-        return coordinator === null ? null : coordinator.source;
+        // What it asks of every page is answered by the graphs dev resolves in the background.
+        return isDev ? warming.then(() => mainSource(id)) : mainSource(id);
       }
       if (id === BOOT_ID) {
         // The half that is loaded unconditionally (BUG-31 §T2), so it carries the one thing

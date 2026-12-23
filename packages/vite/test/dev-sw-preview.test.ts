@@ -72,18 +72,6 @@ describe('vite dev — "dev": "preview" (finding 15)', () => {
 
   it('links again only for a change of the app: what fudic writes under .fudic is not one', async () => {
     const page = join(root, 'src/routes/index.fud');
-    /** The next event of the watcher for `file`, once the server has heard it too. */
-    const heard = (file: string): Promise<void> =>
-      new Promise((resolve) => {
-        const on = (path: string): void => {
-          if (path.replace(/\\/gu, '/') !== file.replace(/\\/gu, '/')) return;
-          server.watcher.off('add', on);
-          server.watcher.off('change', on);
-          resolve();
-        };
-        server.watcher.on('add', on);
-        server.watcher.on('change', on);
-      });
     // The page reads a word from a module the watcher does not look at (it ignores node_modules):
     // only a new link pass reads it again.
     const word = join(root, 'node_modules/words/word.js');
@@ -95,12 +83,12 @@ describe('vite dev — "dev": "preview" (finding 15)', () => {
     );
     await expect.poll(async () => (await chunk()).text(), { timeout: 30_000, interval: 200 }).toContain('uno');
     writeFileSync(word, 'export const word = "dos";\n');
-    // The CSP needs, the shots of a workbench run: written under .fudic while the app runs.
+    // The CSP needs, the shots of a workbench run: written under .fudic while the app runs. The
+    // watcher does not even look there any more (finding 172), so there is no event to wait for:
+    // a while, and the chunk is the one it was.
     mkdirSync(join(root, '.fudic/runs'), { recursive: true });
-    const shot = join(root, '.fudic/runs/shot.png');
-    const written = heard(shot);
-    writeFileSync(shot, 'png');
-    await written;
+    writeFileSync(join(root, '.fudic/runs/shot.png'), 'png');
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     expect(await (await chunk()).text()).toContain('uno');
     // A file of the app does.
     writeFileSync(join(root, 'src/note.ts'), 'export const note = 1;\n');

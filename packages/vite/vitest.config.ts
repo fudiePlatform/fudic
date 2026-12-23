@@ -60,6 +60,8 @@ export default defineConfig({
         // SDD-95: where a prerender error was thrown, and the modules shared by content.
         'src/error-location.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'src/snippet-modules.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // Finding 172: dev's io, which remembers what it can check against the disk.
+        'src/io.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
       },
     },
   },

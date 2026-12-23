@@ -188,6 +188,13 @@ export const PAGE_NAME_PREFIX = 'c';
 export const CLIENT_NAME_PREFIX = 'h';
 
 /**
+ * The folder of what fudic writes inside a project — the guide page, the types of the contracts,
+ * what the CSP needs, the edge. Nothing in it is a source of the app: a change there moves no
+ * graph and no route.
+ */
+export const FUDIC_DIR = '.fudic';
+
+/**
  * Where the SERVER-ONLY artifacts are written: sibling of `outDir`, never inside it
  * (BUG-09 §4.1). `outDir` is what a static host publishes; the edge wrappers call
  * `@server load` and drag its whole import graph, so they must not be in there.

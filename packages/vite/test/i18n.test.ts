@@ -285,7 +285,7 @@ describe('catalogs, read and never written (§4.10)', () => {
 
   it('a valid translation compiles; missing, empty and invalid ones are the original text', () => {
     write({ Hola: 'Hello', Vacío: '', Roto: 'Broken {' });
-    const compile = new Catalogs(root, ['es', 'en'], false).compileFor('en');
+    const compile = new Catalogs(root, ['es', 'en']).compileFor('en');
     expect(compile.locale).toBe('en');
     expect(compile.locales).toEqual(['es', 'en']);
     expect(compile.translate(message('Hola'))).toBeDefined();
@@ -300,39 +300,38 @@ describe('catalogs, read and never written (§4.10)', () => {
     const key = messageKey('routes/about.fud', 'Cerrar panel');
     const entry = { source: 'Cerrar panel', translation: 'Close', review: 'Cerrar', where: 'src/routes/about.fud:1', at: 0 };
     writeFileSync(join(root, 'src', 'locales', 'en', 'routes', 'about.json'), JSON.stringify({ 'routes/about.fud': { [key]: entry } }));
-    expect(new Catalogs(root, ['es', 'en'], false).compileFor('en').translate(message('Cerrar panel'))).toEqual(['Close']);
+    expect(new Catalogs(root, ['es', 'en']).compileFor('en').translate(message('Cerrar panel'))).toEqual(['Close']);
   });
 
   it('a file that cannot be read is empty, and the rest of the folder still translates', () => {
     write({ Hola: 'Hello' });
     writeFileSync(join(root, 'src', 'locales', 'en', 'broken.json'), '{ "x": ');
-    expect(new Catalogs(root, ['es', 'en'], false).compileFor('en').translate(message('Hola'))).toEqual(['Hello']);
+    expect(new Catalogs(root, ['es', 'en']).compileFor('en').translate(message('Hola'))).toEqual(['Hello']);
   });
 
   it('a catalog that is not there is an empty one', () => {
-    expect(new Catalogs(root, ['es', 'en'], false).of('fr')).toEqual({});
+    expect(new Catalogs(root, ['es', 'en']).of('fr')).toEqual({});
   });
 
   it('hands the compile the bases of the apps of the origin, / when it is given none (finding 157)', () => {
-    expect(new Catalogs(root, ['es', 'en'], false).compileFor('en').bases).toEqual(['/']);
-    expect(new Catalogs(root, ['es', 'en'], false, ['/mcp/', '/']).compileFor('en').bases).toEqual(['/mcp/', '/']);
+    expect(new Catalogs(root, ['es', 'en']).compileFor('en').bases).toEqual(['/']);
+    expect(new Catalogs(root, ['es', 'en'], ['/mcp/', '/']).compileFor('en').bases).toEqual(['/mcp/', '/']);
     // The site and the <meta> of the project travel to the compile (findings 163 and 164).
     const meta = { text: ['og:title'], url: ['og:url'] };
-    const full = new Catalogs(root, ['es', 'en'], false, ['/'], 'https://example.com', meta).compileFor('en');
+    const full = new Catalogs(root, ['es', 'en'], ['/'], 'https://example.com', meta).compileFor('en');
     expect([full.site, full.meta]).toEqual(['https://example.com', meta]);
-    expect(new Catalogs(root, ['es', 'en'], false).compileFor('en')).not.toHaveProperty('site');
-    expect(new Catalogs(root, ['es', 'en'], false).compileFor('en')).not.toHaveProperty('meta');
+    expect(new Catalogs(root, ['es', 'en']).compileFor('en')).not.toHaveProperty('site');
+    expect(new Catalogs(root, ['es', 'en']).compileFor('en')).not.toHaveProperty('meta');
   });
 
-  it('a build reads each once; dev, on every compile', () => {
+  it('reads each once, and again after forget: what dev does when a catalog moves (finding 172)', () => {
     write({ Hola: 'Hello' });
-    const build = new Catalogs(root, ['es', 'en'], false);
-    const dev = new Catalogs(root, ['es', 'en'], true);
-    const first = build.of('en');
-    expect(dev.of('en')).toEqual(first);
+    const catalogs = new Catalogs(root, ['es', 'en']);
+    const first = catalogs.of('en');
     write({ Hola: 'Hi' });
-    expect(build.of('en')).toBe(first);
-    expect(dev.of('en')).not.toEqual(first);
+    expect(catalogs.of('en')).toBe(first);
+    catalogs.forget();
+    expect(catalogs.of('en')).not.toEqual(first);
   });
 });
 
@@ -341,7 +340,7 @@ describe('LocaleIos', () => {
   const base = (): ResolveIo => ({ read: () => '<p>Hola</p>' }) as unknown as ResolveIo;
 
   it('a build keeps one io per locale and base; a new base starts over', () => {
-    const ios = new LocaleIos(new Catalogs(root, ['es', 'en'], false), false);
+    const ios = new LocaleIos(new Catalogs(root, ['es', 'en']), false);
     const one = base();
     const en = ios.for(one, 'en');
     expect(ios.for(one, 'en')).toBe(en);
@@ -349,11 +348,20 @@ describe('LocaleIos', () => {
     expect(ios.for(base(), 'en')).not.toBe(en);
   });
 
-  it('dev, a fresh one every time', () => {
-    const ios = new LocaleIos(new Catalogs(root, ['es', 'en'], true), true);
+  it('dev keeps one per locale with no memory of a build, until forget (finding 172)', () => {
+    const ios = new LocaleIos(new Catalogs(root, ['es', 'en']), true);
     const one = base();
-    expect(ios.for(one, 'en')).not.toBe(ios.for(one, 'en'));
-    expect(ios.for(one, 'en').read('/x.fud')).toContain('Hola');
+    const en = ios.for(one, 'en');
+    expect(ios.for(one, 'en')).toBe(en);
+    expect('remember' in en).toBe(false);
+    expect(en.read('/x.fud')).toContain('Hola');
+    ios.forget();
+    expect(ios.for(one, 'en')).not.toBe(en);
+  });
+
+  it('a build keeps what it compiled in its own memory', () => {
+    const ios = new LocaleIos(new Catalogs(root, ['es', 'en']), false);
+    expect('remember' in ios.for(base(), 'en')).toBe(true);
   });
 });
 

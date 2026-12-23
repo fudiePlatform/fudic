@@ -108,6 +108,26 @@ export interface PackageSheets {
  * Everything is cached by package root: a build transforms hundreds of files and the chain of
  * a package is a fact of `package.json` files that does not change while it runs.
  */
+/**
+ * `io` with each answer kept: the chains are read once per instance — the plugin makes a new one
+ * whenever a sheet, a guide or `fudic.json` changes — and every page of an app asks the same
+ * files of the same packages.
+ */
+function remembering(io: GuideFs): GuideFs {
+  const files = new Map<string, string | undefined>();
+  const reals = new Map<string, string>();
+  const folders = new Map<string, readonly string[] | undefined>();
+  const kept = <T>(memory: Map<string, T>, key: string, ask: (key: string) => T): T => {
+    if (!memory.has(key)) memory.set(key, ask(key));
+    return memory.get(key) as T;
+  };
+  return {
+    readFile: (path) => kept(files, path, (p) => io.readFile(p)),
+    realPath: (path) => kept(reals, path, (p) => io.realPath(p)),
+    cssFiles: (dir) => kept(folders, dir, (d) => io.cssFiles(d)),
+  };
+}
+
 export class ProjectStyleChains {
   readonly #root: string;
   readonly #io: GuideFs;
@@ -125,13 +145,15 @@ export class ProjectStyleChains {
     // build whose root is reached through a symlink would otherwise read its own sheets
     // twice, under two keys, and report what it found about them twice too.
     this.#root = toPosix(io.realPath(toPosix(root)));
-    this.#io = io;
+    this.#io = remembering(io);
+    // Through the same memory: `exists` and `read` of one file are one read.
+    const remembered = this.#io;
     this.#config = {
-      exists: (path) => io.readFile(path) !== undefined,
+      exists: (path) => remembered.readFile(path) !== undefined,
       // `readProjectStyles` asks `exists` first and reads in the same tick, so the two
       // cannot disagree; the assertion is for the type, and a fallback here would be a
       // branch nothing can take.
-      read: (path) => io.readFile(path) as string,
+      read: (path) => remembered.readFile(path) as string,
     };
   }
 
@@ -188,12 +210,17 @@ export class ProjectStyleChains {
   /** Entry file → its guides, flattened from its folder. */
   readonly #entryGuides = new Map<string, readonly GuideSheet[]>();
 
-  /** The guides the page `file` links, root of its chain first, as `file` sees them. */
+  /**
+   * The guides the page `file` links, root of its chain first, as `file` sees them. Kept by
+   * folder: a guide is read relative to the folder of the page, and every page of one folder
+   * sees it the same (finding 172: read again for each page, it was a third of a dev render).
+   */
   guidesFor(file: string): readonly GuideSheet[] {
-    const key = toPosix(file);
+    const path = toPosix(file);
+    const key = dirname(path);
     const cached = this.#entryGuides.get(key);
     if (cached !== undefined) return cached;
-    const guides = this.#sheetsFor(key).guides.map((g) => entryGuide(g, key, this.#io));
+    const guides = this.#sheetsFor(path).guides.map((g) => entryGuide(g, path, this.#io));
     this.#entryGuides.set(key, guides);
     return guides;
   }

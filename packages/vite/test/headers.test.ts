@@ -3,7 +3,7 @@
  * them, and the checks that need the output (criteria 13, 14, 18 and 19, the build's part).
  */
 
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -132,6 +132,15 @@ describe('what the output needs (§3.4)', () => {
     const root = mkdtempSync(join(tmpdir(), 'fudic-needs-'));
     writeCspNeeds(root, { page: [polyfill] });
     expect(JSON.parse(readFileSync(join(root, CSP_NEEDS_FILE), 'utf8'))).toEqual({ 'page.headers': [polyfill] });
+    // The same needs again write nothing: dev renders every page through here, and each write
+    // woke the watchers of the project (finding 172). New ones are written.
+    const written = statSync(join(root, CSP_NEEDS_FILE)).mtimeMs;
+    utimesSync(join(root, CSP_NEEDS_FILE), new Date(0), new Date(0));
+    writeCspNeeds(root, { page: [polyfill] });
+    expect(statSync(join(root, CSP_NEEDS_FILE)).mtimeMs).toBe(0);
+    writeCspNeeds(root, { page: [polyfill, policy] });
+    expect(statSync(join(root, CSP_NEEDS_FILE)).mtimeMs).toBeGreaterThanOrEqual(written);
+    rmSync(root, { recursive: true, force: true });
   });
 });
 

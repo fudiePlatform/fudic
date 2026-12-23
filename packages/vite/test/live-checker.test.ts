@@ -8,7 +8,7 @@
  */
 
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { constants, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -78,6 +78,18 @@ describe('startLiveChecker', () => {
 
   it('is the script one directory above `src`, next to the one above `dist`', () => {
     expect(LIVE_CHECK_SCRIPT.href).toMatch(/\/worker\/live-check\.mjs$/u);
+  });
+
+  it('runs below the server, which answers the pages first (finding 172)', async () => {
+    const checker = startLiveChecker(
+      '/p',
+      script(`
+import { getPriority } from 'node:os';
+process.on('message', (m) => process.send({ id: m.id, report: { problems: [], project: [], inputs: [String(getPriority())] } }));
+process.on('disconnect', () => process.exit(0));
+`),
+    );
+    expect((await checker.check()).inputs).toEqual([String(constants.priority.PRIORITY_BELOW_NORMAL)]);
   });
 
   it('resolves each check with the report of its own id, given the root and what was invalidated', async () => {

@@ -11,9 +11,10 @@
  *     compile the same files with the same arguments, and used to do it three times.
  *
  * The memory travels INSIDE the `ResolveIo` every pass already receives, so no signature had
- * to grow a parameter: a build hands out an io that remembers, `vite dev` keeps the plain one
- * — there the files DO change between two requests, and a remembered answer would be a page
- * that ignores the save.
+ * to grow a parameter: a build hands out an io that remembers. `vite dev` hands out one that
+ * keeps only graphs, and checks each against the disk before handing it out (`devIo`): there the
+ * files DO change between two requests, and a remembered answer would be a page that ignores the
+ * save.
  */
 
 import { resolveDocument, type DocumentGraph, type ResolveIo } from '@fudic/compiler';
@@ -44,7 +45,13 @@ export function remembered<T>(io: ResolveIo, key: string, produce: () => T): T {
   return 'remember' in io ? (io as BuildIo).remember(key, produce) : produce();
 }
 
-/** The graph of a document, resolved once per build. */
+/** An io that keeps graphs by its own rule: dev's, which checks them against the disk (`devIo`). */
+export interface GraphMemory {
+  graphOf(absPath: string): DocumentGraph;
+}
+
+/** The graph of a document, resolved once per build — or kept by the io, when it keeps them. */
 export function graphOf(absPath: string, io: ResolveIo): DocumentGraph {
+  if ('graphOf' in io) return (io as ResolveIo & GraphMemory).graphOf(absPath);
   return remembered(io, `graph:${absPath}`, () => resolveDocument(absPath, io).value);
 }
