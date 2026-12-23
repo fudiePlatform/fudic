@@ -834,3 +834,63 @@ Nada.
   Los scripts salen de la caché de disco y Chrome les pone el protocolo con el que se bajaron; el
   HTML (`no-cache`) se revalida en la red por la conexión que Chrome tenga abierta, a menudo la TCP
   (h2), que vive más que la QUIC ociosa. El protocolo lo negocian Chrome y Cloudflare.
+
+**El despliegue real (tareas 45 y 46, 2026-12-23, con fudic.dev activo).** La web se publicó desde
+la rama con el servidor de SDD-95; `examples/basic`, en `basic.pedrohurt.workers.dev`, solo para
+medir. Lo medido:
+
+- *`request.signal` (criterio 37).* `/espera` de `basic` escribe en el log cuando el navegador se va.
+  Un cliente que corta a 1 s: el Worker sale `canceled` a los 859 ms y el log tiene las tres esperas
+  paradas (2 000, 3 000 y 5 000 ms). Sin cortar, la página tarda los 5 s y sale `ok`.
+- *El secreto (criterio 38).* El token CSRF de una cookie es el HMAC del secreto: el mismo cookie
+  dio el mismo token antes y después de un segundo `fudic deploy`, que no tocó `FUDIC_SECRET`.
+- *El `103` (criterio 39).* En fudic.dev, con Early Hints activo, la segunda navegación a una página
+  `ssg`, a una de diagnósticos, a `/mcp/` y a `/tutorials/` recibe su `103`. **Solo lleva la
+  fuente**: Cloudflare copia al `103` los `Link` `preload` y `preconnect` y descarta los
+  `modulepreload` (Pedro lo vio igual en Chrome y Firefox). No se duplican como `preload` (Pedro: no
+  es lo correcto para un módulo); los módulos llegan con el `Link` de la respuesta.
+- *Observatory (criterio 40).* fudic.dev: A+, 160 puntos, 12 de 12.
+- *HSTS y `FUD1604` (criterio 41).* HSTS sale por HTTPS; en una ronda por los 524 códigos en los dos
+  idiomas (1 048 páginas y cinco `404`), el log del Worker no tiene ningún `FUD1604`.
+- *La CPU (criterio 42).* La misma ronda: todo `200` o `404`, ningún 1102, CPU mediana 1 ms y p99
+  6 ms. La primera petición de un isolate nuevo cuesta más: 8–18 ms. Una sonda (un Worker que no hace
+  nada) da 0 ms también en su primera petición, y nuestro mismo Worker, preguntado por algo que no
+  pinta, 0–1 ms: el arranque, que carga todo, no se cobra a la petición; lo que cuesta es la primera
+  vez que el isolate ejecuta el pintado. No se puede adelantar al arranque: pintar una página que se
+  sirve en cada petición genera su nonce, y Cloudflare no deja generar valores aleatorios fuera de
+  una petición (rechaza el despliegue). En ninguna medida Cloudflare cortó una petición.
+
+Lo que salió, arreglado:
+
+- *El código de servidor se cargaba en la primera petición.* El Worker cargaba al arrancar los
+  módulos de pintado, pero no el código de servidor que su `load` ejecuta (el catálogo de
+  diagnósticos, los middlewares), que se cargaba en la primera petición. Un módulo de ruta y
+  `functions.mjs` exportan ahora el `ready` de la raíz del servidor y `createWorker` lo espera al
+  arrancar; si falla, el Worker arranca igual y las peticiones dan el error de siempre.
+- *Un fichero que no es una página anunciaba el `Link` de una.* `headerPlan` daba a todo lo que hay
+  bajo una base lo que solo llevan las páginas, el `Link` incluido, salvo lo que cubre una regla de
+  `assets.headers`. En Cloudflare, el favicon, `fudic-boot`, `fudic-sw.js` y `fudic-routes.json`
+  salían con la precarga de la hoja de una página (la de `/:fudic*`), y cada página de `basic`
+  descargaba esa hoja además de la suya. `headerPlan` recibe ahora los ficheros que sirve el grupo y
+  lo apaga en cada uno que no es una página: por la carpeta más alta sin páginas, o por el fichero
+  cuando hay una página al lado. La web queda en 44 reglas de las 100 que admite Cloudflare.
+- *La hoja se pedía dos veces en la segunda visita (Pedro, en incógnito).* En la primera visita el
+  worker se instala mientras la página carga, y lo que una regla `cache-first` de `sw.json` guarda
+  le pasaba por delante: en la segunda, la página se lo pedía al worker y el worker volvía a pedirlo.
+  El script de arranque avisa ahora de todo lo que la página cargó de su origen, y el worker guarda,
+  además del runtime, lo que una regla `cache-first` reclama.
+- *Con Service Worker, lo que él guarda llevaba caché HTTP (Pedro).* La plantilla de
+  `assets.headers` daba un año a `/assets/**` y `/_fudic/**` también con worker, que guarda los dos:
+  el navegador los guardaba dos veces y los servía de su caché sin pasar por el worker. Revierte
+  SDD-84 §3.4: con worker, la plantilla los deja en `no-cache` (`fudic new` y un fichero que falta),
+  y `FUD1551` se da la vuelta: es una caché larga en lo que el worker guarda, el runtime incluido.
+  `examples/basic`, los cuatro tutoriales con worker, la guía del MCP y la página de cachés, al día.
+- *La web, solo en fudic.dev (Pedro).* `web/wrangler.fudic.jsonc` declara fudic.dev como dominio
+  propio y apaga `workers.dev` y las URLs de preview (staging las conserva). Wrangler escribe un
+  dominio propio como `fudic.dev (custom domain)`, sin `https://`, y `fudic deploy` no daba entonces
+  ninguna URL: `urlsOf` las lee también.
+
+Visto y no es de fudic: `www.fudic.dev` da `522` (un registro DNS que apunta a un origen que no
+responde; se arregla en Cloudflare); dos builds de `basic` difieren en `/vista`, cuya señal guarda
+`now()` y el prerender hornea la hora del build; y la página que pinta el worker sale sin
+`Cache-Control` ni HSTS, que no significan nada en una respuesta que no viene de la red.
