@@ -114,6 +114,9 @@ describe('publishUnit', () => {
   it('urlsOf: every https URL once', () => {
     expect(urlsOf('see https://a.dev and https://b.dev/x then https://a.dev')).toEqual(['https://a.dev', 'https://b.dev/x']);
     expect(urlsOf('nothing')).toEqual([]);
+    // A custom domain, as Wrangler prints it among the triggers; with workers.dev off it is the only one.
+    expect(urlsOf('Deployed shop triggers (1.02 sec)\n  shop.example.com (custom domain)\n  https://shop.example.com\n')).toEqual(['https://shop.example.com']);
+    expect(urlsOf('  https://a.workers.dev\n  shop.example.com (custom domain)\n')).toEqual(['https://a.workers.dev', 'https://shop.example.com']);
   });
 
   it('versionOf: the id Wrangler prints after "Current Version ID:"; none without it', () => {

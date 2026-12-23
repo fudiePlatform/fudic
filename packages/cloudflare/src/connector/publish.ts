@@ -15,8 +15,16 @@ import { randomSecret } from './preview.js';
 import { bucketOf, environmentsOf, workerOf } from './wrangler-config.js';
 import { runWrangler, wranglerBin, wranglerError } from './wrangler.js';
 
-/** Every URL Wrangler printed: the `workers.dev` one and the routes of the developer's file. */
-export const urlsOf = (text: string): readonly string[] => [...new Set(text.match(/https:\/\/[^\s"'<>]+/gu) ?? [])];
+/**
+ * Every URL Wrangler printed: the `workers.dev` one, the routes of the developer's file, and each
+ * custom domain, which it prints as `shop.example.com (custom domain)`.
+ */
+export const urlsOf = (text: string): readonly string[] => [
+  ...new Set([
+    ...(text.match(/https:\/\/[^\s"'<>]+/gu) ?? []),
+    ...[...text.matchAll(/([\w.-]+\.[a-z]{2,})\s+\(custom domain\)/giu)].map((m) => `https://${m[1]!}`),
+  ]),
+];
 
 /** The id of the version Wrangler published, as it prints it. */
 export const versionOf = (text: string): string | undefined => /Current Version ID:\s*([\w-]+)/u.exec(text)?.[1];
