@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 47 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 48 / 49 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -130,10 +130,10 @@
 > **Aparcadas** (Pedro, 2026-12-17): 45 y 46 esperan al dominio propio; la fase 7 va antes.
 > Retomadas el 2026-12-23 con fudic.dev activo, en la rama `sdd-92-despliegue-real` (sobre SDD-95).
 
-- [ ] **45. `examples/basic` publicado para medir y borrado después** (Pedro, 2026-12-11): solo
+- [x] **45. `examples/basic` publicado para medir y borrado después** (Pedro, 2026-12-11): solo
   para lo que no se ve en local (`request.signal`, criterio 37). El plan lo decide Pedro al
   publicar; medido, se borra. Su suite corre contra `wrangler dev` (tarea 41). Publicado en el plan
-  gratuito en `basic.pedrohurt.workers.dev` y medido (§8.2). **Falta borrarlo**, con su bucket
+  gratuito en `basic.pedrohurt.workers.dev`, medido (§8.2) y borrado el 2026-12-23 con su bucket
   `basic-uploads` y la sonda `fudic-cpu-probe`.
 - [ ] **46. Lo que solo se ve publicado**: `request.signal` (37), el secreto en dos despliegues (38),
   el `103` en un dominio propio (39), Observatory A+ (40), HSTS y `FUD1604` (41), la CPU del Worker
