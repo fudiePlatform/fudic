@@ -130,15 +130,21 @@ describe('server.mjs', () => {
   });
 
   it('functions: the server root’s handler when the app has them, none otherwise', async () => {
-    const { mod } = await load({ functions: 'functions.mjs' }, { 'functions.mjs': 'export const handler = (o) => o;\n' });
+    const { mod } = await load(
+      { functions: 'functions.mjs' },
+      { 'functions.mjs': 'export const handler = (o) => o;\nexport const ready = Promise.resolve("loaded");\n' },
+    );
     expect(mod.createApp(none).functions?.({ base: '/app/', dev: false, secureCookies: true }) as unknown).toEqual({
       base: '/app/',
       dev: false,
       secureCookies: true,
     });
+    // The root's `ready` goes with it: what a Worker awaits at start.
+    expect(await mod.createApp(none).ready).toBe('loaded');
     const { mod: bare, text } = await load({});
     expect(text).not.toContain('handler');
     expect(bare.createApp(none).functions).toBeUndefined();
+    expect(bare.createApp(none).ready).toBeUndefined();
   });
 });
 

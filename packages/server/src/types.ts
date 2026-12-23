@@ -80,6 +80,11 @@ export interface ServerApp {
   prerendered(pathname: string): Promise<string | null>;
   /** The server root's handler factory: functions, remote rules, the CSRF token. Absent: none. */
   readonly functions?: (options: FunctionsOptions) => Handler;
+  /**
+   * Settles once the code behind `functions` is loaded, as `RenderModule.ready` does for a route.
+   * Absent with no functions.
+   */
+  readonly ready?: Promise<unknown>;
 }
 
 /** How the server is mounted. Everything is optional, and the defaults are production's. */

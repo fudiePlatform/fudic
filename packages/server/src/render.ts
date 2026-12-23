@@ -13,6 +13,12 @@ export interface RenderModule {
   readonly render: (ctx: RenderContext) => ReadableStream<Uint8Array>;
   /** The data endpoint: its frames, once `load` and `layout` have resolved (SDD-70 §3.7). */
   readonly data?: (ctx: Omit<RenderContext, 'nonce'>) => Promise<ReadableStream<Uint8Array>>;
+  /**
+   * Settles once the server code its `load` runs is loaded: what a host that starts before its
+   * first request (a Worker) waits for, so that request does not pay for it. It rejects with the
+   * error of an implementation that could not be loaded, which the render reports too.
+   */
+  readonly ready?: Promise<unknown>;
 }
 
 /** Where `load` and `layout` write their status and headers (SDD-69 §3.3). */

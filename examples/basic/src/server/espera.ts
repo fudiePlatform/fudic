@@ -9,6 +9,7 @@ function after<T>(ms: number, value: T, signal: AbortSignal): Promise<T> {
     const timer = setTimeout(() => resolve(value), ms);
     signal.addEventListener('abort', () => {
       clearTimeout(timer);
+      console.info(`espera: the browser left, the ${ms} ms wait stops`);
       reject(signal.reason);
     });
   });

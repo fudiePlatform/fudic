@@ -138,6 +138,9 @@ export function emitRenderChunk(options: RenderChunkOptions): string {
     lines.push(`import { ready as $ready } from ${JSON.stringify(tagged(api.root))};`);
     lines.push(`import { ${pieces.join(', ')} } from ${JSON.stringify(tagged(`fudic:${api.id}`))};`);
     lines.push('import { implementation as $impl, runLoad as $runLoad, markFields as $markFields } from "@fudic/http/contract/server";');
+    // What a host that starts before its first request waits for: a Worker, whose start does not
+    // count as the CPU of a request.
+    lines.push('export { $ready as ready };');
     lines.push('');
     // The same names the rest of this module reads, on the registry. Each one waits for the
     // implementations: a duplicate or a wrong folder fails here, with its own message.

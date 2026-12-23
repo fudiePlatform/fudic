@@ -328,10 +328,12 @@ describe('functions.mjs with the functions of the .fudapi', () => {
   it("the root's handler answers them all, and the table names each one", () => {
     const table = [{ url: '/_fudic/fn/routes/r/save', method: 'PUT' }];
     const text = emitFunctionsModule({ api: SERVER_ROOT_ID, base: '/app/', table });
-    expect(text).toContain(`import { handler as $api } from "${SERVER_ROOT_ID}";`);
+    expect(text).toContain(`import { handler as $api, ready as $ready } from "${SERVER_ROOT_ID}";`);
     expect(text).toContain('export const handle = $api({ base: "/app/" });');
     // And the factory itself, which server.mjs hands to createServer with its options (SDD-81 §3.10).
     expect(text).toContain('export const handler = $api;');
+    // And the root's `ready`, which a Worker awaits at start so its first request does not load it.
+    expect(text).toContain('export const ready = $ready;');
     expect(text).toContain(JSON.stringify(table));
   });
 });

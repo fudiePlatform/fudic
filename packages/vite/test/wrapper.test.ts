@@ -62,6 +62,8 @@ describe('emitRenderChunk — the edge variant', () => {
     // `load` receives a `ServerContext` always, chain or not (SDD-56 §4.16).
     expect(code).toContain('import { markPrivate, pageContext, withRequest } from "@fudic/http/server";');
     expect(code).toContain('import { ready as $ready } from "fudic:$root/server";');
+    // Re-exported: a Worker awaits it at start, so its first request does not load the server code.
+    expect(code).toContain('export { $ready as ready };');
     expect(code).toContain('import { load as $load, paths as $paths } from "fudic:routes/customer/[id]";');
     expect(code).toContain('import { implementation as $impl, runLoad as $runLoad, markFields as $markFields } from "@fudic/http/contract/server";');
   });
