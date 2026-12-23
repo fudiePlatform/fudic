@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 28 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 29 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -111,7 +111,7 @@
   `edge/` y de los chunks del worker, comparados con la fase 0 y anotados en §8.2.
 - [x] **28. El primer byte** (criterios 21–22): el script de la tarea 1 sobre el build nuevo,
   comparado con la fase 0 y anotado en §8.2.
-- [ ] **29. Verde** (criterio 24): `pnpm typecheck`, `pnpm test`, `pnpm build` y el workflow
+- [x] **29. Verde** (criterio 24): `pnpm typecheck`, `pnpm test`, `pnpm build` y el workflow
   `close` completo.
 - [ ] **30. Pedro lo prueba** (criterio 25): la web en Chrome, Edge y Firefox, con y sin service
   worker. Con su visto bueno, la SDD pasa a `Hecho` y se anota en el registro del índice.
@@ -130,6 +130,13 @@ cada respuesta del worker) al día; `diagnostics` y `template-html.ts` al 100 %.
 Comprobado en local: los e2e de creación de `examples/basic` en `nosw`, y todas las páginas de
 su menú, en las dos variantes, cargan sin un error en la consola.
 
-Queda: 29 (un `close` completo en verde, con los
-suelos de los paquetes con deuda en su línea `COVERAGE`) y 30 (Pedro en el navegador). Después,
-`INDEX.md` (tabla y registro) y la CLI global por Verdaccio, con Verdaccio apagado al acabar.
+Hecho también: el `close` completo 51341363971 en verde, e2e del worker incluido, y cada paquete
+con deuda en o por encima de su suelo (el `close` de `main` 50520050591): `compiler`
+99,84 / 99,10 / 99,69 / 99,62 (suelo 99,83 / 99,04 / 99,65 / 99,60), `vite` 99,69 / 97,22 /
+99,65 / 99,46 (99,68 / 97,20 / 99,64 / 99,44), `transport` 99,12 / 98,17 / 98,50 / 99,11
+(99,12 / 98,15 / 98,49 / 99,11), `cli` igual que su suelo; el resto, al 100 % (líneas, ramas,
+funciones, sentencias). Para llegar se quitó código que no podía ejecutarse (detalle en el commit
+1581905d).
+
+Queda: 30 (Pedro en el navegador). Con su visto bueno, `INDEX.md` (tabla y registro) y la CLI
+global por Verdaccio, con Verdaccio apagado al acabar.
