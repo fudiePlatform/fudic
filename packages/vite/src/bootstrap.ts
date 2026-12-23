@@ -325,12 +325,10 @@ self.addEventListener('fetch', (e) => {
  * the tag is still in the head, and what it loads is empty. That is the one shape that keeps
  * the layout's markup independent of a decision taken in `sw.json`.
  */
-export function emitBootBootstrap(swUrlExpr: string | null, runtimePrefix = ''): string {
+export function emitBootBootstrap(swUrlExpr: string | null, report = false): string {
   if (swUrlExpr === null) return 'export {};\n';
   return [
-    `import { registerRenderServiceWorker, notifyLocation${
-      runtimePrefix === '' ? '' : ', notifyRuntimeUsed'
-    } } from '@fudic/transport';`,
+    `import { registerRenderServiceWorker, notifyLocation${report ? ', notifyRuntimeUsed' : ''} } from '@fudic/transport';`,
     `// Under \`require-trusted-types-for\` the URL of the worker is a script URL: it goes through the`,
     `// \`fudic\` policy, the one the runtime paints HTML with (SDD-84 §4.6).`,
     `import { trustedScriptUrlOf } from '@fudic/dom';`,
@@ -338,21 +336,20 @@ export function emitBootBootstrap(swUrlExpr: string | null, runtimePrefix = ''):
     `if ('serviceWorker' in navigator) {`,
     `  registerRenderServiceWorker(trustedScriptUrlOf(${swUrlExpr})).then(() => notifyLocation());`,
     `}`,
-    ...(runtimePrefix === ''
-      ? []
-      : [
+    ...(report
+      ? [
           '',
-          `// What this page used of the published runtime, told to the worker AFTER the load`,
-          `// (SDD-45 §4.5.1). On a first visit the worker was still installing while all of`,
-          `// this went past it, so without the notice the runtime is only cached on the second`,
-          `// visit — which is then the first one that can work offline. Reported and not`,
-          `// precached: these files are already in the browser, and the worker just keeps them.`,
+          `// What this page loaded from its origin, told to the worker AFTER the load (SDD-45 §4.5.1):`,
+          `// on a first visit the worker was still installing while all of it went past it. The worker`,
+          `// keeps what is its to keep (the published runtime, what a cache-first rule of sw.json`,
+          `// claims), so the next visit asks neither the network nor the browser's cache for it again.`,
           `if ('serviceWorker' in navigator) {`,
-          `  const report = () => { void notifyRuntimeUsed(${JSON.stringify(runtimePrefix)}); };`,
+          `  const report = () => { void notifyRuntimeUsed('/'); };`,
           `  if (document.readyState === 'complete') report();`,
           `  else addEventListener('load', report, { once: true });`,
           `}`,
-        ]),
+        ]
+      : []),
     '',
   ].join('\n');
 }

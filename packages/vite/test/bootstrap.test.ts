@@ -206,6 +206,15 @@ describe('emitBootBootstrap — the always-on half (BUG-31 T2)', () => {
     expect(code).not.toContain('installHydration');
   });
 
+  it('in a build, tells the worker after the load what the page loaded from its origin', () => {
+    const code = emitBootBootstrap('import.meta.ROLLUP_FILE_URL_sw', true);
+    expect(code).toContain("import { registerRenderServiceWorker, notifyLocation, notifyRuntimeUsed } from '@fudic/transport';");
+    expect(code).toContain("void notifyRuntimeUsed('/');");
+    expect(code).toContain("addEventListener('load', report, { once: true });");
+    // In dev, nothing: the files are the dev server's.
+    expect(emitBootBootstrap('import.meta.ROLLUP_FILE_URL_sw')).not.toContain('notifyRuntimeUsed');
+  });
+
   it('is an empty module when the page has no worker, so the tag can stay in the head', () => {
     // `export {};` and not an absent file: the layout's markup must not depend on a decision
     // taken in `sw.json`.

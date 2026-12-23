@@ -2075,7 +2075,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           hasWorker ? JSON.stringify(devUrl(base, DEV_SW_URL)) : null,
           // Nothing to report in dev: there the runtime is not published and its URLs are
           // the dev server's (§4.15).
-          isDev ? '' : `/${RUNTIME_DIR}/`,
+          !isDev,
         );
       }
       if (id === SW_ID) {
