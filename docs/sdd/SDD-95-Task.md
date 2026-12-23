@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 24 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 27 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -63,7 +63,7 @@
 - [x] **14. La página de error** (SDD-87) por el mismo camino.
 - [x] **15. Los tests del compilador con el escritor** (criterio 3): cambia solo cómo renderizan;
   su HTML esperado no se toca. Si uno cambia de HTML, se para y se cuenta.
-- [ ] **16. La comprobación contra la foto** (criterios 1, 2, 4, 5): `pnpm build` de la web y
+- [x] **16. La comprobación contra la foto** (criterios 1, 2, 4, 5): `pnpm build` de la web y
   `diff -r` contra la fase 0. Las rutas reactivas sin `@await`, página a página, con la única
   diferencia de §4.5. Los casos del criterio 4 y 5, con sus tests.
 
@@ -78,7 +78,7 @@
 - [x] **19. El módulo de cada función, por contenido** (§3.3, §8.2): `fudic:snippet/<huella>`, que
   recibe los `render` de sus componentes como parámetros y tiene su propio source map.
   `@fudic/vite` lo resuelve en cada pasada que compila un `.fud` y el bundler lo comparte.
-- [ ] **20. Tests de la fase** (criterios 7–13): markup una vez en servidor y plantilla una vez en
+- [x] **20. Tests de la fase** (criterios 7–13): markup una vez en servidor y plantilla una vez en
   cliente, el chunk compartido sin lo que no se llama, nombres libres, anidamiento, valores por
   defecto, source map, y los tests de SDD-29 sin cambios.
 
@@ -89,7 +89,7 @@
   `@fudic/vite` resuelve y carga esos módulos.
 - [x] **22. El módulo de ruta, sin código común** (`wrapper.ts`, §4.8): solo `RUNTIME`, `$ALT` y la
   llamada a `renderRoute`; el polyfill importado de `@fudic/ssr`.
-- [ ] **23. Tests de la fase** (criterios 14–16): `@fudic/vite` al 100 % en lo nuevo.
+- [x] **23. Tests de la fase** (criterios 14–16): `@fudic/vite` al 100 % en lo nuevo.
 
 ## Fase 5 — Lo viejo, fuera
 
@@ -118,88 +118,18 @@
 
 ---
 
-## Relevo (2026-12-20) — por dónde va
+## Relevo (2026-12-23) — por dónde va
 
-**Implementación** (la sesión que siga lee esto y el §8.2 de la spec; tests = la sesión «Test sdd-95»).
+Una sola sesión lleva ya código y tests. Hecho en esta, con sus tests: el error del prerender
+nombra el fichero y la línea del autor con el edge minificado; el grafo de precargas del `<head>`
+en línea ya no rompe el script de arranque con el edge minificado (era lo que dejaba sin hidratar
+las páginas de `examples/basic` en `nosw`); el criterio 2 como test contra lo que servía la foto;
+los tests que leían los formatos viejos de esta rama (cada lista de `Link` una vez, el nonce de
+cada respuesta del worker) al día; `diagnostics` y `template-html.ts` al 100 %. Detalle en §8.2.
 
-Hecho y commiteado, además de las tareas marcadas: snippets en cliente con la plantilla por trozos
-(`templatePart`/`templateOf` en `@fudic/dom`, e5dc2427); precargas en orden de dependencias
-(29098c8a); cada lista de `Link` una vez en `fudic-routes.json`, `deploy.json` y `server.mjs`
-(51d5849a y el anterior); el edge minificado en el build para todos los conectores, con mapas
-(a3a460ae); el mapa del módulo de un snippet contra su fichero (b3985ee3).
+Comprobado en local: los e2e de creación de `examples/basic` en `nosw`, y todas las páginas de
+su menú, en las dos variantes, cargan sin un error en la consola.
 
-Pendiente de src:
-
-- **La ubicación de un error del prerender** (petición de Pedro: con el edge minificado, los mapas
-  tienen que seguir llevando al fichero y la línea). Hay `vite/src/error-location.ts` (primer
-  marco de la pila que es fichero del proyecto, siguiendo `cause`) y `FUD0620` acepta `at`, pero el
-  test de la sesión de tests (`vite/test/build-prerender-errors.test.ts`, «a load that throws, with
-  the edge minified») sigue en rojo: el mensaje no trae ubicación. Falta averiguar por qué la pila
-  que llega no tiene el marco de `server/boom.ts`: si el `load` corre en otra capa que tira la pila o
-  la causa (la raíz de la API, `runLoad`), o si los mapas de los chunks de `.fudic/prerender-*` no se
-  aplican. Arreglarlo donde se pierde, no en el mensaje.
-
-Pendiente de tests: ver el relevo de la sesión de tests, abajo.
-
-**La hidratación se prueba contra `examples/basic`, no basta con la web.** Esta SDD cambia cómo el
-servidor escribe cada página y cómo el cliente crea sus plantillas (trozos de snippet, `state`
-por host, el `<body>` de una ruta reactiva en el id 0). La web no tiene rutas reactivas ni
-componentes que hidraten con snippets repetidos, así que compararla con la foto no prueba la
-hidratación. `examples/basic` usa todo lo que el framework permite y es donde puede romperse: sus
-e2e (todas sus variantes) tienen que pasar en el `close`, y antes de cerrar hay que abrirlo en el
-navegador y comprobar que cada página hidrata y responde. Sin eso, la tarea 29 no se marca.
-
-Cierre: tareas 29 y 30, `INDEX.md` (tabla y registro), y la CLI global por Verdaccio con
-Verdaccio apagado al acabar.
-
-**Tests** (sesión «Test sdd-95»; la que siga lee esto y la skill `implementar` §1.1: commitea por
-ruta, es la única que empuja y lanza el `close`).
-
-Estado en GitHub: el `close` completo (scope all) 50556233212, sobre 1412193d (fases 2–5 y sus
-tests), salió entero en verde, e2e de `examples/basic`, `workspace` y la web incluidos. Después
-se empujó bb4dc325 (run 50557530761, solo lo afectado): falló únicamente el criterio 7 de cliente,
-ya arreglado en e5dc2427. Lo que hay detrás de bb4dc325 se empuja al cerrar esta sesión (ver el
-último push de la rama) y no ha pasado aún por un `close`.
-
-Hecho, con sus tests:
-
-- 15 y 24, marcadas. Los tests de `@fudic/ssr` sin el árbol: `writer-diff` pasó a
-  `writer-tags.test.ts`, con lo que pintaba `SsrDom` fijado como esperado (sacado en bc7cbc8b, donde
-  los dos se comprobaron iguales). `ssr` al 100 %.
-- 16: criterios 4 y 5 contra el HTML que pintaba `main` (`compiler/test/emit/computed-tags.test.ts`
-  y el último bloque de `await-parts.test.ts`). El 1 lo comprobó la implementación contra la foto.
-- 20: criterios 7–13. `compiler/test/emit/snippet-functions.test.ts` (7 servidor y cliente, 10, 11,
-  contra el HTML de `main`), `compiler/test/emit/hydrate/snippet-parts.test.ts` (7 en cliente:
-  plantilla por trozos y la misma árbol en los dos caminos), `vite/test/build-snippets.test.ts`
-  (8, 9: un chunk compartido; lo que nadie llama, fuera, ni su componente),
-  `vite/test/transform-snippets.test.ts` (13, el mapa contra el fichero del snippet). El 12: los
-  tests de SDD-29 no cambian respecto a `main` (`git diff main -- packages/compiler/test/snippet`).
-- 23: criterio 14 y 15 en un build real (`vite/test/build-shared-sheets.test.ts`), 16 en
-  `wrapper.test.ts`; `snippet-modules.ts` al 100 %.
-- 26: `examples/workspace/tests/trabajador.spec.ts` (criterio 23: la página que pinta el worker es
-  byte a byte la del servidor, y el primer byte del cuerpo medido en los dos caminos por los
-  eventos de red del navegador). **Escrito y sin ejecutar todavía**: corre en el siguiente `close`.
-  Si pasa, se marca 26 y las cifras que anota van a §8.2.
-- Ampliación: precargas en orden de dependencias (`runtime-link.test.ts`); cada lista de `Link` una
-  vez (`deploy` y `cloudflare` al 100 %, `routeHints` en `transport`, `manifest`, `deploy-file`,
-  `server-module`); el markup del snippet una vez en cliente (`dom` al 100 %, `templatePart`,
-  `templateOf`, `templateInOf`).
-
-Pendiente:
-
-- **Rojo a propósito**: `vite/test/build-prerender-errors.test.ts`, «a load that throws, with the
-  edge minified» — espera que `FUD0620` nombre `server/boom.ts:4`. Lo arregla la implementación
-  (arriba). No se toca el test.
-- **`compiler/src/emit/template-html.ts` por debajo de su 100 %**: con solo `test/emit`, 99,13 %
-  sentencias y 90,54 % ramas (líneas 207–210, 222, 235 y otras): es el código nuevo de las regiones
-  de e5dc2427. Medirlo con la batería entera del compilador y cubrir lo que falte (o, si una rama
-  no se puede provocar, decírselo a la implementación: sobra código).
-- Criterio 2 como test: la página de error y las de diagnósticos de `site` comparadas con lo que
-  pintaba `main`, salvo §4.5. Para el HTML de referencia sirve un worktree de `main` aparte (con
-  `pnpm install` y el build de las dependencias del compilador) donde se ejecuta el mismo test.
-- Cobertura de lo nuevo en `@fudic/vite` (`transform.ts` y `plugin.ts` de snippets y hojas,
-  `server-module.ts`, `manifest.ts`, `deploy-file.ts`, `error-location.ts`) y en `@fudic/transport`
-  (`routeHints`): medida por fichero con `--coverage.include`.
-- 29: un `close` completo en verde con todo lo anterior, con `examples/basic` en todas sus variantes
-  (lo exige Pedro para la hidratación). Los suelos de los paquetes con deuda, en la línea
-  `COVERAGE` del log.
+Queda: 26 (el e2e del worker corre en el `close`), 29 (un `close` completo en verde, con los
+suelos de los paquetes con deuda en su línea `COVERAGE`) y 30 (Pedro en el navegador). Después,
+`INDEX.md` (tabla y registro) y la CLI global por Verdaccio, con Verdaccio apagado al acabar.

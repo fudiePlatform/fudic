@@ -803,3 +803,26 @@ de las precargas de ninguna página: solo lo cambia una pieza nueva o una que de
   prerender y el `server.mjs` activan los mapas de Node: un error sigue nombrando la línea que se
   escribió. `edge/` total (bruto / gzip): `site` 3 903 / 1 353 KB, `mcp` 648 / 223 KB,
   `tutorials` 2 308 / 805 KB. Los 508 `.html` y las 512 páginas renderizadas, iguales.
+
+**Lo que destapó el cierre (2026-12-23).**
+
+- *El grafo de precargas, roto con el edge minificado.* El `<head>` de una página sin worker lleva
+  el coordinador en línea, y en el módulo del edge ese coordinador es el texto de un literal cuyas
+  comillas elige el minificador. El marcador del grafo podía quedar sin escapar dentro de un
+  literal de otras comillas, y el grafo que se escribía en su sitio perdía un nivel de escape: el
+  script de arranque no se podía parsear y la página no hidrataba ni creaba nada (los e2e de
+  `examples/basic` en `nosw`, de ahí la exigencia del relevo). Ahora el relleno distingue los dos
+  sitios: en el código del coordinador, el marcador va entero como antes; en el texto de un
+  `<head>`, el literal del grafo se escapa una vez más, cada comilla y cada barra, y vale dentro de
+  un literal de cualquier comilla. Codificarlo (URI) no servía: el minificador del cliente pliega
+  `decodeURI("…")` de un literal en tiempo de build.
+- *Un error del prerender nombra el fichero y la línea del autor.* Los mapas del edge nombraban sus
+  fuentes relativas a la carpeta de salida por defecto, un nivel por encima de `.fudic/edge` y de la
+  copia del prerender, así que todo `src/server` se resolvía a un fichero de `.fudic` que no existe.
+  El edge se construye ahora para `edgeDir` y la copia del prerender va a su lado. La ubicación se
+  lee del mapa que Node cargó para cada marco, así que vale también cuando otro formatea la pila
+  (un runner de tests, `source-map-support`).
+- *El criterio 2, como test.* La página que se pinta en cada petición y la de error, servidas por
+  `vite preview` y comparadas con lo que servía `a6fdb8cd` (el commit de la foto), sacado en un
+  worktree aparte con el mismo test: `vite/test/build-request-pages.test.ts`. Se apartan el nonce,
+  las huellas de las URL y el orden de las precargas del runtime, que esta misma SDD cambió.
