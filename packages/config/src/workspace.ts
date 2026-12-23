@@ -90,15 +90,42 @@ export function workspaceOf(from: string, io: ConfigIo): string | null {
   return root !== null && workspacePackages(root, io) !== null ? root : null;
 }
 
+/** The segments of a pnpm glob, without a leading `./` or a trailing slash: `web/apps/*` → three. */
+function globSegments(glob: string): readonly string[] {
+  return glob.replace(/^\.\//u, '').replace(/\/+$/u, '').split('/');
+}
+
+/** One segment of a glob as a regular expression source: `*` is any part of one segment. */
+function segmentSource(segment: string): string {
+  return segment === '**' ? '.*' : segment.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/gu, '\\$&')).join('[^/]*');
+}
+
 /** A pnpm glob as a test of a path relative to the root: `*` is part of one segment, `**` any number. */
 function globTest(glob: string): RegExp {
-  const segments = glob.replace(/^\.\//u, '').replace(/\/+$/u, '').split('/');
-  const source = segments
-    .map((segment) =>
-      segment === '**' ? '.*' : segment.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/gu, '\\$&')).join('[^/]*'),
-    )
-    .join('/');
-  return new RegExp(`^${source}$`, 'u');
+  return new RegExp(`^${globSegments(glob).map(segmentSource).join('/')}$`, 'u');
+}
+
+/**
+ * Whether the directory at `relative` (to the root) can be one of the workspace's packages or
+ * hold one: some glob pnpm takes packages from matches it, or a folder it leads to. A scan that
+ * walked every folder of the repository — the docs, the tooling, every worktree — to find the
+ * few the globs name spent seconds of every app's start (finding 172).
+ */
+function mayHold(relative: string, globs: readonly string[] | null): boolean {
+  if (globs === null) return true;
+  const parts = relative.split('/');
+  return globs
+    .filter((glob) => !glob.startsWith('!'))
+    .some((glob) => {
+      const segments = globSegments(glob);
+      for (const [at, part] of parts.entries()) {
+        const segment = segments[at];
+        if (segment === undefined) return false;
+        if (segment === '**') return true;
+        if (!new RegExp(`^${segmentSource(segment)}$`, 'u').test(part)) return false;
+      }
+      return true;
+    });
 }
 
 /**
@@ -126,7 +153,7 @@ export function findProjects(root: string, io: WorkspaceIo): readonly Project[] 
     for (const entry of [...io.list(dir)].sort()) {
       if (SKIPPED.has(entry)) continue;
       const full = join(dir, entry);
-      if (io.isDirectory(full)) visit(full);
+      if (mayHold(full.slice(top.length + 1), globs) && io.isDirectory(full)) visit(full);
     }
   };
   visit(top);

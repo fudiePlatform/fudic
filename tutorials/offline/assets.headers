@@ -7,10 +7,9 @@
   X-Content-Type-Options: nosniff
   Cross-Origin-Resource-Policy: same-origin
 
-# What the build names with a hash: a new version is a new name, so the old one can stay.
-# /_fudic/ is the runtime, /fudic-main-*.js and /fudic-boot-*.js the scripts of each page.
-/assets/**
-/_fudic/**
+# What the build names with a hash and the Service Worker does not keep: a new version is a new
+# name, so the old one can stay. What the worker keeps (/_fudic/, and what sw.json caches
+# cache-first, /assets/**) stays no-cache: the worker is its only cache.
 /fudic-main-*.js
 /fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable

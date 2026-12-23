@@ -24,6 +24,7 @@ import { CodeWriter } from './writer.js';
 import { ClientMarkupEmitter, coreUsage, nodeIds, NOTHING_AHEAD, renderPass, type Tail } from './markup-client.js';
 import { BlockEmitter, blockContext, newBodies, releaseCalls } from './block.js';
 import { Templates, writeTemplates } from './template-html.js';
+import { snippetRegions } from '../expand/index.js';
 import { AssetLinker } from './assets.js';
 import { codeOf, type ExtractedCode } from './oxc-code.js';
 import { codeScope, hookupContext, templateDelegationJs } from './events.js';
@@ -239,12 +240,14 @@ function buildRouteClientModule(
   const watched = [...new Set([...imported, ...scope.through])];
   // A route has no `c` of its own, and no root template: only its blocks have one (SDD-85 §4.1).
   const templates = new Templates();
-  const ctx = blockContext(source, scope, linker, ids, usage, hookup, watched, templates);
+  const regions = snippetRegions(graph.entry);
+  const ctx = blockContext(source, scope, linker, ids, usage, hookup, watched, templates, regions);
   // The same defaults the SERVER branch of a route starts from (`buildRouteModule` builds its
   // `MarkupEmitter` with no space, no container and no boxes): the two walks have to drop the
   // same whitespace nodes, or `h` adopts a tree that is one node out of step.
   const em = new ClientMarkupEmitter({
     source,
+    regions,
     bodies,
     scope,
     linker,
@@ -253,6 +256,7 @@ function buildRouteClientModule(
     usage,
     hookup,
     at: rootContext('collapse', 'unknown', NO_BOXES),
+    records: true,
   });
   for (const cell of cells) {
     if (cell.kind === 'fn') bodies.hook.line(`${cellName(cell)}?.set(${cell.name});`);
@@ -277,7 +281,7 @@ function buildRouteClientModule(
     if (em.watchImports(watched, bodies.hook)) usage.subscribes = true;
     watchTasks(code.tasks, bodies.hook, usage);
     // A write before these subscriptions reached nobody: one repaint (see the component's).
-    repaintIfWritten(bodies.hook, reactive, imported);
+    repaintIfWritten(bodies.hook, reactive, imported, em.recorded);
   }
   // The new `data` replaces the old one and the pass re-applies every write that reads it, the
   // `@foreach` included, which reconciles by key. Torn down with the route.
@@ -353,6 +357,7 @@ function buildRouteClientModule(
   w.indent();
   runHooks(w, used, 'beforeHydrate');
   writeAdopt(w, bodies);
+  w.appendWriter(em.recordings);
   w.line('$s();');
   runHooks(w, used, 'afterHydrate');
   w.dedent();

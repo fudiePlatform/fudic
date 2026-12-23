@@ -27,8 +27,7 @@ import {
   emitComponentClientModule,
   type ComponentGraph,
 } from '../../src/emit/index.js';
-import { SsrDom, renderToString } from '@fudic/ssr';
-import { evalLeafModule, memoryIo } from './_support.js';
+import { componentHtml, evalLeafModule, memoryIo } from './_support.js';
 
 const LD = '{"@context":"https://schema.org","@type":"Product","name":"fudic"}';
 const MAP = '{"imports":{"lit":"/vendor/lit.js"}}';
@@ -57,10 +56,7 @@ const clientChunk = emitComponentClientModule(graph, component);
 
 /** The HTML the SSR module paints for one instance — the emitted `render`, actually run. */
 function painted(): string {
-  const dom = new SsrDom();
-  const host = dom.element('app-doc');
-  evalLeafModule(serverModule).render(dom, dom.attachShadow(host), {});
-  return renderToString(host);
+  return componentHtml(evalLeafModule(serverModule).render, 'app-doc', {});
 }
 
 describe('a data `<script>` reaches the HTML (decision 129)', () => {

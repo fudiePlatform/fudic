@@ -88,6 +88,9 @@ async function drain(stream: ReadableStream<Uint8Array>): Promise<string> {
 
 /** Import a materialized wrapper chunk (its `default` renderer and optional `paths`). */
 async function importRenderModule(chunkPath: string): Promise<RenderModule> {
+  // The edge output is minified like every nested build: a page that throws while it
+  // prerenders reports its stack through the map beside each chunk, at the line someone wrote.
+  process.setSourceMapsEnabled(true);
   return (await import(pathToFileURL(chunkPath).href)) as RenderModule;
 }
 

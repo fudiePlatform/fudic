@@ -26,8 +26,8 @@ describe('emitComponentModuleMapped — precise anchors (app-card)', () => {
 
   it('anchors an interpolation (@title) to its source offset', () => {
     // The expression text in the output sits right after this prefix.
-    const gen = code.indexOf('$dom.text(String((') + '$dom.text(String(('.length;
-    expect(gen).toBeGreaterThan('$dom.text(String(('.length - 1);
+    const gen = code.indexOf('$w.text(String((') + '$w.text(String(('.length;
+    expect(gen).toBeGreaterThan('$w.text(String(('.length - 1);
     const src = at(gen);
     expect(src).toBeDefined();
     expect(source.slice(src!, src! + 5)).toBe('title');

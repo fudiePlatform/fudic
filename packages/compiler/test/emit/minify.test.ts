@@ -3,13 +3,14 @@
  * produced by draining the render stream and written verbatim as an asset, so Vite never
  * sees it as HTML input — there is no stage to hook, not a missing option (§2.1).
  *
- * This file owns the acceptance criteria of BUG-07. It works on the HTML a page module
- * actually PRODUCES, not on the emitted source: what ships is the document, and the
- * document is what the criteria are about.
+ * This file owns the acceptance criteria of BUG-07 about the page. It works on the HTML a
+ * page module actually PRODUCES, not on the emitted source: what ships is the document, and
+ * the document is what the criteria are about. The polyfill's own criteria (§6.1 minified and
+ * not stale, §6.2 the same behaviour) live with its one copy, in `@fudic/ssr` (SDD-95 §4.8).
  */
 import { describe, expect, it, beforeAll } from 'vitest';
 import { join } from 'node:path';
-import { minifySync } from 'oxc-minify';
+import { STYLE_POLYFILL } from '@fudic/ssr';
 import {
   resolveDocument,
   emitRouteModule,
@@ -17,8 +18,6 @@ import {
   emitComponentModule,
   type DocumentGraph,
 } from '../../src/emit/index.js';
-import { STYLE_POLYFILL } from '../../src/emit/polyfill.js';
-import { STYLE_POLYFILL_MIN } from '../../src/emit/polyfill.min.js';
 import { fixturesDir, fixtureIo, LINK_LAYOUT, memoryIo, renderPageHtml, withLayout } from './_support.js';
 
 const graph: DocumentGraph = resolveDocument(join(fixturesDir, 'home.fud'), fixtureIo).value;
@@ -44,42 +43,11 @@ function inlineScript(html: string): string {
 const RAW_TEXT = /<(script|style|pre|textarea)\b([^>]*)>[\s\S]*?<\/\1>/gu;
 const skeletonOf = (html: string): string => html.replace(RAW_TEXT, '<$1$2></$1>');
 
-describe('BUG-07 §6.1 — the inline polyfill is emitted minified', () => {
-  let script = '';
-
-  beforeAll(async () => {
-    script = inlineScript(await renderPageHtml(graph, PAGE_DATA));
-  });
-
-  it('is there, and it is the style-adoption polyfill', () => {
-    expect(script).toContain('MutationObserver');
-    expect(script).toContain('adoptedStyleSheets');
-  });
-
-  it('carries none of the readable source’s local names', () => {
-    // The assertion the fix inverts. `registerStyle` and friends are locals of an IIFE:
-    // nothing outside can name them, so a minifier is free to, and the readable constant
-    // in `polyfill.ts` stays readable regardless.
-    expect(script).not.toContain('var registerStyle = function');
-    expect(script).not.toContain('var processHost = function');
-    expect(script).not.toContain('var retryPending = function');
-  });
-
-  it('is materially smaller than the readable constant', () => {
-    // NOT "under half", which BUG-07 §6.1 asks for. The readable source is already one
-    // statement per line with short names and no comments — only ~13 % of it is
-    // whitespace — so half is not reachable by any minifier; what oxc gets is 40 %, and
-    // most of that is mangling, not spaces. The criterion is restated as the measured
-    // figure. See the progress log for the numbers.
-    expect(script.length).toBeLessThan(STYLE_POLYFILL.length * 0.7);
-  });
-
-  it('is the committed generated constant, and that constant is not stale', () => {
-    // The guard that lets `polyfill.min.ts` be a committed generated file instead of a
-    // build step: edit the readable polyfill, forget to re-run the script, and this fails.
-    // `oxc-minify` stays a devDependency — the emit ships to users, the minifier does not.
-    expect(script).toBe(STYLE_POLYFILL_MIN);
-    expect(STYLE_POLYFILL_MIN).toBe(minifySync('polyfill.js', STYLE_POLYFILL).code);
+describe('BUG-07 §6.1 — the page writes the minified polyfill inline', () => {
+  it('is the renderer’s one copy, written whole into the page’s one inline <script>', async () => {
+    // Whether that copy is minified and not stale is `@fudic/ssr`'s test; what the page owes is
+    // to write exactly it.
+    expect(inlineScript(await renderPageHtml(graph, PAGE_DATA))).toBe(STYLE_POLYFILL);
   });
 });
 
@@ -143,10 +111,14 @@ describe('BUG-07 §6.3–§6.5 — the markup collapses, and nothing disappears'
       emitLayoutModule(graph, graph.layouts[0]!),
       ...[...graph.components.values()].map((c) => emitComponentModule(graph, c)),
     ];
-    const literals = sources.flatMap((src) => [...src.matchAll(/\$dom\.text\((".*?")\)/gu)]);
-    expect(literals.length).toBeGreaterThan(0);
-    for (const [, json] of literals) {
-      const text = JSON.parse(json!) as string;
+    // The static text is in the static pieces: every run between two tags of every piece.
+    const pieces = sources.flatMap((src) => {
+      const table = /const \$S = statics\((.*)\);/u.exec(src);
+      return table === null ? [] : (JSON.parse(`[${table[1]}]`) as string[]);
+    });
+    const texts = pieces.flatMap((piece) => piece.split(/<[^>]*>/u)).filter((text) => text.trim() !== '');
+    expect(texts.length).toBeGreaterThan(0);
+    for (const text of pieces.flatMap((piece) => piece.split(/<[^>]*>/u))) {
       expect(text).not.toMatch(/ {2,}/u);
       expect(text).not.toMatch(/[\t\n\f\r]/u);
     }
@@ -220,96 +192,5 @@ describe('BUG-07 §6.4 — a preserving component keeps its whitespace', () => {
     const html = await renderPageHtml(resolveDocument('/home.fud', io).value, {});
     expect(html).toContain('<b>keep   me</b>'); // and its descendants too: it inherits
     expect(html).toContain('<i>drop me</i>');
-  });
-});
-
-describe('BUG-07 §6.2 — the minified polyfill is the same polyfill', () => {
-  /**
-   * It is not enough that it is smaller. This RUNS the emitted text against a fake DOM
-   * and checks the one thing the polyfill exists to do (SDD-18 §5): register each
-   * `<style type="module" specifier>` and adopt it into every `[data-fud-adopt]` host's
-   * shadow root. Without this, "minify" quietly becomes "break the FOUC fix".
-   */
-  function runPolyfill(source: string): { adopted: string[]; observed: boolean } {
-    const adopted: string[] = [];
-    const sheet = { replaceSync: (css: string) => adopted.push(`sheet:${css}`) };
-    const shadow = {
-      adoptedStyleSheets: [] as unknown[],
-      querySelectorAll: () => [],
-    };
-    const host = {
-      shadowRoot: shadow,
-      dataset: { fudAdopt: 'app-badge' },
-      matches: () => false,
-    };
-    const styleEl = {
-      textContent: '.badge{color:red}',
-      getAttribute: () => 'app-badge',
-      matches: () => false,
-    };
-    let observed = false;
-    const env = {
-      HTMLTemplateElement: { prototype: {} }, // no native support: the polyfill engages
-      CSSStyleSheet: function CSSStyleSheetFake(this: unknown) {
-        return sheet;
-      } as unknown as { prototype: { replaceSync: unknown } },
-      MutationObserver: class {
-        observe(): void {
-          observed = true;
-        }
-        disconnect(): void {}
-        takeRecords(): unknown[] {
-          return [];
-        }
-      },
-      document: {
-        documentElement: {},
-        addEventListener: (_e: string, fn: () => void) => {
-          fn(); // fire DOMContentLoaded straight away: the final sweep is the interesting path
-        },
-        querySelectorAll: (selector: string) =>
-          selector.includes('style') ? [styleEl] : [host],
-      },
-    };
-    env.CSSStyleSheet.prototype = { replaceSync: sheet.replaceSync };
-    // eslint-disable-next-line @typescript-eslint/no-implied-eval
-    new Function(...Object.keys(env), source)(...Object.values(env));
-    return { adopted, observed: observed && shadow.adoptedStyleSheets.length === 1 };
-  }
-
-  it('registers the sheet and adopts it into the host’s shadow root', () => {
-    const result = runPolyfill(STYLE_POLYFILL_MIN);
-    expect(result.adopted).toEqual(['sheet:.badge{color:red}']);
-    expect(result.observed).toBe(true);
-  });
-
-  it('does exactly what the readable constant does', () => {
-    // Same harness, both texts: the minification is a no-op on behaviour or this fails.
-    expect(runPolyfill(STYLE_POLYFILL_MIN)).toEqual(runPolyfill(STYLE_POLYFILL));
-  });
-
-  it('bails out when the platform supports adopted stylesheets natively', () => {
-    // The first guard of the polyfill, and the branch a minifier could invert without
-    // anyone noticing: on a modern browser it must do nothing at all.
-    const source = STYLE_POLYFILL_MIN;
-    let touched = false;
-    const env = {
-      HTMLTemplateElement: { prototype: { shadowRootAdoptedStyleSheets: [] } },
-      CSSStyleSheet: function () {} as unknown,
-      MutationObserver: class {
-        observe(): void {
-          touched = true;
-        }
-      },
-      document: {
-        documentElement: {},
-        addEventListener: () => {
-          touched = true;
-        },
-      },
-    };
-    // eslint-disable-next-line @typescript-eslint/no-implied-eval
-    new Function(...Object.keys(env), source)(...Object.values(env));
-    expect(touched).toBe(false);
   });
 });

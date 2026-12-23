@@ -8,7 +8,7 @@
  * a copy rather than of the thing it copies.
  */
 
-import { CONFIG_FILE, HEADERS_FILES, HEADERS_TEMPLATES, ID_PATTERN, PAGE_HEADERS_WITHOUT_SW, PREFIX_PATTERN } from '@fudic/config';
+import { CONFIG_FILE, HEADERS_FILES, HEADERS_TEMPLATES, ID_PATTERN, PAGE_HEADERS_WITHOUT_SW, PREFIX_PATTERN, assetsHeadersTemplate } from '@fudic/config';
 import { AVAILABLE_TARGETS as DEPLOY_TARGETS } from '@fudic/deploy/host';
 import { FUD0443, FUD0447, FUD0725 } from '@fudic/diagnostics';
 import { API_TYPES_DIR, BROWSER_DIR, COMPONENTS_DIR, DEFAULT_LOCALE, LAYOUTS_DIR, ROUTES_DIR, SERVER_DIR } from '@fudic/conventions';
@@ -224,7 +224,7 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
     // reads as, so what the app serves is in front of its author. The assets block is Vite's
     // `assetsDir`, which the scaffolded config leaves at its default.
     [joinPosix(site.dir, HEADERS_FILES.page), opts.sw ? HEADERS_TEMPLATES.page : PAGE_HEADERS_WITHOUT_SW],
-    [joinPosix(site.dir, HEADERS_FILES.assets), HEADERS_TEMPLATES.assets],
+    [joinPosix(site.dir, HEADERS_FILES.assets), assetsHeadersTemplate(opts.sw)],
     ...(frame.own === null
       ? []
       : ([

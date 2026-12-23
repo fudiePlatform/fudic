@@ -82,7 +82,7 @@ export default defineConfig({
     {
       command: 'vite preview --port 4173 --strictPort',
       url: 'http://localhost:4173/',
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 60_000,
     },
     {
@@ -90,7 +90,7 @@ export default defineConfig({
       // only for a request that accepts `text/html`, and a probe does not.
       command: 'vite --port 5273 --strictPort',
       url: 'http://localhost:5273/fudic-routes.json',
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 60_000,
     },
     {
@@ -98,13 +98,13 @@ export default defineConfig({
       // from the build and served by `wrangler dev`, behind the proxy.
       command: 'node ../../packages/cli/dist/bin.js preview --port 4473',
       url: 'http://localhost:4473/',
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 180_000,
     },
     {
       command: 'vite preview --config nosw/vite.config.ts --port 4273 --strictPort',
       url: 'http://localhost:4273/hidratacion',
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 60_000,
     },
   ],

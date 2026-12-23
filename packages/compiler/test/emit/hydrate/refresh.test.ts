@@ -17,10 +17,10 @@ import type { Callable, Controller } from '@fudic/core';
 import * as dom from '@fudic/dom';
 import { browserDom } from '@fudic/dom';
 import { resolveDocument } from '../../../src/emit/resolve.js';
-import { emitLayoutModule, emitRouteClientModule, emitRouteModule, resolveComponents } from '../../../src/emit/index.js';
+import { emitRouteClientModule, emitRouteModule, resolveComponents } from '../../../src/emit/index.js';
 import { loadImport } from '../../../src/emit/api-links.js';
 import type { LinkedApi } from '../../../src/types/io.js';
-import { drain, memoryIo, ssrIo, type PageFn } from '../_support.js';
+import { drain, evalPage, memoryIo, ssrIo } from '../_support.js';
 
 /** `DATA_STALE_EVENT` of `@fudic/conventions`, which owns the name. */
 const DATA_STALE_EVENT = 'fudic:data-stale';
@@ -131,15 +131,7 @@ async function hydrated(route = ROUTE): Promise<Controller> {
     },
   };
 
-  const layoutSource = emitLayoutModule(graph, graph.layouts[0]!).replace(/^export\s+/gmu, '');
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  const layout = new Function(`${layoutSource}\nreturn layout;`)() as unknown;
-  const routeSource = bindImports(
-    emitRouteModule(graph).replace(/^import \{ layout \} from '\.\/l\.mjs';$/mu, ''),
-    modules,
-  ).replace(/^export\s+/gmu, '');
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  const page = new Function('$m', 'layout', `${routeSource}\nreturn page;`)(modules, layout) as PageFn;
+  const page = evalPage(graph, {}, modules['fudic:routes/usuarios']);
   const data = { users: db.map((u) => ({ ...u })) };
   const html = await drain(page(data, ssrIo().io));
   document.body.innerHTML = html.slice(html.indexOf('>', html.indexOf('<body')) + 1, html.lastIndexOf('</body>'));

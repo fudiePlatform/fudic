@@ -133,8 +133,8 @@ describe('the emitted text', () => {
   const client = emitComponentClientModuleMapped(graph, graph.components.get('x-list')!).code;
 
   it('the server hands the child its keys only, the explicit one winning', () => {
-    expect(server).toContain(
-      'renderXCard($dom, $n1, { "id": (fijo).id, "nombre": (fijo).nombre, "precio": (fijo).precio, "etiqueta": (fijo).etiqueta }, $ioc);',
+    expect(server).toMatch(
+      /renderXCard\(\$w, \$h\d+, \{ "id": \(fijo\)\.id, "nombre": \(fijo\)\.nombre, "precio": \(fijo\)\.precio, "etiqueta": \(fijo\)\.etiqueta \}, \$ioc\);/u,
     );
     expect(server).toMatch(/\{ "id": \(p\)\.id, "nombre": \(p\)\.nombre, "precio": \(p\)\.precio, "etiqueta": "oferta" \}/u);
     expect(server).not.toMatch(/\.sku|\.stock/u);

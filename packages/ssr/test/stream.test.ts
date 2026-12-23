@@ -1,18 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { SsrDom } from '../src/ssr-dom.js';
-import { renderToString, serializeChunks } from '../src/serialize.js';
-import { FLUSH, flushHead, htmlToByteStream, renderToStream, type HtmlPiece } from '../src/stream.js';
-
-/** The canonical mixed tree of SDD-14 §6.3. */
-function canonicalTree(d: SsrDom) {
-  const div = d.element('div');
-  d.append(div, d.text('a<b'));
-  d.append(div, d.element('img'));
-  const style = d.element('style');
-  d.append(style, d.text('.x{}'));
-  d.append(div, style);
-  return div;
-}
+import { FLUSH, flushHead, htmlToByteStream, type HtmlPiece } from '../src/stream.js';
 
 async function collect(stream: ReadableStream<Uint8Array>): Promise<Uint8Array[]> {
   const chunks: Uint8Array[] = [];
@@ -52,52 +39,6 @@ const tick = async (): Promise<void> => {
     setTimeout(resolve, 0);
   });
 };
-
-describe('serializeChunks (SDD-16 §6.3)', () => {
-  it('joined, equals renderToString for the canonical tree', () => {
-    const d = new SsrDom();
-    const div = canonicalTree(d);
-    expect([...serializeChunks(div)].join('')).toBe(renderToString(div));
-  });
-
-  it('joined, equals renderToString for a DSD host', () => {
-    const d = new SsrDom();
-    const host = d.element('app-x');
-    d.setAttr(host, 'data-fud-adopt', 'app-x');
-    const root = d.attachShadow(host);
-    d.append(root, d.text('hi'));
-    d.append(host, d.text('light'));
-    expect([...serializeChunks(host)].join('')).toBe(renderToString(host));
-    expect(renderToString(host)).toBe(
-      '<app-x data-fud-adopt="app-x"><template shadowrootmode="open" shadowrootadoptedstylesheets="app-x">hi</template>light</app-x>',
-    );
-  });
-
-  it('is lazy: the first piece comes out before the tree is walked', () => {
-    const d = new SsrDom();
-    const div = canonicalTree(d);
-    const walk = serializeChunks(div);
-    expect(walk.next().value).toBe('<div>');
-  });
-});
-
-describe('renderToStream (SDD-16 §6.4)', () => {
-  it('produces the same bytes as renderToString, in more than one chunk', async () => {
-    const d = new SsrDom();
-    const div = canonicalTree(d);
-    const chunks = await collect(renderToStream(div, { highWaterMark: 16 }));
-    expect(chunks.length).toBeGreaterThan(1); // real streaming, not one blob
-    expect(decodeAll(chunks)).toBe(renderToString(div));
-  });
-
-  it('defaults coalesce a small tree into a single chunk', async () => {
-    const d = new SsrDom();
-    const div = canonicalTree(d);
-    const chunks = await collect(renderToStream(div));
-    expect(chunks.length).toBe(1);
-    expect(decodeAll(chunks)).toBe(renderToString(div));
-  });
-});
 
 describe('htmlToByteStream (SDD-16 §6.5)', () => {
   it('respects backpressure: a slow consumer does not exhaust the source at once', async () => {
@@ -209,17 +150,13 @@ describe('htmlToByteStream — FLUSH (SDD-70 §3.6)', () => {
 
 describe('UTF-8 chunking (SDD-16 §6.6)', () => {
   it('never splits a multi-byte code point across chunks', async () => {
-    const d = new SsrDom();
-    const div = d.element('div');
-    for (const piece of ['a🌍b', '🚀', 'ñ€𝄞', '🇪🇸']) {
-      d.append(div, d.text(piece));
-    }
-    const chunks = await collect(renderToStream(div, { highWaterMark: 4 }));
+    const pieces = ['<div>', 'a🌍b', '🚀', 'ñ€𝄞', '🇪🇸', '</div>'];
+    const chunks = await collect(htmlToByteStream(pieces, { highWaterMark: 4 }));
     expect(chunks.length).toBeGreaterThan(1);
     // A fatal, non-streaming decoder throws on any partial sequence.
     const fatal = new TextDecoder('utf-8', { fatal: true });
     const text = chunks.map((c) => fatal.decode(c)).join('');
-    expect(text).toBe(renderToString(div));
+    expect(text).toBe(pieces.join(''));
   });
 });
 

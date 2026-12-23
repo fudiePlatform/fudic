@@ -46,6 +46,8 @@ export interface TextRun {
   readonly blank: boolean;
   /** Where the run starts in the source: what the lines that find or create it map to. */
   readonly at: number;
+  /** Where it ends: with `at`, the stretch of the source it covers. */
+  readonly end: number;
 }
 
 /** Anything that is not text: an element, a control construct, a layout directive. */
@@ -55,6 +57,12 @@ export interface NodeItem {
 }
 
 export type EmitItem = TextRun | NodeItem;
+
+/** Where an item starts in the source. */
+export const itemStart = (item: EmitItem): number => (item.kind === 'run' ? item.at : item.node.span.start);
+
+/** Where an item ends in the source. */
+export const itemEnd = (item: EmitItem): number => (item.kind === 'run' ? item.end : item.node.span.end);
 
 /** What a piece of content is, seen from a text run. */
 type ContentRole =
@@ -237,6 +245,7 @@ function textRun(source: string, pieces: readonly HtmlContent[], space: SpaceMod
     return decodeEntities(space === 'preserve' ? text : collapseSpace(text));
   };
   const at = pieces[0]!.span.start;
+  const end = pieces[pieces.length - 1]!.span.end;
   const interpolated = pieces.some((p) => ROLE[p.type] === 'expression');
   // An interpolation is never blank whatever it evaluates to, and `@@` contributes an `@`.
   const blank = !interpolated && pieces.every((p) => BLANK.test(literalText(p)));
@@ -248,7 +257,7 @@ function textRun(source: string, pieces: readonly HtmlContent[], space: SpaceMod
   // No hole anywhere: ONE string literal, however many pieces contributed to it. `@@` beside
   // its own text is still static text, and static text has no business being a template.
   if (!interpolated) {
-    return { kind: 'run', value: [JSON.stringify(text)], interpolated, text, blank, at };
+    return { kind: 'run', value: [JSON.stringify(text)], interpolated, text, blank, at, end };
   }
 
   const only = pieces[0]!;
@@ -260,6 +269,7 @@ function textRun(source: string, pieces: readonly HtmlContent[], space: SpaceMod
       text,
       blank,
       at,
+      end,
     };
   }
 
@@ -274,7 +284,7 @@ function textRun(source: string, pieces: readonly HtmlContent[], space: SpaceMod
     }
   }
   parts.push('`');
-  return { kind: 'run', value: parts, interpolated, text, blank, at };
+  return { kind: 'run', value: parts, interpolated, text, blank, at, end };
 }
 
 /**

@@ -26,8 +26,8 @@ export type LiveProperty = 'checked' | 'value' | 'selected';
 
 /**
  * Construction contract — generic in `N` (the node type). Everything `create()`
- * needs, and nothing else. Both `browserDom` (N = Node, live DOM) and `SsrDom`
- * (N = SsrNode, detached tree → string) implement it completely.
+ * needs, and nothing else. `browserDom` (N = Node, live DOM) implements it; the server writes
+ * bytes and has no nodes, so it implements nothing of it (SDD-95).
  */
 export interface Dom<N> {
   element(tag: string, ns?: Ns): N;
@@ -140,8 +140,7 @@ export interface Dom<N> {
 /**
  * Client contract — extends construction with what only exists in the browser:
  * fine-grained reactive mutation (`setText`/`setProp`) and traversal for
- * hydration. `SsrDom` does NOT implement it: the impossibility of hydrating in
- * SSR is a property of the type, not a runtime throw.
+ * hydration. Only the browser implements it.
  */
 export interface DomClient<N> extends Dom<N> {
   /** Retouch the data of an existing text/comment node (the fine-grained `update()`). */

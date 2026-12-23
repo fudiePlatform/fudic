@@ -51,19 +51,19 @@ export default defineConfig({
     {
       command: 'node serve.mjs',
       url: 'http://localhost:4373/',
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 60_000,
     },
     {
       command: 'pnpm --filter @fudic/example-admin exec vite preview --port 4374 --strictPort',
       url: `${ADMIN}/admin/`,
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 60_000,
     },
     {
       command: 'pnpm --filter @fudic/example-tienda exec vite preview --port 4375 --strictPort',
       url: `${TIENDA}/`,
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 60_000,
     },
   ],

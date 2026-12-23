@@ -35,7 +35,21 @@ function blanks(code: string): number {
     const raw = call[1] ?? call[2] ?? '';
     if (raw !== '' && /^(?:\\n|\\t|\\r|\\f| )+$/u.test(raw)) n += 1;
   }
-  return n + templateBlanks(code);
+  return n + templateBlanks(code) + staticBlanks(code);
+}
+
+/**
+ * The whitespace nodes the server writes: every stretch between two tags of its static pieces
+ * that is nothing but whitespace (SDD-95 §4.1).
+ */
+function staticBlanks(code: string): number {
+  const table = /const \$S = statics\((.*)\);/u.exec(code);
+  if (table === null) return 0;
+  let n = 0;
+  for (const piece of JSON.parse(`[${table[1]}]`) as string[]) {
+    for (const text of piece.split(/<[^>]*>/u)) if (/^[ \n\t\r\f]+$/u.test(text)) n += 1;
+  }
+  return n;
 }
 
 /**
@@ -269,7 +283,7 @@ describe('the run that is not blank is not this rule’s business (§4.6)', () =
     const graph = graphOf({ 'app-x': component('app-x', src, ':host { display: block; }') });
     // Collapsed first and decoded after, so the run reaching the output is the space the
     // author named with its two collapsed neighbours around it — one node, and it survives.
-    expect(emitComponentModule(graph, graph.components.get('app-x')!)).toContain('$dom.text("   ")');
+    expect(emitComponentModule(graph, graph.components.get('app-x')!)).toContain('<p>a</p>   <p>b</p>');
     expect(count(graph, 'app-x')).toEqual({ server: 1, client: 1 });
   });
 });

@@ -1204,6 +1204,26 @@ describe('createRouter.keepRuntime (SDD-45)', () => {
     await expect(router(h).keepRuntime([PIECE])).resolves.toBeUndefined();
     expect(h.network).toEqual([]);
   });
+
+  it('keeps a file a cache-first rule of sw.json claims, where that rule reads it; not one of another policy', async () => {
+    const h = harness();
+    const SHEET = `${ORIGIN}assets/tokens-abc.css`;
+    const API = `${ORIGIN}api/people`;
+    h.sources.set(SHEET, ':root{}');
+    h.sources.set(API, '[]');
+    const r = router(h, {
+      resources: [
+        { pattern: '/assets/**', policy: 'cache-first', ttl: null },
+        { pattern: '/api/**', policy: 'network-first', ttl: null },
+      ],
+    });
+
+    // The page loaded both while the worker was installing: the stylesheet is kept, so the next
+    // visit asks nobody for it; what network-first serves would be asked for again anyway.
+    await r.keepRuntime([SHEET, API, `${ORIGIN}elsewhere.js`]);
+    expect(h.network).toEqual([SHEET]);
+    expect((await h.stores.data.keys()).map((key) => new URL(key).pathname)).toEqual(['/assets/tokens-abc.css']);
+  });
 });
 
 /**

@@ -14,6 +14,7 @@
  */
 
 import { fork } from 'node:child_process';
+import { constants, setPriority } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import type { CheckReport } from '@fudic/typecheck/problems';
 
@@ -37,6 +38,11 @@ export interface SyncChecker {
 export function startLiveChecker(root: string, script: URL = LIVE_CHECK_SCRIPT): LiveChecker {
   // `execArgv: []`: a plain Node, whatever flags started this one (see `background-check.ts`).
   const child = fork(fileURLToPath(script), [root], { execArgv: [] });
+  // Below the server: the first check builds the whole program for seconds, on the same cores
+  // that answer the first pages — three of them at once in a workspace (finding 172). Whoever is
+  // waiting for a page goes first; the check still gets every core nobody else wants.
+  // A child that could not be started has no pid: its `error` says so, below.
+  if (child.pid !== undefined) setPriority(child.pid, constants.priority.PRIORITY_BELOW_NORMAL);
   const pending = new Map<number, { resolve(report: CheckReport): void; reject(error: Error): void }>();
   let next = 0;
   let dead: Error | undefined;

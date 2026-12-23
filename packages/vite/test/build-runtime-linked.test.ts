@@ -372,9 +372,9 @@ describe('BUG-53 §4.3: with no worker, the head preloads what the page hydrates
 describe('SDD-93: what a page loads, named once', () => {
   interface Route {
     readonly pattern: string;
-    readonly hints?: readonly string[];
+    readonly hints?: number;
   }
-  const manifest = (): { build: string; routes: Route[]; hydrateRuntime: string[] } =>
+  const manifest = (): { build: string; hints?: string[][]; routes: Route[]; hydrateRuntime: string[] } =>
     JSON.parse(String(output.find((o) => o.fileName === 'fudic-routes.json')!.source)) as never;
   const html = (name: string): string => String(output.find((o) => o.fileName === name)?.source ?? '');
   /** What starts the capturer: the head's preloads with no attribute. */
@@ -385,10 +385,14 @@ describe('SDD-93: what a page loads, named once', () => {
     [...html(name).matchAll(/<link rel="modulepreload" fetchpriority="low"(?: nonce="[^"]*")? href="([^"]+)">/gu)].map((m) => m[1]!);
   const mainOf =(name: string): string => /<script type="module"(?: nonce="[^"]*")? src="([^"]+)"/u.exec(html(name))![1]!;
   /** The modules of a route's `Link`, in order, each with `low` when it says so. */
-  const hinted = (pattern: string): string[] =>
-    (manifest().routes.find((r) => r.pattern === pattern)?.hints ?? [])
+  const hinted = (pattern: string): string[] => {
+    // Each list once, at the top; a route names its list by index.
+    const file = manifest();
+    const at = file.routes.find((r) => r.pattern === pattern)?.hints;
+    return (at === undefined ? [] : file.hints![at]!)
       .filter((v) => v.includes('rel=modulepreload'))
       .map((v) => `${/^<([^>]+)>/u.exec(v)![1]!}${v.endsWith('; fetchpriority=low') ? ' low' : ''}`);
+  };
   const coordinator = (name: string): string =>
     output.find((o) => `/${o.fileName}` === mainOf(name))!.code!;
 

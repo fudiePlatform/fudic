@@ -14,9 +14,8 @@ import { describe, expect, it } from 'vitest';
 import { browserDom } from '@fudic/dom';
 import type { FudicElement } from '@fudic/core';
 import { resolveComponents, emitComponentModule, type ComponentGraph } from '../../../src/emit/index.js';
-import { memoryIo } from '../_support.js';
+import { componentHtml, evalLeafModule, memoryIo } from '../_support.js';
 import { clientFactory, mountAsDsd, serverShadowHtml } from './_harness.js';
-import { SsrDom, renderToString } from '@fudic/ssr';
 
 let n = 0;
 
@@ -56,14 +55,8 @@ function graphOf(): { graph: ComponentGraph; card: string; list: string } {
 
 /** The server's HTML of one card host — the host tag itself, attributes included. */
 function serverHost(graph: ComponentGraph, tag: string, props: Record<string, unknown>): string {
-  const code = emitComponentModule(graph, graph.components.get(tag)!);
-  const body = code.replace(/^import[^\n]*\n/gmu, '').replace(/^export\s+/gmu, '') + '\nreturn render;';
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  const render = new Function(body)() as (dom: unknown, shadow: unknown, props: unknown) => void;
-  const dom = new SsrDom();
-  const host = dom.element(tag);
-  render(dom, dom.attachShadow(host), props);
-  const html = renderToString(host);
+  const { render } = evalLeafModule(emitComponentModule(graph, graph.components.get(tag)!));
+  const html = componentHtml(render, tag, props);
   return html.slice(0, html.indexOf('>') + 1);
 }
 

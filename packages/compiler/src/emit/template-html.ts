@@ -52,9 +52,33 @@ export class TemplateHtml {
   #pending: { readonly tag: string; readonly attrs: Map<string, string> } | null = null;
   /** The elements open around what is written now, innermost last. */
   readonly #open: string[] = [];
+  /** Where the markup of each `@render` starts and ends in `html`, the outermost ones only. */
+  readonly #regions: { start: number; end: number }[] = [];
+  /** How many `@render` regions are open now: only the outermost is recorded. */
+  #inRegion = 0;
 
   constructor(ns: Namespace) {
     this.ns = ns;
+  }
+
+  /**
+   * The markup of a `@render` starts (SDD-95 §4.7): what is written until `endRegion` is the same
+   * for every call of that snippet, holes empty, so the module can name it once.
+   */
+  startRegion(): void {
+    this.#flush();
+    if (this.#inRegion++ === 0) this.#regions.push({ start: this.#out.length, end: this.#out.length });
+  }
+
+  /** The markup of the `@render` started last ends. */
+  endRegion(): void {
+    this.#flush();
+    if (--this.#inRegion === 0) this.#regions.at(-1)!.end = this.#out.length;
+  }
+
+  /** Where the markup of each outermost `@render` lies in `html`. */
+  get regions(): readonly { readonly start: number; readonly end: number }[] {
+    return this.#regions;
   }
 
   /** An element starts: its attributes follow, then its content, then `close`. */
@@ -145,17 +169,57 @@ export class Templates {
   add(template: TemplateHtml, at: number): string | null {
     if (template.html === '') return null;
     const wrapper = template.ns === 'html' ? undefined : WRAPPER[template.ns];
-    const tag = wrapper === undefined ? '$template' : '$templateIn';
-    const body = wrapper === undefined ? template.html : `<${wrapper}>${template.html}</${wrapper}>`;
-    const literal = `${tag}\`${literalBody(body)}\``;
+    const open = wrapper === undefined ? '' : `<${wrapper}>`;
+    const close = wrapper === undefined ? '' : `</${wrapper}>`;
+    const literal = template.regions.length === 0
+      ? `${wrapper === undefined ? '$template' : '$templateIn'}\`${literalBody(open + template.html + close)}\``
+      : this.#composed(template, open, close, wrapper === undefined, at);
     const known = this.#names.get(literal);
     if (known !== undefined) return known;
     const name = `$T${this.#names.size}`;
     this.#names.set(literal, name);
     this.#lines.push({ text: `const ${name} = ${literal};`, at });
-    if (wrapper === undefined) this.#plain = true;
+    const joined = template.regions.length > 0;
+    if (wrapper === undefined) {
+      if (joined) this.#plainJoin = true;
+      else this.#plain = true;
+    } else if (joined) this.#foreignJoin = true;
     else this.#foreign = true;
     return name;
+  }
+
+  /** Each piece of a joined template, by its HTML: written once, joined wherever it goes. */
+  readonly #parts = new Map<string, string>();
+  #plainJoin = false;
+  #foreignJoin = false;
+
+  /**
+   * A template that holds the markup of a `@render`, as pieces (SDD-95 §4.7): the markup of each
+   * call is one piece, the same for every call of that snippet, so the module writes it once
+   * however many times the view does. What is cloned is the same HTML, joined.
+   */
+  #composed(template: TemplateHtml, open: string, close: string, plain: boolean, at: number): string {
+    const html = template.html;
+    const cuts: string[] = [];
+    let cursor = 0;
+    for (const { start, end } of template.regions) {
+      if (start > cursor) cuts.push(html.slice(cursor, start));
+      if (end > start) cuts.push(html.slice(start, end));
+      cursor = end;
+    }
+    if (cursor < html.length) cuts.push(html.slice(cursor));
+    cuts[0] = open + cuts[0]!;
+    cuts[cuts.length - 1] += close;
+    const names = cuts.map((piece) => {
+      let name = this.#parts.get(piece);
+      if (name === undefined) {
+        name = `$P${this.#parts.size}`;
+        this.#parts.set(piece, name);
+        this.#lines.push({ text: `const ${name} = $templatePart\`${literalBody(piece)}\`;`, at });
+      }
+      return name;
+    });
+    return `${plain ? '$templateOf' : '$templateInOf'}(${names.join(', ')})`;
   }
 
   /**
@@ -166,6 +230,9 @@ export class Templates {
     const names = [
       ...(this.#plain ? ['template as $template'] : []),
       ...(this.#foreign ? ['templateIn as $templateIn'] : []),
+      ...(this.#parts.size > 0 ? ['templatePart as $templatePart'] : []),
+      ...(this.#plainJoin ? ['templateOf as $templateOf'] : []),
+      ...(this.#foreignJoin ? ['templateInOf as $templateInOf'] : []),
       ...(this.#selects ? ['selectDefault as $selectDefault'] : []),
     ];
     return names.length === 0 ? null : `import { ${names.join(', ')} } from '@fudic/dom';`;

@@ -114,8 +114,6 @@ X-Custom: anything
   X-Content-Type-Options: nosniff
   Cross-Origin-Resource-Policy: same-origin
 
-/assets/**
-/_fudic/**
 /fudic-main-*.js
 /fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable
@@ -130,7 +128,10 @@ X-Custom: anything
 - An empty value sends nothing to the files of that block.
 - A path with nothing indented below it is `FUD1540`; a comma does not separate paths (`FUD1557`).
 - The template gives a year to everything the build names with a hash: `/assets/**`, the runtime
-  (`/_fudic/**`) and the scripts of each page (`/fudic-main-*.js`, `/fudic-boot-*.js`).
+  (`/_fudic/**`) and the scripts of each page (`/fudic-main-*.js`, `/fudic-boot-*.js`). In an app
+  with a Service Worker, what the worker keeps — the runtime, and `/assets/**` that `sw.json`
+  caches `cache-first` — stays `no-cache`: the worker is its only cache. A long cache there is
+  `FUD1551`.
 
 The template of `page.headers` is the strict CSP Lighthouse asks for, and what HTTP Observatory scores highest:
 
@@ -193,7 +194,7 @@ fudic sends these itself, and writing them is `FUD1542`: `Content-Type`, `Conten
 | `FUD1548` | The worker policy blocks its linker: add `'unsafe-eval'` to `script-src` of `sw.headers`. |
 | `FUD1549` | That referrer policy leaves `back` empty: use `strict-origin-when-cross-origin`. |
 | `FUD1550` | HSTS `preload` needs `max-age` of a year or more and `includeSubDomains`. |
-| `FUD1551` | `no-cache` on a hashed file the Service Worker caches: give that path a long cache. |
+| `FUD1551` | A long cache on a file the Service Worker keeps: it is kept twice. Leave it `no-cache`. |
 | `FUD1552` | A long cache on a file without a hash: the browser keeps the old one. Give it `no-cache`. |
 | `FUD1553` | A rule that matches no file of the build: fix its path or remove it. |
 | `FUD1554` | A headers file that applies to nothing: a library is not served, and `sw.headers` needs a `sw.json`. Delete it. |

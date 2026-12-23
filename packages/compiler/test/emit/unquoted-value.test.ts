@@ -85,7 +85,7 @@ describe('the dangling dot is annotated, not consumed (decision 102)', () => {
     // `@titulo.` is the interpolation `titulo` followed by a literal `.`. The editor gets
     // the dot through `dangling`; the emit never sees it, and the output proves it.
     // The run coalesces into one text node, so the dot rides beside the interpolation.
-    expect(emitted('<div>@titulo.</div>')).toContain("$dom.text(`${(titulo) ?? ''}.`)");
+    expect(emitted('<div>@titulo.</div>')).toContain("$w.text(`${(titulo) ?? ''}.`)");
   });
 });
 

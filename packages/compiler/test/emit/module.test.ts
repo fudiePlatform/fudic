@@ -27,9 +27,10 @@ import {
   LINK_LAYOUT,
   memoryIo,
   pageModuleOf,
-  recordingDom,
+  componentHtml,
   evalLeafModule,
-  minimalSsr,
+  shadowOf,
+  pageIo,
   withLayout,
 } from './_support.js';
 
@@ -45,41 +46,25 @@ describe('emitComponentModule — a leaf component (app-badge)', () => {
     // The fourth parameter is the container this component resolves from, and every
     // component declares it: a component cannot know whether the page it lands in has DI,
     // and forwarding a container it never names costs nothing (SDD-38 §4.3).
-    expect(src).toContain('export function render($dom, $shadow, props, $ioc) {');
+    expect(src).toContain('export function render($w, $host, props, $ioc) {');
   });
 
-  it('has no ES imports (a leaf depends on nothing)', () => {
-    expect(src).not.toContain('import ');
+  it('imports nothing but the writer (a leaf depends on no component)', () => {
+    expect(src.match(/^import .*$/gmu)).toEqual(["import { statics, startTag } from '@fudic/ssr';"]);
   });
 
-  it('runs against a recording Dom and builds the expected calls', () => {
+  it('runs into the writer: its host, its shadow root, and the class token by token', () => {
     const { render } = evalLeafModule(src);
-    const { dom, calls } = recordingDom();
-    render(dom, { $node: 'shadow' }, { tone: 'success' });
-
-    const ops = calls.map((c) => c.op);
-    expect(ops).toContain('element');
-    expect(ops).toContain('append');
-
     // The static class is a literal, and each `class:` toggles its own token (SDD-85 §4.5).
-    const classCall = calls.find((c) => c.op === 'setAttr' && c.args[1] === 'class');
-    expect(classCall!.args[2]).toBe('badge');
-    const toggles = calls.filter((c) => c.op === 'toggleClass').map((c) => c.args.slice(1));
-    expect(toggles).toEqual([
-      ['success', true],
-      ['warning', false],
-    ]);
+    expect(componentHtml(render, 'app-badge', { tone: 'success' })).toBe(
+      '<app-badge><template shadowrootmode="open"><span class="badge success"> <slot></slot> </span></template></app-badge>',
+    );
   });
 
   it("defaults props<T>() when omitted (tone → 'neutral')", () => {
     const { render } = evalLeafModule(src);
-    const { dom, calls } = recordingDom();
-    render(dom, { $node: 'shadow' }, {}); // no props
-    const toggles = calls.filter((c) => c.op === 'toggleClass').map((c) => c.args.slice(1));
-    expect(toggles).toEqual([
-      ['success', false],
-      ['warning', false],
-    ]); // neither success nor warning
+    // Neither success nor warning.
+    expect(componentHtml(render, 'app-badge', {})).toContain('<span class="badge">');
   });
 });
 
@@ -95,13 +80,12 @@ describe('emitComponentModule — composition & control flow (app-card)', () => 
     expect(src).toContain('const expanded = () => (false);');
   });
 
-  it('renders a nested component host with data-fud-adopt + attachShadow + its render call', () => {
-    // The ids moved with BUG-21: the whitespace nodes the emit can prove render nothing are
-    // not emitted, and the counter is sequential. And again with SDD-85: the comments that keep
-    // two texts apart take ids too.
-    expect(src).toContain('$dom.setAttr($n12, \'data-fud-adopt\', "app-button");');
-    expect(src).toContain('$dom.attachShadow($n12)');
-    expect(src).toContain('renderAppButton($dom, $n13, { "variant": "ghost" }, $ioc);');
+  it('renders a nested component host: its id, data-fud-adopt and its render call', () => {
+    // The parent prepares the host's start tag; the child writes it, then its shadow root.
+    expect(src).toContain('const $h1 = startTag("app-button");');
+    expect(src).toContain("$h1.set('data-fud-id', String($w.claim()));");
+    expect(src).toContain('$h1.set(\'data-fud-adopt\', "app-button");');
+    expect(src).toContain('renderAppButton($w, $h1, { "variant": "ghost" }, $ioc);');
   });
 
   it('lowers @if/@else to real JS control flow', () => {
@@ -109,8 +93,8 @@ describe('emitComponentModule — composition & control flow (app-card)', () => 
     expect(src).toContain('} else {');
   });
 
-  it('lowers content interpolation to $dom.text(String((expr) ?? ""))', () => {
-    expect(src).toContain("$dom.text(String((title) ?? ''))");
+  it('lowers content interpolation to $w.text(String((expr) ?? ""))', () => {
+    expect(src).toContain("$w.text(String((title) ?? ''))");
   });
 });
 
@@ -132,9 +116,7 @@ describe('the inert stubs of the server branch (SDD-31 §6.16)', () => {
     const src = stubbed('  const expanded = signal(false);\n', '<p>@(expanded())</p>');
     expect(src).toContain('const expanded = () => (false); // inert signal');
     const { render } = evalLeafModule(src);
-    const { dom, calls } = recordingDom();
-    expect(() => render(dom, { $node: 'shadow' }, {})).not.toThrow();
-    expect(calls.some((c) => c.op === 'text' && c.args[0] === 'false')).toBe(true);
+    expect(shadowOf(componentHtml(render, 'x-stub', {}))).toBe('<p>false</p>');
   });
 
   it('a derived value is its own function, evaluated when read', () => {
@@ -144,9 +126,7 @@ describe('the inert stubs of the server branch (SDD-31 §6.16)', () => {
     );
     expect(src).toContain('const total = (() => count() * 2); // inert computed');
     const { render } = evalLeafModule(src);
-    const { dom, calls } = recordingDom();
-    render(dom, { $node: 'shadow' }, {});
-    expect(calls.some((c) => c.op === 'text' && c.args[0] === '6')).toBe(true);
+    expect(shadowOf(componentHtml(render, 'x-stub', {}))).toBe('<p>6</p>');
   });
 });
 
@@ -174,8 +154,8 @@ describe('emitComponentModule — attrExpr shapes', () => {
     expect(src).not.toContain('removeAttr'); // the server writes once: nothing to take back
   });
 
-  it('emits a static non-class attribute as a setAttr with a JSON value', () => {
-    expect(src).toContain('$dom.setAttr($n0, "id", "z");');
+  it('writes a static attribute into its static piece', () => {
+    expect(src).toContain('"<div id=\\"z\\""');
   });
 
   it('drops an author comment and carries into render only the server cut (SDD-60 §4.8)', () => {
@@ -205,9 +185,9 @@ describe('emitRouteModule — home.mjs, the fixture route, and its layout', () =
 
   it('builds a COMPONENTS array and a page(data, io) that hands its pieces to the layout', () => {
     expect(src).toContain('const COMPONENTS = [');
-    expect(src).toContain('export async function* page(data, io, $ioc, $props) {'); // streaming generator (SDD-19 §4.3)
-    expect(src).toContain('const { serialize, escapeText, jsonBlock } = io;');
-    expect(src).toContain('yield* layout(data, io, {');
+    expect(src).toContain('export async function page($w, data, io, $ioc, $props) {'); // writes into the request's writer
+    expect(src).toContain("import { statics, startTag, escapeText, escapeAttr, jsonScript, STYLE_POLYFILL } from '@fudic/ssr';");
+    expect(src).toContain('await layout($w, data, io, {');
   });
 
   it('interpolates the title via escapeText, and the layout passes its <meta> through', () => {
@@ -215,9 +195,11 @@ describe('emitRouteModule — home.mjs, the fixture route, and its layout', () =
     expect(layoutSrc).toContain('<meta charset=\\"utf-8\\">');
   });
 
-  it('emits the style polyfill and places its <script> BEFORE the style modules', () => {
-    expect(src).toContain('const STYLE_POLYFILL = `');
-    expect(src).toContain('MutationObserver');
+  it('imports the style polyfill and places its <script> BEFORE the style modules', () => {
+    // One copy, the renderer's (SDD-95 §4.8): the route names it and never carries its text.
+    expect(src).toMatch(/import \{[^}]*\bSTYLE_POLYFILL\b[^}]*\} from '@fudic\/ssr';/u);
+    expect(src).not.toContain('const STYLE_POLYFILL');
+    expect(src).not.toContain('MutationObserver');
     // The `<script>` carries the per-response CSP nonce (SDD-20 §4.9); empty without one.
     // No indent before it since BUG-07 §4.2: head whitespace never reaches the tree.
     const scriptAt = src.indexOf("'<script' + $nonce + '>' + STYLE_POLYFILL");
@@ -229,7 +211,7 @@ describe('emitRouteModule — home.mjs, the fixture route, and its layout', () =
 
   it('lowers @foreach to a real for-loop and marks component hosts with data-fud-adopt', () => {
     expect(src).toContain('for (const item of data.items) {');
-    expect(src).toMatch(/\$dom\.setAttr\(\$n\d+, 'data-fud-adopt', "app-card"\);/u);
+    expect(src).toMatch(/\$h\d+\.set\('data-fud-adopt', "app-card"\);/u);
   });
 });
 
@@ -238,14 +220,14 @@ describe('the fixture route — executed end to end, inside its layout', () => {
 
   beforeAll(async () => {
     // Emit every module to a temp dir and import the route, exactly like build.ts does,
-    // then run page() with a minimal DOM/serializer to get real HTML out.
+    // then run page() into the real writer to get real HTML out.
     const page = await pageModuleOf(graph);
     const data = {
       title: 'Inicio',
       items: [{ id: '1', title: 'Primero', description: 'Desc', featured: true }],
     };
-    // `page` streams a trozos: join the pieces into the full document (SDD-19 §4.3).
-    html = await drain(page(data, minimalSsr()));
+    // The page streams its bytes: join them into the full document (SDD-19 §4.3).
+    html = await drain(page(data, pageIo()));
   });
 
   it('produces a full HTML document with the interpolated title', () => {
@@ -272,7 +254,7 @@ describe('the fixture route — executed end to end, inside its layout', () => {
       // Since BUG-32 T1 the props are NOT reflected here: `title` and `variant` reach the
       // child through `render`, and the host carries only what the runtime needs.
       '<app-card data-fud-id="0" data-fud-adopt="app-card">' +
-        '<template shadowrootmode="open">',
+        '<template shadowrootmode="open" shadowrootadoptedstylesheets="app-card">',
     );
     expect(html).toContain('<app-badge data-fud-adopt="app-badge">');
     // The `tone` prop is gone from the host and alive in the child's markup, which is the

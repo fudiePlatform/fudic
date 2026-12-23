@@ -34,6 +34,7 @@ import { EDGE_PREFIX, FUNCTIONS_FILE, FUNCTIONS_ID } from './constants.js';
 import { SERVER_ROOT_ID } from './api-root.js';
 import { nestedTarget, serializeMap, type NestedArtifact, type NestedOutputOptions } from './nested.js';
 import { LinkedAssets } from './linked-assets.js';
+import { snippetPlugin } from './snippet-modules.js';
 import { alternatesOf, idWithoutLocale, localePlugin, localeTarget, pageModuleOf, withLocale, type LocaleContext } from './i18n.js';
 
 /** The input name of `functions.mjs`. */
@@ -80,6 +81,11 @@ export interface EdgeExtras {
    * for the requests of its criteria.
    */
   readonly bench?: boolean;
+  /**
+   * The folder the output is written to. Each map names its sources relative to it, so a map
+   * read from any other depth sends a stack frame to a file that does not exist.
+   */
+  readonly outDir?: string;
 }
 
 const BUILTINS = new Set(builtinModules);
@@ -243,6 +249,7 @@ export async function runEdgePass(
     base,
     logLevel: 'error',
     plugins: [
+      snippetPlugin(),
       ...(extras.locale === undefined ? [] : [localePlugin(extras.locale)]),
       edgePlugin(routes, io, base, styles, assets, runtimeFor, reporter, extras),
     ],
@@ -252,15 +259,14 @@ export async function runEdgePass(
     ...(alias === undefined ? {} : { resolve: { alias: alias as never } }),
     build: {
       write: false,
+      ...(extras.outDir === undefined ? {} : { outDir: extras.outDir }),
       emptyOutDir: false,
-      // The one nested build that does NOT inherit `nested.minify`, and the reason is
-      // written down because that is the rule (BUG-06 §5). This output is never
-      // published — it is written outside `outDir` and read by Node, for the prerender
-      // and for `vite preview` (BUG-09 §4.1). `build.minify` is a decision about the
-      // bytes a user downloads, and no user downloads these. What minifying them would
-      // cost is real: a `@server load` that throws during the prerender is a stack trace
-      // someone has to read.
-      minify: false,
+      // The host's, as every nested build (BUG-06 §5): this output is what every connector
+      // deploys to the edge, where each byte is uploaded, counted against a limit and parsed
+      // when the server starts. Minified in one place, the build, so no connector has to do it.
+      // A `@server load` that throws still names the line someone wrote: the map below goes
+      // with every chunk, and whoever runs it in Node turns source maps on.
+      minify: nested.minify,
       // The host's target, as the other nested builds (SDD-83 §3.9): the same `@code` is lowered
       // the same way for the page that renders it and for the browser that hydrates it.
       ...nestedTarget(nested),

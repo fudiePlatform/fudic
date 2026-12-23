@@ -4,6 +4,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { routeHints } from '@fudic/transport';
 import { buildManifest, type ManifestInputs } from '../src/manifest.js';
 import { type RouteBuild } from '../src/discover.js';
 import { type ModeDecision } from '../src/mode.js';
@@ -268,17 +269,30 @@ describe('buildManifest — the early hints of a route (SDD-70 §3.10, criterion
         hintsOf: (rb) => (rb.route.pattern === '/c' ? [] : [`<${rb.route.pattern}.css>; rel=preload; as=style`]),
       },
     );
-    expect(file.routes.map((r) => r.hints)).toEqual([
+    // Each list once in the file, and each route naming its own by index.
+    expect(file.hints).toEqual([['</a.css>; rel=preload; as=style'], ['</b.css>; rel=preload; as=style']]);
+    expect(file.routes.map((r) => r.hints)).toEqual([0, 1, undefined]);
+    expect('hints' in file.routes[2]!).toBe(false);
+    expect(file.routes.map((r) => routeHints(file, r))).toEqual([
       ['</a.css>; rel=preload; as=style'],
       ['</b.css>; rel=preload; as=style'],
-      undefined,
+      [],
     ]);
-    expect('hints' in file.routes[2]!).toBe(false);
   });
 
-  it('without `hintsOf` (`earlyHints: false`), no route carries any', () => {
+  it('routes that announce the same list share its one entry', () => {
+    const { file } = buildManifest(
+      [routeBuild('/a', { mode: 'ssg' }), routeBuild('/b', { mode: 'ssg' }), routeBuild('/c', { mode: 'ssg' })],
+      { ...INPUTS, hintsOf: (rb) => (rb.route.pattern === '/b' ? ['</b.css>'] : ['</main.js>; rel=modulepreload']) },
+    );
+    expect(file.hints).toEqual([['</main.js>; rel=modulepreload'], ['</b.css>']]);
+    expect(file.routes.map((r) => r.hints)).toEqual([0, 1, 0]);
+  });
+
+  it('without `hintsOf` (`earlyHints: false`), no route carries any, and the file no table', () => {
     const { file } = buildManifest([routeBuild('/a', { mode: 'ssg' })], INPUTS);
     expect('hints' in file.routes[0]!).toBe(false);
+    expect('hints' in file).toBe(false);
   });
 });
 

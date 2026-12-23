@@ -5,17 +5,17 @@ import type { FileDiagnostic, FileInput } from '../types.js';
 export interface FUD1551Params extends FileInput {
   /** The path of the rule. */
   readonly pattern: string;
-  /** One file of the build the Service Worker precaches and the rule covers. */
+  /** One file the Service Worker keeps and the rule covers. */
   readonly path: string;
-  /** `no-cache` or `no-store`. */
+  /** `immutable`, or `max-age=…` of a day or more. */
   readonly directive: string;
 }
 
-/** A cache rule that makes the Service Worker download a file the page just downloaded (SDD-84). */
+/** A long HTTP cache on a file the Service Worker keeps: it is kept twice (SDD-84). */
 export const FUD1551 = (p: FUD1551Params): FileDiagnostic =>
   file(
     'FUD1551',
     'warning',
-    `${p.directive} on ${p.pattern} makes the Service Worker download ${p.path} again, which it precaches`,
+    `${p.directive} on ${p.pattern} keeps ${p.path} twice: the Service Worker keeps it, and the browser serves it from its HTTP cache past the worker`,
     p,
   );

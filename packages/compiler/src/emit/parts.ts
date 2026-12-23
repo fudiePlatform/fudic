@@ -20,7 +20,7 @@ import { compactStyleCss } from './css-compact.js';
 import { TRUSTED_TYPES_NEEDS } from '@fudic/dom';
 import { isLiteralText, literalText } from './runs.js';
 import type { ExtractedCode, Reactive } from './oxc-code.js';
-import { NO_SIGNALS, writeElementAttrs } from './attrs.js';
+import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js';
 import type { CspNeed } from '@fudic/config';
 import { POLYFILL_NEEDS } from './polyfill.js';
 
@@ -423,7 +423,7 @@ export function titleExpr(source: string, el: ElementNode): string {
 /**
  * The `$nonce` binding of the CSP nonce of THIS response (SDD-20 §4.9). The style-adoption
  * polyfill is an inline script, so without it a strict `script-src 'self'` kills it and no
- * shadow root adopts a sheet. Absent (a plain `renderToString`), the output is unchanged.
+ * shadow root adopts a sheet. Absent (a render with no nonce), the output is unchanged.
  *
  * It is written HERE, once, because two roles emit that polyfill — a page and a route. A
  * copy in either would silently drift: the nonce is invisible in any test whose `io` does
@@ -524,12 +524,9 @@ const OPEN = '$open';
  * (SDD-40 §4.4): decision 21's omitted nullish attribute, the class list token by token
  * (SDD-85 §4.5), a spread, the URL guard, the asset linker, and the serializer's escaping.
  *
- * Through the very adapter, too: `writeElementAttrs` writes `$dom.…` calls, and here `$dom` is
- * a server dom of its own (`io.createDom()`), in a block of its own, with the element alone in
- * it. The serializer yields an element's start tag as its first piece, so what the block leaves
- * in `$open` is that tag without its `>` — where the nonce goes in. A `$dom` of one method
- * reimplemented here was a second copy of the class rules, and a spread on the tag had no
- * `setAttrs` to call.
+ * Through the very start tag the body fills (SDD-95 §4.2), in a block of its own: what the block
+ * leaves in `$open` is that tag without its `>` — where the nonce goes in. A copy of the rules
+ * here was a second copy of the class rules, and a spread on the tag had no `setAttrs` to call.
  */
 export function writeOpenTag(
   w: CodeWriter,
@@ -541,10 +538,9 @@ export function writeOpenTag(
   w.line(`let ${OPEN};`);
   w.line('{');
   w.indent();
-  w.line('const $dom = io.createDom();');
-  w.line(`const $el = $dom.element(${JSON.stringify(el.name)});`);
-  writeElementAttrs(source, el, '$el', w, linker, NO_SIGNALS);
-  w.line(`${OPEN} = [...io.serialize($el)][0].slice(0, -1);`);
+  w.line(`const $el = startTag(${JSON.stringify(el.name)});`);
+  writeElementAttrs(source, el, '$el', w, linker, NO_SIGNALS, inlineSink(w), undefined, TAG_CALL);
+  w.line(`${OPEN} = $el.html().slice(0, -1);`);
   w.dedent();
   w.line('}');
   // The response's nonce, on a head script the page runs or its import map (SDD-84 §4.7).
@@ -605,97 +601,6 @@ function runtimeMarkerForm(el: ElementNode): RuntimeForm | null {
   if (src === RUNTIME_MARKER) return 'file';
   if (src === `${RUNTIME_MARKER}?${INLINE_QUERY}`) return 'inline';
   return null;
-}
-
-/**
- * What the marker becomes.
- *
- * `boot` rides every page: fudic is offline-first, so the Service Worker is registered
- * whether or not this page has a line of JavaScript of its own. The coordinator — the module
- * that names this route's pieces — rides only a page that has something to hydrate.
- *
- * **Neither entry is preloaded, and the PIECES are** (SDD-45 §4.5). A `<link
- * rel="modulepreload">` for a file whose `<script>` is on the next line buys nothing — the
- * tag already started the fetch — and under the Service Worker the two requests land in
- * different worlds and do not match, which the browser reports as an unused preload. What
- * earns a preload is what the coordinator IMPORTS, because the browser cannot discover those
- * until it has parsed it: that is the chain of §1.5 rule 2, one round trip deep, and it is
- * now removable. This comment used to say those names «are a fact of the bundle and do not
- * reach this side»; they do now, because the same plugin that writes this head decides the
- * URLs of the pieces.
- *
- * With `?inline` there are no preloads and none are needed: the coordinator's own `import`s
- * are read with the HTML, which is the earliest instant there is.
- *
- * `io.runtime` is absent in a standalone render (a golden, `renderToString`), and then the
- * marker produces nothing at all: there is no build, so there are no URLs to write.
- */
-export function writeRuntimeTags(
-  w: CodeWriter,
-  hydrates: boolean,
-  form: RuntimeForm,
-  alternates = false,
-  parted = false,
-): void {
-  // Every tag carries the response's nonce (SDD-84 §4.7): under `'strict-dynamic'` a script the
-  // parser meets without it does not load, and a `modulepreload` without it is not used. Without
-  // `'strict-dynamic'` it is one attribute nobody reads; without a nonce at all, `$nonce` is `''`.
-  // A page that goes out in parts (SDD-70 §3.5) runs its runtime `async`: a plain module waits
-  // for the whole document, and the parts are the point. Any other page keeps its tag.
-  const main = parted ? '<script type="module" async' : '<script type="module"';
-  w.line('if (io.runtime !== undefined) {');
-  w.indent();
-  // No `integrity`: it would prove the entry and none of what it imports, every file is of this
-  // origin and named by its hash, and a `Link` cannot carry it, so `main` could not be hinted.
-  // The `<link rel="alternate" hreflang>` of a page compiled for one of two or more locales
-  // (SDD-58 §4.7): the wrapper composes them from the request's URL, and they go where the
-  // runtime goes. Written only then, so every other page stays byte for byte what it was.
-  if (alternates) w.line("if (io.alternates !== undefined) head += io.alternates;");
-  // Empty means this project has no Service Worker, and then there is no tag either
-  // (SDD-45 §4.11). The condition is the one that already decided the module's CONTENT,
-  // moved one step earlier: a page used to ask for a file whose whole body was `export {};`.
-  w.line("if (io.runtime.boot !== '') {");
-  w.indent();
-  w.line(
-    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"></script>';",
-  );
-  w.dedent();
-  w.line('}');
-  if (hydrates && form === 'file') {
-    // One `<link>` for `main` and one per file it imports — what starts the capturer — so the
-    // browser opens every connection while it is still reading the head instead of discovering
-    // them inside the coordinator, and the `103` can name the same list. With no priority of their
-    // own: a gesture can come at any moment, and these are what catches it. No pieces is an app
-    // with a worker, which preloads nothing: `main` neither, or it would be downloaded twice.
-    w.line(
-      "head += (io.runtime.pieces.length === 0 ? [] : [io.runtime.main].concat(io.runtime.pieces)).map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
-    );
-    // And what the page raises at load, chunk and graph, at low priority: it is needed once the
-    // browser is idle, and must not share the first round trips with what the first paint waits for.
-    w.line(
-      "if (io.runtime.later !== undefined) head += io.runtime.later.map(function (u) { return '<link rel=\"modulepreload\" fetchpriority=\"low\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
-    );
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
-  }
-  if (hydrates && form === 'inline') {
-    // The nonce, because an inline module is exactly what a strict `script-src` refuses
-    // without one (`FUD0803` is the build saying so before a browser does).
-    //
-    // And the file when there is nothing to embed: in dev nothing is built, so there is no
-    // coordinator to carry, and the dev server serves it at its own URL. That is §4.15 —
-    // development does not change — and not a silent fallback: a build always has the source.
-    w.line("if (io.runtime.inline !== '') {");
-    w.indent();
-    w.line(`head += '${main}' + $nonce + '>' + io.runtime.inline + '</script>';`);
-    w.dedent();
-    w.line('} else {');
-    w.indent();
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
-    w.dedent();
-    w.line('}');
-  }
-  w.dedent();
-  w.line('}');
 }
 
 /**
@@ -774,8 +679,8 @@ export function writeHeadElements(
     readonly injectAt?: HtmlContent;
     readonly onInject?: () => void;
     /**
-     * What the `fudic:runtime` marker becomes here (BUG-31 §T1). A whole page writes the tags
-     * (`writeRuntimeTags`); a layout writes a call to the route's `runtime()` slot, because
+     * What the `fudic:runtime` marker becomes here (BUG-31 §T1). A layout writes a call to the
+     * route's `runtime()` slot, which asks the renderer for the tags (`io.head`), because
      * whether THIS page hydrates is the route's fact and a layout is shared by many.
      *
      * Absent means no marker is honoured: a head that is only a contribution has nowhere to

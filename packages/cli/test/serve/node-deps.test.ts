@@ -63,7 +63,7 @@ describe('nodeServeDeps', () => {
     const running = deps.start(app(), kind, port, (text, stream) => lines.push([text, stream]));
     process.stdout.isTTY = tty;
     try {
-      await deps.ready(port, '/');
+      await deps.ready(port);
       const page = await (await fetch(`http://127.0.0.1:${port}/`)).text();
       expect(page).toContain(kind === 'dev' ? '<title>app</title>' : '<title>built</title>');
       // Its lines come back one by one, whole, with no newline and the stream they came on —
@@ -89,7 +89,7 @@ describe('nodeServeDeps', () => {
     process.stdout.isTTY = tty;
     vi.unstubAllEnvs();
     try {
-      await deps.ready(port, '/');
+      await deps.ready(port);
       await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: SLOW_START });
       expect(lines.some(([text]) => text.includes('\u001b[')), JSON.stringify(lines)).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
@@ -121,7 +121,7 @@ describe('nodeServeDeps', () => {
     process.stdout.isTTY = tty;
     vi.unstubAllEnvs();
     try {
-      await deps.ready(port, '/');
+      await deps.ready(port);
       await vi.waitFor(() => expect(lines.some(([text]) => text.includes('\u001b[')), JSON.stringify(lines)).toBe(true), {
         timeout: SLOW_START,
       });
@@ -144,7 +144,7 @@ describe('nodeServeDeps', () => {
     process.stdout.isTTY = tty;
     vi.unstubAllEnvs();
     try {
-      await deps.ready(port, '/');
+      await deps.ready(port);
       await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: SLOW_START });
       expect(lines.some(([text]) => text.includes('\u001b['))).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
@@ -153,10 +153,26 @@ describe('nodeServeDeps', () => {
     }
   }, SLOW_TEST);
 
-  it('gives up when nothing answers in time', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('ECONNREFUSED'));
+  it('gives up when nothing listens in time', async () => {
+    const port = await deps.freePort();
     vi.spyOn(Date, 'now').mockReturnValueOnce(0).mockReturnValueOnce(0).mockReturnValue(120_000);
-    await expect(deps.ready(1, '/')).rejects.toThrow('nothing answered on port 1 within 60 s');
+    await expect(deps.ready(port)).rejects.toThrow(`nothing listened on port ${port} within 60 s`);
+  });
+
+  it('is ready the moment something listens, before it has answered anything (finding 172)', async () => {
+    const port = await deps.freePort();
+    let asked = false;
+    // A server that never answers: listening is what the probe waits for, not a page.
+    const server = createServer(() => {
+      asked = true;
+    });
+    await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
+    try {
+      await deps.ready(port);
+      expect(asked).toBe(false);
+    } finally {
+      server.close();
+    }
   });
 
   // CLI-31: `localhost` is `::1` before `127.0.0.1`; a server on either one has the port.
@@ -289,7 +305,7 @@ describe('nodeServeDeps with --https (SDD-90 §3.5)', () => {
     const running = deps.start({ name: 'front', path: front, base: '/', port: 0 }, 'dev', port, (text) => lines.push(text), ...(https === undefined ? [] : [https]));
     vi.unstubAllEnvs();
     try {
-      await deps.ready(port, '/');
+      await deps.ready(port);
       await vi.waitFor(() => expect(lines.some((l) => l.startsWith('FUDIC_FRONT='))).toBe(true), { timeout: SLOW_START });
       expect(lines.filter((l) => l.startsWith('FUDIC_FRONT='))[0]).toBe(said);
     } finally {

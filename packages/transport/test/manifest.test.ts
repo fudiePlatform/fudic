@@ -6,6 +6,7 @@ import {
   fillParams,
   hydrateGraphOf,
   loadManifest,
+  routeHints,
   type ManifestFile,
 } from '../src/manifest.js';
 import { fakeCache, varyingCache, HEADERS } from './helpers.js';
@@ -158,6 +159,21 @@ describe('compileManifest', () => {
     expect(table.urls.depUrl('badge')).toBe('/sw/c/badge-a3f9c1.js');
     // A route with no `deps` is not renderable here, whatever its mode says.
     expect(table.urls.renderUrl(table.match('/account')!.record)).toBeNull();
+  });
+});
+
+describe('routeHints — each list once in the file, a route naming its by index', () => {
+  const file = { hints: [['</main.js>; rel=modulepreload'], ['</b.css>; rel=preload; as=style']] };
+
+  it('the list of the route', () => {
+    expect(routeHints(file, { hints: 0 })).toEqual(['</main.js>; rel=modulepreload']);
+    expect(routeHints(file, { hints: 1 })).toEqual(['</b.css>; rel=preload; as=style']);
+  });
+
+  it('none for a route that names none, a file with no table, or an index past it', () => {
+    expect(routeHints(file, {})).toEqual([]);
+    expect(routeHints({}, { hints: 0 })).toEqual([]);
+    expect(routeHints(file, { hints: 2 })).toEqual([]);
   });
 });
 

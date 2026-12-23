@@ -24,14 +24,16 @@ import type { ElementNode, HtmlContent } from '../html/index.js';
 import { cssFormOf, type RouteDocument } from '../document/index.js';
 import type { SectionNode } from '../layout/index.js';
 import { CodeWriter } from './writer.js';
-import { inParts, MarkupEmitter, renderName, tpl } from './markup.js';
+import { inParts, MarkupEmitter, renderName } from './markup.js';
 import { stampOption } from './source-locations.js';
 import { AssetLinker } from './assets.js';
-import { STYLE_POLYFILL_MIN } from './polyfill.min.js';
 import { bridgeIds, entryHalf, formAssociatedTags, hydratableTags, shadowOptions } from './level.js';
 import { childTargets, entryCellSlots } from './state.js';
 import { hasDependencyInjection } from './di.js';
-import { needsRuntime, packIo, routeBlocksOf, writeMapConstants, writeHydrationBlocks, writePartsOpen } from './maps.js';
+import { needsRuntime, routeBlocksOf, writeBodyOpen, writeMapConstants, writeHydrationBlocks } from './maps.js';
+import { PieceWriter, StaticTable } from './pieces.js';
+import { SnippetTable } from './snippets.js';
+import { snippetRegions } from '../expand/index.js';
 import type { DocumentGraph, ResolvedLayout } from './resolve.js';
 import { pageHintsOf, styledTags, withSheets, type EmitOptions, type EmitOutput } from './module.js';
 import { projectAdoptOf, renderProjectStyles } from './project-styles.js';
@@ -39,7 +41,7 @@ import { codeOfDocument, templateRootsOf, type Prop } from './oxc-code.js';
 import { planControls } from './controls.js';
 import { propDefaults, restGroups } from './rest.js';
 import { layoutCodeOf, requiredLayoutProps, unresolvedLayoutProps } from './layout-code.js';
-import { NO_SIGNALS, writeElementAttrs } from './attrs.js';
+import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js';
 import { holeSlot } from './compose.js';
 import { apiFields, apiImports } from './api-links.js';
 import { guideOf, planPageSheets, type PageSheets } from './page-sheets.js';
@@ -57,7 +59,6 @@ import {
   writeHeadElements,
   writeNonceBinding,
   writeOpenTag,
-  writeRuntimeTags,
   writeSharedHead,
   runtimeFormOf,
   runtimeNeeds,
@@ -143,7 +144,9 @@ function buildLayoutModule(
 
   // Body codegen: the layout's own markup, with `route.body(…)` spliced in where the
   // author wrote `@RenderBody()` (the MarkupEmitter resolves the directive nodes).
-  const bodyW = new CodeWriter();
+  const statics = new StaticTable();
+  const bodyW = new PieceWriter(statics);
+  const snippets = new SnippetTable(options.snippetModule);
   const em = new MarkupEmitter({
     source,
     ...stampOption(options, layout.path, layout.path === graph.entryPath ? graph.entryMap : undefined),
@@ -152,6 +155,7 @@ function buildLayoutModule(
     linker,
     slots: SLOTS,
     anchors: true,
+    snippets: { regions: snippetRegions(doc), table: snippets },
     hydratable: hydratableTags(graph),
     formAssociated: formAssociatedTags(graph),
     bridges: bridgeIds(graph),
@@ -160,7 +164,11 @@ function buildLayoutModule(
     projectAdopt: projectAdoptOf(options.projectStyles, options.styleChains),
     ...withSheets(graph, options, linker),
   });
-  em.emitChildren(doc.body.children, '$body');
+  em.emitChildren(doc.body.children);
+  // The route closes the body, and the shell ends behind it.
+  bodyW.line(`await ${SLOTS}.close($w);`);
+  bodyW.html('</body></html>');
+  bodyW.flush();
 
   // Head codegen: the layout's own elements, with the route's contributions injected at
   // `@RenderHead()` — or appended at the end when there is none (FUD0425).
@@ -216,23 +224,25 @@ function buildLayoutModule(
   const needs = [...headNeeds, ...(devJoined?.needs ?? []), ...bodyScriptNeeds(doc.body.children)];
 
   const w = new CodeWriter();
+  // Its pieces — a layout has at least its `</body></html>` — its start tags and its escaping.
+  w.line("import { statics, startTag, escapeText, escapeAttr } from '@fudic/ssr';");
   writeImports(w, em.used, specifierResolver(graph, options.componentSpecifier, ext), linker);
+  for (const line of snippets.imports()) w.line(line);
   // The pieces of `@fudic/i18n` the compiler imports for a language's version: a dynamic link
   // or a plural of the layout's own markup calls them.
   for (const statement of code.i18n) w.line(statement);
   w.line('');
+  w.line(statics.declaration());
+  snippets.declare(w);
 
-  // The fourth parameter is the route's container, handed over untouched: a layout owns no
-  // container of its own, it only passes the one the route opened to the component hosts its
-  // own markup renders (SDD-38 §4.7).
-  // The fifth parameter is the layout's own props (SDD-40 §3.4), and it comes AFTER `$ioc`
-  // for the only reason that matters downstream: the container already held the fourth
-  // place, and a parameter that changes position changes every caller.
+  // The first parameter is the request's writer, which the route's slots write into too. The
+  // fourth is the route's container, handed over untouched: a layout owns no container of its
+  // own, it only passes the one the route opened to the component hosts its own markup renders
+  // (SDD-38 §4.7). The sixth is the layout's own props (SDD-40 §3.4).
   // `async`, always (SDD-70 §4.2): a layout does not know whether the route it wraps sends its
   // body in parts, and a route without `@await` writes the same bytes through it.
-  w.line(`export async function* layout(data, io, route, $ioc, ${PROPS}) {`);
+  w.line(`export async function layout($w, data, io, route, $ioc, ${PROPS}) {`);
   w.indent();
-  w.line('const { createDom, serialize, escapeText, escapeAttr } = io;');
   writeLayoutProps(w, code.props);
   // Only when this layout embeds something (SDD-45 §3.6): a nonce this head never writes is
   // a binding nobody reads, and the layout's other inline elements are the route's — written
@@ -246,22 +256,20 @@ function buildLayoutModule(
   // resolved here and not a byte has been emitted. No whitespace in the skeleton, as in
   // `module.ts` (BUG-07 §4.2).
   writeOpenTag(w, source, doc.html, linker);
-  w.line(`yield '<!DOCTYPE html>' + ${OPEN} + '<head>' + head + '</head>';`);
-  w.line(`const ${DOM} = createDom();`);
-  w.line(`const $body = ${DOM}.element('body');`);
-  // The `<body>`'s own attributes, which until now were dropped whole — the element was
-  // built from its tag name and nothing else. The same omission as the `<html>` above and
-  // the same fix, and §3.1's own example needs it: `<body data-theme="@theme">`.
-  writeElementAttrs(source, doc.body, '$body', w, linker, NO_SIGNALS);
-  // The route opens the body (SDD-70 §4.2): a route that goes out in parts claims it and
-  // starts its parts here, before a node of the layout is built. Any other opens nothing.
-  w.line(`yield* ${SLOTS}.open(${DOM}, $body);`);
+  // The head leaves on its own (SDD-70 §3.9): the browser starts on the stylesheets and the
+  // runtime while the body is painted.
+  w.line(`$w.raw('<!DOCTYPE html>' + ${OPEN} + '<head>' + head + '</head>');`);
+  w.line('$w.flush();');
+  w.line(`const $body = startTag('body');`);
+  // The `<body>`'s own attributes: `<body data-theme="@theme">`.
+  writeElementAttrs(source, doc.body, '$body', w, linker, NO_SIGNALS, inlineSink(w), undefined, TAG_CALL);
+  // The route opens the body (SDD-70 §4.2, SDD-95 §4.5): a reactive route claims it, its tag is
+  // written, and a route that goes out in parts starts them.
+  w.line(`await ${SLOTS}.open($w, $body);`);
+  // The layout's markup, the route's body where it says, and the route's close: its JSON blocks
+  // hung at the end (SDD-15 §3.3–§3.5), or its last part. The layout is the one file that can say
+  // «the body is finished»; the route is the one that knows how it goes out.
   w.appendWriter(bodyW);
-  // And closes it: its JSON blocks hung at the end and the body serialized (SDD-15
-  // §3.3–§3.5), or its last part. The layout is the one file that can say «the body is
-  // finished»; the route is the one that knows how it goes out.
-  w.line(`yield* ${SLOTS}.close(${DOM}, $body);`);
-  w.line("yield '</html>';");
   w.dedent();
   w.line('}');
   return { writer: w, linker, diagnostics: code.diagnostics, needs };
@@ -316,6 +324,7 @@ function buildRouteModule(
     options.assetUrl,
     options.assetText,
     options.assetSheet,
+    options.sheetModule,
   );
   const route = graph.entry as RouteDocument;
   const source = graph.entrySource;
@@ -367,7 +376,10 @@ function buildRouteModule(
   // A route with `@await` goes out in parts (SDD-70 §4.2): its body and its sections cut there.
   const parted = inParts(route);
   const parts = parted ? { parts: PARTS } : {};
-  const bodyW = new CodeWriter();
+  const statics = new StaticTable();
+  const bodyW = new PieceWriter(statics);
+  const snippetTable = new SnippetTable(options.snippetModule);
+  const snippets = { snippets: { regions: snippetRegions(route), table: snippetTable } };
   const stamp = stampOption(options, graph.entryPath, graph.entryMap);
   // The attributes the compiler adds to a bound element — `novalidate`, `aria-describedby`, the id a
   // summary links to, `accept` — painted by the server as on a component: the client chunk of the
@@ -398,19 +410,21 @@ function buildRouteModule(
     controls,
     ...fileSheets,
     ...parts,
+    ...snippets,
   });
   // The slots the layout puts each hole in (SDD-48). Known here and not only in the layout:
   // the route builds the nodes, so the route is the one that stamps them — and a route has
   // exactly one layout, which its graph already holds.
   const bodySlot = holeSlot(graph, { kind: 'body' });
   // What follows a hole is the layout's, and may be text (`marker.ts`): the route's chunk says the same.
-  if (bodySlot === undefined) em.emitChildren(route.markup, PARENT, true);
-  else em.emitSlotted(route.markup, PARENT, bodySlot, true);
+  if (bodySlot === undefined) em.emitChildren(route.markup, true);
+  else em.emitSlotted(route.markup, bodySlot, true);
+  em.flush();
 
   // One `if` arm per declared section; an unknown name renders nothing (decision 85). Its
   // own emitter, because a section builds into the layout's `@RenderSection` point — NOT
   // into the body: sharing the body's emitter would append the section inside the markup.
-  const sectionW = new CodeWriter();
+  const sectionW = new PieceWriter(statics);
   const sectionEm = new MarkupEmitter({
     source,
     ...stamp,
@@ -429,17 +443,19 @@ function buildRouteModule(
     controls,
     ...fileSheets,
     ...parts,
+    ...snippets,
   });
   for (const section of route.sections as readonly SectionNode[]) {
     if (section.name === '') continue;
     sectionW.line(`if (name === ${JSON.stringify(section.name)}) {`);
     sectionW.indent();
     const slot = holeSlot(graph, { kind: 'section', name: section.name });
-    if (slot === undefined) sectionEm.emitChildren(section.children, PARENT, true);
-    else sectionEm.emitSlotted(section.children, PARENT, slot, true);
+    if (slot === undefined) sectionEm.emitChildren(section.children, true);
+    else sectionEm.emitSlotted(section.children, slot, true);
     sectionW.dedent();
     sectionW.line('}');
   }
+  sectionEm.flush();
 
   const headW = new CodeWriter();
   if (route.head !== undefined) {
@@ -471,6 +487,24 @@ function buildRouteModule(
   if (innermost !== undefined) {
     w.line(`import { layout } from ${layoutSpecifierOf(innermost, options)};`);
   }
+  const blocks = routeBlocksOf(graph, options.routeName);
+  // What the page writes with (SDD-95): its pieces, its start tags, the escaping its head
+  // composes text with, its JSON blocks, its parts and its container.
+  const ssr = [
+    ...(statics.empty ? [] : ['statics']),
+    // Always: the head's tags with a computed attribute are filled as one too.
+    'startTag',
+    'escapeText',
+    'escapeAttr',
+    'jsonScript',
+    // The style polyfill, inline in the head of a page that adopts sheets: its one copy is the
+    // renderer's (SDD-95 §4.8).
+    ...(moduled.size > 0 || projectStylesLine !== null ? ['STYLE_POLYFILL'] : []),
+    ...(blocks?.packs === true ? ['packData'] : []),
+    ...(parted ? ['PageParts'] : []),
+    ...(hasDi ? ['iocRoot', 'publishedSeed'] : []),
+  ];
+  w.line(`import { ${ssr.join(', ')} } from '@fudic/ssr';`);
   const specifier = specifierResolver(graph, options.componentSpecifier, ext);
   // `tag`/`css` only for the styled ones (BUG-31 §T4); `render` for every component, since
   // the graph renders them all whether or not they have a sheet.
@@ -489,13 +523,12 @@ function buildRouteModule(
   // A summary painted by the page itself, in its body or in a section — the same import a
   // component module adds (BUG-42 §4.6).
   if (em.summaries || sectionEm.summaries) w.line("import { summaryEntriesOf } from '@fudic/forms';");
+  for (const line of snippetTable.imports()) w.line(line);
   w.line('');
   w.line(`const COMPONENTS = [${componentPairs(graph, moduled).join(', ')}];`);
   if (projectStylesLine !== null) w.line(projectStylesLine);
-  // The MINIFIED form: it is inline in every page's head, once per page (BUG-07 §4.3).
-  if (moduled.size > 0 || projectStylesLine !== null) {
-    w.line(`const STYLE_POLYFILL = ${tpl(STYLE_POLYFILL_MIN)};`);
-  }
+  if (!statics.empty) w.line(statics.declaration());
+  snippetTable.declare(w);
   // The maps belong to the ROUTE and not to the layout, and that is not a placement choice:
   // `resolveDocument(route)` reaches the components of the whole chain — the layout's own
   // included — while a layout module is emitted from its own graph and cannot see the
@@ -518,20 +551,13 @@ function buildRouteModule(
       ...unresolvedLayoutProps(requiredLayoutProps(graph.layouts), route.layoutLink.openSpan),
     );
   }
-  const blocks = routeBlocksOf(graph, options.routeName);
   // The maps carry the route too — its entry in `fud-tree`, and its name in `fud-eager` when
   // it comes up without a gesture — under the name it publishes, never under a tag.
   const maps = writeMapConstants(w, graph, hydratable, blocks?.name);
-  // The route's answer to the layout's `fudic:runtime` marker (BUG-31 §T1), in its two
-  // forms: which one runs is the layout's argument, and the route carries both because it
-  // does not know which layout will call it (SDD-45 §3.6). It costs a branch in the render
-  // module and nothing at all in the page.
+  // The route's answer to the layout's `fudic:runtime` marker (BUG-31 §T1): whether this page
+  // hydrates and whether it goes out in parts. The tags themselves are the renderer's, written
+  // once (SDD-95 §4.8); which form runs is the layout's argument (SDD-45 §3.6).
   const hydrates = needsRuntime(hydratable, hasDi, blocks !== undefined);
-  const runtimeFileW = new CodeWriter();
-  const alternates = (options.i18n?.locales.length ?? 0) >= 2;
-  writeRuntimeTags(runtimeFileW, hydrates, 'file', alternates, parted);
-  const runtimeInlineW = new CodeWriter();
-  writeRuntimeTags(runtimeInlineW, hydrates, 'inline', alternates, parted);
   // Which of the two the page really carries is its layout's marker: the one this route records.
   needs.push(...runtimeNeeds(hydrates, runtimeFormOf(graph.layouts.map((l) => l.doc.head))));
   w.line('');
@@ -540,11 +566,9 @@ function buildRouteModule(
   // what the whole chain declares (§4.8). The route only carries it — it never reads it, and
   // it never goes inside `data`, because what a route paints and what its layout needs are
   // two shapes and mixing them makes the second an accident of the first (§3.3).
-  // `async` because its layout is (SDD-70 §4.2); the bytes of a route without `@await` are
-  // the ones it always wrote.
-  w.line(`export async function* page(data, io, $ioc, ${PROPS}) {`);
+  // `async` because its layout is (SDD-70 §4.2); the first parameter is the request's writer.
+  w.line(`export async function page($w, data, io, $ioc, ${PROPS}) {`);
   w.indent();
-  w.line(`const { serialize, escapeText, jsonBlock${hasDi ? ', iocRoot, publishedSeed' : ''}${packIo(blocks)} } = io;`);
   if (hasDi) w.line('const $root = $ioc ?? iocRoot();');
   // The nonce belongs to the RESPONSE, so it is read here, where `io` is, and closed over
   // by the head slot the layout calls (SDD-20 §4.9).
@@ -562,7 +586,7 @@ function buildRouteModule(
     if (cell.kind === 'fn') w.line(`const ${cell.name} = () => {}; // inert callback (SSR)`);
   }
   if (parted) w.line(`let ${PARTS};`);
-  w.line('yield* layout(data, io, {');
+  w.line('await layout($w, data, io, {');
   w.indent();
   w.line('head() {');
   w.indent();
@@ -595,19 +619,9 @@ function buildRouteModule(
   // What the layout's `fudic:runtime` marker becomes for THIS route (BUG-31 §T1). The
   // layout says where the runtime goes; only the route knows whether there is anything to
   // hydrate, because its graph is the one that reaches the whole chain.
-  w.line('runtime($inline) {');
+  w.line(`runtime($inline) {`);
   w.indent();
-  w.line("let head = '';");
-  w.line('if ($inline) {');
-  w.indent();
-  w.appendWriter(runtimeInlineW);
-  w.dedent();
-  w.line('} else {');
-  w.indent();
-  w.appendWriter(runtimeFileW);
-  w.dedent();
-  w.line('}');
-  w.line('return head;');
+  w.line(`return io.head($inline, ${hydrates}, ${parted});`);
   w.dedent();
   w.line('},');
   // Each prunable sheet of the layout's head, as THIS page needs it (SDD-49 §4.6): a `<link>`
@@ -625,37 +639,33 @@ function buildRouteModule(
     w.dedent();
     w.line('},');
   }
-  // The four slots the layout delegates to with `yield*` (SDD-70 §4.2). Generators, so a route
-  // with `@await` can send its parts from inside them; `async` only then.
-  const gen = parted ? 'async *' : '*';
-  // The body opens: a route in parts claims it and starts its parts before the layout builds a
-  // node. Any other route opens nothing — and claims at the close, as it always did.
-  w.line(`*open(${DOM}, ${PARENT}) {`);
+  // The four slots the layout awaits (SDD-70 §4.2): `async` only for a route with `@await`, which
+  // sends its parts from inside them.
+  const fn = parted ? 'async ' : '';
+  // The body opens (SDD-95 §4.5): a reactive route claims it, its tag goes out, and a route in
+  // parts starts them, before the layout writes a byte of its own.
+  w.line(`open($w, $body) {`);
   w.indent();
-  if (parted) writePartsOpen(w, maps, PARTS, DOM, PARENT, hasDi ? '$root' : undefined, blocks);
+  writeBodyOpen(w, maps, '$body', parted ? PARTS : undefined, hasDi ? '$root' : undefined, blocks);
   w.dedent();
   w.line('},');
-  w.line(`${gen}body(${DOM}, ${PARENT}) {`);
+  w.line(`${fn}body($w) {`);
   w.indent();
   w.appendWriter(bodyW);
   w.dedent();
   w.line('},');
-  w.line(`${gen}section(name, ${DOM}, ${PARENT}) {`);
+  w.line(`${fn}section(name, $w) {`);
   w.indent();
   w.appendWriter(sectionW);
   w.dedent();
   w.line('},');
   // The close is the route's because its graph is the one that reaches the whole chain — the
   // layout's own components included — and it is a slot because only the outermost layout
-  // knows where the body ends. Its blocks and the body whole; or, in parts, the last one.
-  w.line(`*close(${DOM}, ${PARENT}) {`);
+  // knows where the body ends. Its blocks; or, in parts, the last one.
+  w.line(`close($w) {`);
   w.indent();
-  if (parted) {
-    w.line(`yield* ${PARTS}.end();`);
-  } else {
-    writeHydrationBlocks(w, maps, DOM, PARENT, hasDi ? '$root' : undefined, blocks);
-    w.line(`yield* serialize(${PARENT});`);
-  }
+  if (parted) w.line(`${PARTS}.end();`);
+  else writeHydrationBlocks(w, maps, hasDi ? '$root' : undefined, blocks);
   w.dedent();
   w.line('},');
   w.dedent();

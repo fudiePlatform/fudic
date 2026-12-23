@@ -60,13 +60,25 @@ interface Mounted {
   readonly server: FudicServer;
 }
 
-/** Every module `app` paints with: its routes', and its error page's in each locale. */
+/**
+ * The server code behind a promise of `ready`, loaded. Its failure is not the start's: the Worker
+ * starts, and the requests that need that code answer with its error, as they would anyway.
+ */
+const settled = (ready: Promise<unknown> | undefined): Promise<unknown> => (ready ?? Promise.resolve()).catch(() => undefined);
+
+/**
+ * Every module `app` paints with — its routes', and its error page's in each locale — and the
+ * server code their `load` and the app's functions run: otherwise the first request that needs it
+ * would load it, and pay for it.
+ */
 async function loadAll(app: ServerApp): Promise<void> {
   const routes = app.routes().filter((route) => route.renders);
+  const errorPage = async (locale: string | undefined): Promise<unknown> => settled((await app.errorPage(locale))?.module.ready);
   await Promise.all([
-    ...routes.map((route) => app.module(route.pattern)),
-    app.errorPage(undefined),
-    ...app.locales.map((locale) => app.errorPage(locale)),
+    ...routes.map(async (route) => settled((await app.module(route.pattern)).ready)),
+    errorPage(undefined),
+    ...app.locales.map(errorPage),
+    settled(app.ready),
   ]);
 }
 

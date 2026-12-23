@@ -22,8 +22,8 @@ interface OutFile {
   readonly fileName: string;
 }
 
-/** `files` by their path inside `src/`. */
-async function buildRoutes(files: Record<string, string>): Promise<{ output: OutFile[]; warnings: string[] }> {
+/** `files` by their path inside `src/`; unminified unless `minify` says otherwise. */
+async function buildRoutes(files: Record<string, string>, minify = false): Promise<{ output: OutFile[]; warnings: string[] }> {
   const root = mkdtempSync(join(tmpdir(), 'fudic-prerr-'));
   writeHttpTypecheckConfig(root);
   for (const [rel, content] of Object.entries({ 'layouts/_layout.fud': BARE_LAYOUT, ...files })) {
@@ -39,7 +39,7 @@ async function buildRoutes(files: Record<string, string>): Promise<{ output: Out
     plugins: [fudic()],
     build: {
       write: false,
-      minify: false,
+      minify,
       rollupOptions: { onwarn: (w: Rollup.RollupLog) => warnings.push(w.message) },
     },
   })) as unknown as { output: OutFile[] };
@@ -96,6 +96,53 @@ paths.handle(() => ['1', { wrong: 'x' } as unknown as string]);
 <h1>@(lista[0].n)</h1>
 `;
       await expect(buildRoutes({ 'routes/boom.fud': page })).rejects.toThrow(/FUD0620/u);
+    }, 120000);
+
+    it('with nothing that names a line — a load that throws a string — it says no place', async () => {
+      const server = "import { load, paths } from 'fudic:routes/odd/[id]';\n\nload.handle(() => { throw 'odd-throw'; });\npaths.handle(() => ['1']);\n";
+      const failure = await buildRoutes({
+        'routes/odd/[id].fud': '<link rel="layout" href="../../layouts/_layout.fud">\n<link rel="server" href="./[id].fudapi">\n<h1>@data.n</h1>\n',
+        'routes/odd/[id].fudapi': 'load\n  n  str\n\npaths\n',
+        'server/odd.ts': server,
+      }).then(
+        () => '',
+        (error: unknown) => (error instanceof Error ? error.message : String(error)),
+      );
+      expect(failure).toMatch(/FUD0620/u);
+      expect(failure).not.toContain('(at ');
+    }, 120000);
+  });
+
+  describe('a load that throws, with the edge minified (SDD-95)', () => {
+    it('names the file and the line the author wrote, not the minified chunk', async () => {
+      // The edge goes out minified, like every nested build; the source maps are what keep an
+      // error of the prerender pointing at the author's code.
+      const server = [
+        "import { load, paths } from 'fudic:routes/boom/[id]';",
+        '',
+        'function explode(): never {',
+        "  throw new Error('boom-in-load');",
+        '}',
+        '',
+        'load.handle(() => explode());',
+        "paths.handle(() => ['1']);",
+        '',
+      ].join('\n');
+      const failure = await buildRoutes(
+        {
+          'routes/boom/[id].fud': '<link rel="layout" href="../../layouts/_layout.fud">\n<link rel="server" href="./[id].fudapi">\n<h1>@data.n</h1>\n',
+          'routes/boom/[id].fudapi': 'load\n  n  str\n\npaths\n',
+          'server/boom.ts': server,
+        },
+        true,
+      ).then(
+        () => '',
+        (error: unknown) => (error instanceof Error ? error.message : String(error)),
+      );
+      expect(failure).toMatch(/FUD0620/u);
+      expect(failure).toContain('boom-in-load');
+      // The `throw` is on line 4 of `server/boom.ts`.
+      expect(failure).toMatch(/server[\\/]boom\.ts:4\b/u);
     }, 120000);
   });
 });

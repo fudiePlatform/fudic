@@ -6,7 +6,7 @@
  * byte for byte (`golden.test.ts`). Neither of those can catch the failure that matters —
  * a whitespace rule, a walk order or a cursor step that differs by one between the two
  * branches — because both branches would still look perfectly reasonable in isolation. So
- * this runs them: `render()` against `SsrDom`, serialize, parse that HTML into a real DOM,
+ * this runs them: `render()` into the server's writer, parse that HTML into a real DOM,
  * and drive the emitted `static c($props)` over it.
  *
  * The client chunk is evaluated rather than imported: it is bundler input, and its
@@ -15,7 +15,6 @@
  * bindings injected, so what runs is the factory itself, unmodified.
  */
 
-import { SsrDom, renderToString } from '@fudic/ssr';
 import {
   FudicElement,
   computed,
@@ -34,52 +33,30 @@ import {
 } from '@fudic/core';
 import { emit, type Dom, type DomClient } from '@fudic/dom';
 import {
-  emitComponentModule,
   emitComponentClientModule,
   type ComponentGraph,
 } from '../../../src/emit/index.js';
+import { componentHtml, serverRenders, shadowOf, type ServerRender } from '../_render.js';
 
-/** A component's server render, as the emitted module exports it. */
-export type ServerRender = (dom: unknown, shadow: unknown, props: unknown) => void;
+export type { ServerRender };
 
-const IMPORT_RENDER = /^import \{ render as (\w+) \} from '\.\/([a-z0-9-]+)\.mjs';$/gmu;
-
-const serverRenders = new Map<ComponentGraph, Map<string, ServerRender>>();
+const cachedRenders = new Map<ComponentGraph, Map<string, ServerRender>>();
 
 /**
- * Every server `render` of a graph, evaluated in dependency order.
+ * Every server `render` of a graph, evaluated in dependency order, once per graph.
  *
  * A component module imports its children by specifier, so it cannot be evaluated alone —
  * but the specifiers are the emit's own sibling-file convention, so the graph is right
- * here: strip the imports, hand the child renders in as bindings, and evaluate the leaves
- * first. Going through the filesystem instead would put a temp path into the module graph
- * of the test runner, which is not where a temp path belongs.
+ * here: strip the imports, hand `@fudic/ssr` and the child renders in as bindings, and
+ * evaluate the leaves first. Going through the filesystem instead would put a temp path into
+ * the module graph of the test runner, which is not where a temp path belongs.
  */
 export function serverRendersOf(graph: ComponentGraph): Map<string, ServerRender> {
-  const cached = serverRenders.get(graph);
+  const cached = cachedRenders.get(graph);
   if (cached !== undefined) return cached;
 
-  const sources = new Map<string, string>();
-  for (const comp of graph.components.values()) {
-    sources.set(comp.tag, emitComponentModule(graph, comp));
-  }
-  const out = new Map<string, ServerRender>();
-  // Leaves first: a component whose children are all resolved can be evaluated. The graph
-  // is acyclic (a cycle is a link cycle, rejected upstream), so this terminates.
-  while (out.size < sources.size) {
-    for (const [tag, source] of sources) {
-      if (out.has(tag)) continue;
-      const deps = [...source.matchAll(IMPORT_RENDER)].map((m) => ({ binding: m[1]!, tag: m[2]! }));
-      if (!deps.every((d) => out.has(d.tag))) continue;
-      const body = source.replace(IMPORT_RENDER, '').replace(/^export\s+/gmu, '') + '\nreturn render;';
-      // eslint-disable-next-line @typescript-eslint/no-implied-eval
-      const make = new Function(...deps.map((d) => d.binding), body) as (
-        ...renders: ServerRender[]
-      ) => ServerRender;
-      out.set(tag, make(...deps.map((d) => out.get(d.tag)!)));
-    }
-  }
-  serverRenders.set(graph, out);
+  const out = serverRenders(graph);
+  cachedRenders.set(graph, out);
   return out;
 }
 
@@ -134,14 +111,7 @@ export function clientFactory(graph: ComponentGraph, tag: string): FudicElementC
 
 /** The HTML the server paints for one component instance: the inside of its shadow root. */
 export function serverShadowHtml(graph: ComponentGraph, tag: string, props: unknown): string {
-  const render = serverRendersOf(graph).get(tag)!;
-  const dom = new SsrDom();
-  const host = dom.element(tag);
-  const shadow = dom.attachShadow(host);
-  render(dom, shadow, props);
-  const html = renderToString(host);
-  const open = html.indexOf('>', html.indexOf('<template')) + 1;
-  return html.slice(open, html.lastIndexOf('</template>'));
+  return shadowOf(componentHtml(serverRendersOf(graph).get(tag)!, tag, props));
 }
 
 /**

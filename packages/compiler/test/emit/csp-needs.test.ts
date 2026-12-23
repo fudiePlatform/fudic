@@ -22,7 +22,7 @@ import {
 import type { CspNeed } from '@fudic/config';
 import { HEAD_NEEDS, headScriptNeeds, runtimeFormOf, runtimeNeeds, uniqueNeeds } from '../../src/emit/parts.js';
 import { POLYFILL_NEEDS } from '../../src/emit/polyfill.js';
-import { drain, memoryIo, minimalSsr, pageModuleOf, parse } from './_support.js';
+import { drain, memoryIo, pageIo, pageModuleOf, parse } from './_support.js';
 import type { ElementNode } from '../../src/html/index.js';
 
 /** A styled component that hydrates: the polyfill, a style module and the runtime. */
@@ -72,7 +72,7 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
       '/x-count.fud': COUNTER,
     };
     const render = await pageModuleOf(routeGraph(files));
-    const html = await drain(render({}, { ...minimalSsr(), nonce: 'N0', runtime: RUNTIME }));
+    const html = await drain(render({}, { ...pageIo(), nonce: 'N0', runtime: RUNTIME }));
     expect(html).toContain('<script nonce="N0" type="importmap">{"imports":{}}</script>');
     expect(html).toContain('<script type="application/ld+json">');
     expect(html).toContain('<script type="module" nonce="N0" src="/boot.js"></script>');
@@ -81,7 +81,7 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     expect(html).toContain('<link rel="modulepreload" nonce="N0" href="/p1.js"><link rel="modulepreload" nonce="N0" href="/p2.js">');
     expect(html).not.toContain('fetchpriority');
     // What the page raises at load follows, at low priority and with the nonce, before `main`.
-    const later = await drain(render({}, { ...minimalSsr(), nonce: 'N0', runtime: { ...RUNTIME, later: ['/h/x.js'] } }));
+    const later = await drain(render({}, { ...pageIo(), nonce: 'N0', runtime: { ...RUNTIME, later: ['/h/x.js'] } }));
     expect(later).toContain(
       '<link rel="modulepreload" nonce="N0" href="/p2.js"><link rel="modulepreload" fetchpriority="low" nonce="N0" href="/h/x.js"><script type="module" nonce="N0" src="/main.js">',
     );
@@ -90,7 +90,7 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     expect(html).toContain('<script nonce="N0">');
     expect(html).toContain('<style type="module" nonce="N0" specifier="x-count">');
     // Without a nonce, not a trace of one (criterion 15).
-    const plain = await drain(render({}, { ...minimalSsr(), runtime: RUNTIME }));
+    const plain = await drain(render({}, { ...pageIo(), runtime: RUNTIME }));
     expect(plain).not.toContain('nonce');
     expect(plain).toContain('<script type="module" src="/main.js"></script>');
   });
@@ -106,11 +106,11 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
       ].join('\n'),
     };
     const render = await pageModuleOf(routeGraph(files));
-    const html = await drain(render({}, { ...minimalSsr(), nonce: 'N2' }));
+    const html = await drain(render({}, { ...pageIo(), nonce: 'N2' }));
     expect(html).toContain('<script type="module" src="/hello.js" nonce="N2"></script>');
     // JSON-LD is read, never run: no nonce, as in the head.
     expect(html).toContain('<script type="application/ld+json">');
-    const plain = await drain(render({}, minimalSsr()));
+    const plain = await drain(render({}, pageIo()));
     expect(plain).not.toContain('nonce');
   });
 
@@ -125,7 +125,7 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
       ].join('\n'),
     };
     const render = await pageModuleOf(routeGraph(files));
-    const html = await drain(render({}, { ...minimalSsr(), nonce: 'N3' }));
+    const html = await drain(render({}, { ...pageIo(), nonce: 'N3' }));
     expect(html).toContain('<script nonce="N3">document.documentElement.dataset.a = "1";</script>');
     expect(html).toContain('<script nonce="N3">window.b = 2 < 3;</script>');
     // The body as written: not escaped, and a `@` is the character, never Razor.
@@ -145,7 +145,7 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
       '/x-count.fud': COUNTER,
     };
     const render = await pageModuleOf(routeGraph(files));
-    const html = await drain(render({ v: '1' }, { ...minimalSsr(), nonce: 'N1' }));
+    const html = await drain(render({ v: '1' }, { ...pageIo(), nonce: 'N1' }));
     expect(html).toContain('<script src="/a.js" data-v="1" nonce="N1"></script>');
     expect(html).toContain('<meta name="x" content="1">');
   });

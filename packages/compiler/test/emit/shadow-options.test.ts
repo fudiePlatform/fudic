@@ -31,35 +31,36 @@ function graphWith(attrs: string): ComponentGraph {
   );
 }
 
-const parentOf = (graph: ComponentGraph) => emitComponentModule(graph, graph.components.get('m-el')!);
+/** The child's server module: it opens its own shadow root (SDD-95 §4.3). */
+const serverOf = (graph: ComponentGraph) => emitComponentModule(graph, graph.components.get('x-child')!);
 const clientOf = (graph: ComponentGraph) => emitComponentClientModule(graph, graph.components.get('x-child')!);
 
 describe('the options a template declares', () => {
-  it('none: the parent opens it as before, and the class declares nothing', () => {
+  it('none: the child opens it with no option, and the class declares nothing', () => {
     const graph = graphWith('');
     expect(shadowOptions(graph).has('x-child')).toBe(false);
-    expect(parentOf(graph)).toMatch(/\$dom\.attachShadow\(\$n\d+\);/u);
+    expect(serverOf(graph)).toContain('$w.shadow($host);');
     expect(clientOf(graph)).not.toMatch(/static (delegatesFocus|clonable|serializable)/u);
   });
 
   it('delegatesfocus alone', () => {
     const graph = graphWith(' shadowrootdelegatesfocus');
-    expect(parentOf(graph)).toMatch(/\$dom\.attachShadow\(\$n\d+, true\);/u);
+    expect(serverOf(graph)).toContain('$w.shadow($host, { delegatesFocus: true });');
     expect(clientOf(graph)).toContain('static delegatesFocus = true;');
   });
 
-  it('clonable and serializable, after the two positions they do not use', () => {
+  it('clonable and serializable, and nothing for the options they do not use', () => {
     const graph = graphWith(' shadowrootclonable shadowrootserializable');
-    expect(parentOf(graph)).toMatch(/\$dom\.attachShadow\(\$n\d+, false, undefined, true, true\);/u);
+    expect(serverOf(graph)).toContain('$w.shadow($host, { clonable: true, serializable: true });');
     const client = clientOf(graph);
     expect(client).toContain('static clonable = true;');
     expect(client).toContain('static serializable = true;');
     expect(client).not.toContain('static delegatesFocus');
   });
 
-  it('with a bridge: every position up to the last one set', () => {
+  it('with a bridge: the target and the other options it declares', () => {
     const graph = graphWith(' shadowrootreferencetarget="campo" shadowrootclonable');
-    expect(parentOf(graph)).toMatch(/\$dom\.attachShadow\(\$n\d+, false, "campo", true\);/u);
+    expect(serverOf(graph)).toContain('$w.shadow($host, { referenceTarget: "campo", clonable: true });');
   });
 
   it('reads the attributes case-insensitively, as HTML does', () => {

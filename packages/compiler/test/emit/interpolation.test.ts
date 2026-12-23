@@ -9,22 +9,21 @@
  * string.
  *
  * The other half is what the interpolated value may NOT do. Nothing here escapes anything,
- * and that is deliberate: what `$dom.text` and `$dom.setAttr` receive is the VALUE. The
- * server re-encodes it when it serializes it — which is where the escaping has to be, since
- * that is the only place the value becomes markup — and the client sets it through the DOM,
+ * and that is deliberate: what `$w.text` and `$w.attr` receive is the VALUE. The writer
+ * escapes it as it writes it — which is where the escaping has to be, since that is the only
+ * place the value becomes markup — and the client sets it through the DOM,
  * which never parses. Both halves are proved below on a value that would be an injection if
  * either of them got it wrong.
  */
 
 import { describe, expect, it } from 'vitest';
-import { SsrDom, renderToString } from '@fudic/ssr';
 import {
   resolveComponents,
   emitComponentModule,
   emitComponentClientModule,
   type ComponentGraph,
 } from '../../src/emit/index.js';
-import { evalLeafModule, memoryIo } from './_support.js';
+import { componentHtml, evalLeafModule, memoryIo } from './_support.js';
 
 const COMPONENT = `@code {
   const { name = '', id = '' } = props<{ name?: string; id?: string }>();
@@ -57,18 +56,14 @@ const client = emitComponentClientModule(graph, component);
 
 /** The HTML the emitted `render` actually paints for one instance. */
 function painted(props: Record<string, unknown>): string {
-  const dom = new SsrDom();
-  const host = dom.element('x-mix');
-  evalLeafModule(server).render(dom, dom.attachShadow(host), props);
-  return renderToString(host);
+  return componentHtml(evalLeafModule(server).render, 'x-mix', props);
 }
 
 describe('a text run with a hole is ONE node, and one template', () => {
-  it('the server builds it with a single $dom.text', () => {
-    expect(server).toContain("$dom.text(`Hello ${(name) ?? ''}`)");
-    // One text node appended to the `<p>`: two would be two nodes for one string the author
-    // wrote, and the parser would hand back one of them anyway.
-    expect([...server.matchAll(/\$dom\.text\([^\n]*\$dom\.append\(\$n0,/gu)]).toHaveLength(1);
+  it('the server writes it with a single $w.text', () => {
+    // One hole for the run: two would be two writes for one string the author wrote.
+    expect(server).toContain("$w.text(`Hello ${(name) ?? ''}`)");
+    expect(server.match(/\$w\.text\(/gu)).toHaveLength(1);
   });
 
   it('the client clones one node and lets $a write its text', () => {
@@ -160,9 +155,6 @@ describe('the value is sanitized where it becomes markup, and only there', () =>
     // Escaped in the literal halves of both templates, so the only holes are the author's.
     expect(src).toContain('\\`\\${alert(1)}\\` ${(name)');
     expect(src).toContain('\\`\\${alert(2)}\\` ${(name)');
-    const dom = new SsrDom();
-    const host = dom.element('x-tick');
-    evalLeafModule(src).render(dom, dom.attachShadow(host), { name: 'ok' });
-    expect(renderToString(host)).toContain('<p>`${alert(1)}` ok</p>');
+    expect(componentHtml(evalLeafModule(src).render, 'x-tick', { name: 'ok' })).toContain('<p>`${alert(1)}` ok</p>');
   });
 });

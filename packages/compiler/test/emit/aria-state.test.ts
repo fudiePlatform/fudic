@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { resolveDocument } from '../../src/emit/index.js';
-import { drain, memoryIo, minimalSsr, pageModuleOf } from './_support.js';
+import { drain, memoryIo, pageIo, pageModuleOf } from './_support.js';
 
 const LAYOUT = '<!DOCTYPE html><html><head>@RenderHead()</head><body>@RenderBody()</body></html>';
 
@@ -16,7 +16,7 @@ async function html(data: Record<string, unknown>): Promise<string> {
   ].join('\n');
   const graph = resolveDocument('/home.fud', memoryIo({ '/_layout.fud': LAYOUT, '/home.fud': route })).value;
   const render = await pageModuleOf(graph);
-  return drain(render(data, minimalSsr()));
+  return drain(render(data, pageIo()));
 }
 
 describe('finding 9 — a boolean in an `aria-*` attribute', () => {

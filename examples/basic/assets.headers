@@ -1,13 +1,11 @@
 # The headers of the app's static files, by path without the base.
 # The most specific path wins, header by header. An empty value sends nothing.
 
+# /assets/** stays no-cache too: sw.json caches it cache-first, and the worker is its only cache.
 /**
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
   Cross-Origin-Resource-Policy: same-origin
-
-/assets/**
-  Cache-Control: public, max-age=31536000, immutable
 
 # Fonts change rarely and have no hash in their name: a week, then revalidate.
 /fonts/*

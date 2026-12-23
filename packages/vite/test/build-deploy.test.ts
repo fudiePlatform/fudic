@@ -198,12 +198,14 @@ describe('deploy.json (criterion 6)', () => {
   });
 
   it('lists every written page, sorted, static, with its Link', () => {
-    const pages = deploy().pages;
+    const { pages, links } = deploy();
     expect(pages.map((p) => p.path)).toEqual(['/about', '/blog/adios', '/blog/hola']);
     for (const p of pages) {
       expect(p.static).toBe(true);
-      expect(Array.isArray(p.link)).toBe(true);
+      // Its list, by index into the app's `links`, which holds each list once.
+      expect(Array.isArray(links[p.link])).toBe(true);
     }
+    expect(new Set(links.map((list) => list.join('\n'))).size).toBe(links.length);
     // The ssr route is painted on request: no page of it.
     expect(pages.some((p) => p.path === '/plain')).toBe(false);
   });

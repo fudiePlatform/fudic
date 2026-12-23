@@ -115,6 +115,29 @@ export const graphToken = (tags: readonly string[], loads: readonly string[] = [
 /** The placeholder in any quoting a minifier may have chosen, with its tags. */
 export const GRAPH_TOKEN_RE = /(["'`])__fudic_graph__:([^"'`]*)\1/gu;
 
+/** A graph the build writes in a placeholder's place: by tag, the files each one loads. */
+export type Graphs = Readonly<Record<string, readonly string[]>>;
+
+/** The placeholder with its quotes escaped once, as it sits in a string literal of a head. */
+const ESCAPED_TOKEN_RE = /\\(["'`])__fudic_graph__:([^"'`\\]*)\\\1/gu;
+
+/**
+ * `code` with each placeholder replaced by the graph `graphOf` gives for its list: the literal
+ * `JSON.parse` reads.
+ *
+ * In a coordinator (`inText` false) the placeholder is a literal of the code, and it goes whole.
+ * In a head that inlines one (`inText` true) the coordinator is the text of a string literal, and
+ * which quotes that literal has is the minifier's choice: the placeholder's own quotes may arrive
+ * escaped, or raw inside a literal of other quotes. The literal of the graph is escaped once more
+ * there, every quote and backslash, which reads right inside a literal of any quotes.
+ */
+export function fillGraphs(code: string, graphOf: (list: string) => Graphs, inText: boolean): string {
+  const literal = (list: string): string => JSON.stringify(JSON.stringify(graphOf(list)));
+  if (!inText) return code.replace(GRAPH_TOKEN_RE, (_m, _q: string, list: string) => literal(list));
+  const inner = (_m: string, _q: string, list: string): string => literal(list).replace(/[\\'"`$]/gu, '\\$&');
+  return code.replace(ESCAPED_TOKEN_RE, inner).replace(GRAPH_TOKEN_RE, inner);
+}
+
 /**
  * How this build names one piece: where to import it from, and under which name.
  *

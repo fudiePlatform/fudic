@@ -38,6 +38,7 @@ import {
 import { assignedNames, freeReferences, type FragmentAst } from './scope.js';
 import type { HookupContext } from './events.js';
 import type { Templates } from './template-html.js';
+import type { SnippetRegion } from '../expand/index.js';
 import {
   ClientMarkupEmitter,
   type BlockSink,
@@ -53,6 +54,8 @@ import {
 /** Everything a block needs that belongs to the FILE rather than to one construct. */
 export interface BlockContext {
   readonly source: string;
+  /** Where each `@render` of the file landed: its markup is one piece of a template. */
+  readonly regions: readonly SnippetRegion[];
   readonly scope: ClientScope;
   readonly linker: AssetLinker;
   readonly ids: NodeIds;
@@ -98,11 +101,13 @@ export function blockContext(
   hookup: HookupContext,
   imported: readonly string[],
   templates: Templates,
+  regions: readonly SnippetRegion[],
 ): BlockContext {
   let blocks = 0;
   let constructs = 0;
   return {
     source,
+    regions,
     scope,
     linker,
     ids,
@@ -242,6 +247,7 @@ export class BlockEmitter implements BlockSink {
     const inner = new BlockEmitter(this.#ctx, new Set([...this.#changeable, ...block.params]));
     const em = new ClientMarkupEmitter({
       source: this.#ctx.source,
+      regions: this.#ctx.regions,
       bodies,
       scope: this.#ctx.scope,
       linker: this.#ctx.linker,

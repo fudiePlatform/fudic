@@ -69,6 +69,9 @@ export class AssetLinker {
   readonly #url: AssetUrl | undefined;
   readonly #text: AssetText | undefined;
   readonly #sheet: AssetSheet | undefined;
+  readonly #sheetModule: ((code: string) => string) | undefined;
+  /** The binding of each sheet module imported, by its specifier. */
+  readonly #sheetNames = new Map<string, string>();
   readonly #imports: string[] = [];
   readonly #bySpec = new Map<string, string>();
   readonly #missing: string[] = [];
@@ -80,12 +83,33 @@ export class AssetLinker {
     url?: AssetUrl,
     text?: AssetText,
     sheet?: AssetSheet,
+    sheetModule?: (code: string) => string,
   ) {
     this.#enabled = enabled;
     this.#exists = exists;
     this.#url = url;
     this.#text = text;
     this.#sheet = sheet;
+    this.#sheetModule = sheetModule;
+  }
+
+  /**
+   * A sheet's text as an expression (SDD-95 §3.4): its template, or — when the host names
+   * modules by their content — the import of the module that holds it, so two pages with the
+   * same sheet import one module. A template that reads a binding of this module (an asset
+   * imported here) stays where it is: it means nothing anywhere else.
+   */
+  sheetText(css: string): string {
+    const { text, binds } = this.#template(css);
+    if (this.#sheetModule === undefined || binds) return text;
+    const spec = this.#sheetModule(`export default ${text};\n`);
+    let name = this.#sheetNames.get(spec);
+    if (name === undefined) {
+      name = `$sheet${this.#sheetNames.size}`;
+      this.#sheetNames.set(spec, name);
+      this.#imports.push(`import ${name} from ${JSON.stringify(spec)};`);
+    }
+    return name;
   }
 
   get enabled(): boolean {
@@ -260,17 +284,28 @@ export class AssetLinker {
    * linkable URLs this is byte-identical to the plain escaped template.
    */
   cssTemplate(css: string): string {
-    if (!this.#enabled) return '`' + escapeTpl(css) + '`';
+    return this.#template(css).text;
+  }
+
+  /**
+   * `cssTemplate`, and whether it reads a binding of this module: an asset imported here, which
+   * a URL the host answered (a literal) is not. Asked of the template itself, because an asset an
+   * earlier sheet imported adds no import now and is read all the same.
+   */
+  #template(css: string): { readonly text: string; readonly binds: boolean } {
+    if (!this.#enabled) return { text: '`' + escapeTpl(css) + '`', binds: false };
     const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/gu;
     let out = '`';
     let last = 0;
+    let binds = false;
     let m: RegExpExecArray | null;
     while ((m = re.exec(css)) !== null) {
       const binding = this.maybeRef(m[2]!, 'sheet');
       if (binding === null) continue; // absolute or missing → keep the literal url(...)
+      if (!binding.startsWith('"')) binds = true;
       out += escapeTpl(css.slice(last, m.index)) + 'url(${' + binding + '})';
       last = m.index + m[0].length;
     }
-    return out + escapeTpl(css.slice(last)) + '`';
+    return { text: out + escapeTpl(css.slice(last)) + '`', binds };
   }
 }

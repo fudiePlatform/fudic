@@ -95,6 +95,7 @@ function built(path: string, id: string, base: string, deploy: Record<string, un
     server: `${path}/.fudic/edge/server.mjs`,
     runtimePrefix: '/_fudic/',
     pages: [],
+    links: [],
     pageHeaders: {},
     assetsHeaders: [],
     ownFiles: { manifest: '/fudic-routes.json' },

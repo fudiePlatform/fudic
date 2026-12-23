@@ -1,15 +1,15 @@
 /**
  * BUG-35 — the runtime tag answers for the ROUTE too, not only for the component tags.
  *
- * `writeRuntimeTags` emits `io.runtime.main` — the hydration runtime — only when the page has
- * something to hydrate, which is BUG-31 §T1 and stays. What SDD-39 added and nobody told this
- * question is that a route now hydrates on its own: the `<body>` carries a `data-fud-id`, the
- * page publishes `fud-route`, and the build emits a chunk. A page whose ONLY reactive thing is
- * its route therefore shipped the claim and not the reader.
+ * The page loads the hydration runtime only when it has something to hydrate, which is BUG-31
+ * §T1 and stays. What SDD-39 added and nobody told this question is that a route now hydrates
+ * on its own: the `<body>` carries a `data-fud-id`, the page publishes `fud-route`, and the
+ * build emits a chunk. A page whose ONLY reactive thing is its route therefore shipped the
+ * claim and not the reader.
  *
- * The assertions are on the emitted module and not on rendered HTML because `io.runtime` is
- * the wrapper's (`@fudic/vite`): the compiler decides WHETHER, and that decision is exactly
- * the presence of the line below.
+ * The assertions are on the emitted module and not on rendered HTML because the tags are the
+ * renderer's (`io.head`, written once in `@fudic/ssr`, SDD-95 §4.8): the compiler decides
+ * WHETHER, and that decision is exactly the `hydrates` argument the route passes.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -38,8 +38,11 @@ function routeModule(route: string, routeName?: string, extra: Record<string, st
   return emitRouteModule(graph, routeName === undefined ? {} : { routeName });
 }
 
+/** What the route answers the layout's marker with: `io.head($inline, hydrates, parted)`. */
+const headCall = (module: string): RegExpExecArray | null => /return io\.head\(\$inline, (true|false), (true|false)\);/.exec(module);
+
 /** Whether the module loads the hydration runtime. `boot` rides every page and is not it. */
-const loadsRuntime = (module: string): boolean => module.includes('io.runtime.main');
+const loadsRuntime = (module: string): boolean => headCall(module)?.[1] === 'true';
 
 describe('a route with no components still carries the runtime (BUG-35)', () => {
   it('a signal in the route and not one hydratable tag on the page', () => {
@@ -69,7 +72,9 @@ describe('and a page with nothing to hydrate still carries none (BUG-31 §T1)', 
   it('a route with no client half at all', () => {
     const route = '<link rel="layout" href="./l.fud">\n<p>estática</p>';
     const module = routeModule(route, 'about');
-    expect(module).toContain('io.runtime.boot'); // offline-first: this one always rides
+    // The route still answers the marker: `io.head` writes the boot entry, which always rides
+    // (offline-first), and nothing else.
+    expect(headCall(module)).not.toBeNull();
     expect(loadsRuntime(module)).toBe(false);
   });
 

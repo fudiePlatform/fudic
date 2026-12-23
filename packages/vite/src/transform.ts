@@ -58,6 +58,7 @@ import {
 } from '@fudic/compiler';
 import { FUD0170, FUD0744 } from '@fudic/diagnostics';
 import { echoes } from '@fudic/typecheck/problems';
+import { sheetModule, snippetModule } from './snippet-modules.js';
 
 /** `emitted` minus the JS syntax errors (`FUD0170`) that meet an error the parse already gave. */
 function withoutSyntaxEchoes(emitted: readonly Diagnostic[], parsed: readonly Diagnostic[]): Diagnostic[] {
@@ -141,6 +142,44 @@ function buildMap(id: string, source: string, out: EmitOutput, map: OffsetMap): 
   });
   for (const m of out.mappings) {
     builder.addMapping(m.generatedOffset, map.entryOffset(m.sourceOffset), m.name);
+  }
+  return builder.build();
+}
+
+/**
+ * The map of a snippet's server function (SDD-95 §4.7): against the file of the snippet, where
+ * its body is written, and not against the page that compiled it. The mappings speak in offsets
+ * of the page's expanded text, and `origin` sends each one to the file it was copied from; what
+ * the compiler wrote itself, and what came from another file, maps to nothing.
+ */
+export function snippetMap(code: string, mappings: EmitOutput['mappings'], map: Pick<OffsetMap, 'origin'>, entry: string): SourceMapV3 | undefined {
+  // A hole of the body starts where an argument was written, and an argument is the CALLER's
+  // text; what the expansion wrote just before it — the `(` or the `@` around it, or the
+  // snippet's own `@(` — is anchored at the place the snippet reads that parameter. So a
+  // mapping that lands in the page that compiled is asked one character earlier.
+  const origins = mappings.map((m) => {
+    const own = map.origin(m.sourceOffset);
+    if (own?.file !== entry) return { m, origin: own };
+    const before = map.origin(m.sourceOffset - 1);
+    return { m, origin: before?.file === entry ? own : before };
+  });
+  const counts = new Map<string, number>();
+  for (const { origin } of origins) {
+    if (origin !== undefined && origin.file !== entry) counts.set(origin.file, (counts.get(origin.file) ?? 0) + 1);
+  }
+  const file = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
+  if (file === undefined) return undefined;
+  const source = readFileSync(file, 'utf8');
+  const label = file.replace(/\\/gu, '/');
+  const builder = new SourceMapBuilder({
+    file: label,
+    source: label,
+    sourceContent: source,
+    sourceLineMap: new LineMap(source),
+    generatedLineMap: new LineMap(code),
+  });
+  for (const { m, origin } of origins) {
+    if (origin?.file === file) builder.addMapping(m.generatedOffset, origin.offset, m.name);
   }
   return builder.build();
 }
@@ -317,6 +356,10 @@ function emitOptionsFor(
   return {
     importExt: IMPORT_EXT,
     linkAssets: true,
+    // Each server function of a snippet, a module named by its content (SDD-95 §3.3).
+    snippetModule: (code: string, mappings: EmitOutput['mappings']): string => snippetModule(code, snippetMap(code, mappings, graph.entryMap, graph.entryPath)),
+    // And each sheet a page writes whole, a module named by its content (SDD-95 §3.4).
+    sheetModule,
     assetExists: (spec: string): boolean =>
       spec.startsWith('/')
         ? assets === undefined || assets.publicFile(spec) !== undefined

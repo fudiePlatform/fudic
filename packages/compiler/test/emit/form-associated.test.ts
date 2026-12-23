@@ -7,7 +7,6 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { SsrDom, renderToString } from '@fudic/ssr';
 import {
   emitComponentModule,
   emitComponentClientModule,
@@ -18,7 +17,7 @@ import {
   type ComponentGraph,
   type DocumentGraph,
 } from '../../src/emit/index.js';
-import { BARE_LAYOUT, memoryIo } from './_support.js';
+import { BARE_LAYOUT, componentHtml, evalModule, memoryIo, type ServerRender } from './_support.js';
 
 /** A route hosting `<app-input>` — marked or not — plus a plain component beside it. */
 function build(marker: string): DocumentGraph {
@@ -46,14 +45,11 @@ const plain = build('');
 
 /** The HTML a page renders for one of its component hosts. */
 function pageHtml(graph: ComponentGraph): string {
-  const dom = new SsrDom();
-  const root = dom.element('div');
-  // The component's own module is enough: the marker rides the host that opens the shadow.
-  const host = dom.element('app-input');
-  const shadow = dom.attachShadow(host, formAssociatedTags(graph).has('app-input'));
-  dom.append(shadow, dom.element('input'));
-  dom.append(root, host);
-  return renderToString(root);
+  // The component's own module is enough: the marker rides the template it opens in its host.
+  const control = { touched: () => false, errors: () => null, value: () => '' };
+  const server = emitComponentModule(graph, graph.components.get('app-input')!);
+  const render = evalModule(server, ['render'], new Map(), { f: { title: control } })['render'] as ServerRender;
+  return componentHtml(render, 'app-input', {});
 }
 
 describe('§6.9 — the marker decides the class', () => {
@@ -112,10 +108,11 @@ describe('§6.9 — the marker delegates focus', () => {
     expect(pageHtml(plain)).not.toContain('shadowrootdelegatesfocus');
   });
 
-  it('the route module passes the flag to the host it fabricates', () => {
+  it('the component opens its shadow root with the flag', () => {
     // No bridge unless its author writes one (decision 132): the compiler invents no target.
-    expect(emitRouteModule(marked)).toContain('$dom.attachShadow($n0, true)');
-    expect(emitRouteModule(plain)).toContain('$dom.attachShadow($n0)');
+    const server = (graph: ComponentGraph): string => emitComponentModule(graph, graph.components.get('app-input')!);
+    expect(server(marked)).toContain('$w.shadow($host, { delegatesFocus: true });');
+    expect(server(plain)).toContain('$w.shadow($host);');
   });
 
   it('the marker itself never reaches the DOM', () => {
@@ -130,7 +127,7 @@ describe('§6.9 — the marker joins `eager`, and nothing else does', () => {
   it('the page map lists the marked tag and only it', () => {
     const page = emitRouteModule(marked);
     expect(page).toContain('const FUD_EAGER = ["app-input"];');
-    expect(page).toContain("jsonBlock($dom, $parent, 'fud-eager', FUD_EAGER);");
+    expect(page).toContain("$w.raw(jsonScript('fud-eager', FUD_EAGER));");
     // The plain component of the same page hydrates too — and by gesture, not by this list.
     expect(page).not.toContain('app-plain"]');
   });

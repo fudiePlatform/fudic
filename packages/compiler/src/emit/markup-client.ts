@@ -74,7 +74,8 @@ import { adoptListOf, type ProjectAdopt } from './project-styles.js';
 import { SOURCE_ATTRIBUTE, type SourceStamp } from './source-locations.js';
 import { childrenNamespace, elementNamespace, TemplateHtml, type Namespace } from './template-html.js';
 import { bodyContext, childrenContext, type RunContext } from './display.js';
-import { emitItems, type EmitItem, type TextRun } from './runs.js';
+import { emitItems, itemEnd, itemStart, type EmitItem, type TextRun } from './runs.js';
+import type { SnippetRegion } from '../expand/index.js';
 import type { Prop } from './oxc-code.js';
 import {
   busHandler,
@@ -450,6 +451,11 @@ export function coreUsage(): CoreUsage {
 
 export interface MarkupOptions {
   readonly source: string;
+  /**
+   * Where each `@render` of the file landed (SDD-95 §4.7): the markup of a call is one piece of
+   * the template, the same for every call of its snippet, so the module writes it once.
+   */
+  readonly regions: readonly SnippetRegion[];
   readonly bodies: ClientBodies;
   readonly scope: ClientScope;
   readonly linker: AssetLinker;
@@ -495,10 +501,22 @@ export interface MarkupOptions {
    * template has to be parsed as such (SDD-85 §3.1). HTML when absent.
    */
   readonly ns?: Namespace;
+  /**
+   * Whether `h` records what each text and attribute of this walk reads, so an update rewrites
+   * only what it moved (finding 174). The component's and the route's own walk: what they read
+   * written before the hookup repaints them whole (`recorded`, forgotten first). A block's walk
+   * does not: nothing tells it that.
+   */
+  readonly records?: boolean;
 }
 
 export class ClientMarkupEmitter {
   readonly #source: string;
+  readonly #records: boolean;
+  readonly #recorded: number[] = [];
+  readonly #recordings = new CodeWriter();
+  /** The `@render` regions of the file, by the offset each starts at, longest first. */
+  readonly #regions = new Map<number, SnippetRegion[]>();
   readonly #bodies: ClientBodies;
   readonly #create: CodeWriter;
   readonly #adopt: CodeWriter;
@@ -553,6 +571,11 @@ export class ClientMarkupEmitter {
 
   constructor(options: MarkupOptions) {
     this.#source = options.source;
+    for (const region of options.regions) {
+      const list = this.#regions.get(region.span.start) ?? [];
+      list.push(region);
+      this.#regions.set(region.span.start, list);
+    }
     this.#bodies = options.bodies;
     this.#create = options.bodies.create;
     this.#adopt = options.bodies.adopt;
@@ -566,6 +589,7 @@ export class ClientMarkupEmitter {
     this.#hookup = options.hookup;
     this.#trackRoots = options.trackRoots ?? false;
     this.#rebindable = options.rebindable ?? false;
+    this.#records = options.records ?? false;
     this.#slot = options.slot;
     this.#at = options.at;
     this.#params = options.params ?? new Set();
@@ -678,7 +702,13 @@ export class ClientMarkupEmitter {
    * because one signal moved. The comparison is a string against a string; the write it
    * saves is a DOM mutation.
    */
-  #applyValue(value: readonly LinePart[], write: (v: string) => string, keepPrev = false, live = false): number {
+  #applyValue(
+    value: readonly LinePart[],
+    write: (v: string) => string,
+    keepPrev = false,
+    live = false,
+    recorded = false,
+  ): number {
     this.#expressions.push(value);
     const slot = this.#writes++;
     if (this.#inPlace) {
@@ -700,7 +730,28 @@ export class ClientMarkupEmitter {
     // painted something there, and an update to `undefined` has to take it off.
     if (live) this.#apply.line(write('$v'));
     else this.#apply.line(`if ($v !== $w[${slot}] || !(${slot} in $w)) { ${prev}$w[${slot}] = $v; ${write('$v')} }`);
+    // `h` writes nothing — the server painted it — but records what the browser's state says
+    // there, so an update rewrites only what it moved. Without it the first update of ANY value
+    // rewrote every text and attribute, and the browser's string is not always the server's: an
+    // id a service counts, built once per request on the server and once on the page, took the
+    // place of the painted one in one component and not in the one beside it (finding 174).
+    // Not where values are evaluated in place: there `h` would run them out of their order.
+    // Apart from the walk, which `c` may share with `h` (`$ad`): a record reads no node.
+    if (recorded && this.#records && !this.#inPlace) {
+      this.#recordings.mappedLine(`$w[${slot}] = `, ...value, ';');
+      this.#recorded.push(slot);
+    }
     return slot;
+  }
+
+  /** The slots `h` records (`records`): what a repaint at hookup forgets before it runs. */
+  get recorded(): readonly number[] {
+    return this.#recorded;
+  }
+
+  /** What `h` records, once its walk is done (`records`). */
+  get recordings(): CodeWriter {
+    return this.#recordings;
   }
 
   /**
@@ -725,8 +776,8 @@ export class ClientMarkupEmitter {
   #sinkFor(): ValueSink {
     return {
       repeats: true,
-      once: (expr, write) => this.#applyValue([expr], write),
-      bound: (expr, write) => this.#applyValue([expr], write),
+      once: (expr, write) => this.#applyValue([expr], write, false, false, true),
+      bound: (expr, write) => this.#applyValue([expr], write, false, false, true),
       // A control `c` creates gets its default first, as the server paints it, and after its
       // children: the `<option>`s a `<select>` value picks may come from a block inside it.
       live: (expr, write, initial, select) => {
@@ -916,6 +967,24 @@ export class ClientMarkupEmitter {
   }
 
   /**
+   * The `@render` regions whose markup is items `i` to some `j` of this level, as each one's
+   * last index: what the template names as one piece. A region that shares its edges with text
+   * of the level, or covers part of an item, is no piece and stays in its place.
+   */
+  #regionsAt(items: readonly EmitItem[], i: number): readonly number[] {
+    const out: number[] = [];
+    for (const region of this.#regions.get(itemStart(items[i]!)) ?? []) {
+      for (let j = i; j < items.length && itemEnd(items[j]!) <= region.span.end; j++) {
+        if (itemEnd(items[j]!) === region.span.end) {
+          out.push(j);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  /**
    * Walk the items of a level.
    *
    * Two passes, and the first is not an optimization. Node variables are handed out BEFORE
@@ -973,12 +1042,18 @@ export class ClientMarkupEmitter {
     );
     this.#levels.set(level, siblings);
     const markAt = new Map(markers.map((m) => [m.at, m]));
+    // Where the markup of each `@render` of this level ends, by the index of its last item.
+    const regionEnds = new Map<number, number>();
     items.forEach((item, i) => {
       const at = tails[i]!;
       const mark = markAt.get(i);
       if (mark !== undefined) {
         this.#template.comment();
         if (mark.name !== undefined) this.#rootItems.push({ kind: 'node', name: mark.name });
+      }
+      for (const last of this.#regionsAt(items, i)) {
+        this.#template.startRegion();
+        regionEnds.set(last, (regionEnds.get(last) ?? 0) + 1);
       }
       if (item.kind === 'run') {
         this.#run(item, level, names[i]);
@@ -997,6 +1072,7 @@ export class ClientMarkupEmitter {
       }
       const name = names[i];
       if (name !== undefined && tracked) this.#rootItems.push({ kind: 'node', name });
+      for (let n = regionEnds.get(i) ?? 0; n > 0; n -= 1) this.#template.endRegion();
     });
     if (closing !== undefined) {
       this.#template.comment();
@@ -1214,7 +1290,7 @@ export class ClientMarkupEmitter {
   #run(run: TextRun, level: Level, name: string | undefined): void {
     // The value is `$a`'s, on both paths: the node is structure and the text is state.
     if (name !== undefined && run.interpolated) {
-      this.#applyValue(run.value, ($v) => `$dom.setText(${name}, ${$v});`);
+      this.#applyValue(run.value, ($v) => `$dom.setText(${name}, ${$v});`, false, false, true);
     }
     if (level.made !== null) {
       // Its static text, with every hole empty: an interpolated run that is nothing else leaves
@@ -1875,7 +1951,6 @@ export class ClientMarkupEmitter {
       // `h` writes nothing — the HTML arrived inside the element — but it does record what the
       // server painted, or the first update of ANY value would find the guard empty and rebuild
       // this HTML from scratch, taking the focus, the selection and what was typed in it along.
-      // A text node does not need this: rewriting it with its own string changes nothing.
       this.#adopt.mappedLine(`$w[${slot}] = `, value, ';');
       return;
     }

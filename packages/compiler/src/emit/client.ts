@@ -24,6 +24,7 @@ import { CodeWriter, here, type MappedPart } from './writer.js';
 import { ClientMarkupEmitter, coreUsage, nodeIds, renderPass } from './markup-client.js';
 import { BlockEmitter, blockContext, newBodies, releaseCalls } from './block.js';
 import { Templates, writeTemplates } from './template-html.js';
+import { snippetRegions } from '../expand/index.js';
 import { AssetLinker } from './assets.js';
 import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, type Prop } from './oxc-code.js';
 import { localOf, propDefaults, restAssignments, restGroups } from './rest.js';
@@ -312,9 +313,11 @@ function buildComponentClientModule(
   // What a walk watches a member of: those, and the forms it binds (`ClientScope.through`).
   const watched = [...new Set([...imported, ...scope.through])];
   const templates = new Templates();
-  const ctx = blockContext(comp.source, scope, linker, ids, usage, hookup, watched, templates);
+  const regions = snippetRegions(comp.doc);
+  const ctx = blockContext(comp.source, scope, linker, ids, usage, hookup, watched, templates, regions);
   const em = new ClientMarkupEmitter({
     source: comp.source,
+    regions,
     bodies,
     scope,
     linker,
@@ -326,6 +329,7 @@ function buildComponentClientModule(
     // The factory's own walk, and the only one that can defer a crossed `control` to `$cb`:
     // `$cb`, `u` and the top-level node variables all live in this closure.
     rebindable: true,
+    records: true,
   });
   // A callback has no initialiser to fall back on, so its cell cannot be `??`-ed into the
   // author's declaration: the owner FILLS it as it hooks up (§4.6, step 3), and first, before
@@ -402,7 +406,7 @@ function buildComponentClientModule(
     // A write that came before these subscriptions — an `effect` that ran with the factory, or
     // another component writing a store — reached nobody, and the markup still says what the
     // server painted: one repaint.
-    repaintIfWritten(bodies.hook, reactive, imported);
+    repaintIfWritten(bodies.hook, reactive, imported, em.recorded);
   }
 
   const owns = ownsCode(neutral, client.body);
@@ -608,6 +612,8 @@ function buildComponentClientModule(
   runHooks(w, used, 'beforeHydrate');
   if (shared) w.descentLine(em.top, 'call', adopted('painted'));
   else writeAdopt(w, bodies, opening('painted'));
+  // What each value reads in the browser, so the first update writes only what it moves.
+  w.appendWriter(em.recordings);
   w.line('$s();');
   runHooks(w, used, 'afterHydrate');
   w.dedent();
@@ -768,14 +774,23 @@ export function writeAdopt(
 
 /**
  * One repaint at hookup when what the view reads was written before it subscribed: its own
- * signals (`$written`), or the names it imports (`$writtenIf`, which asks the value).
+ * signals (`$written`), or the names it imports (`$writtenIf`, which asks the value). What `h`
+ * recorded is what those values were before the write, not what the server painted: forgotten
+ * first, so the repaint writes them all (finding 174).
  */
-export function repaintIfWritten(hook: CodeWriter, reactive: readonly string[], imported: readonly string[]): void {
+export function repaintIfWritten(
+  hook: CodeWriter,
+  reactive: readonly string[],
+  imported: readonly string[],
+  recorded: readonly number[],
+): void {
   const asked = [
     ...(reactive.length > 0 ? [`$written(${reactive.join(', ')})`] : []),
     ...(imported.length > 0 ? [`$writtenIf(${imported.join(', ')})`] : []),
   ];
-  if (asked.length > 0) hook.line(`if (${asked.join(' || ')}) $u();`);
+  if (asked.length === 0) return;
+  const forget = recorded.length === 0 ? '' : `for (const $i of [${recorded.join(', ')}]) delete $w[$i]; `;
+  hook.line(`if (${asked.join(' || ')}) { ${forget}$u(); }`);
 }
 
 /** The hooks a `@code` registers, by kind: what decides which moments the controller runs. */

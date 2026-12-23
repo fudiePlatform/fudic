@@ -73,7 +73,10 @@ describe('§6.15 — a construct with discardable whitespace on both sides', () 
   const g = graph('x-anchor', 'flex', CODE, '\n    <p>a</p>\n    @if (on) {<b>B</b>}\n    <p>z</p>\n  ');
 
   it('loses the runs on both sides of the construct', () => {
-    expect(emitComponentModule(g, g.components.get('x-anchor')!)).not.toContain('$dom.text(" ")');
+    // No run of whitespace in any static piece: the level writes its elements and nothing else.
+    expect(emitComponentModule(g, g.components.get('x-anchor')!)).toContain(
+      'statics("<p>a</p>", "<b>B</b>", "<p>z</p></template>")',
+    );
   });
 
   it('falls back to the NEXT anchor, or to null — insert at the end (§2.4)', () => {
@@ -112,7 +115,8 @@ describe('§6.16 — the marker, over the list the rule leaves behind', () => {
   function comments(g: ComponentGraph, tag: string): { server: number; client: number } {
     const comp = g.components.get(tag)!;
     return {
-      server: emitComponentModule(g, comp).split("$dom.comment('')").length - 1,
+      // On the server it is in the static pieces the render writes.
+      server: emitComponentModule(g, comp).split('<!---->').length - 1,
       // On the client the comment is in the template the `c` path clones (SDD-85 §4.1).
       client: emitComponentClientModule(g, comp).split('<!---->').length - 1,
     };

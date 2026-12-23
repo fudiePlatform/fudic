@@ -5,7 +5,7 @@
  * (`FUD1551`–`FUD1553`).
  */
 
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import {
   checkNeeds,
@@ -110,11 +110,16 @@ export function cspNeedsJson(needs: EmittedNeeds): string {
   )}\n`;
 }
 
-/** Write `.fudic/csp-needs.json` under `root`, for the editor. */
+/**
+ * Write `.fudic/csp-needs.json` under `root`, for the editor. Only when it says something new:
+ * dev writes it on every render, and each write woke every watcher of the project for nothing.
+ */
 export function writeCspNeeds(root: string, needs: EmittedNeeds): void {
   const path = join(root, CSP_NEEDS_FILE);
+  const text = cspNeedsJson(needs);
+  if (existsSync(path) && readFileSync(path, 'utf8') === text) return;
   mkdirSync(join(path, '..'), { recursive: true });
-  writeFileSync(path, cspNeedsJson(needs));
+  writeFileSync(path, text);
 }
 
 /** Each need once, in the order first met. */
@@ -152,7 +157,12 @@ export function isHashedName(fileName: string): boolean {
 export interface SwCaching {
   readonly shell: readonly string[];
   readonly cacheFirst: readonly string[];
+  /** Where the published runtime is, `/_fudic/`: the worker keeps every piece of it. Absent: none. */
+  readonly runtime?: string;
 }
+
+/** A piece of the runtime under its prefix, as the worker keeps it: in a version's folder. */
+const RUNTIME_PIECE = '0.0.0-00000000/core/hydrate.js';
 
 /** A day, in seconds: from it on, a cache is long (`FUD1552`). */
 const LONG_CACHE = 86_400;
@@ -172,8 +182,8 @@ function directivesOf(value: string): ReadonlyMap<string, string | undefined> {
 }
 
 /**
- * The rules of `assets.headers` against the build (SDD-84 §3.4): `FUD1551` for `no-cache` or
- * `no-store` on a hashed file the worker caches, `FUD1552` for a long cache on a name without a hash, and
+ * The rules of `assets.headers` against the build (SDD-84 §3.4): `FUD1551` for a long cache on
+ * what the worker keeps, `FUD1552` for a long cache on a name without a hash, and
  * `FUD1553` for a rule that matches nothing but fudic's own hashed paths. Each one on the path of the rule that wins.
  */
 export function checkAssets(rules: readonly AssetRule[], files: readonly BuiltFile[], sw: SwCaching | null): readonly FileDiagnostic[] {
@@ -192,24 +202,34 @@ export function checkAssets(rules: readonly AssetRule[], files: readonly BuiltFi
     assets: ordered.map((rule) => ({ pattern: rule.pattern, headers: recordOf(rule.headers) })),
   };
   const cached = (path: string): boolean =>
-    sw !== null && (sw.shell.includes(path) || sw.cacheFirst.some((pattern) => globMatches(pattern, path)));
-  for (const built of files) {
-    const decided = Object.entries(assetDecisionsFor(manifest, built.path)).find(([name]) => name.toLowerCase() === 'cache-control');
-    if (decided === undefined || decided[1] === '') continue;
-    const rule = ordered.find((r) => globMatches(r.pattern, built.path) && r.headers.some((h) => h.name === decided[0]))!;
+    sw !== null &&
+    (sw.shell.includes(path) || sw.cacheFirst.some((pattern) => globMatches(pattern, path)) || (sw.runtime !== undefined && path.startsWith(sw.runtime)));
+  /** The long cache `path` gets, `immutable` or `max-age=…`, with the rule that gives it; undefined when none. */
+  const longCacheOf = (path: string): { readonly rule: AssetRule; readonly long: string } | undefined => {
+    const decided = Object.entries(assetDecisionsFor(manifest, path)).find(([name]) => name.toLowerCase() === 'cache-control');
+    if (decided === undefined || decided[1] === '') return undefined;
     const directives = directivesOf(decided[1]);
-    const fresh = ['no-cache', 'no-store'].find((d) => directives.has(d));
-    // Only on a file with a hash: one without has to be revalidated, or the worker would keep
-    // the old one, so `no-cache` is the right answer for it (SDD-84 §8.2).
-    if (fresh !== undefined && built.hashed && cached(built.path)) {
-      once(`1551 ${rule.pattern}`, () => FUD1551({ file, span: rule.span, pattern: rule.pattern, path: built.path, directive: fresh }));
-    }
     const maxAge = Number(directives.get('max-age'));
     const long = directives.has('immutable') ? 'immutable' : maxAge >= LONG_CACHE ? `max-age=${maxAge}` : undefined;
-    if (long !== undefined && !built.hashed) {
-      once(`1552 ${rule.pattern}`, () => FUD1552({ file, span: rule.span, pattern: rule.pattern, path: built.path, directive: long }));
+    if (long === undefined) return undefined;
+    return { rule: ordered.find((r) => globMatches(r.pattern, path) && r.headers.some((h) => h.name === decided[0]))!, long };
+  };
+  // What the worker keeps has its cache there: a long HTTP cache keeps it twice, and the browser
+  // serves it from its own, past the worker.
+  const doubly = (path: string): void => {
+    const found = longCacheOf(path);
+    if (found === undefined || !cached(path)) return;
+    once(`1551 ${found.rule.pattern}`, () => FUD1551({ file, span: found.rule.span, pattern: found.rule.pattern, path, directive: found.long }));
+  };
+  for (const built of files) {
+    doubly(built.path);
+    const found = longCacheOf(built.path);
+    if (found !== undefined && !built.hashed) {
+      once(`1552 ${found.rule.pattern}`, () => FUD1552({ file, span: found.rule.span, pattern: found.rule.pattern, path: built.path, directive: found.long }));
     }
   }
+  // The runtime is copied beside the build, not emitted by it: a piece of it stands for all.
+  if (sw?.runtime !== undefined) doubly(`${sw.runtime}${RUNTIME_PIECE}`);
   // A path of fudic's own files that this build happens not to have is not a typo.
   for (const rule of rules.filter((r) => !FUDIC_HASHED_PATHS.includes(r.pattern))) {
     if (!files.some((built) => globMatches(rule.pattern, built.path))) {

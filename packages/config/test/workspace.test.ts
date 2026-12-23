@@ -104,6 +104,23 @@ describe('findProjects', () => {
     ]);
   });
 
+  it('walks only the folders a glob can lead to (finding 172)', () => {
+    const io = disk({
+      '/r/pnpm-workspace.yaml': "packages:\n  - 'web'\n  - 'web/apps/*'\n  - 'tools/**'\n",
+      '/r/web/fudic.json': '{"kind":"lib"}',
+      '/r/web/apps/site/fudic.json': app(),
+      '/r/web/apps/site/src/deep/fudic.json': app(),
+      '/r/web/docs/fudic.json': app(),
+      '/r/tools/a/b/fudic.json': '{"kind":"lib"}',
+      '/r/.claude/worktrees/w/web/apps/site/fudic.json': app(),
+    });
+    const listed: string[] = [];
+    const watching: WorkspaceIo = { ...io, list: (dir) => (listed.push(dir), io.list(dir)) };
+    expect(findProjects('/r', watching).map((p) => p.path)).toEqual(['/r/tools/a/b', '/r/web', '/r/web/apps/site']);
+    // Never inside a folder no glob names, nor below a package no glob goes past.
+    expect(listed.filter((dir) => dir.includes('.claude') || dir.includes('/docs') || dir.includes('/src'))).toEqual([]);
+  });
+
   it('takes every folder when the root declares no packages', () => {
     const io = disk({ '/r/fudic.json': app(), '/r/x/fudic.json': app() });
     expect(findProjects('/r', io).map((p) => p.path)).toEqual(['/r', '/r/x']);

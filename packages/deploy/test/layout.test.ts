@@ -3,10 +3,10 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { assetLayout, type BuiltApp } from '../src/index.js';
-import { app, tempDir, unit, write } from './helpers.js';
+import { app, tempDir, unit, write, type AppOver } from './helpers.js';
 
 /** An app whose `dist` holds `files`, at `base`. */
-function built(id: string, base: string, files: Readonly<Record<string, string>>, over: Partial<BuiltApp> = {}): BuiltApp {
+function built(id: string, base: string, files: Readonly<Record<string, string>>, over: AppOver = {}): BuiltApp {
   const root = tempDir(`layout-${id}`);
   write(join(root, 'dist'), files);
   return app({ id, root, base, dist: join(root, 'dist'), ...over });

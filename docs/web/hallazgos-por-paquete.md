@@ -19,11 +19,11 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 39 | 38 |  | 1 |
+| @fudic/compiler | 40 | 39 |  | 1 |
 | @fudic/i18n | 3 | 3 |  | 0 |
 | @fudic/language-core: proyección y tipos | 5 | 5 |  | 0 |
 | @fudic/typecheck | 6 | 6 |  | 0 |
-| @fudic/vite | 32 | 32 |  | 0 |
+| @fudic/vite | 34 | 33 |  | 1 |
 | @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 9 | 9 |  | 0 |
 | @fudic/server | 7 | 7 |  | 0 |
@@ -44,7 +44,7 @@ aparece.
 | @fudic/deploy | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **240** | **239** |  | **1** |
+| **Total** | **243** | **241** |  | **2** |
 
 ## Cómo se arreglan
 
@@ -99,7 +99,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (39)
+### @fudic/compiler (40)
 
 | Nº | Hallazgo |
 |---|---|
@@ -142,6 +142,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 165 | `t` hay que importarla en cada `.fud`: declarada en `fudic-globals.d.ts`, sin import (→ `language-core`) |
 | ✅ 166 | `@t("…")` en cualquier sitio de la vista, no solo en una prop (→ `language-server`: el autocompletado tras `@`) |
 | ✅ 167 | `@t("Pintar valores con @(…)")` en un `@render` es `FUD0895`: un paréntesis dentro de la llamada la cortaba |
+| ✅ 174 | La primera actualización tras hidratar reescribía todos los textos y atributos: un valor que el navegador lee distinto que el servidor cambiaba en un componente y no en el de al lado |
 
 ### @fudic/i18n (3)
 
@@ -172,7 +173,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 150 | Con un `fudic.json` que no se lee, el typecheck juzgaba el Baseline contra el nivel por defecto (→ `vite`: el `FUD0725` en `fudic dev`) |
 | ✅ 152 | El servicio de TypeScript solo existía tras un check: el MCP no veía los JSDoc sin un `fudic_status` antes (→ `mcp`) |
 
-### @fudic/vite (32)
+### @fudic/vite (34)
 
 | Nº | Hallazgo |
 |---|---|
@@ -208,6 +209,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 142 | `fudic dev` no ve un paquete instalado mientras está en marcha (→ `typecheck`: el checker empieza de cero) |
 | ✅ 150 | `fudic dev` no decía el `FUD0725` de un `fudic.json` que no se lee (y `typecheck`) |
 | ✅ 151 | `fudic dev` no decía nada cuando se iban los avisos |
+| ✅ 172 | `fudic dev` tarda casi un minuto en arrancar y cada página nueva entre 10 y 18 s (→ `cli`, `config`, `compiler`) |
+| 173 | La primera página de `fudic dev` aún tarda de 2 a 3,5 s: el compilador por página y el vigilante de Vite (→ `compiler`) |
 
 ### @fudic/formatter (1)
 

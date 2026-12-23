@@ -3,10 +3,16 @@
 {
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
-  // fudic deploy --env staging: the Worker fudic-staging, with a secret of its own.
+  // The website is fudic.dev, and only there: no workers.dev address, no preview URLs.
+  "routes": [{ "pattern": "fudic.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  // fudic deploy --env staging: the Worker fudic-staging, with a secret of its own, on workers.dev.
   "env": {
     "staging": {
-      "observability": { "enabled": true }
+      "observability": { "enabled": true },
+      "routes": [],
+      "workers_dev": true
     }
   }
 }

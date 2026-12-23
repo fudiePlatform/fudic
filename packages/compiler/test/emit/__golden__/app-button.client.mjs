@@ -40,6 +40,9 @@ customElements.define("app-button", class extends FudicElement {
         },
         h: () => {
           $ad($dom.firstElementChild($shadow));
+          $w[0] = (disabled);
+          $w[1] = !!((variant === 'primary'));
+          $w[2] = !!((variant === 'ghost'));
           $s();
         },
         u: ($p) => { if (2 in $p) variant = $p[2] ?? ('primary'); if (3 in $p) disabled = $p[3] ?? (false); $a(); },

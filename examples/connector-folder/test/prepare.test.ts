@@ -23,9 +23,10 @@ function built(root: string, over: Partial<BuiltApp> = {}, options?: Readonly<Re
     root,
     {
       pages: [
-        { path: '/', static: true, link: [] },
-        { path: '/cuenta', static: false, link: [] },
+        { path: '/', static: true, link: 0 },
+        { path: '/cuenta', static: false, link: 0 },
       ],
+      links: [[]],
       pageHeaders: { 'X-Frame-Options': 'DENY' },
       ...over,
     },

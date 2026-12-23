@@ -3,7 +3,7 @@ import { injectFrom, provideIn, publishIn, token } from '@fudic/di';
 
 import { iocIsEmpty, iocRoot } from '../src/ioc.js';
 import { publishedSeed, seedBlock } from '../src/seed.js';
-import { SsrDom } from '../src/ssr-dom.js';
+import { htmlWriter } from '../src/writer.js';
 
 /**
  * The container tree as the server builds it: lexically, while it renders, numbering each
@@ -50,24 +50,19 @@ describe('iocRoot', () => {
 
 describe('the payload slice', () => {
   it('carries the container node LAST, behind the props and the cells', () => {
-    const dom = new SsrDom();
-    const host = dom.element('app-a');
-    dom.claim(host);
-    const shadow = dom.attachShadow(host);
+    const w = htmlWriter(() => {});
     const cell = (): number => 1;
 
-    dom.state(shadow, ['title'], [{ of: cell, value: 1 }], 7);
+    w.state(w.claim(), ['title'], [{ of: cell, value: 1 }], 7);
 
-    expect(dom.hydrationState()).toEqual({ offsets: [0, 3], data: ['title', 1, 7] });
+    expect(w.hydrationState()).toEqual({ offsets: [0, 3], data: ['title', 1, 7] });
   });
 
   it('carries nothing extra when the instance injects nothing', () => {
-    const dom = new SsrDom();
-    const host = dom.element('app-a');
-    dom.claim(host);
-    dom.state(dom.attachShadow(host), ['title']);
+    const w = htmlWriter(() => {});
+    w.state(w.claim(), ['title']);
 
-    expect(dom.hydrationState()).toEqual({ offsets: [0, 1], data: ['title'] });
+    expect(w.hydrationState()).toEqual({ offsets: [0, 1], data: ['title'] });
   });
 });
 

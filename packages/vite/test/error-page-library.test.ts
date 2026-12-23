@@ -7,7 +7,7 @@
  * The libraries are installed as pnpm installs them: links under the workspace root.
  */
 
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { build, createServer, type Logger, type ViteDevServer } from 'vite';
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -270,4 +270,54 @@ describe('dev: the page of a library, created while the server runs (criterion 1
     expect(res.html).toContain('<h1>404</h1>');
     expect(res.html).not.toContain('ui 404');
   });
+});
+
+describe('dev says where its error page comes from once it listens (finding 172)', () => {
+  /** Start dev on `ws`; what it said, by level, and a page asker. */
+  async function devOn(ws: string): Promise<{ readonly server: ViteDevServer; readonly said: string[]; readonly page: (path: string) => Promise<number> }> {
+    const said: string[] = [];
+    const logger: Logger = {
+      ...recorder([]),
+      info: (message: string) => void said.push(`info ${message}`),
+      warn: (message: string) => void said.push(`warn ${message}`),
+    };
+    const server = await createServer({
+      root: admin(ws),
+      base: '/admin/',
+      logLevel: 'info',
+      customLogger: logger,
+      resolve: { alias: { ...runtimeAlias } },
+      plugins: [fudic({ liveCheck: false })],
+      server: { port: 0 },
+    });
+    await server.listen();
+    const origin = `http://localhost:${(server.httpServer!.address() as AddressInfo).port}`;
+    const page = async (path: string): Promise<number> => (await fetch(`${origin}${path}`, { headers: { accept: 'text/html' } })).status;
+    return { server, said, page };
+  }
+
+  it('a library’s page: the line, at start', async () => {
+    const { server, said } = await devOn(workspace(['@acme/ui'], { 'libs/ui/src/_error.fud': errorPage('ui') }));
+    try {
+      await vi.waitFor(() => expect(said).toContain(`info ${LINE}`), { timeout: 30_000 });
+    } finally {
+      await server.close();
+    }
+  }, 120000);
+
+  it('two libraries: FUD1570 said at start, and the pages still served, again and again', async () => {
+    const { server, said, page } = await devOn(
+      workspace(['@acme/ui', '@acme/marketing'], {
+        'libs/ui/src/_error.fud': errorPage('ui'),
+        'libs/marketing/src/_error.fud': errorPage('marketing'),
+      }),
+    );
+    try {
+      await vi.waitFor(() => expect(said.some((line) => line.startsWith('warn') && line.includes('FUD1570'))).toBe(true), { timeout: 30_000 });
+      // The second asks the table it kept, which still knows the two pages are one too many.
+      expect([await page('/admin/'), await page('/admin/')]).toEqual([200, 200]);
+    } finally {
+      await server.close();
+    }
+  }, 120000);
 });

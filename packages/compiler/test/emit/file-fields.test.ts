@@ -116,7 +116,8 @@ function component(body: string): { server: string; client: string; diagnostics:
 }
 
 describe('criterion 30: accept written from the rule', () => {
-  const ACCEPT = `'accept', "image/png, image/jpeg"`;
+  /** As the server writes it: in the element's static piece. */
+  const ACCEPT = 'accept=\\"image/png, image/jpeg\\"';
 
   it('on both branches of a component, when the author wrote none: the server paints it, the client clones it', () => {
     const { server, client, diagnostics } = component('<input type="file" control=@alta.avatar>');
@@ -134,7 +135,7 @@ describe('criterion 30: accept written from the rule', () => {
     const own = component('<input type="file" accept=".png" control=@alta.avatar>');
     expect(own.server).not.toContain('image/jpeg');
     expect(own.client).not.toContain('image/jpeg');
-    expect(component('<input type="file" control=@alta.data.proof>').server).not.toContain(`'accept'`);
+    expect(component('<input type="file" control=@alta.data.proof>').server).not.toContain('accept=');
   });
 
   it('a route links the same .fudapi: its client chunk binds the file input', () => {
@@ -145,9 +146,9 @@ describe('criterion 30: accept written from the rule', () => {
   it('a route paints on the server what the compiler adds: its chunk adopts that markup and never fabricates it', () => {
     const { code } = emitRouteModuleMapped(graphOf('<input type="file" control=@alta.avatar><span error=@alta.avatar></span>'), {});
     expect(code).toContain(ACCEPT);
-    expect(code).toContain(`'novalidate', ''`);
-    expect(code).toContain(`'aria-describedby', "fud-e-alta-avatar"`);
-    expect(code).toContain(`'id', "fud-e-alta-avatar"`);
+    expect(code).toContain('novalidate=\\"\\"');
+    expect(code).toContain('aria-describedby=\\"fud-e-alta-avatar\\"');
+    expect(code).toContain('id=\\"fud-e-alta-avatar\\"');
   });
 });
 

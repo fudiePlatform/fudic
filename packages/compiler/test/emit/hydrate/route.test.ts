@@ -16,12 +16,8 @@ import { describe, expect, it } from 'vitest';
 import { browserDom, emit, type DomClient } from '@fudic/dom';
 import { signal, computed, effect, live, owned, painted, subscribe, written, writtenIf } from '@fudic/core';
 import { resolveDocument } from '../../../src/emit/resolve.js';
-import {
-  emitLayoutModule,
-  emitRouteModule,
-  emitRouteClientModule,
-} from '../../../src/emit/index.js';
-import { BARE_LAYOUT, drain, memoryIo, ssrIo, type PageFn } from '../_support.js';
+import { emitRouteClientModule } from '../../../src/emit/index.js';
+import { BARE_LAYOUT, drain, evalPage, memoryIo, ssrIo } from '../_support.js';
 
 const LAYOUT = [
   '<!DOCTYPE html><html><head>@RenderHead()</head>',
@@ -31,15 +27,6 @@ const LAYOUT = [
   '<footer class="site"><p>pie</p></footer>',
   '</body></html>',
 ].join('\n');
-
-
-/** Evaluate an emitted module with its imports stripped and their bindings injected. */
-function evalModule(code: string, bindings: Record<string, unknown>, returns: string): unknown {
-  const body = code.replace(/^import[^\n]*\n/gmu, '').replace(/^export\s+/gmu, '') + `\nreturn ${returns};`;
-  const names = Object.keys(bindings);
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  return new Function(...names, body)(...Object.values(bindings)) as unknown;
-}
 
 /** The chunk's default export, with the same treatment. */
 type RouteFactory = (props: readonly unknown[]) => {
@@ -100,9 +87,7 @@ function guardedDom(): { dom: DomClient<Node>; open: () => void } {
 async function hydrate(route: string, extra: Record<string, string> = {}): Promise<ReturnType<RouteFactory>> {
   const io = memoryIo({ '/r.fud': route, '/l.fud': LAYOUT, ...extra });
   const graph = resolveDocument('/r.fud', io).value;
-  const layout = evalModule(emitLayoutModule(graph, graph.layouts[0]!), {}, 'layout');
-  const page = evalModule(emitRouteModule(graph), { layout }, 'page') as PageFn;
-  const html = await drain(page({}, ssrIo().io));
+  const html = await drain(evalPage(graph)({}, ssrIo().io));
   const open = html.indexOf('>', html.indexOf('<body')) + 1;
   document.body.innerHTML = html.slice(open, html.lastIndexOf('</body>'));
 

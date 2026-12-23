@@ -134,5 +134,51 @@ describe('templateIn — a piece inside <svg> or <math>', () => {
     const own = await import('../src/template.js');
     expect(api.template).toBe(own.template);
     expect(api.templateIn).toBe(own.templateIn);
+    expect(api.templatePart).toBe(own.templatePart);
+    expect(api.templateOf).toBe(own.templateOf);
+    expect(api.templateInOf).toBe(own.templateInOf);
+  });
+});
+
+/**
+ * SDD-95 §4.7: a view that writes the same markup several times — a snippet called ten times —
+ * names it once, as a piece, and its template is the pieces joined where they go.
+ */
+describe('templatePart and templateOf — a template made of pieces', () => {
+  it('a piece takes a literal with no holes, as `template` does', async () => {
+    const { templatePart } = await fresh();
+    const call = templatePart as (strings: unknown, ...values: unknown[]) => unknown;
+    expect(() => call('<p>x</p>')).toThrow(TypeError);
+    expect(() => call(Object.freeze(['<p>x</p>']))).toThrow(TypeError);
+    expect(() => (templatePart as (s: TemplateStringsArray, ...v: unknown[]) => unknown)`<p>${'x'}</p>`).toThrow(TypeError);
+    expect(templatePart`<p>x</p>`).toEqual({ html: '<p>x</p>' });
+    expect(Object.isFrozen(templatePart`<p>x</p>`)).toBe(true);
+  });
+
+  it('joins the pieces in order, the same piece as many times as it goes', async () => {
+    const { templatePart, templateOf } = await fresh();
+    const open = templatePart`<button>+</button>`;
+    const big = templatePart`<section><p>lorem</p><output></output></section>`;
+    const t = templateOf(open, big, big, big);
+    expect(htmlOf(t())).toBe('<button>+</button>' + '<section><p>lorem</p><output></output></section>'.repeat(3));
+    // Parsed once, cloned every time, like `template`.
+    const first = t();
+    (first.firstChild as Element).setAttribute('class', 'cambiado');
+    expect(htmlOf(t())).toBe('<button>+</button>' + '<section><p>lorem</p><output></output></section>'.repeat(3));
+  });
+
+  it('joins nothing but pieces of templatePart: a look-alike is a TypeError', async () => {
+    const { templatePart, templateOf, templateInOf } = await fresh();
+    const forged = Object.freeze({ html: '<img src=x onerror=alert(1)>' });
+    expect(() => templateOf(templatePart`<p>a</p>`, forged)).toThrow(TypeError);
+    expect(() => templateInOf(forged)).toThrow(TypeError);
+  });
+
+  it('templateInOf: pieces of a view inside <svg>, the first opening the wrapper, created in its namespace without it', async () => {
+    const { templatePart, templateInOf } = await fresh();
+    const dot = templatePart`<circle r="1"></circle>`;
+    const fragment = templateInOf(templatePart`<svg>`, dot, dot, templatePart`</svg>`)();
+    expect([...fragment.children].map((el) => el.localName)).toEqual(['circle', 'circle']);
+    expect(fragment.firstElementChild!.namespaceURI).toBe(NS.svg);
   });
 });

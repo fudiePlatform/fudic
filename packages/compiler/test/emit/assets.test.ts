@@ -75,16 +75,18 @@ describe('emitComponentModule — linkAssets on', () => {
 
   it('rewrites a static relative src to an imported binding', () => {
     expect(src).toContain('import __fudic_asset_0 from "./logo.png";');
-    expect(src).toContain('$dom.setAttr($n0, "src", __fudic_asset_0);');
+    expect(src).toContain('<img src=\\"", "');
+    expect(src).toContain('$w.attr(__fudic_asset_0);');
   });
 
   it('leaves an absolute src as a literal string', () => {
-    expect(src).toContain('$dom.setAttr($n1, "src", "https://cdn/x.png");');
+    expect(src).toContain('<img src=\\"https://cdn/x.png\\">');
   });
 
   it('links a <link href> but never an <a href>', () => {
     expect(src).toContain('import __fudic_asset_1 from "./s.css";');
-    expect(src).toContain('"href", "./other.html"'); // <a href> stays a literal, not imported
+    expect(src).toContain('$w.attr(__fudic_asset_1);');
+    expect(src).toContain('<a href=\\"./other.html\\">'); // <a href> stays a literal, not imported
   });
 
   it('rewrites a relative CSS url(…) to an interpolated import, leaving absolute ones', () => {
@@ -99,7 +101,7 @@ describe('emitComponentModule — linkAssets off (default)', () => {
 
   it('keeps every asset URL as an inline literal (no imports)', () => {
     expect(src).not.toContain('__fudic_asset_');
-    expect(src).toContain('$dom.setAttr($n0, "src", "./logo.png");');
+    expect(src).toContain('<img src=\\"./logo.png\\">');
     expect(src).toContain('url(./bg.png)');
   });
 });
@@ -138,8 +140,9 @@ describe('emitComponentModule — the host names the asset', () => {
 
   it('writes the URL as a literal and imports nothing at all', () => {
     expect(src).not.toContain('__fudic_asset_');
-    expect(src).not.toContain('import ');
-    expect(src).toContain('$dom.setAttr($n0, "src", "/assets/logo-Hs8png");');
+    // Only the writer: no asset is imported.
+    expect(src.match(/^import .*$/gmu)).toEqual(["import { statics } from '@fudic/ssr';"]);
+    expect(src).toContain('$w.attr("/assets/logo-Hs8png");');
   });
 
   it('names a stylesheet too — the import that used to kill the build', () => {
@@ -197,8 +200,8 @@ describe('AssetLinker.textOf', () => {
   });
 
   it('answers null when nobody can read here: linking off, or no reader at all', () => {
-    // Two of the three «no»s, and they are the ordinary ones: a golden render and
-    // `renderToString` have no filesystem, and a project with `linkAssets` off has no
+    // Two of the three «no»s, and they are the ordinary ones: a golden render and a test
+    // render have no filesystem, and a project with `linkAssets` off has no
     // business rewriting anything.
     const off = new AssetLinker(false, undefined, undefined, () => ':root{}');
     expect(off.textOf('./tokens.css?inline')).toBeNull();
@@ -217,6 +220,70 @@ describe('AssetLinker.textOf', () => {
     expect(linker.textOf('https://cdn.test/x.css?inline')).toBeNull();
     expect(linker.textOf('data:text/css,:root{}')).toBeNull();
     expect(asked).toBe(0);
+  });
+});
+
+/**
+ * SDD-95 §3.4 — a sheet's text, shared by content. When the host names modules by their
+ * content, the sheet is the import of the module that holds it, so two pages with the same
+ * sheet import one module; without such a host, it is the template, as it always was.
+ */
+describe('AssetLinker.sheetText — a sheet by content (SDD-95 §3.4)', () => {
+  /** A host that names each module by its code, and remembers what it was handed. */
+  function host(): { modules: string[]; name: (code: string) => string } {
+    const modules: string[] = [];
+    return {
+      modules,
+      name: (code) => {
+        if (!modules.includes(code)) modules.push(code);
+        return `fudic:sheet/${modules.indexOf(code)}`;
+      },
+    };
+  }
+
+  it('is the template when the host names no modules', () => {
+    const linker = new AssetLinker(true);
+    expect(linker.sheetText('a{color:red}')).toBe('`a{color:red}`');
+    expect(linker.imports()).toEqual([]);
+  });
+
+  it('is the import of the module holding the template, which the host names', () => {
+    const h = host();
+    const linker = new AssetLinker(true, undefined, undefined, undefined, undefined, h.name);
+    expect(linker.sheetText('a{content:"`"}')).toBe('$sheet0');
+    expect(h.modules).toEqual(['export default `a{content:"\\`"}`;\n']);
+    expect(linker.imports()).toEqual(['import $sheet0 from "fudic:sheet/0";']);
+  });
+
+  it('one binding per module, however many times its sheet is asked for', () => {
+    const h = host();
+    const linker = new AssetLinker(false, undefined, undefined, undefined, undefined, h.name);
+    expect(linker.sheetText('a{}')).toBe('$sheet0');
+    expect(linker.sheetText('b{}')).toBe('$sheet1');
+    expect(linker.sheetText('a{}')).toBe('$sheet0');
+    expect(linker.imports()).toEqual(['import $sheet0 from "fudic:sheet/0";', 'import $sheet1 from "fudic:sheet/1";']);
+  });
+
+  it('a sheet that reads an asset this module imports stays here, as its template', () => {
+    // The binding of the asset means nothing in another module.
+    const h = host();
+    const linker = new AssetLinker(true, () => true, undefined, undefined, undefined, h.name);
+    expect(linker.sheetText('a{background:url(./bg.png)}')).toBe('`a{background:url(${__fudic_asset_0})}`');
+    expect(h.modules).toEqual([]);
+    expect(linker.imports()).toEqual(['import __fudic_asset_0 from "./bg.png";']);
+    // Asked again, the asset is already imported and no new import is added: still the
+    // template, as the first time, because the sheet still reads it.
+    expect(linker.sheetText('a{background:url(./bg.png)}')).toBe('`a{background:url(${__fudic_asset_0})}`');
+    expect(h.modules).toEqual([]);
+    // A sheet that reads no asset goes to its module, beside it.
+    expect(linker.sheetText('b{}')).toBe('$sheet0');
+  });
+
+  it('a sheet whose asset the host answered with a URL goes to its module: a literal reads nothing here', () => {
+    const h = host();
+    const linker = new AssetLinker(true, () => true, (spec) => `/assets/${spec.slice(2)}`, undefined, undefined, h.name);
+    expect(linker.sheetText('a{background:url(./bg.png)}')).toBe('$sheet0');
+    expect(h.modules).toEqual(['export default `a{background:url(${"/assets/bg.png"})}`;\n']);
   });
 });
 

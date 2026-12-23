@@ -38,8 +38,8 @@ describe('the emitted code', () => {
   it('a `style:` sets its property, on the server and on the client', () => {
     const server = emitComponentModule(graph, graph.components.get(TAG)!);
     const client = emitComponentClientModule(graph, graph.components.get(TAG)!);
-    expect(server).toMatch(/const \$v = \(c\); \$dom\.setStyle\(\$n\d+, "color", \$v\);/u);
-    expect(server).toMatch(/const \$v = \(w\); \$dom\.setStyle\(\$n\d+, "--done", \$v\);/u);
+    expect(server).toMatch(/const \$v = \(c\); \$t\d+\.setStyle\("color", \$v\);/u);
+    expect(server).toMatch(/const \$v = \(w\); \$t\d+\.setStyle\("--done", \$v\);/u);
     expect(client).toMatch(/\$dom\.setStyle\(\$n\d+, "color", \$v\);/u);
   });
 });

@@ -1,15 +1,19 @@
+import { statics, startTag } from '@fudic/ssr';
+
 export const tag = "app-button";
 export const css = `:host{display:inline-block;}.btn{font:inherit;padding:0.5rem 1rem;border:1px solid currentColor;border-radius:6px;cursor:pointer;background:transparent;}.btn.primary{background:#1a73e8;color:white;border-color:#1a73e8;}.btn.ghost{color:#1a73e8;}.btn:disabled{opacity:0.5;cursor:not-allowed;}`;
+const $S = statics("<slot></slot></button></template>");
 
-export function render($dom, $shadow, props, $ioc) {
+export function render($w, $host, props, $ioc) {
   let { variant, disabled } = props ?? {}; variant ??= ('primary'); disabled ??= (false);
-  $dom.state($shadow, [variant, disabled]);
-  const $n0 = $dom.element("button");
-  $dom.setAttr($n0, 'class', "btn");
-  { const $v = (disabled); if ($v === true) $dom.setAttr($n0, "disabled", ''); else if ($v !== false && $v != null) $dom.setAttr($n0, "disabled", String($v)); }
-  $dom.toggleClass($n0, "primary", !!((variant === 'primary')));
-  $dom.toggleClass($n0, "ghost", !!((variant === 'ghost')));
-  const $n1 = $dom.element("slot");
-  $dom.append($n0, $n1);
-  $dom.append($shadow, $n0);
+  $w.state($host, [variant, disabled]);
+  $w.start($host);
+  $w.shadow($host);
+  const $t0 = startTag("button");
+  $t0.set('class', "btn");
+  { const $v = (disabled); if ($v === true) $t0.set("disabled", ''); else if ($v !== false && $v != null) $t0.set("disabled", String($v)); }
+  $t0.toggleClass("primary", !!((variant === 'primary')));
+  $t0.toggleClass("ghost", !!((variant === 'ghost')));
+  $w.start($t0);
+  $w.s($S[0]);
 }

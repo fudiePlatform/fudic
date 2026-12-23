@@ -451,3 +451,60 @@ describe('criterion 3 — no value of examples/basic is in any template', () => 
     for (const d of templates) expect(d.literal).not.toMatch(/(?<!\\)\$\{/u);
   });
 });
+
+describe('SDD-95 — the markup of a @render as a piece of its template', () => {
+  /** A template of `ns` written by `write`, added to a fresh `Templates`. */
+  function declared(ns: 'html' | 'svg', write: (t: TemplateHtml) => void): { name: string | null; templates: Templates; html: string } {
+    const t = new TemplateHtml(ns);
+    write(t);
+    const templates = new Templates();
+    return { name: templates.add(t, 0), templates, html: t.html };
+  }
+
+  it('a call inside a call is one piece: only the outermost region is recorded', () => {
+    const t = new TemplateHtml('html');
+    t.startRegion();
+    t.open('b');
+    t.startRegion();
+    t.text('x');
+    t.endRegion();
+    t.close();
+    t.endRegion();
+    expect(t.html).toBe('<b>x</b>');
+    expect(t.regions).toEqual([{ start: 0, end: t.html.length }]);
+  });
+
+  it('a call that is the whole template, and one with no markup, leave no empty piece', () => {
+    const { templates, html } = declared('html', (t) => {
+      t.startRegion();
+      t.endRegion();
+      t.startRegion();
+      t.open('p');
+      t.text('hola');
+      t.close();
+      t.endRegion();
+    });
+    expect(html).toBe('<p>hola</p>');
+    expect(templates.declarations.map((d) => d.text)).toEqual([
+      'const $P0 = $templatePart`<p>hola</p>`;',
+      'const $T0 = $templateOf($P0);',
+    ]);
+    expect(templates.importLine).toBe("import { templatePart as $templatePart, templateOf as $templateOf } from '@fudic/dom';");
+  });
+
+  it('inside an <svg>, the pieces join under templateInOf, the wrapper opening the first and closing the last', () => {
+    const { templates } = declared('svg', (t) => {
+      t.startRegion();
+      t.open('circle');
+      t.close();
+      t.endRegion();
+      t.text(' ');
+    });
+    expect(templates.declarations.map((d) => d.text)).toEqual([
+      'const $P0 = $templatePart`<svg><circle></circle>`;',
+      'const $P1 = $templatePart` </svg>`;',
+      'const $T0 = $templateInOf($P0, $P1);',
+    ]);
+    expect(templates.importLine).toBe("import { templatePart as $templatePart, templateInOf as $templateInOf } from '@fudic/dom';");
+  });
+});

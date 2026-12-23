@@ -211,8 +211,8 @@ function fakeDeps(
         },
       };
     },
-    ready: (port, base) => {
-      log.push(`ready ${port} ${base}`);
+    ready: (port) => {
+      log.push(`ready ${port}`);
       return options.failReady === true ? Promise.reject(new Error('nothing answered')) : Promise.resolve();
     },
     listen: (server: Server, port: number) => {
@@ -241,8 +241,8 @@ describe('serveWorkspace', () => {
       'out   admin   starting\n',
       'start dev web 41001',
       'out   web     starting\n',
-      'ready 41000 /admin/',
-      'ready 41001 /',
+      'ready 41000',
+      'ready 41001',
       'out   admin   started in 850 ms\n',
       'out   web     started in 1.2 s\n',
       'listen 5173',
@@ -328,7 +328,7 @@ describe('serveWorkspace', () => {
     machine.stop();
     expect(await serving).toBe(0);
     const order = machine.log.filter((l) => /^(group|ready|start) /u.test(l));
-    expect(order.slice(0, 5)).toEqual(['group shop 41000', 'ready 41000 /', 'group admin 41001', 'ready 41001 /admin/', 'start preview web 41002']);
+    expect(order.slice(0, 5)).toEqual(['group shop 41000', 'ready 41000', 'group admin 41001', 'ready 41001', 'start preview web 41002']);
   });
 
   it('stops what it started when an app never answers', async () => {
@@ -338,7 +338,7 @@ describe('serveWorkspace', () => {
       'out fudic preview — 1 app on one port\n\n',
       'start preview web 41000',
       'out   web     starting\n',
-      'ready 41000 /',
+      'ready 41000',
       'stop web',
     ]);
   });

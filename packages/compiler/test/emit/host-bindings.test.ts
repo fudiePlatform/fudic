@@ -52,8 +52,8 @@ const CLIENT_CODE = `@code {
 describe('a static attribute on the identity tag', () => {
   it('is written on the host in the server render', () => {
     const { server } = emit('role="group"');
-    expect(server).toContain('const $host = $dom.host($shadow);');
-    expect(server).toContain('$dom.setAttr($host, "role", "group");');
+    // The server's render receives its host's start tag and puts its own attributes on it.
+    expect(server).toContain('$host.set("role", "group");');
   });
 
   it('is written on the host in the client chunk too', () => {
@@ -65,8 +65,7 @@ describe('a static attribute on the identity tag', () => {
 describe('an interpolated attribute on the identity tag', () => {
   it('goes through the omit-if-falsy branch on the server, like any other', () => {
     const { server } = emit('data-open="@(open())"', CLIENT_CODE);
-    expect(server).toContain('const $host = $dom.host($shadow);');
-    expect(server).toMatch(/setAttr\(\$host, "data-open"/u);
+    expect(server).toMatch(/\$host\.set\("data-open"/u);
   });
 
   it('rides `$a()` on the client, so it follows the signal', () => {
@@ -91,18 +90,19 @@ describe('an event on the identity tag (the one that was silently dropped)', () 
     expect(client).toContain('toggle()');
   });
 
-  it('is the client branch’s alone: the server declares no `$host` for it', () => {
-    // An `@event` has no server side, so a host carrying nothing but listeners must not make
-    // that branch declare a `$host` no line below would read.
+  it('is the client branch’s alone: the server writes nothing on its host for it', () => {
+    // An `@event` has no server side, so a host carrying nothing but listeners gets no
+    // attribute on that branch.
     const { server } = emit('@click="@toggle()"', CLIENT_CODE);
-    expect(server).not.toContain('$dom.host($shadow)');
+    expect(server).not.toMatch(/\$host\.set\(/u);
   });
 });
 
 describe('a tag with no binding keeps the exact bytes it had (§4.4)', () => {
-  it('declares no `$host` on either branch', () => {
+  it('declares no `$host` on the client, and writes nothing on it on the server', () => {
     const { server, client } = emit('');
-    expect(server).not.toContain('$host');
+    // The server's render always receives its host's start tag (SDD-95 §4.3): it only writes it.
+    expect(server).not.toMatch(/\$host\.set\(/u);
     expect(client).not.toContain('$host');
   });
 });
@@ -135,7 +135,7 @@ describe('BUG-32 T4 — `class:` reads the signal instead of testing the object'
 
   it('and reads its inert value on the server, where a signal is a function of one line', () => {
     const { server } = inner('<p class:red="@open"></p>');
-    expect(server).toContain('$dom.toggleClass($n0, "red", !!(open()));');
+    expect(server).toMatch(/\$t\d+\.toggleClass\("red", !!\(open\(\)\)\);/u);
   });
 
   it('leaves a plain boolean alone: there is nothing to call', () => {

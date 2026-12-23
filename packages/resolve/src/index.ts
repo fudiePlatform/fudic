@@ -32,6 +32,7 @@ export {
 } from './guide-pieces.js';
 export {
   errorPageOf,
+  libraryErrorFiles,
   LIBRARY_ERROR_FILE,
   type ErrorPageLibrary,
   type ErrorPageSource,

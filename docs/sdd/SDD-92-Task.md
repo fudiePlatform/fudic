@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 47 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 49 / 49 — `Hecho` (2026-12-23).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -128,13 +128,24 @@
   siempre (ahora, `build.sourcemap` de la app, y en la huella) y el grupo fundía el runtime de
   los ejemplos (ahora, solo de su carpeta común).
 > **Aparcadas** (Pedro, 2026-12-17): 45 y 46 esperan al dominio propio; la fase 7 va antes.
+> Retomadas el 2026-12-23 con fudic.dev activo, en la rama `sdd-92-despliegue-real` (sobre SDD-95).
 
-- [ ] **45. `examples/basic` publicado para medir y borrado después** (Pedro, 2026-12-11): solo
+- [x] **45. `examples/basic` publicado para medir y borrado después** (Pedro, 2026-12-11): solo
   para lo que no se ve en local (`request.signal`, criterio 37). El plan lo decide Pedro al
-  publicar; medido, se borra. Su suite corre contra `wrangler dev` (tarea 41).
-- [ ] **46. Lo que solo se ve publicado**: `request.signal` (37), el secreto en dos despliegues (38),
+  publicar; medido, se borra. Su suite corre contra `wrangler dev` (tarea 41). Publicado en el plan
+  gratuito en `basic.pedrohurt.workers.dev`, medido (§8.2) y borrado el 2026-12-23 con su bucket
+  `basic-uploads` y la sonda `fudic-cpu-probe`.
+- [x] **46. Lo que solo se ve publicado**: `request.signal` (37), el secreto en dos despliegues (38),
   el `103` en un dominio propio (39), Observatory A+ (40), HSTS y `FUD1604` (41), la CPU del Worker
-  en el plan gratuito (42). Lo que falle se arregla aquí y se vuelve a medir.
+  en el plan gratuito (42). Lo que falle se arregla aquí y se vuelve a medir. Medido en fudic.dev
+  (§8.2): el `103` solo lleva la fuente (Cloudflare descarta los `modulepreload`); la primera
+  petición de un isolate nuevo, 8–18 ms de CPU, sin ningún corte. Arreglado al medir: el código de
+  servidor, cargado al arrancar; el `Link` de una página, fuera de los ficheros; el worker guarda lo
+  que la primera visita cargó; con worker, lo que él guarda sin caché HTTP (`FUD1551` al revés); la
+  web solo en fudic.dev, y `fudic deploy` da la URL de un dominio propio. El criterio 42 pide
+  menos de 10 ms también en la primera petición de un isolate nuevo, y esa da 8–18 ms: Pedro lo da
+  por cumplido así (2026-12-23), porque ninguna petición se cortó nunca. El `close` completo de la
+  rama, en verde (run 51461711568, con lo último de SDD-95 traído), sin bajar ningún suelo.
 
 ## Fase 7 — Documentación y cierre
 
@@ -157,5 +168,5 @@
   `scope=all`), tras arreglar tres tests que esperaban la cabecera antigua de las páginas terminadas.
   El hallazgo 153, arreglado y anotado en `hallazgos-fudic.md` y `hallazgos-por-paquete.md`. En la
   misma sesión: conectores de cualquiera (`FUD1622`, `FUD1623`, «Escribir un conector») y el `ETag`
-  de `workers.dev` medido (§8.2). La web, publicada de nuevo con todo. **La SDD sigue en `Listo`**:
-  pasa a `Hecho` con las tareas 45 y 46, aparcadas hasta el dominio propio.
+  de `workers.dev` medido (§8.2). La web, publicada de nuevo con todo. La SDD pasó a `Hecho`
+  con las tareas 45 y 46, el 2026-12-23, con fudic.dev ya activo.

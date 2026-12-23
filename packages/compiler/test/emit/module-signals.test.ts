@@ -113,7 +113,7 @@ describe('emitComponentClientModule — a signal imported from a module', () => 
     expect(hookup(src)).toContain('$d.push($subIf(count, $u));');
     // Its own signal, and the store too (SDD-86): another component may have written it before
     // this one hydrated, and the markup it adopts still says what the server painted.
-    expect(hookup(src)).toContain('if ($written(n) || $writtenIf(count)) $u();');
+    expect(hookup(src)).toContain('if ($written(n) || $writtenIf(count)) { for (const $i of [0]) delete $w[$i]; $u(); }');
   });
 
   it('emits no channel at all when the view has nothing a write could change', () => {

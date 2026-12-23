@@ -2,6 +2,8 @@
  * SDD-20 §3.4: the generated route chunk. `render(ctx) => ReadableStream`, in two
  * variants — the edge one resolves data in process, the linked one never sees `load`.
  * Since SDD-60 §4.4, `load`, `paths` and `layout` are the pieces of the route's `.fudapi`.
+ * Since SDD-95 §4.8 the chunk holds only what is the route's — its constants and how it
+ * resolves — and hands them to `renderRoute`, whose behaviour is `@fudic/ssr`'s to test.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -25,8 +27,10 @@ describe('emitRenderChunk — the workbench’s root (SDD-82 §4.2)', () => {
     const code = emitRenderChunk({ pageModule: './a.fud', withLoad: true, bench: true, api: api({ load: true }) });
     // And its `load` asks the bench for the data, in dev and in the bench’s own build (§4.7).
     expect(code).toMatch(/\$runLoad\(\$load, \$ctx, (?:true|false), true\)/u);
-    expect(code).toContain('import { benchRoot as $benchRoot } from "@fudic/ssr";');
-    expect(code.match(/const \$root = \$benchRoot\(iocRoot\(\), ctx\.request\);/gu)).toHaveLength(2);
+    expect(code).toContain('import { renderRoute, iocRoot, benchRoot as $benchRoot } from "@fudic/ssr";');
+    // The endpoint's root and the render's: one each.
+    expect(code).toContain('const $root = $benchRoot(iocRoot(), ctx.request);');
+    expect(code).toContain('  root: (ctx) => $benchRoot(iocRoot(), ctx.request),');
   });
 
   it('a page that opens no root, or a build, writes none', () => {
@@ -43,27 +47,36 @@ describe('emitRenderChunk — the edge variant', () => {
     api: api({ load: true, paths: true }),
   });
 
-  it('exports render(ctx) and streams the page a trozos', () => {
-    expect(code).toContain('export function render(ctx) {');
-    expect(code).toContain('return htmlToByteStream(');
-    expect(code).toContain('async function* ()');
-    expect(code).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), undefined, layout));');
+  it('exports render(ctx), which hands the route to renderRoute', () => {
+    expect(code).toContain('export function render(ctx) {\n  return renderRoute(ROUTE, ctx);\n}');
+    expect(code).toContain('const ROUTE = {\n  page,\n  runtime: RUNTIME,\n  alternates: undefined,\n');
+    // What every route did on its own is gone (criterion 16).
+    expect(code).not.toMatch(/function (io|\$alternates)\b/u);
+    expect(code).not.toContain('htmlToByteStream');
+    expect(code).not.toContain('flushHead');
   });
 
-  it('imports page, the ssr streaming io, and load/paths from fudic:<id>', () => {
+  it('imports page, renderRoute, and load/paths from fudic:<id>', () => {
     expect(code).toContain('import { page } from "./customer/[id].fud";');
-    expect(code).toContain(
-      'import { SsrDom, serializeChunks, htmlToByteStream, flushHead, escapeText, escapeAttr, guardUrl, jsonBlock, packData, PageParts, iocRoot } from "@fudic/ssr";',
-    );
+    expect(code).toContain('import { renderRoute, iocRoot } from "@fudic/ssr";');
     // `load` receives a `ServerContext` always, chain or not (SDD-56 §4.16).
     expect(code).toContain('import { markPrivate, pageContext, withRequest } from "@fudic/http/server";');
     expect(code).toContain('import { ready as $ready } from "fudic:$root/server";');
+    // Re-exported: a Worker awaits it at start, so its first request does not load the server code.
+    expect(code).toContain('export { $ready as ready };');
     expect(code).toContain('import { load as $load, paths as $paths } from "fudic:routes/customer/[id]";');
     expect(code).toContain('import { implementation as $impl, runLoad as $runLoad, markFields as $markFields } from "@fudic/http/contract/server";');
   });
 
-  it('passes the response nonce through io, for the inline style polyfill', () => {
-    expect(code).toContain('nonce: ctx.nonce');
+  it('carries the runtime entries as a constant, and the alternates only when it has locales', () => {
+    expect(code).toContain('const RUNTIME = {"boot":"","main":"","pieces":[],"inline":""};');
+    expect(code).not.toContain('$ALT');
+    const runtime = { boot: '/b.js', main: '/m.js', pieces: ['/p.js'], inline: '' };
+    const alternates = { locale: 'es', locales: ['en', 'es'], base: '/' };
+    const localized = emitRenderChunk({ pageModule: './a.fud', withLoad: true, runtime, alternates });
+    expect(localized).toContain(`const RUNTIME = ${JSON.stringify(runtime)};`);
+    expect(localized).toContain(`const $ALT = ${JSON.stringify(alternates)};`);
+    expect(localized).toContain('  alternates: $ALT,');
   });
 
   it('exports data(ctx) so the generated endpoint reuses the same load', () => {
@@ -106,19 +119,21 @@ describe('emitRenderChunk — the linked (Service Worker) variant', () => {
     expect(code).not.toContain('paths');
   });
 
-  it('takes its data from ctx, which the SW filled from the data endpoint', () => {
-    expect(code).toContain('const data = ctx.data !== undefined ? ctx.data : {};');
+  it('resolves nothing itself: renderRoute takes the data from ctx, which the SW filled', () => {
+    // `ctx.data`, or `{}` without it, is `renderRoute`'s when a route hands no `resolve`.
+    expect(code).not.toContain('resolve(');
+    expect(code).not.toContain('root:');
   });
 });
 
 describe('emitRenderChunk — a page without load', () => {
-  it('renders with empty data in both variants, with a .fudapi or without one', () => {
+  it('hands no resolver in both variants, with a .fudapi or without one', () => {
     for (const withLoad of [true, false]) {
       for (const over of [{}, { api: api() }]) {
         const code = emitRenderChunk({ pageModule: './index.fud', withLoad, ...over });
         expect(code).not.toContain('fudic:');
         expect(code).not.toContain('export async function data');
-        expect(code).toContain('const data = ctx.data !== undefined ? ctx.data : {};');
+        expect(code).not.toContain('resolve(');
       }
     }
   });
@@ -151,8 +166,11 @@ describe('emitRenderChunk — the layout resolver (SDD-40)', () => {
     expect(edge).toContain('await withRequest($root, () => layoutProps($ctx, data));');
   });
 
-  it('hands what it resolved to the page, behind the container', () => {
-    expect(edge).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), undefined, layout));');
+  it('hands what it resolved to renderRoute, which gives it to the page', () => {
+    expect(edge).toContain('  async resolve(ctx, $root) {');
+    expect(edge).toContain('    return [$markFields($load.spec.fields, data), layout];');
+    // No `.ioc`: the page is not handed the container when the route injects nothing.
+    expect(edge).not.toContain('ioc: true');
   });
 
   it('the endpoint answers with the two halves in ONE response (§6.10)', () => {
@@ -178,7 +196,8 @@ describe('emitRenderChunk — the layout resolver (SDD-40)', () => {
     const linked = emitRenderChunk({ pageModule: './blog/[slug].fud', withLoad: false, api: api({ load: true, paths: true, layout: true }) });
     expect(linked).not.toContain('fudic:');
     expect(linked).not.toContain('layoutProps');
-    expect(linked).toContain('const layout = ctx.layout;');
+    // Both come from ctx: `renderRoute` reads them when the route hands no resolver.
+    expect(linked).not.toContain('resolve(');
   });
 
   it('hands the resolver the bare ctx even when the route injects: `load` is who injects', () => {
@@ -195,13 +214,18 @@ describe('emitRenderChunk — the layout resolver (SDD-40)', () => {
     expect(withDi).toContain('$runLoad($load, $ctx, false, false)');
     expect(withDi).toContain('withRequest($root, () => layoutProps($ctx, data))');
     expect(withDi).not.toContain('withDi');
-    expect(withDi).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), $root, layout));');
+    // The page is handed the request's container, the same one `load` injected from.
+    expect(withDi).toContain('  root: (ctx) => iocRoot(),\n  ioc: true,\n');
   });
 
-  it('a route that resolves nothing still hands the layout what the caller passed', () => {
+  it('a route that resolves nothing leaves the layout props to renderRoute, from ctx', () => {
     const none = emitRenderChunk({ pageModule: './index.fud', withLoad: true });
     expect(none).not.toContain('layoutProps');
-    expect(none).toContain('const layout = ctx.layout;');
+    expect(none).not.toContain('resolve(');
+    // A load without a layout resolver takes the layout props the caller passed.
+    expect(edge.replace('layoutProps', '')).toContain('const layout = ctx.layout !== undefined');
+    const loadOnly = emitRenderChunk({ pageModule: './p.fud', withLoad: true, api: api({ load: true }) });
+    expect(loadOnly).toContain('      const layout = ctx.layout;');
   });
 });
 
@@ -251,10 +275,9 @@ describe('routeApi', () => {
 describe('emitRenderChunk — the buffer of the route (SDD-70 §3.9)', () => {
   it('passes `buffer` to the stream, and nothing without it', () => {
     const base = { pageModule: './p.fud', withLoad: false };
-    expect(emitRenderChunk({ ...base, buffer: 0 })).toContain('  })(), { highWaterMark: 0 });');
-    expect(emitRenderChunk({ ...base, buffer: 16384 })).toContain('  })(), { highWaterMark: 16384 });');
-    const plain = emitRenderChunk(base);
-    expect(plain).toContain('  })());');
-    expect(plain).not.toContain('highWaterMark');
+    // `renderRoute` hands it to the writer as its `highWaterMark`.
+    expect(emitRenderChunk({ ...base, buffer: 0 })).toContain('  buffer: 0,\n');
+    expect(emitRenderChunk({ ...base, buffer: 16384 })).toContain('  buffer: 16384,\n');
+    expect(emitRenderChunk(base)).not.toContain('buffer');
   });
 });

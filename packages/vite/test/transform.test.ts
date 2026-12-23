@@ -25,12 +25,13 @@ const fixture = (name: string): string =>
   fileURLToPath(new URL(`../../compiler/fixtures/${name}`, import.meta.url));
 
 describe('transformFud', () => {
-  it('emits a page as a streaming generator importing components by .fud', () => {
-    // The fixture page is a route since SDD-88: its generator awaits its layout's pieces.
+  it('emits a page that writes into the request’s writer, importing components by .fud', () => {
+    // The fixture page is a route since SDD-88: it awaits its layout's pieces. Since SDD-95 it
+    // writes bytes into `$w` instead of yielding a tree.
     const result = transformFud(fixture('home.fud'), nodeIo());
     expect(result).not.toBeNull();
     const code = result!.code;
-    expect(code).toContain('export async function* page(data, io, $ioc, $props) {');
+    expect(code).toContain('export async function page($w, data, io, $ioc, $props) {');
     expect(code).toContain("from './_layout.fud';");
     expect(code).toContain("from './app-card.fud';");
     expect(code).toContain("from './app-badge.fud';");
@@ -42,14 +43,15 @@ describe('transformFud', () => {
     expect(result).not.toBeNull();
     const code = result!.code;
     expect(code).toContain('export const tag = "app-card";');
-    expect(code).toContain('export function render($dom, $shadow, props, $ioc) {');
+    expect(code).toContain('export function render($w, $host, props, $ioc) {');
     expect(code).toContain("import { render as renderAppButton } from './app-button.fud';");
   });
 
-  it('emits a leaf component with no imports', () => {
+  it('emits a leaf component that imports no other component, only the writer', () => {
     const code = transformFud(fixture('app-badge.fud'), nodeIo())!.code;
     expect(code).toContain('export const tag = "app-badge";');
-    expect(code).not.toContain('import ');
+    // Its static pieces are encoded by `@fudic/ssr`'s `statics` (SDD-95 §4.1): that, and nothing else.
+    expect(code.match(/^import .*$/gmu)).toEqual(["import { statics, startTag } from '@fudic/ssr';"]);
   });
 
   it('returns null for a non-.fud id', () => {

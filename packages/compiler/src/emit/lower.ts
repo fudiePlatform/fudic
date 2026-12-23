@@ -29,12 +29,11 @@
  * a file with no `=== null`-like comparison and no default in a destructuring is not parsed.
  */
 
-import { atConstructs } from '../constructs.js';
 import { keyExpression } from '../control/index.js';
-import { structureDocument, type StructuredDocument } from '../document/index.js';
+import { parseStructured, type StructuredDocument } from '../document/index.js';
 import { ExpandedText, type OffsetMap } from '../expand/offsets.js';
 import type { RazorExpression } from '../at/index.js';
-import { parseDocument, type Attribute } from '../html/index.js';
+import { type Attribute } from '../html/index.js';
 import { JsBatch, type FragmentId, type JsFragmentKind, type OxcNode } from '../oxc/index.js';
 import { child, children, field, isNode, nameOf } from '../semantic/view-ast.js';
 import { documentRoots, walk } from '../semantic/walk.js';
@@ -62,7 +61,7 @@ interface Edit {
 /** The source the emit compiles for `source`, or `undefined` when there is nothing to lower. */
 export function lowerPortable(file: string, source: string): LoweredSource | undefined {
   if (!PRESENCE_HINT.test(source) && !DEFAULT_HINT.test(source)) return undefined;
-  const document = structureDocument(source, parseDocument(source, { atConstructs }).value).value;
+  const document = parseStructured(source).value;
   const edits = new Lowering(source, document).edits();
   if (edits.length === 0) return undefined;
   return rewrite(file, source, edits);

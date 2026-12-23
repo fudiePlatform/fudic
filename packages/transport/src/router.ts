@@ -188,8 +188,8 @@ export interface Router {
    */
   warmHydration(tags: readonly string[], urls?: readonly string[]): Promise<readonly string[]>;
   /**
-   * Keep the pieces a page reports having used (SDD-45 §4.5.1). Idempotent, and a no-op for
-   * an application that links no published runtime.
+   * Keep what a page reports having loaded (SDD-45 §4.5.1): the pieces of the published runtime,
+   * and the files a `cache-first` rule of `sw.json` claims. Idempotent; anything else is ignored.
    *
    * It is a KEEP and not a warm: the page already downloaded these, so what happens here is
    * a read of the browser's own HTTP cache into the origin's runtime cache. What it buys is
@@ -636,19 +636,21 @@ export function createRouter(config: RouterConfig): Router {
     warmHydration,
 
     async keepRuntime(urls: readonly string[]): Promise<void> {
-      const runtime = config.runtime;
-      if (runtime === undefined) return;
       for (const url of urls) {
-        // The page's word is checked, not taken: a message can name any URL, and what this
-        // worker writes into the origin's shared cache must be a piece of the published
-        // runtime and nothing else.
+        // The page's word is checked, not taken: a message can name any URL. A piece of the
+        // published runtime goes to the origin's shared cache; a file a `cache-first` rule of
+        // `sw.json` claims, to the app's, where that rule reads it — so the next visit does not
+        // ask the network, or the browser's cache, for what the page already loaded.
         const absolute = abs(url);
-        if (!isRuntimePiece(new URL(absolute).pathname)) continue;
+        const pathname = new URL(absolute).pathname;
+        const rule = isRuntimePiece(pathname) ? null : ruleFor(pathname);
+        const store = isRuntimePiece(pathname) ? config.runtime!.store : rule?.policy === 'cache-first' ? stores.data : null;
+        if (store === null) continue;
         try {
-          await runtime.store.get(
+          await store.get(
             new Request(absolute, { priority: 'low' }),
             'cache-first',
-            null,
+            rule?.ttl ?? null,
           );
         } catch {
           // Keeping is an optimisation: a piece that did not land is fetched on demand, the

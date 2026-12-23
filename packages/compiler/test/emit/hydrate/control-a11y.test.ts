@@ -20,7 +20,7 @@
  */
 
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SsrDom, renderToString } from '@fudic/ssr';
+import { componentHtml, evalModule, shadowOf, type ServerRender } from '../_render.js';
 import { browserDom } from '@fudic/dom';
 import { FudicElement, signal, computed, owned, subscribe, written, type FudicElementCtor } from '@fudic/core';
 import { emit as busEmit } from '@fudic/dom';
@@ -108,13 +108,8 @@ const values = Object.values(BINDINGS);
  * injecting it as a parameter of the evaluated module is exactly what the bundler does when
  * it resolves that import: one object, shared by everything the module builds.
  */
-function serverRender(f: UserForm): (dom: unknown, shadow: unknown, props: unknown) => void {
-  const body = emitComponentModule(graph, comp)
-    .replace(/^import .*$/gmu, '')
-    .replace(/^export\s+/gmu, '');
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  const make = new Function(...names, 'f', `${body}\nreturn render;`);
-  return make(...values, f) as (dom: unknown, shadow: unknown, props: unknown) => void;
+function serverRender(f: UserForm): ServerRender {
+  return evalModule(emitComponentModule(graph, comp), ['render'], new Map(), { ...BINDINGS, f })['render'] as ServerRender;
 }
 
 /**
@@ -135,13 +130,7 @@ function clientFactoryFor(f: UserForm): FudicElementCtor {
 
 /** The inside of the shadow root the server painted, as HTML. */
 function paint(f: UserForm): string {
-  const dom = new SsrDom();
-  const host = dom.element('m-el');
-  const shadow = dom.attachShadow(host);
-  serverRender(f)(dom, shadow, {});
-  const html = renderToString(host);
-  const open = html.indexOf('>', html.indexOf('<template')) + 1;
-  return html.slice(open, html.lastIndexOf('</template>'));
+  return shadowOf(componentHtml(serverRender(f), 'm-el', {}));
 }
 
 const ERRORS: ErrorMap = { title: { required: true }, body: { minLength: 10 } };

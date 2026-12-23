@@ -18,7 +18,19 @@ import {
   emitRouteModuleMapped,
   type DocumentGraph,
 } from '../../src/emit/index.js';
-import { drain, layoutFixturesDir, fixtureIo, memoryIo, minimalSsr, type PageFn } from './_support.js';
+import type { PageRender } from '@fudic/ssr';
+import {
+  drain,
+  evalModule,
+  layoutFixturesDir,
+  fixtureIo,
+  memoryIo,
+  pageFn,
+  pageIo,
+  type PageFn,
+  type ComponentExports,
+  type PageRun,
+} from './_support.js';
 
 const fixturePath = (name: string): string => join(layoutFixturesDir, name);
 
@@ -29,30 +41,22 @@ const fixturePath = (name: string): string => join(layoutFixturesDir, name);
  * have provided. Enough to RUN the composition — the point of §6.10 is what the modules
  * produce, not that a bundler could link them.
  */
-function evalModule(code: string, bindings: Record<string, unknown>, returns: string): unknown {
-  const body = code.replace(/^import[^\n]*\n/gmu, '').replace(/^export\s+/gmu, '') + `\nreturn ${returns};`;
-  const names = Object.keys(bindings);
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  return new Function(...names, body)(...Object.values(bindings)) as unknown;
-}
-
-/** A component stand-in: renders its tag name into the shadow root. Same on both sides. */
-function componentBindings(tags: readonly string[]): Record<string, unknown> {
-  const out: Record<string, unknown> = {};
-  for (const tag of tags) {
-    const name = 'render' + tag.split('-').map((s) => s[0]!.toUpperCase() + s.slice(1)).join('');
-    out[name] = (
-      $dom: Record<string, (...a: unknown[]) => unknown>,
-      $shadow: unknown,
-    ): void => {
-      const append = $dom['append']!;
-      const text = $dom['text']!;
-      append($shadow, text(`[${tag}]`));
-    };
-    out[`${name}Tag`] = tag;
-    out[`${name}Css`] = `.${tag} { color: red; }`;
-  }
-  return out;
+/** A component stand-in: writes its host and its tag name into the shadow root. Same on both sides. */
+function componentRenders(tags: readonly string[]): Map<string, ComponentExports> {
+  return new Map(
+    tags.map((tag) => [
+      tag,
+      {
+        render: (w, host) => {
+          w.start(host);
+          w.shadow(host);
+          w.raw(`[${tag}]`);
+          w.endShadow();
+        },
+        css: `.${tag} { color: red; }`,
+      },
+    ]),
+  );
 }
 
 const DATA = {
@@ -70,7 +74,7 @@ const DATA = {
  * under a nonce-less `io`, and the divergence only surfaces in a browser under a real CSP.
  */
 async function render(page: PageFn): Promise<string> {
-  return drain(page(DATA, { ...minimalSsr(), nonce: NONCE }));
+  return drain(page(DATA, { ...pageIo(), nonce: NONCE }));
 }
 
 const NONCE = 'n0nc3-t3st';
@@ -80,22 +84,15 @@ const TAGS = ['app-badge', 'app-card', 'app-button'];
 /** Emit route + layout from the fixtures, link them in memory and run the result. */
 async function renderComposed(entry = 'blog.fud'): Promise<string> {
   const graph = resolveDocument(fixturePath(entry), fixtureIo).value;
-  const layout = evalModule(
-    emitLayoutModule(graph, graph.layouts[0]!),
-    componentBindings(TAGS),
-    'layout',
-  );
-  const page = evalModule(
-    emitRouteModule(graph),
-    { ...componentBindings(TAGS), layout },
-    'page',
-  ) as PageFn;
-  return render(page);
+  const renders = componentRenders(TAGS);
+  const layout = evalModule(emitLayoutModule(graph, graph.layouts[0]!), ['layout'], renders)['layout'];
+  const page = evalModule(emitRouteModule(graph), ['page'], renders, { layout })['page'] as PageRender;
+  return render(pageFn(page));
 }
 
-/** The first string piece a `page` yields, sync or async. */
-async function firstChunk(pieces: ReturnType<PageFn>): Promise<string> {
-  for await (const piece of pieces) if (typeof piece === 'string') return piece;
+/** The first chunk a page's stream delivers. */
+async function firstChunk(run: PageRun): Promise<string> {
+  for await (const piece of run) return piece;
   return '';
 }
 
@@ -201,26 +198,28 @@ describe('resolveDocument — the layout chain (§6.9, decision 87)', () => {
 describe('emitted module shape (§6.12, SDD-21 §3.5)', () => {
   const graph: DocumentGraph = resolveDocument(fixturePath('blog.fud'), fixtureIo).value;
 
-  it('gives the layout a `layout(data, io, route)` generator that owns the shell', () => {
+  it('gives the layout a `layout($w, data, io, route)` that owns the shell', () => {
     const code = emitLayoutModule(graph, graph.layouts[0]!);
-    expect(code).toContain('export async function* layout(data, io, route, $ioc, $props) {');
+    expect(code).toContain('export async function layout($w, data, io, route, $ioc, $props) {');
     expect(code).toContain('<!DOCTYPE html>');
     expect(code).toContain('route.head();');
-    expect(code).toContain('route.body($dom, ');
-    expect(code).toContain("route.section(\"scripts\", $dom, ");
-    // The route closes the body (SDD-70 §4.2): its blocks and the serialization, or its last part.
-    expect(code).toContain('yield* route.close($dom, $body);');
+    expect(code).toContain('await route.open($w, $body);');
+    expect(code).toContain('await route.body($w);');
+    expect(code).toContain('await route.section("scripts", $w);');
+    // The route closes the body (SDD-70 §4.2): its blocks, or its last part.
+    expect(code).toContain('await route.close($w);');
   });
 
   it('keeps the route module on the SAME public shape as a page (§6.12)', () => {
     const code = emitRouteModule(graph);
-    expect(code).toContain('export async function* page(data, io, $ioc, $props) {');
+    expect(code).toContain('export async function page($w, data, io, $ioc, $props) {');
     expect(code).toContain("import { layout } from './_layout.mjs';");
-    expect(code).toContain('yield* layout(data, io, {');
-    // Its slots: head as a string, body/section as tree builders.
+    expect(code).toContain('await layout($w, data, io, {');
+    // Its slots: head as a string, open/body/section/close writing into the writer.
     expect(code).toContain('head() {');
-    expect(code).toContain('body($dom, $parent) {');
-    expect(code).toContain('section(name, $dom, $parent) {');
+    expect(code).toContain('open($w, $body) {');
+    expect(code).toContain('body($w) {');
+    expect(code).toContain('section(name, $w) {');
     expect(code).toContain('if (name === "scripts") {');
     // The shell belongs to the layout: a route module never writes a doctype.
     expect(code).not.toContain('<!DOCTYPE html>');
@@ -279,7 +278,7 @@ describe('emitted module shape (§6.12, SDD-21 §3.5)', () => {
         '<!DOCTYPE html><html><head>@RenderHead()</head><body>@RenderBody()</body></html>',
     };
     const code = emitRouteModule(resolveDocument('/r.fud', memoryIo(files)).value);
-    expect(code).toContain('section(name, $dom, $parent) {');
+    expect(code).toContain('section(name, $w) {');
     expect(code).not.toContain('name === ""');
   });
 
@@ -368,11 +367,12 @@ describe('composed output equals the monolithic page (§6.10, §6.11)', () => {
     expect(footer).toBeLessThan(section);
   });
 
-  it('yields the whole <head> in the FIRST chunk, before the body (§6.12)', async () => {
+  it('delivers the whole <head> in the FIRST chunk, before the body (§6.12)', async () => {
     const graph = resolveDocument(fixturePath('blog.fud'), fixtureIo).value;
-    const layout = evalModule(emitLayoutModule(graph, graph.layouts[0]!), componentBindings(TAGS), 'layout');
-    const page = evalModule(emitRouteModule(graph), { ...componentBindings(TAGS), layout }, 'page') as PageFn;
-    const first = await firstChunk(page(DATA, minimalSsr()));
+    const renders = componentRenders(TAGS);
+    const layout = evalModule(emitLayoutModule(graph, graph.layouts[0]!), ['layout'], renders)['layout'];
+    const page = evalModule(emitRouteModule(graph), ['page'], renders, { layout })['page'] as PageRender;
+    const first = await firstChunk(pageFn(page)(DATA, pageIo()));
     expect(first).toContain('<head>');
     expect(first).toContain('</head>');
     expect(first).not.toContain('<h1>');

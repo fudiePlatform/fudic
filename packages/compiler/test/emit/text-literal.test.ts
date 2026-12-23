@@ -18,8 +18,7 @@ import {
   emitComponentClientModule,
   type ComponentGraph,
 } from '../../src/emit/index.js';
-import { SsrDom, renderToString } from '@fudic/ssr';
-import { evalLeafModule, memoryIo } from './_support.js';
+import { componentHtml, evalLeafModule, memoryIo } from './_support.js';
 
 const COMPONENT = `@code {
   const { value = '' } = props<{ value?: string }>();
@@ -51,15 +50,12 @@ const serverModule = emitComponentModule(graph, component);
 const clientChunk = emitComponentClientModule(graph, component);
 /** The HTML the SSR module paints for one instance — the emitted `render`, actually run. */
 function painted(value: string): string {
-  const dom = new SsrDom();
-  const host = dom.element('app-doc');
-  evalLeafModule(serverModule).render(dom, dom.attachShadow(host), { value });
-  return renderToString(host);
+  return componentHtml(evalLeafModule(serverModule).render, 'app-doc', { value });
 }
 
 describe('`@@` in content (§6.1)', () => {
-  it('the SSR module builds the text with the literal `@`', () => {
-    expect(serverModule).toContain('$dom.text("@server load")');
+  it('the SSR module writes the text with the literal `@`, in its static piece', () => {
+    expect(serverModule).toContain('<code>@server load</code>');
   });
 
   it('the client template carries the same text', () => {
@@ -72,9 +68,10 @@ describe('`@@` in content (§6.1)', () => {
 });
 
 describe('an entity in content (§6.2)', () => {
-  it('the node data is the CHARACTER, on both branches', () => {
-    expect(serverModule).toContain('$dom.text("<html>")');
-    // In the template it is HTML again, escaped as the server escapes it: the clone holds `<html>`.
+  it('the text is the CHARACTER, written as HTML once, the same on both branches', () => {
+    // The server's static piece and the client's template are the same HTML, escaped once.
+    expect(serverModule).toContain('&lt;html&gt;');
+    expect(serverModule).not.toContain('&amp;lt;');
     expect(clientChunk).toContain('&lt;html&gt;');
   });
 

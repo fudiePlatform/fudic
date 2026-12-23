@@ -128,6 +128,31 @@ describe('createWorker', () => {
     expect(seen.errorPages).toEqual([undefined, 'es', 'en']);
   });
 
+  it('ready also waits for the server code of each route, of the error page and of the functions; a failure of it is not the start’s', async () => {
+    const loaded: string[] = [];
+    const later = (name: string): Promise<unknown> =>
+      new Promise((resolve) => setTimeout(() => resolve(loaded.push(name)), 5));
+    const app: ServerApp = {
+      base: '/',
+      locales: [],
+      headers: HEADERS,
+      routes: () => [
+        { pattern: '/a', renders: true, hints: async () => [] },
+        { pattern: '/b', renders: true, hints: async () => [] },
+      ],
+      module: async (pattern) =>
+        pattern === '/a'
+          ? ({ ...painting('a'), ready: later('route') } as RenderModule)
+          : ({ ...painting('b'), ready: Promise.reject(new Error('a duplicate implementation')) } as RenderModule),
+      errorPage: async () => ({ module: { ...painting('error'), ready: later('error page') } as RenderModule, hints: [] }),
+      prerendered: async () => null,
+      ready: later('functions'),
+    };
+    const worker = createWorker([{ base: '/', config: {}, createApp: () => app }], {});
+    await worker.ready;
+    expect(loaded.sort()).toEqual(['error page', 'functions', 'route']);
+  });
+
   it('a page that kept its nonce token is read from ASSETS, under its base; none, or not ok, is null', async () => {
     const asked: string[] = [];
     const assets: AssetsLike = {

@@ -10,6 +10,6 @@ export type { BoundArgument, ResolvedCall, SnippetFrame } from './check.js';
 export { checkRenderCall, checkRenderCalls } from './check.js';
 export type { Origin } from './offsets.js';
 export { OffsetMap } from './offsets.js';
-export type { Expansion, DraggedLink } from './expand.js';
-export { expandDocument } from './expand.js';
+export type { Expansion, DraggedLink, SnippetRegion } from './expand.js';
+export { expandDocument, snippetRegions } from './expand.js';
 export { remapDiagnostics } from './report.js';

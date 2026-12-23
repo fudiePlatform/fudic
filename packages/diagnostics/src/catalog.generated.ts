@@ -485,7 +485,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1548: ['warning', "The Service Worker policy blocks its linker"],
   FUD1549: ['warning', "This referrer policy leaves `back` empty"],
   FUD1550: ['warning', "HSTS preload without what it requires"],
-  FUD1551: ['warning', "The Service Worker downloads this file twice"],
+  FUD1551: ['warning', "A file the Service Worker keeps is kept twice"],
   FUD1552: ['warning', "A long cache on a file without a hash"],
   FUD1553: ['hint', "A rule that matches no file"],
   FUD1554: ['warning', "A headers file that applies to nothing"],

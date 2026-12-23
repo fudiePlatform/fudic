@@ -24,3 +24,4 @@ export {
 } from './structure.js';
 export { alreadyLinked, componentLinkAnchor, componentLinkTag, type LinkAnchor } from './anchor.js';
 export { fudComments, type FudComment } from './comments.js';
+export { parseStructured } from './parsed.js';

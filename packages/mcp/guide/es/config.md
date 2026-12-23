@@ -120,8 +120,6 @@ X-Custom: anything
   X-Content-Type-Options: nosniff
   Cross-Origin-Resource-Policy: same-origin
 
-/assets/**
-/_fudic/**
 /fudic-main-*.js
 /fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable
@@ -136,7 +134,10 @@ X-Custom: anything
 - Un valor vacío no envía esa cabecera a los ficheros del bloque.
 - Una ruta sin nada sangrado debajo es `FUD1540`; una coma no separa rutas (`FUD1557`).
 - La plantilla da un año a todo lo que el build nombra con hash: `/assets/**`, el runtime
-  (`/_fudic/**`) y los scripts de cada página (`/fudic-main-*.js`, `/fudic-boot-*.js`).
+  (`/_fudic/**`) y los scripts de cada página (`/fudic-main-*.js`, `/fudic-boot-*.js`). En una app
+  con Service Worker, lo que guarda el worker —el runtime, y `/assets/**`, que `sw.json` cachea
+  `cache-first`— se queda en `no-cache`: el worker es su única caché. Una caché larga ahí es
+  `FUD1551`.
 
 La plantilla de `page.headers` es la CSP estricta que pide Lighthouse, y la que HTTP Observatory puntúa más alto:
 
@@ -198,7 +199,7 @@ Estas las envía fudic, y escribirlas es `FUD1542`: `Content-Type`, `Content-Len
 | `FUD1548` | La política del worker bloquea su linker: añade `'unsafe-eval'` al `script-src` de `sw.headers`. |
 | `FUD1549` | Esa referrer policy deja `back` vacío: usa `strict-origin-when-cross-origin`. |
 | `FUD1550` | El `preload` de HSTS necesita un `max-age` de un año o más e `includeSubDomains`. |
-| `FUD1551` | `no-cache` en un fichero con hash que cachea el Service Worker: dale a esa ruta una caché larga. |
+| `FUD1551` | Una caché larga en un fichero que guarda el Service Worker: queda guardado dos veces. Déjalo en `no-cache`. |
 | `FUD1552` | Una caché larga en un fichero sin hash: el navegador se queda con el viejo. Dale `no-cache`. |
 | `FUD1553` | Una regla que no casa con ningún fichero del build: corrige su ruta o quítala. |
 | `FUD1554` | Un fichero de cabeceras que no se aplica a nada: una librería no se sirve, y `sw.headers` necesita `sw.json`. Bórralo. |

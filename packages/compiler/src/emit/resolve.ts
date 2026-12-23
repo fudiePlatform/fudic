@@ -8,10 +8,9 @@
  * only reads the links off the AST and walks them.
  */
 
-import { parseDocument, type ElementNode } from '../html/index.js';
-import { atConstructs as constructs } from '../constructs.js';
+import { type ElementNode } from '../html/index.js';
 import {
-  structureDocument,
+  parseStructured,
   type StructuredDocument,
   type ComponentDocument,
   type LayoutDocument,
@@ -178,12 +177,7 @@ export function linkHref(link: ElementNode): string | undefined {
  * build: the language server parses on its own, the build only ever came through here.
  */
 function parse(source: string): ParseResult<StructuredDocument> {
-  const parsed = parseDocument(source, { atConstructs: constructs });
-  const structured = structureDocument(source, parsed.value);
-  const diagnostics = [...parsed.diagnostics, ...structured.diagnostics];
-  return diagnostics.length === 0
-    ? ok(structured.value)
-    : withDiagnostics(structured.value, diagnostics);
+  return parseStructured(source);
 }
 
 /** One `.fud`, read, parsed and EXPANDED: what every reader of the graph works on. */
@@ -215,6 +209,71 @@ interface LoadedFud {
  * coordinate system.
  */
 function load(path: string, given: ResolveIo): LoadedFud {
+  let byPath = loads.get(given);
+  if (byPath === undefined) {
+    byPath = new Map();
+    loads.set(given, byPath);
+  }
+  const kept = byPath.get(path);
+  if (kept !== undefined && kept.asked.every((question) => sameAnswer(question, given))) return kept.loaded;
+  const asked: Question[] = [];
+  const loaded = loadFresh(path, asking(given, asked));
+  byPath.set(path, { loaded, asked });
+  return loaded;
+}
+
+/**
+ * Every `load` of an io, by path, with the questions it asked that io.
+ *
+ * A route's graph loads its layout and every component it reaches, and a project of many routes
+ * asks for the same layout and the same components once per route: parsing, expanding and
+ * scoping each of them again every time was most of what a dev server spent rendering a page
+ * (finding 172). A file is loaded once per io, and loaded again only when one of the answers it
+ * was built from is no longer the same — the text of the file or of a snippet it expands, or
+ * where an `href` it follows leads — so a host whose files change between two calls (dev, the
+ * editor) gets the new text, and a host whose files do not (a build) never parses one twice.
+ */
+const loads = new WeakMap<ResolveIo, Map<string, { readonly loaded: LoadedFud; readonly asked: readonly Question[] }>>();
+
+/** One question a `load` asked its io, and the answer it got: a text, a path, or a throw. */
+type Question =
+  | { readonly kind: 'read'; readonly path: string; readonly answer: Answer }
+  | { readonly kind: 'resolve'; readonly from: string; readonly href: string; readonly answer: Answer };
+
+type Answer = { readonly value: string } | { readonly threw: true };
+
+const answerOf = (ask: () => string): Answer => {
+  try {
+    return { value: ask() };
+  } catch {
+    return { threw: true };
+  }
+};
+
+/** Whether the io still answers `question` the way it did. */
+function sameAnswer(question: Question, io: ResolveIo): boolean {
+  const now = question.kind === 'read' ? answerOf(() => io.read(question.path)) : answerOf(() => io.resolve(question.from, question.href));
+  return 'value' in now ? 'value' in question.answer && question.answer.value === now.value : !('value' in question.answer);
+}
+
+/** `io`, writing down every `read` and `resolve` it answers — a throw included — in `asked`. */
+function asking(io: ResolveIo, asked: Question[]): ResolveIo {
+  const answered = (question: Question): string => {
+    asked.push(question);
+    if ('value' in question.answer) return question.answer.value;
+    // The question is asked again so the caller gets the host's own error, not one made up here.
+    return question.kind === 'read' ? io.read(question.path) : io.resolve(question.from, question.href);
+  };
+  return {
+    read: (path) => answered({ kind: 'read', path, answer: answerOf(() => io.read(path)) }),
+    resolve: (from, href) => answered({ kind: 'resolve', from, href, answer: answerOf(() => io.resolve(from, href)) }),
+    // A load reads and resolves; it never asks what a contract says.
+    ...(io.origin === undefined ? {} : { origin: (path: string) => io.origin!(path) }),
+  };
+}
+
+/** `load` without its memory: read, parse and expand `path`. */
+function loadFresh(path: string, given: ResolveIo): LoadedFud {
   // Every file the emit compiles — this one and the snippets it expands — is read through the
   // portable lowering (SDD-61 §4.4), which hands back its own text when there is nothing to do.
   const io = lowering(given);

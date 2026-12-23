@@ -363,15 +363,9 @@ export interface RouteBlocks {
   readonly cells: string;
   /** The expression `fud-data` carries, or `null` when the client half never reads it. */
   readonly data: string | null;
-  /** Whether that expression is written by its shape, through `io.packData` (BUG-60 §3.2). */
+  /** Whether that expression is written by its shape, through `packData` (BUG-60 §3.2). */
   readonly packs: boolean;
 }
-
-/**
- * What a page module takes from `io` besides what it always takes: `packData` only when its
- * `fud-data` is written by a shape, so a page with none takes nothing it does not call.
- */
-export const packIo = (route: RouteBlocks | undefined): string => (route?.packs === true ? ', packData' : '');
 
 /**
  * The route's own three, written INSIDE the same guard as the rest (§4.7).
@@ -382,10 +376,10 @@ export const packIo = (route: RouteBlocks | undefined): string => (route?.packs 
  * attribute, `fud-state` is positional by id, a cell address is `[id, slot]`, and the order
  * `allInstances` returns only decides the order the warm observer looks at things in.
  */
-function writeRouteBlocks(w: CodeWriter, route: RouteBlocks, dom: string, parent: string): void {
-  w.line(`jsonBlock(${dom}, ${parent}, ${JSON.stringify(ROUTE_BLOCK)}, ${JSON.stringify(route.name)});`);
+function writeRouteBlocks(w: CodeWriter, route: RouteBlocks): void {
+  w.line(`$w.raw(jsonScript(${JSON.stringify(ROUTE_BLOCK)}, ${JSON.stringify(route.name)}));`);
   if (route.data !== null) {
-    w.line(`jsonBlock(${dom}, ${parent}, ${JSON.stringify(DATA_BLOCK)}, ${route.data});`);
+    w.line(`$w.raw(jsonScript(${JSON.stringify(DATA_BLOCK)}, ${route.data}));`);
   }
 }
 
@@ -468,26 +462,24 @@ function dataExpression(
 }
 
 /**
- * The `<body>`'s own identity, taken before the payload is read (SDD-39 §4.2).
- *
- * It is the route's `data-fud-id` and the index of its slice, and it is claimed here because
- * this is the one point where `$parent` IS the `<body>` — only the outermost layout knows
- * where the body ends (SDD-21 §4.5). `stateOf` and not `state`: a route holds the node
- * itself, not a shadow that leads to it.
+ * The `<body>`'s own identity (SDD-39 §4.2): the route's `data-fud-id` and the index of its
+ * slice, claimed when the body OPENS, before its start tag is written — so it is always the
+ * first id of the page, 0 (SDD-95 §4.5). The runtime reads the id off the attribute, the state
+ * is positional by id and a cell is `[id, slot]`, so where it falls in the count changes nothing.
  */
-export function writeRouteClaim(w: CodeWriter, route: RouteBlocks, dom: string, parent: string): void {
-  w.line(`${dom}.claim(${parent});`);
-  w.line(`${dom}.stateOf(${parent}, [], [${route.cells}]);`);
+export function writeRouteClaim(w: CodeWriter, route: RouteBlocks, body: string): void {
+  w.line('const $route = $w.claim();');
+  w.line(`${body}.set('data-fud-id', String($route));`);
+  w.line(`$w.state($route, [], [${route.cells}]);`);
 }
 
 /**
  * The three `<script type="application/json">` blocks, hung off the body right before it is
  * serialized (SDD-15 §3.3–§3.5).
  *
- * They go at the END OF THE BODY and as real nodes, not as text yielded beside it. `page`
- * cedes the `<head>` first and builds the body afterwards, so `fud-state` could not live in
- * the head — it does not exist yet. And going through the tree means one serialization and
- * one escaping discipline (`jsonBlock`, `@fudic/ssr`).
+ * They go at the END OF THE BODY. `page` sends the `<head>` first and writes the body
+ * afterwards, so `fud-state` could not live in the head — it does not exist yet. And they are
+ * written by the one function that escapes them (`jsonScript`, `@fudic/ssr`).
  *
  * `fud-tree` and `fud-bus` are static and could have gone in the head. They travel with the
  * other one because the three are the SAME fact for the runtime, and splitting them by an
@@ -505,50 +497,49 @@ export function writeRouteClaim(w: CodeWriter, route: RouteBlocks, dom: string, 
  * well — no constant, no call — because a flat page has no `fud-tree` and a page with no bus
  * has no `fud-bus`, whatever it renders.
  */
-export function writeHydrationBlocks(
-  w: CodeWriter,
-  maps: PageMaps,
-  dom: string,
-  parent: string,
-  ioc?: string,
-  route?: RouteBlocks,
-): void {
-  // The route claims the `<body>` BEFORE the payload is read, or its own slice would not be
-  // in the state it is about to serialise (SDD-39 §4.2).
-  if (route !== undefined) writeRouteClaim(w, route, dom, parent);
-  w.line(`const $state = ${dom}.hydrationState();`);
+export function writeHydrationBlocks(w: CodeWriter, maps: PageMaps, ioc?: string, route?: RouteBlocks): void {
+  w.line('const $state = $w.hydrationState();');
   w.line('if ($state.offsets.length > 1) {');
   w.indent();
-  w.line(`jsonBlock(${dom}, ${parent}, 'fud-state', [$state.offsets, $state.data]);`);
-  if (maps.hasTree) w.line(`jsonBlock(${dom}, ${parent}, 'fud-tree', FUD_TREE);`);
-  if (maps.hasBus) w.line(`jsonBlock(${dom}, ${parent}, 'fud-bus', FUD_BUS);`);
-  if (maps.hasEager) w.line(`jsonBlock(${dom}, ${parent}, 'fud-eager', FUD_EAGER);`);
-  if (maps.hasAround) w.line(`jsonBlock(${dom}, ${parent}, 'fud-around', FUD_AROUND);`);
-  if (route !== undefined) writeRouteBlocks(w, route, dom, parent);
-  if (ioc !== undefined) writeIocBlocks(w, dom, parent, ioc);
+  w.line(`$w.raw(jsonScript('fud-state', [$state.offsets, $state.data]));`);
+  if (maps.hasTree) w.line(`$w.raw(jsonScript('fud-tree', FUD_TREE));`);
+  if (maps.hasBus) w.line(`$w.raw(jsonScript('fud-bus', FUD_BUS));`);
+  if (maps.hasEager) w.line(`$w.raw(jsonScript('fud-eager', FUD_EAGER));`);
+  if (maps.hasAround) w.line(`$w.raw(jsonScript('fud-around', FUD_AROUND));`);
+  if (route !== undefined) writeRouteBlocks(w, route);
+  if (ioc !== undefined) writeIocBlocks(w, ioc);
   w.dedent();
   w.line('}');
 }
 
 /**
- * The opening of a page that goes out in parts (SDD-70 §3.5): the route claims the `<body>`
- * first, as it does before its blocks, and `parts` starts. What `fud-tree`, `fud-bus`,
- * `fud-eager`, `fud-route` and `fud-data` carried at the end of the body travels once, in the
- * block of part 0; the state, the fields and the container travel part by part.
+ * The `<body>` opens: a reactive route claims it, its start tag is written, and a page that goes
+ * out in parts starts them, with part 0's block right behind the tag.
+ */
+export function writeBodyOpen(
+  w: CodeWriter,
+  maps: PageMaps,
+  body: string,
+  parts?: string,
+  ioc?: string,
+  route?: RouteBlocks,
+): void {
+  if (route !== undefined) writeRouteClaim(w, route, body);
+  w.line(`$w.start(${body});`);
+  if (parts === undefined) return;
+  writePartsOpen(w, maps, parts, ioc, route);
+  w.line(`${parts}.begin();`);
+}
+
+/**
+ * The parts of a page (SDD-70 §3.5). What `fud-tree`, `fud-bus`, `fud-eager`, `fud-route` and
+ * `fud-data` carried at the end of the body travels once, in the block of part 0; the state, the
+ * fields and the container travel part by part.
  *
  * The static maps go whenever the page has them, not only when an instance was claimed: part 0
  * is written before the page knows what its later parts will claim.
  */
-export function writePartsOpen(
-  w: CodeWriter,
-  maps: PageMaps,
-  parts: string,
-  dom: string,
-  parent: string,
-  ioc?: string,
-  route?: RouteBlocks,
-): void {
-  if (route !== undefined) writeRouteClaim(w, route, dom, parent);
+function writePartsOpen(w: CodeWriter, maps: PageMaps, parts: string, ioc?: string, route?: RouteBlocks): void {
   // The `later` fields travel when `fud-data` would: only a route whose client half reads it.
   const data = route?.data ?? null;
   const first = [
@@ -561,7 +552,7 @@ export function writePartsOpen(
     ...(data === null || data === EMPTY_DATA ? [] : [`data: ${data}`]),
   ];
   w.line(
-    `${parts} = io.parts(${dom}, ${parent}, { first: { ${first.join(', ')} }, fields: ${String(data !== null)}${ioc === undefined ? '' : `, ioc: ${ioc}`} });`,
+    `${parts} = new PageParts($w, { first: { ${first.join(', ')} }, fields: ${String(data !== null)}${ioc === undefined ? '' : `, ioc: ${ioc}`} });`,
   );
 }
 
@@ -577,9 +568,9 @@ export function writePartsOpen(
  * `fud-di` is what this request PUBLISHED. Only that crosses: a value seeded on the server
  * and not published stays there, which is what makes a server handler safe to inject from.
  */
-function writeIocBlocks(w: CodeWriter, dom: string, parent: string, ioc: string): void {
+function writeIocBlocks(w: CodeWriter, ioc: string): void {
   w.line(`const $iocMap = ${ioc}.map();`);
-  w.line(`if ($iocMap[0].length > 1) jsonBlock(${dom}, ${parent}, 'fud-ioc', $iocMap);`);
+  w.line(`if ($iocMap[0].length > 1) $w.raw(jsonScript('fud-ioc', $iocMap));`);
   w.line(`const $seed = publishedSeed(${ioc});`);
-  w.line(`if ($seed !== null) jsonBlock(${dom}, ${parent}, 'fud-di', $seed);`);
+  w.line(`if ($seed !== null) $w.raw(jsonScript('fud-di', $seed));`);
 }

@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { fudic } from '../src/index.js';
 import { runtimeAlias, writeTypecheckConfig } from './helpers/alias.js';
 import { manifestFile } from './helpers/manifest.js';
-import type { ManifestFile } from '@fudic/transport';
+import { routeHints, type ManifestFile } from '@fudic/transport';
 
 /** A component that hydrates: what makes the page load `main`. */
 const COUNTER = `@code {
@@ -86,8 +86,11 @@ async function built(config: Record<string, unknown>, errorPage = false): Promis
   return manifestFile(result.output);
 }
 
-const hintsOf = (manifest: ManifestFile, pattern: string): readonly string[] | undefined =>
-  manifest.routes.find((r) => r.pattern === pattern)!.hints;
+/** A route's `Link` values, or `undefined` when it names no list (none, or turned off). */
+const hintsOf = (manifest: ManifestFile, pattern: string): readonly string[] | undefined => {
+  const route = manifest.routes.find((r) => r.pattern === pattern)!;
+  return route.hints === undefined ? undefined : routeHints(manifest, route);
+};
 
 describe('the early hints in the route manifest (criterion 30)', () => {
   let manifest: ManifestFile;

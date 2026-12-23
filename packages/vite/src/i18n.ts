@@ -209,8 +209,10 @@ export function chunkDir(locale: string | undefined, locales: readonly string[] 
 }
 
 /**
- * The catalogs, read. `fresh` re-reads on every compile — dev, where a save must be seen
- * without a restart (§4.10) — and a build reads each one once.
+ * The catalogs, each read once and kept until `forget`: what dev calls when a file of
+ * `src/locales` moves, so a save is seen without a restart (§4.10). Dev used to read every
+ * catalog again on every compile, several times a page — hundreds of files in a site of many
+ * (finding 172).
  */
 export class Catalogs {
   readonly #read = new Map<string, Catalog>();
@@ -218,7 +220,6 @@ export class Catalogs {
   constructor(
     private readonly root: string,
     readonly locales: readonly string[],
-    private readonly fresh: boolean,
     /** The bases of the apps on the app's origin, longest first: where a link takes its language. */
     private readonly bases: readonly string[] = ['/'],
     /** The origin the app is published at: an absolute URL of it takes its language too. */
@@ -231,7 +232,7 @@ export class Catalogs {
 
   /** The catalog of `locale`; empty when it is not there or cannot be read. */
   of(locale: string): Catalog {
-    const known = this.fresh ? undefined : this.#read.get(locale);
+    const known = this.#read.get(locale);
     if (known !== undefined) return known;
     // Every file of the locale's folder, joined. One that cannot be read is empty: its
     // messages go out in the original text, and the others still translate.
@@ -242,6 +243,11 @@ export class Catalogs {
     const catalog = joinCatalogs(files.map((f) => parseCatalog(readFileSync(join(dir, f), 'utf8'), f).value));
     this.#read.set(locale, catalog);
     return catalog;
+  }
+
+  /** Forget every catalog read: the next compile reads them again. */
+  forget(): void {
+    this.#read.clear();
   }
 
   /** How a module is compiled for `locale`: its catalog's translations, or the original text. */
@@ -267,10 +273,12 @@ export class Catalogs {
 }
 
 /**
- * The io a locale's graph reads through: every `.fud` rewritten for it. In a build, one per
- * locale with a memory of its own — the base memory is keyed by path, and `es` and `en` compile
- * the same path into two modules. In dev, a fresh one per call, since files and catalogs change
- * between two requests.
+ * The io a locale's graph reads through: every `.fud` rewritten for it. One per locale and base:
+ * in a build with a memory of its own — the base memory is keyed by path, and `es` and `en`
+ * compile the same path into two modules. In dev (`fresh`) without one, since files change
+ * between two requests: it translates a file again when its text changed, and the compiler keeps
+ * what it parsed of each through it, so a page does not parse again the layout and the
+ * components the last one parsed (finding 172). `forget` when a catalog changes.
  */
 export class LocaleIos {
   readonly #ios = new Map<string, ResolveIo>();
@@ -279,17 +287,22 @@ export class LocaleIos {
   constructor(private readonly catalogs: Catalogs, private readonly fresh: boolean) {}
 
   for(base: ResolveIo, locale: string): ResolveIo {
-    if (this.fresh) return localizedIo(base, this.catalogs.compileFor(locale));
     if (this.#base !== base) {
       this.#ios.clear();
       this.#base = base;
     }
     let io = this.#ios.get(locale);
     if (io === undefined) {
-      io = buildIo(localizedIo(base, this.catalogs.compileFor(locale)));
+      const localized = localizedIo(base, this.catalogs.compileFor(locale), { changing: this.fresh });
+      io = this.fresh ? localized : buildIo(localized);
       this.#ios.set(locale, io);
     }
     return io;
+  }
+
+  /** Forget every locale's io: the next compile translates with the catalogs as they are now. */
+  forget(): void {
+    this.#ios.clear();
   }
 }
 

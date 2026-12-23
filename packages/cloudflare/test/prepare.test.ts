@@ -41,6 +41,7 @@ function app(root: string, name: string, base: string, files: Readonly<Record<st
     server: join(dir, '.fudic', 'edge', 'server.mjs'),
     runtimePrefix: '/_fudic/',
     pages: [],
+    links: [[]],
     pageHeaders: { 'X-Content-Type-Options': 'nosniff' },
     assetsHeaders: [{ pattern: '/**', headers: { 'X-Content-Type-Options': 'nosniff' } }],
     ownFiles: { manifest: '/fudic-routes.json' },
@@ -89,9 +90,10 @@ describe('prepareUnit', () => {
       { 'index.html': '<p>home</p>', 'about/index.html': '<p>about</p>', 'cuenta/index.html': '<p>nonce</p>', '_fudic/0.0.1-a/r.js': 'r', 'logo.svg': '<svg/>' },
       {
         pages: [
-          { path: '/', static: true, link: [] },
-          { path: '/about', static: true, link: [] },
-          { path: '/cuenta', static: false, link: [] },
+          // Each names the app's one list of Link values: the empty one.
+          { path: '/', static: true, link: 0 },
+          { path: '/about', static: true, link: 0 },
+          { path: '/cuenta', static: false, link: 0 },
         ],
       },
     );

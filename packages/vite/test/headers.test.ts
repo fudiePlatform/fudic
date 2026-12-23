@@ -3,11 +3,11 @@
  * them, and the checks that need the output (criteria 13, 14, 18 and 19, the build's part).
  */
 
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { HEADERS_TEMPLATES, readHeaders, type ConfigIo, type CspNeed, type HeadersRead } from '@fudic/config';
+import { ASSETS_HEADERS_WITH_SW, HEADERS_TEMPLATES, readHeaders, type ConfigIo, type CspNeed, type HeadersRead } from '@fudic/config';
 import { LINKER_NEEDS } from '@fudic/transport';
 import {
   builtFilesOf,
@@ -48,7 +48,9 @@ describe('what the manifest carries', () => {
     expect(headers.page['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
     expect(headers.page['Content-Security-Policy']).toContain("script-src 'self' 'nonce-{nonce}'");
     expect(headers.sw).toEqual({ 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-eval'" });
-    expect(headers.assets.map((rule) => rule.pattern)).toEqual(['/fudic-main-*.js', '/fudic-boot-*.js', '/assets/**', '/_fudic/**', '/**']);
+    // An app with a worker and no assets.headers reads as the template with one: what the worker
+    // keeps (/assets/**, /_fudic/**) stays no-cache.
+    expect(headers.assets.map((rule) => rule.pattern)).toEqual(['/fudic-main-*.js', '/fudic-boot-*.js', '/**']);
   });
 
   it('dev, without the page CSP nor HSTS; the rest as it is (criterion 28)', () => {
@@ -130,6 +132,15 @@ describe('what the output needs (§3.4)', () => {
     const root = mkdtempSync(join(tmpdir(), 'fudic-needs-'));
     writeCspNeeds(root, { page: [polyfill] });
     expect(JSON.parse(readFileSync(join(root, CSP_NEEDS_FILE), 'utf8'))).toEqual({ 'page.headers': [polyfill] });
+    // The same needs again write nothing: dev renders every page through here, and each write
+    // woke the watchers of the project (finding 172). New ones are written.
+    const written = statSync(join(root, CSP_NEEDS_FILE)).mtimeMs;
+    utimesSync(join(root, CSP_NEEDS_FILE), new Date(0), new Date(0));
+    writeCspNeeds(root, { page: [polyfill] });
+    expect(statSync(join(root, CSP_NEEDS_FILE)).mtimeMs).toBe(0);
+    writeCspNeeds(root, { page: [polyfill, policy] });
+    expect(statSync(join(root, CSP_NEEDS_FILE)).mtimeMs).toBeGreaterThanOrEqual(written);
+    rmSync(root, { recursive: true, force: true });
   });
 });
 
@@ -161,21 +172,34 @@ describe('assets.headers against the build (§3.4)', () => {
     expect(codes(checkAssets(rules('/nada-*.js\n  X-A: 1\n/fudic-main-*.js\n  X-A: 1\n'), runtime, null))).toEqual(['FUD1553']);
   });
 
-  it('the template says nothing', () => {
-    // Not even `no-cache` on an unhashed file the worker precaches: that one has to be revalidated.
-    expect(checkAssets(rules(HEADERS_TEMPLATES.assets), files, { shell: ['/fudic-boot.js'], cacheFirst: ['/assets/**'] })).toEqual([]);
+  it('each template says nothing for its app: without a worker, and with one', () => {
+    expect(checkAssets(rules(HEADERS_TEMPLATES.assets), files, null)).toEqual([]);
+    const worker = { shell: ['/fudic-boot.js'], cacheFirst: ['/assets/**'], runtime: '/_fudic/' };
+    expect(checkAssets(rules(ASSETS_HEADERS_WITH_SW), files, worker)).toEqual([]);
+    // The template without one, in an app with one: /assets/** and /_fudic/** would be kept twice.
+    expect(codes(checkAssets(rules(HEADERS_TEMPLATES.assets), files, worker))).toEqual(['FUD1551', 'FUD1551']);
   });
 
-  it('criterion 18: no-cache on what the worker precaches is FUD1551, on the rule', () => {
-    const text = '/**\n  Cache-Control: max-age=60\n/assets/**\n  Cache-Control: no-cache\n';
+  it('a long cache on what the worker keeps is FUD1551, on the rule; no-cache there is right', () => {
+    const text = '/**\n  Cache-Control: no-cache\n/assets/**\n  Cache-Control: public, max-age=31536000, immutable\n';
     const found = checkAssets(rules(text), files, { shell: [], cacheFirst: ['/assets/**'] });
     expect(codes(found)).toEqual(['FUD1551']);
+    expect(found[0]!.message).toContain('immutable on /assets/** keeps /assets/main-1a2B3c4D.js twice');
     expect(text.slice(found[0]!.span!.start, found[0]!.span!.end)).toBe('/assets/**');
-    // And `no-store` on a hashed shell entry; on an unhashed one it is right, and so is no worker.
-    const shell = (path: string) => checkAssets(rules('/**\n  Cache-Control: no-store\n'), files, { shell: [path], cacheFirst: [] });
-    expect(codes(shell('/assets/main-1a2B3c4D.js'))).toEqual(['FUD1551']);
-    expect(shell('/index.html')).toEqual([]);
+    // A day of max-age on a hashed shell entry too; no worker, nothing.
+    const shell = checkAssets(rules('/**\n  Cache-Control: max-age=86400\n/fudic-boot.js\n  Cache-Control: no-cache\n'), files, { shell: ['/assets/main-1a2B3c4D.js'], cacheFirst: [] });
+    expect(codes(shell)).toEqual(['FUD1551', 'FUD1552']);
     expect(checkAssets(rules(text), files, null)).toEqual([]);
+    expect(checkAssets(rules('/**\n  Cache-Control: no-cache\n'), files, { shell: [], cacheFirst: ['/assets/**'] })).toEqual([]);
+  });
+
+  it('the runtime the worker keeps, with a long cache, is FUD1551 though the build does not emit it', () => {
+    const text = '/**\n  Cache-Control: no-cache\n/_fudic/**\n  Cache-Control: public, max-age=31536000, immutable\n';
+    const found = checkAssets(rules(text), files, { shell: [], cacheFirst: [], runtime: '/_fudic/' });
+    expect(codes(found)).toEqual(['FUD1551']);
+    expect(found[0]!.message).toContain('/_fudic/');
+    // Without a published runtime the worker keeps none of it.
+    expect(checkAssets(rules(text), files, { shell: [], cacheFirst: [] })).toEqual([]);
   });
 
   it('criterion 19: immutable on /** is FUD1552, naming a file without a hash; /nada/** is FUD1553', () => {

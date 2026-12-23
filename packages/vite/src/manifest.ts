@@ -137,6 +137,20 @@ export function buildManifest(
 ): ManifestResult {
   const diagnostics: FileDiagnostic[] = [];
   const records: RouteRecord[] = [];
+  // Each list of hints once, named by index from its routes: most routes of an app announce
+  // the same runtime, and the file goes to every browser with a worker.
+  const hintLists: (readonly string[])[] = [];
+  const hintIndex = new Map<string, number>();
+  const hintList = (hints: readonly string[]): number => {
+    const key = JSON.stringify(hints);
+    let index = hintIndex.get(key);
+    if (index === undefined) {
+      index = hintLists.length;
+      hintLists.push(hints);
+      hintIndex.set(key, index);
+    }
+    return index;
+  };
 
   for (const rb of routes) {
     const { decision } = rb;
@@ -157,7 +171,7 @@ export function buildManifest(
     const hints = inputs.hintsOf?.(rb) ?? [];
     const stream = {
       ...(rb.analysis.buffer === undefined ? {} : { buffer: rb.analysis.buffer }),
-      ...(hints.length === 0 ? {} : { hints }),
+      ...(hints.length === 0 ? {} : { hints: hintList(hints) }),
     };
     if (deps === null) {
       // No `deps` key at all: its ABSENCE is what tells the router this route is the
@@ -216,6 +230,7 @@ export function buildManifest(
       base: inputs.base,
       headers: inputs.headers,
       routes: records,
+      ...(hintLists.length === 0 ? {} : { hints: hintLists }),
       // Absent when nothing hydrates, or when every chunk is self-contained: an empty
       // object in the file would say "asked and answered nothing", which is not the case.
       ...(tags.length === 0 ? {} : { hydrate: folded }),

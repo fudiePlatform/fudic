@@ -67,6 +67,34 @@ export interface DraggedLink {
   readonly from: string;
 }
 
+/**
+ * Where one `@render` landed in the synthetic source: what the server emit turns back into a
+ * call (SDD-95 §4.7).
+ *
+ * `span` is the markup the call wrote, and `args` every place inside it where an argument of
+ * THIS call was written, with the parameter it fills. Nothing else of the body depends on the
+ * call, so the body with each of those places blanked out is the same text for every call.
+ */
+export interface SnippetRegion {
+  readonly span: Span;
+  readonly args: readonly { readonly at: Span; readonly param: number }[];
+}
+
+/** A region while its body is being written. */
+interface RegionDraft {
+  readonly start: number;
+  end: number;
+  readonly args: { readonly at: Span; readonly param: number }[];
+}
+
+/** The regions of each expanded document, longest first among those that start together. */
+const REGIONS = new WeakMap<StructuredDocument, readonly SnippetRegion[]>();
+
+/** Where each `@render` of an expanded document landed; none for a document with no call. */
+export function snippetRegions(document: StructuredDocument): readonly SnippetRegion[] {
+  return REGIONS.get(document) ?? [];
+}
+
 /** One place a body reads a parameter, and which parameter it is. */
 interface ParamRef {
   readonly at: Span;
@@ -101,6 +129,8 @@ interface Frame {
   readonly outer: Frame | null;
   readonly scope: SnippetScope;
   readonly stack: readonly SnippetFrame[];
+  /** The region this body is being written into; absent for the file being compiled. */
+  readonly region?: RegionDraft;
 }
 
 /** A plain property chain: what can stay an implicit expression after a substitution. */
@@ -289,6 +319,7 @@ class Expander {
   readonly #diagnostics: Diagnostic[] = [];
   readonly #dragged: DraggedLink[] = [];
   readonly #seenLinks = new Set<string>();
+  readonly #regions: RegionDraft[] = [];
   readonly #entry: string;
   readonly #inject: Injection | undefined;
   #injected = false;
@@ -312,6 +343,13 @@ class Expander {
 
   build(): OffsetMap {
     return this.#out.build();
+  }
+
+  /** Every region written, longest first among those that start at the same offset. */
+  get regions(): readonly SnippetRegion[] {
+    return this.#regions
+      .map((r) => ({ span: span(r.start, r.end), args: r.args }))
+      .sort((a, b) => a.span.start - b.span.start || b.span.end - a.span.end);
   }
 
   /** The whole file: its text, minus the spans removed, with its calls expanded. */
@@ -374,7 +412,7 @@ class Expander {
     const anchor = { file: frame.file, at: ref.at };
     const atom = ref.atom;
     if (atom === undefined) {
-      this.#argument(frame, arg, anchor, !bare);
+      this.#argument(frame, ref.index, arg, anchor, !bare);
       return;
     }
     // The atom is `@` plus a chain that starts with the parameter. What follows it inside the
@@ -384,14 +422,14 @@ class Expander {
       // Nothing after it and a plain chain in: the implicit form survives, and the output is
       // what the author would have written by hand.
       this.#out.synthetic('@', anchor);
-      this.#argument(frame, arg, anchor, false);
+      this.#argument(frame, ref.index, arg, anchor, false);
       return;
     }
     // The `@( … )` already groups what it holds, so the argument only needs parentheses of
     // its own when something follows it: `@(a + b)` is right, `@((a + b).length)` is too, and
     // `@(a + b.length)` would be neither.
     this.#out.synthetic('@(', anchor);
-    this.#argument(frame, arg, anchor, tail.end > tail.start);
+    this.#argument(frame, ref.index, arg, anchor, tail.end > tail.start);
     this.#out.copy(frame.file, frame.source, tail);
     this.#out.synthetic(')', anchor);
   }
@@ -399,15 +437,24 @@ class Expander {
   /** The text that fills a parameter: an argument, a default, or `undefined`. */
   #argument(
     frame: Frame,
+    param: number,
     arg: BoundArgument,
     anchor: { readonly file: string; readonly at: Span },
     parens: boolean,
   ): void {
-    if (arg.empty) {
-      this.#out.synthetic('undefined', anchor);
-      return;
-    }
-    if (parens) this.#out.synthetic('(', anchor);
+    const empty = arg.empty;
+    if (parens && !empty) this.#out.synthetic('(', anchor);
+    // What a region records is the argument without the parentheses around it: the place a
+    // function of the body reads its parameter.
+    const start = this.#out.text.length;
+    if (empty) this.#out.synthetic('undefined', anchor);
+    else this.#write(frame, arg, parens);
+    frame.region?.args.push({ at: span(start, this.#out.text.length), param });
+    if (parens && !empty) this.#out.synthetic(')', anchor);
+  }
+
+  /** The argument itself, between the parentheses `#argument` may put around it. */
+  #write(frame: Frame, arg: BoundArgument, parens: boolean): void {
     if (arg.fromDefault) {
       // A default is written in the snippet's own file and mentions nothing of the caller.
       this.#out.copy(arg.file, frame.source, arg.value);
@@ -416,7 +463,6 @@ class Expander {
       // reference only exists in a body frame, and a body frame always has a caller.
       this.region(frame.outer!, arg.value, !parens);
     }
-    if (parens) this.#out.synthetic(')', anchor);
   }
 
   /** A `@render`: the snippet's body in its place, or the call left inert. */
@@ -439,6 +485,8 @@ class Expander {
 
   #expand(frame: Frame, snippet: ResolvedSnippet, args: readonly BoundArgument[]): void {
     this.#drag(snippet);
+    const region: RegionDraft = { start: this.#out.text.length, end: 0, args: [] };
+    this.#regions.push(region);
     const inner: Frame = {
       file: snippet.file,
       source: snippet.source,
@@ -447,8 +495,10 @@ class Expander {
       outer: frame,
       scope: snippet.scope(),
       stack: [...frame.stack, { file: snippet.file, name: snippet.decl.name }],
+      region,
     };
     this.region(inner, trimmed(snippet.source, snippet.decl.contentSpan));
+    region.end = this.#out.text.length;
   }
 
   /**
@@ -561,6 +611,7 @@ export function expandDocument(
 
   const expandedSource = expander.text;
   const structured = { value: expanded };
+  REGIONS.set(expanded, expander.regions);
   return {
     source: expandedSource,
     document: structured.value,

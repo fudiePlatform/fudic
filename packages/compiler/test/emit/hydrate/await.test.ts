@@ -15,11 +15,10 @@
 import { describe, expect, it } from 'vitest';
 import { browserDom, emit, type DomClient } from '@fudic/dom';
 import { signal, computed, effect, live, owned, painted, subscribe, written, writtenIf } from '@fudic/core';
-import { PageParts } from '@fudic/ssr';
 import { resolveDocument } from '../../../src/emit/resolve.js';
-import { emitLayoutModule, emitRouteModule, emitRouteClientModule } from '../../../src/emit/index.js';
+import { emitRouteClientModule } from '../../../src/emit/index.js';
 import type { LinkedApi, ResolveIo } from '../../../src/types/io.js';
-import { drain, memoryIo, ssrIo, type PageFn } from '../_support.js';
+import { drain, evalPage, memoryIo } from '../_support.js';
 
 const LAYOUT = [
   '<!DOCTYPE html><html><head>@RenderHead()</head>',
@@ -41,8 +40,8 @@ const API: LinkedApi = {
   later: ['users'],
 };
 
-/** Evaluate an emitted module with its imports stripped and their bindings injected. */
-function evalModule(code: string, bindings: Record<string, unknown>, returns: string): unknown {
+/** Evaluate the client chunk with its imports stripped and their bindings injected. */
+function evalChunk(code: string, bindings: Record<string, unknown>, returns: string): unknown {
   const body = code.replace(/^import[^\n]*\n/gmu, '').replace(/^export\s+/gmu, '') + `\nreturn ${returns};`;
   const names = Object.keys(bindings);
   // eslint-disable-next-line @typescript-eslint/no-implied-eval
@@ -68,7 +67,7 @@ function routeFactory(code: string, refresh: Refresh): RouteFactory {
     refresh.next = next;
     return () => {};
   };
-  return evalModule(
+  return evalChunk(
     code.replace(/^export default /mu, 'const $route = '),
     { signal, computed, effect, $sub: subscribe, $written: written, $live: live, $owned: owned, $painted: painted, $writtenIf: writtenIf, emit, $stale: stale, $load: null },
     '$route',
@@ -137,16 +136,14 @@ function routeGraph(route: string): ReturnType<typeof resolveDocument>['value'] 
 
 async function hydrate(route: string, data: Record<string, unknown>): Promise<Hydrated> {
   const graph = routeGraph(route);
-  const layout = evalModule(emitLayoutModule(graph, graph.layouts[0]!), {}, 'layout');
-  const page = evalModule(emitRouteModule(graph, { routeName: 'r' }), { layout }, 'page') as PageFn;
+  const page = evalPage(graph, { routeName: 'r' });
   const errors: unknown[] = [];
-  const parts = {
-    ...(ssrIo().io as Record<string, unknown>),
-    parts: (dom: never, body: never, options: never) => new PageParts(dom, body, options),
-    onError: (error: unknown) => errors.push(error),
-    runtime: { boot: '', main: '/main.js', pieces: [], inline: '' },
-  };
-  const html = await drain(page(data, parts));
+  const html = await drain(
+    page(data, {
+      onError: (error: unknown) => errors.push(error),
+      runtime: { boot: '', main: '/main.js', pieces: [], inline: '' },
+    }),
+  );
   const open = html.indexOf('>', html.indexOf('<body')) + 1;
   document.body.innerHTML = html.slice(open, html.lastIndexOf('</body>'));
   const fields = readParts(document.body);

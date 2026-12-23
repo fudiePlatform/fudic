@@ -23,6 +23,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { type AddressInfo } from 'node:net';
 import { fudic } from '../src/index.js';
+import { errorLocation } from '../src/error-location.js';
 import { binInit, binProblem, binValue, type Ty } from './helpers/fud-bin.js';
 import { httpAlias, writeHttpTypecheckConfig } from './helpers/http-project.js';
 
@@ -300,7 +301,10 @@ describe('criterion 19: sourcemaps of the server bundle', () => {
       new Request('http://x/_fudic/fn/routes/blog/hola/boom', binInit('route()|query()|body()|->str')),
     );
     expect(response!.status).toBe(500);
-    expect((errors[0] as Error).stack).toMatch(/src[\\/]server[\\/]blog\.ts:8/u);
+    // Node imports the edge as the server does, through the map beside each chunk. The runner
+    // formats stacks with its own `Error.prepareStackTrace`, which leaves Node's mapping aside, so
+    // the frame is read through the map Node loaded: the one it prints a stack with.
+    expect(errorLocation(errors[0], root)).toMatch(/^src\/server\/blog\.ts:8:\d+$/u);
   });
 });
 

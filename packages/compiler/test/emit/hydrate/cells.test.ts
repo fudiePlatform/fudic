@@ -22,7 +22,7 @@ import {
   type ElementRegistry,
 } from '../../../../core/src/hydrate/registry.js';
 import { signal } from '../../../../core/src/signal.js';
-import { SsrDom, renderToString } from '@fudic/ssr';
+import { htmlWriter, startTag } from '@fudic/ssr';
 import { browserDom } from '@fudic/dom';
 import type { Controller, FudicElementCtor } from '@fudic/core';
 import { resolveComponents, type ComponentGraph } from '../../../src/emit/index.js';
@@ -161,28 +161,30 @@ interface Page {
 
 /**
  * The page the runtime reads: the two owners rendered by the emitted SERVER modules against
- * the real adapter, serialized, parsed back, and its `fud-state` published.
+ * the real writer, parsed back, and its `fud-state` published.
  *
  * The body is composed here rather than through the emitted page module, and that is only a
  * loading constraint: the page module is an ES module on disk, and a dynamic import of a temp
  * file does not resolve inside the DOM environment this suite needs. Everything that matters
- * is the real thing — the renders, the adapter, the ids, the payload. `fud-tree` is the one
+ * is the real thing — the renders, the writer, the ids, the payload. `fud-tree` is the one
  * map written by hand, and it is static: what it says is locked by `tree.test.ts`.
  */
 function publish(): void {
   const renders = serverRendersOf(graph);
-  const dom = new SsrDom();
-  const body = dom.element('body');
+  const chunks: Uint8Array[] = [];
+  const w = htmlWriter((c) => chunks.push(c));
   for (let i = 0; i < 2; i += 1) {
-    const owner = dom.element('cx-owner');
-    dom.claim(owner);
-    renders.get('cx-owner')!(dom, dom.attachShadow(owner), {});
-    dom.append(body, owner);
+    const owner = startTag('cx-owner');
+    owner.set('data-fud-id', String(w.claim()));
+    renders.get('cx-owner')!(w, owner, {});
+    w.raw('</cx-owner>');
   }
-  const html = renderToString(body);
-  const { offsets, data } = dom.hydrationState();
+  w.flush();
+  const decoder = new TextDecoder();
+  const html = chunks.map((c) => decoder.decode(c, { stream: true })).join('');
+  const { offsets, data } = w.hydrationState();
 
-  document.body.innerHTML = html.slice(html.indexOf('>') + 1, html.lastIndexOf('</body>'));
+  document.body.innerHTML = html;
   materializeShadows(document.body);
   for (const [id, value] of [
     ['fud-state', [offsets, data]],

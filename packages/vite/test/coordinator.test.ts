@@ -11,7 +11,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { coordinatorFor, GRAPH_TOKEN, GRAPH_TOKEN_RE, graphToken, type CoordinatorParams } from '../src/coordinator.js';
+import { coordinatorFor, fillGraphs, GRAPH_TOKEN, graphToken, type CoordinatorParams } from '../src/coordinator.js';
 import { BUILD_TOKEN } from '../src/constants.js';
 import { createUrlResolver } from '@fudic/transport';
 
@@ -203,7 +203,7 @@ describe('the graph of a build with no worker', () => {
     // The channel reads them by tag: the coordinator needs no name off a URL.
     expect(source).not.toContain('hydrateNameOf');
     const graphs = { 'user-form': ['/assets/fudic_http-x.js', '/_fudic/0.0.1-ab/forms/wiring.js'] };
-    const filled = source.replace(GRAPH_TOKEN_RE, () => JSON.stringify(JSON.stringify(graphs)));
+    const filled = fillGraphs(source, () => graphs, false);
     expect(run(filled, neverFetched)?.graphs).toEqual(graphs);
   });
 
@@ -253,8 +253,43 @@ describe('the graph of a build with no worker', () => {
   it('criterion 11: the shared files under "*" reach the channel in the same table, once', () => {
     const source = coordinatorFor({ hydrates: true, injects: false, warms: ['ui-nav'] }, params(true))!.source;
     const graphs = { '*': ['/_fudic/0.0.1-ab/core/element.js'], 'ui-nav': ['/assets/shared-x.js'] };
-    const filled = source.replace(GRAPH_TOKEN_RE, () => JSON.stringify(JSON.stringify(graphs)));
+    const filled = fillGraphs(source, () => graphs, false);
     expect(run(filled, neverFetched)?.graphs).toEqual(graphs);
+  });
+
+  describe('the graph in whatever quotes a minifier picked', () => {
+    const token = graphToken(['ui-nav']);
+    const source = coordinatorFor({ hydrates: true, injects: false, warms: ['ui-nav'] }, params(true))!.source;
+    const graphs = { '*': ["/_fudic/0.0.1-ab/core/it's.js"], 'ui-nav': ['/assets/`${x}`-"y"\\z.js'] };
+    const graphOf = (list: string): typeof graphs => {
+      expect(list).toBe('ui-nav|');
+      return graphs;
+    };
+    /** `source` with its placeholder in `quote`, as a minifier may write it. */
+    const quotedIn = (quote: string): string => source.replace(token, `${quote}${JSON.parse(token) as string}${quote}`);
+    /** `code` as the text of a literal in `quote`, as a head that inlines it is written. */
+    const literalOf = (code: string, quote: string): string =>
+      `${quote}${code.replace(/[\\'"`$]/gu, '\\$&').replaceAll('\n', '\\n')}${quote}`;
+
+    it('in a coordinator: the placeholder goes whole, in any of its quotes', () => {
+      for (const quote of ["'", '"', '`']) {
+        expect(run(fillGraphs(quotedIn(quote), graphOf, false), neverFetched)?.graphs, quote).toEqual(graphs);
+      }
+    });
+
+    it('in a head that inlines one: escaped or raw, inside a literal of any quotes', () => {
+      for (const inner of ["'", '"', '`']) {
+        for (const outer of ["'", '"', '`']) {
+          // A placeholder in the outer quotes arrives escaped; in others, raw.
+          const inlined = inner === outer
+            ? literalOf(quotedIn(inner), outer)
+            : `${outer}${literalOf(quotedIn(inner), outer).slice(1, -1).replaceAll(`\\${inner}__fudic_graph__`, `${inner}__fudic_graph__`).replaceAll(`|\\${inner}`, `|${inner}`)}${outer}`;
+          // eslint-disable-next-line @typescript-eslint/no-implied-eval
+          const text = new Function(`return ${fillGraphs(inlined, graphOf, true)};`)() as string;
+          expect(run(text, neverFetched)?.graphs, `${inner} in ${outer}`).toEqual(graphs);
+        }
+      }
+    });
   });
 
   it('criterion 9: without a graph to carry — dev, or a worker — the channel gets none', () => {

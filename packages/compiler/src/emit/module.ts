@@ -6,8 +6,9 @@
  * the inline style-adoption polyfill in `polyfill.ts`.
  *
  * Component module: `export const tag`, `export const css`, and
- * `export function render($dom, $shadow, props)` that builds the shadow subtree via the
- * injected `Dom<N>` adapter. Composition is real ES imports between modules
+ * `export function render($w, $host, props, $ioc)` that writes its host's start tag — the one
+ * its parent filled, with its own attributes added — and its shadow root into the page's
+ * writer (SDD-95 §4.3). Composition is real ES imports between modules
  * (`app-card.mjs` imports `app-button.mjs`). Signals are emitted INERT in SSR — an
  * un-hydrated `signal` contributes only its initial value.
  */
@@ -27,6 +28,9 @@ import { spaceModeOf } from './space.js';
 import { hasForeignDisplay, hostDisplay, type Boxes, type Display } from './display.js';
 import { CodeWriter, type EmitMapping } from './writer.js';
 import { MarkupEmitter, renderName } from './markup.js';
+import { PieceWriter, StaticTable } from './pieces.js';
+import { SnippetTable, type SnippetModule } from './snippets.js';
+import { snippetRegions } from '../expand/index.js';
 import { stampOption, type SourceLocator } from './source-locations.js';
 import {
   AssetLinker,
@@ -135,6 +139,18 @@ export interface EmitOptions {
    * Absent, and the emit is what it always was, byte for byte.
    */
   readonly componentSheet?: (name: string, css: string) => string;
+  /**
+   * The specifier of a module holding `code`, the server function of a snippet, INJECTED: the
+   * host names it by its content, so two pages that compile the same function import one module
+   * (SDD-95 §3.3). Absent, each function is declared in the module that calls it.
+   */
+  readonly snippetModule?: SnippetModule;
+  /**
+   * The specifier of a module whose `code` exports a sheet's text, INJECTED: the host names it by
+   * its content, so two pages with the same sheet import one module (SDD-95 §3.4). Absent, every
+   * sheet stays in the page that writes it.
+   */
+  readonly sheetModule?: (code: string) => string;
   /**
    * Module specifier for a linked component, INJECTED — the compiler never touches
    * `node:path`, so it cannot compute a path relative to the importing module. Default:
@@ -404,7 +420,9 @@ function buildComponentModule(
   const { props, signals, neutral, diagnostics, di } = codeOf(comp);
   const cells = cellSlots(comp, graph);
   const hydratable = hydratableTags(graph);
-  const bodyW = new CodeWriter();
+  const statics = new StaticTable();
+  const bodyW = new PieceWriter(statics);
+  const snippets = new SnippetTable(options.snippetModule);
   const space = spaceModeOf(comp.tag, componentStyleNode(comp.doc));
   // A component OWNS a container as soon as it declares one provider, whatever zone it went
   // to — the map has to have a node for it either way, because the node is what the browser
@@ -442,12 +460,17 @@ function buildComponentModule(
     styled: styledTags(graph),
     projectAdopt: projectAdoptOf(options.projectStyles, options.styleChains),
     ...withSheets(graph, options, linker),
+    snippets: { regions: snippetRegions(comp.doc), table: snippets },
   });
   // The host's own attributes FIRST, so `$host` is declared before anything below could read
   // it — and inside the markup body, which `appendWriter` puts after the props, the inert
   // reactives and the neutral zone (BUG-32 T2).
   if (comp.doc.host !== undefined) em.emitHost(comp.doc.host);
-  em.emitChildren(comp.doc.template!.children, '$shadow');
+  // Its host is complete: the tag goes out, then its shadow root.
+  em.emitShadowOpen(comp.tag);
+  em.emitChildren(comp.doc.template!.children);
+  em.emitShadowClose();
+  em.flush();
   // css uses the linker too (may register more imports), so build it before the imports.
   const css = linker.cssTemplate(componentCss(comp.doc));
 
@@ -458,12 +481,16 @@ function buildComponentModule(
   // which travels below with the rest of the zone — no longer covers what this module calls.
   const helpers = diHelpers(di, (call) => call.zone !== 'client');
   if (helpers.length > 0) w.line(`import { ${helpers.join(', ')} } from '@fudic/di';`);
+  // What the server writes with: its static pieces — a component has at least its
+  // `</template>` — and the start tags filled while painting.
+  w.line(`import { ${['statics', ...(em.startTags ? ['startTag'] : [])].join(', ')} } from '@fudic/ssr';`);
   // What the `.fudapi` it links give the view, from their server variant (SDD-60 §3.14).
   const linked = apiImports(graph);
   for (const line of linked) w.line(line);
   // The one function that decides a summary's list on both ends (BUG-42 §4.6).
   if (em.summaries) w.line("import { summaryEntriesOf } from '@fudic/forms';");
   for (const tag of em.used) w.line(`import { render as ${renderName(tag)} } from ${specifier(tag)};`);
+  for (const line of snippets.imports()) w.line(line);
   // The neutral zone's imports, hoisted — decision 33.c, which until SDD-34 was true of
   // `@client` alone. It is what lets a form live in its own `.ts` and be reached by BOTH
   // ends: the server renders its values into the HTML and the client hydrates the same
@@ -471,21 +498,16 @@ function buildComponentModule(
   const neutralImports = neutral.flatMap((s) => (s.hoisted ? [s.text] : []));
   for (const line of neutralImports) w.line(line);
   for (const line of linker.imports()) w.line(line);
-  const preamble =
-    helpers.length > 0 ||
-    linked.length > 0 ||
-    em.summaries ||
-    em.used.size > 0 ||
-    neutralImports.length > 0 ||
-    linker.imports().length > 0;
-  if (preamble) w.line('');
+  w.line('');
   w.line(`export const tag = ${JSON.stringify(comp.tag)};`);
   w.line(`export const css = ${css};`);
+  w.line(statics.declaration());
+  snippets.declare(w);
   w.line('');
   // The fourth parameter is the container this component resolves from, and every component
   // declares it whether or not it uses one: a component has no way of knowing whether the
   // page it lands in has DI, and forwarding a container it never names costs nothing.
-  w.line('export function render($dom, $shadow, props, $ioc) {');
+  w.line('export function render($w, $host, props, $ioc) {');
   w.indent();
   if (props.length > 0) {
     // The keys a rest gathers are not named in the pattern: the `...rest` itself collects them,
@@ -505,7 +527,7 @@ function buildComponentModule(
     w.line(`const $own = $ioc.child(${JSON.stringify(comp.tag)});`);
     // And written on its host: what the browser creates inside its view later — a row of a block
     // of a component it renders — finds the container through it (SDD-85, `core/hydrate/scope.ts`).
-    w.line(`$dom.setAttr($dom.host($shadow), 'data-fud-ioc', String($own.index));`);
+    w.line(`$host.set('data-fud-ioc', String($own.index));`);
     // From here down this component resolves from the container it owns, so a `provide` and
     // an `inject` of the same token in one `@code` meet — which is §1's property 2 read from
     // the inside.
@@ -549,7 +571,8 @@ function buildComponentModule(
       cells.length === 0 && !injects ? '' : `, [${cellDecls}]${injects ? ', $ioc.index' : ''}`;
     // A gathered key travels in its own slot, read off the rest object it landed in.
     const slice = props.map((p) => (p.rest === undefined ? p.name : `${p.rest}.${p.name}`)).join(', ');
-    w.line(`$dom.state($shadow, [${slice}]${trailing});`);
+    // The id its parent claimed for its host, if the tag hydrates; with none, there is no slice.
+    w.line(`$w.state($host, [${slice}]${trailing});`);
   };
   if (cells.length === 0) writeState();
   for (const s of signals) {

@@ -20,7 +20,8 @@ export interface BuiltAppInput {
   readonly dist: string;
   readonly server: string;
   readonly runtimePrefix: string;
-  readonly pages: readonly BuiltPage[];
+  /** Each page the build wrote, with its own `Link` values. */
+  readonly pages: readonly (Omit<BuiltPage, 'link'> & { readonly link: readonly string[] })[];
   readonly headers: ManifestHeaders;
   /** The manifest and the worker, by path without `base`. */
   readonly ownFiles: BuiltApp['ownFiles'];
@@ -46,6 +47,22 @@ function largestUpload(input: BuiltAppInput): { readonly bytes: number; readonly
 export function builtApp(input: BuiltAppInput): BuiltApp {
   const upload = largestUpload(input);
   const posix = (path: string): string => path.replace(/\\/gu, '/');
+  // Each list of `Link` values once, named by index from its pages.
+  const links: (readonly string[])[] = [];
+  const known = new Map<string, number>();
+  const indexOf = (link: readonly string[]): number => {
+    const key = JSON.stringify(link);
+    let index = known.get(key);
+    if (index === undefined) {
+      index = links.length;
+      links.push(link);
+      known.set(key, index);
+    }
+    return index;
+  };
+  const pages = [...input.pages]
+    .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+    .map((page) => ({ path: page.path, static: page.static, link: indexOf(page.link) }));
   return {
     id: input.id,
     root: posix(input.root),
@@ -53,7 +70,8 @@ export function builtApp(input: BuiltAppInput): BuiltApp {
     dist: posix(input.dist),
     server: posix(input.server),
     runtimePrefix: input.runtimePrefix,
-    pages: [...input.pages].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)),
+    pages,
+    links,
     pageHeaders: input.headers.static ?? staticPageHeaders(input.headers),
     assetsHeaders: input.headers.assets,
     ...(input.ownFiles.worker !== undefined ? { swHeaders: input.headers.sw } : {}),

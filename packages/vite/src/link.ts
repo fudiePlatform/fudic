@@ -29,6 +29,7 @@ import { nestedTarget, serializeMap, type NestedOutputOptions } from './nested.j
 import { LinkedAssets } from './linked-assets.js';
 import { alternatesOf, localeChunkFileNames, localePlugin, localeTarget, pageModuleOf, type LocaleContext } from './i18n.js';
 import { renderKey, type PublishedLibrary } from './library.js';
+import { snippetPlugin } from './snippet-modules.js';
 
 export interface LinkChunk {
   readonly fileName: string;
@@ -259,6 +260,7 @@ export async function runLinkPass(
     base,
     logLevel: 'error',
     plugins: [
+      snippetPlugin(),
       ...(libraries.length === 0 ? [] : [libraryRenderPlugin(libraries)]),
       ...(locale === undefined ? [] : [localePlugin(locale)]),
       linkPlugin(linkable, io, base, styles, assets, runtimeFor, reporter, locale, api),

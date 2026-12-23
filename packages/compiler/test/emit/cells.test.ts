@@ -258,9 +258,9 @@ describe('the payload of the acceptance page (§6.5, §6.6)', () => {
 
   it('the cell in the owner’s slice, the marker in the child’s', async () => {
     const page = await pageModuleOf(g);
-    const { io, dom } = ssrIo();
+    const { io, writer } = ssrIo();
     const html = await drain(page({}, io));
-    const { offsets, data } = dom().hydrationState();
+    const { offsets, data } = writer().hydrationState();
 
     // Instance 0 is `[ start=0, count=0 ]`; instance 1 is «my slot is that cell».
     expect([offsets, data]).toEqual([

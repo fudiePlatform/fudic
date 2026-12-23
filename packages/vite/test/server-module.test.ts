@@ -69,6 +69,21 @@ describe('server.mjs', () => {
     expect(() => app.module('/b')).toThrow('no render module for /b');
   });
 
+  it('each list of hints once: routes that announce the same one share it', async () => {
+    const main = '</main.js>; rel=modulepreload';
+    const { mod, text } = await load({
+      routes: [
+        { pattern: '/a', hints: [main], file: 'a.js' },
+        { pattern: '/b', hints: ['</b.css>; rel=preload'], file: 'a.js' },
+        { pattern: '/c', hints: [main], file: 'a.js' },
+      ],
+    }, { 'a.js': page('a') });
+    expect(text.split(main)).toHaveLength(2); // the list is written once
+    expect(text).toContain(`const HINTS = [${JSON.stringify([main])}, ${JSON.stringify(['</b.css>; rel=preload'])}];`);
+    const routes = mod.createApp(none).routes();
+    expect(await Promise.all(routes.map((r) => r.hints()))).toEqual([[main], ['</b.css>; rel=preload'], [main]]);
+  });
+
   it('a route the build only prerendered (paramFallback: notFound) says so; any other does not (finding 16)', async () => {
     const { mod } = await load(
       { routes: [{ pattern: '/blog/:slug', hints: [], file: 'a.js', prerenderedOnly: true }, { pattern: '/a', hints: [], file: 'a.js' }] },
@@ -115,15 +130,25 @@ describe('server.mjs', () => {
   });
 
   it('functions: the server root’s handler when the app has them, none otherwise', async () => {
-    const { mod } = await load({ functions: 'functions.mjs' }, { 'functions.mjs': 'export const handler = (o) => o;\n' });
+    const { mod } = await load(
+      { functions: 'functions.mjs' },
+      { 'functions.mjs': 'export const handler = (o) => o;\nexport const ready = Promise.resolve("loaded");\n' },
+    );
     expect(mod.createApp(none).functions?.({ base: '/app/', dev: false, secureCookies: true }) as unknown).toEqual({
       base: '/app/',
       dev: false,
       secureCookies: true,
     });
+    // The root's `ready` goes with it: what a Worker awaits at start.
+    expect(await mod.createApp(none).ready).toBe('loaded');
     const { mod: bare, text } = await load({});
     expect(text).not.toContain('handler');
     expect(bare.createApp(none).functions).toBeUndefined();
+    expect(bare.createApp(none).ready).toBeUndefined();
+    // A functions.mjs without `ready`, written before it existed, still loads: no ready, same handler.
+    const { mod: older } = await load({ functions: 'functions.mjs' }, { 'functions.mjs': 'export const handler = (o) => o;\n' });
+    expect(older.createApp(none).ready).toBeUndefined();
+    expect(older.createApp(none).functions).toBeTypeOf('function');
   });
 });
 

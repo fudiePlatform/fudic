@@ -155,7 +155,7 @@ function pageSheetElement(
   if (css === '') return { expr: "''" };
   // Named after the route that receives it: two routes that join the same CSS share the file.
   const url = form === 'file' ? linker.sheetRef(`./${fudName(graph.entryPath)}.css`, linker.cssLinked(css)) : null;
-  if (url === null) return { expr: `'<style' + $nonce + '>' + ${linker.cssTemplate(css)} + '</style>'`, embeds: true };
+  if (url === null) return { expr: `'<style' + $nonce + '>' + ${linker.sheetText(css)} + '</style>'`, embeds: true };
   return { expr: JSON.stringify(`<link rel="stylesheet" href="${url}">`), hint: { href: url, rel: 'preload', as: 'style' } };
 }
 
@@ -180,7 +180,7 @@ export function pageGuide(
     const url = linker.sheetRef(guide.spec, linker.cssLinked(css));
     if (url === null) {
       embeds = true;
-      parts.push(`'<style' + $nonce + '>' + ${linker.cssTemplate(css)} + '</style>'`);
+      parts.push(`'<style' + $nonce + '>' + ${linker.sheetText(css)} + '</style>'`);
       return;
     }
     parts.push(JSON.stringify(`<link rel="stylesheet" href="${url}">`));
@@ -356,7 +356,7 @@ function sheetElement(
     return { expr: JSON.stringify(`<link rel="stylesheet" href="${url}"${attrs}>`), url };
   }
   if (componentSheet === undefined && asksInline(sheet.href)) {
-    return { expr: `'<style' + $nonce + '>' + ${linker.cssTemplate(css)} + '</style>'`, embeds: true };
+    return { expr: `'<style' + $nonce + '>' + ${linker.sheetText(css)} + '</style>'`, embeds: true };
   }
   // A static file has no import bindings: every `url()` in it is written as its final URL.
   const url = linker.sheetRef(sheet.spec, linker.cssLinked(css));

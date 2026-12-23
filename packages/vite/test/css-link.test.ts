@@ -18,7 +18,7 @@ import { type AddressInfo } from 'node:net';
 import { fudic } from '../src/index.js';
 import { runtimeAlias, writeTypecheckConfig } from './helpers/alias.js';
 import { manifestFile } from './helpers/manifest.js';
-import type { ManifestFile } from '@fudic/transport';
+import { routeHints, type ManifestFile } from '@fudic/transport';
 
 const CARD = `<head><style>:host { display: block } .in { color: red }</style></head>
 <x-card>
@@ -163,7 +163,7 @@ describe('`css: "link"` in a build (criteria 7, 8, 9, 16)', () => {
   });
 
   it('criterion 9: the hints carry the head’s file, then the components’, before the modules', () => {
-    const hints = manifest.routes.find((r) => r.pattern === '/')!.hints!;
+    const hints = routeHints(manifest, manifest.routes.find((r) => r.pattern === '/')!);
     // The content hash is the last eight characters before `.css`.
     expect(hints.slice(0, 3).map((h) => h.replace(/-[\w-]{8}\.css>/u, '.css>'))).toEqual([
       '</assets/index.css>; rel=preload; as=style',

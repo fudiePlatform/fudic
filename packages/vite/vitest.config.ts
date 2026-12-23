@@ -13,6 +13,10 @@ export default defineConfig({
     // The first request to a dev server compiles the page cold: 1-4s alone, and over the 5s
     // default once `pnpm -r test` or coverage has the CPUs.
     testTimeout: 30_000,
+    // What a build writes under `.fudic` (the edge, the prerender's copy of it) is imported by
+    // Node, as the CLI imports it: through the runner it would be transformed again, and a stack
+    // would go through that transform's map instead of the one beside each chunk.
+    server: { deps: { external: [/[\\/]\.fudic[\\/]/u] } },
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
@@ -53,6 +57,11 @@ export default defineConfig({
         'src/bench-hooks.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         // SDD-93: a library compiled once and published under /_fudic, born at 100.
         'src/library.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // SDD-95: where a prerender error was thrown, and the modules shared by content.
+        'src/error-location.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        'src/snippet-modules.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // Finding 172: dev's io, which remembers what it can check against the disk.
+        'src/io.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
       },
     },
   },

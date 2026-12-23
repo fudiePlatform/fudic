@@ -35,9 +35,11 @@ export function emitFunctionsModule(input: {
   readonly table: readonly { readonly url: string; readonly method: string }[];
 }): string {
   return [
-    `import { handler as $api } from ${JSON.stringify(input.api)};`,
+    `import { handler as $api, ready as $ready } from ${JSON.stringify(input.api)};`,
     '/** The server root\'s handler factory: what `createServer` of `@fudic/server` is given. */',
     'export const handler = $api;',
+    '/** Settles once every implementation is loaded: what a host waits for before its first request. */',
+    'export const ready = $ready;',
     '/** Every server function of the app: a `Request` in, a `Response` out, `null` when not ours. */',
     `export const handle = $api({ base: ${JSON.stringify(input.base)} });`,
     '/** Each function by URL pattern and method, for an adapter to mount. */',

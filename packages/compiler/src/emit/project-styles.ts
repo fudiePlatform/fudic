@@ -71,9 +71,7 @@ export function renderProjectStyles(
   if (styles === undefined || styles.length === 0) return null;
   const entries = styles.map(
     (s) =>
-      `{ specifier: ${JSON.stringify(s.specifier)}, css: ${linker.cssTemplate(
-        compactProjectCss(projectCss(s)),
-      )} }`,
+      `{ specifier: ${JSON.stringify(s.specifier)}, css: ${linker.sheetText(compactProjectCss(projectCss(s)))} }`,
   );
   return `const PROJECT_STYLES = [${entries.join(', ')}];`;
 }

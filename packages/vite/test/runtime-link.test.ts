@@ -195,10 +195,10 @@ describe('runtimeLinkage', () => {
     // The second segment sat after the cut (column 37): it moves by the 9 characters added.
     expect(JSON.parse(hydrate!.map!).mappings).toBe('AAAA,8CAAC');
     expect(linkage.byUrl.get('/_fudic/0.0.1-abcdef12/dom/browser.js')?.code).toBe('export{b as browserDom};');
-    // And what `loadedPieces` follows from it is a URL that exists.
+    // And what `loadedPieces` follows from it is a URL that exists, the import before its importer.
     expect(loadedPieces('import"/_fudic/0.0.1-12345678/core/hydrate.js";', linkage)).toEqual([
-      '/_fudic/0.0.1-12345678/core/hydrate.js',
       '/_fudic/0.0.1-abcdef12/dom/browser.js',
+      '/_fudic/0.0.1-12345678/core/hydrate.js',
     ]);
   });
 
@@ -414,10 +414,11 @@ describe('loadedPieces — what a route pays for at LOAD', () => {
     // `core/registry` is in the list although the coordinator never names it — preloading
     // only the direct imports leaves the chain intact one level down. And the adapter and the
     // signal are NOT, although `core/hydrate` asks for them: preloading those would buy back
-    // for every page the bytes §4.4.1 just removed.
+    // for every page the bytes §4.4.1 just removed. In the order of their dependencies: what a
+    // piece imports goes before it.
     expect(loadedPieces(coordinator, linkage())).toEqual([
-      '/_fudic/0.0.1/core/hydrate.js',
       '/_fudic/0.0.1/core/registry.js',
+      '/_fudic/0.0.1/core/hydrate.js',
     ]);
   });
 
@@ -437,6 +438,47 @@ describe('loadedPieces — what a route pays for at LOAD', () => {
 
   it('ignores a URL with no piece behind it', () => {
     expect(loadedPieces('import"/_fudic/0.0.1/core/ghost.js";', linkage())).toEqual([]);
+  });
+
+  it('what a piece imports goes before it, whatever their paths say', () => {
+    // `dom/browser` sorts after `core/hydrate` by path, and goes first: hydrate imports it.
+    const l = runtimeLinkage(
+      [piece('@fudic/core', 'hydrate'), piece('@fudic/core', 'registry'), piece('@fudic/dom', 'browser')],
+      io({
+        '/repo/node_modules/@fudic/core/runtime/hydrate.js': 'import"/_fudic/0.0.1/dom/browser.js";import"/_fudic/0.0.1/core/registry.js";export{h};',
+        '/repo/node_modules/@fudic/core/runtime/registry.js': 'import"/_fudic/0.0.1/dom/browser.js";export{r};',
+        '/repo/node_modules/@fudic/dom/runtime/browser.js': 'export{b};',
+      }),
+    );
+    // Each once, though two pieces import `dom/browser`.
+    expect(loadedPieces('import"/_fudic/0.0.1/core/hydrate.js";', l)).toEqual([
+      '/_fudic/0.0.1/dom/browser.js',
+      '/_fudic/0.0.1/core/registry.js',
+      '/_fudic/0.0.1/core/hydrate.js',
+    ]);
+  });
+
+  it('siblings in the order of their paths, whatever the hash in each version folder says', () => {
+    // The version folder carries a hash of its package. Sorted by the whole URL, a runtime
+    // rebuilt with the same pieces would swap them in every page; by the path, it does not.
+    const l = runtimeLinkage(
+      [piece('@fudic/core', 'hydrate', '0.0.1-ffffffff'), piece('@fudic/dom', 'browser', '0.0.1-00000000')],
+      io({
+        '/repo/node_modules/@fudic/core/runtime/hydrate.js': 'export{h};',
+        '/repo/node_modules/@fudic/dom/runtime/browser.js': 'export{b};',
+      }),
+    );
+    const code = 'import"/_fudic/0.0.1-00000000/dom/browser.js";import"/_fudic/0.0.1-ffffffff/core/hydrate.js";';
+    expect(loadedPieces(code, l)).toEqual(['/_fudic/0.0.1-ffffffff/core/hydrate.js', '/_fudic/0.0.1-00000000/dom/browser.js']);
+  });
+
+  it('one path in two version folders: by the whole URL, so the order is still the same twice', () => {
+    const l = runtimeLinkage(
+      [piece('@fudic/core', 'signal', '0.0.2-bbbbbbbb'), piece('@fudic/core', 'signal', '0.0.1-aaaaaaaa')],
+      io({ '/repo/node_modules/@fudic/core/runtime/signal.js': 'export{s};' }),
+    );
+    const code = 'import"/_fudic/0.0.2-bbbbbbbb/core/signal.js";import"/_fudic/0.0.1-aaaaaaaa/core/signal.js";';
+    expect(loadedPieces(code, l)).toEqual(['/_fudic/0.0.1-aaaaaaaa/core/signal.js', '/_fudic/0.0.2-bbbbbbbb/core/signal.js']);
   });
 
   it('is in the order the head will write them, stable across builds, and deduped', () => {

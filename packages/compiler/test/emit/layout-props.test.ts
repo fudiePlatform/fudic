@@ -21,7 +21,8 @@ import {
   emitRouteModuleMapped,
 } from '../../src/emit/index.js';
 import type { LinkedApi } from '../../src/types/io.js';
-import { drain, memoryIo, minimalSsr, type Pieces } from './_support.js';
+import type { PageRender } from '@fudic/ssr';
+import { drain, evalModule, memoryIo, pageIo, runPage } from './_support.js';
 
 const ROUTE = '<link rel="layout" href="./_layout.fud"><p>hola</p>';
 
@@ -88,21 +89,9 @@ async function render(
   props: unknown,
   data: unknown = {},
 ): Promise<string> {
-  const evaluate = (code: string, bindings: Record<string, unknown>, returns: string): unknown => {
-    const body =
-      code.replace(/^import[^\n]*\n/gmu, '').replace(/^export\s+/gmu, '') + `\nreturn ${returns};`;
-    const names = Object.keys(bindings);
-    // eslint-disable-next-line @typescript-eslint/no-implied-eval
-    return new Function(...names, body)(...Object.values(bindings)) as unknown;
-  };
-  const layout = evaluate(sources.layout, {}, 'layout');
-  const page = evaluate(sources.route, { layout }, 'page') as (
-    data: unknown,
-    io: unknown,
-    ioc: unknown,
-    props: unknown,
-  ) => Pieces;
-  return drain(page(data, { ...minimalSsr(), nonce: '' }, undefined, props));
+  const layout = evalModule(sources.layout, ['layout'])['layout'];
+  const page = evalModule(sources.route, ['page'], new Map(), { layout })['page'] as PageRender;
+  return drain(runPage(page, data, pageIo(), undefined, props));
 }
 
 /** The span of `needle` in `source`, which is how every diagnostic here is anchored. */
@@ -121,7 +110,7 @@ describe('§6.1 — the `<html>` is interpolated, not sliced out of the source',
   it('emits the opening tag through the attribute machinery', () => {
     // The shortcut is gone: no `JSON.stringify` of the author's own tag text.
     expect(sources.layout).not.toContain('<html lang=\\"@culture\\">');
-    expect(sources.layout).toContain('const $el = $dom.element("html");');
+    expect(sources.layout).toContain('const $el = startTag("html");');
   });
 
   it('writes its class list token by token, as any other element does (SDD-85 §4.5)', async () => {
@@ -130,7 +119,7 @@ describe('§6.1 — the `<html>` is interpolated, not sliced out of the source',
     );
     expect(await render(dark, { dark: true })).toContain('<html class="app dark">');
     expect(await render(dark, { dark: false })).toContain('<html class="app">');
-    expect(sources.layout).toContain("yield '<!DOCTYPE html>' + $open + '<head>' + head + '</head>';");
+    expect(sources.layout).toContain("$w.raw('<!DOCTYPE html>' + $open + '<head>' + head + '</head>');");
   });
 
   it('renders the `lang` the route resolved, and not the text `@culture`', async () => {
@@ -153,7 +142,7 @@ describe('§6.1 — the `<html>` is interpolated, not sliced out of the source',
   });
 });
 
-describe('§6.5 — the props reach the layout, destructured above the first yield', () => {
+describe('§6.5 — the props reach the layout, destructured above the first write', () => {
   const layout = layoutSource({
     code: 'const { culture, theme = "light" } = props<{ culture: string; theme?: string }>();',
     // Both on `<html>`: a layout prop is a binding of the shell's head half, never of the
@@ -163,17 +152,17 @@ describe('§6.5 — the props reach the layout, destructured above the first yie
 
   it('takes them as a fifth parameter and destructures them at the top', () => {
     const body = chain(layout).layout;
-    const opens = body.indexOf('export async function* layout(');
-    expect(body).toContain('export async function* layout(data, io, route, $ioc, $props) {');
+    const opens = body.indexOf('export async function layout(');
+    expect(body).toContain('export async function layout($w, data, io, route, $ioc, $props) {');
     expect(body.indexOf('let { culture, theme } = $props ?? {}; theme ??= ("light");')).toBeGreaterThan(opens);
     expect(body.indexOf('let { culture, theme } = $props ?? {}; theme ??= ("light");')).toBeLessThan(
-      body.indexOf('yield'),
+      body.indexOf('$w.raw('),
     );
   });
 
   it('the route carries them and never reads them', () => {
     const route = chain(layout).route;
-    expect(route).toContain('export async function* page(data, io, $ioc, $props) {');
+    expect(route).toContain('export async function page($w, data, io, $ioc, $props) {');
     expect(route).toContain('}, $ioc, $props);');
   });
 
@@ -328,7 +317,7 @@ describe('§6.2 — `FUD0700`: a layout `@code` declares props and nothing else'
     for (const statement of ['export async function load() { return {}; }', 'export const load = () => ({});']) {
       const layout = layoutSource({ code: statement });
       expect(layoutDiagnostics(layout)).toEqual([]);
-      expect(chain(layout).layout).toContain('export async function* layout(');
+      expect(chain(layout).layout).toContain('export async function layout(');
     }
   });
 
@@ -438,7 +427,7 @@ describe('decision 136 — a `@` in a layout’s `<style>` is `FUD0132`, no long
       { code: 'FUD0132', span: { start: second, end: second + 2 } },
     ]);
     expect(layoutDiagnostics(layout)).toEqual([]);
-    expect(chain(layout).layout).toContain('export async function* layout(');
+    expect(chain(layout).layout).toContain('export async function layout(');
   });
 });
 
@@ -479,7 +468,7 @@ describe('SDD-48 §4.1–§4.2 — what the body may not write, in the build', (
   it('reports a `@{ }` over its opening, and still emits', () => {
     const layout = withBody('@{ const a = 1; }');
     expect(layoutDiagnostics(layout)).toEqual([{ code: 'FUD0705', span: at(layout, '@{') }]);
-    expect(chain(layout).layout).toContain('export async function* layout(');
+    expect(chain(layout).layout).toContain('export async function layout(');
   });
 
   it('reports a hole inside a construct over the hole, once (criterion 3)', () => {
@@ -493,7 +482,7 @@ describe('SDD-48 §4.1–§4.2 — what the body may not write, in the build', (
   it('says nothing about markup, a comment and the two holes', () => {
     const layout = withBody('<nav>menu</nav>\n@* note *@\n@RenderSection(nav)\n');
     expect(layoutDiagnostics(layout)).toEqual([]);
-    expect(chain(layout).layout).toContain('export async function* layout(');
+    expect(chain(layout).layout).toContain('export async function layout(');
   });
 });
 

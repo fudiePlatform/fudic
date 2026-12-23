@@ -135,7 +135,7 @@ describe('the spreads of a native element, where the first one sits (§3.8)', ()
 
   it('on the server, between the explicit attributes around it', () => {
     const src = server(CODE, '<a id="i" ...e title="@t" ...f rel="r">x</a>');
-    const order = ['setAttr($n0, "id"', 'setAttrs($n0, [(e), (f)], undefined, ["id","title","rel"])', '"title"', '"rel"'].map((s) => src.indexOf(s));
+    const order = ['$t0.set("id"', '$t0.setAttrs([(e), (f)], undefined, ["id","title","rel"])', '"title"', '"rel"'].map((s) => src.indexOf(s));
     expect(order.every((at) => at >= 0)).toBe(true);
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
