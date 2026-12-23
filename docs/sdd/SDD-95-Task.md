@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 29 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 30 / 30 — `Hecho` (2026-12-23).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -113,7 +113,7 @@
   comparado con la fase 0 y anotado en §8.2.
 - [x] **29. Verde** (criterio 24): `pnpm typecheck`, `pnpm test`, `pnpm build` y el workflow
   `close` completo.
-- [ ] **30. Pedro lo prueba** (criterio 25): la web en Chrome, Edge y Firefox, con y sin service
+- [x] **30. Pedro lo prueba** (criterio 25): la web en Chrome, Edge y Firefox, con y sin service
   worker. Con su visto bueno, la SDD pasa a `Hecho` y se anota en el registro del índice.
 
 ---
@@ -138,5 +138,5 @@ con deuda en o por encima de su suelo (el `close` de `main` 50520050591): `compi
 funciones, sentencias). Para llegar se quitó código que no podía ejecutarse (detalle en el commit
 1581905d).
 
-Queda: 30 (Pedro en el navegador). Con su visto bueno, `INDEX.md` (tabla y registro) y la CLI
-global por Verdaccio, con Verdaccio apagado al acabar.
+Cerrada (2026-12-23): Pedro la probó en Chrome, Edge y Firefox, con y sin worker; `INDEX.md` al día;
+la CLI global instalada desde Verdaccio (apagado después) y la extensión de VS Code reinstalada.

@@ -1,6 +1,6 @@
 # SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página
 
-> **Estado:** `Listo` (2026-12-19) — [tareas](./SDD-95-Task.md).
+> **Estado:** `Hecho` (2026-12-23) — [tareas](./SDD-95-Task.md).
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > cuyos tests renderizan en servidor
 > **Depende de:** SDD-14, SDD-15 y SDD-16 (el render de servidor y su serialización), SDD-18 (el
