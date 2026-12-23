@@ -145,6 +145,7 @@ customElements.define("app-lifecycle", class extends FudicElement {
               for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n2 = $k0[$j].t($n2);
             }
           });
+          $w[0] = (variant);
           $s();
           $hk.run("afterHydrate", $hh);
         },

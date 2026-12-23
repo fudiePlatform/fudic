@@ -501,10 +501,20 @@ export interface MarkupOptions {
    * template has to be parsed as such (SDD-85 §3.1). HTML when absent.
    */
   readonly ns?: Namespace;
+  /**
+   * Whether `h` records what each text and attribute of this walk reads, so an update rewrites
+   * only what it moved (finding 174). The component's and the route's own walk: what they read
+   * written before the hookup repaints them whole (`recorded`, forgotten first). A block's walk
+   * does not: nothing tells it that.
+   */
+  readonly records?: boolean;
 }
 
 export class ClientMarkupEmitter {
   readonly #source: string;
+  readonly #records: boolean;
+  readonly #recorded: number[] = [];
+  readonly #recordings = new CodeWriter();
   /** The `@render` regions of the file, by the offset each starts at, longest first. */
   readonly #regions = new Map<number, SnippetRegion[]>();
   readonly #bodies: ClientBodies;
@@ -579,6 +589,7 @@ export class ClientMarkupEmitter {
     this.#hookup = options.hookup;
     this.#trackRoots = options.trackRoots ?? false;
     this.#rebindable = options.rebindable ?? false;
+    this.#records = options.records ?? false;
     this.#slot = options.slot;
     this.#at = options.at;
     this.#params = options.params ?? new Set();
@@ -691,7 +702,13 @@ export class ClientMarkupEmitter {
    * because one signal moved. The comparison is a string against a string; the write it
    * saves is a DOM mutation.
    */
-  #applyValue(value: readonly LinePart[], write: (v: string) => string, keepPrev = false, live = false): number {
+  #applyValue(
+    value: readonly LinePart[],
+    write: (v: string) => string,
+    keepPrev = false,
+    live = false,
+    recorded = false,
+  ): number {
     this.#expressions.push(value);
     const slot = this.#writes++;
     if (this.#inPlace) {
@@ -713,7 +730,28 @@ export class ClientMarkupEmitter {
     // painted something there, and an update to `undefined` has to take it off.
     if (live) this.#apply.line(write('$v'));
     else this.#apply.line(`if ($v !== $w[${slot}] || !(${slot} in $w)) { ${prev}$w[${slot}] = $v; ${write('$v')} }`);
+    // `h` writes nothing — the server painted it — but records what the browser's state says
+    // there, so an update rewrites only what it moved. Without it the first update of ANY value
+    // rewrote every text and attribute, and the browser's string is not always the server's: an
+    // id a service counts, built once per request on the server and once on the page, took the
+    // place of the painted one in one component and not in the one beside it (finding 174).
+    // Not where values are evaluated in place: there `h` would run them out of their order.
+    // Apart from the walk, which `c` may share with `h` (`$ad`): a record reads no node.
+    if (recorded && this.#records && !this.#inPlace) {
+      this.#recordings.mappedLine(`$w[${slot}] = `, ...value, ';');
+      this.#recorded.push(slot);
+    }
     return slot;
+  }
+
+  /** The slots `h` records (`records`): what a repaint at hookup forgets before it runs. */
+  get recorded(): readonly number[] {
+    return this.#recorded;
+  }
+
+  /** What `h` records, once its walk is done (`records`). */
+  get recordings(): CodeWriter {
+    return this.#recordings;
   }
 
   /**
@@ -738,8 +776,8 @@ export class ClientMarkupEmitter {
   #sinkFor(): ValueSink {
     return {
       repeats: true,
-      once: (expr, write) => this.#applyValue([expr], write),
-      bound: (expr, write) => this.#applyValue([expr], write),
+      once: (expr, write) => this.#applyValue([expr], write, false, false, true),
+      bound: (expr, write) => this.#applyValue([expr], write, false, false, true),
       // A control `c` creates gets its default first, as the server paints it, and after its
       // children: the `<option>`s a `<select>` value picks may come from a block inside it.
       live: (expr, write, initial, select) => {
@@ -1252,7 +1290,7 @@ export class ClientMarkupEmitter {
   #run(run: TextRun, level: Level, name: string | undefined): void {
     // The value is `$a`'s, on both paths: the node is structure and the text is state.
     if (name !== undefined && run.interpolated) {
-      this.#applyValue(run.value, ($v) => `$dom.setText(${name}, ${$v});`);
+      this.#applyValue(run.value, ($v) => `$dom.setText(${name}, ${$v});`, false, false, true);
     }
     if (level.made !== null) {
       // Its static text, with every hole empty: an interpolated run that is nothing else leaves
@@ -1913,7 +1951,6 @@ export class ClientMarkupEmitter {
       // `h` writes nothing — the HTML arrived inside the element — but it does record what the
       // server painted, or the first update of ANY value would find the guard empty and rebuild
       // this HTML from scratch, taking the focus, the selection and what was typed in it along.
-      // A text node does not need this: rewriting it with its own string changes nothing.
       this.#adopt.mappedLine(`$w[${slot}] = `, value, ';');
       return;
     }

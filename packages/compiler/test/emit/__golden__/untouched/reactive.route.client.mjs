@@ -17,7 +17,7 @@ export default ($props) => {
       out = $n1;
       $d.push(() => { out = null; });
       $d.push($sub(n, $u));
-      if ($written(n)) $u();
+      if ($written(n)) { for (const $i of [0]) delete $w[$i]; $u(); }
     };
     const $a = () => {
       let $v;
@@ -39,6 +39,7 @@ export default ($props) => {
           $n2 = $dom.lastChild($n1);
           $n2 = $dom.textAt($n1, $n2, null);
         }
+        $w[0] = String((n()) ?? '');
         $s();
       },
       u: () => { $u(); },

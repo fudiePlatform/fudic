@@ -3393,3 +3393,27 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
     optimizar), pero es ruido y un aviso falso.
   - La CLI global instalada por Verdaccio aún espera a pintar `/` (sin `Accept: text/html`) para
     decir «ready»: se arregla al publicarla con el 172.
+
+## 174. La primera actualización tras hidratar reescribía todos los textos y atributos
+
+- **Qué pasó.** En `/di` de `examples/basic`, en dev, `di-panel` y `di-badge` enseñan el id de un
+  mismo `Cart`. Tras pulsar «Añadir línea», el panel decía `Cart#1` y el badge `Cart#7`. El test de
+  e2e «two components that cannot see each other hold the same two objects» fallaba en el `close`
+  de sdd-92 y, en local, siempre que el servidor de dev ya hubiera pintado `/di` antes.
+- **Por qué.**
+  - El servidor cuenta los `Cart` de cada petición: pinta `Cart#7`. El navegador construye el suyo
+    desde la semilla, `Cart#1`.
+  - `h()` adoptaba el DOM sin apuntar qué valor leía cada hueco. La primera actualización (el clic
+    cambia una señal del panel) encontraba vacía la memoria de lo aplicado y reescribía todos los
+    textos y atributos del componente, también el id, que no había cambiado.
+  - El badge no se actualiza, así que se quedaba con el del servidor. El test pasaba antes solo por
+    el momento en que caía el clic, y el 172 hizo dev más rápido.
+- **Resuelto el 2026-12-23.**
+  - `h()` apunta lo que cada texto y atributo lee en el navegador, después de adoptar y fuera del
+    recorrido que comparte con `c()`. Una actualización solo reescribe lo que movió; lo que el
+    servidor pintó se queda hasta que el estado del navegador lo cambia.
+  - Si algo que la vista lee se escribió antes de enganchar, lo apuntado se olvida y se repinta
+    entero, como antes.
+  - No se apunta nada dentro de un bloque (`@if`, `@foreach`) ni donde los valores se evalúan en su
+    sitio (`@{ }`).
+  - Test: `compiler/test/emit/hydrate/recorded.test.ts`.

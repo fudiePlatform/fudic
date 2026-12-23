@@ -231,7 +231,8 @@ describe('emitComponentClientModule — one adoption for both paths', () => {
     expect(src.match(/firstElementChild\(\$shadow\)/gu)).toHaveLength(2); // the two calls, no walk
     expect(src).toContain('const $ad = ($c0) => {');
     expect(src).toMatch(/c: \(\) => \{\s+\$dom\.append\(\$shadow, \$T0\(\)\);\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);\s+\$a\(\);\s+\$s\(\);/u);
-    expect(src).toMatch(/h: \(\) => \{\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);\s+\$s\(\);/u);
+    // `h` records what each value reads after the shared walk, outside it (finding 174).
+    expect(src).toMatch(/h: \(\) => \{\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);\s+\$w\[0\] = \(t\);\s+\$w\[1\] = \(t\);\s+\$s\(\);/u);
   });
 
   it('only walks down to the elements something reads', () => {
@@ -1005,8 +1006,9 @@ describe('emitComponentClientModule — a component subscribes its own signals',
     expect(src).toContain('const $u = () => { $a(); };');
     expect(src).toContain('$d.push($sub(n, $u));');
     // A write that came before the hookup (an `effect` of the `@code` runs with the factory)
-    // notified nobody: the pass is renewed once, if any of its own signals was written.
-    expect(src).toContain('if ($written(n)) $u();');
+    // notified nobody: the pass is renewed once, if any of its own signals was written — and
+    // what `h` recorded is forgotten first, or the pass would find it already applied.
+    expect(src).toContain('if ($written(n)) { for (const $i of [0]) delete $w[$i]; $u(); }');
     // `u` runs the same body, so a value that moves by prop and one that moves by signal
     // cannot be applied differently.
     expect(src).toContain('u: () => { $u(); },');
