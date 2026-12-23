@@ -5,7 +5,7 @@
  */
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { createLogger, createServer, type ViteDevServer } from 'vite';
+import { createLogger, createServer, type Plugin, type ViteDevServer } from 'vite';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -26,6 +26,7 @@ vi.mock('../src/live-checker.js', async (importOriginal) => {
 
 const { fudic } = await import('../src/index.js');
 const { runtimeAlias, writeTypecheckConfig } = await import('./helpers/alias.js');
+const { SW_ID } = await import('../src/constants.js');
 
 const LAYOUT = '<!DOCTYPE html>\n<html>\n<head>@RenderHead()</head>\n<body>@RenderBody()</body>\n</html>\n';
 const page = (body: string): string => `<link rel="layout" href="./_layout.fud">\n<head><title>t</title></head>\n${body}\n`;
@@ -56,7 +57,7 @@ function project(): string {
   return root;
 }
 
-async function serve(root: string, said: string[]): Promise<{ server: ViteDevServer; origin: string }> {
+async function serve(root: string, said: string[], plugins: readonly Plugin[] = []): Promise<{ server: ViteDevServer; origin: string }> {
   const logger = createLogger('info');
   logger.error = (message) => void said.push(`error ${message}`);
   logger.warn = (message) => void said.push(`warn ${message}`);
@@ -65,7 +66,7 @@ async function serve(root: string, said: string[]): Promise<{ server: ViteDevSer
     root,
     configFile: false,
     customLogger: logger,
-    plugins: [fudic()],
+    plugins: [fudic(), ...plugins],
     resolve: { alias: { ...runtimeAlias } },
     server: { port: 0, host: '127.0.0.1' },
   });
@@ -132,6 +133,37 @@ describe('dev start (finding 172)', () => {
       timeout: 10_000,
     });
   });
+});
+
+describe('a script fudic serves, asked during the start', () => {
+  it('comes before the background resolution: the start waits until the worker is answered', async () => {
+    // The worker's module, held until the test lets it go: while it is being answered the
+    // background resolution steps aside, and the start — which ends by starting the live
+    // check — is not done.
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    const holdWorker: Plugin = {
+      name: 'hold-worker',
+      async transform(code, id) {
+        if (id !== SW_ID) return null;
+        await held;
+        return code;
+      },
+    };
+    const before = checkers.started;
+    const { server, origin } = await serve(project(), [], [holdWorker]);
+    try {
+      const worker = fetch(`${origin}/fudic-sw.js`);
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      expect(checkers.started).toBe(before);
+      release();
+      expect((await worker).status).toBe(200);
+      await vi.waitFor(() => expect(checkers.started).toBe(before + 1), { timeout: 30_000 });
+    } finally {
+      release();
+      await server.close();
+    }
+  }, 60_000);
 });
 
 describe('a dev server closed before its start is done', () => {

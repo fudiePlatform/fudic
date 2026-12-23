@@ -186,6 +186,21 @@ describe('load — with and without sw.json', () => {
     expect(p.load(WRAPPER_PREFIX + '/home')).toContain('return renderRoute(ROUTE, ctx);');
   });
 
+  it("a dev start that fails is said, and the coordinator is still served (finding 172)", async () => {
+    const parts = fakeDevServerParts();
+    // An app with a `/` page, the one dev's start warms.
+    const app = swRoot();
+    cpSync(join(app, 'fixtures', 'home.fud'), join(app, 'fixtures', 'index.fud'));
+    const plugin = fudic({ routesDir: 'fixtures' }) as AnyHook;
+    plugin.config({}, { command: 'serve', mode: 'development' });
+    plugin.configResolved({ root: app, base: '/', command: 'serve', build: { outDir: 'dist' }, logger: parts.config.logger });
+    // A server with no `ssr` environment: the start cannot warm the home page and throws.
+    await plugin.configureServer({ ...parts, middlewares: { use: () => undefined } });
+    const main = await plugin.load(MAIN_ID);
+    expect(main).toContain('$hydrate({');
+    expect(parts.told.errors).toEqual([expect.stringContaining("fudic: dev's start failed: TypeError")]);
+  });
+
   it('dev does not register the SW unless sw.json asks for it (§4.11), but does hydrate', async () => {
     // Awaited: in dev the coordinator waits for the graphs resolved in the background (finding 172).
     const main = await setup('serve', {}, swRoot()).load(MAIN_ID);
@@ -359,6 +374,8 @@ interface FakeRes {
   end(b?: string): void;
   /** A real `ServerResponse` has it: the dev server listens for `close` to abort the request (SDD-56 §4.12). */
   on(event: string, listener: () => void): FakeRes;
+  /** And this one: dev counts a script it serves as answered until it ends (finding 172). */
+  once(event: string, listener: () => void): FakeRes;
 }
 const fakeRes = (): FakeRes => ({
   headers: {},
@@ -379,6 +396,9 @@ const fakeRes = (): FakeRes => ({
     this.body += b;
   },
   on() {
+    return this;
+  },
+  once() {
     return this;
   },
 });

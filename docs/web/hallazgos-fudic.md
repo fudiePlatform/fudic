@@ -3350,6 +3350,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `pnpm-workspace.yaml`, y la CLI da una app por lista cuando escucha. Lo que queda, en el 173
   (`compiler/test/emit/load-memory.test.ts`, `vite/test/dev-io.test.ts`,
   `vite/test/dev-start.test.ts`, `config/test/workspace.test.ts`, `cli/test/serve/node-deps.test.ts`).
+- **Retocado el 2026-12-23**, tras el primer `close`. Los scripts que sirve fudic antes que las páginas
+  (el worker, el boot, el módulo de cliente de cada componente) también cuentan como «atendiendo»:
+  el repaso en segundo plano no les cedía el paso, y en CI una página esperaba más de 5 s a
+  `/fudic-sw.js`. El coordinador no cuenta, porque espera a ese repaso. Si el arranque de dev falla,
+  lo dice en la terminal en vez de dejar una promesa rechazada.
 
 ## 173. La primera página de `fudic dev` aún tarda de 2 a 3,5 segundos
 

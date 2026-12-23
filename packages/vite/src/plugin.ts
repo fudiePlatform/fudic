@@ -1282,16 +1282,27 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       });
       if (server.httpServer) server.httpServer.once('listening', listened);
       else listened();
-      warming = listening.then(() => devStart());
+      // A start that fails is said, not left as a rejection nobody handles; the coordinator is
+      // still served, with whatever graphs it can resolve then.
+      warming = listening
+        .then(() => devStart())
+        .catch((error: unknown) => {
+          logger?.error(`fudic: dev's start failed: ${String(error)}`);
+        });
       // The background resolution steps aside while a page is being answered: whoever asks — a
       // browser, `curl`, a test — is waiting, and comes first. Every request that reaches the
-      // app's server counts (`holding`, registered before it by the post hook) — the coordinator
-      // is answered before, and waits for the resolution itself —, each for a few seconds at
-      // most, so one that never ends — a stream — does not hold the resolution up for good.
+      // app's server counts (`holding`, registered before it by the post hook), and so does every
+      // script fudic serves before it — the worker, the boot, a component's client module — but
+      // the coordinator, which waits for the resolution itself; each for a few seconds at most,
+      // so one that never ends — a stream — does not hold the resolution up for good.
       let answering = 0;
       let waiting: (() => void)[] = [];
       const idle = (): Promise<void> => (answering === 0 ? Promise.resolve() : new Promise((resolve) => waiting.push(resolve)));
       const holding = (_req: unknown, res: ServerResponse, next: () => void): void => {
+        answeringFor(res);
+        next();
+      };
+      const answeringFor = (res: ServerResponse): void => {
         answering += 1;
         let done = false;
         const end = (): void => {
@@ -1308,7 +1319,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         longest.unref();
         res.once('finish', end);
         res.once('close', end);
-        next();
       };
       // The types of `fudic:<id>`, on disk before the editor or the live check asks (SDD-60
       // §3.11), and again whenever a `.fudapi` — or the `package.json` that lists the libraries
@@ -1720,6 +1730,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           next();
           return;
         }
+        if (id !== MAIN_ID && !id.startsWith(`${MAIN_ID}?`)) answeringFor(res);
         server
           .transformRequest(id)
           .then((result) => {
