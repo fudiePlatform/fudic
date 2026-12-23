@@ -826,3 +826,11 @@ de las precargas de ninguna página: solo lo cambia una pieza nueva o una que de
   `vite preview` y comparadas con lo que servía `a6fdb8cd` (el commit de la foto), sacado en un
   worktree aparte con el mismo test: `vite/test/build-request-pages.test.ts`. Se apartan el nonce,
   las huellas de las URL y el orden de las precargas del runtime, que esta misma SDD cambió.
+- *El worker, probado (criterio 23).* En `examples/workspace`, la página que pinta el worker es,
+  quitado el nonce de cada respuesta, la que pinta el servidor. Primer byte del cuerpo medido por
+  los eventos de red del navegador, en el `close` 51331311177: servidor 16,06 ms (completa
+  16,06 ms), worker 6,75 ms (completa 6,75 ms).
+- *Los tests de vite importan lo que el build escribe en `.fudic` como lo importa Node*, no a través
+  del runner, que lo transformaba otra vez y mapeaba la pila con su propio mapa. El de los mapas
+  del servidor (criterio 19 de SDD-60) lee ahora el marco con el mapa que Node cargó, porque el
+  runner formatea las pilas a su manera.
