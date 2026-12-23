@@ -145,6 +145,8 @@ describe('the dev server', () => {
     body: string;
     setHeader(k: string, v: string): void;
     end(b?: string): void;
+    /** A real `ServerResponse` has it: dev counts a script it serves as answered until it ends. */
+    once(event: string, listener: () => void): Res;
   }
   const res = (): Res => ({
     headers: {},
@@ -154,6 +156,9 @@ describe('the dev server', () => {
     },
     end(b = '') {
       this.body = b;
+    },
+    once() {
+      return this;
     },
   });
 
