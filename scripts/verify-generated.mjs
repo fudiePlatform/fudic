@@ -135,7 +135,7 @@ async function main() {
   const stop = await startRegistry({ build: !flags.has('--no-build') });
   const at = mkdtempSync(join(tmpdir(), 'fudic-verify-'));
   // Installs resolve `@fudic/*` from the registry the packages were just published to.
-  const env = { ...process.env, npm_config_registry: REGISTRY };
+  const env = { ...process.env, pnpm_config_registry: REGISTRY };
   let failed;
   try {
     const run = [

@@ -17,7 +17,7 @@ hay a partir del §1 queda para después de publicar** y se volverá a pensar en
   este repo.
 - [ ] `close` completo y `pack` en verde. `pack` prueba los paquetes en proyectos recién creados y deja
   para descargar los 31 y la extensión de cada plataforma.
-- [ ] **Pedro:** `npm login`, y `node scripts/publish-npm.mjs <carpeta> --publish`. Sin `--publish` solo
+- [ ] **Pedro:** `npm login --registry=https://registry.npmjs.org/`, y `node scripts/publish-npm.mjs <carpeta> --publish`. Sin `--publish` solo
   dice lo que haría. Si se corta, se repite y sigue donde estaba.
 - [ ] **Pedro:** crear el publisher `fudic` en <https://marketplace.visualstudio.com/manage> y subir ahí
   los seis `.vsix`. El identificador queda en `fudic.fudic-vscode`, y ya no se podrá cambiar.

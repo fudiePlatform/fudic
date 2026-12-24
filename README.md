@@ -100,7 +100,7 @@ One-shot, configuring nothing:
 
 ```sh
 npm install -g @fudic/cli --registry http://localhost:4873/
-npm_config_registry=http://localhost:4873 pnpm install     # pnpm, whole registry for one command
+pnpm_config_registry=http://localhost:4873 pnpm install     # pnpm, whole registry for one command
 ```
 
 ### Remove it

@@ -4,7 +4,7 @@
  *   node scripts/publish-npm.mjs <folder with the .tgz>             what would be published
  *   node scripts/publish-npm.mjs <folder with the .tgz> --publish   publishes it
  *
- * It needs the npm session of someone who can publish in @fudic (`npm login`). A package goes out
+ * It needs the npm session of someone who can publish in @fudic (`npm login --registry=https://registry.npmjs.org/`). A package goes out
  * after the ones it depends on, so nobody installs one whose dependencies are not there yet. What is
  * already on npm is skipped: if it stops halfway, run it again.
  */
@@ -12,6 +12,9 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+
+/** Said on every publish: a machine that tries unpublished versions has `@fudic` on the local registry. */
+const NPM = 'https://registry.npmjs.org/';
 
 const [folder, flag] = process.argv.slice(2);
 if (folder === undefined || (flag !== undefined && flag !== '--publish')) {
@@ -45,7 +48,7 @@ while (pending.size > 0) {
 
 /** Whether npm already has this version. Anything but a clear yes or no stops the script. */
 async function isPublished(name, version) {
-  const answer = await fetch(`https://registry.npmjs.org/${name.replace('/', '%2f')}/${version}`);
+  const answer = await fetch(`${NPM}${name.replace('/', '%2f')}/${version}`);
   if (answer.status === 404) return false;
   if (answer.ok) return true;
   throw new Error(`npm answered ${answer.status} for ${name}@${version}`);
@@ -59,7 +62,7 @@ for (const { name, version, path } of order) {
   }
   if (flag === '--publish') {
     const windows = process.platform === 'win32';
-    const { status } = spawnSync('npm', ['publish', windows ? `"${path}"` : path, '--access', 'public'], { stdio: 'inherit', shell: windows });
+    const { status } = spawnSync('npm', ['publish', windows ? `"${path}"` : path, '--access', 'public', `--@fudic:registry=${NPM}`], { stdio: 'inherit', shell: windows });
     if (status !== 0) {
       console.error(`\n✗ ${name}@${version} was not published. Fix it and run this again: it goes on from here.`);
       process.exit(1);
