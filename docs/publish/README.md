@@ -48,8 +48,9 @@ normas valen para todas las fases, de la 0 a la 6. **Lo que no está escrito en 
 
 ### 3.1 La regla básica
 
-**Una fase = una rama = un worktree = un pull request.** Una sesión no empieza otra fase al acabar la
-suya: la siguiente la hace una sesión nueva, desde `main` ya actualizado.
+**Un solo worktree para todo, `publish-packages`. Una fase = una rama = un pull request.** Las fases van
+de una en una, así que basta con cambiar de rama dentro del mismo worktree: no se crea otro ni se
+reinstala todo. Al acabar una fase, la siguiente la hace una sesión nueva, desde `main` ya actualizado.
 
 Dentro de una fase se sigue la skill `implementar`: bucle, commits, tests, cobertura y, si hace falta,
 sus dos sesiones (código y tests). Donde la skill y este apartado no coincidan, manda este apartado:
@@ -73,11 +74,9 @@ La sesión de cada fase actualiza **solo su fila**, y pone en `hecha` la anterio
 | 1. Una versión | Fase 0 | D1 a D5 | pendiente | |
 | 2. Los paquetes | Fase 1 | — | pendiente | |
 | 3. Workflow de npm | Fases 1 y 2 | D7, D9 | pendiente | |
-| 4. La extensión | Fase 1; la T27, también la 3 | D7, D8 | pendiente | |
+| 4. La extensión | Fase 3 | D7, D8 | pendiente | |
 | 5. Estreno | Fases 0 a 4 | todas | pendiente | |
 | 6. Contarlo | Fase 5 | — | pendiente | |
-
-Solo la 4 puede ir a la vez que la 2 o la 3. Las demás, de una en una.
 
 ### 3.3 El fichero de la fase
 
@@ -96,8 +95,10 @@ documento, para que el progreso esté en un único sitio.
 1. Leer este documento entero y los `fase-N.md` de las fases que necesita.
 2. Comprobar que el PR de esas fases está fusionado, con todas sus casillas marcadas, y que las
    decisiones que pide el §3.2 están cerradas. Si no, parar y decirlo.
-3. Comprobar que nadie la tiene ya: `gh pr list` y `git worktree list`.
-4. `EnterWorktree` con el nombre `publish-fase-N`, y `pnpm install`.
+3. Comprobar que nadie la tiene ya: `gh pr list`.
+4. Entrar en el worktree que ya existe (`EnterWorktree` con la ruta `.claude/worktrees/publish-packages`),
+   comprobar que está limpio, `git fetch` y `git switch --no-track -c publish-fase-N origin/main`.
+   `pnpm install` solo pone al día lo que haya cambiado.
 5. Escribir el diseño, poner la fila en `diseño` y la de la fase anterior en `hecha`, commit, push y **pull request en borrador**. Ese PR
    es lo que indica que la fase está cogida.
 6. Esperar a que Pedro apruebe el diseño.
@@ -120,7 +121,7 @@ Antes de parar, o si la conversación se alarga demasiado, la sesión deja todo 
 escribe en el diario: qué está hecho, qué queda a medias, qué ha descubierto y cuál es el siguiente
 paso.
 
-Quien retoma entra en ese mismo worktree, lee este documento, el fichero de la fase y el PR, y sigue
+Quien retoma entra en el worktree, en la rama de la fase, lee este documento, el fichero de la fase y el PR, y sigue
 por la primera casilla sin marcar. No vuelve a discutir lo ya decidido.
 
 ### 3.7 Cerrar una fase
