@@ -1,0 +1,9 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="server" href="./docs.fudapi">
+
+<head>
+  <title>Fudic</title>
+  <meta name="description" content="Fudic">
+</head>
+
+<h1><a href=@data.start>Fudic</a></h1>

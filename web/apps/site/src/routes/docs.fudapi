@@ -1,0 +1,4 @@
+# `/docs` has no page of its own: it goes to the first one of the documentation.
+# Its handler is in src/server/routes/docs.ts.
+load ssr
+  start  str
