@@ -90,8 +90,8 @@ jobs:
             node scripts/verify-vsix.mjs
             pnpm run package --target "$target" --out "fudic-vscode-$target.vsix"
             # Both binaries, and of this platform only.
-            unzip -Z1 "fudic-vscode-$target.vsix" | grep '\.node$' | tee natives
-            [ "$(wc -l < natives)" = 2 ] && [ "$(grep -c "binding-$target" natives)" = 2 ]
+            unzip -Z1 "fudic-vscode-$target.vsix" | grep '\.node$' | tee "$RUNNER_TEMP/natives"
+            [ "$(wc -l < "$RUNNER_TEMP/natives")" = 2 ] && [ "$(grep -c "binding-$target" "$RUNNER_TEMP/natives")" = 2 ]
           done
       - uses: actions/upload-artifact@v4
         with:
