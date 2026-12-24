@@ -140,6 +140,11 @@ una spec aterrice.
   SDD; implementa solo lo que la spec actual posee.
 - **No añadir `package-lock.json` / `yarn.lock`.** pnpm es el único gestor de paquetes.
 
+## Publicar una versión
+
+La guía es [`docs/publish/README.md`](../docs/publish/README.md): léela antes de tocar versiones, npm o el
+Marketplace. Publicar siempre lo ordena Pedro.
+
 ## Comandos
 
 Ejecuta desde la raíz del repo (los scripts raíz hacen fan-out con `pnpm -r`), o acota
