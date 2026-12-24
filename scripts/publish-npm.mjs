@@ -1,5 +1,5 @@
 /**
- * Publishes to npm the tarballs of the `pack` workflow:
+ * Publishes to npm the tarballs of the `release` workflow:
  *
  *   node scripts/publish-npm.mjs <folder with the .tgz>             what would be published
  *   node scripts/publish-npm.mjs <folder with the .tgz> --publish   publishes it

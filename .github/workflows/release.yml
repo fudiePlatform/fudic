@@ -1,20 +1,33 @@
-# What gets published, ready to download: the npm tarballs of @fudic/* and the VS Code extension for
-# each platform. It publishes nothing. Before packing, the packages go to a registry of the runner
-# and projects made with `fudic new` and the generators install from it and pass their tests.
-# By hand, or by pushing to a `publish/*` or `worktree-publish-*` branch.
-name: pack
+# A version of fudic, from the build to npm and the VS Code Marketplace.
+#
+# To release: `node scripts/set-version.mjs <version>`, merge it to main, and run this by hand on main
+# with `publish` marked. Everything is packed and tried first; then it goes to npm, then the
+# extension for the six platforms, and last the tag and the GitHub release. No token is kept
+# anywhere: npm and the Marketplace trust this file of this repository, by its name. If it stops
+# halfway, run it again: what is already published is skipped.
+#
+# Without `publish`, or by pushing to a `publish/*` branch, it packs and tries, and leaves the files to
+# download. The packages go to a registry of the runner, and projects made with `fudic new` and the
+# generators install from it and pass their tests.
+name: release
 
 on:
   push:
-    branches: ['publish/*', 'worktree-publish-*']
+    branches: ['publish/*']
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish it: npm, Marketplace and tag. Only from main.'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: pack-${{ github.ref }}
-  cancel-in-progress: true
+  group: release-${{ github.ref }}
+  # Never in the middle of publishing.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   npm:
@@ -90,3 +103,56 @@ jobs:
           name: extension-${{ matrix.target }}
           path: packages/vscode/fudic-vscode-${{ matrix.target }}.vsix
           if-no-files-found: error
+
+  publish-npm:
+    needs: [npm, extension]
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 brings npm 10.
+      - run: npm install --global npm@11.21.3
+      - uses: actions/download-artifact@v7
+        with:
+          name: npm
+          path: ${{ runner.temp }}/npm
+      - run: node scripts/publish-npm.mjs "$RUNNER_TEMP/npm" --publish
+
+  publish-extension:
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: extension-*
+          path: ${{ runner.temp }}/extension
+          merge-multiple: true
+      # The first vsce with trusted publishing is 4; the repo packages with 3.9.2.
+      - run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath "$RUNNER_TEMP"/extension/*.vsix
+
+  tag:
+    needs: publish-extension
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          version="v$(jq -r .version packages/core/package.json)"
+          gh release view "$version" > /dev/null 2>&1 || gh release create "$version" --target "$GITHUB_SHA" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

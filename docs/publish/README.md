@@ -15,7 +15,7 @@ hay a partir del §1 queda para después de publicar** y se volverá a pensar en
 - [x] Las librerías que crea `fudic new` piden `^0.1.0`, para que no se queden fuera con la 0.1.1.
 - [x] `@web/ui` y `@fudic/tsconfig` son privados: se publican **31** paquetes. El segundo solo lo usa
   este repo.
-- [ ] `close` completo y `pack` en verde. `pack` prueba los paquetes en proyectos recién creados y deja
+- [x] `close` completo y el empaquetado en verde. Prueba los paquetes en proyectos recién creados y deja
   para descargar los 31 y la extensión de cada plataforma.
 - [ ] **Pedro:** `npm login --registry=https://registry.npmjs.org/`, y `node scripts/publish-npm.mjs <carpeta> --publish`. Sin `--publish` solo
   dice lo que haría. Si se corta, se repite y sigue donde estaba.
@@ -23,6 +23,18 @@ hay a partir del §1 queda para después de publicar** y se volverá a pensar en
   los seis `.vsix`. El identificador queda en `fudic.fudic-vscode`, y ya no se podrá cambiar.
 - [ ] Probar como un usuario: instalar la CLI desde npm, `fudic new`, y la extensión desde VS Code.
 - [ ] Fusionar esta rama y desplegar la web.
+
+**Las siguientes versiones, desde GitHub.** `release.yml` lo hace todo sin tokens ni códigos: empaqueta,
+prueba, publica en npm y en el Marketplace, y crea el tag. Escrito; se estrena con la 0.1.1.
+
+- [ ] Fusionar esta rama: GitHub solo ofrece el botón si el workflow está en `main`.
+- [ ] **Pedro, justo antes de la 0.1.1:** `node scripts/trust-npm.mjs --yes`, con los 31 ya en npm. La
+  confianza caduca si no se publica con ella en dos días.
+- [ ] **Pedro:** en el publisher del Marketplace, página *Trusted Publishing*: repositorio
+  `fudiePlatform/fudic`, workflow `release.yml`, sin entorno.
+
+Después, cada versión son tres pasos: `node scripts/set-version.mjs X.Y.Z` y fusionar, `close` completo en
+verde, y lanzar `release` en `main` con `publish` marcado.
 
 ## 1. De dónde partimos
 
