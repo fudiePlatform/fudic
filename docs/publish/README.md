@@ -89,6 +89,7 @@ les cambia nada.
 | Qué pasa | Qué hacer |
 |---|---|
 | Se corta a la mitad | Repetir lo mismo, el botón o el comando. Lo ya publicado se salta |
+| Un paquete nuevo sale como `0.0.0-stage` en npm | Normal: npm lo revisa unos minutos y después muestra el bueno |
 | npm pide la verificación en cada paquete | Marcar la casilla de los 5 minutos en la página que abre |
 | `401` o `ENEEDAUTH` en la terminal | `npm login --registry=https://registry.npmjs.org/` |
 | El botón falla en `publish-npm` por permisos | La confianza no está activada o caducó: repetir `trust-npm.mjs` |

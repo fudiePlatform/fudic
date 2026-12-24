@@ -46,15 +46,22 @@ while (pending.size > 0) {
   }
 }
 
-/** Whether npm already has this version. Anything but a clear yes or no stops the script. */
-async function isPublished(name, version) {
+/**
+ * `yes`, `no` or `processing`: npm holds the first version of a new package for some minutes, with a
+ * `0.0.0-stage` in its place. Anything but a clear answer stops the script.
+ */
+async function stateOf(name, version) {
   let problem;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     if (attempt > 0) await new Promise((done) => setTimeout(done, attempt * 2000));
     try {
-      const answer = await fetch(`${NPM}${name.replace('/', '%2f')}/${version}`);
-      if (answer.status === 404) return false;
-      if (answer.ok) return true;
+      const answer = await fetch(`${NPM}${name.replace('/', '%2f')}`);
+      if (answer.status === 404) return 'no';
+      if (answer.ok) {
+        const { versions = {}, 'dist-tags': tags = {} } = await answer.json();
+        if (version in versions) return 'yes';
+        return tags.latest === '0.0.0-stage' ? 'processing' : 'no';
+      }
       problem = `npm answered ${answer.status}`;
     } catch (error) {
       // A dropped connection, not an answer: ask again.
@@ -66,19 +73,19 @@ async function isPublished(name, version) {
 
 // All asked before the first one goes out: `npm publish` can wait minutes for the second factor, and
 // by then npm has closed the connection.
-const published = await Promise.all(order.map(({ name, version }) => isPublished(name, version)));
+const states = await Promise.all(order.map(({ name, version }) => stateOf(name, version)));
 
 let out = 0;
 for (const [index, { name, version, path }] of order.entries()) {
-  if (published[index]) {
-    console.log(`= ${name}@${version} is already on npm`);
+  if (states[index] !== 'no') {
+    console.log(states[index] === 'yes' ? `= ${name}@${version} is already on npm` : `~ ${name}@${version} is sent; npm is still checking it`);
     continue;
   }
   if (flag === '--publish') {
     const windows = process.platform === 'win32';
     const { status } = spawnSync('npm', ['publish', windows ? `"${path}"` : path, '--access', 'public', `--@fudic:registry=${NPM}`], { stdio: 'inherit', shell: windows });
-    // npm takes a while to show what it just accepted: a second run may try one that is already in.
-    if (status !== 0 && !(await isPublished(name, version))) {
+    // npm takes a while to show what it just accepted: a run right after another may try one that is already in.
+    if (status !== 0 && (await stateOf(name, version)) === 'no') {
       console.error(`\n✗ ${name}@${version} was not published. Fix it and run this again: it goes on from here.`);
       process.exit(1);
     }
