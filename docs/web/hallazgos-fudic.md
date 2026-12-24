@@ -3417,3 +3417,23 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   - No se apunta nada dentro de un bloque (`@if`, `@foreach`) ni donde los valores se evalúan en su
     sitio (`@{ }`).
   - Test: `compiler/test/emit/hydrate/recorded.test.ts`.
+
+## 175. A veces, en dev, una página espera más de 5 segundos a `/fudic-sw.js`
+
+- **Qué pasó.** En el `close` de `main` tras el merge de sdd-92 (run 51467536065, 2026-12-24), el test
+  del banco «the binary on examples/basic › exits 0 and prints the three criteria of app-card»
+  (`packages/workbench/test/browser/run.test.ts`) dio 28 de 29: el criterio `lista-las-personas` de
+  `page-usuarios` acabó en «the page did not settle in 5509 ms; still pending: GET /fudic-sw.js». Iba
+  justo detrás de `page-espera`, cuyo flujo el navegador corta al irse (el `AbortError` del log).
+  El mismo commit, relanzado (run 51470174179), salió en verde.
+- **Lo que se sabe.**
+  - Es el síntoma que el arreglo del 172 (5acfa5ad) quiso quitar dejando pasar delante los scripts
+    que fudic sirve. Desde entonces, una vez de siete `close`.
+  - `/fudic-sw.js` se sirve en 22 ms con el servidor arrancado, y antes de ese criterio ya se había
+    pedido muchas veces (`flow-alta-de-usuario` trabaja sin red con el worker).
+  - En local, el banco entero sobre `examples/basic` con el proceso atado a dos núcleos: 29 de 29.
+- **Sin saber.** Si la petición llegó al servidor de dev y se quedó en `transformRequest`, o si la
+  retuvo el navegador (la comprobación de actualización del worker al navegar). El log no lo dice:
+  dev no apunta las peticiones de scripts.
+- **Siguiente paso.** Apuntar en dev cuándo entra y cuándo sale cada petición de `/fudic-sw.js`, y
+  repetir el banco en un runner de dos núcleos hasta que falle.
