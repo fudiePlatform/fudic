@@ -41,13 +41,14 @@ const ADDONS = [
   { name: 'oxfmt', scope: '@oxfmt', owner: '../../formatter/package.json' },
 ];
 
-const target = process.argv[2];
+/** Never «whichever is installed»: with those of every platform there, the first is another machine's. */
+const target = process.argv[2] ?? `${process.platform}-${process.arch}`;
 
-/** Whether a binding is the one wanted: `binding-win32-x64-msvc` for `win32-x64`. Linux is glibc, not musl. */
+/** Whether a binding is the one wanted: `binding-win32-x64-msvc` for `win32-x64`. A Linux package is glibc. */
 function isWanted(dependency) {
-  if (target === undefined) return true;
   const platform = dependency.slice(dependency.indexOf('/binding-') + '/binding-'.length);
-  return platform === target || platform === `${target}-msvc` || platform === `${target}-gnu`;
+  const suffixes = ['', '-msvc', '-gnu', ...(process.argv[2] === undefined ? ['-musl'] : [])];
+  return suffixes.some((suffix) => platform === `${target}${suffix}`);
 }
 
 /** Where a package lives, and which of its optional bindings is wanted and installed. */
@@ -86,7 +87,7 @@ const missing = located.filter((addon) => addon.binding === undefined);
 
 if (missing.length > 0) {
   for (const addon of missing) {
-    console.error(`no ${addon.scope} binding is installed for ${target ?? 'this platform'}; nothing to vendor.`);
+    console.error(`no ${addon.scope} binding is installed for ${target}; nothing to vendor.`);
   }
   process.exit(1);
 }
