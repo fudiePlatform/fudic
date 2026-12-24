@@ -63,7 +63,7 @@ npx fudic add cloudflare</code></pre>
 <pre class="output" translate="no"><code>my-app deploys to cloudflare: fudic build prepares it, fudic deploy publishes it
   deploy in fudic.json: cloudflare, group my-app
   wrangler.jsonc: yours, for what is your account's (routes, vars, bindings)
-  @@fudic/cloudflare 0.0.1, wrangler 4.172.1 in devDependencies
+  @@fudic/cloudflare 0.1.0, wrangler 4.172.1 in devDependencies
   esbuild, workerd allowed to build in pnpm-workspace.yaml
   .dev.vars*, .wrangler/ ignored by git in .gitignore</code></pre>
 

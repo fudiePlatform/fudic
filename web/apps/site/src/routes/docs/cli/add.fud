@@ -93,7 +93,7 @@ dry run — nothing written
 --- package.json
 +++ package.json
 @@@@ line 17 @@@@
-+    "@@fudic/i18n": "0.0.1",
++    "@@fudic/i18n": "0.1.0",
 --- fudic.json
 +++ fudic.json
 @@@@ line 7 @@@@
@@ -146,7 +146,7 @@ dry run — nothing written
 @@@@ line 29 @@@@
 -    "vitest": "4.1.9"
 +    "vitest": "4.1.9",
-+    "@@fudic/cloudflare": "0.0.1",
++    "@@fudic/cloudflare": "0.1.0",
 +    "wrangler": "4.172.1"
 --- tsconfig.json
 +++ tsconfig.json

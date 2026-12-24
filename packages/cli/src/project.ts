@@ -14,7 +14,7 @@ import type { ForeignTag } from './tag.js';
 import type { CliError, FileChange } from './types.js';
 
 /** Exact dependency versions the generated project pins (repo rule: no `^`, no `~`). */
-export const FUDIC_VERSION = '0.0.1';
+export const FUDIC_VERSION = '0.1.0';
 export const VITE_VERSION = '8.0.16';
 export const VITEST_VERSION = '4.1.9';
 /**

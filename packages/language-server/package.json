@@ -1,6 +1,6 @@
 {
   "name": "@fudic/language-server",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Editor-agnostic LSP server for .fud files — Volar over the virtual TypeScript projection.",
   "type": "module",
   "license": "MIT",

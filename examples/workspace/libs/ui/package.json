@@ -21,7 +21,7 @@
     "@fudic/example-guia": "workspace:*"
   },
   "peerDependencies": {
-    "@fudic/compiler": "0.0.1",
+    "@fudic/compiler": "0.1.0",
     "@fudic/core": "workspace:*",
     "@fudic/dom": "workspace:*"
   },

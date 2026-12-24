@@ -1,2 +1,2 @@
 /** The fudic version every answer carries. */
-export const VERSION = '0.0.1';
+export const VERSION = '0.1.0';

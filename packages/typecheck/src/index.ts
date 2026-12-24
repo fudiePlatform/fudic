@@ -7,7 +7,7 @@
  * the build fails on — by construction, not by keeping two copies in step.
  */
 
-export const VERSION = '0.0.1';
+export const VERSION = '0.1.0';
 
 // The shared machine (§3.1).
 export { parseFud, type ParsedFud } from './parse.js';

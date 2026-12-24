@@ -49,7 +49,7 @@ repo no se toca: ni una copia en el workspace ni un cambio en `pnpm-lock.yaml`.
    ```sh
    cd my-app
    { echo "overrides:"; for f in <scratchpad>/fudic-tgz/fudic-*.tgz; do
-       b=$(basename "$f" -0.0.1.tgz); echo "  '@fudic/${b#fudic-}': 'file:$f'"; done; } > pnpm-workspace.yaml
+       b=$(basename "$f" -0.1.0.tgz); echo "  '@fudic/${b#fudic-}': 'file:$f'"; done; } > pnpm-workspace.yaml
    pnpm install
    rm pnpm-workspace.yaml
    ```

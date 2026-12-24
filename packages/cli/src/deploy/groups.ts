@@ -75,7 +75,7 @@ export interface ReadyGroup {
   readonly prepared: Prepared;
 }
 
-/** How the CLI names a group's connector: `cloudflare (@fudic/cloudflare 0.0.1)`, `@acme/x 1.2.0`. */
+/** How the CLI names a group's connector: `cloudflare (@fudic/cloudflare 0.1.0)`, `@acme/x 1.2.0`. */
 export function connectorLabel(target: string, found: ConnectorPackage): string {
   const pkg = found.version === '' ? found.name : `${found.name} ${found.version}`;
   return target === found.name ? pkg : `${target} (${pkg})`;

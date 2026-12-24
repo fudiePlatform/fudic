@@ -1,6 +1,6 @@
 {
   "name": "@fudic/terms",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The terms .fudspec criteria are written with: the ctx a term receives over a real Playwright page, its types, and the stock vocabulary.",
   "type": "module",
   "license": "MIT",

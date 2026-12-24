@@ -60,8 +60,8 @@ npx fudic g form signup --skip-test</code></pre>
 <pre class="output" translate="no"><code>Created form signupForm in src/forms/
   signup.fudapi    its fields, their rules and their texts: import it from fudic:forms/signup
 
-  Added @@fudic/forms 0.0.1 to my-app (it was not there)
-  Added @@fudic/http 0.0.1 to my-app (it was not there)</code></pre>
+  Added @@fudic/forms 0.1.0 to my-app (it was not there)
+  Added @@fudic/http 0.1.0 to my-app (it was not there)</code></pre>
 
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <code>--skip-test</code>, la CLI no crea el test del formulario. Enlaza el formulario desde la página, con un campo para el nombre, otro para el alias y otro para la edad:</p>
 

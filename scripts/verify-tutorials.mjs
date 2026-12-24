@@ -134,7 +134,8 @@ async function main() {
   const stopRegistry = await startRegistry({ build: !flags.has('--no-build') });
   const at = mkdtempSync(join(tmpdir(), 'fudic-tutorials-'));
   // Installs resolve `@fudic/*` from the registry the packages were just published to.
-  const env = { ...process.env, npm_config_registry: REGISTRY };
+  // On CI pnpm would refuse an install that adds a dependency; on a person's machine it does not.
+  const env = { ...process.env, pnpm_config_registry: REGISTRY, pnpm_config_frozen_lockfile: 'false' };
   const failed = [];
   const backed = new Set();
   try {

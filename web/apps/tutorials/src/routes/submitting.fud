@@ -68,7 +68,7 @@ npx fudic g api src/routes/index.fud</code></pre>
 <pre translate="no"><code>npx fudic add forms</code></pre>
 </ui-code>
 
-<pre class="output" translate="no"><code>Added @@fudic/forms 0.0.1 to my-app
+<pre class="output" translate="no"><code>Added @@fudic/forms 0.1.0 to my-app
   Installed dependencies (pnpm)</code></pre>
 
 <h2 id="declare">2. Declara la función y su formulario</h2>

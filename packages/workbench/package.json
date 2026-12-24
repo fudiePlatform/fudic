@@ -1,6 +1,6 @@
 {
   "name": "@fudic/workbench",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The workbench: one component, its acceptance criteria run in a real browser, green or red on every save.",
   "type": "module",
   "license": "MIT",

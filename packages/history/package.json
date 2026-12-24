@@ -1,6 +1,6 @@
 {
   "name": "@fudic/history",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The history of each fudic piece: a `.fudlog` next to its `.fud`, in git and append-only, with who approved its criteria, every run of its tests and criteria, and the hashes that say whether they still hold.",
   "type": "module",
   "license": "MIT",

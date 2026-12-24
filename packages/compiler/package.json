@@ -1,6 +1,6 @@
 {
   "name": "@fudic/compiler",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Compiler for .fud files — a UI framework based on Declarative Shadow DOM.",
   "type": "module",
   "license": "MIT",

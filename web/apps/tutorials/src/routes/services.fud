@@ -60,7 +60,7 @@ npx fudic g service cart</code></pre>
   cart.service.ts         class Cart, registered in the root: inject(Cart) anywhere
   cart.service.test.ts    unit test
 
-  Added @@fudic/di 0.0.1 to my-app (it was not there)</code></pre>
+  Added @@fudic/di 0.1.0 to my-app (it was not there)</code></pre>
 
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La inyección de dependencias de Fudic está en <code>@@fudic/di</code>, un paquete aparte. La CLI lo añade al proyecto la primera vez que creas un servicio, y lo instala.</p>
 

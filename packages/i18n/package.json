@@ -1,6 +1,6 @@
 {
   "name": "@fudic/i18n",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Translations and pipes for fudic — formatter presets as data, the ICU subset messages are written in, the runtime pieces that format and choose a plural, and the catalog.",
   "type": "module",
   "license": "MIT",

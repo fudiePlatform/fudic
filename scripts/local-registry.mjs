@@ -178,7 +178,7 @@ async function main() {
 The registry is up at ${REGISTRY}.
 
   # a generated project that installs for real:
-  npm_config_registry=${REGISTRY} node packages/cli/dist/bin.js new demo --cwd <somewhere>
+  pnpm_config_registry=${REGISTRY} node packages/cli/dist/bin.js new demo --cwd <somewhere>
 
 Ctrl-C stops it. Everything it serves lives in .local-registry/ and is thrown away on the
 next run.`);

@@ -89,7 +89,7 @@ dry run — nothing written
 --- package.json
 +++ package.json
 @@@@ line 14 @@@@
-+    "@@fudic/http": "0.0.1",</code></pre>
++    "@@fudic/http": "0.1.0",</code></pre>
 </ui-code>
 
 <h2 id="details">Detalles</h2>

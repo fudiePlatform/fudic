@@ -52,7 +52,7 @@
 <pre class="output" translate="no"><code>my-app deploys to cloudflare: fudic build prepares it, fudic deploy publishes it
   deploy in fudic.json: cloudflare, group my-app
   wrangler.jsonc: yours, for what is your account's (routes, vars, bindings)
-  @@fudic/cloudflare 0.0.1, wrangler 4.172.1 in devDependencies
+  @@fudic/cloudflare 0.1.0, wrangler 4.172.1 in devDependencies
   esbuild, workerd allowed to build in pnpm-workspace.yaml
   .dev.vars*, .wrangler/ ignored by git in .gitignore</code></pre>
 
@@ -166,7 +166,7 @@ const photos = env.PHOTOS;</code></pre>
 
 <p>Cloudflare guarda cada versión de un Worker, con sus ficheros. Tras publicar, <code>fudic deploy</code> enseña la versión y el comando que vuelve a la anterior:</p>
 
-<pre class="output" translate="no"><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
+<pre class="output" translate="no"><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.1.0)
   …
   https://fudic-staging.pedrohurt.workers.dev
   version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging</code></pre>

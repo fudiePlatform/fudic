@@ -1,6 +1,6 @@
 {
   "name": "@fudic/dom",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Isomorphic DOM contract and browser adapter for fudic — a UI framework based on Declarative Shadow DOM.",
   "type": "module",
   "license": "MIT",

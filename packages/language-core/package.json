@@ -1,6 +1,6 @@
 {
   "name": "@fudic/language-core",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Virtual TypeScript emitter for .fud files — the projection the language server hands to tsserver.",
   "type": "module",
   "license": "MIT",

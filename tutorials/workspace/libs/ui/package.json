@@ -19,23 +19,23 @@
     "spec": "fudic-workbench run --pass-with-no-specs"
   },
   "peerDependencies": {
-    "@fudic/core": "0.0.1",
-    "@fudic/dom": "0.0.1"
+    "@fudic/core": "0.1.0",
+    "@fudic/dom": "0.1.0"
   },
   "devDependencies": {
-    "@fudic/cli": "0.0.1",
-    "@fudic/core": "0.0.1",
-    "@fudic/dom": "0.0.1",
-    "@fudic/ssr": "0.0.1",
-    "@fudic/terms": "0.0.1",
-    "@fudic/testing": "0.0.1",
-    "@fudic/vite": "0.0.1",
-    "@fudic/workbench": "0.0.1",
+    "@fudic/cli": "0.1.0",
+    "@fudic/core": "0.1.0",
+    "@fudic/dom": "0.1.0",
+    "@fudic/ssr": "0.1.0",
+    "@fudic/terms": "0.1.0",
+    "@fudic/testing": "0.1.0",
+    "@fudic/vite": "0.1.0",
+    "@fudic/workbench": "0.1.0",
     "vite": "8.0.16",
     "vitest": "4.1.9"
   },
   "dependencies": {
-    "@fudic/guide": "0.0.1",
+    "@fudic/guide": "0.1.0",
     "@shop/brand": "workspace:*"
   }
 }

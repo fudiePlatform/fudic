@@ -15,6 +15,6 @@
     "./tokens.css": "./src/tokens.css"
   },
   "dependencies": {
-    "@fudic/guide": "0.0.1"
+    "@fudic/guide": "0.1.0"
   }
 }

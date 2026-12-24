@@ -9,7 +9,7 @@
  * The public surface grows here as the phases land; today it carries the version only.
  */
 
-export const VERSION = '0.0.1';
+export const VERSION = '0.1.0';
 
 export type {
   FudicInitializationOptions,

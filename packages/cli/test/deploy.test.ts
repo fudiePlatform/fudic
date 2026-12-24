@@ -60,7 +60,7 @@ export const connector = {
     state().log.push(['scaffold', project.id, project.group, project.workspace ?? null]);
     return {
       files: [{ path: project.root + '/wrangler.jsonc', content: '{ "compatibility_date": "2026-12-01" }\\n' }],
-      devDependencies: { '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' },
+      devDependencies: { '@fudic/cloudflare': '0.1.0', wrangler: '4.172.1' },
       types: ['worker-configuration.d.ts'],
       allowBuilds: ['esbuild', 'workerd'],
       ignored: { dir: project.root, entries: ['.dev.vars*', '.wrangler/'] },
@@ -81,7 +81,7 @@ function onDisk(path: string, text: string): void {
 
 /** Installs the stand-in connector under `root`. */
 function installConnector(root: string): void {
-  onDisk(`${root}/node_modules/@fudic/cloudflare/package.json`, JSON.stringify({ name: '@fudic/cloudflare', version: '0.0.1', exports: { '.': { import: './index.mjs' } } }));
+  onDisk(`${root}/node_modules/@fudic/cloudflare/package.json`, JSON.stringify({ name: '@fudic/cloudflare', version: '0.1.0', exports: { '.': { import: './index.mjs' } } }));
   onDisk(`${root}/node_modules/@fudic/cloudflare/index.mjs`, CONNECTOR);
 }
 
@@ -191,8 +191,8 @@ describe('fudic deploy: build, prepare, publish', () => {
       ['deploy', 'demo', true],
     ]);
     // SDD-94 criterion 3: the connector and its version, named.
-    expect(ran.out).toContain('prepared demo with cloudflare (@fudic/cloudflare 0.0.1) · / · /prepared/demo');
-    expect(ran.out).toContain('▸ demo  would publish to cloudflare (@fudic/cloudflare 0.0.1)\n');
+    expect(ran.out).toContain('prepared demo with cloudflare (@fudic/cloudflare 0.1.0) · / · /prepared/demo');
+    expect(ran.out).toContain('▸ demo  would publish to cloudflare (@fudic/cloudflare 0.1.0)\n');
     expect(ran.out).toContain('https://demo.example.dev');
   });
 
@@ -203,7 +203,7 @@ describe('fudic deploy: build, prepare, publish', () => {
     const ran = await cli(fs, 'deploy');
     expect(ran.code).toBe(0);
     expect(calls().log.at(-1)).toEqual(['deploy', 'demo', false]);
-    expect(ran.out).toContain('▸ demo  publishing to cloudflare (@fudic/cloudflare 0.0.1)\n');
+    expect(ran.out).toContain('▸ demo  publishing to cloudflare (@fudic/cloudflare 0.1.0)\n');
   });
 
   it('a build that fails stops before preparing', async () => {
@@ -249,7 +249,7 @@ describe('fudic deploy: build, prepare, publish', () => {
 
 describe('a connector of another contract (SDD-94 criterion 2)', () => {
   const DEPLOY = { target: 'cloudflare', group: 'demo', options: {} };
-  const MESSAGE = 'connector @fudic/cloudflare 0.0.1 speaks contract 0 and this fudic speaks 1: update @fudic/cloudflare';
+  const MESSAGE = 'connector @fudic/cloudflare 0.1.0 speaks contract 0 and this fudic speaks 1: update @fudic/cloudflare';
 
   /** An app whose project has the stand-in connector rewritten by `edit`. */
   function stale(edit: (text: string) => string): MemoryFs {
@@ -280,7 +280,7 @@ describe('a connector of another contract (SDD-94 criterion 2)', () => {
   it('build: a newer contract says to update fudic', async () => {
     const ran = await cli(stale((text) => text.replace('contract: 1,', 'contract: 2,')), 'build');
     expect(ran.code).toBe(1);
-    expect(ran.err).toContain('connector @fudic/cloudflare 0.0.1 speaks contract 2 and this fudic speaks 1: update fudic');
+    expect(ran.err).toContain('connector @fudic/cloudflare 0.1.0 speaks contract 2 and this fudic speaks 1: update fudic');
   });
 
   it('preview: no group starts, and FUD1630 is said', async () => {
@@ -315,7 +315,7 @@ describe('a connector of another contract (SDD-94 criterion 2)', () => {
 
 describe('connectorLabel: how the CLI names a connector', () => {
   it('fudic’s by target and package; another by its package; the version left out when it has none', () => {
-    expect(connectorLabel('cloudflare', { name: '@fudic/cloudflare', version: '0.0.1' })).toBe('cloudflare (@fudic/cloudflare 0.0.1)');
+    expect(connectorLabel('cloudflare', { name: '@fudic/cloudflare', version: '0.1.0' })).toBe('cloudflare (@fudic/cloudflare 0.1.0)');
     expect(connectorLabel('@acme/x', { name: '@acme/x', version: '1.2.0' })).toBe('@acme/x 1.2.0');
     expect(connectorLabel('@acme/x', { name: '@acme/x', version: '' })).toBe('@acme/x');
   });
@@ -335,7 +335,7 @@ describe('fudic deploy --env, version and undo (SDD-94 §3.3, §4.2)', () => {
     const ran = await cli(ready(), 'deploy', '--env', 'staging', '--dry-run');
     expect(ran.code).toBe(0);
     expect(calls().log.at(-1)).toEqual(['deploy', 'demo', true, 'staging']);
-    expect(ran.out).toContain('▸ demo (staging)  would publish to cloudflare (@fudic/cloudflare 0.0.1)\n');
+    expect(ran.out).toContain('▸ demo (staging)  would publish to cloudflare (@fudic/cloudflare 0.1.0)\n');
   });
 
   it('without --env the connector gets none', async () => {
@@ -396,7 +396,7 @@ describe('fudic deploy --json (SDD-94 criterion 4)', () => {
         {
           group: 'demo',
           target: 'cloudflare',
-          connector: { name: '@fudic/cloudflare', version: '0.0.1' },
+          connector: { name: '@fudic/cloudflare', version: '0.1.0' },
           env: 'staging',
           urls: ['https://demo.example.dev'],
           version: '3f2a',
@@ -406,7 +406,7 @@ describe('fudic deploy --json (SDD-94 criterion 4)', () => {
       ],
     });
     expect(ran.stdout.endsWith('}\n')).toBe(true);
-    expect(ran.stderr).toContain('prepared demo with cloudflare (@fudic/cloudflare 0.0.1)');
+    expect(ran.stderr).toContain('prepared demo with cloudflare (@fudic/cloudflare 0.1.0)');
     expect(ran.stderr).toContain('▸ demo (staging)  publishing to cloudflare');
     expect(ran.stderr).toContain('version 3f2a');
     // Every build command it ran wrote on stderr.
@@ -620,7 +620,7 @@ describe('fudic add <target> (criterion 33)', () => {
     expect(calls().log).toEqual([['scaffold', 'demo', 'tienda', null]]);
     expect(fs.at('wrangler.jsonc')).toContain('compatibility_date');
     const pkg = JSON.parse(fs.at('package.json')) as { devDependencies: Record<string, string> };
-    expect(pkg.devDependencies).toEqual({ '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' });
+    expect(pkg.devDependencies).toEqual({ '@fudic/cloudflare': '0.1.0', wrangler: '4.172.1' });
     // Into the text: the author's comment and layout stay.
     expect(fs.at('tsconfig.json')).toBe('{\n  // mine\n  "compilerOptions": { "strict": true },\n  "include": ["worker-configuration.d.ts", "src"]\n}\n');
     expect(ran.commands.length).toBe(1);
@@ -720,7 +720,7 @@ describe('fudic add <target> (criterion 33)', () => {
       },
     );
     const pkg = JSON.parse(fs.at('package.json')) as Record<string, unknown>;
-    fs.write(`${root}/package.json`, JSON.stringify({ ...pkg, devDependencies: { '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' } }));
+    fs.write(`${root}/package.json`, JSON.stringify({ ...pkg, devDependencies: { '@fudic/cloudflare': '0.1.0', wrangler: '4.172.1' } }));
     installConnector(root);
     const tsBefore = fs.at('tsconfig.json');
     const ran = await cli(fs, 'add', 'cloudflare');

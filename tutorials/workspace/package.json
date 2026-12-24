@@ -11,8 +11,8 @@
     "spec": "fudic spec"
   },
   "devDependencies": {
-    "@fudic/cli": "0.0.1",
-    "@fudic/mcp": "0.0.1",
+    "@fudic/cli": "0.1.0",
+    "@fudic/mcp": "0.1.0",
     "typescript": "5.9.3"
   }
 }

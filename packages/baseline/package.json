@@ -1,6 +1,6 @@
 {
   "name": "@fudic/baseline",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "What Baseline a fudic project asks for: the compat keys of web-features with their dates, and the judge that says whether one passes a level.",
   "type": "module",
   "license": "MIT",

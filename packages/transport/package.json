@@ -1,6 +1,6 @@
 {
   "name": "@fudic/transport",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The client shell of fudic — a Service Worker that renders each route from its linked chunk and its data, streaming the HTML.",
   "type": "module",
   "license": "MIT",

@@ -64,7 +64,7 @@ npx fudic g component product --skip-test --skip-spec</code></pre>
   cart.service.ts         class Cart, provided by a component: provide(Cart) for its subtree
   cart.service.test.ts    unit test
 
-  Added @@fudic/di 0.0.1 to my-app (it was not there)</code></pre>
+  Added @@fudic/di 0.1.0 to my-app (it was not there)</code></pre>
 
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El producto va sin test ni criterios propios: solo tiene carrito dentro de una tienda, y el test de la tienda ya lo monta dentro.</p>
 

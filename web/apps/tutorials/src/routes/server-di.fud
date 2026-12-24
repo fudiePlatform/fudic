@@ -64,7 +64,7 @@ npx fudic g component hello --in src/routes/index.fud</code></pre>
   session.service.ts         class Session, registered in the root: inject(Session) anywhere
   session.service.test.ts    unit test
 
-  Added @@fudic/di 0.0.1 to my-app (it was not there)</code></pre>
+  Added @@fudic/di 0.1.0 to my-app (it was not there)</code></pre>
 
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida.</p>
 

@@ -57,7 +57,7 @@ cd my-app
 npx fudic add i18n --locales en,es</code></pre>
 </ui-code>
 
-<pre class="output" translate="no"><code>Added @@fudic/i18n 0.0.1 to my-app
+<pre class="output" translate="no"><code>Added @@fudic/i18n 0.1.0 to my-app
   Installed dependencies (pnpm)
   locales en, es in fudic.json: fudic translate writes their catalogs
   site https://example.com in fudic.json: change it to your domain before you deploy

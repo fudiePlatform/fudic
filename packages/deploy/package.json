@@ -1,6 +1,6 @@
 {
   "name": "@fudic/deploy",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "What a fudic deploy connector is written with: the contract, which file is what, and the headers each one carries.",
   "type": "module",
   "license": "MIT",
