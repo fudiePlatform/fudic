@@ -34,14 +34,126 @@ Todas son propuestas hasta que Pedro las cierre.
 | D3 | Qué significa cada número antes de la 1.0 | `0.1.x` no rompe nada; `0.2.0` puede romper, con nota de cómo migrar | [ ] |
 | D4 | Herramienta | Changesets en modo `fixed`, solo para calcular la versión y escribir los cambios. Publicar va aparte | [ ] |
 | D5 | Librerías de componentes hechas con fudic | Su plantilla pide `^0.1.0` en vez de la versión exacta, y añade `@fudic/compiler`. Las apps siguen con la exacta | [ ] |
-| D6 | Entrar en `main` | Solo por pull request con `close` en verde, también para los administradores | [ ] |
+| D6 | Entrar en `main` | Solo por pull request con `close` en verde, también para los administradores | [x] 2026-12-24 |
 | D7 | Cómo se publica | A mano desde GitHub Actions, con la aprobación de Pedro y sin tokens guardados | [ ] |
 | D8 | Identificador de la extensión, **que no se puede cambiar después** | `fudic.fudic` (hoy sería `fudic.fudic-vscode`) | [ ] |
 | D9 | Versiones de prueba | En npm, con la etiqueta `next`. En el Marketplace no: no admite `0.2.0-next.1` | [ ] |
-| D10 | El editor va por delante del proyecto (§4) | Aceptarlo en la 0.1 y documentarlo; resolverlo antes de la 0.2.0 | [ ] |
+| D10 | El editor va por delante del proyecto (§5) | Aceptarlo en la 0.1 y documentarlo; resolverlo antes de la 0.2.0 | [ ] |
 | D11 | Cuándo se despliega la web | Con cada versión, para que no documente algo que aún no está en npm | [ ] |
 
-## 3. Tareas
+## 3. Cómo se trabaja
+
+Esto lo implementan varias sesiones de Claude Code, y ninguna recuerda lo que habló otra. Estas
+normas valen para todas las fases, de la 0 a la 6. **Lo que no está escrito en el repo no existe.**
+
+### 3.1 La regla básica
+
+**Una fase = una rama = un worktree = un pull request.** Una sesión no empieza otra fase al acabar la
+suya: la siguiente la hace una sesión nueva, desde `main` ya actualizado.
+
+Dentro de una fase se sigue la skill `implementar`: bucle, commits, tests, cobertura y, si hace falta,
+sus dos sesiones (código y tests). Donde la skill y este apartado no coincidan, manda este apartado:
+
+| La skill `implementar` dice | Aquí |
+|---|---|
+| Una SDD y su Task | Este documento y el fichero de la fase (§3.3) |
+| Estado `Listo` | Decisiones de la fase cerradas y su fichero aprobado por Pedro |
+| Commit por fase | Commit por tarea, con su casilla marcada dentro |
+| Solo empuja la sesión de tests | Igual si hay dos sesiones. Si hay una, empuja ella tras cada commit |
+| Merge de Pedro | Pedro fusiona el pull request |
+
+### 3.2 Estado de las fases
+
+La sesión de cada fase actualiza **solo su fila**, y pone en `hecha` la anterior al empezar. Estados: `pendiente`, `diseño`, `en curso`,
+`en revisión`, `hecha`.
+
+| Fase | Necesita | Decisiones cerradas antes | Estado | PR |
+|---|---|---|---|---|
+| 0. `main` por pull request | Este documento en `main` | D6 | pendiente | |
+| 1. Una versión | Fase 0 | D1 a D5 | pendiente | |
+| 2. Los paquetes | Fase 1 | — | pendiente | |
+| 3. Workflow de npm | Fases 1 y 2 | D7, D9 | pendiente | |
+| 4. La extensión | Fase 1; la T27, también la 3 | D7, D8 | pendiente | |
+| 5. Estreno | Fases 0 a 4 | todas | pendiente | |
+| 6. Contarlo | Fase 5 | — | pendiente | |
+
+Solo la 4 puede ir a la vez que la 2 o la 3. Las demás, de una en una.
+
+### 3.3 El fichero de la fase
+
+Las tareas del §4 dicen **qué** hacer, no cómo. Por eso cada fase empieza escribiendo
+`docs/publish/fase-N.md`, corto, con:
+
+1. **Diseño:** por cada tarea, qué se cambia, en qué ficheros y cómo se comprueba.
+2. **Decisiones técnicas:** las que toma la sesión, con su porqué en una línea.
+3. **Diario:** lo que necesita saber quien venga después (§3.6).
+
+Pedro aprueba el diseño antes de que se escriba código. Las casillas se marcan solo en este
+documento, para que el progreso esté en un único sitio.
+
+### 3.4 Empezar una fase
+
+1. Leer este documento entero y los `fase-N.md` de las fases que necesita.
+2. Comprobar que el PR de esas fases está fusionado, con todas sus casillas marcadas, y que las
+   decisiones que pide el §3.2 están cerradas. Si no, parar y decirlo.
+3. Comprobar que nadie la tiene ya: `gh pr list` y `git worktree list`.
+4. `EnterWorktree` con el nombre `publish-fase-N`, y `pnpm install`.
+5. Escribir el diseño, poner la fila en `diseño` y la de la fase anterior en `hecha`, commit, push y **pull request en borrador**. Ese PR
+   es lo que indica que la fase está cogida.
+6. Esperar a que Pedro apruebe el diseño.
+
+### 3.5 Durante la fase
+
+- **Solo las tareas de la fase.** Si aparece un fallo que impide avanzar, se arregla en ella. Lo que
+  pertenezca a otra fase se anota en el diario y no se toca.
+- **Una decisión técnica** la toma la sesión y la anota. **Una que cambie el §2, o lo que ve el
+  usuario,** se para y se pregunta a Pedro; la respuesta se escribe en el §2.
+- **Los tests pesados corren en GitHub**, no en la máquina de Pedro.
+- **Nada hacia fuera sin orden expresa de Pedro en esa sesión:** publicar en npm o en el Marketplace,
+  crear tags o releases, cambiar las reglas de GitHub, lanzar `release.yml` o desplegar la web. Que la
+  tarea esté escrita aquí no es la orden.
+- **Ninguna sesión pide ni guarda tokens o contraseñas.** Los pasos con cuenta los hace Pedro (§7).
+
+### 3.6 Parar a medias y retomar
+
+Antes de parar, o si la conversación se alarga demasiado, la sesión deja todo commiteado y empujado, y
+escribe en el diario: qué está hecho, qué queda a medias, qué ha descubierto y cuál es el siguiente
+paso.
+
+Quien retoma entra en ese mismo worktree, lee este documento, el fichero de la fase y el PR, y sigue
+por la primera casilla sin marcar. No vuelve a discutir lo ya decidido.
+
+### 3.7 Cerrar una fase
+
+1. Todas las casillas marcadas y el «Hecho cuando» comprobado de verdad. En el PR se pone la prueba:
+   el enlace a la ejecución o la salida del comando.
+2. `close` completo en verde, lanzado a mano sobre la rama.
+3. **Revisión por una sesión nueva**, que no haya escrito el código. Lee el fichero de la fase y el PR,
+   y busca fallos y tareas marcadas sin estar hechas. Los arregla la sesión de la fase.
+4. Fila en `en revisión` y PR fuera de borrador. **Pedro lo prueba y lo fusiona**; ninguna sesión
+   fusiona.
+5. La fila pasa a `hecha` en el primer commit de la fase siguiente, una vez fusionado el PR.
+
+Lo que solo se puede comprobar después de fusionar, como las reglas de `main` (T03), se marca en un PR
+pequeño de documentos.
+
+### 3.8 Mensajes para arrancar una sesión
+
+Para empezar o retomar una fase:
+
+```text
+Lee docs/publish/README.md entero y sigue su apartado 3. Haz la fase N.
+Si ya tiene un pull request abierto, retómala donde quedó.
+```
+
+Para revisarla:
+
+```text
+Lee docs/publish/README.md y docs/publish/fase-N.md. Revisa el pull request de la fase N
+según el apartado 3.7. No cambies nada: dime qué falla y qué tarea está marcada sin estar hecha.
+```
+
+## 4. Tareas
 
 ### Fase 0. `main` solo por pull request
 
@@ -164,7 +276,7 @@ completa el primer tutorial.
 - [ ] **T36. Skill `publicar`**, con los pasos de una versión de principio a fin.
 - [ ] **T37. La CLI global de Pedro** se instala desde npm. Verdaccio queda para probar lo no publicado.
 
-## 4. El editor por delante del proyecto
+## 5. El editor por delante del proyecto
 
 La extensión se actualiza sola y lleva dentro su propio compilador. El proyecto fija el suyo. Con la
 extensión en `0.2.0` y el proyecto en `0.1.0`, el editor puede dar por buena una sintaxis que el
@@ -174,7 +286,7 @@ Con `0.1.x` el riesgo es pequeño, y desaparece al actualizar el proyecto. Antes
 elegir entre dos salidas: que la extensión use el servidor instalado en el proyecto, como ya hace con
 TypeScript, o que avise cuando las versiones no coinciden.
 
-## 5. Cómo será una versión normal
+## 6. Cómo será una versión normal
 
 1. Cada PR que cambia algo para el usuario trae su nota.
 2. Para publicar, se ejecuta el comando de T08 en una rama y se abre el PR de la versión. Al cambiar
@@ -185,14 +297,14 @@ TypeScript, o que avise cuando las versiones no coinciden.
 El PR de la versión lo abrimos nosotros y no un bot: los PR que abre un workflow con el token normal
 de GitHub no lanzan otros workflows, y `close` no se ejecutaría.
 
-## 6. Solo puede hacerlo Pedro
+## 7. Solo puede hacerlo Pedro
 
 - Activar las reglas de `main` (T03), o autorizar que se activen por él.
 - Crear el publisher y su policy (T22, T27).
 - Reservar los nombres y activar la confianza en npm (T29 a T31, T33).
 - Aprobar cada publicación.
 
-## 7. Fuentes
+## 8. Fuentes
 
 Consultadas el 2026-12-24.
 
