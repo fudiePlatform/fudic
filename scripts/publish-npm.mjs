@@ -48,22 +48,37 @@ while (pending.size > 0) {
 
 /** Whether npm already has this version. Anything but a clear yes or no stops the script. */
 async function isPublished(name, version) {
-  const answer = await fetch(`${NPM}${name.replace('/', '%2f')}/${version}`);
-  if (answer.status === 404) return false;
-  if (answer.ok) return true;
-  throw new Error(`npm answered ${answer.status} for ${name}@${version}`);
+  let problem;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    if (attempt > 0) await new Promise((done) => setTimeout(done, attempt * 2000));
+    try {
+      const answer = await fetch(`${NPM}${name.replace('/', '%2f')}/${version}`);
+      if (answer.status === 404) return false;
+      if (answer.ok) return true;
+      problem = `npm answered ${answer.status}`;
+    } catch (error) {
+      // A dropped connection, not an answer: ask again.
+      problem = error.cause?.message ?? error.message;
+    }
+  }
+  throw new Error(`could not ask npm for ${name}@${version}: ${problem}`);
 }
 
+// All asked before the first one goes out: `npm publish` can wait minutes for the second factor, and
+// by then npm has closed the connection.
+const published = await Promise.all(order.map(({ name, version }) => isPublished(name, version)));
+
 let out = 0;
-for (const { name, version, path } of order) {
-  if (await isPublished(name, version)) {
+for (const [index, { name, version, path }] of order.entries()) {
+  if (published[index]) {
     console.log(`= ${name}@${version} is already on npm`);
     continue;
   }
   if (flag === '--publish') {
     const windows = process.platform === 'win32';
     const { status } = spawnSync('npm', ['publish', windows ? `"${path}"` : path, '--access', 'public', `--@fudic:registry=${NPM}`], { stdio: 'inherit', shell: windows });
-    if (status !== 0) {
+    // npm takes a while to show what it just accepted: a second run may try one that is already in.
+    if (status !== 0 && !(await isPublished(name, version))) {
       console.error(`\n✗ ${name}@${version} was not published. Fix it and run this again: it goes on from here.`);
       process.exit(1);
     }
