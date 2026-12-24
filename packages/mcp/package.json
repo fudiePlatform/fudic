@@ -1,6 +1,6 @@
 {
   "name": "@fudic/mcp",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The fudic MCP server: lets an agent or a chat that knows nothing about fudic learn it and build with it, inside one project.",
   "type": "module",
   "license": "MIT",

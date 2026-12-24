@@ -7,7 +7,7 @@
  * mutation: those live in the browser (`@fudic/dom` · `@fudic/core`).
  */
 
-export const VERSION = '0.0.1';
+export const VERSION = '0.1.0';
 
 export { type CellDecl, type HydrationPart, type HydrationState } from './slices.js';
 export { escapeText, escapeAttr, neutralizeComment } from './serialize.js';

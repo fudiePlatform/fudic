@@ -20,7 +20,7 @@
  * The node contract lives in `@fudic/dom`; the build adapter in `@fudic/ssr`.
  */
 
-export const VERSION = '0.0.1';
+export const VERSION = '0.1.0';
 
 // The shape of a startup piece (SDD-45 §3.4). It is exported from here because the packages
 // that publish one — `@fudic/di` today, `@fudic/http` tomorrow — have to be able to name the

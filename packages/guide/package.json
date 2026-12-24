@@ -1,6 +1,6 @@
 {
   "name": "@fudic/guide",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Fudic's style guide: design tokens with a dark mode and a stylesheet per element, each one a piece a project can extract and make its own. The same guide as fudic.dev.",
   "type": "module",
   "license": "MIT",

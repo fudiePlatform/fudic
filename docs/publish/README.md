@@ -1,10 +1,28 @@
 # Publicar fudic: paquetes en npm y extensión en el Marketplace
 
-**Estado:** borrador, en revisión con Pedro. Nada de esto está implementado.
+**Estado:** §0 en marcha; el resto, aplazado hasta después de publicar.
 **Fecha:** 2026-12-24
 
 Este documento reúne todas las tareas para pasar de «fudic se prueba con Verdaccio» a «fudic se
 instala desde npm y la extensión desde VS Code», y para que cada versión siguiente salga igual.
+
+## 0. Ahora: publicar la 0.1.0
+
+Pedro, 2026-12-24: lo urgente es estar publicados. Se hace a mano y por el camino corto. **Todo lo que
+hay a partir del §1 queda para después de publicar** y se volverá a pensar entonces.
+
+- [x] `0.1.0` en los paquetes, la extensión, los tutoriales y la web, con `scripts/set-version.mjs`.
+- [x] Las librerías que crea `fudic new` piden `^0.1.0`, para que no se queden fuera con la 0.1.1.
+- [x] `@web/ui` y `@fudic/tsconfig` son privados: se publican **31** paquetes. El segundo solo lo usa
+  este repo.
+- [ ] `close` completo y `pack` en verde. `pack` prueba los paquetes en proyectos recién creados y deja
+  para descargar los 31 y la extensión de cada plataforma.
+- [ ] **Pedro:** `npm login`, y `node scripts/publish-npm.mjs <carpeta> --publish`. Sin `--publish` solo
+  dice lo que haría. Si se corta, se repite y sigue donde estaba.
+- [ ] **Pedro:** crear el publisher `fudic` en <https://marketplace.visualstudio.com/manage> y subir ahí
+  los seis `.vsix`. El identificador queda en `fudic.fudic-vscode`, y ya no se podrá cambiar.
+- [ ] Probar como un usuario: instalar la CLI desde npm, `fudic new`, y la extensión desde VS Code.
+- [ ] Fusionar esta rama y desplegar la web.
 
 ## 1. De dónde partimos
 

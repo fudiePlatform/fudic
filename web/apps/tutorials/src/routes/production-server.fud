@@ -104,7 +104,7 @@ load.handle(() =&gt; (&#123; time: new Date().toISOString() &#125;));</code></pr
 <p>El servidor de Fudic está en un paquete aparte, que la app aún no tiene:</p>
 
 <ui-code>
-<pre translate="no"><code>pnpm add @@fudic/server@@0.0.1</code></pre>
+<pre translate="no"><code>pnpm add @@fudic/server@@0.1.0</code></pre>
 </ui-code>
 
 <p>Escribe el servidor en la raíz del proyecto:</p>

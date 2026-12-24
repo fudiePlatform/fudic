@@ -1,6 +1,6 @@
 {
   "name": "@fudic/resolve",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Where an `href` written in a `.fud` points — one implementation of relative and package resolution, shared by the CLI, the Vite plugin and the language server.",
   "type": "module",
   "license": "MIT",

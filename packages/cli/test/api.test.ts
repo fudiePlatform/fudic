@@ -150,7 +150,7 @@ describe('criterion 1: g api on a component (the plan)', () => {
 
   it('does not add @fudic/http to an app that already depends on it', async () => {
     const fs = project();
-    const declared = '{ "name": "demo", "dependencies": { "@fudic/http": "0.0.1" } }\n';
+    const declared = '{ "name": "demo", "dependencies": { "@fudic/http": "0.1.0" } }\n';
     fs.write(`${CWD}/package.json`, declared);
     const { code } = await cli(fs, 'g', 'api', 'src/components/acme-cart', '--cwd', CWD);
     expect(code).toBe(0);

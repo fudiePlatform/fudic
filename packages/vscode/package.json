@@ -1,7 +1,7 @@
 {
   "name": "fudic-vscode",
   "displayName": "Fudic",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "VS Code client for .fud files — starts the Fudic language server and paints the first frame.",
   "publisher": "fudic",
   "icon": "icon.png",

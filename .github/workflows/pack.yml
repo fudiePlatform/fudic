@@ -1,0 +1,88 @@
+# What gets published, ready to download: the npm tarballs of @fudic/* and the VS Code extension for
+# each platform. It publishes nothing. Before packing, the packages go to a registry of the runner
+# and projects made with `fudic new` and the generators install from it and pass their tests.
+# By hand, or by pushing to a `publish/*` or `worktree-publish-*` branch.
+name: pack
+
+on:
+  push:
+    branches: ['publish/*', 'worktree-publish-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pack-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter "./packages/*" build
+      - run: pnpm verify:generated --no-build
+      - name: Pack
+        run: |
+          mkdir "$RUNNER_TEMP/npm"
+          for dir in packages/*/; do
+            node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1])).private ? 1 : 0)' "$dir/package.json" || continue
+            (cd "$dir" && pnpm pack --pack-destination "$RUNNER_TEMP/npm")
+          done
+      - name: What each one has inside
+        run: |
+          cd "$RUNNER_TEMP/npm"
+          for file in *.tgz; do
+            tar -tzf "$file" > list
+            echo "$file: $(wc -l < list) files, $(stat -c %s "$file") bytes"
+            grep -q '^package/LICENSE' list || { echo "::error::$file has no license"; exit 1; }
+            grep -q '^package/README.md' list || { echo "::error::$file has no README"; exit 1; }
+          done
+          rm list
+      - run: node scripts/publish-npm.mjs "$RUNNER_TEMP/npm"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm
+          path: ${{ runner.temp }}/npm/*.tgz
+
+  # On a machine of each platform: the parser and the formatter are native, and the build itself
+  # starts the bundled server and asks it for a completion.
+  extension:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: win32-x64, os: windows-latest }
+          - { target: win32-arm64, os: windows-11-arm }
+          - { target: linux-x64, os: ubuntu-latest }
+          - { target: linux-arm64, os: ubuntu-24.04-arm }
+          - { target: darwin-x64, os: macos-15-intel }
+          - { target: darwin-arm64, os: macos-latest }
+    name: extension ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter "fudic-vscode..." build
+      - run: pnpm --filter fudic-vscode verify:vsix
+      - run: pnpm --filter fudic-vscode run package --target ${{ matrix.target }} --out fudic-vscode-${{ matrix.target }}.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-${{ matrix.target }}
+          path: packages/vscode/fudic-vscode-${{ matrix.target }}.vsix
+          if-no-files-found: error

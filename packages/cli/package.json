@@ -1,6 +1,6 @@
 {
   "name": "@fudic/cli",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "fudic scaffolding CLI \u2014 creates projects and generates pages, components and layouts.",
   "type": "module",
   "license": "MIT",

@@ -16,7 +16,7 @@ const json = (relative: string): Record<string, unknown> =>
 
 describe('package', () => {
   it('exposes its version', () => {
-    expect(VERSION).toBe('0.0.1');
+    expect(VERSION).toBe('0.1.0');
   });
 
   it('pins every dependency exactly, workspace links aside', () => {

@@ -1,6 +1,6 @@
 {
   "name": "@fudic/conventions",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Where a fudic project keeps its sources — the directory convention the CLI writes and the Vite plugin reads.",
   "type": "module",
   "license": "MIT",

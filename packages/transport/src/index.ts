@@ -9,7 +9,7 @@
  * bus and the main-thread hooks. Runtime dependencies: platform types only.
  */
 
-export const VERSION = '0.0.1';
+export const VERSION = '0.1.0';
 
 export {
   type ControlMessage,

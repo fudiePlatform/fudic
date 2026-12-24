@@ -1,6 +1,6 @@
 {
   "name": "@fudic/http",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Server functions and middlewares for fudic — named functions the client calls by name, one chain of two-sided middlewares, and errors as exceptions.",
   "type": "module",
   "license": "MIT",

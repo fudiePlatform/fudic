@@ -60,8 +60,8 @@ describe('fudic add <module> (§6.10)', () => {
     const fs = await shop();
     const { out, commands } = await ok(fs, 'add', 'forms', '--project', 'admin', '--cwd', SHOP);
     expect(out).toBe(`
-Added @fudic/forms 0.0.1 to admin
-Added @fudic/http 0.0.1 to admin
+Added @fudic/forms 0.1.0 to admin
+Added @fudic/http 0.1.0 to admin
   Installed dependencies (pnpm)
 `);
     expect(deps(fs, 'shop/apps/admin/package.json')['@fudic/forms']).toBe(FUDIC_VERSION);
@@ -84,7 +84,7 @@ Added @fudic/http 0.0.1 to admin
     const fs = await shop();
     const { out } = await ok(fs, 'add', 'http', '--project', 'web', '--cwd', SHOP);
     expect(out).toBe(`
-Added @fudic/http 0.0.1 to web
+Added @fudic/http 0.1.0 to web
   Installed dependencies (pnpm)
   src/http.fudapi: the chain every server function goes through
 `);
@@ -98,7 +98,7 @@ chain
     const fs = await shop();
     fs.write(`${SHOP}/apps/web/src/http.fudapi`, 'mine');
     const { out, commands } = await ok(fs, 'add', 'http', '--project', 'web', '--cwd', SHOP);
-    expect(out).toBe('\nAdded @fudic/http 0.0.1 to web\n  Installed dependencies (pnpm)\n');
+    expect(out).toBe('\nAdded @fudic/http 0.1.0 to web\n  Installed dependencies (pnpm)\n');
     expect(commands).toEqual(['pnpm install @ /w/shop']);
     expect(fs.at('shop/apps/web/src/http.fudapi')).toBe('mine');
   });
@@ -124,7 +124,7 @@ chain
     const test = fs.at('shop/apps/web/src/routes/index.test.ts');
     const first = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
     expect(first.out).toBe(`
-Added @fudic/i18n 0.0.1 to web
+Added @fudic/i18n 0.1.0 to web
   Installed dependencies (pnpm)
   locales es, en in fudic.json: fudic translate writes their catalogs
   site https://example.com in fudic.json: change it to your domain before you deploy
@@ -195,9 +195,9 @@ Added @fudic/i18n 0.0.1 to web
     await ok(fs, 'add', 'http', '--project', 'web', '--cwd', SHOP);
     expect(fs.at('shop/apps/web/package.json')).toBe('{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "workspace:*",\n    "@fudic/http": "workspace:*",\n    "@fudic/ssr": "workspace:*",\n    "zod": "1.0.0"\n  }\n}\n');
     // After the last one, and in a block that has none yet.
-    fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "0.0.1"\n  }\n}\n');
+    fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "0.1.0"\n  }\n}\n');
     await ok(fs, 'add', 'i18n', '--project', 'web', '--cwd', SHOP);
-    expect(fs.at('shop/apps/web/package.json')).toContain('"@fudic/core": "0.0.1",\n    "@fudic/i18n": "0.0.1"\n  }');
+    expect(fs.at('shop/apps/web/package.json')).toContain('"@fudic/core": "0.1.0",\n    "@fudic/i18n": "0.1.0"\n  }');
     fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {}\n}\n');
     await ok(fs, 'add', 'di', '--project', 'web', '--cwd', SHOP);
     expect(fs.at('shop/apps/web/package.json')).toContain(`"dependencies": {\n    "@fudic/di": "${FUDIC_VERSION}"\n  }`);
@@ -303,7 +303,7 @@ Created service Cart in apps/web/src/services/
   cart.service.ts         class Cart, registered in the root: inject(Cart) anywhere
   cart.service.test.ts    unit test
 
-  Added @fudic/di 0.0.1 to web (it was not there)
+  Added @fudic/di 0.1.0 to web (it was not there)
 `);
     expect(commands).toEqual(['pnpm install @ /w/shop']);
     expect(deps(fs, 'shop/apps/web/package.json')['@fudic/di']).toBe(FUDIC_VERSION);
@@ -383,8 +383,8 @@ Created form personForm in apps/web/src/forms/
   person.fudapi     its fields, their rules and their texts: import it from fudic:forms/person
   person.test.ts    unit test
 
-  Added @fudic/forms 0.0.1 to web (it was not there)
-  Added @fudic/http 0.0.1 to web (it was not there)
+  Added @fudic/forms 0.1.0 to web (it was not there)
+  Added @fudic/http 0.1.0 to web (it was not there)
 `);
     expect(fs.at('shop/apps/web/src/forms/person.fudapi')).toBe(`# Every field says its type, its rules and their texts; both ends take it from here.
 form personForm

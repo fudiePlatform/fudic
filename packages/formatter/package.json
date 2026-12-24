@@ -1,6 +1,6 @@
 {
   "name": "@fudic/formatter",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Formatter for .fud files — one document IR printer for markup, Razor, JS/TS and CSS.",
   "type": "module",
   "license": "MIT",

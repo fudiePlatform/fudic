@@ -7,7 +7,7 @@
  * SDD-05 the HTML parser, and SDD-06..09 the constructs layered on top of it.
  */
 
-export const VERSION = '0.0.1';
+export const VERSION = '0.1.0';
 
 export * from './types/index.js';
 export * from './balancer/index.js';

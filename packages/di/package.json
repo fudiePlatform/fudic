@@ -1,6 +1,6 @@
 {
   "name": "@fudic/di",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Dependency injection for fudic — chained containers, resolution by owner, and no DOM in any branch.",
   "type": "module",
   "license": "MIT",

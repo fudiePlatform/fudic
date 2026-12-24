@@ -12,7 +12,7 @@
  * server and the compiler need to paint its errors.
  */
 
-export const VERSION = '0.0.1';
+export const VERSION = '0.1.0';
 
 // The text of an error, and the map that supplies it. In the model and not behind `./dom`
 // because the SERVER writes that text into the HTML it renders (SDD-34 §4.3): a form that

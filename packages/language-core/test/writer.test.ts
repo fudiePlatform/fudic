@@ -155,6 +155,6 @@ describe('package surface', () => {
     expect(GLOBALS_FILE_NAME).toBe('fudic-globals.d.ts');
     expect(GLOBALS_DTS).toContain('declare function props<T>(): T;');
     expect(GLOBALS_DTS).toContain('declare function $text(v: $Scalar): void;');
-    expect(VERSION).toBe('0.0.1');
+    expect(VERSION).toBe('0.1.0');
   });
 });

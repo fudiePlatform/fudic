@@ -56,7 +56,7 @@ function project(blocks: readonly Block[]): string {
   }
   const file = join(dir, 'package.json');
   const pkg = JSON.parse(readFileSync(file, 'utf8')) as { dependencies: Record<string, string>; devDependencies: Record<string, string> };
-  for (const name of extra) if (!(name in pkg.dependencies) && !(name in pkg.devDependencies)) pkg.dependencies[name] = '0.0.1';
+  for (const name of extra) if (!(name in pkg.dependencies) && !(name in pkg.devDependencies)) pkg.dependencies[name] = '0.1.0';
   writeFileSync(file, JSON.stringify(pkg, null, 2));
   for (const b of blocks) {
     const target = join(dir, b.path!);

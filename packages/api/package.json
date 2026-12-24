@@ -1,6 +1,6 @@
 {
   "name": "@fudic/api",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The `.fudapi` language: the server contract of a route or a component, parsed, validated and emitted as TypeScript.",
   "type": "module",
   "license": "MIT",

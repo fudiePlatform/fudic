@@ -46,7 +46,7 @@ const FACTORIES = [
 
 describe('the entry point', () => {
   it('carries its version', () => {
-    expect(forms.VERSION).toBe('0.0.1');
+    expect(forms.VERSION).toBe('0.1.0');
   });
 
   it('no longer exports what a .fudapi declares (SDD-60 §3.10)', () => {

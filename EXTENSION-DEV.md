@@ -74,7 +74,7 @@ does nothing at all.
 To confirm, or to undo:
 
 ```sh
-code --list-extensions --show-versions   # fudic.fudic-vscode@0.0.1
+code --list-extensions --show-versions   # fudic.fudic-vscode@0.1.0
 code --uninstall-extension fudic.fudic-vscode
 ```
 

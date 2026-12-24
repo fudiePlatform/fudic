@@ -33,7 +33,7 @@ describe('fudic g pipe in an app', () => {
   });
 
   it('--on another type writes the value as text, and the test asks for text', async () => {
-    const fs = projectFs({ 'package.json': JSON.stringify({ name: 'tienda', dependencies: { '@fudic/core': '0.0.1' } }) });
+    const fs = projectFs({ 'package.json': JSON.stringify({ name: 'tienda', dependencies: { '@fudic/core': '0.1.0' } }) });
     const plan = await planPipe('titulo', options({ on: 'Post' }), fs);
     const files = created(plan);
     expect(files['src/pipes/titulo.fudapi']).toBe('pipe titulo\n  on Post\n');
@@ -42,7 +42,7 @@ describe('fudic g pipe in an app', () => {
   });
 
   it('with @fudic/core already there adds nothing and installs nothing', async () => {
-    const fs = projectFs({ 'package.json': JSON.stringify({ name: 'tienda', dependencies: { '@fudic/core': '0.0.1' } }) });
+    const fs = projectFs({ 'package.json': JSON.stringify({ name: 'tienda', dependencies: { '@fudic/core': '0.1.0' } }) });
     const plan = await planPipe('truncar', options(), fs);
     expect(plan.changes.map((c) => c.path)).toEqual(['src/pipes/truncar.fudapi', 'src/pipes/truncar.ts', 'src/pipes/truncar.test.ts']);
     expect(plan.commands).toEqual([]);
@@ -50,7 +50,7 @@ describe('fudic g pipe in an app', () => {
   });
 
   it('goes to the folder fudic.json names', async () => {
-    const fs = projectFs({ 'package.json': JSON.stringify({ name: 'tienda', dependencies: { '@fudic/core': '0.0.1' } }) }, '/project', {
+    const fs = projectFs({ 'package.json': JSON.stringify({ name: 'tienda', dependencies: { '@fudic/core': '0.1.0' } }) }, '/project', {
       id: 'tienda',
       kind: 'app',
       pipes: 'src/format',
@@ -63,7 +63,7 @@ describe('fudic g pipe in an app', () => {
 
 describe('fudic g pipe in a library', () => {
   it('imports its own pipe by the package name (SDD-71 §4.5)', async () => {
-    const fs = projectFs({ 'package.json': JSON.stringify({ name: '@acme/ui', peerDependencies: { '@fudic/core': '0.0.1' } }) }, '/project', {
+    const fs = projectFs({ 'package.json': JSON.stringify({ name: '@acme/ui', peerDependencies: { '@fudic/core': '0.1.0' } }) }, '/project', {
       id: 'ui',
       kind: 'lib',
     });
@@ -86,7 +86,7 @@ describe('what fudic g pipe refuses', () => {
 
   it('a file that is already there, without --force; with it, it is replaced', async () => {
     const fs = projectFs({
-      'package.json': JSON.stringify({ name: 'tienda', dependencies: { '@fudic/core': '0.0.1' } }),
+      'package.json': JSON.stringify({ name: 'tienda', dependencies: { '@fudic/core': '0.1.0' } }),
       'src/pipes/truncar.ts': 'export default 1;\n',
     });
     const refused = await planPipe('truncar', options(), fs);

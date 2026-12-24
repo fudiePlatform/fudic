@@ -1,6 +1,6 @@
 {
   "name": "@fudic/server",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Serves a fudic app from a Request to a Response — pages, data, functions, error pages — the same in dev, in preview and behind any adapter.",
   "type": "module",
   "license": "MIT",

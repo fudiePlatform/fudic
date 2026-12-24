@@ -61,8 +61,8 @@ npx fudic g form contact</code></pre>
   contact.fudapi     its fields, their rules and their texts: import it from fudic:forms/contact
   contact.test.ts    unit test
 
-  Added @@fudic/forms 0.0.1 to my-app (it was not there)
-  Added @@fudic/http 0.0.1 to my-app (it was not there)</code></pre>
+  Added @@fudic/forms 0.1.0 to my-app (it was not there)
+  Added @@fudic/http 0.1.0 to my-app (it was not there)</code></pre>
 
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario en <code>src/forms/</code>, con su test, y añade a la app los dos paquetes que necesita: el de formularios y <code>@@fudic/http</code>, del que depende.</p>
 

@@ -1,6 +1,6 @@
 {
   "name": "@fudic/diagnostics",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Every fudic diagnostic: one typed function per FUD code, its explanation beside it, and the one place an offset becomes a line.",
   "type": "module",
   "license": "MIT",

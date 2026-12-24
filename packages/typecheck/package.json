@@ -1,6 +1,6 @@
 {
   "name": "@fudic/typecheck",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The one machine that typechecks .fud files: the projection, the Volar language plugin and the fudic rules, shared by the editor and the build.",
   "type": "module",
   "license": "MIT",

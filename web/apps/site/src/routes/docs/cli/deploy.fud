@@ -70,9 +70,9 @@ fudic deploy --json &gt; deployed.json</code></pre>
 <pre translate="no"><code>fudic deploy --dry-run
 …
 fudic build · 1 project · 1 passed · 11.7 s
-  prepared basic with cloudflare (@@fudic/cloudflare 0.0.1) · / · .fudic/cloudflare/basic
+  prepared basic with cloudflare (@@fudic/cloudflare 0.1.0) · / · .fudic/cloudflare/basic
 
-▸ basic  would publish to cloudflare (@@fudic/cloudflare 0.0.1)
+▸ basic  would publish to cloudflare (@@fudic/cloudflare 0.1.0)
   Worker "basic": / · 461 files · uploads in R2 "basic-uploads"
   nothing published: wrangler deploy --config .fudic/cloudflare/basic/wrangler.json</code></pre>
 </ui-code>
@@ -80,7 +80,7 @@ fudic build · 1 project · 1 passed · 11.7 s
 <p>Cada grupo sale con su conector y su versión, sus <code>base</code> y lo que publicaría. Sin <code>--dry-run</code>, la plataforma publica, y cada grupo dice sus URLs, la versión publicada y el comando que la deshace. Con <code>--env</code>, el entorno va junto al grupo:</p>
 
 <ui-code>
-<pre translate="no"><code>▸ basic (staging)  would publish to cloudflare (@@fudic/cloudflare 0.0.1)
+<pre translate="no"><code>▸ basic (staging)  would publish to cloudflare (@@fudic/cloudflare 0.1.0)
   Worker "basic-staging": / · 461 files · uploads in R2 "basic-uploads-staging"
   nothing published: wrangler deploy --config .fudic/cloudflare/basic/wrangler.json --env staging</code></pre>
 </ui-code>
@@ -95,7 +95,7 @@ fudic build · 1 project · 1 passed · 11.7 s
       "target": "cloudflare",
       "connector": &#123;
         "name": "@@fudic/cloudflare",
-        "version": "0.0.1"
+        "version": "0.1.0"
       &#125;,
       "urls": [],
       "diagnostics": []

@@ -1,6 +1,6 @@
 {
   "name": "@fudic/vite",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Vite plugin for fudic — compiles .fud, filesystem routing, incremental SSG.",
   "type": "module",
   "license": "MIT",

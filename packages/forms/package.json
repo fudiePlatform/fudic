@@ -1,6 +1,6 @@
 {
   "name": "@fudic/forms",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Reactive form model for fudic — controls, groups and validation, with no DOM in the model; the DOM bindings live behind ./dom.",
   "type": "module",
   "license": "MIT",

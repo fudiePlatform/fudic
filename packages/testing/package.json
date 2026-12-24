@@ -1,6 +1,6 @@
 {
   "name": "@fudic/testing",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Unit tests for fudic in vitest — mount a component, visit a route, render a layout or expand a snippet in happy-dom, with the server's HTML and the browser's hydration.",
   "type": "module",
   "license": "MIT",

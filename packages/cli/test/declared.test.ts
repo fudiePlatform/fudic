@@ -54,7 +54,7 @@ Created middleware auth in web
 Use it in a chain of a .fudapi:  chain
                                     use auth
 
-  Added @fudic/http 0.0.1 to web (it was not there)
+  Added @fudic/http 0.1.0 to web (it was not there)
 `);
     expect(fs.at(`${WEB}/src/middlewares/auth.fudapi`)).toBe('# What auth does around each call whose chain uses it: `use auth`.\nmiddleware auth\n  server\n');
     expect(fs.at(`${WEB}/src/server/middlewares/auth.ts`)).toContain("import { auth } from 'fudic:middlewares/auth';");

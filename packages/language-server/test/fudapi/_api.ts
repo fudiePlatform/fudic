@@ -66,8 +66,8 @@ export const AUTH = [
 
 export const PACKAGE = JSON.stringify({
   name: 'app',
-  dependencies: { '@fudic/forms': '0.0.1', '@fudic/http': '0.0.1', 'no-api': '1.0.0' },
-  devDependencies: { '@fudic/dev': '0.0.1' },
+  dependencies: { '@fudic/forms': '0.1.0', '@fudic/http': '0.1.0', 'no-api': '1.0.0' },
+  devDependencies: { '@fudic/dev': '0.1.0' },
 });
 
 /** The default project: an app with two libraries, a third without `fudapi/` and a transitive one. */
