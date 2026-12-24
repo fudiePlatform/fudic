@@ -5,7 +5,7 @@ siempre **el mismo número** y salen juntos.
 
 - [Publicar una versión](#publicar-una-versión): lo de cada vez.
 - [Activar el botón](#activar-el-botón-una-sola-vez): lo que se hace una sola vez, antes de la 0.1.1.
-- [Terminar la 0.1.0](#terminar-la-010): la primera, a mano.
+- [La 0.1.0](#la-010-publicada-el-2026-12-24): cómo salió la primera.
 - [Si algo falla](#si-algo-falla).
 
 ## Publicar una versión
@@ -50,8 +50,8 @@ siempre **el mismo número** y salen juntos.
 
 Permite que GitHub publique sin contraseñas ni tokens. Hace falta que los 31 paquetes ya estén en npm.
 
-- [ ] **Fusionar en `main`** la rama `worktree-publish-packages`. Hasta entonces el botón no aparece.
-- [ ] **Marketplace.** En <https://marketplace.visualstudio.com/manage>, publisher `fudic`, página
+- [x] El workflow, en `main`.
+- [x] **Marketplace.** En <https://marketplace.visualstudio.com/manage>, publisher `fudic`, página
   *Trusted Publishing*: repositorio `fudiePlatform/fudic`, workflow `release.yml`, entorno vacío.
 - [ ] **npm, justo antes de pulsar el botón por primera vez.** Si en dos días no se publica nada, npm lo
   anula y hay que repetirlo. Lo hace un dueño de `@fudic` (Pedro o `alvxrog`):
@@ -69,28 +69,24 @@ Permite que GitHub publique sin contraseñas ni tokens. Hace falta que los 31 pa
 vez se publica a mano, como en la 0.1.0, y después se repite `trust-npm.mjs`: a los que ya la tienen no
 les cambia nada.
 
-## Terminar la 0.1.0
+## La 0.1.0, publicada el 2026-12-24
 
-- [x] Paquetes y extensión construidos y probados, en `C:\Users\Home\Downloads\fudic-0.1.0`.
-- [x] Publisher `fudic` creado en el Marketplace.
-- [ ] **Publicar los 31 paquetes.** Desde la carpeta del repo que tenga `scripts/publish-npm.mjs`:
+Los paquetes salieron a mano, porque npm no deja automatizar un paquete que aún no existe. La extensión
+salió con el botón: menos de 5 minutos en total. Identificador: `fudic.fudic-vscode`.
 
-  ```powershell
-  node scripts/publish-npm.mjs "C:\Users\Home\Downloads\fudic-0.1.0\npm" --publish
-  ```
-
-- [ ] **Subir la extensión** en <https://marketplace.visualstudio.com/manage>: los seis `.vsix` de la
-  carpeta `extension`. Se llamará `fudic.fudic-vscode`, y ese nombre ya no se puede cambiar.
-- [ ] Probar como un usuario: la CLI desde npm, `fudic new`, y la extensión desde VS Code.
-- [ ] Desplegar la web.
+- [ ] Desplegar la web, que ya habla de la 0.1.0.
 
 ## Si algo falla
+
+**En el Marketplace no borres nunca una versión:** su número no se puede volver a usar.
 
 | Qué pasa | Qué hacer |
 |---|---|
 | Se corta a la mitad | Repetir lo mismo, el botón o el comando. Lo ya publicado se salta |
 | Un paquete nuevo sale como `0.0.0-stage` en npm | Normal: npm lo revisa unos minutos y después muestra el bueno |
 | npm pide la verificación en cada paquete | Marcar la casilla de los 5 minutos en la página que abre |
+| Al subir un `.vsix` a mano: «ReCaptcha token is invalid» | Es el navegador, no el fichero. Probar con Edge, o usar el botón |
+| `fudic new` da FUD0451 con un 404 justo después de publicar | npm tarda unos minutos en servir un paquete nuevo. Repetir |
 | `401` o `ENEEDAUTH` en la terminal | `npm login --registry=https://registry.npmjs.org/` |
 | El botón falla en `publish-npm` por permisos | La confianza no está activada o caducó: repetir `trust-npm.mjs` |
 | El botón falla en `publish-extension` por permisos | Revisar *Trusted Publishing* en el publisher |
