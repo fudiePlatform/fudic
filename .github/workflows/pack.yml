@@ -28,6 +28,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter "./packages/*" build
+      # `fudic new` makes the first commit of each project, and a runner has no git identity.
+      - run: |
+          git config --global user.name fudic
+          git config --global user.email fudic@example.com
       - run: pnpm verify:generated --no-build
       - name: Pack
         run: |
