@@ -12,9 +12,12 @@
  * when resolving from `dist/server.mjs`. That works with no `node_modules` in the package and
  * no install step, which is what criterion 11 asks for.
  *
- * **The consequence is that the `.vsix` is platform-specific.** The bindings shipped are the
- * ones installed on the machine that packaged it, so releases go out per target
+ * **The consequence is that the `.vsix` is platform-specific**, so releases go out per target
  * (`vsce package --target win32-x64`, …) — the mechanism VS Code has for exactly this.
+ *
+ * With no argument, the bindings are this machine's. With a target of VS Code
+ * (`vendor-native.mjs darwin-x64`) they are that platform's, which `pnpm install --os … --cpu …`
+ * has to have brought: that is how one machine packages them all.
  */
 
 import { createRequire } from 'node:module';
@@ -38,21 +41,30 @@ const ADDONS = [
   { name: 'oxfmt', scope: '@oxfmt', owner: '../../formatter/package.json' },
 ];
 
-/** Where a package lives, and which of its optional bindings this platform actually has. */
+const target = process.argv[2];
+
+/** Whether a binding is the one wanted: `binding-win32-x64-msvc` for `win32-x64`. Linux is glibc, not musl. */
+function isWanted(dependency) {
+  if (target === undefined) return true;
+  const platform = dependency.slice(dependency.indexOf('/binding-') + '/binding-'.length);
+  return platform === target || platform === `${target}-msvc` || platform === `${target}-gnu`;
+}
+
+/** Where a package lives, and which of its optional bindings is wanted and installed. */
 function locate({ name, owner }) {
   const fromOwner = createRequire(new URL(owner, import.meta.url));
   const packageRoot = dirname(fromOwner.resolve(`${name}/package.json`));
   const manifest = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8'));
 
   /**
-   * The binding for *this* machine: the one optional dependency that actually resolves.
+   * The binding for this machine, or for the target: the optional dependency that resolves.
    *
    * Resolved from the addon itself, not from its owner. The bindings are its optional
    * dependencies, so under pnpm they are linked into its own `node_modules` and nowhere else
    * — which is also exactly how its loader will look for them at runtime.
    */
   const fromPackage = createRequire(join(packageRoot, 'package.json'));
-  const binding = Object.keys(manifest.optionalDependencies ?? {}).find((dependency) => {
+  const binding = Object.keys(manifest.optionalDependencies ?? {}).filter(isWanted).find((dependency) => {
     try {
       fromPackage.resolve(`${dependency}/package.json`);
       return true;
@@ -74,7 +86,7 @@ const missing = located.filter((addon) => addon.binding === undefined);
 
 if (missing.length > 0) {
   for (const addon of missing) {
-    console.error(`no ${addon.scope} binding is installed for this platform; nothing to vendor.`);
+    console.error(`no ${addon.scope} binding is installed for ${target ?? 'this platform'}; nothing to vendor.`);
   }
   process.exit(1);
 }
