@@ -98,3 +98,53 @@ una petición: rechaza el despliegue.
 **Decisión.** El criterio 42 de la SDD-92 pedía menos de 10 ms también en la primera petición de un
 isolate nuevo. Pedro lo dio por cumplido así (2026-12-23), porque ninguna petición se cortó nunca. Queda
 anotado aquí por si el límite o el tráfico cambian: los 8–18 ms son por isolate nuevo, no por petición.
+
+## 3. Lo que pesan los paquetes en npm (2026-12-24)
+
+**Qué se midió.** Los 31 paquetes de la 0.1.0, tal como se publicaron: el fichero que se descarga
+(comprimido) y lo que ocupa instalado. Salen de GitHub Actions, así que no dependen de la máquina. La
+columna «sin mapas» es el mismo paquete empaquetado otra vez sin los `.map` de `dist`.
+
+| Paquete | Descarga | Sin mapas de `dist` | Instalado |
+|---|---|---|---|
+| **Los 31** | **6,25 MB** | **3,83 MB** | **23,3 MB** |
+| `compiler` | 1,85 MB | 0,90 MB | 6,8 MB |
+| `baseline` | 0,64 MB | 0,46 MB | 2,8 MB |
+| `diagnostics` | 0,46 MB | 0,31 MB | 1,8 MB |
+| `language-server` | 0,40 MB | 0,26 MB | 1,6 MB |
+| `vite` | 0,37 MB | 0,25 MB | 1,3 MB |
+| `cli` | 0,30 MB | 0,20 MB | 1,1 MB |
+
+**A quién afecta.** Solo a la instalación: `pnpm install` y la CI de quien use fudic. Nada de esto llega
+al navegador, que recibe las piezas de `runtime`, ya minificadas.
+
+**Qué lleva el compilador**, instalado:
+
+| Parte | Tamaño | ¿Hace falta? |
+|---|---|---|
+| `dist/index.js`, el compilador en un fichero | 1,1 MB | Sí |
+| Tipos (`.d.ts`) | 0,6 MB | Sí |
+| Los mismos módulos sueltos, 188 ficheros | 1,6 MB | No: el paquete solo exporta `index.js` |
+| Mapas de depuración | 3,5 MB | No, ver abajo |
+
+**Por qué.** `tsc` escribe cada módulo con su mapa y después Rolldown los une en `index.js`. Los sueltos
+no se borran, y `files` publica `dist` entero.
+
+**Lo que queda por hacer** (propuesto para la 0.1.1):
+
+1. **`compiler`: publicar solo `index.js` y los tipos.** Baja de 1,85 a **0,54 MB**, medido.
+2. **Los demás: no publicar los mapas de `dist`.** Los 31 pasarían de 6,25 a 3,83 MB, y con el punto 1, a
+   unos 3,5 MB.
+3. **`diagnostics`: mirar sus módulos sueltos.** Tiene el mismo caso, con 537 ficheros y 0,44 MB
+   instalados, pero no se pueden borrar todos: exporta también `types`, `explain` y `explanations`.
+
+**Con cuidado:**
+
+- **Los mapas de `runtime` se quedan** (0,9 MB instalados): el build de una app los copia para depurar el
+  framework en el navegador.
+- **`@fudic/vite` lee los mapas de `dist` de las dependencias** para enseñar el TypeScript original al
+  depurar (`packages/vite/src/inputmaps.ts`). Los paquetes publicados no llevan `src/`, así que fuera de
+  este repo muchos apuntan a un fichero que no existe. Antes de quitarlos hay que comprobar, en un
+  proyecto instalado desde npm, que depurar funciona igual sin ellos.
+- **Quitarlos al publicar, no al construir:** en este repo sí sirven. Con el mapa se va también el
+  comentario `sourceMappingURL` del `.js`, para no dejar un enlace roto.
