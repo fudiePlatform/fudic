@@ -90,7 +90,12 @@ function affected() {
   for (const file of changed) {
     const pkg = owner(file);
     if (pkg !== undefined) hit.add(pkg.name);
-    // A file of the whole repo (the lockfile, the shared tsconfig, scripts/): everything.
+    else if (file === 'pnpm-lock.yaml') {
+      const names = lockfileAffected();
+      if (names === undefined) return workspace;
+      for (const name of names) hit.add(name);
+    }
+    // A file of the whole repo (the root manifest, the shared tsconfig, scripts/): everything.
     else if (!INERT.test(file)) return workspace;
   }
   const dependsOn = (pkg) =>
@@ -105,4 +110,55 @@ function affected() {
     }
   }
   return workspace.filter(({ name }) => hit.has(name));
+}
+
+/**
+ * The packages whose own dependencies the lockfile changed, or `undefined` when it is a matter of
+ * everyone: the root's dependencies, the lockfile's settings, or an installed version that stays
+ * and resolves to something else. A version that only comes or goes shows in the packages that ask
+ * for it, or in the entry of what asks for it.
+ */
+function lockfileAffected() {
+  const [from, to = 'HEAD'] = RANGE.split(/\.{2,3}/u);
+  const base = RANGE.includes('...') ? git('merge-base', from, to).trim() : from;
+  const before = lockfileEntries(git('show', `${base}:pnpm-lock.yaml`));
+  const after = lockfileEntries(git('show', `${to}:pnpm-lock.yaml`));
+  const names = [];
+  for (const key of new Set([...before.keys(), ...after.keys()])) {
+    if (before.get(key) === after.get(key)) continue;
+    const [section, entry] = key.split('\n');
+    if (section === 'importers') {
+      const pkg = workspace.find(({ dir }) => dir === entry);
+      if (pkg !== undefined) names.push(pkg.name);
+      // A package that is gone affects nobody by itself; the root's own dependencies, everyone.
+      else if (entry === '.' || after.has(key)) return undefined;
+    } else if (!['packages', 'snapshots'].includes(section) || entry === '' || (before.has(key) && after.has(key))) {
+      return undefined;
+    }
+  }
+  return names;
+}
+
+/** The text of each entry of a lockfile, by `section\nentry`; what a section says before its first entry is `''`. */
+function lockfileEntries(text) {
+  const entries = new Map();
+  let section = '';
+  let key = '\n';
+  for (const line of text.split(/\r?\n/u)) {
+    if (line === '') continue;
+    const top = /^([^\s:]+):/u.exec(line);
+    const entry = /^ {2}(\S.*?):(?: \{\})?$/u.exec(line);
+    if (top !== null) {
+      section = top[1];
+      key = `${section}\n`;
+      // The line itself says something only when its value is on it (`lockfileVersion: '9.0'`).
+      if (line === `${section}:`) continue;
+    } else if (entry !== null) key = `${section}\n${entry[1].replace(/^'(.*)'$/u, '$1')}`;
+    entries.set(key, `${entries.get(key) ?? ''}${line}\n`);
+  }
+  return entries;
+}
+
+function git(...args) {
+  return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
