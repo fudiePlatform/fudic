@@ -34,6 +34,8 @@
     "./fudic.json": "./fudic.json",
     "./actions/*.example.fud": "./src/components/actions/*/*.example.fud",
     "./actions/*.fud": "./src/components/actions/*/*.fud",
+    "./feedback/*.example.fud": "./src/components/feedback/*/*.example.fud",
+    "./feedback/*.fud": "./src/components/feedback/*/*.fud",
     "./forms/*.example.fud": "./src/components/forms/*/*.example.fud",
     "./forms/*.fud": "./src/components/forms/*/*.fud",
     "./media/*.example.fud": "./src/components/media/*/*.example.fud",

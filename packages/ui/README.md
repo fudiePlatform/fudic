@@ -17,6 +17,7 @@ Link the ones a page uses. The build takes those and nothing else:
 | Category | Components |
 |---|---|
 | `actions` | `fud-button` |
+| `feedback` | `fud-spinner` |
 | `forms` | `fud-text-field`, `fud-switch` |
 | `media` | `fud-icon` |
 | `overlays` | `fud-dialog` |
