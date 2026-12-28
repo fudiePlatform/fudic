@@ -18,7 +18,7 @@ export { browserDom } from './browser.js';
 export { type Cursor, cursorOf } from './cursor.js';
 export { emit } from './emit.js';
 export type { BusArgs, BusDetail, BusParam } from './emit.js';
-export { type TrustedURL, trustedUrl, isTrustedUrl, safeUrl, guardUrl, INERT_URL, ICON_REF, iconUrl } from './url.js';
+export { type TrustedURL, trustedUrl, isTrustedUrl, safeUrl, guardUrl, INERT_URL, iconUrl } from './url.js';
 export { type TrustedHTML, trustedHtml, isTrustedHtml, htmlOf } from './html.js';
 export { type AttrsDiff, attrsOf, attrsDiff } from './attrs.js';
 export { type ClassDiff, classText, classTokens, classDiff } from './classes.js';
