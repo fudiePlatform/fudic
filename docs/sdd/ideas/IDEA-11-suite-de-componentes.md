@@ -198,7 +198,7 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 | Pasos | `<ol>` y `aria-current="step"` | sin JavaScript |
 | Menú lateral | `<nav>` y `<details>` | el de la web es un buen ejemplo |
 | Árbol | patrón *tree view*, JS | |
-| Índice de la página (*scroll spy*) | `<nav>` y `IntersectionObserver`, JS | marca la sección que se está leyendo; hay uno en `ui-toc`, de la web |
+| Índice de la página (*scroll spy*) | `<nav>` y `IntersectionObserver`, JS | marca la sección que se está leyendo. Con dos formas: en columna, al lado del texto, como `ui-toc`, de la web; y en fila, fijo arriba, que se desplaza solo hasta la sección activa. Pedro quiso enseñar un ejemplo al cierre y no llegó: pedírselo antes de hablar las props |
 | Saltar al contenido | `<a>` | lo primero de cada página; hay uno en la web |
 | Cabecera con menú móvil | `<header>` y `popover` | hay una en la web, sin JavaScript |
 | Barra inferior del móvil | `<nav>` | de tres a cinco destinos |
