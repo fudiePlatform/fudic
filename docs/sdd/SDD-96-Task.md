@@ -1,7 +1,7 @@
 # SDD-96 — Tareas
 
 > **SDD:** [SDD-96 — Los iconos de la guía](./SDD-96-iconos-de-la-guia.md)
-> **Progreso:** 18 / 19; falta `close` en verde en GitHub.
+> **Progreso:** 19 / 19.
 >
 > **Orden.** Primero lo que puede tumbar el diseño: que se vea en los cuatro navegadores (fase 1).
 > Después el registro, lo que lleva cada página, y lo que lo enseña.
@@ -49,4 +49,4 @@
 - [x] **17. `fudic dev`**: lo mismo que el build, y recarga al cambiar un icono.
 - [x] **18. El editor y la documentación**: el marcador en la guía del MCP, la web y las notas de
   cambios.
-- [ ] **19.** `close` en verde en GitHub.
+- [x] **19.** `close` en verde en GitHub.
