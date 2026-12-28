@@ -65,7 +65,7 @@ console.log(`CHANGELOG.md: ${changesets.length} notes`);
 /** What `changeset status` works out. It only writes it to a file, named from the root. */
 function status() {
   const output = 'node_modules/.changeset-status.json';
-  execFileSync('pnpm', ['exec', 'changeset', 'status', `--output=${output}`], {
+  execFileSync('pnpm', ['exec', 'changeset', 'status', '--allow-no-changes', `--output=${output}`], {
     cwd: ROOT,
     stdio: ['ignore', 'ignore', 'inherit'],
     shell: process.platform === 'win32',
