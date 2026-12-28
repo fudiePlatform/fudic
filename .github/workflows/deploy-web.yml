@@ -44,7 +44,8 @@ jobs:
         if: inputs.env == ''
         run: |
           for path in robots.txt llms.txt .well-known/ard.json .well-known/ai-catalog.json; do
-            curl -fsS -o /dev/null "https://fudic.dev/$path"
+            # Cloudflare takes a few seconds to serve a new version everywhere: a 404 at first is not one.
+            curl -fsS --retry 10 --retry-delay 6 --retry-all-errors -o /dev/null "https://fudic.dev/$path"
           done
           curl -fsS https://fudic.dev/sitemap.xml | grep -oP '(?<=<loc>)[^<]+' > "$RUNNER_TEMP/urls"
           test -s "$RUNNER_TEMP/urls"
