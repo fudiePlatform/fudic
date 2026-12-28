@@ -1,0 +1,80 @@
+# The `codespaces` branch: the tutorials alone, each with its dev container, for the links of
+# fudic.dev/tutorials. A pull request that touches them starts some of the containers and asks their
+# app for its page; main publishes the branch.
+name: codespaces
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['tutorials/**', '.github/scripts/codespaces-branch.mjs', '.github/workflows/codespaces.yml']
+  push:
+    branches: [main]
+    paths: ['tutorials/**', '.github/scripts/codespaces-branch.mjs', '.github/workflows/codespaces.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codespaces-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # An app, one with server functions and a session, and a workspace of two apps.
+  try:
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: [first-app, session, workspace]
+    name: container ${{ matrix.slug }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CONTAINER: --workspace-folder ${{ github.workspace }}/../tree/fudic --config ${{ github.workspace }}/../tree/fudic/.devcontainer/${{ matrix.slug }}/devcontainer.json
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # The folder is called as the repo: the containers name `/workspaces/fudic`.
+      - run: |
+          mkdir -p ../tree/fudic
+          node .github/scripts/codespaces-branch.mjs ../tree/fudic
+          git -C ../tree/fudic init -q
+      - run: npx --yes @devcontainers/cli@0.80.1 up $CONTAINER --skip-post-attach
+      - name: The app answers
+        run: |
+          npx --yes @devcontainers/cli@0.80.1 exec $CONTAINER bash -c '
+            pwd; node --version; pnpm --version; fudic --version
+            (pnpm dev > /tmp/dev.log 2>&1 &)
+            for i in $(seq 1 60); do
+              if curl -fsS http://localhost:5173/ -o /tmp/page.html; then grep -o "<h1[^>]*>[^<]*" /tmp/page.html; exit 0; fi
+              sleep 1
+            done
+            cat /tmp/dev.log; exit 1'
+
+  publish:
+    needs: try
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - name: The branch as it is, or a new one
+        run: |
+          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch codespaces "$remote" branch || { git init -q -b codespaces branch && git -C branch remote add origin "$remote"; }
+        env:
+          TOKEN: ${{ github.token }}
+      - name: Its tree, written again
+        run: |
+          git -C branch rm -rq --ignore-unmatch .
+          cd main && node .github/scripts/codespaces-branch.mjs ../branch
+          cd ../branch && git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "The tutorials of ${GITHUB_SHA::8}"
+          git push origin codespaces
