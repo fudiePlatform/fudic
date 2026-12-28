@@ -137,6 +137,34 @@ jobs:
           path: ${{ runner.temp }}/extension
       # The first vsce with trusted publishing is 4; the repo packages with 3.9.2.
       - run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath "$RUNNER_TEMP"/extension/*.vsix
+      # The Marketplace says "Published" on receiving a file and validates it later, and it has lost
+      # some in between. VS Code only offers what the public listing has as validated; a download by
+      # URL works before that, so it proves nothing. To send the missing ones again, run this job again.
+      - name: Every platform is in the public listing
+        timeout-minutes: 45
+        run: |
+          version=$(unzip -p "$RUNNER_TEMP/extension/fudic-vscode-linux-x64.vsix" extension/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).version')
+          for attempt in $(seq 80); do
+            listed=$(curl -sf --max-time 60 https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery \
+              -H 'Content-Type: application/json' -H 'Accept: application/json;api-version=7.2-preview.1' \
+              -d '{"filters":[{"criteria":[{"filterType":7,"value":"fudic.fudic-vscode"}]}],"flags":2151}' |
+              node -e '
+                const { results } = JSON.parse(require("fs").readFileSync(0));
+                for (const { version, targetPlatform, flags } of results[0].extensions[0].versions)
+                  if (version === process.argv[1] && /\bvalidated\b/.test(flags)) console.log(targetPlatform);
+              ' "$version" 2> /dev/null) || listed=
+            missing=
+            for file in "$RUNNER_TEMP"/extension/*.vsix; do
+              target=$(basename "$file" .vsix)
+              target=${target#fudic-vscode-}
+              grep -qx "$target" <<< "$listed" || missing="$missing $target"
+            done
+            [ -z "$missing" ] && exit 0
+            echo "Not validated yet:$missing"
+            [ "$attempt" = 80 ] || sleep 30
+          done
+          echo "::error::The Marketplace has not validated:$missing"
+          exit 1
 
   tag:
     needs: publish-extension

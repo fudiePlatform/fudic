@@ -90,6 +90,7 @@ salió con el botón: menos de 5 minutos en total. Identificador: `fudic.fudic-v
 | `401` o `ENEEDAUTH` en la terminal | `npm login --registry=https://registry.npmjs.org/` |
 | El botón falla en `publish-npm` por permisos | La confianza no está activada o caducó: repetir `trust-npm.mjs` |
 | El botón falla en `publish-extension` por permisos | Revisar *Trusted Publishing* en el publisher |
+| El botón falla en «Every platform is in the public listing» | El Marketplace aceptó un `.vsix` y no lo ha validado. Mirar su estado en el publisher, pestaña *Manage*: si sigue en *Verifying*, esperar; si no aparece, relanzar solo `publish-extension`: vuelve a subir los que falten. Pasó con cinco de los seis de la 0.1.0 |
 | La versión publicada tiene un fallo | No se puede reemplazar. Arreglarlo y sacar la siguiente |
 | Es grave y nadie debe instalarla | `npm deprecate "@fudic/cli@0.1.1" "Use 0.1.2"`, y sacar la siguiente |
 
