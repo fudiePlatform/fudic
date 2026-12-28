@@ -108,7 +108,7 @@ jobs:
             # Both binaries, and of this platform only.
             unzip -Z1 "fudic-vscode-$target.vsix" > "$RUNNER_TEMP/list"
             grep '\.node$' "$RUNNER_TEMP/list" | tee "$RUNNER_TEMP/natives"
-            [ "$(wc -l < "$RUNNER_TEMP/natives")" = 2 ] && [ "$(grep -c "binding-$binding""$RUNNER_TEMP/natives")" = 2 ]
+            [ "$(wc -l < "$RUNNER_TEMP/natives")" = 2 ] && [ "$(grep -c "binding-$binding" "$RUNNER_TEMP/natives")" = 2 ]
             grep -qix 'extension/changelog.md' "$RUNNER_TEMP/list"
           done
       - uses: actions/upload-artifact@v4
