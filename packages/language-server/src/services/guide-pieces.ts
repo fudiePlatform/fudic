@@ -9,16 +9,18 @@
 
 import { posix } from 'node:path';
 import { FUD1590, type FileDiagnostic } from '@fudic/diagnostics';
-import { type FudicPackage, type GuideFs, type PackageFs } from '@fudic/resolve';
-import { readPackageGuideAt, replacedGuideOf } from '@fudic/typecheck';
+import { chainIcons, type FudicPackage, type GuideFs, type IconFs, type PackageFs } from '@fudic/resolve';
+import { CONFIG_FILE } from '@fudic/config';
+import { iconFsOf, readPackageGuideAt, replacedGuideOf } from '@fudic/typecheck';
 import type { FileSystemScanner } from '../types.js';
 
 /**
  * The editor's filesystem as the pieces need it. A folder is listed through `readDirectory`;
  * a scanner without one (an index driven from a map) sees no folder of pieces at all.
  */
-export function guideFsOf(fs: PackageFs & Pick<FileSystemScanner, 'readDirectory'>): GuideFs {
+export function guideFsOf(fs: PackageFs & Pick<FileSystemScanner, 'readDirectory'>): GuideFs & IconFs {
   return {
+    ...iconFsOf({ readFile: (path) => fs.readFile(path), realPath: (path) => fs.realPath(path), readDirectory: (dir) => fs.readDirectory?.(dir) ?? [] }),
     readFile: (path) => fs.readFile(path),
     realPath: (path) => fs.realPath(path),
     cssFiles: (dir) => (fs.readDirectory?.(dir) ?? []).filter((name) => name.endsWith('.css')).sort(),
@@ -28,11 +30,12 @@ export function guideFsOf(fs: PackageFs & Pick<FileSystemScanner, 'readDirectory
 /**
  * What the build says about the pieces of the chain `chain` ends in, on its `fudic.json`:
  * `FUD1592` for sibling packages extracting the same file, `FUD1590` for an extracted file
- * nothing reads. Paths named as the build names them, from the project's root.
+ * nothing reads, `FUD1641` for a file of `icons/` that is no icon. Paths named as the build names them, from the project's root.
  */
-export function piecesDiagnostics(chain: readonly FudicPackage[], fs: GuideFs): readonly FileDiagnostic[] {
+export function piecesDiagnostics(chain: readonly FudicPackage[], fs: GuideFs & IconFs): readonly FileDiagnostic[] {
+  const icons = chainIcons(chain, fs, CONFIG_FILE).diagnostics;
   const replaced = replacedGuideOf(chain, fs);
-  if (replaced === undefined) return [];
+  if (replaced === undefined) return icons;
   const root = chain.at(-1)!.root;
   const read = readPackageGuideAt(replaced.base.root, replaced.base.config, fs, replaced);
   const reads = new Set(read.sheet.files.map((f) => posix.normalize(f)));
@@ -45,5 +48,5 @@ export function piecesDiagnostics(chain: readonly FudicPackage[], fs: GuideFs): 
         folder: extra.from.config.guide!.pieces!,
       });
     });
-  return [...replaced.diagnostics, ...stray];
+  return [...replaced.diagnostics, ...stray, ...icons];
 }

@@ -30,7 +30,7 @@ import { create as createCssService } from 'volar-service-css';
 import type { TextDocument } from 'vscode-languageserver-textdocument';
 import { URI } from 'vscode-uri';
 import { SERVER_CAPABILITIES } from './capabilities.js';
-import { mountGlobals, mountWorkspaceFuds, nodeFileSystem, toPosix } from '@fudic/typecheck';
+import { iconFsOf, IconRegistry, mountGlobals, mountWorkspaceFuds, nodeFileSystem, toPosix } from '@fudic/typecheck';
 import { DocumentCache, type CachedDocument } from './document-cache.js';
 import { API_EXTENSION, type Side } from '@fudic/api';
 import { nodeApiFs, type ApiFs } from './fudapi/fs.js';
@@ -60,6 +60,7 @@ import {
   virtualFilesPayload,
 } from './requests.js';
 import { createFudicService, createFudicTagService } from './services/plugin.js';
+import { workspaceIcons } from './services/icons.js';
 import { createFudicTokenService, TokenCache, withoutTokenEchoes } from './services/tokens.js';
 import { createGuideExtractService } from './services/guide-actions.js';
 import { embeddedOnly } from './services/embedded-css.js';
@@ -182,6 +183,9 @@ export function createFudicServer(
   const configs = new ProjectConfigs(deps.fileSystem);
   const translations = new Translations(deps.fileSystem);
   const tokens = new TokenCache(deps.fileSystem);
+  /** The icons of each package: the type `Icon`, and what a `.fud` may use. */
+  const icons = new IconRegistry(iconFsOf(deps.fileSystem));
+  const iconNames = (path: string): readonly string[] | undefined => icons.namesFor(path, configs.projectFor(path)?.root);
   const cache = new DocumentCache(index);
   const stats = new RequestStats();
   const logger = loggerFor(connection);
@@ -238,7 +242,7 @@ export function createFudicServer(
     const plugins: LanguageServicePlugin[] = [
       // Ours goes first: where two services answer the same position — an `href`, a
       // `@section `, a `class:` — §4.1 gives this one the answer, and Volar asks them in order.
-      createFudicService({ index, stats, typescript: withTypeScript, configs, translations, apis, fs: deps.fileSystem }),
+      createFudicService({ index, stats, typescript: withTypeScript, configs, translations, apis, iconNames, fs: deps.fileSystem }),
       // The whole `.fud` is the HTML document: its markup is HTML with `@` in it, and the
       // native tags and attributes have to come from somewhere (§4.1, §6.4).
       //
@@ -263,7 +267,7 @@ export function createFudicServer(
       // (BUG-15 §4.6).
       // It also answers inside attribute values, and there the `styles` of the project's
       // fudic.json are what the root template's `shadowrootadoptedstylesheets` chooses from.
-      createFudicTagService({ index, stats, configs, apis }),
+      createFudicTagService({ index, stats, configs, apis, iconNames }),
       // Criteria files: a service of their own, which answers only in a `.fudspec` (SDD-52).
       createFudspecService({
         host: specs,
@@ -309,7 +313,7 @@ export function createFudicServer(
       // it falls back to when a component's contract has no members (BUG-23, TODOs 1, 4).
       plugins.unshift(
         ...silenceEchoes(
-          redirectServerDefinitions(filterTypeScriptCompletions(createTypeScriptServices(typescript.typescript), apis), apis),
+          redirectServerDefinitions(filterTypeScriptCompletions(createTypeScriptServices(typescript.typescript), apis, { index, names: iconNames }), apis),
           index,
           (path) => configs.policyFor(path),
           (path) => configs.baselineFor(path),
@@ -324,7 +328,8 @@ export function createFudicServer(
           setup({ project: context }) {
             const host = context.typescript?.languageServiceHost;
             if (host === undefined) return;
-            const mounted = mountGlobals(host, roots[0] ?? toPosix(process.cwd()));
+            const root = roots[0] ?? toPosix(process.cwd());
+            const mounted = mountGlobals(host, root, workspaceIcons(index, icons, deps.fileSystem, root));
             logger.info(
               mounted
                 ? 'Mounted the fudic ambient declarations in memory'
@@ -417,6 +422,9 @@ export function createFudicServer(
       translations.invalidate(path);
       // A sheet or a `fudic.json`: the next `var(--` reads the tokens again.
       tokens.invalidate(path);
+      // An icon that comes or goes is a name more or less of `Icon`, in every open file.
+      icons.invalidate(path);
+      if (path.endsWith('.svg')) policy = true;
       // A sheet may be a style guide or one of its pieces: what a component may adopt follows.
       if (path.endsWith('.css')) configs.sheetChanged();
       // A `.headers`, or what the build left of its output's needs: what an open `.headers` says, and

@@ -234,6 +234,27 @@ describe('the page', () => {
   });
 });
 
+describe('the icons', () => {
+  it('draws each by its name, with the file it comes from, and links the section', () => {
+    const root = project();
+    mkdirSync(join(root, 'src', 'guide', 'icons'));
+    writeFileSync(join(root, 'src', 'guide', 'icons', 'logo.svg'), '<svg viewBox="0 0 1 1"/>');
+    const facts = guideFacts(root, undefined, join(root, GUIDE_DIR));
+    expect(facts.icons).toContainEqual({ name: 'close', from: '@fudic/guide/icons/close.svg', own: false });
+    expect(facts.icons).toContainEqual({ name: 'logo', from: 'src/guide/icons/logo.svg', own: true });
+    const { page } = guidePageSources(facts);
+    expect(page).toContain('<a href="#icons">Icons</a>');
+    expect(page).toContain('style="mask-image: var(--guide-icon-logo)"></span><code>logo</code><span class="g-own">src/guide/icons/logo.svg</span>');
+    expect(page).toContain('<code>close</code><span class="g-meta">@@fudic/guide/icons/close.svg</span>');
+  });
+
+  it('has no section with none', () => {
+    const root = mkdtempSync(join(tmpdir(), 'fudic-guide-noicons-'));
+    const { page } = guidePageSources(guideFacts(root, undefined, join(root, GUIDE_DIR)));
+    expect(page).not.toContain('id="icons"');
+  });
+});
+
 describe('the facts of a project', () => {
   it('with no guide, no pieces and no tokens; with no name, its folder', () => {
     const root = mkdtempSync(join(tmpdir(), 'fudic-guide-none-'));

@@ -112,7 +112,7 @@ En el segundo caso, el valor puede ser:
 | `.name=@(open() ? "up" : "down")` | los dos |
 | el valor por defecto de la prop | ese |
 | `.name=@icon`, con `icon` otra prop de tipo `Icon` | lo que le pase quien usa ese componente |
-| `.name=@ICONS[estado]`, con `const ICONS = { ok: "check", ko: "error" } as const` | todos los del objeto |
+| `.name=@ICONS[estado]`, con `const ICONS: Record<string, Icon> = { ok: "check", ko: "error" }` | todos los del objeto |
 
 Cualquier otra cosa es `FUD1640`: Fudic no puede saber qué icono hace falta, y la página saldría sin
 él. La última fila es la salida cuando el icono depende de un dato, y no necesita sintaxis nueva.
@@ -139,7 +139,7 @@ Una regla `:root` con los usados, en orden alfabético, dentro del CSS de la pá
 
 | Código | Severidad | Cuándo |
 |---|---|---|
-| `FUD1640` | error | El valor de una prop `Icon` no se puede leer (§4.1). El mensaje enseña el objeto `as const`. |
+| `FUD1640` | error | El valor de una prop `Icon` no se puede leer (§4.1). El mensaje enseña el objeto de nombres. |
 | `FUD1641` | error | Un fichero de `icons/` sin `viewBox`, que no es un SVG, o con un nombre no válido. |
 | `FUD1642` | error | Un CSS lee `var(--guide-icon-x)` y no hay ningún icono `x`. |
 
@@ -181,3 +181,16 @@ Lo que decidió la redacción y Pedro aprobó el 2026-12-28:
 1. El tipo se llama `Icon` y es global, como `props`.
 2. Un nombre que Fudic no puede leer es un error, no un aviso.
 3. La propiedad se llama `--guide-icon-<nombre>`, con el prefijo de los demás tokens de la guía.
+
+### 8.1. Lo que cambió al implementar
+
+1. **El objeto de iconos se escribe `Record<string, Icon>`, no `as const`.** `as const` y un objeto sin
+   tipo no portan a los demás lenguajes (`FUD1144`, `FUD1153`), así que la salida que daba §4.1 la
+   rechazaba el propio comprobador. La nueva la acepta la vista, y TypeScript comprueba los nombres.
+2. **`undefined` y `null` en una rama de `? :`** cuentan como «ningún icono», no como `FUD1640`.
+3. **Un spread sobre un componente con una prop `Icon`** es `FUD1640` si no se sabe qué lleva y no hay
+   un `.prop` escrito después. El resto de las props (`...rest`) y un objeto constante sí se leen.
+4. **`Icon` no está en `fudic-globals.d.ts`**: lo ponen el editor y el comprobador, porque cambia con
+   la carpeta. En el editor, con varios proyectos abiertos, es la suma de los iconos de todos.
+5. **Con alto contraste** el navegador cambia el fondo del elemento: quien dibuja un icono con
+   `background: currentColor` añade `@media (forced-colors: active) { … background: CanvasText }`.

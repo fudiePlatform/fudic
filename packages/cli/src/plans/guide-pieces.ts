@@ -4,13 +4,14 @@
  *
  * Which file wins is `@fudic/resolve`'s answer, the one the build and the editor give: what this
  * lists is what the page gets, and what `eject` copies is the file the page gets TODAY — the one
- * of `@fudic/guide`, or the one a library of the chain already extracted.
+ * of `@fudic/guide`, or the one a library of the chain already extracted. The icons are listed and
+ * copied with them, as `icons/<name>`: one file each, and copying one brings nothing else.
  */
 
 import { paintsOf } from '@fudic/compiler';
 import { CONFIG_FILE } from '@fudic/config';
 import { FUD1444, FUD1593, FUD1594 } from '@fudic/diagnostics';
-import { chainGuide, dependencyChain, type ChainGuide, type GuideFs } from '@fudic/resolve';
+import { chainGuide, chainIcons, dependencyChain, ICONS_DIR, type ChainGuide, type FudicPackage, type GuideFs, type GuideIcon, type IconFs } from '@fudic/resolve';
 import { joinPosix } from '../paths.js';
 import { configChange, readConfigObject } from '../workspace/config-edit.js';
 import { findProjects, workspaceOf } from '../workspace/discover.js';
@@ -24,7 +25,7 @@ export const PIECES_DIR = 'src/guide';
 
 /** One file of the guide a project receives, as `fudic guide list` shows it. */
 export interface GuideEntry {
-  /** What `eject` takes: the file's name without `.css`. */
+  /** What `eject` takes: the file's name without `.css`; `icons/close` for an icon. */
   readonly name: string;
   /** What it paints: the element types of its rules, or their selectors. */
   readonly paints: readonly string[];
@@ -37,15 +38,21 @@ export interface GuideEntry {
 }
 
 /** The CLI's `ReadIo` as the port the guide is read through. */
-export function guideFs(io: ReadIo): GuideFs {
+export function guideFs(io: ReadIo): GuideFs & IconFs {
+  const filesIn = (dir: string, extension: string): readonly string[] =>
+    io.list(dir).filter((name) => name.endsWith(extension) && !io.isDirectory(joinPosix(dir, name))).sort();
   return {
     readFile: (path) => (io.exists(path) && !io.isDirectory(path) ? io.read(path) : undefined),
     realPath: (path) => io.realPath(path),
-    cssFiles: (dir) =>
-      io.isDirectory(dir)
-        ? io.list(dir).filter((name) => name.endsWith('.css') && !io.isDirectory(joinPosix(dir, name))).sort()
-        : undefined,
+    cssFiles: (dir) => (io.isDirectory(dir) ? filesIn(dir, '.css') : undefined),
+    svgFiles: (dir) => (io.isDirectory(dir) ? filesIn(dir, '.svg') : []),
   };
+}
+
+/** The guide a project receives, and its icons. */
+interface Received {
+  readonly guide: ChainGuide;
+  readonly icons: ReadonlyMap<string, GuideIcon>;
 }
 
 /**
@@ -53,7 +60,7 @@ export function guideFs(io: ReadIo): GuideFs {
  * guide it would receive without its own pieces: what `eject` copies, so `--force` restores the
  * file of the guide (or of a library) instead of copying a project's file onto itself.
  */
-function guideOf(target: Target, io: ReadIo, withoutOwn = false): ChainGuide | undefined {
+function guideOf(target: Target, io: ReadIo, withoutOwn = false): Received | undefined {
   const fs = guideFs(io);
   const root = io.realPath(target.path);
   const chain = dependencyChain(target.path, fs).map((pkg) => {
@@ -61,7 +68,8 @@ function guideOf(target: Target, io: ReadIo, withoutOwn = false): ChainGuide | u
     const { guide: _own, ...config } = pkg.config;
     return { ...pkg, config };
   });
-  return chainGuide(chain, fs, CONFIG_FILE);
+  const guide = chainGuide(chain, fs, CONFIG_FILE);
+  return guide === undefined ? undefined : { guide, icons: chainIcons(chain, fs, CONFIG_FILE).icons };
 }
 
 /** The relative `@import`s of a sheet, in order: the files of the guide, by name. */
@@ -70,26 +78,32 @@ function importsOf(css: string): readonly string[] {
   return [...new Set([...found].map((m) => m[1]!))];
 }
 
-/** Every file of the guide `target` receives, in the order of its `guide.css`, then `guide.css`. */
-export function guideEntries(target: Target, guide: ChainGuide, io: ReadIo): readonly GuideEntry[] {
+/** Every file of the guide `target` receives, in the order of its `guide.css`, then `guide.css`, then the icons. */
+export function guideEntries(target: Target, { guide, icons }: Received, io: ReadIo): readonly GuideEntry[] {
   const root = io.realPath(target.path);
   const sheetName = guide.sheet.slice(guide.sheet.lastIndexOf('/') + 1);
   const files = [...importsOf(io.read(guide.sheet)), sheetName];
-  return files.flatMap((file): GuideEntry[] => {
+  const origin = (pkg: FudicPackage, path: string): Pick<GuideEntry, 'from' | 'own'> => {
+    const own = pkg.root === root;
+    return { from: own ? path.slice(root.length + 1) : pkg.name === '' ? pkg.root : pkg.name, own };
+  };
+  const drawings = [...icons.values()].map(
+    (icon): GuideEntry => ({ name: `${ICONS_DIR}/${icon.name}`, paints: ['an icon'], path: icon.path, ...origin(icon.from, icon.path) }),
+  );
+  const pieces = files.flatMap((file): GuideEntry[] => {
     const found = guide.fileFor(file);
     if (found === undefined) return [];
-    const own = found.extracted && found.from.root === root;
     const css = io.read(found.path);
     return [
       {
         name: file.slice(0, -'.css'.length),
         paints: file === sheetName ? [`${importsOf(css).length} pieces`] : paintsOf(css),
-        from: own ? found.path.slice(root.length + 1) : found.from.name === '' ? found.from.root : found.from.name,
         path: found.path,
-        own,
+        ...origin(found.from, found.path),
       },
     ];
   });
+  return [...pieces, ...drawings];
 }
 
 /**
@@ -161,18 +175,23 @@ export function planGuideEject(names: readonly string[], opts: GuideEjectOptions
 
   const folder = declared?.pieces ?? PIECES_DIR;
   const dest = joinPosix(target.dir, folder);
-  const files: ScaffoldFile[] = [];
+  // By path: an icon asked for may also be one a piece brings.
+  const files = new Map<string, string>();
   for (const name of wanted) {
     const entry = entries.find((e) => e.name === name)!;
     // Through the port, like every read of a plan: the guide's files are text — sheets and SVG icons.
     const css = io.read(entry.path);
-    files.push([joinPosix(dest, `${name}.css`), css]);
+    if (name.startsWith(`${ICONS_DIR}/`)) {
+      files.set(joinPosix(dest, `${name}.svg`), css);
+      continue;
+    }
+    files.set(joinPosix(dest, `${name}.css`), css);
     const from = entry.path.slice(0, entry.path.lastIndexOf('/'));
     for (const url of urlsOf(css)) {
-      if (io.exists(joinPosix(from, url))) files.push([joinPosix(dest, url), io.read(joinPosix(from, url))]);
+      if (io.exists(joinPosix(from, url))) files.set(joinPosix(dest, url), io.read(joinPosix(from, url)));
     }
   }
-  const built = scaffoldChanges(opts, files, io);
+  const built = scaffoldChanges(opts, [...files] satisfies ScaffoldFile[], io);
   const config = declared === undefined
     ? [configChange(target, { ...readConfigObject(target, io), guide: { pieces: PIECES_DIR } }, io)]
     : [];

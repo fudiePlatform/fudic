@@ -12,7 +12,7 @@ import type * as ts from 'typescript';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { URI } from 'vscode-uri';
 import { createFudicServer, type FudicServerDeps } from '../src/server.js';
-import { GLOBALS_DTS, GLOBALS_FILE_NAME } from '@fudic/typecheck';
+import { GLOBALS_DTS, GLOBALS_FILE_NAME, iconTypeOf } from '@fudic/typecheck';
 import {
   AUTO_CLOSE_TAG_REQUEST,
   COMPONENT_REGISTRY_REQUEST,
@@ -193,7 +193,8 @@ describe('the ambient declarations', () => {
 
     // The text this server projects against, not whatever the project scaffolded months ago:
     // a copy without `$props` and `$required` compiles clean and turns the editor off.
-    expect(languageServiceHost.readFile(`/p/${GLOBALS_FILE_NAME}`)).toBe(GLOBALS_DTS);
+    // With the icons of the project after it: here, none.
+    expect(languageServiceHost.readFile(`/p/${GLOBALS_FILE_NAME}`)).toBe(`${GLOBALS_DTS}${iconTypeOf([])}`);
     expect(
       languageServiceHost.getScriptSnapshot(`/p/${GLOBALS_FILE_NAME}`)?.getText(0, 40),
     ).toBe(GLOBALS_DTS.slice(0, 40));

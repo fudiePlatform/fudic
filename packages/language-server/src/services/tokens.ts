@@ -69,7 +69,7 @@ export class TokenCache {
 
   /** Whether a change to `path` can change what a project's tokens are. */
   static affects(path: string): boolean {
-    return path.endsWith('.css') || path.endsWith('/fudic.json');
+    return path.endsWith('.css') || path.endsWith('.svg') || path.endsWith('/fudic.json');
   }
 }
 
