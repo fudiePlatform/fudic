@@ -98,6 +98,7 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
   común, así que su página ya no los enseña.
 - WAVE marca como sospechoso un enlace cuyo texto es solo «Button» o «Link». Por eso el menú en inglés dice
   «Buttons». Pasará igual con otros.
+- `packages/guide/input.css` anima `border-color`, que da el aviso de Lighthouse sobre animaciones.
 
 ### Trampas del entorno
 
@@ -115,7 +116,7 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
 ## Parte 2 — El mapa de la suite
 
 La primera lista eran «unos 45». Pedro vio al cierre que faltaban bastantes, entre ellos el *scroll spy* y el
-panel inferior. Con el repaso son **88**. La lista sigue abierta: algunos se juntarán en uno, y otros no
+panel inferior. Con el repaso son **91**. La lista sigue abierta: algunos se juntarán en uno, y otros no
 merecerán la pena.
 
 Varios pueden ser **el mismo componente con otra forma**, y eso se decide antes de escribirlos: el diálogo,
@@ -151,11 +152,12 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | `fud-text-field` | `<input>` | borrador, se rehace |
 | `fud-switch` | `<input type="checkbox" role="switch">` | borrador, se rehace |
 | Área de texto | `<textarea>` | crece con el texto; comparte etiqueta, ayuda y error con el campo |
-| Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso |
+| Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso. En Angular se llamaba `stepper`; aquí «Pasos» es otra cosa |
 | Select | `<select>` | el nativo antes que uno propio |
 | Combobox | patrón *combobox*, JS | el más difícil: filtrar, teclado y resultados del servidor |
 | Checkbox | `<input type="checkbox">` | también el estado intermedio |
 | Radio | `<fieldset>` y `<input type="radio">` | el grupo es el componente |
+| Tarjetas para elegir | `<fieldset>` con radios o casillas | una o varias opciones en cuadrícula, con icono y texto. En la de Angular eran dos componentes, `radio-grid` y `checkbox-grid`: aquí, decidir si uno |
 | Slider | `<input type="range">` | uno o dos extremos: decidir |
 | Fecha | `<input type="date">` | decidir si basta el nativo o hace falta calendario |
 | Hora | `<input type="time">` | igual que la fecha |
@@ -196,26 +198,43 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 | Migas | `<nav>` y `<ol>` | sin JavaScript |
 | Paginación | `<nav>` y enlaces | sin JavaScript; reutiliza `press` |
 | Pasos | `<ol>` y `aria-current="step"` | sin JavaScript |
-| Menú lateral | `<nav>` y `<details>` | el de la web es un buen ejemplo |
+| Menú lateral | `<nav>` y `<details>` | el de la web es un buen ejemplo. También plegado, solo con iconos, que conservan su nombre |
+| Elemento de navegación | `<a>` y `aria-current` | icono, texto y badge; lo usan el menú lateral, el panel y la barra inferior |
+| Barra con zonas | `<div>` o `<header>` | principio, centro y final: título, acciones, avatar. No es la barra de herramientas, que tiene su propio teclado |
 | Árbol | patrón *tree view*, JS | |
-| Índice de la página (*scroll spy*) | `<nav>` y `IntersectionObserver`, JS | marca la sección que se está leyendo. Con dos formas: en columna, al lado del texto, como `ui-toc`, de la web; y en fila, fijo arriba, que se desplaza solo hasta la sección activa. Pedro quiso enseñar un ejemplo al cierre y no llegó: pedírselo antes de hablar las props |
+| Índice de la página (*scroll spy*) | `<nav>` y `IntersectionObserver`, JS | en columna o en fila: ver debajo |
 | Saltar al contenido | `<a>` | lo primero de cada página; hay uno en la web |
 | Cabecera con menú móvil | `<header>` y `popover` | hay una en la web, sin JavaScript |
 | Barra inferior del móvil | `<nav>` | de tres a cinco destinos |
 | Selector de idioma | enlaces con `hreflang` | hay uno en `ui-lang`, de la web |
 | Selector de tema | `<button aria-pressed>`, JS | hay uno en `ui-theme`, de la web |
 
+**El *scroll spy*, en sus dos formas.** En columna, al lado del texto, como `ui-toc`, de la web. Y **en fila,
+fijo arriba**, que es el que pidió Pedro: está vivo en <https://fudie-boceto.pages.dev/>, sección
+«Scrollspy». Lo que hay que conservar de él:
+
+- La fila se desplaza sola hasta que la sección activa se ve, sin mover la página.
+- La sección activa se marca con un borde y con el peso de la letra, no solo con el color.
+- Mientras la página viaja a la sección pulsada no se va marcando cada una por el camino: espera a `scrollend`.
+- La sección queda debajo de la fila y no tapada.
+
+Y lo que **no** hay que copiar, porque aquí lo hace el navegador o estropea la accesibilidad:
+
+- Quita el foco al enlace cada vez que cambia la sección, y quien va con teclado pierde su sitio.
+- Intercepta el clic y Enter para desplazar a mano. Un `<a href="#id">` con `scroll-margin-top` y
+  `scroll-behavior` lo hace solo, sin JavaScript, y deja la dirección bien puesta.
+
 ### Datos
 
 | Componente | Base | Estado o nota |
 |---|---|---|
 | Tabla | `<table>` | orden, selección y desplazamiento a 320 píxeles |
-| Lista | `<ul>` | |
+| Lista | `<ul>` | cada elemento con avatar, texto y acciones |
 | Tarjeta | `<article>` | un solo enlace, aunque se pulse entera |
 | Badge | texto | el color nunca es lo único que informa |
 | Avatar | `<img>` | iniciales si falla la imagen |
 | Etiqueta | texto y botón de quitar | |
-| Estadística | `<dl>` | |
+| Estadística | `<dl>` | valor, tendencia e icono |
 | Lista de descripción | `<dl>` | nombre y valor |
 | Línea de tiempo | `<ol>` y `<time>` | |
 | Calendario | patrón *grid*, JS | la base de fecha y de rango |
@@ -275,8 +294,30 @@ ni cambia su formato. Lo único que hace es publicar con su hash la de un `src`.
   direcciones de su servicio de imágenes, y el componente escribe bien el `srcset`, el `sizes` y lo demás.
 - **Antes hay que resolver el `srcset` en el build:** los ficheros locales que nombra no se publican.
   `packages/compiler/src/emit/assets.ts` lo deja dicho como pendiente.
-- **Generar los tamaños desde un original** sería otra cosa, con una herramienta de imágenes en el build. No
-  está pedido: si algún día se quiere, lo decide Pedro y va en su propia SDD.
+- **Fudic no va a generar tamaños ni formatos.** Decidido por Pedro el 2026-12-28: de eso ya se encargan otros
+  servicios, como los de Cloudflare. No se vuelve a proponer.
+
+### Lo que sale de la librería de Angular
+
+Pedro pidió compararlo con la suite que hicieron antes en Angular:
+[demo](https://fudie-boceto.pages.dev/) y
+[código](https://github.com/Fudie-Framework/fudie-angular/tree/main/projects/fudie.components). La carpeta
+`src/webcomponents` es una versión anterior; la buena es `projects/fudie.components`, con una guía por
+componente. Sirve para ver **qué** hace falta y qué falló, no para traer código.
+
+- **Faltaban en el mapa**, y ya están: tarjetas para elegir, elemento de navegación y barra con zonas.
+- **Fuera, por ser específicos:** el logo y la tarjeta de producto con precio. La tarjeta general, con sus
+  slots, cubre la segunda.
+- **No hacen falta como componentes:** la trampa de foco, `inert` y el foco automático los da `<dialog>`; el
+  botón de cerrar es un `fud-button` con icono y `label`; el error de un campo es parte del campo.
+
+Tres fallos que allí ya se pagaron, en `docs/` de ese repositorio:
+
+- **Animar `background-color`, `border-color` o `box-shadow` da el aviso de Lighthouse** y empeora el INP. Lo
+  arreglaron con un `::before` que solo anima `opacity`. Aquí queda uno igual: `packages/guide/input.css`
+  anima `border-color`. **Está por arreglar.**
+- **El foco no se anima:** aparece al instante.
+- **El hueco del error y de la ayuda se reserva**, para que el formulario no salte cuando salen.
 
 ### Orden propuesto
 
