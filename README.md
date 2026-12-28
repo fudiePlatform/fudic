@@ -7,6 +7,7 @@
 
 [Documentation](https://fudic.dev/docs/getting-started) ·
 [Tutorials](https://fudic.dev/tutorials/) ·
+[Components](https://fudic.dev/components/) ·
 [MCP for your agent](https://fudic.dev/mcp/)
 
 [![fudic.dev](https://img.shields.io/badge/web-fudic.dev-a9472a)](https://fudic.dev)

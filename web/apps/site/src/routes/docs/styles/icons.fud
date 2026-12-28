@@ -2,19 +2,17 @@
 <link rel="snippet" href="@web/ui/snippets/site.fud">
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/media/fud-icon.fud">
 
 <head>
   <title>Los iconos · Fudic</title>
-  <meta name="description" content="Un icono es un fichero SVG en la guía de estilos. Se usa por su nombre, toma el color del texto y cada página lleva solo los que usa.">
+  <meta name="description" content="Un icono es un fichero SVG en la guía de estilos. Se usa por su nombre y cada página lleva solo los que usa.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Los iconos · Fudic">
-  <meta property="og:description" content="Un icono es un fichero SVG en la guía de estilos. Se usa por su nombre, toma el color del texto y cada página lleva solo los que usa.">
+  <meta property="og:description" content="Un icono es un fichero SVG en la guía de estilos. Se usa por su nombre y cada página lleva solo los que usa.">
   <meta property="og:url" content="https://fudic.dev/docs/styles/icons">
   <meta property="og:site_name" content="Fudic">
-  <style>
-    .icon-sample { display: block; width: 3rem; height: 3rem; mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }
-    @media (forced-colors: active) { .icon-sample { background: CanvasText; } }
-  </style>
+  <link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">
 </head>
 
 @section nav {
@@ -25,12 +23,14 @@
   <ui-toc>
     <details class="toggle"><summary>En esta página</summary></details>
       <ul>
+        <li><a href="#use">Usar un icono</a></li>
         <li><a href="#add">Añadir un icono</a></li>
-        <li><a href="#css">Dibujarlo con CSS</a></li>
-        <li><a href="#prop">Recibirlo por una prop</a></li>
+        <li><a href="#colours">El color</a></li>
         <li><a href="#data">Cuando depende de un dato</a></li>
-        <li><a href="#page">Lo que lleva cada página</a></li>
+        <li><a href="#page">En la página o en un sprite</a></li>
         <li><a href="#pasted">Un SVG pegado</a></li>
+        <li><a href="#prop">Pasarlo por una prop</a></li>
+        <li><a href="#css">Desde tu CSS</a></li>
         <li><a href="#details">Detalles</a></li>
         <li><a href="#mdn">El estándar, en MDN</a></li>
       </ul>
@@ -39,7 +39,23 @@
 
 <h1>Los iconos</h1>
 
-<p>Un icono es un fichero <code>.svg</code> en la <a href="/docs/styles/guide">guía de estilos</a>. Se usa por su nombre, toma el color del texto, y cada página lleva solo los iconos que usa.</p>
+<p>Un icono es un fichero <code>.svg</code> en la <a href="/docs/styles/guide">guía de estilos</a>. Se usa por su nombre, y cada página lleva solo los iconos que usa.</p>
+
+<h2 id="use">Usar un icono</h2>
+
+<p>Con <a href="/components/icon"><code>fud-icon</code></a>, el componente de <code>@@fudic/ui</code>, y el nombre del icono:</p>
+
+<ui-code>
+<pre translate="no"><code>&lt;link rel="component" href="@@fudic/ui/media/fud-icon.fud"&gt;
+
+&lt;fud-icon .name="close"&gt;&lt;/fud-icon&gt;</code></pre>
+</ui-code>
+
+<p>Este es <code>close</code>, dibujado así en esta página:</p>
+
+<p class="icon-sample"><fud-icon .name="close" .size="lg"></fud-icon></p>
+
+<p>Mide lo que el texto que tiene al lado. Con <code>.size</code> elige otro tamaño, y con <code>.label</code> le dice a un lector de pantalla lo que significa.</p>
 
 <h2 id="add">Añadir un icono</h2>
 
@@ -62,58 +78,21 @@ src/guide/icons/close.svg    close, en lugar del de @@fudic/guide</code></pre>
 <pre translate="no"><code>fudic guide eject icons/close</code></pre>
 </ui-code>
 
-<h2 id="css">Dibujarlo con CSS</h2>
+<h2 id="colours">El color</h2>
 
-<p>Fudic escribe por ti el dibujo en el CSS de la página, en una custom property con el nombre del icono: <code>--guide-icon-close</code>. No tienes que declararla ni enlazar el fichero. Basta con usarla, y llega también dentro de un componente, porque las custom properties se heredan.</p>
+<p>Lo decide el dibujo, parte a parte:</p>
 
-<p>Tú escribes solo la regla que la dibuja, como máscara sobre un fondo del color del texto:</p>
-
-<ui-code>
-<pre translate="no"><code>.close &#123;
-  width: 1em;
-  height: 1em;
-  mask: var(--guide-icon-close) center / contain no-repeat;
-  background: currentColor;
-&#125;
-
-@@media (forced-colors: active) &#123;
-  .close &#123; background: CanvasText; &#125;
-&#125;</code></pre>
-</ui-code>
-
-<p>Este es el icono <code>close</code>, dibujado así en esta página:</p>
-
-<span class="icon-sample"></span>
-
-<p>La segunda regla es para el modo de alto contraste. En ese modo el navegador cambia los fondos, y sin esa regla el icono no se vería.</p>
-
-<h2 id="prop">Recibirlo por una prop</h2>
-
-<p>Un componente que recibe un icono declara la prop con el tipo <code>Icon</code>, que es la unión de los nombres de tu proyecto. No hay que importarlo:</p>
-
-<ui-code .path="src/components/app-icon/app-icon.fud">
-<pre translate="no"><code>@@code &#123;
-  const &#123; name &#125; = props&lt;&#123;
-    /** The icon to draw. */
-    name: Icon;
-  &#125;&gt;();
-&#125;
-
-&lt;app-icon&gt;
-  &lt;template shadowrootmode="open"&gt;
-    &lt;span class="icon" style:mask-image=@@("var(--guide-icon-" + name + ")")&gt;&lt;/span&gt;
-  &lt;/template&gt;
-&lt;/app-icon&gt;</code></pre>
-</ui-code>
-
-<p>Al escribir <code>.name="…"</code>, el editor ofrece los iconos que hay, y uno que no existe es un error de tipos. Al añadir un fichero a la carpeta, su nombre aparece sin reiniciar nada.</p>
+<ul>
+  <li>Lo que lleva <code>currentColor</code>, o ningún color, toma el del texto.</li>
+  <li>Lo que lleva un color propio lo conserva. Así funciona un logo de varios colores.</li>
+</ul>
 
 <h2 id="data">Cuando depende de un dato</h2>
 
 <p>Fudic lee en el código qué iconos necesita cada página, así que los nombres tienen que estar escritos. Si hay dos posibles, se escriben los dos:</p>
 
 <ui-code>
-<pre translate="no"><code>&lt;app-icon .name=@@(open ? "arrow-up" : "arrow-down")&gt;&lt;/app-icon&gt;</code></pre>
+<pre translate="no"><code>&lt;fud-icon .name=@@(open ? "arrow-up" : "arrow-down")&gt;&lt;/fud-icon&gt;</code></pre>
 </ui-code>
 
 <p>Si el icono depende de un dato, los nombres van en un objeto de <code>@@code</code>, y la página lleva todos los del objeto:</p>
@@ -123,39 +102,98 @@ src/guide/icons/close.svg    close, en lugar del de @@fudic/guide</code></pre>
   const ICONS: Record&lt;string, Icon&gt; = &#123; paid: "check", late: "warning" &#125;;
 &#125;
 …
-&lt;app-icon .name=@@(ICONS[order.state] ?? "help")&gt;&lt;/app-icon&gt;</code></pre>
+&lt;fud-icon .name=@@(ICONS[order.state] ?? "help")&gt;&lt;/fud-icon&gt;</code></pre>
 </ui-code>
 
 <p>Detrás de <code>??</code> va el icono para un estado que no está en el objeto.</p>
 
 <p>Cualquier otra expresión es un error (<a href="/docs/reference/diagnostics/FUD1640"><code>FUD1640</code></a>), porque la página se publicaría sin ese icono.</p>
 
-<h2 id="page">Lo que lleva cada página</h2>
+<h2 id="page">En la página o en un sprite</h2>
 
-<p>Puedes tener doscientos iconos: una página que usa tres lleva tres. Fudic mira la ruta, su layout y todos sus componentes, y escribe los iconos en el CSS de la página. Van en el HTML o en una hoja, según <a href="/docs/styles/delivery">cómo llega el CSS</a>.</p>
+<p>Puedes tener doscientos iconos: una página que usa tres lleva tres, y cada dibujo va una vez aunque se use en cien filas. Van en el CSS de la página, sin pedir nada más a la red.</p>
+
+<p>Si prefieres que el navegador los descargue en un fichero y lo guarde en caché, pide el sprite en el <code>&lt;head&gt;</code>:</p>
+
+<ui-code>
+<pre translate="no"><code>&lt;link rel="preload" as="image" type="image/svg+xml" href="fudic:icons"&gt;</code></pre>
+</ui-code>
 
 <ul>
-  <li>Cada dibujo va una vez, aunque se use muchas.</li>
-  <li>Un icono dentro de un <code>@@if</code> que aún no se pinta también va, y al abrirlo no se pide nada a la red.</li>
-  <li>Una página sin iconos no lleva nada.</li>
+  <li>En el <code>&lt;head&gt;</code> de una página vale para esa página. En el del layout, para todas las suyas.</li>
+  <li>Si está en los dos, manda la página. Con <code>fudic:icons?inline</code>, una página lleva sus iconos dentro aunque su layout pida el sprite.</li>
+  <li>El sprite es de cada página, con los iconos que usa. Dos páginas con los mismos comparten el fichero.</li>
+  <li>El componente se escribe igual en los dos casos.</li>
 </ul>
+
+<p>Un icono que mezcla <code>currentColor</code> con colores propios solo se puede dibujar desde el sprite. En una página que no lo pide es un error (<a href="/docs/reference/diagnostics/FUD1644"><code>FUD1644</code></a>).</p>
 
 <h2 id="pasted">Un SVG pegado</h2>
 
-<p>Un <code>&lt;svg&gt;</code> escrito en el markup es HTML estándar y funciona igual que siempre. Conserva sus colores, así que es la forma de poner un logo de varios. Va en la página donde se escribe, tantas veces como se escriba.</p>
+<p>También puedes escribir el dibujo dentro de <code>fud-icon</code>, sin nombre. Toma el tamaño y el <code>.label</code> del componente. Va en la página tantas veces como se escriba:</p>
+
+<ui-code>
+<pre translate="no"><code>&lt;fud-icon&gt;&lt;svg viewBox="0 0 24 24"&gt;…&lt;/svg&gt;&lt;/fud-icon&gt;</code></pre>
+</ui-code>
+
+<h2 id="prop">Pasarlo por una prop</h2>
+
+<p>Un componente tuyo que recibe un icono declara la prop con el tipo <code>Icon</code>, que es la unión de los nombres de tu proyecto. No hay que importarlo:</p>
+
+<ui-code .path="src/components/app-tile/app-tile.fud">
+<pre translate="no"><code>&lt;link rel="component" href="@@fudic/ui/media/fud-icon.fud"&gt;
+
+@@code &#123;
+  const &#123; icon &#125; = props&lt;&#123;
+    /** The icon beside the title. */
+    icon: Icon;
+  &#125;&gt;();
+&#125;
+
+&lt;app-tile&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;fud-icon .name=@@icon&gt;&lt;/fud-icon&gt;
+    &lt;slot&gt;&lt;/slot&gt;
+  &lt;/template&gt;
+&lt;/app-tile&gt;</code></pre>
+</ui-code>
+
+<p>Al escribir el nombre, el editor ofrece los iconos que hay, y uno que no existe es un error de tipos. Al añadir un fichero a la carpeta, su nombre aparece sin reiniciar nada.</p>
+
+<h2 id="css">Desde tu CSS</h2>
+
+<p>Con <code>fud-icon</code> no escribes CSS. Si quieres un icono donde no cabe un elemento, como un <code>::before</code>, cada uno es también una custom property, y fudic la escribe en la página que la lee:</p>
+
+<ui-code>
+<pre translate="no"><code>.external::before &#123;
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  mask: var(--guide-icon-close) center / contain no-repeat;
+  background: currentColor;
+&#125;
+
+@@media (forced-colors: active) &#123;
+  .external::before &#123; background: CanvasText; &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>La segunda regla es para el modo de alto contraste. En ese modo el navegador cambia los fondos, y sin esa regla el icono no se vería.</p>
 
 <h2 id="details">Detalles</h2>
 
 <ul>
   <li>Un fichero de <code>icons/</code> sin <code>viewBox</code>, que no es un SVG o con un nombre no válido detiene el build (<a href="/docs/reference/diagnostics/FUD1641"><code>FUD1641</code></a>).</li>
   <li>Un CSS que lee un icono que no existe también lo detiene (<a href="/docs/reference/diagnostics/FUD1642"><code>FUD1642</code></a>).</li>
-  <li>El navegador trata la máscara como una imagen, y la política de seguridad necesita <code>img-src data:</code>. Los ficheros que crea <code>fudic new</code> ya la llevan, y el build avisa si falta (<a href="/docs/reference/diagnostics/FUD1545"><code>FUD1545</code></a>).</li>
+  <li>Un icono que va en la página es una imagen para el navegador, y la política de seguridad necesita <code>img-src data:</code>. Los ficheros que crea <code>fudic new</code> ya la llevan, y el build avisa si falta (<a href="/docs/reference/diagnostics/FUD1545"><code>FUD1545</code></a>).</li>
   <li>El nombre <code>Icon</code> es global. Un <code>Icon</code> que declares o importes en un fichero es el tuyo en ese fichero.</li>
 </ul>
 
 <h2 id="mdn">El estándar, en MDN</h2>
 
 <ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use" target="_blank" rel="noopener"><code>&lt;use&gt;</code></a>: cómo se dibuja un símbolo de un sprite.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask" target="_blank" rel="noopener"><code>mask</code></a>: cómo un dibujo recorta un fondo.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox" target="_blank" rel="noopener"><code>viewBox</code></a>: el lienzo de un SVG.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@media/forced-colors" target="_blank" rel="noopener"><code>forced-colors</code></a>: el modo de alto contraste.</li>

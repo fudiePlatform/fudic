@@ -15,11 +15,13 @@ const PAGE = `<!doctype html><html lang="en"><head><style>
   :root { color-scheme: light dark; --guide-icon-square: url("data:image/svg+xml,${encodeURIComponent(SVG)}"); }
   body { margin: 0; color: light-dark(rgb(200, 0, 0), rgb(0, 0, 200)); background: light-dark(white, black); }
   x-icon { display: block; width: 48px; height: 48px; }
+  :root { --guide-icon-own: url("data:image/svg+xml,${encodeURIComponent(SVG.replace('<path', "<path fill='rgb(0,128,0)'"))}"); --guide-icon-own--paint: var(--guide-icon-own) center/contain no-repeat; }
 </style></head><body>
 <x-icon id="named"><template shadowrootmode="open"><style>
   span { display: block; width: 48px; height: 48px; mask: var(--guide-icon-square) center / contain no-repeat; background: currentColor; }
   @media (forced-colors: active) { span { background: CanvasText; } }
 </style><span></span></template></x-icon>
+<x-icon id="own"><template shadowrootmode="open"><svg style="width:48px;height:48px;background:var(--guide-icon-own--paint, none);mask:var(--guide-icon-own--mask, none)"></svg></template></x-icon>
 <x-icon id="pasted"><template shadowrootmode="open"><slot></slot></template>${PASTED}</x-icon>
 </body></html>`;
 
@@ -71,6 +73,17 @@ test('an icon by name is seen with high contrast', async ({ page, browserName })
   expect(apart, `${middle} on ${corner}`).toBeGreaterThan(300);
 });
 
+test('an icon with colours of its own keeps them, also with high contrast', async ({ page, browserName }) => {
+  await page.setContent(PAGE);
+  await page.emulateMedia({ colorScheme: 'light' });
+  const light = await drawn(page, '#own');
+  near(light.middle, [0, 128, 0]);
+  near(light.corner, [255, 255, 255]);
+  if (browserName === 'webkit') return;
+  await page.emulateMedia({ forcedColors: 'active' });
+  near((await drawn(page, '#own')).middle, [0, 128, 0]);
+});
+
 test('an SVG pasted inside a component keeps its own colours', async ({ page }) => {
   await page.setContent(PAGE);
   await page.emulateMedia({ colorScheme: 'light' });
@@ -79,19 +92,22 @@ test('an SVG pasted inside a component keeps its own colours', async ({ page }) 
   near(corner, [255, 255, 255]);
 });
 
-test('a published page draws an icon of the guide, and its policy blocks nothing', async ({ page }) => {
+for (const [where, path, at] of [
+  ['in a sprite', '/docs/styles/icons', '.icon-sample fud-icon'],
+  ['in the page', '/components/icon', 'fud-icon-example fud-icon'],
+] as const) test(`a published page draws an icon of the guide ${where}, and its policy blocks nothing`, async ({ page }) => {
   await page.addInitScript(() => {
     const seen: string[] = [];
     Object.assign(window, { seen });
     document.addEventListener('securitypolicyviolation', (e) => seen.push(`${e.violatedDirective} ${e.blockedURI}`));
   });
-  await page.goto('/docs/styles/icons');
+  await page.goto(path);
   await page.waitForLoadState('networkidle');
   // Before any picture: Playwright adds a `<style>` of its own to take one, and WebKit tells it.
   expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual([]);
   // The cross goes through the middle, and leaves the middle of each side empty.
-  const { middle } = await drawn(page, '.icon-sample');
-  const ink = await page.locator('.icon-sample').evaluate((el) => {
+  const { middle } = await drawn(page, `${at} >> nth=0`);
+  const ink = await page.locator(at).first().evaluate((el) => {
     const canvas = document.createElement('canvas').getContext('2d')!;
     canvas.fillStyle = getComputedStyle(el).color;
     canvas.fillRect(0, 0, 1, 1);

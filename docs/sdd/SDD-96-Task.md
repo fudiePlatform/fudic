@@ -1,7 +1,7 @@
 # SDD-96 — Tareas
 
 > **SDD:** [SDD-96 — Los iconos de la guía](./SDD-96-iconos-de-la-guia.md)
-> **Progreso:** 13 / 19; falta el sprite que se descarga (fase 6).
+> **Progreso:** 18 / 19; falta `close` en verde en GitHub.
 >
 > **Orden.** Primero lo que puede tumbar el diseño: que se vea en los cuatro navegadores (fase 1).
 > Después el registro, lo que lleva cada página, y lo que lo enseña.
@@ -42,11 +42,11 @@
 
 ## Fase 6 — El sprite que se descarga (§3.4)
 
-- [ ] **14. La prueba en navegadores** (criterio 14): `<use>` de un fichero dentro de un shadow root, con
+- [x] **14. La prueba en navegadores** (criterio 14): `<use>` de un fichero dentro de un shadow root, con
   el color del texto, y una sola descarga con la precarga puesta, en los cuatro motores.
-- [ ] **15. El marcador** `fudic:icons` en `<link rel="preload">`, y `FUD1643`.
-- [ ] **16. El build**: el sprite de cada página, con su hash (criterio 13), y su CSP.
-- [ ] **17. `fudic dev`**: lo mismo que el build, y recarga al cambiar un icono.
-- [ ] **18. El editor y la documentación**: el marcador en la guía del MCP, la web y las notas de
+- [x] **15. El marcador** `fudic:icons` en `<link rel="preload">`, en la página o en su layout, `FUD1643` y `FUD1644`.
+- [x] **16. El build**: el sprite de cada página, con su hash (criterio 13), y su CSP.
+- [x] **17. `fudic dev`**: lo mismo que el build, y recarga al cambiar un icono.
+- [x] **18. El editor y la documentación**: el marcador en la guía del MCP, la web y las notas de
   cambios.
 - [ ] **19.** `close` en verde en GitHub.

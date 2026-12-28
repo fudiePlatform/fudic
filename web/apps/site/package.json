@@ -15,11 +15,13 @@
     "@fudic/core": "workspace:*",
     "@fudic/diagnostics": "workspace:*",
     "@fudic/dom": "workspace:*",
+    "@fudic/forms": "workspace:*",
     "@fudic/guide": "workspace:*",
     "@fudic/http": "workspace:*",
     "@fudic/i18n": "workspace:*",
     "@fudic/ssr": "workspace:*",
     "@fudic/transport": "workspace:*",
+    "@fudic/ui": "workspace:*",
     "@web/ui": "workspace:*"
   },
   "devDependencies": {

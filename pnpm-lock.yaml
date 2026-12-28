@@ -1570,6 +1570,9 @@ importers:
       '@fudic/dom':
         specifier: workspace:*
         version: link:../../../packages/dom
+      '@fudic/forms':
+        specifier: workspace:*
+        version: link:../../../packages/forms
       '@fudic/guide':
         specifier: workspace:*
         version: link:../../../packages/guide
@@ -1585,6 +1588,9 @@ importers:
       '@fudic/transport':
         specifier: workspace:*
         version: link:../../../packages/transport
+      '@fudic/ui':
+        specifier: workspace:*
+        version: link:../../../packages/ui
       '@web/ui':
         specifier: workspace:*
         version: link:../../libs/ui

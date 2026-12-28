@@ -5,7 +5,7 @@
 > `@fudic/typecheck` · `@fudic/cli` · `@fudic/language-server` · `@fudic/diagnostics` · documentación
 > **Depende de:** 49 (el CSS de la página, podado), 79 (la guía), 89 (las piezas que se extraen y
 > `fudic:css`) — todas en `Hecho`.
-> **Rango de diagnósticos:** `FUD1640`–`FUD1649` (nuevo; usa `FUD1640`–`FUD1643`).
+> **Rango de diagnósticos:** `FUD1640`–`FUD1649` (nuevo; usa `FUD1640`–`FUD1644`).
 > **Decisiones de gramática:** ninguna.
 > **Origen:** conversación con Pedro del 2026-12-28, al preparar `fud-icon` y `fud-button`.
 >
@@ -55,7 +55,7 @@ src/guide/icons/logo.svg           propio: se añade
   entera suya (`guide.sheet`).
 - El SVG necesita `viewBox`. Sin él no se puede escalar: `FUD1641`. Un nombre no válido también es
   `FUD1641`.
-- Usado por nombre, el icono toma el color del texto: del dibujo cuenta la forma, no los colores.
+- El color lo decide el dibujo (§3.5).
 
 ### 3.2. Usarlo
 
@@ -96,22 +96,27 @@ escribe. Sus demás props y sus criterios se acuerdan aparte, antes de escribirl
 
 ### 3.4. En la página o en un sprite que se descarga
 
-Lo elige el layout, con un marcador en su `<head>`, como el CSS:
+Lo elige la página, con una línea en su `<head>`, o su layout para todas las suyas:
 
-| En el layout | Dónde van los iconos |
+| En el `<head>` | Dónde van los iconos que se pintan por su nombre |
 |---|---|
-| nada | en el CSS de la página (§4.2) |
+| nada, o `… href="fudic:icons?inline"` | en el CSS de la página (§4.2), cada dibujo una vez |
 | `<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">` | en un sprite `.svg` aparte, que el navegador descarga y guarda en caché |
 
+- Si está en la página y en el layout, **manda la página**.
+- Es HTML estándar, sin nada inventado: es la precarga del fichero. El sprite lleva un `<symbol>` por
+  icono, y `fud-icon` lo pinta con `<svg><use href="/….svg#close"/></svg>`.
 - El sprite es **por página** y lleva solo los iconos que esa página usa. Dos páginas con los mismos
   iconos comparten fichero.
-- Es HTML estándar, sin nada inventado: el marcador es una precarga y fudic pone en ella la dirección
-  del fichero. El sprite lleva un `<symbol>` por icono, y quien lo pinta escribe
-  `<svg><use href="/….svg#close"/></svg>`, que toma el color del texto con `currentColor`.
-- Un icono que lee un CSS, como la flecha de `select`, sigue en el CSS: ahí no hay `<use>`.
 - Quien usa un componente escribe lo mismo en los dos casos: `<fud-icon .name="close">`.
-- Como el marcador del CSS, va una sola vez y en el `<head>` del layout. En otro sitio, o repetido,
-  es `FUD1643`.
+- Un icono que lee un CSS, como el de un `::before`, sigue en el CSS: ahí no hay `<use>`.
+- Dos veces en el mismo `<head>`, o en un componente o un `<body>`, es `FUD1643`.
+
+### 3.5. El color
+
+Lo decide el dibujo, parte a parte: lo que lleva `currentColor`, o ningún color, toma el del texto;
+lo que lleva un color propio lo conserva. Un icono que mezcla las dos cosas solo se puede pintar desde
+el sprite: en una página que no lo pide es `FUD1644`.
 
 ## 4. Diseño
 
@@ -161,7 +166,8 @@ Una regla `:root` con los usados, en orden alfabético, dentro del CSS de la pá
 | `FUD1640` | error | El valor de una prop `Icon` no se puede leer (§4.1). El mensaje enseña el objeto de nombres. |
 | `FUD1641` | error | Un fichero de `icons/` sin `viewBox`, que no es un SVG, o con un nombre no válido. |
 | `FUD1642` | error | Un CSS lee `var(--guide-icon-x)` y no hay ningún icono `x`. |
-| `FUD1643` | error | El marcador `fudic:icons` está fuera del `<head>` de un layout, o dos veces (§3.4). |
+| `FUD1643` | error | `fudic:icons` está fuera del `<head>` de una página o de un layout, o dos veces en el mismo (§3.4). |
+| `FUD1644` | error | Una página sin sprite usa un icono que mezcla `currentColor` con colores propios (§3.5). |
 
 ## 5. Los iconos que trae `@fudic/guide`
 
@@ -196,7 +202,6 @@ Los que use `@fudic/ui`, y cada uno entra con el componente que lo necesita. Los
 
 - `fud-icon`, `fud-spinner` y `fud-button`: cada uno con sus props habladas y su `.fudspec`.
 - Descargar o empaquetar una colección de iconos.
-- Iconos de varios colores por nombre: para eso está el SVG pegado, o `<img>`.
 
 ## 8. Decisiones de la redacción
 
@@ -220,5 +225,17 @@ Lo que decidió la redacción y Pedro aprobó el 2026-12-28:
    la carpeta. En el editor, con varios proyectos abiertos, es la suma de los iconos de todos.
 5. **Con alto contraste** el navegador cambia el fondo del elemento: quien dibuja un icono con
    `background: currentColor` añade `@media (forced-colors: active) { … background: CanvasText }`.
-6. **El sprite descargado (§3.4)** no estaba: la primera redacción solo dejaba los iconos en línea o
-   dentro de la hoja de la página. Lo echó en falta Pedro el 2026-12-28 y aprobó elegirlo en el layout.
+6. **El sprite descargado (§3.4) y los colores (§3.5)** no estaban. La primera redacción solo dejaba los
+   iconos dentro de la página y de un color. Los echó en falta Pedro el 2026-12-28, y aprobó: el
+   `<use>` con su precarga estándar, elegirlo en la página o en el layout con prioridad para la página,
+   y que inline el dibujo vaya una sola vez aunque el icono salga en cien filas.
+7. **Cómo se pinta inline.** El CSS de la página dice, por cada icono pintado por su nombre, con qué
+   fondo y con qué máscara: `--guide-icon-x--paint` y `--guide-icon-x--mask`. El de un color es una
+   máscara sobre el color del texto; el de varios, una imagen de fondo. Con sprite no se declaran, y
+   `fud-icon` escribe lo mismo en los dos casos.
+8. **La dirección del sprite** es de cada página y un componente se compila una vez para todas. La
+   página se la da a quien escribe la respuesta, y en el navegador se lee de la precarga del `<head>`.
+9. **Las páginas que monta un test, el banco o el escaparate** reciben el icono como dato. Las del test
+   y las del banco llevan todos los iconos; el escaparate escribe el nombre.
+10. **En Safari la precarga no se aprovecha**: el sprite se pide dos veces en la primera visita. En
+    Chrome, Edge y Firefox, una.
