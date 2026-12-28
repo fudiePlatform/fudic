@@ -226,18 +226,6 @@ jobs:
           [ "$count" -gt 0 ] || { echo "::error::The environment \"release\" has no required reviewer: Settings, Environments"; exit 1; }
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          package-manager-cache: false
-      # Now, and not when npm already has the version.
-      - name: The Open VSX token can publish
-        run: |
-          [ -n "$OVSX_PAT" ] || { echo "::error::There is no OVSX_PAT secret: gh secret set OVSX_PAT"; exit 1; }
-          curl -sf -o /dev/null https://open-vsx.org/api/fudic || npx --yes ovsx@1.5.0 create-namespace fudic
-          npx --yes ovsx@1.5.0 verify-pat fudic
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
 
   # On its own, and not in the jobs that publish: what npm and the Marketplace trust has no environment.
   approval:
@@ -334,14 +322,15 @@ jobs:
           echo "::error::The Marketplace has not validated:$missing"
           exit 1
 
-  # The same files, for Cursor, Windsurf, Antigravity and VSCodium. Open VSX trusts a workflow only once
-  # the namespace has a verified owner; until then, a token in the secret OVSX_PAT. The version does
-  # not wait for this job.
+  # The same files, for Cursor, Windsurf, Antigravity and VSCodium, and with no token either. Open VSX
+  # trusts a workflow once the extension is there and its namespace has a verified owner: the first
+  # version goes by hand. The GitHub release does not wait for this job.
   publish-open-vsx:
     needs: publish-npm
     runs-on: ubuntu-latest
-    env:
-      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/setup-node@v5
         with:
@@ -351,7 +340,7 @@ jobs:
         with:
           name: extension
           path: ${{ runner.temp }}/extension
-      - run: npx --yes ovsx@1.5.0 publish --skip-duplicate --packagePath "$RUNNER_TEMP"/extension/*.vsix
+      - run: npx --yes ovsx@1.5.0 publish --trusted-publishing --skip-duplicate --packagePath "$RUNNER_TEMP"/extension/*.vsix
       # It says "Published" and can still hold a version for a person to review it.
       - name: Every platform can be installed from Open VSX
         timeout-minutes: 25
