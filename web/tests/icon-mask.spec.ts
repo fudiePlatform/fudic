@@ -1,0 +1,79 @@
+/**
+ * What the icons of the guide rest on, in the four engines people use: a custom property of the
+ * page that holds an SVG reaches a shadow root, where `mask` draws it in the colour of the text.
+ * A page of its own and no build: if an engine stops doing this, it says so by itself.
+ */
+
+import { expect, test, type Page } from '@playwright/test';
+
+/** A square that fills the canvas but for its edge: the middle is drawn, the corner is not. */
+const SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 6h12v12H6z'/></svg>";
+const PASTED = '<svg viewBox="0 0 24 24" width="48" height="48"><path fill="rgb(0, 128, 0)" d="M6 6h12v12H6z"/></svg>';
+
+const PAGE = `<!doctype html><html lang="en"><head><style>
+  :root { color-scheme: light dark; --guide-icon-square: url("data:image/svg+xml,${encodeURIComponent(SVG)}"); }
+  body { margin: 0; color: light-dark(rgb(200, 0, 0), rgb(0, 0, 200)); background: light-dark(white, black); }
+  x-icon { display: block; width: 48px; height: 48px; }
+</style></head><body>
+<x-icon id="named"><template shadowrootmode="open"><style>
+  span { display: block; width: 48px; height: 48px; mask: var(--guide-icon-square) center / contain no-repeat; background: currentColor; }
+  @media (forced-colors: active) { span { background: CanvasText; } }
+</style><span></span></template></x-icon>
+<x-icon id="pasted"><template shadowrootmode="open"><slot></slot></template>${PASTED}</x-icon>
+</body></html>`;
+
+type Rgb = readonly [number, number, number];
+
+/** The colour in the middle and in the corner of what `id` draws, read from a picture of it. */
+async function drawn(page: Page, id: string): Promise<{ middle: Rgb; corner: Rgb }> {
+  const png = (await page.locator(`#${id}`).screenshot()).toString('base64');
+  return page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const at = (x: number, y: number): [number, number, number] => {
+      const [r = 0, g = 0, b = 0] = context.getImageData(x, y, 1, 1).data;
+      return [r, g, b];
+    };
+    return { middle: at(image.width >> 1, image.height >> 1), corner: at(2, 2) };
+  }, png);
+}
+
+/** An engine may round a colour, or manage it: near enough is the same one. */
+function near(actual: Rgb, expected: Rgb): void {
+  actual.forEach((channel, i) => expect(Math.abs(channel - expected[i]!), `${actual} is not ${expected}`).toBeLessThan(40));
+}
+
+test('an icon by name takes the colour of the text, in light and in dark', async ({ page }) => {
+  await page.setContent(PAGE);
+  await page.emulateMedia({ colorScheme: 'light' });
+  const light = await drawn(page, 'named');
+  near(light.middle, [200, 0, 0]);
+  near(light.corner, [255, 255, 255]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const dark = await drawn(page, 'named');
+  near(dark.middle, [0, 0, 200]);
+  near(dark.corner, [0, 0, 0]);
+});
+
+test('an icon by name is seen with high contrast', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Safari has no forced colours');
+  await page.setContent(PAGE);
+  await page.emulateMedia({ forcedColors: 'active' });
+  const { middle, corner } = await drawn(page, 'named');
+  const apart = middle.reduce((sum, channel, i) => sum + Math.abs(channel - corner[i]!), 0);
+  expect(apart, `${middle} on ${corner}`).toBeGreaterThan(300);
+});
+
+test('an SVG pasted inside a component keeps its own colours', async ({ page }) => {
+  await page.setContent(PAGE);
+  await page.emulateMedia({ colorScheme: 'light' });
+  const { middle, corner } = await drawn(page, 'pasted');
+  near(middle, [0, 128, 0]);
+  near(corner, [255, 255, 255]);
+});
