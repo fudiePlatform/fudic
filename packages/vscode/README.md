@@ -22,6 +22,11 @@ rendered on the server and hydrated on the first interaction. Docs: [fudic.dev](
 3. Open `src/components/myapp-counter/myapp-counter.fud` and press **`Ctrl+K V`**: the workbench
    opens beside it, with the component running in a real browser.
 
+With acceptance criteria in a `.fudspec`, the workbench runs them each time you save and shows what
+failed, with the component before and after:
+
+![The workbench of app-tabs: two of three criteria pass. The failing one expected aria-selected="true" and found none, with the component before the click and at the end](images/editor-workbench.webp)
+
 ## One language, not three
 
 A `.fud` is markup, scoped CSS and a `@code` block in one file. The extension reads it as one
