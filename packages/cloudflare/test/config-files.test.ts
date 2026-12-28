@@ -112,6 +112,25 @@ describe('_headers (criterion 18)', () => {
     );
   });
 
+  it('a file in a folder that sorts before <base>:fudic* gets its own value after it, at <base>:fudic/<file>', () => {
+    const HOME = { pattern: '/', headers: { Link: '</home.js>' } };
+    const APP = { pattern: '/**', headers: { Link: '</app.js>' } };
+    const served = ['/', '/.well-known/ard.json', '/.well-known/as-app.json', '/about', '/docs/a'];
+    const rules = plan([{ pattern: '/.well-known/as-app.json', headers: { Link: '</app.js>' } }, { pattern: '/.well-known/**', headers: { Link: '', 'X-Kind': 'known' } }, HOME, APP]);
+    const { text, diagnostics } = headersFile(rules, 'g', served);
+    expect(diagnostics).toEqual([]);
+    expect(text).toContain('/:fudic*\n  ! Link\n  Link: </app.js>\n/:fudic/ard.json\n  ! Link\n');
+    expect(text).toContain('/.well-known/*\n  ! Link\n  X-Kind: known\n');
+    // Its value is already the general one: no rule of its own.
+    expect(text).not.toContain('/:fudic/as-app.json');
+    // A file with another value, not only turned off.
+    const other = headersFile(plan([{ pattern: '/.a/x', headers: { Link: '</x.js>' } }, HOME, APP]), 'g', ['/', '/.a/x', '/about']);
+    expect(other.diagnostics).toEqual([]);
+    expect(other.text).toContain('/:fudic/x\n  ! Link\n  Link: </x.js>\n');
+    // The same name in another folder would get that value too: said, not published.
+    expect(headersFile(rules, 'g', [...served, '/docs/ard.json']).diagnostics.map((d) => d.code)).toEqual(['FUD1612']);
+  });
+
   it('a path that sorts before the rule it overrides is FUD1612, with the first one and how many more', () => {
     const rules = plan([
       { pattern: '/', headers: { Link: '</home.js>' } },

@@ -5,7 +5,9 @@
  * header set again is appended. So each rule clears first what an earlier one writes, and the most
  * specific rule has to sort last. It does, except for an app's home against its own `<base>*`:
  * `/` sorts before `/*`. There the general rule gives what the home also writes to `<base>:fudic*`,
- * which matches everything under the base but the base itself and sorts after `<base>*`.
+ * which matches everything under the base but the base itself and sorts after `<base>*`. A file in a
+ * folder that sorts before that rule (`/.well-known/x.json`) gets its own value back at
+ * `<base>:fudic/x.json`, which sorts after it.
  *
  * The result is checked against the plan, path by path, as Cloudflare would apply it; a path it
  * would serve otherwise is `FUD1612`, as are more than 100 rules and lines of over 2000 characters.
@@ -56,9 +58,9 @@ function matcherOf(pattern: string): RegExp {
 }
 
 /** The plan in Cloudflare's patterns; a base's `<base>*` gives what its home also writes to `<base>:fudic*`. */
-function cloudflareRules(plan: HeaderPlan): readonly Rule[] {
+function cloudflareRules(plan: HeaderPlan, paths: readonly string[]): readonly Rule[] {
   const rules = plan.rules.map((rule) => ({ pattern: cloudflarePattern(rule.pattern), headers: rule.headers }));
-  return rules.flatMap((rule, index) => {
+  return rules.flatMap((rule, index): readonly Rule[] => {
     const prefix = rule.pattern.slice(0, -1);
     const home = rule.pattern.endsWith('*') ? rules.slice(0, index).find((other) => other.pattern === prefix) : undefined;
     const homeNames = new Set(Object.keys(home?.headers ?? {}).map(lower));
@@ -69,7 +71,28 @@ function cloudflareRules(plan: HeaderPlan): readonly Rule[] {
     return [
       { pattern: `${prefix}${SEGMENT}*`, headers: Object.fromEntries(shared) },
       { pattern: rule.pattern, headers: Object.fromEntries(rest) },
+      ...earlyFiles(plan, prefix, shared, paths),
     ];
+  });
+}
+
+/**
+ * The files of `paths` in a folder that sorts before `<base>:fudic*`, whose rules it would undo:
+ * what the plan gives each for the headers of `shared`, where it is not what that rule says. The
+ * pattern also takes a file of the same name in another folder; the check against the plan says so
+ * when it would get another header.
+ */
+function earlyFiles(plan: HeaderPlan, base: string, shared: readonly (readonly [string, string])[], paths: readonly string[]): readonly Rule[] {
+  const general = `${base}${SEGMENT}`;
+  return paths.flatMap((path) => {
+    const slash = path.indexOf('/', base.length);
+    if (!path.startsWith(base) || slash < 0 || cloudflareOrder(path, general) > 0) return [];
+    const planned = new Map(Object.entries(headersAt(plan, path)).map(([name, value]) => [lower(name), value]));
+    const own = shared.flatMap(([name, value]) => {
+      const wanted = planned.get(lower(name)) ?? '';
+      return wanted === value ? [] : [[name, wanted] as const];
+    });
+    return own.length === 0 ? [] : [{ pattern: `${general}${path.slice(slash)}`, headers: Object.fromEntries(own) }];
   });
 }
 
@@ -104,7 +127,7 @@ export function headersFile(plan: HeaderPlan, group: string, paths: readonly str
   const diagnostics: FudDiagnostic[] = [];
   const written: Written[] = [];
   const earlier = new Set<string>();
-  for (const rule of [...cloudflareRules(plan)].sort((a, b) => cloudflareOrder(a.pattern, b.pattern))) {
+  for (const rule of [...cloudflareRules(plan, paths)].sort((a, b) => cloudflareOrder(a.pattern, b.pattern))) {
     const entries = Object.entries(rule.headers);
     // What an earlier rule writes: cleared here, so this one's value is the only one.
     const unset = entries.filter(([name]) => earlier.has(lower(name))).map(([name]) => name);
