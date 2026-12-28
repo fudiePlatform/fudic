@@ -279,7 +279,10 @@ export function planControls(
       target: one.target,
       node: one.node,
       marker,
-      describedBy: describedBy.join(' '),
+      // The author's own description first, a hint as a rule, and the error after it. Written
+      // again whole because the attribute the compiler writes replaces the author's. With nothing
+      // to add there is nothing to write, and theirs stays as it is.
+      describedBy: describedBy.length === 0 ? '' : [...new Set([...describedByAuthor(one.el), ...describedBy])].join(' '),
       noValidate: one.target.kind === 'form' && !hasAttribute(one.el, 'novalidate'),
       // One call for the group, from its LAST element. Not the first, and that is a fact about
       // the client walk rather than a preference: the call names every radio's node variable,
@@ -355,6 +358,13 @@ export function formSendDiagnostics(
 
 function hasAttribute(el: ElementNode, name: string): boolean {
   return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === name);
+}
+
+/** The ids the author wrote as text in the `aria-describedby` of `el`. */
+function describedByAuthor(el: ElementNode): readonly string[] {
+  const attr = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'aria-describedby');
+  const text = (attr?.value ?? []).map((part) => (part.type === 'attribute-text' ? part.value : ' ')).join('');
+  return text.split(/\s+/u).filter((id) => id !== '');
 }
 
 /**

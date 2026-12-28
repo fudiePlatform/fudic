@@ -340,6 +340,23 @@ describe('§6.8 — the message lives in the author’s marker (BUG-41 §4.3)', 
     expect(client).toContain('$n1 && $n0 && $d.push(bindText($n1, f.title, $n0));');
   });
 
+  it('the author’s own description is kept, and the error comes after it, on both branches', () => {
+    const { server, client } = emit(
+      '<input aria-describedby="hint" control="@f.title"><small id="hint">Short.</small><p error="@f.title"></p>',
+    );
+    for (const out of [server, client]) {
+      expect(literals(out).filter((a) => a.startsWith('aria-describedby=')).at(-1)).toBe('aria-describedby=hint fud-e-f-title');
+    }
+  });
+
+  it('a description that already names the marker names it once', () => {
+    const { server, client } = emit('<input aria-describedby="mine" control="@f.title"><p id="mine" error="@f.title"></p>');
+    for (const out of [server, client]) {
+      expect(literals(out)).toContain('aria-describedby=mine');
+      expect(out).not.toContain('mine mine');
+    }
+  });
+
   it('the author’s own static id is kept, and pointed at (criterion 13)', () => {
     const { server, client } = emit('<input control="@f.title"><p id="mine" error="@f.title"></p>');
     for (const out of [server, client]) {
