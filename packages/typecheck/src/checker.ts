@@ -26,6 +26,8 @@ import {
 } from '@volar/language-core';
 import { createLanguageServiceHost, resolveFileLanguageId } from '@volar/typescript';
 import { FUD0870, FUD0871, type SourceDiagnostic as Diagnostic } from '@fudic/diagnostics';
+import { clientFileName, mapToGenerated } from '@fudic/language-core';
+import { contractOf, typedContract, type Contract } from './contract.js';
 import { nodeFileSystem, type CheckFs } from './files.js';
 import { describeFud, FudIndex } from './fud-index.js';
 import { fudicDiagnostics } from './fudic-diagnostics.js';
@@ -91,6 +93,11 @@ export interface ProjectChecker {
    * program (finding 152). Undefined when the project does not read.
    */
   languageService(): ts.LanguageService | undefined;
+  /**
+   * The contract of the component in `file`, with the types only TypeScript knows: what the
+   * editor's hover shows. Undefined when the project has no such file.
+   */
+  contract(file: string): Contract | undefined;
 }
 
 /** Everything a check holds between runs. Rebuilt only when the `tsconfig.json` changes. */
@@ -479,6 +486,19 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
         mounted = undefined;
         return undefined;
       }
+    },
+
+    contract(file) {
+      const service = this.languageService();
+      // The program projects each `.fud`, so it is built before asking for one.
+      service?.getProgram();
+      const path = toPosix(file);
+      const fud = mounted === undefined ? undefined : projectedOf(mounted, path);
+      if (fud === undefined) return undefined;
+      const client = fud.virtuals.find((virtual) => virtual.fileName === clientFileName(fud.path));
+      return typedContract(contractOf(fud.source, fud.document), service, path, (at) =>
+        client === undefined ? undefined : mapToGenerated(client, at, 'completion'),
+      );
     },
 
     invalidate(path) {

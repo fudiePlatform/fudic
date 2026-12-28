@@ -92,6 +92,11 @@ export interface Prop {
    * rest are the keys of `T` nobody named, and a `T` this file cannot read names none.
    */
   readonly rest?: string;
+  /**
+   * The JSDoc of the key in `T`, delimiters included, in SOURCE coordinates: the one before the
+   * member, or the one after its type, where the formatter may park it. Absent when it has none.
+   */
+  readonly doc?: Span;
 }
 
 /**
@@ -1901,6 +1906,27 @@ interface DeclaredMember {
   readonly channel?: 'signal' | 'fn';
   /** The annotation's own source, when the key carries one. See `Prop.type`. */
   readonly type?: string;
+  /** Its JSDoc. See `Prop.doc`. */
+  readonly doc?: Span;
+}
+
+/**
+ * The JSDoc of a member of `T`: what only whitespace separates from its start, or else the last
+ * thing written in it, before the `;` or the `,` that ends it. Read from the source, because Oxc
+ * leaves the comments out of its tree.
+ */
+function memberDocOf(member: OxcNode, source: string, map: MapOffset): Span | undefined {
+  const start = map(member.start);
+  const written = source.slice(start, map(member.end)).replace(/[\s;,]+$/u, '').length;
+  return docEndingAt(source, source.slice(0, start).trimEnd().length) ?? docEndingAt(source, start + written, start);
+}
+
+/** The JSDoc that ends exactly at `end` and opens after `from`, when it says something. */
+function docEndingAt(source: string, end: number, from = 0): Span | undefined {
+  if (!source.startsWith('*/', end - 2)) return undefined;
+  const open = source.lastIndexOf('/*', end - 3);
+  if (open < from || !/^\/\*\*[\s*]*[^\s*]/u.test(source.slice(open, end - 2))) return undefined;
+  return span(open, end);
 }
 
 /** The type `Signal<T>` is written as. By NAME, because this pass reads an AST, not types. */
@@ -1963,8 +1989,10 @@ function declaredMembers(
     if (!is(member, 'TSPropertySignature') || !is(key, 'Identifier')) continue;
     const channel = channelOf(member);
     const type = typeSourceOf(member, source, map);
+    const doc = memberDocOf(member, source, map);
     out.set(name(key), {
       required: member['optional'] !== true,
+      ...(doc === undefined ? {} : { doc }),
       ...(type === undefined ? {} : { type }),
       ...(channel === undefined ? {} : { channel }),
     });
@@ -1998,6 +2026,7 @@ function readRest(
       rest: name(argument),
       ...(member.type === undefined ? {} : { type: member.type }),
       ...(member.channel === undefined ? {} : { channel: member.channel }),
+      ...(member.doc === undefined ? {} : { doc: member.doc }),
     });
   }
 }
@@ -2017,13 +2046,14 @@ function readProp(
   const optional = member === undefined || !member.required;
   const channel = member?.channel === undefined ? {} : { channel: member.channel };
   const type = member?.type === undefined ? {} : { type: member.type };
+  const doc = member?.doc === undefined ? {} : { doc: member.doc };
   const value = field(property, 'value');
   const at = span(map(property.start), map(property.end));
   if (value && is(value, 'AssignmentPattern')) {
     const right = field(value, 'right')!;
     const def = source.slice(map(right.start), map(right.end));
-    out.push({ name: propName, def, optional, at, ...type, ...channel });
+    out.push({ name: propName, def, optional, at, ...type, ...channel, ...doc });
   } else {
-    out.push({ name: propName, optional, at, ...type, ...channel });
+    out.push({ name: propName, optional, at, ...type, ...channel, ...doc });
   }
 }

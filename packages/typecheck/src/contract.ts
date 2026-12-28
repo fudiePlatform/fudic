@@ -41,7 +41,7 @@ export interface ContractProp {
   readonly type?: string;
   /** The default value as written in the destructuring: `'primary'`, `0`, `[]`. */
   readonly default?: string;
-  /** Its JSDoc (needs a checker). */
+  /** Its JSDoc: from the parse when `T` is a literal of the file, else from the checker. */
   readonly doc?: string;
 }
 
@@ -135,12 +135,16 @@ function propContract(
   source: string,
   document: ComponentDocument | LayoutDocument,
 ): readonly ContractProp[] {
-  return codeOfDocument(source, document).props.map((prop) => ({
-    name: prop.name,
-    required: !prop.optional,
-    ...(prop.type === undefined ? {} : { type: prop.type }),
-    ...(prop.def === undefined ? {} : { default: prop.def }),
-  }));
+  return codeOfDocument(source, document).props.map((prop) => {
+    const doc = prop.doc && unstarred(source.slice(prop.doc.start + DOC_OPEN.length, prop.doc.end - BLOCK_CLOSE.length));
+    return {
+      name: prop.name,
+      required: !prop.optional,
+      ...(prop.type === undefined ? {} : { type: prop.type }),
+      ...(prop.def === undefined ? {} : { default: prop.def }),
+      ...(doc === undefined ? {} : { doc }),
+    };
+  });
 }
 
 /**
