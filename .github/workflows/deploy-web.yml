@@ -39,3 +39,15 @@ jobs:
         run: cat "$RUNNER_TEMP/deployed.json"
       - name: Every URL answers
         run: jq -r '.groups[].urls[]' "$RUNNER_TEMP/deployed.json" | xargs -n1 curl -fsS -o /dev/null
+      # Every page search engines are told about: 200 where it is, not after a redirect.
+      - name: What search engines and agents read
+        if: inputs.env == ''
+        run: |
+          for path in robots.txt llms.txt .well-known/ard.json .well-known/ai-catalog.json; do
+            curl -fsS -o /dev/null "https://fudic.dev/$path"
+          done
+          curl -fsS https://fudic.dev/sitemap.xml | grep -oP '(?<=<loc>)[^<]+' > "$RUNNER_TEMP/urls"
+          test -s "$RUNNER_TEMP/urls"
+          xargs -P 8 -n 1 curl -sS --retry 3 -o /dev/null -w '%{http_code} %{url}\n' < "$RUNNER_TEMP/urls" > "$RUNNER_TEMP/answers"
+          wc -l < "$RUNNER_TEMP/answers"
+          ! grep -v '^200 ' "$RUNNER_TEMP/answers"

@@ -41,7 +41,8 @@ desplegable al principio.
 ## 3. Requisitos que no se negocian
 
 - **SEO impecable.** Cada página con su `<title>`, `description`, URL canónica y Open Graph.
-  Además, `sitemap.xml`, `robots.txt` y datos estructurados (`TechArticle`, `BreadcrumbList`). El
+  Además, `sitemap.xml`, `llms.txt` y el catálogo ARD (los genera la build: `web/discovery/`), `robots.txt`
+  (`web/apps/site/public/`) y datos estructurados (`TechArticle`, `BreadcrumbList`). El
   HTML sale ya pintado del servidor, que es justo lo que fudic hace por defecto.
 - **Accesibilidad impecable.** WCAG 2.2 AA como suelo:
   - landmarks (`header`, `nav`, `main`, `aside`) y un enlace «Saltar al contenido»;

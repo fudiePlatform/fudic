@@ -13,6 +13,7 @@
     "@fudic/cli": "workspace:*",
     "@fudic/mcp": "workspace:*",
     "@playwright/test": "1.62.0",
+    "ajv": "8.20.0",
     "typescript": "5.9.3"
   }
 }
