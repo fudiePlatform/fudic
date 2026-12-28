@@ -6,7 +6,7 @@
   import type { Control } from "@fudic/forms";
 
   const { ctrl, label, type = "text", help = "", autocomplete } = props<{
-    /** The field of the form: `control=@@signup.email`. */
+    /** The field of the form: `control=@signup.email`. */
     ctrl: Control<unknown>;
     /** What the field asks for. */
     label: string;

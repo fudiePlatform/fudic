@@ -20,7 +20,11 @@ Link the ones a page uses. The build takes those and nothing else:
 | `forms` | `fud-text-field`, `fud-switch` |
 | `overlays` | `fud-dialog` |
 
-Rest the pointer on a tag in the editor to read its props, slots, events and parts.
+Rest the pointer on a tag in the editor to read its props, slots, events and parts, or see each
+component alive with them: at [fudic.dev/components](https://fudic.dev/components/), and in your
+project at `/_guide`, which `fudic dev` serves with your own components too.
+
+The ones in `forms` need a form: `fudic add forms`.
 
 **Your style.** Every colour, space and radius is a token of [`@fudic/guide`](https://github.com/fudiePlatform/fudic/tree/main/packages/guide#readme):
 change the token and the components follow, in light and dark. What a token does not reach has a

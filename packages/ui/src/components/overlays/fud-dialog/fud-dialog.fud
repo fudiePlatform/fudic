@@ -4,7 +4,7 @@
    * page behind inert and gives the focus back to the button that opened it.
    *
    * Put the button that opens it in `slot="trigger"`, and the ones that answer in
-   * `slot="actions"`: pressing one of those closes it, and `closed` says which by its `value`.
+   * `slot="actions"`: pressing one with a `data-value` closes it, and `closed` says that value.
    */
   import { emit } from "@fudic/dom";
 
@@ -29,12 +29,12 @@
   }
 
   function answer(event: Event) {
-    const button = (event.target as Element).closest<HTMLElement>("[value]");
-    if (button !== null) dialog?.close(button.getAttribute("value") ?? "");
+    const button = (event.target as Element).closest<HTMLElement>("[data-value]");
+    if (button !== null) dialog?.close(button.dataset["value"] ?? "");
   }
 
   function closed() {
-    /** The `value` of the action that closed it; empty when it was dismissed. */
+    /** The `data-value` of the action that closed it; empty when it was dismissed. */
     emit("closed", dialog?.returnValue ?? "");
   }
 }

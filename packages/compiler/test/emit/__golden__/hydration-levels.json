@@ -1700,6 +1700,46 @@
     "tag": "x-loop",
     "hydrates": false
   },
+  "packages/ui/src/components/actions/fud-button/fud-button.example.fud": {
+    "kind": "component",
+    "tag": "fud-button-example",
+    "hydrates": false
+  },
+  "packages/ui/src/components/actions/fud-button/fud-button.fud": {
+    "kind": "component",
+    "tag": "fud-button",
+    "hydrates": true
+  },
+  "packages/ui/src/components/forms/fud-switch/fud-switch.example.fud": {
+    "kind": "component",
+    "tag": "fud-switch-example",
+    "hydrates": true
+  },
+  "packages/ui/src/components/forms/fud-switch/fud-switch.fud": {
+    "kind": "component",
+    "tag": "fud-switch",
+    "hydrates": true
+  },
+  "packages/ui/src/components/forms/fud-text-field/fud-text-field.example.fud": {
+    "kind": "component",
+    "tag": "fud-text-field-example",
+    "hydrates": true
+  },
+  "packages/ui/src/components/forms/fud-text-field/fud-text-field.fud": {
+    "kind": "component",
+    "tag": "fud-text-field",
+    "hydrates": true
+  },
+  "packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud": {
+    "kind": "component",
+    "tag": "fud-dialog-example",
+    "hydrates": true
+  },
+  "packages/ui/src/components/overlays/fud-dialog/fud-dialog.fud": {
+    "kind": "component",
+    "tag": "fud-dialog",
+    "hydrates": true
+  },
   "packages/vscode/fixtures/blog/[slug].fud": {
     "kind": "route",
     "reactive": false,

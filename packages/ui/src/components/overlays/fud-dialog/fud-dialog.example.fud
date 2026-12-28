@@ -1,0 +1,24 @@
+<link rel="component" href="./fud-dialog.fud">
+<link rel="component" href="../../actions/fud-button/fud-button.fud">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const said = signal("");
+
+  function answered(value: string) {
+    said.set(value === "delete" ? "Deleted." : "Nothing was deleted.");
+  }
+}
+
+<fud-dialog-example>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <fud-dialog .title="Delete the project?" bus:closed=@answered>
+      <fud-button slot="trigger" .variant="danger">Delete…</fud-button>
+      <p>Its files and its history are deleted too. This cannot be undone.</p>
+      <fud-button slot="actions" .variant="secondary" data-value="">Cancel</fud-button>
+      <fud-button slot="actions" .variant="danger" data-value="delete">Delete</fud-button>
+    </fud-dialog>
+    <p role="status">@said()</p>
+  </template>
+</fud-dialog-example>

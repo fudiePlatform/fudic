@@ -1,0 +1,19 @@
+<link rel="component" href="./fud-switch.fud">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const state = signal("off");
+
+  function heard(on: boolean) {
+    state.set(on ? "on" : "off");
+  }
+}
+
+<fud-switch-example>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <fud-switch .label="Email notifications" bus:switched=@heard></fud-switch>
+    <fud-switch .label="Not in your plan" .disabled=true></fud-switch>
+    <p>Notifications are @state().</p>
+  </template>
+</fud-switch-example>

@@ -24,19 +24,20 @@
   ],
   "files": [
     "src/components",
+    "src/examples",
     "!src/**/*.test.ts",
-    "!src/**/*.fudspec",
+    "!src/**/*.fixture.ts",
     "fudic.json",
     "README.md"
   ],
   "exports": {
     "./fudic.json": "./fudic.json",
+    "./actions/*.example.fud": "./src/components/actions/*/*.example.fud",
     "./actions/*.fud": "./src/components/actions/*/*.fud",
-    "./actions/*.fixture": "./src/components/actions/*/*.fixture.ts",
+    "./forms/*.example.fud": "./src/components/forms/*/*.example.fud",
     "./forms/*.fud": "./src/components/forms/*/*.fud",
-    "./forms/*.fixture": "./src/components/forms/*/*.fixture.ts",
-    "./overlays/*.fud": "./src/components/overlays/*/*.fud",
-    "./overlays/*.fixture": "./src/components/overlays/*/*.fixture.ts"
+    "./overlays/*.example.fud": "./src/components/overlays/*/*.example.fud",
+    "./overlays/*.fud": "./src/components/overlays/*/*.fud"
   },
   "publishConfig": {
     "access": "public"
@@ -56,6 +57,7 @@
     "@fudic/core": "workspace:*",
     "@fudic/dom": "workspace:*",
     "@fudic/forms": "workspace:*",
+    "@fudic/http": "workspace:*",
     "@fudic/ssr": "workspace:*",
     "@fudic/terms": "workspace:*",
     "@fudic/testing": "workspace:*",

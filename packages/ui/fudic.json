@@ -1,5 +1,6 @@
 {
   "kind": "lib",
   "prefix": "fud",
-  "baseline": "widely"
+  "baseline": "widely",
+  "api": "src/examples"
 }

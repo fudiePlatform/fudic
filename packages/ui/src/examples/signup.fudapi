@@ -1,0 +1,7 @@
+# The forms of the examples of @fudic/ui.
+form signupExample
+  validate-on blur input
+
+  email  str = ""
+    required             "Write your email."
+    pattern email        "That does not look like an email."

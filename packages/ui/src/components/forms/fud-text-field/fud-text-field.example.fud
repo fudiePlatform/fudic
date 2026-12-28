@@ -1,0 +1,15 @@
+<link rel="component" href="./fud-text-field.fud">
+<link rel="server" href="../../../examples/signup.fudapi">
+
+<fud-text-field-example>
+  <template shadowrootmode="open">
+    <form control=@signupExample>
+      <fud-text-field
+        .label="Email"
+        .type="email"
+        .autocomplete="email"
+        .help="We only write to confirm your account."
+        control=@signupExample.email></fud-text-field>
+    </form>
+  </template>
+</fud-text-field-example>

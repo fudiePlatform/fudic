@@ -1,0 +1,23 @@
+<link rel="component" href="./fud-button.fud">
+
+<head>
+  <style>
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--guide-space-3);
+    }
+  </style>
+</head>
+
+<fud-button-example>
+  <template shadowrootmode="open">
+    <div class="row">
+      <fud-button>Save</fud-button>
+      <fud-button .variant="secondary">Cancel</fud-button>
+      <fud-button .variant="ghost">Skip</fud-button>
+      <fud-button .variant="danger">Delete</fud-button>
+      <fud-button .disabled=true>Not yet</fud-button>
+    </div>
+  </template>
+</fud-button-example>

@@ -39,7 +39,8 @@ describe.each(components)('$tag', ({ file }) => {
     expect(contract.events.filter((event) => event.doc === undefined).map((event) => event.name)).toEqual([]);
   });
 
-  test('has its tests beside it', () => {
+  test('has its tests and its example beside it', () => {
     expect(existsSync(file.replace(/\.fud$/u, '.test.ts'))).toBe(true);
+    expect(existsSync(file.replace(/\.fud$/u, '.example.fud'))).toBe(true);
   });
 });
