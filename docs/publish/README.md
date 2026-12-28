@@ -82,10 +82,12 @@ Permite que GitHub publique sin contraseñas ni tokens. Hace falta que los 31 pa
      gh secret set OVSX_PAT --repo fudiePlatform/fudic
      ```
 
-  El botón crea el nombre `fudic` la primera vez. Después, para el sello de verificado y dejar de usar el
-  token: pedir la propiedad del nombre con una issue en
-  <https://github.com/EclipseFdn/open-vsx.org/issues/new/choose>, y registrar `release.yml` en *Trusted
-  Publishers*.
+  El botón crea el nombre `fudic` la primera vez. **La propiedad del nombre se pide aparte,** con una issue
+  en <https://github.com/EclipseFdn/open-vsx.org/issues/new/choose> que resuelve una persona: horas o días.
+  Quita el aviso de «no verificado». Con ella concedida, registrar `release.yml` en *Trusted Publishers*,
+  y borrar el token.
+- [ ] **Cuando la extensión se vea en Open VSX,** enlazarla en los dos README, el del repo y el de la
+  extensión.
 
 **No renombrar `release.yml`:** npm y el Marketplace se fían de ese nombre exacto.
 
@@ -117,7 +119,7 @@ Identificador: `fudic.fudic-vscode`.
 | El botón falla en `publish-npm` por permisos | La confianza no está activada o caducó: repetir `trust-npm.mjs` |
 | El botón falla en `publish-extension` por permisos | Revisar *Trusted Publishing* en el publisher |
 | El botón falla en «Every platform is in the public listing» | El Marketplace aceptó un `.vsix` y no lo ha validado. Mirar su estado en el publisher, pestaña *Manage*: si sigue en *Verifying*, esperar; si no aparece, relanzar solo `publish-extension`: vuelve a subir los que falten. Pasó con cinco de los seis de la 0.1.0 |
-| El botón falla en `publish-open-vsx` | npm y el Marketplace ya están. Mirar el token `OVSX_PAT` y relanzar solo ese paso |
+| El botón falla en `publish-open-vsx` | npm y el Marketplace ya están. Mirar <https://open-vsx.org/user-settings/extensions>: si dice *Under review*, está enviada y hay que esperar, no volver a publicar. Si pasan días, pedir la revisión con una issue |
 | La versión publicada tiene un fallo | No se puede reemplazar. Arreglarlo y sacar la siguiente |
 | Es grave y nadie debe instalarla | `npm deprecate "@fudic/cli@0.1.1" "Use 0.1.2"`, y sacar la siguiente |
 

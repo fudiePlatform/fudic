@@ -8,9 +8,6 @@ workbench, from one extension with its own language server.
 Fudic is a Backend for Frontend (BFF) built on Web Components: standard HTML, CSS and TypeScript,
 rendered on the server and hydrated on the first interaction. Docs: [fudic.dev](https://fudic.dev).
 
-Also on [Open VSX](https://open-vsx.org/extension/fudic/fudic-vscode), for Cursor, Windsurf, Antigravity
-and VSCodium.
-
 ## Start in a minute
 
 1. Install this extension.

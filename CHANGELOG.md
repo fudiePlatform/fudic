@@ -11,7 +11,6 @@ Before 1.0, a patch (`0.1.x`) breaks nothing. A minor (`0.x.0`) can, and says he
 
 - The MCP guide, the packages and the extension introduce Fudic as what it is: a Backend for Frontend (BFF) built on Web Components. The extension's page says how to start, which platforms it runs on, and what it runs and sends.
 - Every package says the Node version it needs, so npm and pnpm warn you when yours is older than 22.12.
-- The extension is on [Open VSX](https://open-vsx.org/extension/fudic/fudic-vscode) too, for Cursor, Windsurf, Antigravity and VSCodium.
 
 ## 0.1.0
 
