@@ -780,12 +780,14 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * from the root and Vite joins the app's base onto its attributes; nobody joins it onto a header,
    * and a font hinted without it was downloaded twice.
    */
-  const devHintsOf = (rb: RouteBuild | undefined): readonly string[] => {
-    if (rb === undefined || project.config?.earlyHints === false) return [];
-    const sheets = pageHints.get(pageHintKey(rb.absPath, rb.locale)) ?? [];
-    const based = sheets.map((hint) => (/^\/(?!\/)/u.test(hint.href) ? { ...hint, href: devUrl(base, hint.href) } : hint));
-    return routeHints(based, [devBootUrl(), devMainUrl(rb.locale)]);
-  };
+  const devHintsOf = (rb: RouteBuild | undefined): readonly string[] =>
+    rb === undefined || project.config?.earlyHints === false
+      ? []
+      : routeHints(
+          // Only a path of the app: `https://…` and `//cdn…` stay as they are.
+          (pageHints.get(pageHintKey(rb.absPath, rb.locale)) ?? []).map((hint) => ({ ...hint, href: hint.href.replace(/^\/(?!\/)/u, base) })),
+          [devBootUrl(), devMainUrl(rb.locale)],
+        );
   /**
    * What dev and preview tell `createServer` (SDD-81 §3.11–§3.12). Over `http` both are local, and
    * their cookies go out without `Secure` so the app also works from another device of the
