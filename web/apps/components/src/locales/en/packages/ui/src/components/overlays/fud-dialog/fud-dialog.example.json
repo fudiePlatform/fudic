@@ -1,0 +1,28 @@
+{
+  "fud-dialog-example": {
+    "af8cf3e3": {
+      "source": "Delete…",
+      "translation": "Delete…",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 0
+    },
+    "aaa0092a": {
+      "source": "Its files and its history are deleted too. This cannot be undone.",
+      "translation": "Its files and its history are deleted too. This cannot be undone.",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 1
+    },
+    "806fcbaa": {
+      "source": "Cancel",
+      "translation": "Cancel",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 2
+    },
+    "da75ea92": {
+      "source": "Delete",
+      "translation": "Delete",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 3
+    }
+  }
+}

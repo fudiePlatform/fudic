@@ -1,0 +1,94 @@
+{
+  "routes/button.fud": {
+    "45ce2134": {
+      "source": "Botón · Componentes de Fudic",
+      "translation": "Button · Fudic components",
+      "where": "src/routes/button.fud",
+      "at": 0
+    },
+    "e6562148": {
+      "source": "El botón de Fudic: cuatro pesos visuales, envío de formularios y un nombre accesible también cuando solo lleva un icono.",
+      "translation": "Fudic's button: four visual weights, form submission, and an accessible name even when it only shows an icon.",
+      "where": "src/routes/button.fud",
+      "at": 1
+    },
+    "69d44b08": {
+      "source": "Una acción de la página, o enviar un formulario.",
+      "translation": "An action on the page, or sending a form.",
+      "where": "src/routes/button.fud",
+      "at": 2
+    },
+    "6d12ef9c": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/button.fud",
+      "at": 3
+    },
+    "5e566b98": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/button.fud",
+      "at": 4
+    },
+    "8c07166a": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/button.fud",
+      "at": 5
+    },
+    "5c507272": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/button.fud",
+      "at": 6
+    },
+    "8d0e7d66": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/button.fud",
+      "at": 7
+    },
+    "58a4b730": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/button.fud",
+      "at": 8
+    },
+    "6a2bdab9": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/button.fud",
+      "at": 9
+    },
+    "b3045e05": {
+      "source": "Botón",
+      "translation": "Button",
+      "where": "src/routes/button.fud",
+      "at": 10
+    },
+    "eaeaff90": {
+      "source": "Una acción de la página, o enviar el formulario en el que está.",
+      "translation": "An action on the page, or sending the form it is in.",
+      "where": "src/routes/button.fud",
+      "at": 11
+    },
+    "6c22f1a1": {
+      "source": "Es un <0><button></0>: responde a Intro y a la barra espaciadora.",
+      "translation": "It is a <0><button></0>: it answers to Enter and to the space bar.",
+      "where": "src/routes/button.fud",
+      "at": 12
+    },
+    "b9848f16": {
+      "source": "Su nombre es su texto. Si solo lleva un icono, ponle <0>.label</0>.",
+      "translation": "Its name is its text. If it only shows an icon, give it a <0>.label</0>.",
+      "where": "src/routes/button.fud",
+      "at": 13
+    },
+    "4a210a73": {
+      "source": "Mide 44 píxeles de alto o más, para acertar con el dedo.",
+      "translation": "It is at least 44 pixels tall, easy to hit with a finger.",
+      "where": "src/routes/button.fud",
+      "at": 14
+    }
+  }
+}

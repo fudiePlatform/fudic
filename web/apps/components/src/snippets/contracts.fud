@@ -1,0 +1,198 @@
+@* Written by contracts.mjs from @fudic/ui: do not edit it, build the app again. *@
+
+@snippet fudButtonCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-button.fud&quot;&gt;
+
+&lt;head&gt;
+  &lt;style&gt;
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--guide-space-3);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;fud-button-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot;&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;fud-button&gt;Save&lt;/fud-button&gt;
+      &lt;fud-button .variant=&quot;secondary&quot;&gt;Cancel&lt;/fud-button&gt;
+      &lt;fud-button .variant=&quot;ghost&quot;&gt;Skip&lt;/fud-button&gt;
+      &lt;fud-button .variant=&quot;danger&quot;&gt;Delete&lt;/fud-button&gt;
+      &lt;fud-button .disabled=true&gt;Not yet&lt;/fud-button&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/fud-button-example&gt;</code></pre>
+}
+
+@snippet fudButtonContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>variant</code></th><td><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td><code>&quot;primary&quot;</code></td><td>Visual weight: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
+<tr><th scope="row"><code>type</code></th><td><code>&quot;button&quot; | &quot;submit&quot; | &quot;reset&quot;</code></td><td><code>&quot;button&quot;</code></td><td>&quot;submit&quot; validates and sends the form around it; &quot;reset&quot; empties it.</td></tr>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name of a button that only shows an icon.</td></tr>
+<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes the button out of use, and out of the tab order.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li>The content between its tags</li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>button</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-ink</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-accent</code></li><li><code>--guide-on-danger</code></li><li><code>--guide-danger</code></li></ul>
+  </div>
+}
+
+@snippet fudSwitchCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-switch.fud&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const state = signal(&quot;off&quot;);
+
+  function heard(on: boolean) {
+    state.set(on ? &quot;on&quot; : &quot;off&quot;);
+  }
+}
+
+&lt;fud-switch-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;fud-switch .label=&quot;Email notifications&quot; bus:switched=@@heard&gt;&lt;/fud-switch&gt;
+    &lt;fud-switch .label=&quot;Not in your plan&quot; .disabled=true&gt;&lt;/fud-switch&gt;
+    &lt;p&gt;Notifications are @@state().&lt;/p&gt;
+  &lt;/template&gt;
+&lt;/fud-switch-example&gt;</code></pre>
+}
+
+@snippet fudSwitchContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td>Required</td><td>What it switches. It does not change with the state: the state is announced apart.</td></tr>
+<tr><th scope="row"><code>checked</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Whether it starts on.</td></tr>
+<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes it out of use.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="events">Events</h2>
+<div class="contract-table" role="region" aria-label="Events" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Detail</th><th scope="col">When, and what it carries</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>switched</code></th><td><code>boolean</code></td><td>The new state: <code>true</code> when it is on.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>switch</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-3</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-on-accent</code></li></ul>
+  </div>
+}
+
+@snippet fudTextFieldCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-text-field.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;../../../examples/signup.fudapi&quot;&gt;
+
+&lt;fud-text-field-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot;&gt;
+    &lt;form control=@@signupExample&gt;
+      &lt;fud-text-field
+        .label=&quot;Email&quot;
+        .type=&quot;email&quot;
+        .autocomplete=&quot;email&quot;
+        .help=&quot;We only write to confirm your account.&quot;
+        control=@@signupExample.email&gt;&lt;/fud-text-field&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/fud-text-field-example&gt;</code></pre>
+}
+
+@snippet fudTextFieldContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>ctrl</code></th><td><code>Control&lt;unknown&gt;</code></td><td>Required</td><td>The field of the form: <code>control=@@signup.email</code>.</td></tr>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td>Required</td><td>What the field asks for.</td></tr>
+<tr><th scope="row"><code>type</code></th><td><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;password&quot; | &quot;search&quot;</code></td><td><code>&quot;text&quot;</code></td><td>What it holds: it chooses the keyboard on a phone.</td></tr>
+<tr><th scope="row"><code>help</code></th><td><code>string</code></td><td><code>&quot;&quot;</code></td><td>A hint under the field, read after its name.</td></tr>
+<tr><th scope="row"><code>autocomplete</code></th><td><code>string</code></td><td></td><td>What the browser may fill in: <code>email</code>, <code>given-name</code>, <code>one-time-code</code>… (WCAG 1.3.5).</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>field</code></li><li><code>label</code></li><li><code>input</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-1</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-danger</code></li></ul>
+  </div>
+}
+
+@snippet fudDialogCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/overlays/fud-dialog.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-button.fud&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const said = signal(&quot;&quot;);
+
+  function answered(value: string) {
+    said.set(value === &quot;delete&quot; ? &quot;Deleted.&quot; : &quot;Nothing was deleted.&quot;);
+  }
+}
+
+&lt;fud-dialog-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;fud-dialog .title=&quot;Delete the project?&quot; bus:closed=@@answered&gt;
+      &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;danger&quot;&gt;Delete…&lt;/fud-button&gt;
+      &lt;p&gt;Its files and its history are deleted too. This cannot be undone.&lt;/p&gt;
+      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;&quot;&gt;Cancel&lt;/fud-button&gt;
+      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; data-value=&quot;delete&quot;&gt;Delete&lt;/fud-button&gt;
+    &lt;/fud-dialog&gt;
+    &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+  &lt;/template&gt;
+&lt;/fud-dialog-example&gt;</code></pre>
+}
+
+@snippet fudDialogContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>title</code></th><td><code>string</code></td><td>Required</td><td>What the dialog is about: its visible title and its accessible name.</td></tr>
+<tr><th scope="row"><code>closeLabel</code></th><td><code>string</code></td><td><code>&quot;Close&quot;</code></td><td>The accessible name of the button with the cross, in the language of the page.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="events">Events</h2>
+<div class="contract-table" role="region" aria-label="Events" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Detail</th><th scope="col">When, and what it carries</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>closed</code></th><td><code>string</code></td><td>The <code>data-value</code> of the action that closed it; empty when it was dismissed.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li>The content between its tags</li><li><code>trigger</code></li><li><code>actions</code></li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>dialog</code></li><li><code>title</code></li><li><code>close</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-4</code></li><li><code>--guide-text-xl</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-leading-tight</code></li><li><code>--guide-space-2</code></li><li><code>--guide-ink</code></li><li><code>--guide-space-5</code></li></ul>
+  </div>
+}

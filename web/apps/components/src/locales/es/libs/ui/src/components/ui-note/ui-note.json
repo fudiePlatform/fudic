@@ -1,0 +1,22 @@
+{
+  "ui-note": {
+    "32ec05e6": {
+      "source": "Consejo",
+      "translation": "Consejo",
+      "where": "../../libs/ui/src/components/ui-note/ui-note.fud",
+      "at": 0
+    },
+    "80d90db7": {
+      "source": "Importante",
+      "translation": "Importante",
+      "where": "../../libs/ui/src/components/ui-note/ui-note.fud",
+      "at": 1
+    },
+    "31ccfb9a": {
+      "source": "Nota",
+      "translation": "Nota",
+      "where": "../../libs/ui/src/components/ui-note/ui-note.fud",
+      "at": 2
+    }
+  }
+}

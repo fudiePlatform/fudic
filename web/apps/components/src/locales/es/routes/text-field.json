@@ -1,0 +1,88 @@
+{
+  "routes/text-field.fud": {
+    "94fa2bab": {
+      "source": "Campo de texto · Componentes de Fudic",
+      "translation": "Campo de texto · Componentes de Fudic",
+      "where": "src/routes/text-field.fud",
+      "at": 0
+    },
+    "4ffe281a": {
+      "source": "El campo de texto de Fudic: una línea de un formulario con su etiqueta, su ayuda y su error, unidos para el lector de pantalla.",
+      "translation": "El campo de texto de Fudic: una línea de un formulario con su etiqueta, su ayuda y su error, unidos para el lector de pantalla.",
+      "where": "src/routes/text-field.fud",
+      "at": 1
+    },
+    "ec599c09": {
+      "source": "Una línea de un formulario, con su etiqueta, su ayuda y su error.",
+      "translation": "Una línea de un formulario, con su etiqueta, su ayuda y su error.",
+      "where": "src/routes/text-field.fud",
+      "at": 2
+    },
+    "9e9d836b": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/text-field.fud",
+      "at": 3
+    },
+    "f61ea167": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/text-field.fud",
+      "at": 4
+    },
+    "7a3d160d": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/text-field.fud",
+      "at": 5
+    },
+    "4e2d2f73": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/text-field.fud",
+      "at": 6
+    },
+    "4ee53438": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/text-field.fud",
+      "at": 7
+    },
+    "8066ba45": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/text-field.fud",
+      "at": 8
+    },
+    "0b8e9e12": {
+      "source": "Campo de texto",
+      "translation": "Campo de texto",
+      "where": "src/routes/text-field.fud",
+      "at": 9
+    },
+    "d07e162b": {
+      "source": "Escribe algo que no sea un correo y sal del campo para ver el error.",
+      "translation": "Escribe algo que no sea un correo y sal del campo para ver el error.",
+      "where": "src/routes/text-field.fud",
+      "at": 10
+    },
+    "63431edf": {
+      "source": "La etiqueta siempre está a la vista, y pulsarla lleva al campo.",
+      "translation": "La etiqueta siempre está a la vista, y pulsarla lleva al campo.",
+      "where": "src/routes/text-field.fud",
+      "at": 11
+    },
+    "453e0197": {
+      "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
+      "translation": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
+      "where": "src/routes/text-field.fud",
+      "at": 12
+    },
+    "677034d8": {
+      "source": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
+      "translation": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
+      "where": "src/routes/text-field.fud",
+      "at": 13
+    }
+  }
+}

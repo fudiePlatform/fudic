@@ -1,0 +1,38 @@
+{
+  "name": "@web/components",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node contracts.mjs && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "spec": "fudic-workbench run --pass-with-no-specs",
+    "translate": "fudic translate"
+  },
+  "dependencies": {
+    "@fudic/core": "workspace:*",
+    "@fudic/dom": "workspace:*",
+    "@fudic/guide": "workspace:*",
+    "@fudic/http": "workspace:*",
+    "@fudic/i18n": "workspace:*",
+    "@fudic/ssr": "workspace:*",
+    "@fudic/transport": "workspace:*",
+    "@fudic/forms": "workspace:*",
+    "@fudic/ui": "workspace:*",
+    "@web/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@fudic/cli": "workspace:*",
+    "@fudic/terms": "workspace:*",
+    "@fudic/testing": "workspace:*",
+    "@fudic/vite": "workspace:*",
+    "@fudic/workbench": "workspace:*",
+    "typescript": "5.9.3",
+    "vite": "8.0.16",
+    "vitest": "4.1.9",
+    "@fudic/cloudflare": "workspace:*",
+    "wrangler": "4.172.1"
+  }
+}

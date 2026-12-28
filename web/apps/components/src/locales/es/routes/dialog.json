@@ -1,0 +1,94 @@
+{
+  "routes/dialog.fud": {
+    "86682636": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/dialog.fud",
+      "at": 4
+    },
+    "103f0509": {
+      "source": "Diálogo · Componentes de Fudic",
+      "translation": "Diálogo · Componentes de Fudic",
+      "where": "src/routes/dialog.fud",
+      "at": 0
+    },
+    "ab424c3d": {
+      "source": "El diálogo de Fudic: una pregunta sobre la página, con el foco dentro, Escape para cerrarlo y la respuesta en un evento.",
+      "translation": "El diálogo de Fudic: una pregunta sobre la página, con el foco dentro, Escape para cerrarlo y la respuesta en un evento.",
+      "where": "src/routes/dialog.fud",
+      "at": 1
+    },
+    "bae66414": {
+      "source": "Una pregunta sobre la página, que espera respuesta.",
+      "translation": "Una pregunta sobre la página, que espera respuesta.",
+      "where": "src/routes/dialog.fud",
+      "at": 2
+    },
+    "d128ca53": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/dialog.fud",
+      "at": 3
+    },
+    "a1937f3b": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/dialog.fud",
+      "at": 5
+    },
+    "6270fd03": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/dialog.fud",
+      "at": 6
+    },
+    "6c5e633a": {
+      "source": "Events",
+      "translation": "Events",
+      "where": "src/routes/dialog.fud",
+      "at": 7
+    },
+    "a29e15a0": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/dialog.fud",
+      "at": 8
+    },
+    "10da0a89": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/dialog.fud",
+      "at": 9
+    },
+    "44fc5141": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/dialog.fud",
+      "at": 10
+    },
+    "47b74770": {
+      "source": "Diálogo",
+      "translation": "Diálogo",
+      "where": "src/routes/dialog.fud",
+      "at": 11
+    },
+    "e11df32c": {
+      "source": "Al abrirse, el foco entra en el diálogo y la página de detrás queda inactiva.",
+      "translation": "Al abrirse, el foco entra en el diálogo y la página de detrás queda inactiva.",
+      "where": "src/routes/dialog.fud",
+      "at": 12
+    },
+    "086025c6": {
+      "source": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
+      "translation": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
+      "where": "src/routes/dialog.fud",
+      "at": 13
+    },
+    "9b68bb5b": {
+      "source": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
+      "translation": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
+      "where": "src/routes/dialog.fud",
+      "at": 14
+    }
+  }
+}

@@ -10,6 +10,7 @@
       <ul>
         <li><a href="/docs/getting-started">Documentación</a></li>
         <li><a href="/tutorials/">Tutoriales</a></li>
+        <li><a href="/components/">Componentes</a></li>
         <li><a href="/mcp/">MCP</a></li>
         <li><a href="https://github.com/fudiePlatform/fudic" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
@@ -32,6 +33,7 @@
       <ul>
         <li><a href="/docs/getting-started">Documentación</a></li>
         <li><a href="/tutorials/">Tutoriales</a></li>
+        <li><a href="/components/">Componentes</a></li>
         <li><a href="/mcp/">MCP</a></li>
         <li><a href="https://github.com/fudiePlatform/fudic" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://github.com/fudiePlatform/fudic/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>

@@ -1,0 +1,54 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/forms/fud-switch.example.fud">
+
+<head>
+  <title>Interruptor · Componentes de Fudic</title>
+  <meta name="description" content="El interruptor de Fudic: un ajuste encendido o apagado que se aplica al momento y anuncia su estado al lector de pantalla.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Interruptor · Componentes de Fudic">
+  <meta property="og:description" content="Un ajuste que está encendido o apagado, y se aplica al momento.">
+  <meta property="og:url" content="https://fudic.dev/components/switch">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("switch")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Interruptor</h1>
+
+<p class="lede">Un ajuste que está encendido o apagado, y se aplica al momento.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live" lang="en"><fud-switch-example></fud-switch-example></div>
+
+<ui-code>@render fudSwitchCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>El lector de pantalla lo anuncia como interruptor, con su etiqueta y su estado.</li>
+  <li>Cambia con la barra espaciadora, y también al pulsar su etiqueta.</li>
+  <li>El estado no depende solo del color: la bola cambia de lado.</li>
+</ul>
+
+@render fudSwitchContract()

@@ -1,0 +1,55 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/overlays/fud-dialog.example.fud">
+
+<head>
+  <title>Diálogo · Componentes de Fudic</title>
+  <meta name="description" content="El diálogo de Fudic: una pregunta sobre la página, con el foco dentro, Escape para cerrarlo y la respuesta en un evento.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Diálogo · Componentes de Fudic">
+  <meta property="og:description" content="Una pregunta sobre la página, que espera respuesta.">
+  <meta property="og:url" content="https://fudic.dev/components/dialog">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("dialog")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Diálogo</h1>
+
+<p class="lede">Una pregunta sobre la página, que espera respuesta.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live" lang="en"><fud-dialog-example></fud-dialog-example></div>
+
+<ui-code>@render fudDialogCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Al abrirse, el foco entra en el diálogo y la página de detrás queda inactiva.</li>
+  <li>Escape lo cierra, y el foco vuelve al botón que lo abrió.</li>
+  <li>Su nombre es su título. El de la cruz se traduce con <code>.closeLabel</code>.</li>
+</ul>
+
+@render fudDialogContract()

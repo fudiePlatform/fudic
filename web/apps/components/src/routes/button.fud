@@ -1,0 +1,54 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/actions/fud-button.example.fud">
+
+<head>
+  <title>Botón · Componentes de Fudic</title>
+  <meta name="description" content="El botón de Fudic: cuatro pesos visuales, envío de formularios y un nombre accesible también cuando solo lleva un icono.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Botón · Componentes de Fudic">
+  <meta property="og:description" content="Una acción de la página, o enviar un formulario.">
+  <meta property="og:url" content="https://fudic.dev/components/button">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("button")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Botón</h1>
+
+<p class="lede">Una acción de la página, o enviar el formulario en el que está.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live" lang="en"><fud-button-example></fud-button-example></div>
+
+<ui-code>@render fudButtonCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Es un <code>&lt;button&gt;</code>: responde a Intro y a la barra espaciadora.</li>
+  <li>Su nombre es su texto. Si solo lleva un icono, ponle <code>.label</code>.</li>
+  <li>Mide 44 píxeles de alto o más, para acertar con el dedo.</li>
+</ul>
+
+@render fudButtonContract()

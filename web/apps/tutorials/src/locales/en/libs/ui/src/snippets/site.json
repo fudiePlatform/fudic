@@ -30,159 +30,159 @@
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 4
     },
+    "ad68bdb7": {
+      "source": "Componentes",
+      "translation": "Components",
+      "where": "../../libs/ui/src/snippets/site.fud",
+      "at": 5
+    },
     "703cb928": {
       "source": "MCP",
       "translation": "MCP",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 5
+      "at": 6
     },
     "0f300a58": {
       "source": "GitHub",
       "translation": "GitHub",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 6
+      "at": 7
     },
     "0a225205": {
       "source": "Idioma",
       "translation": "Language",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 7
+      "at": 8
     },
     "c99c5879": {
       "source": "Inglés",
       "translation": "English",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 8
+      "at": 9
     },
     "0cbde550": {
       "source": "Español",
       "translation": "Spanish",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 9
+      "at": 10
     },
     "8115ad11": {
       "source": "<0>@</0>Lo que aprendes con Fudic es la web, no Fudic.",
       "translation": "<0>@</0>What you learn with Fudic is the web, not Fudic.",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 10
+      "at": 11
     },
     "5f2b668e": {
       "source": "100 en Lighthouse, en móvil y escritorio · La seguridad del navegador, de serie · Solo estándares",
       "translation": "100 on Lighthouse, on mobile and desktop · Browser security built in · Standards only",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 11
+      "at": 12
     },
     "abd1c2cc": {
       "source": "Pie de página",
       "translation": "Footer",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 12
+      "at": 13
     },
     "fbfaf649": {
       "source": "Licencia MIT",
       "translation": "MIT license",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 13
+      "at": 14
     },
     "a739b11d": {
       "source": "Anterior y siguiente",
       "translation": "Previous and next",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 14
+      "at": 15
     },
     "f61a3a9b": {
       "source": "Anterior",
       "translation": "Previous",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 15
+      "at": 16
     },
     "17144ce0": {
       "source": "Siguiente",
       "translation": "Next",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 16
+      "at": 17
     },
     "461795c9": {
       "source": "Capítulos",
       "translation": "Chapters",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 17
+      "at": 18
     },
     "9339a46e": {
       "source": "Empezar con Fudic",
       "translation": "Getting started with Fudic",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 18
+      "at": 19
     },
     "d566fcb4": {
       "source": "Vienes de otro framework",
       "translation": "Coming from another framework",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 19
+      "at": 20
     },
     "04d7f208": {
       "source": "Vienes de React",
       "translation": "Coming from React",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 20
+      "at": 21
     },
     "cc503da7": {
       "source": "Vienes de Angular",
       "translation": "Coming from Angular",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 21
+      "at": 22
     },
     "9b70c6af": {
       "source": "Vienes de Vue",
       "translation": "Coming from Vue",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 22
+      "at": 23
     },
     "0b290902": {
       "source": "Vienes de Web Components",
       "translation": "Coming from Web Components",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 23
+      "at": 24
     },
     "bda55d4a": {
       "source": "Arquitectura",
       "translation": "Architecture",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 24
+      "at": 25
     },
     "8982992c": {
       "source": "Dónde se pinta",
       "translation": "Where it renders",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 25
+      "at": 26
     },
     "71913f2c": {
       "source": "Cuándo despierta un componente",
       "translation": "When a component wakes up",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 26
+      "at": 27
     },
     "c160546c": {
       "source": "La frontera con el servidor",
       "translation": "The server boundary",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 27
+      "at": 28
     },
     "3b9eba0a": {
       "source": "El lenguaje <0>.fud</0>",
       "translation": "The <0>.fud</0> language",
       "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 28
+      "at": 29
     },
     "c8805a59": {
       "source": "Sintaxis de plantillas",
       "translation": "Template syntax",
-      "where": "../../libs/ui/src/snippets/site.fud",
-      "at": 29
-    },
-    "ad68bdb7": {
-      "source": "Componentes",
-      "translation": "Components",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 30
     },

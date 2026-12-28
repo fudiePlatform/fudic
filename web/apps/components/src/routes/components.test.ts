@@ -1,0 +1,32 @@
+import { expect, test } from 'vitest';
+import { visit } from '@fudic/testing';
+
+const COMPONENTS = [
+  ['button', 'Botón', 'fud-button-example'],
+  ['switch', 'Interruptor', 'fud-switch-example'],
+  ['text-field', 'Campo de texto', 'fud-text-field-example'],
+  ['dialog', 'Diálogo', 'fud-dialog-example'],
+] as const;
+
+test.each(COMPONENTS)('/%s shows the component alive, its code and its contract', async (path, title, example) => {
+  const page = await visit(`/es/${path}`);
+  expect(page.status).toBe(200);
+  expect(page.getByRole('heading', { level: 1 })).toHaveTextContent(title);
+  expect(page.query(`.live ${example}`)).toBeInTheDocument();
+  expect(page.query('ui-code pre')).toHaveTextContent('@fudic/ui/');
+  expect(page.getByRole('heading', { level: 2, name: 'Props' })).toBeInTheDocument();
+  expect(page.getByRole('link', { current: 'page' })).toHaveAttribute('href', `/components/es/${path}`);
+});
+
+test.each(COMPONENTS)('/%s: every link of its table of contents has a heading', async (path) => {
+  const page = await visit(`/es/${path}`);
+  const ids = page.queryAll('ui-toc a').map((link) => link.getAttribute('href')!);
+  expect(ids.length).toBeGreaterThan(0);
+  expect(ids.filter((id) => page.query(id) === null)).toEqual([]);
+});
+
+test('the home lists every component', async () => {
+  const page = await visit('/es/');
+  const links = page.queryAll('main a').map((link) => link.getAttribute('href'));
+  for (const [path] of COMPONENTS) expect(links).toContain(`/components/es/${path}`);
+});

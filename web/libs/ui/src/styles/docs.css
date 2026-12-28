@@ -890,3 +890,25 @@ pre.output {
 @media (prefers-reduced-motion: reduce) {
   .scene .pk { animation: none; transform: translateX(88px); }
 }
+
+/* A component of the library, alive on its page, and the tables of what it takes. */
+.live {
+  padding: var(--guide-space-5);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-md);
+}
+
+/* Narrower than its table, it scrolls by itself: the page never does. */
+.contract-table {
+  overflow-x: auto;
+}
+
+.contract-table:focus-visible {
+  outline: var(--guide-focus-width) solid var(--guide-focus);
+  outline-offset: 2px;
+}
+
+.contract-table th {
+  text-align: start;
+  white-space: nowrap;
+}

@@ -1,0 +1,88 @@
+{
+  "routes/switch.fud": {
+    "dafee56d": {
+      "source": "Interruptor · Componentes de Fudic",
+      "translation": "Interruptor · Componentes de Fudic",
+      "where": "src/routes/switch.fud",
+      "at": 0
+    },
+    "5558e8e9": {
+      "source": "El interruptor de Fudic: un ajuste encendido o apagado que se aplica al momento y anuncia su estado al lector de pantalla.",
+      "translation": "El interruptor de Fudic: un ajuste encendido o apagado que se aplica al momento y anuncia su estado al lector de pantalla.",
+      "where": "src/routes/switch.fud",
+      "at": 1
+    },
+    "e8dcc504": {
+      "source": "Un ajuste que está encendido o apagado, y se aplica al momento.",
+      "translation": "Un ajuste que está encendido o apagado, y se aplica al momento.",
+      "where": "src/routes/switch.fud",
+      "at": 2
+    },
+    "5de3f94e": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/switch.fud",
+      "at": 3
+    },
+    "45d6bc9c": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/switch.fud",
+      "at": 4
+    },
+    "ea982e97": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/switch.fud",
+      "at": 5
+    },
+    "ee9e88bd": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/switch.fud",
+      "at": 6
+    },
+    "9f868b9d": {
+      "source": "Events",
+      "translation": "Events",
+      "where": "src/routes/switch.fud",
+      "at": 7
+    },
+    "0ac9d2ff": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/switch.fud",
+      "at": 8
+    },
+    "62e7caa0": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/switch.fud",
+      "at": 9
+    },
+    "6ab1ef4e": {
+      "source": "Interruptor",
+      "translation": "Interruptor",
+      "where": "src/routes/switch.fud",
+      "at": 10
+    },
+    "6be514d8": {
+      "source": "El lector de pantalla lo anuncia como interruptor, con su etiqueta y su estado.",
+      "translation": "El lector de pantalla lo anuncia como interruptor, con su etiqueta y su estado.",
+      "where": "src/routes/switch.fud",
+      "at": 11
+    },
+    "8be0329c": {
+      "source": "Cambia con la barra espaciadora, y también al pulsar su etiqueta.",
+      "translation": "Cambia con la barra espaciadora, y también al pulsar su etiqueta.",
+      "where": "src/routes/switch.fud",
+      "at": 12
+    },
+    "1034ff57": {
+      "source": "El estado no depende solo del color: la bola cambia de lado.",
+      "translation": "El estado no depende solo del color: la bola cambia de lado.",
+      "where": "src/routes/switch.fud",
+      "at": 13
+    }
+  }
+}

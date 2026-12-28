@@ -12,7 +12,7 @@ export type Lang = 'en' | 'es';
 
 const APPS_DIR = fileURLToPath(new URL('../apps/', import.meta.url));
 /** The apps, in the order the site presents them. */
-export const APPS = ['site', 'mcp', 'tutorials'] as const;
+export const APPS = ['site', 'mcp', 'tutorials', 'components'] as const;
 export type AppName = (typeof APPS)[number];
 
 /** Routes painted per request that only send the reader on to another page. */

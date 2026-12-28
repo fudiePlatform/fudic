@@ -1,0 +1,58 @@
+{
+  "snippets/components.fud": {
+    "b4c2df69": {
+      "source": "Todos los componentes",
+      "translation": "All components",
+      "where": "src/snippets/components.fud",
+      "at": 0
+    },
+    "6673bc3c": {
+      "source": "Componentes",
+      "translation": "Components",
+      "where": "src/snippets/components.fud",
+      "at": 1
+    },
+    "d300656a": {
+      "source": "Acciones",
+      "translation": "Actions",
+      "where": "src/snippets/components.fud",
+      "at": 2
+    },
+    "4f034c1b": {
+      "source": "Botón",
+      "translation": "Button",
+      "where": "src/snippets/components.fud",
+      "at": 3
+    },
+    "a977980a": {
+      "source": "Formularios",
+      "translation": "Forms",
+      "where": "src/snippets/components.fud",
+      "at": 4
+    },
+    "03c7e709": {
+      "source": "Interruptor",
+      "translation": "Switch",
+      "where": "src/snippets/components.fud",
+      "at": 5
+    },
+    "f23999c3": {
+      "source": "Campo de texto",
+      "translation": "Text field",
+      "where": "src/snippets/components.fud",
+      "at": 6
+    },
+    "05d29037": {
+      "source": "Capas",
+      "translation": "Overlays",
+      "where": "src/snippets/components.fud",
+      "at": 7
+    },
+    "4bc13720": {
+      "source": "Diálogo",
+      "translation": "Dialog",
+      "where": "src/snippets/components.fud",
+      "at": 8
+    }
+  }
+}

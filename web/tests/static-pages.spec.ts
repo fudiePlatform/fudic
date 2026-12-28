@@ -24,7 +24,7 @@ function sample(app: string, step: number): readonly string[] {
   return [...new Set(statics.filter((_, i) => i === 0 || i === statics.length - 1 || i % step === 0))];
 }
 
-const PAGES = [...sample('site', 12), ...sample('mcp', 8), ...sample('tutorials', 15)];
+const PAGES = [...sample('site', 12), ...sample('mcp', 8), ...sample('tutorials', 15), ...sample('components', 1)];
 
 /** What a page did while it loaded: the policy's violations, the Trusted Types policies, the elements defined. */
 interface Seen {

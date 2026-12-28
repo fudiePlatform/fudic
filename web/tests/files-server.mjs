@@ -10,6 +10,7 @@ const APPS = fileURLToPath(new URL('../apps/', import.meta.url));
 /** Longest base first. */
 const MOUNTS = [
   { base: '/tutorials/', dist: join(APPS, 'tutorials', 'dist') },
+  { base: '/components/', dist: join(APPS, 'components', 'dist') },
   { base: '/mcp/', dist: join(APPS, 'mcp', 'dist') },
   { base: '/', dist: join(APPS, 'site', 'dist') },
 ];

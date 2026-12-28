@@ -1,0 +1,172 @@
+/**
+ * The components of `@fudic/ui` in a real browser, on the pages that show them: what a keyboard
+ * does, where the focus goes, what a screen reader is told, and axe over each page in light and
+ * dark, in every state a component has. A component of the library is not done without its block
+ * here.
+ */
+
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+// axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
+test.use({ bypassCSP: true });
+
+const PAGES = ['', 'button', 'switch', 'text-field', 'dialog'];
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+
+async function audit(page: Page): Promise<void> {
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
+}
+
+/** Tab until `target` has the focus; a page has more links before it than anyone wants to count. */
+async function tabTo(page: Page, target: Locator): Promise<void> {
+  for (let i = 0; i < 80; i++) {
+    if (await target.evaluate((el) => (el.getRootNode() as Document | ShadowRoot).activeElement === el)) return;
+    await page.keyboard.press('Tab');
+  }
+  throw new Error('the keyboard never reaches it');
+}
+
+/** Whether the focused element draws an outline of its own. */
+const outlined = (target: Locator): Promise<boolean> =>
+  target.evaluate((el) => {
+    const { outlineStyle, outlineWidth } = getComputedStyle(el);
+    return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
+  });
+
+for (const scheme of ['light', 'dark'] as const) {
+  for (const path of PAGES) {
+    test(`axe finds nothing on /components/${path}, ${scheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto(`/components/${path}`);
+      await audit(page);
+    });
+  }
+}
+
+test('no page scrolls sideways at 320 pixels (WCAG 1.4.10)', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of PAGES) {
+    await page.goto(`/components/${path}`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320);
+  }
+});
+
+test.describe('fud-button', () => {
+  test('is reached with Tab, shows the focus, and is big enough for a finger', async ({ page }) => {
+    await page.goto('/components/button');
+    const save = page.getByRole('button', { name: 'Save' });
+    await tabTo(page, save);
+    expect(await outlined(save)).toBe(true);
+    expect((await save.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  });
+
+  test('disabled, Tab skips it', async ({ page }) => {
+    await page.goto('/components/button');
+    await expect(page.getByRole('button', { name: 'Not yet' })).toBeDisabled();
+    await tabTo(page, page.getByRole('button', { name: 'Delete' }));
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Not yet' })).not.toBeFocused();
+  });
+});
+
+test.describe('fud-switch', () => {
+  test('Space changes it, its name stays, and its new state is told', async ({ page }) => {
+    await page.goto('/components/switch');
+    const control = page.getByRole('switch', { name: 'Email notifications' });
+    await expect(control).not.toBeChecked();
+    await tabTo(page, control);
+    expect(await outlined(control)).toBe(true);
+    await page.keyboard.press('Space');
+    await expect(control).toBeChecked();
+    await expect(page.getByText('Notifications are on.')).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(control).not.toBeChecked();
+    await expect(page.getByText('Notifications are off.')).toBeVisible();
+  });
+
+  test('pressing its label changes it, and on it still passes axe', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/switch');
+    await page.locator('fud-switch').first().getByText('Email notifications').click();
+    await expect(page.getByRole('switch', { name: 'Email notifications' })).toBeChecked();
+    await audit(page);
+  });
+});
+
+test.describe('fud-text-field', () => {
+  test('its label names it, and its help describes it', async ({ page }) => {
+    await page.goto('/components/text-field');
+    const field = page.getByRole('textbox', { name: 'Email' });
+    await expect(field).toHaveAccessibleDescription('We only write to confirm your account.');
+    await expect(field).toHaveAttribute('autocomplete', 'email');
+    await page.locator('fud-text-field').getByText('Email', { exact: true }).click();
+    await expect(field).toBeFocused();
+  });
+
+  test('a wrong value is told: invalid, with the help and then the error, and it goes away when fixed', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/text-field');
+    const field = page.getByRole('textbox', { name: 'Email' });
+    await field.fill('not an email');
+    await field.blur();
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
+    await expect(field).toHaveAccessibleDescription(
+      'We only write to confirm your account. That does not look like an email.',
+    );
+    await audit(page);
+    await field.fill('ana@example.com');
+    await expect(field).not.toHaveAttribute('aria-invalid');
+    await expect(field).toHaveAccessibleDescription('We only write to confirm your account.');
+  });
+});
+
+test.describe('fud-dialog', () => {
+  const opened = async (page: Page): Promise<Locator> => {
+    await page.goto('/components/dialog');
+    const trigger = page.getByRole('button', { name: 'Delete…' });
+    await tabTo(page, trigger);
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog', { name: 'Delete the project?' });
+    await expect(dialog).toBeVisible();
+    return dialog;
+  };
+
+  /** Whether the focus is inside the dialog, through every shadow root on the way. */
+  const focusInside = (page: Page): Promise<boolean> =>
+    page.evaluate(() => {
+      const path: Element[] = [];
+      for (let at = document.activeElement; at !== null; at = at.shadowRoot?.activeElement ?? null) path.push(at);
+      const host = document.querySelector('fud-dialog-example')!.shadowRoot!.querySelector('fud-dialog')!;
+      const dialog = host.shadowRoot!.querySelector('dialog')!;
+      return path.some((el) => dialog.contains(el) || (el.parentElement === host && el.slot === 'actions'));
+    });
+
+  test('Enter opens it with the focus inside, Escape closes it, and the focus goes back', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const dialog = await opened(page);
+    expect(await focusInside(page)).toBe(true);
+    await audit(page);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Delete…' })).toBeFocused();
+    await expect(page.getByRole('status')).toHaveText('Nothing was deleted.');
+  });
+
+  test('the answer is reached with Tab, closes it, and is told', async ({ page }) => {
+    const dialog = await opened(page);
+    await tabTo(page, dialog.getByRole('button', { name: 'Close' }));
+    await tabTo(page, page.getByRole('button', { name: 'Delete', exact: true }));
+    await page.keyboard.press('Enter');
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole('status')).toHaveText('Deleted.');
+  });
+
+  test('the cross closes it, and answers nothing', async ({ page }) => {
+    const dialog = await opened(page);
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole('status')).toHaveText('Nothing was deleted.');
+  });
+});

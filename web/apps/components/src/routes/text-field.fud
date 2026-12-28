@@ -1,0 +1,55 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/forms/fud-text-field.example.fud">
+
+<head>
+  <title>Campo de texto · Componentes de Fudic</title>
+  <meta name="description" content="El campo de texto de Fudic: una línea de un formulario con su etiqueta, su ayuda y su error, unidos para el lector de pantalla.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Campo de texto · Componentes de Fudic">
+  <meta property="og:description" content="Una línea de un formulario, con su etiqueta, su ayuda y su error.">
+  <meta property="og:url" content="https://fudic.dev/components/text-field">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("text-field")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Campo de texto</h1>
+
+<p class="lede">Una línea de un formulario, con su etiqueta, su ayuda y su error.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<p>Escribe algo que no sea un correo y sal del campo para ver el error.</p>
+
+<div class="live" lang="en"><fud-text-field-example></fud-text-field-example></div>
+
+<ui-code>@render fudTextFieldCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>La etiqueta siempre está a la vista, y pulsarla lleva al campo.</li>
+  <li>El lector de pantalla lee la ayuda y, cuando lo hay, el error.</li>
+  <li>Con <code>.autocomplete</code>, el navegador ofrece rellenarlo.</li>
+</ul>
+
+@render fudTextFieldContract()

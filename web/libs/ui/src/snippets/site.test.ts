@@ -7,6 +7,7 @@ test('header renders the wordmark and the main navigation', async () => {
   expect(t.getByRole('navigation', { name: 'Principal' })).toBeInTheDocument();
   expect(t.getByRole('link', { name: 'Documentación' })).toHaveAttribute('href', '/docs/getting-started');
   expect(t.getByRole('link', { name: 'Tutoriales' })).toHaveAttribute('href', '/tutorials/');
+  expect(t.getByRole('link', { name: 'Componentes' })).toHaveAttribute('href', '/components/');
 });
 
 test('footer closes with the motto and links the MIT license on GitHub', async () => {

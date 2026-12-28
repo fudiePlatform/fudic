@@ -65,7 +65,7 @@ A component:
 `;
 
 /** The heading of each app's pages. */
-const HEADINGS: Readonly<Record<AppName, string>> = { site: 'Documentation', mcp: 'MCP', tutorials: 'Tutorials' };
+const HEADINGS: Readonly<Record<AppName, string>> = { site: 'Documentation', mcp: 'MCP', tutorials: 'Tutorials', components: 'Components' };
 
 const ENTITIES: Readonly<Record<string, string>> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
