@@ -6,21 +6,29 @@
 @snippet header() {
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="Fudic, inicio"><span class="at" aria-hidden="true">@@</span>fudic</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="/docs/getting-started">Documentación</a></li>
-        <li><a href="/tutorials/">Tutoriales</a></li>
-        <li><a href="/components/">Componentes</a></li>
-        <li><a href="/mcp/">MCP</a></li>
-        <li><a href="https://github.com/fudiePlatform/fudic" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </nav>
-    @* Each language named in the language of the page: English and Spanish on an English page,
-       inglés and español on a Spanish one. *@
-    <nav class="lang" aria-label="Idioma">
-      <ui-lang><a href="/en" hreflang="en">Inglés</a> <a href="/es" hreflang="es">Español</a></ui-lang>
-    </nav>
-    <ui-theme></ui-theme>
+    @* On a phone the links, the languages and the theme are a panel this button opens. The browser
+       does the rest: it tells whether it is open, closes it with Escape or a press outside, and
+       gives the focus back. On a wide screen the button goes, and they are in the header. *@
+    <button type="button" class="menu-button" popovertarget="site-menu" aria-label="Menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="when-closed" d="M4 7h16M4 12h16M4 17h16" /><path class="when-open" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <div id="site-menu" class="site-menu" popover>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="/docs/getting-started">Documentación</a></li>
+          <li><a href="/tutorials/">Tutoriales</a></li>
+          <li><a href="/components/">Componentes</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="https://github.com/fudiePlatform/fudic" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      @* Each language named in the language of the page: English and Spanish on an English page,
+         inglés and español on a Spanish one. *@
+      <nav class="lang" aria-label="Idioma">
+        <ui-lang><a href="/en" hreflang="en">Inglés</a> <a href="/es" hreflang="es">Español</a></ui-lang>
+      </nav>
+      <ui-theme></ui-theme>
+    </div>
   </header>
 }
 

@@ -53,6 +53,32 @@ test('no page scrolls sideways at 320 pixels (WCAG 1.4.10)', async ({ page }) =>
   }
 });
 
+test.describe('the menu of the site', () => {
+  test('on a phone a button opens it, Escape closes it, and the focus goes back', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/');
+    const button = page.locator('.site-header').getByRole('button', { name: 'Menu' });
+    const links = page.getByRole('navigation', { name: 'Main' });
+    await expect(links).toBeHidden();
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await tabTo(page, button);
+    await page.keyboard.press('Enter');
+    await expect(links).toBeVisible();
+    await audit(page);
+    await page.keyboard.press('Escape');
+    await expect(links).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+
+  test('on a wide screen the links are in the header, and there is no button', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/components/');
+    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+    await expect(page.locator('.menu-button')).toBeHidden();
+  });
+});
+
 test.describe('fud-button', () => {
   test('is reached with Tab, shows the focus, and is big enough for a finger', async ({ page }) => {
     await page.goto('/components/button');
@@ -138,8 +164,9 @@ test.describe('fud-icon', () => {
   test('with a label it is an image with that name, and without one nobody hears it', async ({ page }) => {
     await page.goto('/components/icon');
     const example = page.locator('fud-icon-example');
-    await expect(example.getByRole('img')).toHaveCount(1);
     await expect(example.getByRole('img', { name: 'In stock' })).toBeVisible();
+    // Every other one is out of what a screen reader reads, with all it has inside.
+    await expect(example.locator('fud-icon:not([aria-hidden="true"])')).toHaveCount(1);
   });
 });
 

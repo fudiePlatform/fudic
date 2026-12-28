@@ -12,7 +12,7 @@ const INTRO = `# Fudic
 Almost everything in a \`.fud\` file is the web platform: HTML, CSS, custom elements, \`<template shadowrootmode>\`, ES modules. What is Fudic's own is small: the \`@\` template syntax, \`.fudapi\` (the typed contract between a page and its server) and \`.fudspec\` (acceptance criteria that run in a real browser).
 
 - 100 · 100 · 100 · 100 in Lighthouse, on mobile and desktop
-- 2.36 KiB of JavaScript on the critical path
+- 2.43 KiB of JavaScript on the critical path
 - 0 JS on a page with no state
 - 155/100 · A+ in Mozilla Observatory, 12 of 12 mandatory tests
 

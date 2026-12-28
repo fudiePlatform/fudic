@@ -3,6 +3,9 @@
     "74e29755": {
       "source": "Notifications are {state}.",
       "translation": "Notifications are {state}.",
+      "holes": {
+        "state": "state()"
+      },
       "where": "../../../packages/ui/src/components/forms/fud-switch/fud-switch.example.fud",
       "at": 0
     }

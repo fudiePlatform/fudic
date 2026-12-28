@@ -2,23 +2,31 @@
 @snippet componentsNav(current: string) {
   <p class="nav-back"><a href="/components/">Todos los componentes</a></p>
   <details class="toggle"><summary>Componentes</summary></details>
-  <div>
-    <p class="nav-category">Acciones</p>
-    <ul>
-      <li><a href="/components/button" aria-current=@(current === "button" ? "page" : null)>Botón</a></li>
-    </ul>
-    <p class="nav-category">Formularios</p>
-    <ul>
-      <li><a href="/components/switch" aria-current=@(current === "switch" ? "page" : null)>Interruptor</a></li>
-      <li><a href="/components/text-field" aria-current=@(current === "text-field" ? "page" : null)>Campo de texto</a></li>
-    </ul>
-    <p class="nav-category">Imágenes</p>
-    <ul>
-      <li><a href="/components/icon" aria-current=@(current === "icon" ? "page" : null)>Icono</a></li>
-    </ul>
-    <p class="nav-category">Capas</p>
-    <ul>
-      <li><a href="/components/dialog" aria-current=@(current === "dialog" ? "page" : null)>Diálogo</a></li>
-    </ul>
-  </div>
+  <ul>
+    <li>
+      <p class="nav-category">Acciones</p>
+      <ul>
+        <li><a href="/components/button" aria-current=@(current === "button" ? "page" : null)>Botón</a></li>
+      </ul>
+    </li>
+    <li>
+      <p class="nav-category">Formularios</p>
+      <ul>
+        <li><a href="/components/switch" aria-current=@(current === "switch" ? "page" : null)>Interruptor</a></li>
+        <li><a href="/components/text-field" aria-current=@(current === "text-field" ? "page" : null)>Campo de texto</a></li>
+      </ul>
+    </li>
+    <li>
+      <p class="nav-category">Imágenes</p>
+      <ul>
+        <li><a href="/components/icon" aria-current=@(current === "icon" ? "page" : null)>Icono</a></li>
+      </ul>
+    </li>
+    <li>
+      <p class="nav-category">Capas</p>
+      <ul>
+        <li><a href="/components/dialog" aria-current=@(current === "dialog" ? "page" : null)>Diálogo</a></li>
+      </ul>
+    </li>
+  </ul>
 }
