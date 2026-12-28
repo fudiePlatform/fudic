@@ -3,9 +3,17 @@
 **A Backend for Frontend (BFF) built on Web Components.**
 **A framework designed to disappear.**
 
+### [fudic.dev](https://fudic.dev)
+
+[Documentation](https://fudic.dev/docs/getting-started) ·
+[Tutorials](https://fudic.dev/tutorials/) ·
+[MCP for your agent](https://fudic.dev/mcp/)
+
+[![fudic.dev](https://img.shields.io/badge/web-fudic.dev-a9472a)](https://fudic.dev)
 [![npm](https://img.shields.io/npm/v/%40fudic%2Fcli?label=%40fudic%2Fcli)](https://www.npmjs.com/package/@fudic/cli)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 [![VS Code extension](https://img.shields.io/badge/VS%20Code-extension-007acc)](https://marketplace.visualstudio.com/items?itemName=fudic.fudic-vscode)
+[![Coverage: 27 of 31 packages at 100 %](https://img.shields.io/badge/coverage-100%25%20in%2027%20of%2031%20packages-brightgreen)](https://github.com/fudiePlatform/fudic/actions/workflows/close.yml)
 
 What you learn is the web, not Fudic: you write HTML, CSS and TypeScript, the server renders it, and
 JavaScript arrives only where a component needs it. Every piece the platform standardizes is a piece
@@ -17,8 +25,9 @@ Fudic stops sending.
 - **0 JS** on a page with no state ([why](https://fudic.dev/#standard))
 - **155/100 · A+** in Mozilla Observatory, 12 of 12 mandatory tests
   ([how to get it](https://fudic.dev/tutorials/observatory))
-
-Documentation, tutorials and reference: [fudic.dev](https://fudic.dev).
+- **100 % test coverage** in 27 of the 31 packages, in lines, branches, functions and statements. The
+  other four (`cli`, `compiler`, `transport` and `vite`) are above 96 % in all of them
+  ([measured by GitHub](https://github.com/fudiePlatform/fudic/actions/workflows/close.yml))
 
 ## Try it
 
