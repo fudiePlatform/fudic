@@ -1,14 +1,14 @@
 # SDD-96 — Tareas
 
 > **SDD:** [SDD-96 — Los iconos de la guía](./SDD-96-iconos-de-la-guia.md)
-> **Progreso:** 11 / 13 — faltan el resultado de los navegadores (1) y la documentación (13).
+> **Progreso:** 12 / 13 — falta la documentación (13) y el cierre en GitHub.
 >
 > **Orden.** Primero lo que puede tumbar el diseño: que se vea en los cuatro navegadores (fase 1).
 > Después el registro, lo que lleva cada página, y lo que lo enseña.
 
 ## Fase 1 — Se ve en todos
 
-- [ ] **1. La prueba en navegadores** (criterio 9): una propiedad personalizada con el SVG, leída como
+- [x] **1. La prueba en navegadores** (criterio 9): una propiedad personalizada con el SVG, leída como
   máscara dentro de un shadow root, en Chrome, Edge, Firefox y WebKit. Corre en GitHub. Si alguno
   falla, se para y se vuelve a la SDD.
 
