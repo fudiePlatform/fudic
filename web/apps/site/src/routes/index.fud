@@ -20,7 +20,7 @@
 
 <div class="actions">
   <a class="start" href="/docs/getting-started">Empezar con Fudic <span class="arrow" aria-hidden="true">→</span></a>
-  <ui-command .command=@("npx @fudic/cli new my-app")></ui-command>
+  <ui-command .command=@("npm install -g @fudic/cli")></ui-command>
 </div>
 
 <ul class="proofs figures" aria-label="Fudic, en cifras">
