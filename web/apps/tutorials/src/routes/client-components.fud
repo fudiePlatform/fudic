@@ -121,7 +121,7 @@ npx fudic dev</code></pre>
 
 <p>Abre el código fuente con Ctrl+U. El servidor solo pintó el primero:</p>
 
-<pre class="output" translate="no"><code>&lt;ul&gt; &lt;!----&gt; &lt;li&gt;&lt;myapp-item data-fud-id="0" data-fud-adopt="base button"&gt;&lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button"&gt; &lt;button type="button"&gt;First · 0&lt;/button&gt; &lt;/template&gt;&lt;/myapp-item&gt;&lt;/li&gt; &lt;!----&gt; &lt;/ul&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;ul&gt; &lt;!----&gt; &lt;li&gt;&lt;myapp-item data-fud-id="1" data-fud-adopt="base button"&gt;&lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button"&gt; &lt;button type="button"&gt;First · 0&lt;/button&gt; &lt;/template&gt;&lt;/myapp-item&gt;&lt;/li&gt; &lt;!----&gt; &lt;/ul&gt;</code></pre>
 
 <p>Los comentarios vacíos marcan dónde empieza y acaba el bucle, para que el navegador sepa dónde poner las filas nuevas.</p>
 

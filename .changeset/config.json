@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "origin/main",
+  "access": "public",
+  "format": false,
+  "fixed": [["@fudic/*", "!@fudic/example-*", "!@fudic/testing-app", "fudic-vscode"]],
+  "ignore": ["web", "@web/*", "@fudic/example-*", "@fudic/testing-app", "fudic-connector-folder"],
+  "privatePackages": { "version": true, "tag": false }
+}

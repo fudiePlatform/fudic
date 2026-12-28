@@ -29,10 +29,12 @@ export const CHECKS = {
       contains: [
         '<title>My first app</title>',
         '<main><h1>Hello, Fudic</h1><p>This page is painted on the server.</p></main>',
+        // A prerendered page carries its whole policy; the header, what a <meta> cannot say.
+        `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; `,
       ],
       absent: ['@code', '@name', 'myapp-counter'],
       headers: {
-        'content-security-policy': "default-src 'none'",
+        'content-security-policy': "frame-ancestors 'none'",
         'cross-origin-embedder-policy': 'credentialless',
         'cross-origin-resource-policy': 'same-origin',
       },
@@ -126,8 +128,7 @@ export const CHECKS = {
     },
     {
       path: '/',
-      contains: ['<li class="task" style="color: crimson">Write the report</li>'],
-      headers: { 'content-security-policy': "style-src-attr 'unsafe-inline'" },
+      contains: ['<li class="task" style="color: crimson">Write the report</li>', "; style-src-attr 'unsafe-inline'; "],
       findings: ['6'],
     },
   ],
@@ -159,8 +160,8 @@ export const CHECKS = {
       contains: [
         '<h1>Home</h1><p>Written by &lt;em&gt;us&lt;/em&gt;.</p>',
         '<div><p>Written by <em>us</em>.</p></div>',
+        `; require-trusted-types-for 'script'; trusted-types fudic">`,
       ],
-      headers: { 'content-security-policy': "require-trusted-types-for 'script'; trusted-types fudic" },
     },
   ],
   await: [
@@ -224,7 +225,7 @@ export const CHECKS = {
       path: '/',
       contains: [
         '<h1>Home</h1><p> <button type="button">Click me</button> <output>0</output> </p>',
-        '<myapp-search data-fud-id="0" data-fud-adopt="base button input p">',
+        '<myapp-search data-fud-id="1" data-fud-adopt="base button input p">',
         '<p><input type="search" placeholder="Search"> <button type="button">Search</button></p>',
       ],
       absent: ['@click', '@change'],
@@ -285,9 +286,9 @@ export const CHECKS = {
     {
       path: '/',
       contains: [
-        '<myapp-later data-fud-id="0" data-fud-adopt="base button">',
+        '<myapp-later data-fud-id="1" data-fud-adopt="base button">',
         '<button type="button">Wake me up (0)</button>',
-        '<myapp-width data-fud-id="1" data-fud-adopt="base output p myapp-width">',
+        '<myapp-width data-fud-id="2" data-fud-adopt="base output p myapp-width">',
         '<p>This box is <output>0</output> px wide.</p>',
         '<script type="application/json" id="fud-eager">["myapp-width"]</script>',
       ],
@@ -312,8 +313,8 @@ export const CHECKS = {
     {
       path: '/',
       contains: [
-        '<ul> <!----> <li><myapp-item data-fud-id="0" data-fud-adopt="base button"><template shadowrootmode="open" shadowrootadoptedstylesheets="base button"> <button type="button">First · 0</button> </template></myapp-item></li> <!----> </ul>',
-        '<script type="application/json" id="fud-state">[[0,1,1],["First"]]</script>',
+        '<ul> <!----> <li><myapp-item data-fud-id="1" data-fud-adopt="base button"><template shadowrootmode="open" shadowrootadoptedstylesheets="base button"> <button type="button">First · 0</button> </template></myapp-item></li> <!----> </ul>',
+        '<script type="application/json" id="fud-state">[[0,0,1],["First"]]</script>',
       ],
       absent: ['Item 2'],
     },
@@ -534,7 +535,7 @@ export const CHECKS = {
     {
       path: '/',
       contains: [
-        '<label for="alias">Alias</label> <myapp-input data-fud-id="0" data-fud-adopt="base input myapp-input" id="alias" aria-describedby="fud-e-profileForm-alias">',
+        '<label for="alias">Alias</label> <myapp-input data-fud-id="1" data-fud-adopt="base input myapp-input" id="alias" aria-describedby="fud-e-profileForm-alias">',
         '<template shadowrootmode="open" shadowrootdelegatesfocus shadowrootreferencetarget="field" shadowrootadoptedstylesheets="base input myapp-input">',
         '<input id="field" type="text">',
         '<script type="application/json" id="fud-eager">["myapp-input","index"]</script>',
@@ -704,29 +705,25 @@ export const CHECKS = {
     { path: '/', contains: ['<p>Hello, guest.</p>'] },
   ],
   'two-languages': [
+    // The first language is at the root and does not redirect, whatever the browser prefers.
     {
       path: '/',
       request: { 'accept-language': 'es' },
-      status: 302,
-      headers: { location: '/es/', vary: 'Accept-Language' },
+      contains: ['<html lang="en">', '<h1>Welcome to the shop</h1>'],
+      findings: ['CLI-29'],
     },
     {
-      path: '/es/',
+      path: '/es',
       contains: [
         '<html lang="es">',
-        '<link rel="canonical" href="https://example.com/es/">',
-        '<link rel="alternate" hreflang="en" href="https://example.com/en/">',
+        '<link rel="canonical" href="https://example.com/es">',
+        '<link rel="alternate" hreflang="en" href="https://example.com/">',
         '<title>Inicio</title>',
         '<p translate="no">Sunrise Coffee</p><h1>Te damos la bienvenida a la tienda</h1>',
         '<p>Hola, <b>Ana</b>. Hoy tenemos café recién hecho.</p>',
         '<input type="search" placeholder="Busca en la tienda">',
       ],
       findings: ['CLI-29', 'CLI-30'],
-    },
-    {
-      path: '/en/',
-      contains: ['<html lang="en">', '<h1>Welcome to the shop</h1>'],
-      findings: ['CLI-29'],
     },
   ],
   'localized-urls': [
@@ -735,39 +732,29 @@ export const CHECKS = {
       contains: [
         '<html lang="es">',
         '<title>Quiénes somos</title>',
-        '<nav><a href="/es/">Inicio</a> · <a href="/es/about">Quiénes somos</a></nav>',
-        '<p translate="no"><a href="/es/" lang="es">Español</a> · <a href="/en/" lang="en">English</a></p>',
+        '<nav><a href="/es">Inicio</a> · <a href="/es/about">Quiénes somos</a></nav>',
+        '<p translate="no"><a href="/es" lang="es">Español</a> · <a href="/" lang="en">English</a></p>',
         '<h1>Quiénes somos</h1>',
       ],
       findings: ['CLI-29'],
     },
-    {
-      path: '/en/about',
-      request: { 'accept-language': 'es' },
-      contains: ['<nav><a href="/en/">Home</a> · <a href="/en/about">About us</a></nav>'],
-    },
+    // Without a prefix it is the first language, and nobody is redirected.
     {
       path: '/about',
       request: { 'accept-language': 'es-MX,es;q=0.9' },
-      status: 302,
-      headers: { location: '/es/about' },
+      contains: ['<html lang="en">', '<nav><a href="/">Home</a> · <a href="/about">About us</a></nav>'],
     },
-    {
-      path: '/about',
-      request: { 'accept-language': 'fr-FR' },
-      status: 302,
-      headers: { location: '/en/about' },
-    },
+    { path: '/en/about', status: 404 },
   ],
   'plurals-and-formats': [
     {
-      path: '/en/',
+      path: '/',
       contains: [
         '<p><strong>Your cart</strong></p> <button type="button">Add a coffee</button> <p>The cart is empty</p><p>Total: €0.00</p>',
       ],
     },
     {
-      path: '/es/',
+      path: '/es',
       contains: [
         '<html lang="es">',
         '<h1>Inicio</h1>',
@@ -780,7 +767,7 @@ export const CHECKS = {
   'service-worker': [
     {
       path: '/about',
-      contains: ['<title>About</title>', '<main><h1>About us</h1></main>', 'u="/fudic-boot-'],
+      contains: ['<title>About</title>', '<main><h1>About us</h1></main>', ' src="/fudic-boot-'],
     },
     {
       path: '/fudic-sw.js',
@@ -792,7 +779,7 @@ export const CHECKS = {
     },
     {
       path: '/fudic-routes.json',
-      contains: ['{"pattern":"/about","mode":"ssg","deps":["_layout"]'],
+      contains: ['{"pattern":"/about","mode":"ssg","deps":['],
     },
   ],
   offline: [
@@ -801,8 +788,11 @@ export const CHECKS = {
     {
       path: '/fudic-routes.json',
       contains: [
-        '{"pattern":"/live","mode":"sw","deps":["_layout"],"dataPolicy":{"policy":"network-first","ttl":null}',
-        '{"pattern":"/news","mode":"sw","deps":["_layout"],"dataPolicy":{"policy":"cache-first","ttl":10000}',
+        // Between them, the chunks each page needs, one of them named with a hash.
+        '{"pattern":"/live","mode":"sw","deps":[',
+        '"_layout"],"dataPolicy":{"policy":"network-first","ttl":null}',
+        '{"pattern":"/news","mode":"sw","deps":[',
+        '"_layout"],"dataPolicy":{"policy":"cache-first","ttl":10000}',
       ],
     },
     { path: '/_fudic/data/news', headers: { 'content-type': 'application/fud+frames' } },
@@ -848,13 +838,15 @@ export const CHECKS = {
   csp: [
     {
       path: '/',
-      headers: {
-        'content-security-policy': "default-src 'none'; script-src 'self' 'sha256-",
-      },
+      contains: [
+        `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-`,
+        "; style-src-attr 'unsafe-inline'; ",
+        "; form-action 'self'; ",
+      ],
+      headers: { 'content-security-policy': "script-src 'self' 'sha256-" },
       findings: ['128'],
     },
-    { path: '/', headers: { 'content-security-policy': "style-src-attr 'unsafe-inline'" }, findings: ['128'] },
-    { path: '/', headers: { 'content-security-policy': "form-action 'self'" }, findings: ['128'] },
+    { path: '/', headers: { 'content-security-policy': "frame-ancestors 'none'" }, findings: ['128'] },
     {
       path: '/',
       contains: ['</div><script type="module" src="/hello.js"></script></main>'],
@@ -866,9 +858,11 @@ export const CHECKS = {
   'trusted-types': [
     {
       path: '/',
-      contains: ['<myapp-notice data-fud-id="0" data-fud-adopt="base button p">'],
+      contains: [
+        '<myapp-notice data-fud-id="0" data-fud-adopt="base button p">',
+        `; require-trusted-types-for 'script'; trusted-types fudic">`,
+      ],
       absent: ['Saved <b>3</b> changes'],
-      headers: { 'content-security-policy': "require-trusted-types-for 'script'; trusted-types fudic" },
     },
   ],
   caching: [

@@ -1,6 +1,7 @@
 /**
  * Gives every package, the VS Code extension and everything that names their version the same new
- * one: `node scripts/set-version.mjs 0.1.0`. It edits files and nothing else.
+ * one: `node scripts/set-version.mjs 0.1.0`. It edits files and nothing else. A release does not call
+ * it by hand: `version.mjs` works out the number and writes the changelog too.
  *
  * What changes: the `version` of each `packages/*`, the `VERSION` constants of their sources, and
  * every `@fudic/<name>` written next to the current version (the tutorials' manifests, the tests
@@ -15,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TEXT = /\.(?:[cm]?[jt]s|json|jsonc|fud|md|snap|tmpl|ya?ml)$/u;
-const SKIPPED = /^(?:docs\/|packages\/(?:deploy|vite)\/test\/|pnpm-lock\.yaml$)/u;
+const SKIPPED = /^(?:docs\/|CHANGELOG\.md$|\.changeset\/|packages\/(?:deploy|vite)\/test\/|pnpm-lock\.yaml$)/u;
 
 const next = process.argv[2] ?? '';
 if (!/^\d+\.\d+\.\d+$/u.test(next)) {

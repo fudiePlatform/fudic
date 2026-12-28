@@ -20,6 +20,8 @@
   "packageManager": "pnpm@11.9.0",
   "scripts": {
     "build": "pnpm -r build && node examples/pieces-bench/check.mjs .",
+    "changeset": "changeset",
+    "release:version": "node scripts/version.mjs",
     "registry": "node scripts/local-registry.mjs",
     "verify:generated": "node scripts/verify-generated.mjs",
     "verify:tutorials": "node scripts/verify-tutorials.mjs",
@@ -31,6 +33,7 @@
     "test:https-cert": "bash scripts/https-cert/run.sh"
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
     "@fudic/tsconfig": "workspace:*",
     "@types/node": "22.20.0",
     "@vitest/coverage-v8": "4.1.9",

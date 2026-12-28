@@ -15,12 +15,16 @@
  *   node scripts/verify-generated.mjs              build, publish, generate, check
  *   node scripts/verify-generated.mjs --no-build   the dist folders are current
  *   node scripts/verify-generated.mjs --keep       leave the temporary folder to look at
+ *   node scripts/verify-generated.mjs --packages <folder>   the .tgz of a release, not built here
+ *   node scripts/verify-generated.mjs --npm        what npm serves: after publishing a version
+ *
+ * With the last two the CLI is the installed one too, and nothing of this checkout is tried.
  */
 
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -130,17 +134,23 @@ function exec(command, args, cwd, env) {
 }
 
 async function main() {
-  const flags = new Set(process.argv.slice(2));
-  const { REGISTRY, startRegistry } = await import('./local-registry.mjs');
-  const stop = await startRegistry({ build: !flags.has('--no-build') });
+  const argv = process.argv.slice(2);
+  const flags = new Set(argv);
+  const fromNpm = flags.has('--npm');
+  const packages = flags.has('--packages') ? resolve(argv[argv.indexOf('--packages') + 1] ?? '') : undefined;
+  const { installCli, NPM, REGISTRY, startRegistry } = await import('./local-registry.mjs');
+  const registry = fromNpm ? NPM : REGISTRY;
+  const stop = fromNpm ? () => undefined : await startRegistry({ build: !flags.has('--no-build'), packages });
   const at = mkdtempSync(join(tmpdir(), 'fudic-verify-'));
   // Installs resolve `@fudic/*` from the registry the packages were just published to.
   // On CI pnpm would refuse an install that adds a dependency; on a person's machine it does not.
-  const env = { ...process.env, pnpm_config_registry: REGISTRY, pnpm_config_frozen_lockfile: 'false' };
+  const env = { ...process.env, pnpm_config_registry: registry, pnpm_config_frozen_lockfile: 'false' };
   let failed;
   try {
+    // Away from the projects: `fudic new` looks upwards for a workspace.
+    const fudic = fromNpm || packages !== undefined ? installCli(join(at, '.cli'), registry) : FUDIC;
     const run = [
-      ...STEPS.map((step) => ({ label: `fudic ${step.argv.join(' ')}`, dir: join(at, step.in), command: process.execPath, args: [FUDIC, ...step.argv] })),
+      ...STEPS.map((step) => ({ label: `fudic ${step.argv.join(' ')}`, dir: join(at, step.in), command: process.execPath, args: [fudic, ...step.argv] })),
       ...PROJECTS.flatMap((project) => CHECKS.map((args) => ({ label: `${project}: pnpm ${args.join(' ')}`, dir: join(at, project), command: 'pnpm', args }))),
     ];
     for (const step of run) {

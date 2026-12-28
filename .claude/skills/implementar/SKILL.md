@@ -51,13 +51,13 @@ Un BUG o un SDD lo llevan **dos sesiones a la vez**, en el mismo worktree y la m
 - **La de implementación** escribe el código. Commitea en local, por ruta, y **nunca empuja**.
   Sus commits no lanzan nada.
 - **La de tests** escribe los tests. Commitea por ruta y **empuja la rama del worktree**
-  (`git push origin <rama>`; nunca `main`). Ese push lanza solo el workflow `close` en GitHub
+  (`git push origin <rama>`; nunca `main`). Con el primer push abre el **pull request en borrador**
+  (`gh pr create --draft --base main`). Desde ahí cada push lanza solo el workflow `close` en GitHub
   con lo afectado: los paquetes que la rama cambió respecto a `main`, los que dependen de ellos y
   los e2e de las apps entre ellos. El push sube también los commits de implementación que haya
-  debajo; lo afectado se mide contra `main`, así que nada se queda sin probar. Ojo: el push solo
-  lanza `close` en ramas `sdd-*` o `bug-*`; la `worktree-…` que crea `EnterWorktree` no lo lanza,
-  y ahí se lanza a mano (`gh workflow run close --ref <rama>`, con `-f only="pkg, pkg"` para
-  unos paquetes sin sus dependientes).
+  debajo; lo afectado se mide contra `main`, así que nada se queda sin probar. Sin pull request, un
+  push no lanza nada. Para unos paquetes sin sus dependientes, a mano:
+  `gh workflow run close --ref <rama> -f only="pkg, pkg"`.
 
 **Ninguna sesión se detiene a esperar a GitHub.** La de tests sigue la ejecución en segundo
 plano (`gh run watch <id>` con `run_in_background`) y sigue trabajando; cuando acaba, lee el
@@ -70,8 +70,8 @@ sea dueño del fichero: el código, la de implementación; el test, la de tests.
 GitHub solo se vuelve a lanzar cuando se cree que todo está verde. Nunca un `close` por arreglo.
 
 Cada sesión commitea **solo sus ficheros, por ruta** (`git commit -- <rutas>`); nunca
-`git add -A` ni `git commit -a`, que se llevarían el trabajo a medias de la otra. Un push que solo
-toca `docs/` o ficheros `.md` no lanza nada.
+`git add -A` ni `git commit -a`, que se llevarían el trabajo a medias de la otra. En una rama
+que solo cambia `docs/`, `close` acaba en verde enseguida, sin ejecutar nada.
 
 ## 2. El bucle de fases
 
@@ -183,7 +183,7 @@ Si hace falta uno, se pide — que es justo lo que debe pasar.
 - Uno **por fase**, y dentro va también la spec/Task que esa fase modificó.
 - Estilo del repo (`git log`): `fix(bug-12): …`, `feat(sdd-26): …`, `docs(sdd-29): …`.
 - **Push:** solo la sesión de tests, y solo de la rama del worktree (§1.1). La de implementación
-  no empuja nunca. Nadie empuja a `main`: eso es el merge de Pedro.
+  no empuja nunca. Nadie empuja a `main`: se entra fusionando el pull request, y lo fusiona Pedro.
 
 ## 6. Cierre
 
@@ -202,7 +202,7 @@ GitHub**, no en local:
    branches … functions … statements …`
    (`gh run view <id> --log | grep "COVERAGE "`). Compárala con el suelo anotado en el Task.
 5. Solo con el job `close` en verde, y sin ningún paquete por debajo de su suelo, se marca
-   nada como hecho.
+   nada como hecho y se quita el borrador del pull request (`gh pr ready`).
 
 Después, los criterios extremo a extremo que no cubra el workflow; marcar el BUG/SDD como `Hecho` en su `INDEX.md`
 —**tabla y registro de progreso**—; y las anotaciones cruzadas en otros documentos que la

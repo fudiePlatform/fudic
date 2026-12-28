@@ -14,13 +14,15 @@
  *   node scripts/verify-tutorials.mjs                     build, publish, check every solution
  *   node scripts/verify-tutorials.mjs --no-build          the dist folders are current
  *   node scripts/verify-tutorials.mjs --only a,b          only these solutions
+ *   node scripts/verify-tutorials.mjs --part 2/6          the second sixth of them, for six machines
+ *   node scripts/verify-tutorials.mjs --packages <folder> the .tgz of a release, not built here
  *   node scripts/verify-tutorials.mjs --keep              leave the temporary folder to look at
  */
 
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BACKED_BY_TESTS, CHECKS } from './tutorial-checks.mjs';
 
@@ -126,12 +128,21 @@ async function verify(slug, at, env) {
 async function main() {
   const argv = process.argv.slice(2);
   const flags = new Set(argv);
-  const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1]?.split(',') : undefined;
+  const valueOf = (flag) => (flags.has(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
+  const only = valueOf('--only')?.split(',');
+  const [part, parts] = (valueOf('--part') ?? '1/1').split('/').map(Number);
+  if (!(part >= 1 && part <= parts)) throw new Error('--part takes one of its parts, such as 2/6');
+  const packages = valueOf('--packages');
   const slugs = readdirSync(TUTORIALS)
     .filter((name) => existsSync(join(TUTORIALS, name, 'package.json')))
-    .filter((name) => only === undefined || only.includes(name));
+    .filter((name) => only === undefined || only.includes(name))
+    .filter((_, index) => index % parts === part - 1);
+  if (slugs.length === 0) throw new Error('no tutorial to check');
   const { REGISTRY, startRegistry } = await import('./local-registry.mjs');
-  const stopRegistry = await startRegistry({ build: !flags.has('--no-build') });
+  const stopRegistry = await startRegistry({
+    build: !flags.has('--no-build'),
+    packages: packages === undefined ? undefined : resolve(packages),
+  });
   const at = mkdtempSync(join(tmpdir(), 'fudic-tutorials-'));
   // Installs resolve `@fudic/*` from the registry the packages were just published to.
   // On CI pnpm would refuse an install that adds a dependency; on a person's machine it does not.

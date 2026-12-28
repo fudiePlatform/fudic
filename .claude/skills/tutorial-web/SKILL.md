@@ -159,6 +159,7 @@ menú y la portada no salen de un módulo de datos. Se escriben a mano, como `do
 5. Lo que la CLI o el framework hagan mal, a `docs/web/hallazgos-cli.md` o
    `docs/web/hallazgos-fudic.md`, leyendo antes el fichero entero para no duplicar.
 6. Commit y push en la rama en que trabaja la sesión (la de su worktree), nunca en `main`; mensaje
-   en inglés, solo asunto y cuerpo, sin trailers. Tras cada commit, push sin preguntar.
+   en inglés, solo asunto y cuerpo, sin trailers. Tras cada commit, push sin preguntar. El
+   primer push abre el pull request en borrador; Pedro lo fusiona.
 
 Al entregar, di a Pedro en pocas líneas qué hace el tutorial, qué has comprobado de verdad y qué no.
