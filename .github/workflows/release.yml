@@ -106,9 +106,10 @@ jobs:
             node scripts/verify-vsix.mjs
             pnpm run package --target "$target" --out "fudic-vscode-$target.vsix"
             # Both binaries, and of this platform only.
-            unzip -Z1 "fudic-vscode-$target.vsix" | grep '\.node$' | tee "$RUNNER_TEMP/natives"
+            unzip -Z1 "fudic-vscode-$target.vsix" > "$RUNNER_TEMP/list"
+            grep '\.node$' "$RUNNER_TEMP/list" | tee "$RUNNER_TEMP/natives"
             [ "$(wc -l < "$RUNNER_TEMP/natives")" = 2 ] && [ "$(grep -c "binding-$binding""$RUNNER_TEMP/natives")" = 2 ]
-            unzip -Z1 "fudic-vscode-$target.vsix" | grep -qix 'extension/changelog.md'
+            grep -qix 'extension/changelog.md' "$RUNNER_TEMP/list"
           done
       - uses: actions/upload-artifact@v4
         with:
