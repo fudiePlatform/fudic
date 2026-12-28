@@ -101,12 +101,15 @@ Lo elige el layout, con un marcador en su `<head>`, como el CSS:
 | En el layout | Dónde van los iconos |
 |---|---|
 | nada | en el CSS de la página (§4.2) |
-| `<link rel="icons" href="fudic:icons?inline">` | en el HTML de la página, también si el CSS va en su hoja |
-| `<link rel="icons" href="fudic:icons">` | en un sprite `.svg` aparte, que el navegador descarga y guarda en caché |
+| `<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">` | en un sprite `.svg` aparte, que el navegador descarga y guarda en caché |
 
 - El sprite es **por página** y lleva solo los iconos que esa página usa. Dos páginas con los mismos
   iconos comparten fichero.
-- Un componente se escribe igual en los tres casos: `<fud-icon .name="close">`.
+- Es HTML estándar, sin nada inventado: el marcador es una precarga y fudic pone en ella la dirección
+  del fichero. El sprite lleva un `<symbol>` por icono, y quien lo pinta escribe
+  `<svg><use href="/….svg#close"/></svg>`, que toma el color del texto con `currentColor`.
+- Un icono que lee un CSS, como la flecha de `select`, sigue en el CSS: ahí no hay `<use>`.
+- Quien usa un componente escribe lo mismo en los dos casos: `<fud-icon .name="close">`.
 - Como el marcador del CSS, va una sola vez y en el `<head>` del layout. En otro sitio, o repetido,
   es `FUD1643`.
 
@@ -185,7 +188,7 @@ Los que use `@fudic/ui`, y cada uno entra con el componente que lo necesita. Los
 11. Un SVG pegado dentro de un componente se ve con sus propios colores, y no entra en el registro.
 12. El código nuevo, al 100 % en las cuatro métricas.
 13. Con `fudic:icons`, una página que usa 3 iconos de 200 pide un solo sprite, con esos 3 y ninguno
-    más. Su HTML y su CSS no llevan ningún dibujo. Otra página con los mismos 3 pide el mismo fichero.
+    más. Su HTML no lleva ningún dibujo, y su CSS solo los que lee él mismo. Otra página con los mismos 3 pide el mismo fichero.
 14. Un icono del sprite se ve dentro de un componente en los cuatro motores del criterio 9, con el
     color del texto.
 
