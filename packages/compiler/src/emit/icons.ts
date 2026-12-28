@@ -279,6 +279,10 @@ class IconReader implements FileIcons {
       }
       case 'ConditionalExpression':
         return this.#all([child(node, 'consequent')!, child(node, 'alternate')!], scope);
+      case 'LogicalExpression':
+        // `ICONS[state] ?? "error"`: the one for a key the object has not. No other operator.
+        if (field(node, 'operator') !== '??') return undefined;
+        return this.#all([child(node, 'left')!, child(node, 'right')!], scope);
       case 'Identifier': {
         const name = nameOf(node);
         if (scope.has(name)) return undefined;

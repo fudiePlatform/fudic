@@ -78,6 +78,7 @@ describe('the icons in the editor', () => {
     expect(await offered(box('<x-icon .name="arr|"></x-icon>'))).toEqual(['arrow-up', 'close']);
     expect(await offered(box('<x-icon .name="arrow-|"></x-icon>'))).toEqual(['arrow-up', 'close']);
     expect(await offered(box('<x-icon .name=|></x-icon>'))).toContain('close');
+    expect(await offered(box('<x-icon .name=arr|></x-icon>'))).toEqual(['arrow-up', 'close']);
     expect(await offered(box('<x-icon .name="@|"></x-icon>'))).not.toContain('close');
     expect(await offered(box('<x-icon .other="|" id="|"></x-icon>'.replace(' id="|"', '')))).not.toContain('close');
     expect(await offered(box('<i title="|"></i>'))).not.toContain('close');

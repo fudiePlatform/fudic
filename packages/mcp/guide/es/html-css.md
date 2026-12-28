@@ -340,7 +340,8 @@ crea una donde no la hay. Se nombra en `fudic.json`:
 ```
 
 - Una prop que recibe uno es del tipo global `Icon`. Dale un nombre escrito en el código, un `? :`
-  entre nombres, o una entrada de `const ICONS: Record<string, Icon> = { … }`: una página lleva solo
-  los iconos que fudic puede leer ahí, y cualquier otro valor es `FUD1640`.
+  entre nombres, o una entrada de `const ICONS: Record<string, Icon> = { … }` con el de cualquier otra
+  clave, `ICONS[state] ?? "error"`: una página lleva solo los iconos que fudic puede leer ahí, y
+  cualquier otro valor es `FUD1640`.
 - Qué iconos hay está en `fudic_symbols { kind: "tokens" }`. No inventes ninguno ni descargues una
   colección: pide al usuario el `.svg`, que necesita un `viewBox`.

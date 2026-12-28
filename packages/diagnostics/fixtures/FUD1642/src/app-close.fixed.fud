@@ -1,0 +1,11 @@
+<head>
+  <style>
+    .cross { mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }
+  </style>
+</head>
+
+<app-close>
+  <template shadowrootmode="open">
+    <span class="cross"></span>
+  </template>
+</app-close>

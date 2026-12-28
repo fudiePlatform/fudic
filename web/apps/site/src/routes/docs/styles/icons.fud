@@ -123,8 +123,10 @@ src/guide/icons/close.svg    close, en lugar del de @@fudic/guide</code></pre>
   const ICONS: Record&lt;string, Icon&gt; = &#123; paid: "check", late: "warning" &#125;;
 &#125;
 …
-&lt;app-icon .name=@@ICONS[order.state]&gt;&lt;/app-icon&gt;</code></pre>
+&lt;app-icon .name=@@(ICONS[order.state] ?? "help")&gt;&lt;/app-icon&gt;</code></pre>
 </ui-code>
+
+<p>Detrás de <code>??</code> va el icono para un estado que no está en el objeto.</p>
 
 <p>Cualquier otra expresión es un error (<a href="/docs/reference/diagnostics/FUD1640"><code>FUD1640</code></a>), porque la página se publicaría sin ese icono.</p>
 

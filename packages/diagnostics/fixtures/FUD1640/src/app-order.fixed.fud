@@ -1,0 +1,14 @@
+<link rel="component" href="./app-icon.fud">
+
+@code {
+  const ICONS: Record<string, Icon> = { ok: "check", ko: "error" };
+  const { states } = props<{ states: readonly string[] }>();
+}
+
+<app-order>
+  <template shadowrootmode="open">
+    @foreach (const state of states) key (state) {
+      <app-icon .name=@(ICONS[state] ?? "error")></app-icon>
+    }
+  </template>
+</app-order>

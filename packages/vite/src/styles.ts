@@ -346,7 +346,8 @@ export class ProjectStyleChains {
   #unknownIcons(pkg: FudicPackage, own: StylesResult, guide: PackageGuide | undefined, icons: readonly string[]): readonly FileDiagnostic[] {
     const files = new Set([...[...own.global, ...own.optional].map((s) => s.file), ...(guide?.reads ?? [])]);
     return [...files].flatMap((path) => {
-      const said = sheetIconDiagnostics(this.#io.readFile(path) ?? '', icons);
+      // A sheet that cannot be read is not listed: each of these was read, and is remembered.
+      const said = sheetIconDiagnostics(this.#io.readFile(path)!, icons);
       // A file of the guide the project extracted is the project's, whoever's sheet reads it.
       const extracted = path.startsWith(`${this.#root}/`) ? path.slice(this.#root.length + 1) : path;
       const file = path.startsWith(`${pkg.root}/`) ? pieceFile(pkg, this.#root, path) : extracted;

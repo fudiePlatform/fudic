@@ -15,6 +15,6 @@ export const FUD1640 = (p: FUD1640Params): SourceDiagnostic =>
     'FUD1640',
     'error',
     `fudic cannot tell which icons "${p.prop}" of <${p.tag}> may be, and the page would lack them: ` +
-      'choose from an object of @code, const ICONS: Record<string, Icon> = { ok: "check", ko: "error" }, and write ICONS[state]',
+      'choose from an object of @code, const ICONS: Record<string, Icon> = { ok: "check", ko: "error" }, and write ICONS[state] ?? "error"',
     p,
   );

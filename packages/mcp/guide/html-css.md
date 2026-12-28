@@ -340,7 +340,8 @@ Every project starts with one: a standalone app has it in `src/guide/`, a worksp
 ```
 
 - A prop that takes one is of the global type `Icon`. Give it a name written in the code, a `? :`
-  between names, or an entry of `const ICONS: Record<string, Icon> = { … }`: a page carries only the
-  icons fudic can read there, and any other value is `FUD1640`.
+  between names, or an entry of `const ICONS: Record<string, Icon> = { … }` with the one for any
+  other key, `ICONS[state] ?? "error"`: a page carries only the icons fudic can read there, and any
+  other value is `FUD1640`.
 - Which icons there are is in `fudic_symbols { kind: "tokens" }`. Never invent one nor download a
   collection: ask the user for the `.svg`, which needs a `viewBox`.

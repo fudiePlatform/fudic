@@ -498,10 +498,9 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       const path = toPosix(file);
       const fud = mounted === undefined ? undefined : projectedOf(mounted, path);
       if (fud === undefined) return undefined;
-      const client = fud.virtuals.find((virtual) => virtual.fileName === clientFileName(fud.path));
-      return typedContract(contractOf(fud.source, fud.document), service, path, (at) =>
-        client === undefined ? undefined : mapToGenerated(client, at, 'completion'),
-      );
+      // Every projection has its client file: it is what makes the `.fud` a root of the program.
+      const client = fud.virtuals.find((virtual) => virtual.fileName === clientFileName(fud.path))!;
+      return typedContract(contractOf(fud.source, fud.document), service, path, (at) => mapToGenerated(client, at, 'completion'));
     },
 
     invalidate(path) {

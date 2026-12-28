@@ -63,6 +63,7 @@ describe('the value of a prop of type Icon', () => {
     ['either of two', '<x-icon .name=@(open ? "up" : "down")></x-icon>', 'const { open } = props<{ open?: boolean }>();', ['down', 'up']],
     ['one of two, or none', '<x-icon .name=@(open ? "up" : undefined)></x-icon>', 'const { open } = props<{ open?: boolean }>();', ['up']],
     ['a constant object, by a key that is data', '<x-icon .name=@ICONS[state]></x-icon>', `${ICONS}\nconst { state } = props<{ state: "ok" | "ko" }>();`, ['check', 'error']],
+    ['a constant object, and the one for any other key', '<x-icon .name=@(ICONS[state] ?? "help")></x-icon>', `${ICONS}\nconst { state } = props<{ state: string }>();`, ['check', 'error', 'help']],
     ['a constant object, by its key', '<x-icon .name=@ICONS.ok></x-icon>', ICONS, ['check']],
     ['no value', '<x-icon></x-icon>', '', []],
     ['another prop', '<x-icon .size="trash" name="up"></x-icon>', '', []],
@@ -105,6 +106,7 @@ describe('the value of a prop of type Icon', () => {
   it.each([
     ['a prop that is no icon', '<x-icon .name=@text></x-icon>', 'const { text } = props<{ text: string }>();', 'text'],
     ['a call', '<x-icon .name=@pick()></x-icon>', 'const pick = signal("up");', 'pick()'],
+    ['another operator', '<x-icon .name=@(n || "up")></x-icon>', 'const { n } = props<{ n: Icon }>();', 'n || "up"'],
     ['a number', '<x-icon .name=@(1)></x-icon>', '', '1'],
     ['one of the two', '<x-icon .name=@(n ? "up" : n)></x-icon>', 'const { n } = props<{ n: string }>();', 'n ? "up" : n'],
     ['an object that is not constant', '<x-icon .name=@O.a></x-icon>', 'let O = { a: "up" };', 'O.a'],
@@ -281,6 +283,18 @@ describe('the rule that declares them', () => {
     expect(inline.copies).toEqual([]);
     expect(inline.out.code).toContain('--guide-icon-up:url(');
     expect(page('<p>x</p>', {}, '<link rel="stylesheet" href="fudic:css">').out.needs.some((n) => n.loads === 'data-image')).toBe(false);
+  });
+
+  it('a linked sheet that reads one there is not says it in the file that reads it', () => {
+    const texts: Record<string, string> = {
+      './a.css': '@import "./b.css";\np { mask: var(--guide-icon-up) }',
+      './b.css': 'p { mask: var(--guide-icon-nope) }',
+    };
+    const { out } = page('<p>x</p>', { assetText: (spec) => texts[spec] ?? null }, '<link rel="stylesheet" href="./a.css">');
+    const said = out.sheets!.flatMap((use) => ('spec' in use ? use.diagnostics : []));
+    expect(said.map(({ file, diagnostic }) => [file, diagnostic.code, texts[file]!.slice(diagnostic.span.start, diagnostic.span.end)])).toEqual([
+      ['./b.css', 'FUD1642', 'nope'],
+    ]);
   });
 
   it('is there too in a page whose sheets go whole', () => {

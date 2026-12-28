@@ -11,7 +11,7 @@ import { posix } from 'node:path';
 import { FUD1590, type FileDiagnostic } from '@fudic/diagnostics';
 import { chainIcons, type FudicPackage, type GuideFs, type IconFs, type PackageFs } from '@fudic/resolve';
 import { CONFIG_FILE } from '@fudic/config';
-import { iconFsOf, readPackageGuideAt, replacedGuideOf } from '@fudic/typecheck';
+import { readPackageGuideAt, replacedGuideOf } from '@fudic/typecheck';
 import type { FileSystemScanner } from '../types.js';
 
 /**
@@ -19,11 +19,13 @@ import type { FileSystemScanner } from '../types.js';
  * a scanner without one (an index driven from a map) sees no folder of pieces at all.
  */
 export function guideFsOf(fs: PackageFs & Pick<FileSystemScanner, 'readDirectory'>): GuideFs & IconFs {
+  const filesIn = (dir: string, extension: string): readonly string[] =>
+    (fs.readDirectory?.(dir) ?? []).filter((name) => name.endsWith(extension)).sort();
   return {
-    ...iconFsOf({ readFile: (path) => fs.readFile(path), realPath: (path) => fs.realPath(path), readDirectory: (dir) => fs.readDirectory?.(dir) ?? [] }),
+    svgFiles: (dir) => filesIn(dir, '.svg'),
     readFile: (path) => fs.readFile(path),
     realPath: (path) => fs.realPath(path),
-    cssFiles: (dir) => (fs.readDirectory?.(dir) ?? []).filter((name) => name.endsWith('.css')).sort(),
+    cssFiles: (dir) => filesIn(dir, '.css'),
   };
 }
 

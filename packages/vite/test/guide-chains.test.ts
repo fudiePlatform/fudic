@@ -490,6 +490,21 @@ describe('ProjectStyleChains and the icons', () => {
     expect(chains.diagnostics).toEqual([]);
   });
 
+  it('a sheet a library outside the app extracted is named by its path, and one that is not there reads nothing', () => {
+    // Linked into the app as pnpm does: its real folder is beside the app.
+    const real = '/ws/libs/a';
+    const io = fs({
+      ...files,
+      [`${real}/package.json`]: json({ name: '@acme/a', dependencies: { '@acme/guide': '*' } }),
+      [`${real}/fudic.json`]: json({ kind: 'lib', guide: { pieces: 'src/guide' } }),
+      [`${real}/src/guide/h1.css`]: 'h1 { mask: var(--guide-icon-lost); }',
+      [`${GUIDE}/guide.css`]: `${WORKSPACE[`${GUIDE}/guide.css`]}\n@import "./gone.css";`,
+    });
+    const chains = new ProjectStyleChains(APP, { ...io, realPath: (path) => path.replace(LIB_A, real) });
+    chains.chainOfPackage(APP);
+    expect(chains.diagnostics.filter((d) => d.code === 'FUD1642').map((d) => d.file)).toEqual([`${real}/src/guide/h1.css`]);
+  });
+
   it('a sheet that reads one there is not is FUD1642 in its file, in the app and in the guide', () => {
     const chains = new ProjectStyleChains(
       APP,

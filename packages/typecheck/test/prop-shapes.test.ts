@@ -284,6 +284,7 @@ describe('propShapes — what cannot be read', () => {
     };
     const flakyChecker = createProjectChecker({ root: ROOT }, flaky);
     expect(flakyChecker.languageService()).toBeUndefined();
+    expect(flakyChecker.contract(`${ROOT}/x.fud`)).toBeUndefined();
     fail = false;
     expect(flakyChecker.languageService()?.getProgram()).toBeDefined();
   });
