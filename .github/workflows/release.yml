@@ -181,9 +181,11 @@ jobs:
           path: vsix
       - run: |
           [ "$(node -p 'process.platform + "-" + process.arch')" = "${{ matrix.target }}" ]
-          unzip -q "vsix/fudic-vscode-${{ matrix.target }}.vsix" -d vsix/unpacked
           # Out of the checkout, so nothing is resolved from its node_modules.
-          mv vsix/unpacked ../unpacked
+          mkdir ../unpacked
+          file="vsix/fudic-vscode-${{ matrix.target }}.vsix"
+          # The Windows machines have no unzip, and their own tar reads a zip.
+          if [ "$RUNNER_OS" = Windows ]; then "$SYSTEMROOT/System32/tar.exe" -xf "$file" -C ../unpacked; else unzip -q "$file" -d ../unpacked; fi
           node packages/vscode/scripts/verify-server-bundle.mjs ../unpacked/extension
 
   # An environment nobody has to approve lets everything through, and GitHub creates a missing one like
