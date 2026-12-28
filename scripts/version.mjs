@@ -11,7 +11,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,12 +39,12 @@ if (flag === '--notes') {
   process.exit(0);
 }
 
-const { changesets, releases } = status();
-const version = releases.find(({ name }) => name === '@fudic/core')?.newVersion;
-if (changesets.length === 0 || version === undefined) {
+if (!readdirSync(join(ROOT, '.changeset')).some((name) => name.endsWith('.md') && name !== 'README.md')) {
   console.error('there are no notes in .changeset/: write one with `pnpm changeset`');
   process.exit(1);
 }
+const { changesets, releases } = status();
+const version = releases.find(({ name }) => name === '@fudic/core').newVersion;
 
 /** The strongest change a note declares, for any package. */
 const kindOf = ({ releases: named }) => Object.keys(TITLES).find((kind) => named.some(({ type }) => type === kind));
@@ -65,7 +65,7 @@ console.log(`CHANGELOG.md: ${changesets.length} notes`);
 /** What `changeset status` works out. It only writes it to a file, named from the root. */
 function status() {
   const output = 'node_modules/.changeset-status.json';
-  execFileSync('pnpm', ['exec', 'changeset', 'status', '--allow-no-changes', `--output=${output}`], {
+  execFileSync('pnpm', ['exec', 'changeset', 'status', `--output=${output}`], {
     cwd: ROOT,
     stdio: ['ignore', 'ignore', 'inherit'],
     shell: process.platform === 'win32',
