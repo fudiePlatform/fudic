@@ -5,7 +5,7 @@ workspace, y qué temas de la guía existen.
 
 ## Qué es fudic
 
-- **Un framework de UI sobre Declarative Shadow DOM.** Un componente es un custom element cuyo
+- **Un Backend for Frontend (BFF) construido sobre Web Components.** Un componente es un custom element cuyo
   markup es su propio tag envolviendo un `<template shadowrootmode="open">`. El navegador adjunta
   el shadow root mientras parsea el HTML, antes de que se ejecute ningún script.
 - **HTML primero.** Toda página se renderiza a HTML: prerenderizada en tiempo de build,

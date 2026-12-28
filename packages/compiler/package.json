@@ -1,7 +1,7 @@
 {
   "name": "@fudic/compiler",
   "version": "0.1.0",
-  "description": "Compiler for .fud files — a UI framework based on Declarative Shadow DOM.",
+  "description": "The compiler of .fud files, for Fudic, a Backend for Frontend (BFF) built on Web Components.",
   "type": "module",
   "license": "MIT",
   "author": "Pedro Hurtado",

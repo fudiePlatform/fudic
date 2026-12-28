@@ -5,10 +5,10 @@
 
 <head>
   <title>Qué es Fudic · Fudic</title>
-  <meta name="description" content="Fudic es un framework de UI hecho de estándares: HTML, CSS y TypeScript. Lo único propio es la sintaxis de las plantillas, y por eso un modelo no puede inventarlo: lo aprende del MCP.">
+  <meta name="description" content="Fudic es un Backend for Frontend (BFF) hecho de estándares: HTML, CSS y TypeScript. Lo único propio es la sintaxis de las plantillas, y por eso un modelo no puede inventarlo: lo aprende del MCP.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Qué es Fudic · Fudic">
-  <meta property="og:description" content="Un framework de UI hecho de HTML, CSS y TypeScript estándar, con una sintaxis de plantillas propia.">
+  <meta property="og:description" content="Un Backend for Frontend (BFF) hecho de HTML, CSS y TypeScript estándar, con una sintaxis de plantillas propia.">
   <meta property="og:url" content="https://fudic.dev/mcp/fudic">
   <meta property="og:site_name" content="Fudic">
 </head>

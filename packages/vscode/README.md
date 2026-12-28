@@ -5,10 +5,22 @@ contracts, `.fudspec` criteria, the three `.headers` and `fudic.json`. Completio
 definition, references, errors as you type, quick fixes, formatting, snippets and the
 workbench, from one extension with its own language server.
 
-Fudic is a UI framework built on standard HTML, CSS and TypeScript: Declarative Shadow DOM,
-server rendering and hydration on first interaction. Docs: [fudic.dev](https://fudic.dev).
+Fudic is a Backend for Frontend (BFF) built on Web Components: standard HTML, CSS and TypeScript,
+rendered on the server and hydrated on the first interaction. Docs: [fudic.dev](https://fudic.dev).
 
-Also on [Open VSX](https://open-vsx.org/), for Antigravity, Cursor, Windsurf and VSCodium.
+## Start in a minute
+
+1. Install this extension.
+2. Create an app and open it. You need Node.js 22.12 or later and [pnpm](https://pnpm.io/installation):
+
+   ```sh
+   npm install -g @fudic/cli
+   fudic new my-app
+   code my-app
+   ```
+
+3. Open `src/components/myapp-counter/myapp-counter.fud` and press **`Ctrl+K V`**: the workbench
+   opens beside it, with the component running in a real browser.
 
 ## One language, not three
 
@@ -172,8 +184,23 @@ output channel, where the reason is.
 - TypeScript installed in the project. The extension always uses the project's version, so the
   editor and the build agree. Without it, markup and CSS still work, and the status bar says so.
 
-Builds are per platform, because the parser and the formatter are native. The marketplace picks
-yours.
+## Platforms
+
+The parser and the formatter are native, so there is a package for each platform and VS Code picks
+yours:
+
+| | x64 | ARM64 |
+|---|---|---|
+| Windows | ✓ | ✓ |
+| macOS | ✓ Intel | ✓ Apple Silicon |
+| Linux | ✓ | ✓ |
+| Alpine Linux | ✓ | ✓ |
+
+In a dev container, a Codespace, WSL or over SSH, the extension runs on that machine, so what counts is
+its platform: Alpine is there for images such as `node:alpine`.
+
+VS Code for the Web (vscode.dev, github.dev) is not supported: it has nowhere to run the language server.
+Neither is 32-bit ARM.
 
 ## Other editors
 
@@ -181,8 +208,21 @@ Everything above but the workbench, the CodeLens commands and the status bar liv
 `@fudic/language-server`, a standard LSP server: `fudic-language-server --stdio`. Neovim, Zed and
 any editor with an LSP client can use it.
 
-## Notes
+## What it runs, and what it sends
 
-No telemetry. MIT licensed.
+- **The language server** is a local process. It loads the TypeScript installed in your project.
+- **The workbench** starts when you open it or run a criterion. It runs your project's code with your
+  Node and a browser on your machine, on `127.0.0.1`.
+- **In Restricted Mode** the extension is off: VS Code turns it on when you trust the folder.
+- **It sends nothing**: no telemetry, and your code does not leave your machine. What your own app
+  asks for while it runs in the workbench is up to your app.
 
-Building, running and debugging the extension: **EXTENSION-DEV.md** at the repository root.
+## Help
+
+- Something does not work: [open an issue](https://github.com/fudiePlatform/fudic/issues).
+- What changed in each version:
+  [changelog](https://github.com/fudiePlatform/fudic/blob/main/CHANGELOG.md).
+- To build and debug the extension:
+  [EXTENSION-DEV.md](https://github.com/fudiePlatform/fudic/blob/main/EXTENSION-DEV.md).
+
+MIT licensed.

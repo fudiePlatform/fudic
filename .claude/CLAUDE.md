@@ -5,7 +5,8 @@ o specs.
 
 ## Qué es este proyecto
 
-**fudic** es un framework de UI construido sobre **Declarative Shadow DOM** (DSD). La
+**fudic** es un Backend for Frontend (BFF) construido sobre Web Components y **Declarative Shadow DOM**
+(DSD). Esa es su categoría en toda superficie pública; «framework de UI», en ninguna. La
 pieza central es un **compilador de ficheros `.fud`**: componentes de fichero único
 escritos en una **sintaxis estilo Razor adaptada a JS/TS** que compilan a salida basada
 en estándares (nivel 1 = HTML con DSD inline puro, cero JS; los niveles superiores
