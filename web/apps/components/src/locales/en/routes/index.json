@@ -80,7 +80,7 @@
     },
     "9b849005": {
       "source": "<0>Botón</0>: una acción de la página, o enviar un formulario.",
-      "translation": "<0>Button</0>: an action on the page, or sending a form.",
+      "translation": "<0>Buttons</0>: an action on the page, or sending a form.",
       "where": "src/routes/index.fud",
       "at": 13
     },

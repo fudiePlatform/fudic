@@ -22,6 +22,8 @@ test('header has a button that opens the menu, with the links, the languages and
 test('footer closes with the motto and links the MIT license on GitHub', async () => {
   const t = await renderSnippet('./site.fud', 'footer()');
   expect(t.query('.site-footer .motto')?.textContent).toContain('Lo que aprendes con Fudic es la web, no Fudic.');
+  // Alone in a paragraph, big and short, it would look like a heading, and it is none.
+  expect(t.query('.site-footer .motto')?.parentElement).toHaveTextContent('Solo estándares');
   expect(t.getByRole('link', { name: 'Licencia MIT' })).toHaveAttribute(
     'href',
     'https://github.com/fudiePlatform/fudic/blob/main/LICENSE',

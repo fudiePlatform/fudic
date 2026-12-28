@@ -35,8 +35,8 @@
 @* The close of every page: the line that sums Fudic up, what proves it, and the ways on. *@
 @snippet footer() {
   <footer class="site-footer">
-    <p class="motto"><span class="at" aria-hidden="true">@@</span>Lo que aprendes con Fudic es la web, no Fudic.</p>
-    <p class="facts">100 en Lighthouse, en móvil y escritorio · La seguridad del navegador, de serie · Solo estándares</p>
+    @* One paragraph: the motto is big, and it is no heading, since nothing goes under it. *@
+    <p><span class="motto"><span class="at" aria-hidden="true">@@</span>Lo que aprendes con Fudic es la web, no Fudic.</span> <span class="facts">100 en Lighthouse, en móvil y escritorio · La seguridad del navegador, de serie · Solo estándares</span></p>
     <nav aria-label="Pie de página">
       <ul>
         <li><a href="/docs/getting-started">Documentación</a></li>
