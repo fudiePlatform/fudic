@@ -115,7 +115,7 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
 ## Parte 2 — El mapa de la suite
 
 La primera lista eran «unos 45». Pedro vio al cierre que faltaban bastantes, entre ellos el *scroll spy* y el
-panel inferior. Con el repaso son **87**. La lista sigue abierta: algunos se juntarán en uno, y otros no
+panel inferior. Con el repaso son **88**. La lista sigue abierta: algunos se juntarán en uno, y otros no
 merecerán la pena.
 
 Varios pueden ser **el mismo componente con otra forma**, y eso se decide antes de escribirlos: el diálogo,
@@ -253,8 +253,26 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 | Componente | Base | Estado o nota |
 |---|---|---|
 | `fud-icon` | `<svg>` | cerrado |
-| Imagen | `<img>` y `<picture>` | reserva su sitio, así la página no salta |
+| Imagen | `<img>` y `<picture>` | con todas sus variantes: ver debajo |
+| Figura | `<figure>` y `<figcaption>` | la imagen, un código o una tabla, con su pie |
 | Galería | lista y visor | sobre el visor de imágenes |
+
+**La imagen, por dentro.** Pedro la pide con todas sus variantes. Lo que tiene que cubrir, sin JavaScript:
+
+- **Varios tamaños:** `srcset` y `sizes`, y el navegador baja solo el que le hace falta.
+- **Carga:** `loading="lazy"` para lo que está más abajo. La imagen principal de la página, al revés: sin
+  `lazy` y con `fetchpriority="high"`, o empeora el LCP de Lighthouse.
+- **Sin saltos:** `width` y `height`, o la proporción, siempre puestos.
+- **Formatos y encuadres:** `<picture>` para AVIF y WebP, y para otro recorte en el móvil o en oscuro.
+- **Forma:** proporción, encuadre (`object-fit`), esquinas y círculo.
+- **Mientras llega y si falla:** un color o una miniatura de fondo, y algo legible si no carga.
+- **Accesibilidad:** `alt` obligatorio, y vacío si es un adorno. En una figura, el pie no sustituye al `alt`.
+
+**Lo que hoy falta en fudic para esto.** El build publica con su hash la imagen de un `src`, pero **no las de
+un `srcset`**: `packages/compiler/src/emit/assets.ts` lo deja dicho como pendiente. Tampoco genera los
+tamaños ni los formatos a partir de un original, que es lo que ahorra el trabajo de verdad. Lo primero hay
+que resolverlo antes del componente. Lo segundo es una decisión de Pedro, porque pide una herramienta de
+imágenes en el build: seguramente una SDD propia, como pasó con los iconos.
 
 ### Orden propuesto
 
