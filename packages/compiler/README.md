@@ -1,10 +1,7 @@
 # @fudic/compiler
 
-Compiler for `.fud` files — the core of **fudic**, a UI framework based on
-**Declarative Shadow DOM**.
-
-> Status: initial scaffolding (SDD-00). No compilation logic yet.
-> See the roadmap in [`docs/sdd/`](../../docs/sdd/INDEX.md).
+The compiler of `.fud` files, the core of [Fudic](https://fudic.dev), a Backend for Frontend (BFF)
+built on Web Components. A project does not call it: `@fudic/vite` does.
 
 ## What the view may write
 

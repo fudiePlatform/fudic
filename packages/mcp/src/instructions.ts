@@ -6,7 +6,7 @@
 
 const LINES: readonly { readonly needs?: readonly string[]; readonly text: string }[] = [
   {
-    text: 'fudic is a UI framework you have no prior knowledge of. Never write fudic code from memory or by analogy with React, Vue or any other framework.',
+    text: 'fudic is a framework you have no prior knowledge of. Never write fudic code from memory or by analogy with React, Vue or any other framework.',
   },
   { needs: ['fudic_status'], text: 'For any fudic task, the first call is fudic_status. Its "next" is the next step of building the project: follow it when the user asked you to build, not when they asked for something else.' },
   {

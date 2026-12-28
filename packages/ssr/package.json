@@ -1,7 +1,7 @@
 {
   "name": "@fudic/ssr",
   "version": "0.1.0",
-  "description": "Server-side rendering adapter for fudic — a UI framework based on Declarative Shadow DOM.",
+  "description": "The server rendering of Fudic, a Backend for Frontend (BFF) built on Web Components.",
   "type": "module",
   "license": "MIT",
   "author": "Pedro Hurtado",

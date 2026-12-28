@@ -1,7 +1,7 @@
 {
   "name": "@fudic/dom",
   "version": "0.1.0",
-  "description": "Isomorphic DOM contract and browser adapter for fudic — a UI framework based on Declarative Shadow DOM.",
+  "description": "The DOM contract of Fudic, a Backend for Frontend (BFF) built on Web Components, and its browser adapter.",
   "type": "module",
   "license": "MIT",
   "author": "Pedro Hurtado",

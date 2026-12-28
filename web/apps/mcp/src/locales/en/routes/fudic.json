@@ -12,15 +12,15 @@
       "where": "src/routes/fudic.fud",
       "at": 0
     },
-    "eca06fd2": {
-      "source": "Fudic es un framework de UI hecho de estándares: HTML, CSS y TypeScript. Lo único propio es la sintaxis de las plantillas, y por eso un modelo no puede inventarlo: lo aprende del MCP.",
-      "translation": "Fudic is a UI framework built on standards: HTML, CSS and TypeScript. Only the template syntax is its own, which is why a model can't make it up: it learns it from the MCP.",
+    "db44fb54": {
+      "source": "Fudic es un Backend for Frontend (BFF) hecho de estándares: HTML, CSS y TypeScript. Lo único propio es la sintaxis de las plantillas, y por eso un modelo no puede inventarlo: lo aprende del MCP.",
+      "translation": "Fudic is a Backend for Frontend (BFF) built on standards: HTML, CSS and TypeScript. Only the template syntax is its own, which is why a model can't make it up: it learns it from the MCP.",
       "where": "src/routes/fudic.fud",
       "at": 1
     },
-    "873f168b": {
-      "source": "Un framework de UI hecho de HTML, CSS y TypeScript estándar, con una sintaxis de plantillas propia.",
-      "translation": "A UI framework built on standard HTML, CSS and TypeScript, with a template syntax of its own.",
+    "d0c7cf1c": {
+      "source": "Un Backend for Frontend (BFF) hecho de HTML, CSS y TypeScript estándar, con una sintaxis de plantillas propia.",
+      "translation": "A Backend for Frontend (BFF) built on standard HTML, CSS and TypeScript, with a template syntax of its own.",
       "where": "src/routes/fudic.fud",
       "at": 2
     },

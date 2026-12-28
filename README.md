@@ -1,19 +1,99 @@
-# fudic
+# Fudic
 
-A UI framework built on web standards: **Declarative Shadow DOM**, Custom Elements and the
-Service Worker. A component is one `.fud` file — HTML, scoped CSS and `@` constructs in a
-Razor-style syntax — that compiles to HTML with its shadow roots already written, so a page
-paints with zero JavaScript and a component hydrates only when it is needed. The server contract of a
-route or a component (its `load`, its functions, its forms) is declared in a `.fudapi`, and its
-acceptance criteria in a `.fudspec`.
+**A Backend for Frontend (BFF) built on Web Components.**
+**A framework designed to disappear.**
 
-Documentation, tutorials and the reference: [fudic.dev](https://fudic.dev). The specs that guide
-the implementation live in [`docs/sdd/`](./docs/sdd/INDEX.md).
+[![npm](https://img.shields.io/npm/v/%40fudic%2Fcli?label=%40fudic%2Fcli)](https://www.npmjs.com/package/@fudic/cli)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![VS Code extension](https://img.shields.io/badge/VS%20Code-extension-007acc)](https://marketplace.visualstudio.com/items?itemName=fudic.fudic-vscode)
 
-## Packages
+What you learn is the web, not Fudic: you write HTML, CSS and TypeScript, the server renders it, and
+JavaScript arrives only where a component needs it. Every piece the platform standardizes is a piece
+Fudic stops sending.
 
-This repository is a **pnpm monorepo**. Everything a project installs is under
-[`packages/`](./packages):
+- **100 · 100 · 100 · 100** in Lighthouse, on mobile and desktop
+  ([how it is measured](https://fudic.dev/docs/performance/lighthouse))
+- **2.36 KiB** of JavaScript on the critical path ([what they are](https://fudic.dev/#standard))
+- **0 JS** on a page with no state ([why](https://fudic.dev/#standard))
+- **155/100 · A+** in Mozilla Observatory, 12 of 12 mandatory tests
+  ([how to get it](https://fudic.dev/tutorials/observatory))
+
+Documentation, tutorials and reference: [fudic.dev](https://fudic.dev).
+
+## Try it
+
+You need Node.js 22.12 or later and [pnpm](https://pnpm.io/installation).
+
+```sh
+npm install -g @fudic/cli
+fudic new my-app
+cd my-app
+fudic dev
+```
+
+Open <http://localhost:5173/>. To use npm instead of pnpm, `fudic new my-app --pm npm`, with npm 11: the
+npm 10 that comes with Node 22 cannot install Vitest 4.
+
+Then install the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=fudic.fudic-vscode):
+IntelliSense in every Fudic file, and a workbench that runs your acceptance criteria in a real browser
+each time you save.
+
+## What you write
+
+A component is one `.fud` file: HTML, scoped CSS and a Razor-style `@` syntax.
+
+```html
+@code {
+  import { signal } from "@fudic/core";
+
+  const n = signal(0);
+  function inc() { n.set(n() + 1); }
+}
+
+<myapp-counter>
+  <template shadowrootmode="open">
+    <button @click=@inc>+1</button>
+    <output>@n()</output>
+  </template>
+</myapp-counter>
+```
+
+What reaches the browser is HTML, with the shadow root already written (simplified):
+
+```html
+<myapp-counter>
+  <template shadowrootmode="open">
+    <button>+1</button>
+    <output>0</output>
+  </template>
+</myapp-counter>
+```
+
+It paints with no JavaScript. The counter wakes up on the first interaction, and the click is not lost
+while its code arrives.
+
+## The three pieces
+
+- **`.fudapi`: the contract with the server.** What a route or a component asks for is declared once
+  (its data, its functions, its forms and their validation) and typed on both sides.
+- **`.fudspec` and the MCP server: criteria an agent cannot move.** Acceptance criteria run in a real
+  browser. An LLM can write them with you, but you approve them, and each approval is recorded with the
+  hash of what you approved.
+- **Security from the first page.** `fudic new` sets a CSP with nonces and hashes, Trusted Types and the
+  rest of the headers, in files you can read and change.
+
+## Status
+
+Fudic is at **0.1.0**. It is what [fudic.dev](https://fudic.dev) is built with, and its API can still
+change before 1.0: the [changelog](./CHANGELOG.md) says what changes and how to update.
+
+It has one maintainer and is looking for a community. Three good places to start: a deploy connector for
+your platform, the C# backend interface, or a piece of the style guide. See
+[CONTRIBUTING](./CONTRIBUTING.md).
+
+## Repository
+
+A **pnpm monorepo**. Everything a project installs is under [`packages/`](./packages):
 
 | Area | Packages |
 |---|---|
@@ -21,106 +101,21 @@ This repository is a **pnpm monorepo**. Everything a project installs is under
 | Runtime | [`core`](./packages/core) (signals, tasks, pipes), [`dom`](./packages/dom) (DOM contract and hydration), [`ssr`](./packages/ssr) (streaming serializer), [`transport`](./packages/transport) (the Service Worker that renders routes) |
 | Server | [`server`](./packages/server) (pages, data and functions from a `Request` to a `Response`), [`http`](./packages/http) (server functions and middlewares), [`di`](./packages/di), [`forms`](./packages/forms), [`i18n`](./packages/i18n) |
 | Build and tooling | [`vite`](./packages/vite) (the Vite plugin), [`cli`](./packages/cli) (`fudic new`, `fudic dev`, `fudic g`…), [`config`](./packages/config), [`conventions`](./packages/conventions), [`resolve`](./packages/resolve), [`baseline`](./packages/baseline), [`formatter`](./packages/formatter), [`guide`](./packages/guide) (the style guide) |
+| Deploy | [`deploy`](./packages/deploy) (what a connector is written with), [`cloudflare`](./packages/cloudflare) |
 | Tests | [`testing`](./packages/testing) (unit tests in vitest), [`terms`](./packages/terms) (the words `.fudspec` criteria are written with), [`workbench`](./packages/workbench), [`history`](./packages/history) (`.fudlog`) |
 | Editor and agents | [`language-core`](./packages/language-core), [`typecheck`](./packages/typecheck), [`language-server`](./packages/language-server), [`vscode`](./packages/vscode) (the VS Code extension), [`mcp`](./packages/mcp) (the MCP server) |
 
-All of them are published as `@fudic/<name>` except `vscode`, and [`tsconfig`](./packages/tsconfig),
-the strict TypeScript base the packages share.
-
-## Also in the repo
+They are on npm as `@fudic/<name>`, except `vscode`, which is in the Marketplace, and
+[`tsconfig`](./packages/tsconfig), which only this repo uses.
 
 | Folder | What it is |
 |---|---|
 | [`examples/`](./examples) | Apps that exercise the framework end to end; `pnpm build` builds them after the packages, so a broken example breaks the build. |
-| [`tutorials/`](./tutorials) | The finished project of every tutorial on [fudic.dev/tutorials](https://fudic.dev/tutorials). |
+| [`tutorials/`](./tutorials) | The finished project of every tutorial on [fudic.dev/tutorials](https://fudic.dev/tutorials/). |
 | [`web/`](./web) | fudic.dev itself: a fudic workspace with the documentation, the tutorials and the MCP guide. |
-| [`docs/sdd/`](./docs/sdd/INDEX.md) | The specs (in Spanish) and the progress log. |
+| [`docs/sdd/`](./docs/sdd/INDEX.md) | The specs that guide the implementation (in Spanish) and the progress log. |
 
-## Requirements
-
-- Node.js `>=22.12.0` (see [`.nvmrc`](./.nvmrc))
-- [pnpm](https://pnpm.io) `11.x` (managed by Corepack via `packageManager`)
-
-## Development
-
-```sh
-pnpm install      # install all workspace dependencies
-pnpm typecheck    # strict type-check across packages
-pnpm test         # run every package's test suite
-pnpm coverage     # the same, with coverage and its thresholds
-pnpm build        # build every package, then the examples
-pnpm test:e2e     # the end-to-end tests of examples/basic, in a real browser
-```
-
-One package at a time: `pnpm --filter @fudic/compiler test`.
-
-## Local registry (Verdaccio)
-
-`@fudic/*` is not on npm yet, so a globally installed CLI or a project generated by
-`fudic new` cannot resolve its dependencies. The workspace publishes itself to a Verdaccio
-on `localhost:4873` instead.
-
-### Start it
-
-```sh
-pnpm registry               # build the workspace, publish @fudic/*, stay up until Ctrl-C
-pnpm registry --no-build    # skip the build (the dist folders are current)
-pnpm registry --publish     # publish and exit; leaves nothing running
-```
-
-The storage lives in `.local-registry/` and is **wiped on every run** — Verdaccio refuses to
-republish a version it already has, and a registry serving a stale tarball is worse than no
-registry at all. Leave it running in its own terminal.
-
-### Point the client at it
-
-Installing without this fails with a `404 Not Found` from `registry.npmjs.org`: `npm` and
-`pnpm` still resolve `@fudic/*` against the public registry. Map **only the scope**, so
-everything else keeps coming from npm:
-
-```sh
-npm config set @fudic:registry http://localhost:4873/
-```
-
-That writes to `~/.npmrc`, which **pnpm reads too** — one command covers both clients. Then:
-
-```sh
-npm install -g @fudic/cli
-fudic --help
-```
-
-Per-project instead of per-user (a generated project, or a repo you do not want to affect
-globally): drop the same line in its `.npmrc`, which again both clients honour.
-
-```
-@fudic:registry=http://localhost:4873/
-```
-
-One-shot, configuring nothing:
-
-```sh
-npm install -g @fudic/cli --registry http://localhost:4873/
-pnpm_config_registry=http://localhost:4873 pnpm install     # pnpm, whole registry for one command
-```
-
-### Remove it
-
-Undo this before the packages reach npm, or installs will keep hitting a registry that is
-no longer listening.
-
-```sh
-npm config delete @fudic:registry     # covers pnpm as well: both read ~/.npmrc
-pnpm config delete @fudic:registry --global   # only if pnpm's own global config was used
-npm uninstall -g @fudic/cli
-```
-
-If the mapping went into a project's `.npmrc` instead, delete the `@fudic:registry=` line
-from that file — no command reaches it, and a project `.npmrc` outranks the user one, so a
-stale line there survives every `npm config delete` above.
-
-Check what is in effect with `npm config get @fudic:registry` and
-`pnpm config get @fudic:registry`; both must print `undefined`. Run them from outside the
-repo as well: inside a project, a local `.npmrc` is what you are reading.
+To build it and run its tests, see [CONTRIBUTING](./CONTRIBUTING.md).
 
 ## License
 

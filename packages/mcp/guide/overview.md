@@ -5,9 +5,9 @@ and which guide topics exist.
 
 ## What fudic is
 
-- **A UI framework on Declarative Shadow DOM.** A component is a custom element whose markup is
-  its own tag wrapping a `<template shadowrootmode="open">`. The browser attaches the shadow
-  root while it parses the HTML, before any script runs.
+- **A Backend for Frontend (BFF) built on Web Components.** A component is a custom
+  element whose markup is its own tag wrapping a `<template shadowrootmode="open">`. The browser
+  attaches the shadow root while it parses the HTML, before any script runs.
 - **HTML first.** Every page is rendered to HTML: prerendered at build time, rendered by the
   server on request, or by the Service Worker during navigation. A page that has nothing
   interactive ships no JavaScript of its own; the hydration runtime is only added to a page
