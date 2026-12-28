@@ -11,6 +11,7 @@
  *
  * The result is checked against the plan, path by path, as Cloudflare would apply it; a path it
  * would serve otherwise is `FUD1612`, as are more than 100 rules and lines of over 2000 characters.
+ * A `Link` that does not fit is shortened instead: it only brings forward what the page asks for.
  */
 
 import { headersAt, type HeaderPlan } from '@fudic/deploy';
@@ -121,8 +122,23 @@ function orderProblems(plan: HeaderPlan, rules: readonly Written[], paths: reado
   return first === undefined ? [] : [FUD1612({ problem: 'order', group, path: first.path, header: first.header, more: wrong.length - 1 })];
 }
 
-/** `_headers` of `plan`, the group's, checked against the plan for each of `paths` it serves. */
-export function headersFile(plan: HeaderPlan, group: string, paths: readonly string[]): HeadersFile {
+/**
+ * The plan with every `Link` short enough for a line. What it names last goes: the modules of low
+ * priority, which the `<head>` of the page names too.
+ */
+function withShortLinks(plan: HeaderPlan): HeaderPlan {
+  const fit = ([name, value]: readonly [string, string]): readonly [string, string] => {
+    if (lower(name) !== 'link') return [name, value];
+    const hints = value.split(/,\s*(?=<)/u);
+    while (`${name}: ${hints.join(', ')}`.length > MAX_LINE) hints.pop();
+    return [name, hints.join(', ')];
+  };
+  return { ...plan, rules: plan.rules.map((rule) => ({ ...rule, headers: Object.fromEntries(Object.entries(rule.headers).map(fit)) })) };
+}
+
+/** `_headers` of `whole`, the group's plan, checked against it for each of `paths` it serves. */
+export function headersFile(whole: HeaderPlan, group: string, paths: readonly string[]): HeadersFile {
+  const plan = withShortLinks(whole);
   const lines: string[] = [];
   const diagnostics: FudDiagnostic[] = [];
   const written: Written[] = [];

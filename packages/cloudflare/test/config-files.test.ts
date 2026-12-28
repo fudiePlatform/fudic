@@ -152,6 +152,17 @@ describe('_headers (criterion 18)', () => {
     expect(over[0]!.message).toContain('group "tienda" need 101 rules in _headers, and Cloudflare takes 100');
   });
 
+  it('a Link that does not fit loses its last hints, and the page is served with the ones that do', () => {
+    const hints = Array.from({ length: 40 }, (_, i) => `</_fudic/0.1.1-92903355/core/module-${i}.js>; rel=modulepreload; fetchpriority=low`);
+    const { text, diagnostics } = headersFile(plan([{ pattern: '/a', headers: { Link: hints.join(', ') } }]), 'g', ['/a']);
+    expect(diagnostics).toEqual([]);
+    const line = text.split('\n')[1]!.trim();
+    const kept = line.slice('Link: '.length).split(', ');
+    expect(kept).toEqual(hints.slice(0, kept.length));
+    expect(line.length).toBeLessThanOrEqual(MAX_LINE);
+    expect(line.length + hints[kept.length]!.length + 2).toBeGreaterThan(MAX_LINE);
+  });
+
   it(`criterion 18: a line of ${MAX_LINE + 1} characters is FUD1612 naming its rule; ${MAX_LINE} is not`, () => {
     const line = (n: number) => 'x'.repeat(n - 'X-Long: '.length);
     expect(headersFile(plan([{ pattern: '/a', headers: { 'X-Long': line(MAX_LINE) } }]), 'g', []).diagnostics).toEqual([]);
