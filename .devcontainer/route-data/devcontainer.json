@@ -1,0 +1,29 @@
+{
+  "name": "Fudic tutorial: route-data",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22-bookworm",
+  "workspaceFolder": "/workspaces/fudic/tutorials/route-data",
+  "onCreateCommand": "npm install -g pnpm@11.9.0 @fudic/cli@0.1.1",
+  "updateContentCommand": "pnpm install",
+  "postAttachCommand": "pnpm dev",
+  "forwardPorts": [
+    5173
+  ],
+  "portsAttributes": {
+    "5173": {
+      "label": "The app",
+      "onAutoForward": "openBrowserOnce"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "fudic.fudic-vscode"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "tutorials/route-data/src/routes/index.fud"
+      ]
+    }
+  }
+}

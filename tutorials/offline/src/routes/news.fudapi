@@ -1,0 +1,3 @@
+load sw ttl 10s cache-first
+  title  str
+  time   str

@@ -1,0 +1,8 @@
+# The books on the shelf, read on the server: its handler is in src/server/routes/books.ts.
+load
+  books       Book[]
+  bestseller  str     later
+
+type Book
+  id     i32
+  title  str

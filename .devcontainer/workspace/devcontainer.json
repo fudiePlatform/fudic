@@ -1,0 +1,24 @@
+{
+  "name": "Fudic tutorial: workspace",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22-bookworm",
+  "workspaceFolder": "/workspaces/fudic/tutorials/workspace",
+  "onCreateCommand": "npm install -g pnpm@11.9.0 @fudic/cli@0.1.1",
+  "updateContentCommand": "pnpm install",
+  "postAttachCommand": "pnpm dev",
+  "forwardPorts": [
+    5173
+  ],
+  "portsAttributes": {
+    "5173": {
+      "label": "The app",
+      "onAutoForward": "openBrowserOnce"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "fudic.fudic-vscode"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Lowercase letters, digits and hyphens, nothing else.
+pattern alias  [a-z0-9-]+

@@ -1,0 +1,30 @@
+@code {
+  const sizes = ["XS", "S", "M", "L", "XL"];
+  let chosen: HTMLOutputElement | null = null;
+
+  function pick(size: string) {
+    if (chosen) chosen.value = size;
+  }
+}
+
+<head>
+  <style>
+    .sizes {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<myapp-sizes>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="button output p ul">
+    <ul class="sizes" @click=@pick(size)>
+      @foreach (const size of sizes) key (size) {
+        <li><button type="button" delegate:size="click">@size</button></li>
+      }
+    </ul>
+    <p>Size: <output ref="@chosen">none</output></p>
+  </template>
+</myapp-sizes>

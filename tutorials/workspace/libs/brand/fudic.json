@@ -1,0 +1,6 @@
+{
+  "kind": "lib",
+  "guide": {
+    "pieces": "src/guide"
+  }
+}

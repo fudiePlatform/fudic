@@ -1,0 +1,15 @@
+@code {
+  import { inject } from "@fudic/di";
+  import { Cart } from "../../services/cart.service";
+
+  const { name = "" } = props<{ name?: string }>();
+  const cart = inject(Cart);
+}
+
+<myapp-product>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="button p">
+    <p>@name</p>
+    <button type="button" @click=@cart.add(name)>Add</button>
+    <p>Items: @cart.items().length</p>
+  </template>
+</myapp-product>

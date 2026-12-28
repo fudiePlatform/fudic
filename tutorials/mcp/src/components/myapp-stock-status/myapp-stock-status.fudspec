@@ -1,0 +1,13 @@
+component myapp-stock-status
+
+criterion shows-in-stock
+  given
+    props inStock
+  then
+    text myapp-stock-status "In stock"
+
+criterion shows-out-of-stock
+  given
+    props outOfStock
+  then
+    text myapp-stock-status "Out of stock"

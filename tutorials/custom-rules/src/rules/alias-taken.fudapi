@@ -1,0 +1,5 @@
+# What alias-taken checks. A field of a form uses it with the text of its error: alias-taken  "…".
+rule alias-taken
+  on field str
+  runs remote
+  fails alias-taken

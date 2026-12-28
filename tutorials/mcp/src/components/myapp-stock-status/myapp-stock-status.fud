@@ -1,0 +1,37 @@
+@code {
+  /** Says whether a product is available: "In stock" or "Out of stock". */
+  const { inStock } = props<{
+    /** Whether the product is available. */
+    inStock: boolean;
+  }>();
+}
+
+<head>
+  <style>
+    .badge {
+      display: inline-block;
+      padding: var(--guide-space-1) var(--guide-space-3);
+      border-radius: var(--guide-radius-full);
+      font-size: var(--guide-text-sm);
+      font-weight: var(--guide-weight-medium);
+    }
+    .in-stock {
+      background: var(--guide-success);
+      color: var(--guide-on-accent);
+    }
+    .out-of-stock {
+      background: var(--guide-raised);
+      color: var(--guide-ink);
+    }
+  </style>
+</head>
+
+<myapp-stock-status>
+  <template shadowrootmode="open">
+    @if (inStock) {
+      <span class="badge in-stock">In stock</span>
+    } else {
+      <span class="badge out-of-stock">Out of stock</span>
+    }
+  </template>
+</myapp-stock-status>
