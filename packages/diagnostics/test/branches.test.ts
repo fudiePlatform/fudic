@@ -123,6 +123,8 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0700({ span: S, kind: 'reactive', name: 'n' }), '`n` has no half of client'],
   [c.FUD0702({ span: S, name: 'title', type: 'string' }), 'requires the prop `title`: string and'],
   [c.FUD0702({ span: S, name: 'title' }), 'requires the prop `title` and'],
+  [c.FUD0720({ span: S, binding: 'class' }), 'write the class where it applies'],
+  [c.FUD0720({ span: S, binding: 'style' }), 'style it with `:host([…])`'],
   [c.FUD0725({ file: F, problem: 'unreadable', reason: 'EACCES' }), 'fudic.json could not be read: EACCES'],
   [c.FUD0725({ file: F, problem: 'not-json', reason: 'eof' }), 'fudic.json is not valid JSON: eof'],
   [c.FUD0725({ file: F, problem: 'not-object' }), 'fudic.json must be a JSON object'],

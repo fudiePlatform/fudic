@@ -68,7 +68,7 @@ Fuera de orden es `FUD0155`. Un componente puede no tener `@code` ni `<head>`.
 }
 ```
 
-Estilos: `:host` es el propio tag del componente, `:host(:empty)` y similares funcionan, `::slotted(sel)` da estilo a lo que la página puso en un slot. Un `class:` en el propio tag del componente es `FUD0720`: ponlo en un elemento dentro del template. Los tokens y el CSS que acepta fudic: tema `html-css`. Expresiones, `@if`, `@foreach`, `@render`: tema `view`. Tests y criterios: tema `testing`; después de cada escritura, `fudic_check`.
+Estilos: `:host` es el propio tag del componente, `:host(:empty)` y similares funcionan, `::slotted(sel)` da estilo a lo que la página puso en un slot. Un `class:` o un `style:` en el propio tag del componente es `FUD0720`: ponlo en un elemento dentro del template, o da al host un atributo (`data-block=@(block ? "" : undefined)`) y dale estilo con `:host([data-block])`. Los tokens y el CSS que acepta fudic: tema `html-css`. Expresiones, `@if`, `@foreach`, `@render`: tema `view`. Tests y criterios: tema `testing`; después de cada escritura, `fudic_check`.
 
 ## Props
 

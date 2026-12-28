@@ -83,6 +83,18 @@ describe('FUD0720 — a `class:` on the component’s own tag', () => {
   });
 });
 
+describe('FUD0720 — a `style:` on the component’s own tag', () => {
+  it('is an error too, and says how the host is styled', () => {
+    const [diagnostic] = diags(host('style:display=@mode')).filter((d) => d.code === 'FUD0720');
+    expect(diagnostic!.message).toContain('`style:` on the component\'s own tag is not written');
+    expect(diagnostic!.message).toContain(':host([…])');
+  });
+
+  it('inside the shadow it is fine', () => {
+    expect(codes(host('', '<p style:display=@mode>hi</p>'))).not.toContain('FUD0720');
+  });
+});
+
 describe('what the identity tag IS allowed to carry (BUG-32 §3)', () => {
   it('says nothing about a static attribute', () => {
     expect(codes(host('role="group"'))).not.toContain('FUD0720');

@@ -113,7 +113,7 @@ root. Es **CSS normal**:
 - sin `@import` (`FUD0855`); las llaves deben estar equilibradas (`FUD0131`).
 
 Lo que cambia con el estado va en el markup, nunca en el CSS: una clase que va y viene es
-`class:highlight=@(variant === 'highlight')`, una propiedad es `style:width=@width`. `class:` va
+`class:highlight=@(variant === 'highlight')`, una propiedad es `style:width=@width`. Las dos van
 en un elemento dentro de la plantilla, nunca en el tag host (`FUD0720`).
 
 Ninguna de las tres formas de cambiar una clase —`class:x=@cond`, `class=@expr` y la `class` de

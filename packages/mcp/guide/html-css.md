@@ -113,7 +113,7 @@ root. It is **plain CSS**:
 - no `@import` (`FUD0855`); braces must balance (`FUD0131`).
 
 What changes with state goes in the markup, never in the CSS: a class that comes and goes is
-`class:highlight=@(variant === 'highlight')`, one property is `style:width=@width`. `class:` goes
+`class:highlight=@(variant === 'highlight')`, one property is `style:width=@width`. Both go
 on an element inside the template, never on the host tag (`FUD0720`).
 
 None of the three ways a class changes —`class:x=@cond`, `class=@expr` and the `class` of a
