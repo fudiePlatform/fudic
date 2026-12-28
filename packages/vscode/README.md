@@ -23,9 +23,9 @@ rendered on the server and hydrated on the first interaction. Docs: [fudic.dev](
    opens beside it, with the component running in a real browser.
 
 With acceptance criteria in a `.fudspec`, the workbench runs them each time you save and shows what
-failed, with the component before and after:
+failed, with the component before and after. Here one fails, the component is fixed and saved, and it passes:
 
-![The workbench of app-tabs: two of three criteria pass. The failing one expected aria-selected="true" and found none, with the component before the click and at the end](images/editor-workbench.webp)
+![The workbench of myapp-tabs: a criterion fails because the tab has no aria-selected; the component is saved with it and the three criteria pass](images/editor-workbench.gif)
 
 ## One language, not three
 
