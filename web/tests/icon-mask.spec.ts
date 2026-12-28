@@ -86,6 +86,9 @@ test('a published page draws an icon of the guide, and its policy blocks nothing
     document.addEventListener('securitypolicyviolation', (e) => seen.push(`${e.violatedDirective} ${e.blockedURI}`));
   });
   await page.goto('/docs/styles/icons');
+  await page.waitForLoadState('networkidle');
+  // Before any picture: Playwright adds a `<style>` of its own to take one, and WebKit tells it.
+  expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual([]);
   // The cross goes through the middle, and leaves the middle of each side empty.
   const { middle } = await drawn(page, '.icon-sample');
   const ink = await page.locator('.icon-sample').evaluate((el) => {
@@ -96,5 +99,4 @@ test('a published page draws an icon of the guide, and its policy blocks nothing
     return [r, g, b] as const;
   });
   near(middle, ink);
-  expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual([]);
 });
