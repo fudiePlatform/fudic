@@ -1,0 +1,82 @@
+{
+  "routes/spinner.fud": {
+    "459a10b1": {
+      "source": "Indicador de espera · Componentes de Fudic",
+      "translation": "Indicador de espera · Componentes de Fudic",
+      "where": "src/routes/spinner.fud",
+      "at": 0
+    },
+    "eb2c6dc8": {
+      "source": "El indicador de espera de Fudic: un aro que gira, del color y del tamaño del texto que tiene al lado, y que no gira para quien pide menos movimiento.",
+      "translation": "El indicador de espera de Fudic: un aro que gira, del color y del tamaño del texto que tiene al lado, y que no gira para quien pide menos movimiento.",
+      "where": "src/routes/spinner.fud",
+      "at": 1
+    },
+    "39725f55": {
+      "source": "Algo está en camino, y no se sabe cuánto tarda.",
+      "translation": "Algo está en camino, y no se sabe cuánto tarda.",
+      "where": "src/routes/spinner.fud",
+      "at": 2
+    },
+    "aeab93ae": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/spinner.fud",
+      "at": 3
+    },
+    "77788a30": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/spinner.fud",
+      "at": 4
+    },
+    "94f40f59": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/spinner.fud",
+      "at": 5
+    },
+    "e12059f5": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/spinner.fud",
+      "at": 6
+    },
+    "3c938bbc": {
+      "source": "Indicador de espera",
+      "translation": "Indicador de espera",
+      "where": "src/routes/spinner.fud",
+      "at": 7
+    },
+    "c009802d": {
+      "source": "Algo está en camino, y no se sabe cuánto tarda. Toma el color y el tamaño del texto que tiene al lado.",
+      "translation": "Algo está en camino, y no se sabe cuánto tarda. Toma el color y el tamaño del texto que tiene al lado.",
+      "where": "src/routes/spinner.fud",
+      "at": 8
+    },
+    "6ddd084c": {
+      "source": "Sin <0>.label</0> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.",
+      "translation": "Sin <0>.label</0> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.",
+      "where": "src/routes/spinner.fud",
+      "at": 9
+    },
+    "b9de9b53": {
+      "source": "Si va solo, necesita <0>.label</0> con lo que se espera. Se anuncia como una barra de progreso sin porcentaje.",
+      "translation": "Si va solo, necesita <0>.label</0> con lo que se espera. Se anuncia como una barra de progreso sin porcentaje.",
+      "where": "src/routes/spinner.fud",
+      "at": 10
+    },
+    "09c08597": {
+      "source": "Para quien pide menos movimiento en su sistema no gira: se atenúa y vuelve.",
+      "translation": "Para quien pide menos movimiento en su sistema no gira: se atenúa y vuelve.",
+      "where": "src/routes/spinner.fud",
+      "at": 11
+    },
+    "e1b87154": {
+      "source": "Solo cambian <0>transform</0> y <1>opacity</1>, así que la página no trabaja en cada fotograma.",
+      "translation": "Solo cambian <0>transform</0> y <1>opacity</1>, así que la página no trabaja en cada fotograma.",
+      "where": "src/routes/spinner.fud",
+      "at": 12
+    }
+  }
+}

@@ -1,0 +1,52 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/feedback/fud-spinner.example.fud">
+
+<head>
+  <title>Indicador de espera · Componentes de Fudic</title>
+  <meta name="description" content="El indicador de espera de Fudic: un aro que gira, del color y del tamaño del texto que tiene al lado, y que no gira para quien pide menos movimiento.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Indicador de espera · Componentes de Fudic">
+  <meta property="og:description" content="Algo está en camino, y no se sabe cuánto tarda.">
+  <meta property="og:url" content="https://fudic.dev/components/spinner">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("spinner")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Indicador de espera</h1>
+
+<p class="lede">Algo está en camino, y no se sabe cuánto tarda. Toma el color y el tamaño del texto que tiene al lado.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live" lang="en"><fud-spinner-example></fud-spinner-example></div>
+
+<ui-code>@render fudSpinnerCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Sin <code>.label</code> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.</li>
+  <li>Si va solo, necesita <code>.label</code> con lo que se espera. Se anuncia como una barra de progreso sin porcentaje.</li>
+  <li>Para quien pide menos movimiento en su sistema no gira: se atenúa y vuelve.</li>
+  <li>Solo cambian <code>transform</code> y <code>opacity</code>, así que la página no trabaja en cada fotograma.</li>
+</ul>
+
+@render fudSpinnerContract()

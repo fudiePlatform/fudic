@@ -3,6 +3,7 @@ import { visit } from '@fudic/testing';
 
 const COMPONENTS = [
   ['button', 'Botón', 'fud-button-example'],
+  ['spinner', 'Indicador de espera', 'fud-spinner-example'],
   ['switch', 'Interruptor', 'fud-switch-example'],
   ['text-field', 'Campo de texto', 'fud-text-field-example'],
   ['icon', 'Icono', 'fud-icon-example'],

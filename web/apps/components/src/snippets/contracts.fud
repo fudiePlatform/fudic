@@ -50,6 +50,48 @@
   </div>
 }
 
+@snippet fudSpinnerCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/feedback/fud-spinner.fud&quot;&gt;
+
+&lt;head&gt;
+  &lt;style&gt;
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-4);
+    }
+    .accent {
+      color: var(--guide-accent);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;fud-spinner-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot;&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;fud-spinner .size=&quot;sm&quot;&gt;&lt;/fud-spinner&gt;
+      &lt;fud-spinner .size=&quot;md&quot;&gt;&lt;/fud-spinner&gt;
+      &lt;fud-spinner .size=&quot;lg&quot; .label=&quot;Loading&quot;&gt;&lt;/fud-spinner&gt;
+      &lt;span class=&quot;accent&quot;&gt;&lt;fud-spinner&gt;&lt;/fud-spinner&gt; Saving…&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/fud-spinner-example&gt;</code></pre>
+}
+
+@snippet fudSpinnerContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td></td><td>&quot;sm&quot; is 16 pixels, &quot;md&quot; 20 and &quot;lg&quot; 24. Without it, as big as the text beside it.</td></tr>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>What is on its way, when no text beside it says so. Without it, screen readers skip the spinner.</td></tr>
+</tbody>
+</table></div>
+  </div>
+}
+
 @snippet fudSwitchCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-switch.fud&quot;&gt;
 

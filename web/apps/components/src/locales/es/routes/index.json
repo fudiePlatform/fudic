@@ -36,77 +36,89 @@
       "where": "src/routes/index.fud",
       "at": 5
     },
+    "d64c1295": {
+      "source": "Avisos",
+      "translation": "Avisos",
+      "where": "src/routes/index.fud",
+      "at": 6
+    },
     "fbc59288": {
       "source": "Formularios",
       "translation": "Formularios",
       "where": "src/routes/index.fud",
-      "at": 6
+      "at": 7
     },
     "07aadbdc": {
       "source": "Imágenes",
       "translation": "Imágenes",
       "where": "src/routes/index.fud",
-      "at": 7
+      "at": 8
     },
     "04cc2f0e": {
       "source": "Capas",
       "translation": "Capas",
       "where": "src/routes/index.fud",
-      "at": 8
+      "at": 9
     },
     "46e4d862": {
       "source": "Componentes",
       "translation": "Componentes",
       "where": "src/routes/index.fud",
-      "at": 9
+      "at": 10
     },
     "a44815f9": {
       "source": "La librería de componentes de Fudic. Por debajo son los elementos del navegador, y se dibujan con los tokens de tu guía de estilos, en claro y en oscuro.",
       "translation": "La librería de componentes de Fudic. Por debajo son los elementos del navegador, y se dibujan con los tokens de tu guía de estilos, en claro y en oscuro.",
       "where": "src/routes/index.fud",
-      "at": 10
+      "at": 11
     },
     "784de803": {
       "source": "Enlaza los que use cada página. El build se lleva esos y ninguno más:",
       "translation": "Enlaza los que use cada página. El build se lleva esos y ninguno más:",
       "where": "src/routes/index.fud",
-      "at": 11
+      "at": 12
     },
     "dafb9c59": {
       "source": "En tu proyecto, <0>fudic dev</0> sirve <1>/_guide</1> con estas mismas fichas, y con las de tus propios componentes.",
       "translation": "En tu proyecto, <0>fudic dev</0> sirve <1>/_guide</1> con estas mismas fichas, y con las de tus propios componentes.",
       "where": "src/routes/index.fud",
-      "at": 12
+      "at": 13
     },
     "9b849005": {
       "source": "<0>Botón</0>: una acción de la página, o enviar un formulario.",
       "translation": "<0>Botón</0>: una acción de la página, o enviar un formulario.",
       "where": "src/routes/index.fud",
-      "at": 13
+      "at": 14
+    },
+    "4a1c7532": {
+      "source": "<0>Indicador de espera</0>: algo está en camino, y no se sabe cuánto tarda.",
+      "translation": "<0>Indicador de espera</0>: algo está en camino, y no se sabe cuánto tarda.",
+      "where": "src/routes/index.fud",
+      "at": 15
     },
     "388e8097": {
       "source": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
       "translation": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
       "where": "src/routes/index.fud",
-      "at": 14
+      "at": 16
     },
     "5c95a630": {
       "source": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
       "translation": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
       "where": "src/routes/index.fud",
-      "at": 15
+      "at": 17
     },
     "26f7e728": {
       "source": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "translation": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "where": "src/routes/index.fud",
-      "at": 16
+      "at": 18
     },
     "a06d9252": {
       "source": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "translation": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "where": "src/routes/index.fud",
-      "at": 17
+      "at": 19
     }
   }
 }

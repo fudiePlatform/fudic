@@ -24,6 +24,7 @@
       <ul>
         <li><a href="#install">Instalarla</a></li>
         <li><a href="#actions">Acciones</a></li>
+        <li><a href="#feedback">Avisos</a></li>
         <li><a href="#forms">Formularios</a></li>
         <li><a href="#media">Imágenes</a></li>
         <li><a href="#overlays">Capas</a></li>
@@ -54,6 +55,11 @@
 <h2 id="actions">Acciones</h2>
 <ul>
   <li><a href="/components/button">Botón</a>: una acción de la página, o enviar un formulario.</li>
+</ul>
+
+<h2 id="feedback">Avisos</h2>
+<ul>
+  <li><a href="/components/spinner">Indicador de espera</a>: algo está en camino, y no se sabe cuánto tarda.</li>
 </ul>
 
 <h2 id="forms">Formularios</h2>

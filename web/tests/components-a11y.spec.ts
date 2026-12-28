@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'button', 'switch', 'text-field', 'icon', 'dialog'];
+const PAGES = ['', 'button', 'spinner', 'switch', 'text-field', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -167,6 +167,30 @@ test.describe('fud-icon', () => {
     await expect(example.getByRole('img', { name: 'In stock' })).toBeVisible();
     // Every other one is out of what a screen reader reads, with all it has inside.
     await expect(example.locator('fud-icon:not([aria-hidden="true"])')).toHaveCount(1);
+  });
+});
+
+test.describe('fud-spinner', () => {
+  /** The properties that move in the ring: what the graphics card draws by itself, or the page has work to do. */
+  const moving = (page: Page): Promise<string[]> =>
+    page.locator('fud-spinner').first().evaluate((el) =>
+      el.shadowRoot!.querySelector('.ring')!.getAnimations().flatMap((one) =>
+        (one.effect as KeyframeEffect).getKeyframes().flatMap((frame) => Object.keys(frame).filter((name) => ['transform', 'opacity', 'rotate'].includes(name))),
+      ),
+    );
+
+  test('with a label it is told as a progress bar, and the others are not heard', async ({ page }) => {
+    await page.goto('/components/spinner');
+    const example = page.locator('fud-spinner-example');
+    await expect(example.getByRole('progressbar', { name: 'Loading' })).toBeVisible();
+    await expect(example.getByRole('progressbar')).toHaveCount(1);
+  });
+
+  test('it turns, and with less motion it fades instead', async ({ page }) => {
+    await page.goto('/components/spinner');
+    expect(new Set(await moving(page))).toEqual(new Set(['transform']));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(new Set(await moving(page))).toEqual(new Set(['opacity']));
   });
 });
 
