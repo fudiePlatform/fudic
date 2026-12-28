@@ -10,16 +10,23 @@ siempre **el mismo número** y salen juntos.
 
 ## Publicar una versión
 
-**Qué número toca:** `0.1.1`, `0.1.2`… si nadie tiene que cambiar su código. `0.2.0` si algo se rompe.
+**De dónde salen el número y el changelog:** de las notas de `.changeset/`. Cada PR que cambia algo para
+quien usa fudic trae la suya, escrita con `pnpm changeset`: `patch` si nadie tiene que cambiar su código,
+`minor` si algo se rompe. Con una sola `minor`, la versión es `0.2.0`; si no, `0.1.1`, `0.1.2`…
 
-1. **Cambiar el número**, en una rama. Lo cambia en todas partes:
+1. **Preparar la versión**, en una rama. Calcula el número, lo cambia en todas partes y pasa las notas a
+   [`CHANGELOG.md`](../../CHANGELOG.md):
 
    ```powershell
-   git switch -c publish-0.1.1 main
-   node scripts/set-version.mjs 0.1.1
-   git commit -am "chore(release): version 0.1.1"
-   git push -u origin publish-0.1.1
+   git switch -c publish-next main
+   pnpm release:version
+   git add -A
+   git commit -m "chore(release): next version"
+   git push -u origin publish-next
    ```
+
+   Leer el changelog antes de seguir: es lo que verá el usuario en GitHub y en la pestaña *Changelog* de
+   la extensión.
 
 2. **Abrir el pull request y fusionarlo** cuando `close` esté en verde.
 
@@ -83,6 +90,7 @@ Identificador: `fudic.fudic-vscode`.
 | Qué pasa | Qué hacer |
 |---|---|
 | Se corta a la mitad | *Re-run failed jobs* en esa misma ejecución. Lo ya publicado se salta |
+| El botón falla en «The version has its notes» | `CHANGELOG.md` no dice nada de esta versión: falta el paso 1 |
 | El botón falla en `reviewers` | Falta quién dé el OK: ver [Activar el botón](#activar-el-botón-una-sola-vez) |
 | El botón falla en `installed` | Está en npm, pero un proyecto nuevo no pasa sus tests. Leer el log; si es de fudic, sacar la siguiente |
 | Un paquete nuevo sale como `0.0.0-stage` en npm | Normal: npm lo revisa unos minutos y después muestra el bueno |

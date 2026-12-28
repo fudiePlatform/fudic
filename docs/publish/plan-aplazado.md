@@ -28,8 +28,6 @@ El OK y la publicación en npm desde GitHub se estrenan con la 0.1.1: solo ocurr
 
 | Qué | Cuándo se retoma |
 |---|---|
-| Changesets, y una nota obligatoria en cada PR | Con contribuidores. Hasta entonces bastan `set-version.mjs` y las notas que genera GitHub |
-| Un `CHANGELOG.md` | Con lo anterior |
 | Que las 14 constantes de versión salgan del `package.json` | Si `set-version.mjs` falla con alguna. Hoy las cambia todas |
 | Que las librerías pidan `^0.1.0` en vez de la versión exacta | Antes de que alguien publique una librería hecha con fudic |
 | El editor por delante del proyecto (abajo) | Antes de la 0.2.0 |
@@ -55,7 +53,8 @@ las versiones no coinciden.
 - [x] Las comprobaciones de los tutoriales, al día: 14 estaban desfasadas porque no corrían en GitHub.
 - [x] Los 31 paquetes dicen qué Node necesitan. Lo pone `.pnpmfile.mjs` al empaquetar.
 - [x] README y licencia en los 31. `release` falla si a alguno le faltan.
-- [x] `scripts/set-version.mjs`: un comando cambia la versión en todas partes, tutoriales incluidos.
+- [x] Changesets: cada PR trae su nota, y `pnpm release:version` calcula el número, lo cambia en todas
+  partes y escribe `CHANGELOG.md`. Se ve en GitHub y en la pestaña *Changelog* de la extensión.
 - [x] Solo se publica lo de `packages/`: `publish-npm.mjs` rechaza lo privado y lo que no sea `@fudic/*`.
 - [x] Sin tokens guardados, y si se corta a la mitad se relanza y salta lo ya publicado.
 - [x] Publisher `fudic` y su *Trusted Publishing* en el Marketplace.
@@ -70,7 +69,7 @@ las versiones no coinciden.
 | El OK va en un paso propio y los que publican no llevan entorno | Cerrada: npm y el Marketplace tienen la confianza configurada sin entorno |
 | El identificador de la extensión es `fudic.fudic-vscode` | Cerrada: publicado, ya no se puede cambiar |
 | En `main` se entra solo por pull request con `close` en verde, también los administradores | Cerrada el 2026-12-24. Falta activarla (T13) |
-| Sin Changesets por ahora | Cerrada el 2026-12-28 |
+| Changesets para las notas y el número, con un solo `CHANGELOG.md` para todo | Cerrada el 2026-12-28 |
 
 ## 5. Fuentes
 

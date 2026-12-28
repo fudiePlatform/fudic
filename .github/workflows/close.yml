@@ -214,6 +214,23 @@ jobs:
             web/test-results/
           retention-days: 7
 
+  # A pull request that touches a package and brings no note for the changelog. It only warns: a test or
+  # a refactor needs none, and whoever reviews knows.
+  note:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm changeset status || echo "::warning title=No note for the changelog::If somebody who uses fudic will notice this change, add one with pnpm changeset."
+
   # The one verdict: green only if everything that had to run did, and passed.
   close:
     needs: [plan, build, package, merge, e2e]

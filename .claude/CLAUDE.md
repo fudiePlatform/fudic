@@ -127,6 +127,8 @@ una spec aterrice.
   antes una rama desde `main`.
 - **A `main` se entra por pull request**, con el workflow `close` en verde. Se abre en borrador con
   el primer push de la rama, que es lo que hace correr `close` en cada push. Lo fusiona Pedro.
+- **Changelog.** Un cambio que nota quien usa fudic lleva su nota en `.changeset/`, en inglés y escrita
+  para esa persona (`.changeset/README.md`). `patch` si no rompe nada, `minor` si hay que cambiar código.
 
 ## Restricciones — NO hacer
 

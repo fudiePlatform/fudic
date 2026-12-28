@@ -1,6 +1,7 @@
 # A version of fudic, from the build to npm and the VS Code Marketplace.
 #
-# To release: `node scripts/set-version.mjs <version>`, merge it to main, and run this by hand on main
+# To release: `pnpm release:version`, which turns the notes of `.changeset/` into the version and its
+# section of CHANGELOG.md, merge it to main, and run this by hand on main
 # with `publish` marked. In order:
 # 1. The whole suite, and the packages and the extension packed once: those files are what is tried
 #    and what is published.
@@ -49,6 +50,8 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - name: The version has its notes
+        run: node scripts/version.mjs --notes
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter "./packages/*" build
       - name: Pack
@@ -91,6 +94,8 @@ jobs:
       - name: Package each platform
         working-directory: packages/vscode
         run: |
+          # The Marketplace and VS Code show it in the Changelog tab.
+          cp ../../CHANGELOG.md .
           for target in win32-x64 win32-arm64 linux-x64 linux-arm64 darwin-x64 darwin-arm64; do
             node scripts/vendor-native.mjs "$target"
             node scripts/verify-vsix.mjs
@@ -98,6 +103,7 @@ jobs:
             # Both binaries, and of this platform only.
             unzip -Z1 "fudic-vscode-$target.vsix" | grep '\.node$' | tee "$RUNNER_TEMP/natives"
             [ "$(wc -l < "$RUNNER_TEMP/natives")" = 2 ] && [ "$(grep -c "binding-$target" "$RUNNER_TEMP/natives")" = 2 ]
+            unzip -Z1 "fudic-vscode-$target.vsix" | grep -qix 'extension/changelog.md'
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -308,6 +314,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: |
           version="v$(jq -r .version packages/core/package.json)"
-          gh release view "$version" > /dev/null 2>&1 || gh release create "$version" --target "$GITHUB_SHA" --generate-notes
+          node scripts/version.mjs --notes > "$RUNNER_TEMP/notes.md"
+          gh release view "$version" > /dev/null 2>&1 || gh release create "$version" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notes.md"
         env:
           GH_TOKEN: ${{ github.token }}
