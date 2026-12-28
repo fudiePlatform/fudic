@@ -296,7 +296,9 @@ ni cambia su formato. Lo único que hace es publicar con su hash la de un `src`.
   `packages/compiler/src/emit/assets.ts` lo deja dicho como pendiente.
 - **Fudic no va a generar tamaños ni formatos.** Decidido por Pedro el 2026-12-28. No le parece mala idea,
   pero un profesional prepara sus imágenes y no lo delega en una herramienta ni en un servicio como
-  Cloudflare Images. No se vuelve a proponer.
+  Cloudflare Images. Y hacerlo en el build solo vale para una web pequeña: 2000 fotos en 4 tamaños y 2
+  formatos son 16 000 ficheros, y las que suben los usuarios ni siquiera existen al construir. No se vuelve a
+  proponer.
 
 ### Lo que sale de la librería de Angular
 
