@@ -4,10 +4,10 @@
   /**
    * A button for an action on the page. It is a native `<button>`, and it downloads no code: the
    * page listens to it with its own `@click`. What is written between its tags is its text and its
-   * accessible name; an icon alone needs `label`. It sends no form: a button in a shadow root
-   * belongs to none outside it.
+   * accessible name; an icon alone needs `label`. To send or to empty a form there are `fud-submit`
+   * and `fud-reset`, which look the same.
    */
-  const { variant = "primary", size = "md", disabled = false, loading = false, loadingLabel = "Loading", label, block = false } = props<{
+  const { variant = "primary", size = "md", disabled = false, loading = false, loadingLabel = "Loading", label, block = false, round = false } = props<{
     /** How much it stands out: one "primary" per view, "danger" for what cannot be undone. */
     variant?: "primary" | "secondary" | "ghost" | "danger";
     /** "sm" is drawn 32 pixels high, "md" 44 and "lg" 52. A finger has 44 by 44 in all of them. */
@@ -18,73 +18,17 @@
     loading?: boolean;
     /** What a screen reader says while it is loading, in the language of the page. */
     loadingLabel?: string;
-    /** The accessible name of a button that only shows an icon. */
+    /** The accessible name when it only shows an icon. */
     label?: string;
     /** As wide as the place it is in. */
     block?: boolean;
+    /** Round ends; with an icon alone, a full circle. */
+    round?: boolean;
   }>();
 }
 
 <head>
   <style>
-    :host {
-      position: relative;
-      display: inline-block;
-    }
-    :host([data-block]) {
-      display: block;
-    }
-    button {
-      position: relative;
-      min-block-size: 2.75rem;
-    }
-    .secondary {
-      color: var(--guide-ink);
-      background: var(--guide-surface);
-      border-color: var(--guide-line);
-    }
-    .ghost {
-      color: var(--guide-accent);
-      background: transparent;
-    }
-    .danger {
-      color: var(--guide-on-danger);
-      background: var(--guide-danger);
-    }
-    .sm {
-      min-block-size: 2rem;
-      padding: var(--guide-space-1) var(--guide-space-3);
-      font-size: var(--guide-text-sm);
-    }
-    /* Drawn small, pressed as big as the others: a finger needs 44 by 44 pixels. */
-    .sm::after {
-      content: "";
-      position: absolute;
-      inset-block-start: 50%;
-      inset-inline-start: 50%;
-      inline-size: max(100%, 2.75rem);
-      block-size: 2.75rem;
-      transform: translate(-50%, -50%);
-    }
-    .lg {
-      min-block-size: 3.25rem;
-      padding: var(--guide-space-3) var(--guide-space-5);
-      font-size: var(--guide-text-lg);
-    }
-    .icon {
-      inline-size: 2.75rem;
-      padding: 0;
-    }
-    .icon.sm {
-      inline-size: 2rem;
-    }
-    .icon.lg {
-      inline-size: 3.25rem;
-    }
-    /* Wins over the width of an icon alone. */
-    button.block {
-      inline-size: 100%;
-    }
     .loading {
       cursor: progress;
     }
@@ -100,16 +44,18 @@
 </head>
 
 <fud-button data-block=@(block ? "" : undefined)>
-  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="button">
+  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="button press">
     <button
       type="button"
       part="button"
+      class="press"
       class:secondary=@(variant === "secondary")
       class:ghost=@(variant === "ghost")
       class:danger=@(variant === "danger")
       class:sm=@(size === "sm")
       class:lg=@(size === "lg")
       class:icon=@(label !== undefined && label !== "")
+      class:round=@round
       class:block=@block
       class:loading=@loading
       aria-label=@(label !== "" ? label : undefined)

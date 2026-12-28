@@ -1,0 +1,66 @@
+<link rel="component" href="../fud-button/fud-button.fud">
+
+@code {
+  /**
+   * The button that sends the form it is in: the form is validated first, and Enter in a field
+   * presses it too. It looks like a `fud-button`. While it is `loading` the form is not sent again.
+   */
+  const { variant = "primary", size = "md", disabled = false, loading = false, loadingLabel = "Loading", label, block = false, round = false } = props<{
+    /** How much it stands out: one "primary" per view, "danger" for what cannot be undone. */
+    variant?: "primary" | "secondary" | "ghost" | "danger";
+    /** "sm" is drawn 32 pixels high, "md" 44 and "lg" 52. A finger has 44 by 44 in all of them. */
+    size?: "sm" | "md" | "lg";
+    /** Takes the button out of use, and out of the tab order. */
+    disabled?: boolean;
+    /** The form is on its way: the spinner takes the place of `start`, the focus stays, and the form is not sent again. */
+    loading?: boolean;
+    /** What a screen reader says while it is loading, in the language of the page. */
+    loadingLabel?: string;
+    /** The accessible name when it only shows an icon. */
+    label?: string;
+    /** As wide as the place it is in. */
+    block?: boolean;
+    /** Round ends; with an icon alone, a full circle. */
+    round?: boolean;
+  }>();
+
+  // A button in a shadow root belongs to no form outside it, so the form gets a native one that
+  // nobody sees: the one Enter presses, and the one this presses.
+  let native: HTMLButtonElement | null = null;
+
+  function guard(event: Event) {
+    // The page already heard the press on this component: it does not hear another one.
+    event.stopPropagation();
+    if (disabled || loading) event.preventDefault();
+  }
+
+  onConnect((host) => {
+    const button = document.createElement("button");
+    button.type = "submit";
+    button.hidden = true;
+    button.slot = "native";
+    button.addEventListener("click", guard);
+    host.append(button);
+    native = button;
+    return () => button.remove();
+  });
+
+  function send() {
+    native?.click();
+  }
+}
+
+<fud-submit data-block=@(block ? "" : undefined)>
+  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="press">
+    <fud-button
+      .variant=@variant
+      .size=@size
+      .label=@label
+      .block=@block
+      .round=@round
+      .disabled=@disabled
+      .loading=@loading
+      .loadingLabel=@loadingLabel
+      @click=@send><slot name="start" slot="start"></slot><slot></slot><slot name="end" slot="end"></slot></fud-button>
+  </template>
+</fud-submit>

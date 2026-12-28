@@ -30,5 +30,5 @@ test('loading is not disabled, and nothing is told when it is not loading', asyn
 
 test.each(['secondary', 'ghost', 'danger'] as const)('%s is drawn with its own class, and no other', async (variant) => {
   const t = await mount(FudButton, { props: cases[variant] });
-  expect([...t.query('button')!.classList]).toEqual([variant]);
+  expect([...t.query('button')!.classList]).toEqual(['press', variant]);
 });

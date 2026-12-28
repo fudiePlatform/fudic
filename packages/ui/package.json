@@ -25,6 +25,7 @@
   "files": [
     "src/components",
     "src/examples",
+    "src/styles",
     "!src/**/*.test.ts",
     "!src/**/*.fixture.ts",
     "fudic.json",
@@ -57,13 +58,20 @@
   "peerDependencies": {
     "@fudic/core": "workspace:*",
     "@fudic/dom": "workspace:*",
-    "@fudic/forms": "workspace:*"
+    "@fudic/forms": "workspace:*",
+    "@fudic/i18n": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@fudic/i18n": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@fudic/core": "workspace:*",
     "@fudic/dom": "workspace:*",
     "@fudic/forms": "workspace:*",
     "@fudic/http": "workspace:*",
+    "@fudic/i18n": "workspace:*",
     "@fudic/ssr": "workspace:*",
     "@fudic/terms": "workspace:*",
     "@fudic/testing": "workspace:*",

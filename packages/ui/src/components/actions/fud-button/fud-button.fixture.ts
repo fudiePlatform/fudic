@@ -20,5 +20,6 @@ export default {
   end: { $content: `Next${AT_END}` },
   'icon-alone': { label: 'Add', $content: ICON },
   'small-icon-alone': { size: 'sm', label: 'Add', $content: ICON },
+  round: { round: true, label: 'Add', $content: ICON },
   block: { block: true, $content: 'Save' },
 } satisfies Fixtures<$Props>;

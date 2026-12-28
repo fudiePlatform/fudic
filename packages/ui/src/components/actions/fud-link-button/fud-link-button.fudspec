@@ -1,0 +1,58 @@
+component fud-link-button
+
+criterion it-is-a-link-named-by-its-text
+  given
+    props text
+  then
+    visible role:link/"Read more"
+    count role:button 0
+
+criterion it-goes-where-it-says
+  given
+    props text
+  then
+    attribute role:link href "/docs"
+
+criterion it-needs-no-code
+  given
+    props text
+  then
+    visible fud-link-button
+    needs-no-code fud-link-button
+
+criterion it-is-big-enough-for-a-finger
+  given
+    props text
+  then
+    min-height role:link 44
+
+criterion a-small-icon-alone-is-pressed-as-easily-too
+  given
+    props small-icon-alone
+  then
+    visible role:link/"Docs"
+    press-area role:link 44
+
+criterion an-icon-goes-after-the-text
+  given
+    props end
+  then
+    slotted svg end
+    visible svg
+    visible role:link/"Next"
+
+# Its corners are gone, and a finger that lands where they were still presses it.
+criterion round-with-an-icon-alone-is-a-circle
+  given
+    props round
+  then
+    circle role:link
+    min-width role:link 44
+    press-area role:link 44
+
+criterion a-block-link-takes-the-whole-width
+  given
+    viewport 400 600
+    props block
+  then
+    min-width role:link 360

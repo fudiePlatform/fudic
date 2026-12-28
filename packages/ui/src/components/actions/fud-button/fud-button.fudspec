@@ -112,3 +112,12 @@ criterion a-block-button-takes-the-whole-width
     props block
   then
     min-width role:button 360
+
+# Its corners are gone, and a finger that lands where they were still presses it.
+criterion round-with-an-icon-alone-is-a-circle
+  given
+    props round
+  then
+    circle role:button
+    min-width role:button 44
+    press-area role:button 44
