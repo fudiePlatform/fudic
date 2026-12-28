@@ -183,4 +183,4 @@ pyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@font-face/size-adjust" target="_blank" rel="noopener"><code>size-adjust</code></a>: la fuente de respaldo con las medidas de la otra.</li>
 </ul>
 
-@render pager(prev: "/docs/styles/guide", prevTitle: @t("La guía de estilos"), next: "/docs/styles/delivery", nextTitle: @t("Cómo llega el CSS"))
+@render pager(prev: "/docs/styles/icons", prevTitle: @t("Los iconos"), next: "/docs/styles/delivery", nextTitle: @t("Cómo llega el CSS"))

@@ -110,12 +110,13 @@
         </details>
       </li>
       <li>
-        <details class="chapter" open=@(current === "styles" || current === "styles-shared" || current === "styles-guide" || current === "styles-brand" || current === "styles-delivery")>
+        <details class="chapter" open=@(current === "styles" || current === "styles-shared" || current === "styles-guide" || current === "styles-icons" || current === "styles-brand" || current === "styles-delivery")>
           <summary>Estilos</summary>
           <ol>
             <li><a href="/docs/styles" aria-current=@(current === "styles" ? "page" : null)>El CSS de un componente</a></li>
             <li><a href="/docs/styles/shared" aria-current=@(current === "styles-shared" ? "page" : null)>Hojas compartidas</a></li>
             <li><a href="/docs/styles/guide" aria-current=@(current === "styles-guide" ? "page" : null)>La guía de estilos</a></li>
+            <li><a href="/docs/styles/icons" aria-current=@(current === "styles-icons" ? "page" : null)>Los iconos</a></li>
             <li><a href="/docs/styles/brand" aria-current=@(current === "styles-brand" ? "page" : null)>La marca</a></li>
             <li><a href="/docs/styles/delivery" aria-current=@(current === "styles-delivery" ? "page" : null)>Cómo llega el CSS</a></li>
         </ol>

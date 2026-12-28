@@ -1,0 +1,160 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Los iconos · Fudic</title>
+  <meta name="description" content="Un icono es un fichero SVG en la guía de estilos. Se usa por su nombre, toma el color del texto y cada página lleva solo los que usa.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Los iconos · Fudic">
+  <meta property="og:description" content="Un icono es un fichero SVG en la guía de estilos. Se usa por su nombre, toma el color del texto y cada página lleva solo los que usa.">
+  <meta property="og:url" content="https://fudic.dev/docs/styles/icons">
+  <meta property="og:site_name" content="Fudic">
+  <style>
+    .icon-sample { display: block; width: 3rem; height: 3rem; mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }
+    @media (forced-colors: active) { .icon-sample { background: CanvasText; } }
+  </style>
+</head>
+
+@section nav {
+  @render docsNav("styles-icons")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#add">Añadir un icono</a></li>
+        <li><a href="#css">Dibujarlo con CSS</a></li>
+        <li><a href="#prop">Recibirlo por una prop</a></li>
+        <li><a href="#data">Cuando depende de un dato</a></li>
+        <li><a href="#page">Lo que lleva cada página</a></li>
+        <li><a href="#pasted">Un SVG pegado</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Los iconos</h1>
+
+<p>Un icono es un fichero <code>.svg</code> en la <a href="/docs/styles/guide">guía de estilos</a>. Se usa por su nombre, toma el color del texto, y cada página lleva solo los iconos que usa.</p>
+
+<h2 id="add">Añadir un icono</h2>
+
+<p>Deja el fichero en la carpeta <code>icons/</code> de tus piezas. El nombre del icono es el del fichero:</p>
+
+<ui-code>
+<pre translate="no"><code>src/guide/icons/logo.svg     logo
+src/guide/icons/close.svg    close, en lugar del de @@fudic/guide</code></pre>
+</ui-code>
+
+<ul>
+  <li>El <code>&lt;svg&gt;</code> necesita <code>viewBox</code>, porque sin ese atributo no se puede cambiar de tamaño.</li>
+  <li>El nombre lleva minúsculas, números y guiones: <code>arrow-up.svg</code>.</li>
+  <li><code>@@fudic/guide</code> trae solo los iconos que necesitan sus piezas y los componentes de Fudic. No es una colección.</li>
+</ul>
+
+<p><code>fudic guide list</code> enseña los iconos junto a las piezas, y <code>/_guide</code> los dibuja todos. Para cambiar uno de la guía, cópialo a tu proyecto:</p>
+
+<ui-code>
+<pre translate="no"><code>fudic guide eject icons/close</code></pre>
+</ui-code>
+
+<h2 id="css">Dibujarlo con CSS</h2>
+
+<p>Cada icono es una custom property, <code>--guide-icon-</code> y su nombre. Las custom properties se heredan, así que el icono llega también dentro de un componente. Se dibuja como máscara sobre un fondo del color del texto:</p>
+
+<ui-code>
+<pre translate="no"><code>.close &#123;
+  width: 1em;
+  height: 1em;
+  mask: var(--guide-icon-close) center / contain no-repeat;
+  background: currentColor;
+&#125;
+
+@@media (forced-colors: active) &#123;
+  .close &#123; background: CanvasText; &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>Este es el icono <code>close</code>, dibujado así en esta página:</p>
+
+<span class="icon-sample"></span>
+
+<p>La segunda regla es para el modo de alto contraste. En ese modo el navegador cambia los fondos, y sin esa regla el icono no se vería.</p>
+
+<h2 id="prop">Recibirlo por una prop</h2>
+
+<p>Un componente que recibe un icono declara la prop con el tipo <code>Icon</code>, que es la unión de los nombres de tu proyecto. No hay que importarlo:</p>
+
+<ui-code .path="src/components/app-icon/app-icon.fud">
+<pre translate="no"><code>@@code &#123;
+  const &#123; name &#125; = props&lt;&#123;
+    /** The icon to draw. */
+    name: Icon;
+  &#125;&gt;();
+&#125;
+
+&lt;app-icon&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;span class="icon" style:mask-image=@@("var(--guide-icon-" + name + ")")&gt;&lt;/span&gt;
+  &lt;/template&gt;
+&lt;/app-icon&gt;</code></pre>
+</ui-code>
+
+<p>Al escribir <code>.name="…"</code>, el editor ofrece los iconos que hay, y uno que no existe es un error de tipos. Al añadir un fichero a la carpeta, su nombre aparece sin reiniciar nada.</p>
+
+<h2 id="data">Cuando depende de un dato</h2>
+
+<p>Fudic lee en el código qué iconos necesita cada página, así que los nombres tienen que estar escritos. Si hay dos posibles, se escriben los dos:</p>
+
+<ui-code>
+<pre translate="no"><code>&lt;app-icon .name=@@(open ? "arrow-up" : "arrow-down")&gt;&lt;/app-icon&gt;</code></pre>
+</ui-code>
+
+<p>Si el icono depende de un dato, los nombres van en un objeto de <code>@@code</code>, y la página lleva todos los del objeto:</p>
+
+<ui-code>
+<pre translate="no"><code>@@code &#123;
+  const ICONS: Record&lt;string, Icon&gt; = &#123; paid: "check", late: "warning" &#125;;
+&#125;
+…
+&lt;app-icon .name=@@ICONS[order.state]&gt;&lt;/app-icon&gt;</code></pre>
+</ui-code>
+
+<p>Cualquier otra expresión es un error (<a href="/docs/reference/diagnostics/FUD1640"><code>FUD1640</code></a>), porque la página se publicaría sin ese icono.</p>
+
+<h2 id="page">Lo que lleva cada página</h2>
+
+<p>Puedes tener doscientos iconos: una página que usa tres lleva tres. Fudic mira la ruta, su layout y todos sus componentes, y escribe los iconos en el CSS de la página. Van en el HTML o en una hoja, según <a href="/docs/styles/delivery">cómo llega el CSS</a>.</p>
+
+<ul>
+  <li>Cada dibujo va una vez, aunque se use muchas.</li>
+  <li>Un icono dentro de un <code>@@if</code> que aún no se pinta también va, y al abrirlo no se pide nada a la red.</li>
+  <li>Una página sin iconos no lleva nada.</li>
+</ul>
+
+<h2 id="pasted">Un SVG pegado</h2>
+
+<p>Un <code>&lt;svg&gt;</code> escrito en el markup es HTML estándar y funciona igual que siempre. Conserva sus colores, así que es la forma de poner un logo de varios. Va en la página donde se escribe, tantas veces como se escriba.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>Un fichero de <code>icons/</code> sin <code>viewBox</code>, que no es un SVG o con un nombre no válido detiene el build (<a href="/docs/reference/diagnostics/FUD1641"><code>FUD1641</code></a>).</li>
+  <li>Un CSS que lee un icono que no existe también lo detiene (<a href="/docs/reference/diagnostics/FUD1642"><code>FUD1642</code></a>).</li>
+  <li>El navegador trata la máscara como una imagen, y la política de seguridad necesita <code>img-src data:</code>. Los ficheros que crea <code>fudic new</code> ya la llevan, y el build avisa si falta (<a href="/docs/reference/diagnostics/FUD1545"><code>FUD1545</code></a>).</li>
+  <li>El nombre <code>Icon</code> es global. Un <code>Icon</code> que declares o importes en un fichero es el tuyo en ese fichero.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask" target="_blank" rel="noopener"><code>mask</code></a>: cómo un dibujo recorta un fondo.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox" target="_blank" rel="noopener"><code>viewBox</code></a>: el lienzo de un SVG.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@media/forced-colors" target="_blank" rel="noopener"><code>forced-colors</code></a>: el modo de alto contraste.</li>
+</ul>
+
+@render pager(prev: "/docs/styles/guide", prevTitle: @t("La guía de estilos"), next: "/docs/styles/brand", nextTitle: @t("La marca"))

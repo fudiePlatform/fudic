@@ -1,7 +1,8 @@
 /**
  * What the icons of the guide rest on, in the four engines people use: a custom property of the
  * page that holds an SVG reaches a shadow root, where `mask` draws it in the colour of the text.
- * A page of its own and no build: if an engine stops doing this, it says so by itself.
+ * The first ones on a page of their own and no build: if an engine stops doing this, they say so by
+ * themselves. The last, on a page of the website as it is published.
  */
 
 import { expect, test, type Page } from '@playwright/test';
@@ -24,9 +25,9 @@ const PAGE = `<!doctype html><html lang="en"><head><style>
 
 type Rgb = readonly [number, number, number];
 
-/** The colour in the middle and in the corner of what `id` draws, read from a picture of it. */
+/** The colour in the middle and in the corner of what the selector `id` finds, read from a picture of it. */
 async function drawn(page: Page, id: string): Promise<{ middle: Rgb; corner: Rgb }> {
-  const png = (await page.locator(`#${id}`).screenshot()).toString('base64');
+  const png = (await page.locator(id).screenshot()).toString('base64');
   return page.evaluate(async (data) => {
     const image = new Image();
     image.src = `data:image/png;base64,${data}`;
@@ -52,11 +53,11 @@ function near(actual: Rgb, expected: Rgb): void {
 test('an icon by name takes the colour of the text, in light and in dark', async ({ page }) => {
   await page.setContent(PAGE);
   await page.emulateMedia({ colorScheme: 'light' });
-  const light = await drawn(page, 'named');
+  const light = await drawn(page, '#named');
   near(light.middle, [200, 0, 0]);
   near(light.corner, [255, 255, 255]);
   await page.emulateMedia({ colorScheme: 'dark' });
-  const dark = await drawn(page, 'named');
+  const dark = await drawn(page, '#named');
   near(dark.middle, [0, 0, 200]);
   near(dark.corner, [0, 0, 0]);
 });
@@ -65,7 +66,7 @@ test('an icon by name is seen with high contrast', async ({ page, browserName })
   test.skip(browserName === 'webkit', 'Safari has no forced colours');
   await page.setContent(PAGE);
   await page.emulateMedia({ forcedColors: 'active' });
-  const { middle, corner } = await drawn(page, 'named');
+  const { middle, corner } = await drawn(page, '#named');
   const apart = middle.reduce((sum, channel, i) => sum + Math.abs(channel - corner[i]!), 0);
   expect(apart, `${middle} on ${corner}`).toBeGreaterThan(300);
 });
@@ -73,7 +74,27 @@ test('an icon by name is seen with high contrast', async ({ page, browserName })
 test('an SVG pasted inside a component keeps its own colours', async ({ page }) => {
   await page.setContent(PAGE);
   await page.emulateMedia({ colorScheme: 'light' });
-  const { middle, corner } = await drawn(page, 'pasted');
+  const { middle, corner } = await drawn(page, '#pasted');
   near(middle, [0, 128, 0]);
   near(corner, [255, 255, 255]);
+});
+
+test('a published page draws an icon of the guide, and its policy blocks nothing', async ({ page }) => {
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    Object.assign(window, { seen });
+    document.addEventListener('securitypolicyviolation', (e) => seen.push(`${e.violatedDirective} ${e.blockedURI}`));
+  });
+  await page.goto('/docs/styles/icons');
+  // The cross goes through the middle, and leaves the middle of each side empty.
+  const { middle } = await drawn(page, '.icon-sample');
+  const ink = await page.locator('.icon-sample').evaluate((el) => {
+    const canvas = document.createElement('canvas').getContext('2d')!;
+    canvas.fillStyle = getComputedStyle(el).color;
+    canvas.fillRect(0, 0, 1, 1);
+    const [r = 0, g = 0, b = 0] = canvas.getImageData(0, 0, 1, 1).data;
+    return [r, g, b] as const;
+  });
+  near(middle, ink);
+  expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual([]);
 });

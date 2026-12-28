@@ -137,6 +137,7 @@ guide       42 pieces                                        @@fudic/guide</code
   <li>La escala de texto, con cada tamaño a 360, 768 y 1200 píxeles de ancho. Los tres más grandes crecen con la pantalla, con <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp" target="_blank" rel="noopener"><code>clamp()</code></a>.</li>
   <li>Las fuentes, los pesos, los espacios, los radios y las sombras.</li>
   <li>Cada pieza pintada, con su origen. Las que copiaste al proyecto se ven resaltadas.</li>
+  <li>Cada <a href="/docs/styles/icons">icono</a> dibujado, con su nombre y su fichero.</li>
 </ul>
 
 <p>La página se escribe a partir de los ficheros del proyecto, así que al guardar un cambio en la marca o en una pieza, se recarga con él. Es útil tenerla abierta en una pestaña mientras revisas una página de la app en otra.</p>
@@ -247,4 +248,4 @@ Extracted input into libs/brand/src/guide
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@import" target="_blank" rel="noopener"><code>@@import</code></a>: cómo <code>guide.css</code> reúne sus piezas.</li>
 </ul>
 
-@render pager(prev: "/docs/styles/shared", prevTitle: @t("Hojas compartidas"), next: "/docs/styles/brand", nextTitle: @t("La marca"))
+@render pager(prev: "/docs/styles/shared", prevTitle: @t("Hojas compartidas"), next: "/docs/styles/icons", nextTitle: @t("Los iconos"))

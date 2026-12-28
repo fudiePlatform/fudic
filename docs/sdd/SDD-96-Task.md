@@ -1,7 +1,7 @@
 # SDD-96 — Tareas
 
 > **SDD:** [SDD-96 — Los iconos de la guía](./SDD-96-iconos-de-la-guia.md)
-> **Progreso:** 12 / 13 — falta la documentación (13) y el cierre en GitHub.
+> **Progreso:** 13 / 13 escritas; falta `close` en verde en GitHub.
 >
 > **Orden.** Primero lo que puede tumbar el diseño: que se vea en los cuatro navegadores (fase 1).
 > Después el registro, lo que lleva cada página, y lo que lo enseña.
@@ -37,5 +37,5 @@
 
 ## Fase 5 — Cierre
 
-- [ ] **13.** `close.svg` en `@fudic/guide`, su README, la página de iconos de la documentación, las
+- [x] **13.** `close.svg` en `@fudic/guide`, su README, la página de iconos de la documentación, las
   notas de cambios y la guía del MCP.

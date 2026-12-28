@@ -30,7 +30,7 @@ const ICON = `@code {
   const { name } = props<{ name: Icon }>();
 }
 <app-icon>
-  <template shadowrootmode="open"><i>@name</i></template>
+  <template shadowrootmode="open"><span style:mask-image=@("var(--guide-icon-" + name + ")")></span></template>
 </app-icon>
 `;
 
@@ -138,6 +138,10 @@ describe('the icons of each page', () => {
   it('are the ones it uses out of 202, each once, the one of a closed @if too', () => {
     expect(built.said).not.toContain('FUD16');
     expect(declared(built.file('index.html'))).toEqual(['close', 'i7', 'logo']);
+  });
+
+  it('are drawn by the component that is given their name', () => {
+    expect(built.file('index.html')).toMatch(/style="mask-image: ?var\(--guide-icon-logo\);?"/u);
   });
 
   it('are none in a page that uses none', () => {

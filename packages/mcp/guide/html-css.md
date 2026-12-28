@@ -331,3 +331,16 @@ Every project starts with one: a standalone app has it in `src/guide/`, a worksp
 - Edit the guide where it is: change a token in `tokens.css`, a piece in its file. Restyling one
   zone or one component of the app is setting a token on it, in a sheet the layout links:
   `.promo { --guide-accent: #0f7b3f; }`.
+- **Icons are files**: `icons/close.svg` in the guide is the icon `close`, and any CSS of the page or
+  of a component draws it as a mask, in the colour of the text:
+
+```css
+.close { mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }
+@media (forced-colors: active) { .close { background: CanvasText; } }
+```
+
+- A prop that takes one is of the global type `Icon`. Give it a name written in the code, a `? :`
+  between names, or an entry of `const ICONS: Record<string, Icon> = { … }`: a page carries only the
+  icons fudic can read there, and any other value is `FUD1640`.
+- Which icons there are is in `fudic_symbols { kind: "tokens" }`. Never invent one nor download a
+  collection: ask the user for the `.svg`, which needs a `viewBox`.

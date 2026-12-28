@@ -331,3 +331,16 @@ crea una donde no la hay. Se nombra en `fudic.json`:
 - La guía se edita donde está: un token en `tokens.css`, un trozo en su fichero. Retocar una zona
   o un componente de la app es poner un token sobre él, en una hoja que enlaza el layout:
   `.promo { --guide-accent: #0f7b3f; }`.
+- **Los iconos son ficheros**: `icons/close.svg` en la guía es el icono `close`, y cualquier CSS de la
+  página o de un componente lo dibuja como máscara, con el color del texto:
+
+```css
+.close { mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }
+@media (forced-colors: active) { .close { background: CanvasText; } }
+```
+
+- Una prop que recibe uno es del tipo global `Icon`. Dale un nombre escrito en el código, un `? :`
+  entre nombres, o una entrada de `const ICONS: Record<string, Icon> = { … }`: una página lleva solo
+  los iconos que fudic puede leer ahí, y cualquier otro valor es `FUD1640`.
+- Qué iconos hay está en `fudic_symbols { kind: "tokens" }`. No inventes ninguno ni descargues una
+  colección: pide al usuario el `.svg`, que necesita un `viewBox`.
