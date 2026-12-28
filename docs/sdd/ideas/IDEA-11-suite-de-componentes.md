@@ -268,11 +268,15 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 - **Mientras llega y si falla:** un color o una miniatura de fondo, y algo legible si no carga.
 - **Accesibilidad:** `alt` obligatorio, y vacío si es un adorno. En una figura, el pie no sustituye al `alt`.
 
-**Lo que hoy falta en fudic para esto.** El build publica con su hash la imagen de un `src`, pero **no las de
-un `srcset`**: `packages/compiler/src/emit/assets.ts` lo deja dicho como pendiente. Tampoco genera los
-tamaños ni los formatos a partir de un original, que es lo que ahorra el trabajo de verdad. Lo primero hay
-que resolverlo antes del componente. Lo segundo es una decisión de Pedro, porque pide una herramienta de
-imágenes en el build: seguramente una SDD propia, como pasó con los iconos.
+**Fudic no hace nada con las imágenes**, y Pedro lo recordó al cierre. No las redimensiona, no las comprime
+ni cambia su formato. Lo único que hace es publicar con su hash la de un `src`. Por eso:
+
+- **El componente trabaja con las imágenes que le den:** quien lo usa trae sus tamaños y sus formatos, o las
+  direcciones de su servicio de imágenes, y el componente escribe bien el `srcset`, el `sizes` y lo demás.
+- **Antes hay que resolver el `srcset` en el build:** los ficheros locales que nombra no se publican.
+  `packages/compiler/src/emit/assets.ts` lo deja dicho como pendiente.
+- **Generar los tamaños desde un original** sería otra cosa, con una herramienta de imágenes en el build. No
+  está pedido: si algún día se quiere, lo decide Pedro y va en su propia SDD.
 
 ### Orden propuesto
 
