@@ -12,6 +12,10 @@
       <li><a href="/components/switch" aria-current=@(current === "switch" ? "page" : null)>Interruptor</a></li>
       <li><a href="/components/text-field" aria-current=@(current === "text-field" ? "page" : null)>Campo de texto</a></li>
     </ul>
+    <p class="nav-category">Imágenes</p>
+    <ul>
+      <li><a href="/components/icon" aria-current=@(current === "icon" ? "page" : null)>Icono</a></li>
+    </ul>
     <p class="nav-category">Capas</p>
     <ul>
       <li><a href="/components/dialog" aria-current=@(current === "dialog" ? "page" : null)>Diálogo</a></li>

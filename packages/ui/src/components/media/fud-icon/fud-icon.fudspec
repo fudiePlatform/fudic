@@ -1,0 +1,80 @@
+component fud-icon
+
+criterion draws-an-icon-by-its-name
+  given
+    props named
+  then
+    visible fud-icon
+
+# With no size it is as big as the text beside it: 16 pixels in a page that changes nothing.
+criterion is-as-big-as-the-text
+  given
+    props named
+  then
+    min-width fud-icon 16
+    min-height fud-icon 16
+
+criterion small-is-16-pixels
+  given
+    props small
+  then
+    min-width fud-icon 16
+
+criterion medium-is-20-pixels
+  given
+    props medium
+  then
+    min-width fud-icon 20
+    min-height fud-icon 20
+
+criterion large-is-24-pixels
+  given
+    props large
+  then
+    min-width fud-icon 24
+    min-height fud-icon 24
+
+# Beside a text that already says it, an icon is noise in a screen reader.
+criterion without-label-screen-readers-skip-it
+  given
+    props named
+  then
+    count role:img 0
+
+criterion an-empty-label-is-no-label
+  given
+    props empty-label
+  then
+    count role:img 0
+
+criterion with-label-screen-readers-say-it
+  given
+    props labelled
+  then
+    visible role:img/"Close"
+
+criterion draws-the-svg-written-inside
+  given
+    props pasted
+  then
+    visible svg
+    slotted svg default
+
+criterion the-svg-written-inside-takes-the-size
+  given
+    props pasted-large
+  then
+    min-width svg 24
+    min-height svg 24
+
+criterion the-svg-written-inside-is-decoration-too
+  given
+    props pasted
+  then
+    count role:img 0
+
+criterion the-svg-written-inside-can-have-a-label
+  given
+    props pasted-labelled
+  then
+    visible role:img/"In stock"

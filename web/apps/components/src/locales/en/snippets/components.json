@@ -42,17 +42,29 @@
       "where": "src/snippets/components.fud",
       "at": 6
     },
+    "d18c7b62": {
+      "source": "Imágenes",
+      "translation": "Images",
+      "where": "src/snippets/components.fud",
+      "at": 7
+    },
+    "e020bbf4": {
+      "source": "Icono",
+      "translation": "Icon",
+      "where": "src/snippets/components.fud",
+      "at": 8
+    },
     "05d29037": {
       "source": "Capas",
       "translation": "Overlays",
       "where": "src/snippets/components.fud",
-      "at": 7
+      "at": 9
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Dialog",
       "where": "src/snippets/components.fud",
-      "at": 8
+      "at": 10
     }
   }
 }

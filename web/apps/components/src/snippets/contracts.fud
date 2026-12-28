@@ -140,6 +140,53 @@
   </div>
 }
 
+@snippet fudIconCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/media/fud-icon.fud&quot;&gt;
+
+&lt;head&gt;
+  &lt;style&gt;
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-4);
+    }
+    .accent {
+      color: var(--guide-accent);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;fud-icon-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot;&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;fud-icon .name=&quot;close&quot; .size=&quot;sm&quot;&gt;&lt;/fud-icon&gt;
+      &lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;
+      &lt;fud-icon .name=&quot;close&quot; .size=&quot;lg&quot;&gt;&lt;/fud-icon&gt;
+      &lt;span class=&quot;accent&quot;&gt;&lt;fud-icon .name=&quot;close&quot;&gt;&lt;/fud-icon&gt; In the colour of its text&lt;/span&gt;
+      &lt;fud-icon .size=&quot;lg&quot; .label=&quot;In stock&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot; fill=&quot;teal&quot;/&gt;&lt;/svg&gt;&lt;/fud-icon&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/fud-icon-example&gt;</code></pre>
+}
+
+@snippet fudIconContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>name</code></th><td><code>Icon</code></td><td></td><td>The icon of the guide to draw: a file of its <code>icons/</code> folder. Without it, what is between the tags.</td></tr>
+<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td></td><td>&quot;sm&quot; is 16 pixels, &quot;md&quot; 20 and &quot;lg&quot; 24. Without it, as big as the text beside it.</td></tr>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>What the icon means, when no text beside it says so. Without it, screen readers skip the icon.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li>The content between its tags</li></ul>
+  </div>
+}
+
 @snippet fudDialogCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/overlays/fud-dialog.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-button.fud&quot;&gt;

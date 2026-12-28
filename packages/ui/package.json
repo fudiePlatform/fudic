@@ -36,6 +36,8 @@
     "./actions/*.fud": "./src/components/actions/*/*.fud",
     "./forms/*.example.fud": "./src/components/forms/*/*.example.fud",
     "./forms/*.fud": "./src/components/forms/*/*.fud",
+    "./media/*.example.fud": "./src/components/media/*/*.example.fud",
+    "./media/*.fud": "./src/components/media/*/*.fud",
     "./overlays/*.example.fud": "./src/components/overlays/*/*.example.fud",
     "./overlays/*.fud": "./src/components/overlays/*/*.fud"
   },

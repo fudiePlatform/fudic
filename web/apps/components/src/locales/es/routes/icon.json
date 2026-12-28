@@ -1,0 +1,94 @@
+{
+  "routes/icon.fud": {
+    "56523255": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/icon.fud",
+      "at": 3
+    },
+    "d0ba252f": {
+      "source": "Icono · Componentes de Fudic",
+      "translation": "Icono · Componentes de Fudic",
+      "where": "src/routes/icon.fud",
+      "at": 0
+    },
+    "b36ddf03": {
+      "source": "El icono de Fudic: por su nombre o con un SVG escrito dentro, del color y del tamaño del texto que tiene al lado.",
+      "translation": "El icono de Fudic: por su nombre o con un SVG escrito dentro, del color y del tamaño del texto que tiene al lado.",
+      "where": "src/routes/icon.fud",
+      "at": 1
+    },
+    "c5f39dd9": {
+      "source": "Un icono de tu guía de estilos, por su nombre.",
+      "translation": "Un icono de tu guía de estilos, por su nombre.",
+      "where": "src/routes/icon.fud",
+      "at": 2
+    },
+    "0ec65298": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/icon.fud",
+      "at": 4
+    },
+    "89bd6adb": {
+      "source": "De varios colores",
+      "translation": "De varios colores",
+      "where": "src/routes/icon.fud",
+      "at": 5
+    },
+    "7239887f": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/icon.fud",
+      "at": 6
+    },
+    "243ca3bb": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/icon.fud",
+      "at": 7
+    },
+    "fe8b6527": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/icon.fud",
+      "at": 8
+    },
+    "0e188a54": {
+      "source": "Icono",
+      "translation": "Icono",
+      "where": "src/routes/icon.fud",
+      "at": 9
+    },
+    "98d159f4": {
+      "source": "Un <0>icono de tu guía de estilos</0>, por su nombre. También vale un <1><svg></1> escrito dentro.",
+      "translation": "Un <0>icono de tu guía de estilos</0>, por su nombre. También vale un <1><svg></1> escrito dentro.",
+      "where": "src/routes/icon.fud",
+      "at": 10
+    },
+    "236fbc42": {
+      "source": "Un icono de colores propios los conserva. El que usa <0>currentColor</0> toma el del texto.",
+      "translation": "Un icono de colores propios los conserva. El que usa <0>currentColor</0> toma el del texto.",
+      "where": "src/routes/icon.fud",
+      "at": 11
+    },
+    "4f1f13c9": {
+      "source": "Sin <0>.label</0> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.",
+      "translation": "Sin <0>.label</0> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.",
+      "where": "src/routes/icon.fud",
+      "at": 12
+    },
+    "cff87bf9": {
+      "source": "Un icono que va solo necesita <0>.label</0> con lo que significa.",
+      "translation": "Un icono que va solo necesita <0>.label</0> con lo que significa.",
+      "where": "src/routes/icon.fud",
+      "at": 13
+    },
+    "c3187ed6": {
+      "source": "Se ve también en el modo de alto contraste.",
+      "translation": "Se ve también en el modo de alto contraste.",
+      "where": "src/routes/icon.fud",
+      "at": 14
+    }
+  }
+}

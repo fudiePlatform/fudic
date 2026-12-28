@@ -25,6 +25,7 @@
         <li><a href="#install">Instalarla</a></li>
         <li><a href="#actions">Acciones</a></li>
         <li><a href="#forms">Formularios</a></li>
+        <li><a href="#media">Imágenes</a></li>
         <li><a href="#overlays">Capas</a></li>
       </ul>
   </ui-toc>
@@ -59,6 +60,11 @@
 <ul>
   <li><a href="/components/switch">Interruptor</a>: un ajuste que está encendido o apagado.</li>
   <li><a href="/components/text-field">Campo de texto</a>: una línea de texto, con su etiqueta, su ayuda y su error.</li>
+</ul>
+
+<h2 id="media">Imágenes</h2>
+<ul>
+  <li><a href="/components/icon">Icono</a>: un icono de tu guía de estilos, por su nombre.</li>
 </ul>
 
 <h2 id="overlays">Capas</h2>

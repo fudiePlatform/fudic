@@ -5,6 +5,7 @@ const COMPONENTS = [
   ['button', 'Botón', 'fud-button-example'],
   ['switch', 'Interruptor', 'fud-switch-example'],
   ['text-field', 'Campo de texto', 'fud-text-field-example'],
+  ['icon', 'Icono', 'fud-icon-example'],
   ['dialog', 'Diálogo', 'fud-dialog-example'],
 ] as const;
 
