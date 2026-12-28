@@ -42,7 +42,8 @@
 <p>El primer proyecto se crea sin instalar nada:</p>
 
 <ui-code>
-<pre translate="no"><code>npx @@fudic/cli new shop</code></pre>
+<pre translate="no"><code>npm install -g @@fudic/cli
+fudic new shop</code></pre>
 </ui-code>
 
 <p><code>fudic new</code> deja la CLI en el proyecto como dependencia de desarrollo. Dentro, se usa con <code>npx fudic</code>, o desde los scripts de <code>package.json</code>.</p>

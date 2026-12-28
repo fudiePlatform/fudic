@@ -93,9 +93,10 @@
 <h2 id="create-an-app">1. Crea tu app</h2>
 
 <ui-code>
-<pre translate="no"><code>npx @@fudic/cli new my-app
+<pre translate="no"><code>npm install -g @@fudic/cli
+fudic new my-app
 cd my-app
-npx fudic dev</code></pre>
+fudic dev</code></pre>
 </ui-code>
 
 <p>Abre <code>http://localhost:5173/</code>: ahí está tu página de inicio. <code>fudic new --help</code> lista las opciones, como el idioma en el que nace la app.</p>
