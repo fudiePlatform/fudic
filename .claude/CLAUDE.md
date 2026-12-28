@@ -125,6 +125,8 @@ una spec aterrice.
 - **Commits de git.** Solo asunto + cuerpo. **Sin** `Co-Authored-By`, firmas ni ningún
   trailer de atribución. Commitea/pushea **solo cuando se pida explícitamente**; crea
   antes una rama desde `main`.
+- **A `main` se entra por pull request**, con el workflow `close` en verde. Se abre en borrador con
+  el primer push de la rama, que es lo que hace correr `close` en cada push. Lo fusiona Pedro.
 
 ## Restricciones — NO hacer
 

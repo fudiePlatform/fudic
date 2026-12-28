@@ -21,30 +21,29 @@ siempre **el mismo número** y salen juntos.
    git push -u origin publish-0.1.1
    ```
 
-2. **Pasar la suite completa** y esperar a que esté en verde. Son unos 12 minutos:
+2. **Abrir el pull request y fusionarlo** cuando `close` esté en verde.
 
-   ```powershell
-   gh workflow run close --ref publish-0.1.1
-   ```
-
-3. **Fusionar la rama en `main`.**
-
-4. **Pulsar el botón.** En GitHub: *Actions* → *release* → *Run workflow*, rama `main`, marcar
+3. **Pulsar el botón.** En GitHub: *Actions* → *release* → *Run workflow*, rama `main`, marcar
    **publish**. O desde la terminal:
 
    ```powershell
    gh workflow run release --ref main -f publish=true
    ```
 
-   Construye y prueba todo, publica en npm, después en el Marketplace, y crea la versión en GitHub.
+   Prueba la suite completa, los proyectos de `fudic new`, los tutoriales y la extensión en Windows,
+   Linux y macOS. Si algo falla, no publica nada.
 
-5. **Comprobarlo como un usuario**, y publicar la web:
+4. **Dar el OK.** Con todo probado, *release* se para y GitHub avisa: *Review deployments* → *release* →
+   *Approve and deploy*. Entonces publica en npm y en el Marketplace, comprueba que se puede instalar
+   desde los dos, y crea la versión en GitHub.
+
+5. **Publicar la web:**
 
    ```powershell
-   npm install -g @fudic/cli
-   fudic --version
    gh workflow run deploy-web --ref main
    ```
+
+Para probarlo todo sin publicar, lo mismo sin marcar **publish**, en cualquier rama.
 
 ## Activar el botón, una sola vez
 
@@ -53,6 +52,8 @@ Permite que GitHub publique sin contraseñas ni tokens. Hace falta que los 31 pa
 - [x] El workflow, en `main`.
 - [x] **Marketplace.** En <https://marketplace.visualstudio.com/manage>, publisher `fudic`, página
   *Trusted Publishing*: repositorio `fudiePlatform/fudic`, workflow `release.yml`, entorno vacío.
+- [ ] **Quién da el OK.** En GitHub, *Settings* → *Environments*: el entorno `release`, con Pedro en
+  *Required reviewers* y solo para la rama `main`. Sin nadie ahí, *release* se niega a publicar.
 - [ ] **npm, justo antes de pulsar el botón por primera vez.** Si en dos días no se publica nada, npm lo
   anula y hay que repetirlo. Lo hace un dueño de `@fudic` (Pedro o `alvxrog`):
 
@@ -72,9 +73,8 @@ les cambia nada.
 ## La 0.1.0, publicada el 2026-12-24
 
 Los paquetes salieron a mano, porque npm no deja automatizar un paquete que aún no existe. La extensión
-salió con el botón: menos de 5 minutos en total. Identificador: `fudic.fudic-vscode`.
-
-- [ ] Desplegar la web, que ya habla de la 0.1.0.
+salió con el botón, y cinco de sus seis plataformas hubo que volver a subirlas el 2026-12-28.
+Identificador: `fudic.fudic-vscode`.
 
 ## Si algo falla
 
@@ -82,7 +82,9 @@ salió con el botón: menos de 5 minutos en total. Identificador: `fudic.fudic-v
 
 | Qué pasa | Qué hacer |
 |---|---|
-| Se corta a la mitad | Repetir lo mismo, el botón o el comando. Lo ya publicado se salta |
+| Se corta a la mitad | *Re-run failed jobs* en esa misma ejecución. Lo ya publicado se salta |
+| El botón falla en `reviewers` | Falta quién dé el OK: ver [Activar el botón](#activar-el-botón-una-sola-vez) |
+| El botón falla en `installed` | Está en npm, pero un proyecto nuevo no pasa sus tests. Leer el log; si es de fudic, sacar la siguiente |
 | Un paquete nuevo sale como `0.0.0-stage` en npm | Normal: npm lo revisa unos minutos y después muestra el bueno |
 | npm pide la verificación en cada paquete | Marcar la casilla de los 5 minutos en la página que abre |
 | Al subir un `.vsix` a mano: «ReCaptcha token is invalid» | Es el navegador, no el fichero. Probar con Edge, o usar el botón |

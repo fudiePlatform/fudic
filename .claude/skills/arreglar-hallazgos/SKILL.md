@@ -56,7 +56,7 @@ en su fichero. Un hallazgo con decisión pendiente se le pregunta antes, con una
    recupéralo enseguida).
 7. **Márcalos y haz commit** (uno por hallazgo, o uno por tanda si son triviales) y push: en la rama
    en que trabaja la sesión (la de su worktree, nunca `main`) se hace commit y push al cerrar cada
-   paso sin preguntar.
+   paso sin preguntar. El primer push abre el pull request en borrador; Pedro lo fusiona.
 
 ## Marcar un hallazgo resuelto
 
