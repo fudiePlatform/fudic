@@ -47,6 +47,7 @@ import { adoptedStyleDiagnostics, styleChoiceOf, type StyleChoice } from './styl
 import { governFile, projectPolicies } from './govern.js';
 import { headersDiagnostics } from './headers.js';
 import { mountGlobals } from './globals.js';
+import { iconFsOf, iconProblems, IconRegistry } from './icons.js';
 import { echoes } from './one-voice.js';
 import { FUD_EXTRA_FILE_EXTENSIONS, fudLanguagePlugin } from './language-plugin.js';
 import { implementationsOf, type Implementations } from './implementations.js';
@@ -137,6 +138,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
   const keyOf = (path: string): string => (caseSensitive ? toPosix(path) : toPosix(path).toLowerCase());
   const inputs = new Map<string, string>();
   let mounted: Mounted | undefined;
+  const icons = new IconRegistry(iconFsOf(fs));
 
   const mount = (): Mounted => {
     const index = new FudIndex(fs, describeFud);
@@ -207,7 +209,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       getCompilationSettings: () => commandLine.options,
       getProjectReferences: () => commandLine.projectReferences,
     });
-    mountGlobals(languageServiceHost, root);
+    mountGlobals(languageServiceHost, root, () => [...icons.at(root).icons.keys()]);
 
     return {
       index,
@@ -343,6 +345,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
           ...(baseline === undefined ? [] : fudBaselineDiagnostics(program, root.document, baseline)),
           ...(requiresTrusted(entry.path) ? fudTrustedTypesDiagnostics(program, root.document) : []),
           ...adopted(entry, root.document),
+          ...iconProblems(root.document, state.index, icons.namesFor(entry.path, policies.projectOf(entry.path)?.root)),
         ],
         policies.policyOf(entry.path),
         { parsed: root.document, complete: true },
@@ -502,8 +505,9 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     },
 
     invalidate(path) {
-      if (mounted === undefined) return;
       const posix = toPosix(path);
+      icons.invalidate(posix);
+      if (mounted === undefined) return;
       // The options, the file list and every resolution depend on it: start over. So do the
       // packages installed, which a module that did not resolve before may now be (finding 142).
       if (/(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix) || DEPENDENCIES.test(posix)) {

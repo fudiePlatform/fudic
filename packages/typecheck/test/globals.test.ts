@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type * as ts from 'typescript';
-import { GLOBALS_DTS, GLOBALS_FILE_NAME, mountGlobals } from '../src/index.js';
+import { GLOBALS_DTS, GLOBALS_FILE_NAME, iconTypeOf, mountGlobals } from '../src/index.js';
 
 /** A language service host with `files` in it, and nothing else. */
 function fakeHost(files: readonly string[]): ts.LanguageServiceHost {
@@ -58,4 +58,24 @@ describe('mountGlobals', () => {
     expect(mountGlobals(fakeHost([`C:\\p\\${GLOBALS_FILE_NAME}`]), 'C:/p')).toBe(false);
   });
 
+  it('ends with the icons of the project, a new version each time they change', () => {
+    let icons = ['close'];
+    const host = { ...fakeHost([]), getProjectVersion: () => '3' };
+    mountGlobals(host, '/p', () => icons);
+    const name = `/p/${GLOBALS_FILE_NAME}`;
+
+    expect(host.readFile(name)).toBe(`${GLOBALS_DTS}${iconTypeOf(['close'])}`);
+    const [file, project] = [host.getScriptVersion(name), host.getProjectVersion()];
+    expect([host.getScriptVersion(name), host.getProjectVersion()]).toEqual([file, project]);
+    icons = ['close', 'logo'];
+    expect(host.getScriptVersion(name)).not.toBe(file);
+    expect(host.getProjectVersion()).not.toBe(project);
+    expect(host.getScriptSnapshot(name)?.getText(0, 1e6)).toContain('type Icon = "close" | "logo";');
+  });
+
+  it('has nothing to add to a host with no version of the project', () => {
+    const host: ts.LanguageServiceHost = fakeHost([]);
+    mountGlobals(host, '/p', () => []);
+    expect(host.getProjectVersion).toBeUndefined();
+  });
 });

@@ -40,6 +40,8 @@ import {
   guideAdoptionDiagnostics,
   ownStyleCss,
   headingDiagnostics,
+  graphIconProps,
+  iconDiagnostics,
   shadowSurface,
   type Diagnostic,
   type GuidePiece,
@@ -57,6 +59,7 @@ import {
   type LocaleCompile,
 } from '@fudic/compiler';
 import { FUD0170, FUD0744 } from '@fudic/diagnostics';
+import type { GuideIcon } from '@fudic/resolve';
 import { echoes } from '@fudic/typecheck/problems';
 import { sheetModule, snippetModule } from './snippet-modules.js';
 
@@ -207,6 +210,8 @@ export interface ProjectStyles {
   iconFor(file: string): string | undefined;
   /** The pieces of the guides a component defined in `file` may adopt, root of the chain first. */
   piecesFor(file: string): readonly GuidePiece[];
+  /** The icons of the guide the package of `file` has, by name. */
+  iconsFor(file: string): ReadonlyMap<string, GuideIcon>;
 }
 
 /**
@@ -231,6 +236,7 @@ export const NO_STYLES: ProjectStyles = {
   guidesFor: () => [],
   iconFor: () => undefined,
   piecesFor: () => [],
+  iconsFor: () => new Map(),
 };
 
 /**
@@ -328,13 +334,18 @@ function guideFiles(id: string, guides: readonly GuideSheet[]): readonly string[
   return guides.flatMap((g) => g.sheet.files.map((f) => resolve(dirname(id), f)));
 }
 
-/** `guides` and `icon` for one entry, each omitted when its chain has none. */
-function guideOptions(id: string, styles: ProjectStyles): { guides?: readonly GuideSheet[]; icon?: string } {
+/** `guides`, `icon` and `icons` for one entry, each omitted when its chain has none. */
+function guideOptions(
+  id: string,
+  styles: ProjectStyles,
+): { guides?: readonly GuideSheet[]; icon?: string; icons?: ReadonlyMap<string, string> } {
   const guides = styles.guidesFor(id);
   const icon = styles.iconFor(id);
+  const icons = styles.iconsFor(id);
   return {
     ...(guides.length === 0 ? {} : { guides }),
     ...(icon === undefined ? {} : { icon }),
+    ...(icons.size === 0 ? {} : { icons: new Map([...icons].map(([name, drawn]) => [name, drawn.value])) }),
   };
 }
 
@@ -549,6 +560,8 @@ export function transformFud(
         ...apiDiagnostics(graph),
         ...injectionDiagnostics(graph, io),
         ...adoptDiagnostics(graph, styles),
+        // `FUD1640`/`FUD1642`: an icon nobody can read from the code, or that there is not.
+        ...iconDiagnostics(graph.entrySource, graph.entry, graphIconProps(graph), [...styles.iconsFor(id).keys()]),
       ],
       graph.entryMap,
       id,

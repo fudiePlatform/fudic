@@ -511,6 +511,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     styleErrors = resolvedStyles.errors;
     styleWarnings = resolvedStyles.warnings;
   };
+  /** What reading the whole chain of the project had to say: its libraries' sheets, and the icons. */
+  const chainSaid = (): readonly FileDiagnostic[] => {
+    styleChains?.chainOfPackage(root);
+    return styleChains?.diagnostics ?? [];
+  };
   let writeToDisk = true;
   /** Vite's logger: where the typecheck prints every problem before the build fails once. */
   let logger: Logger | undefined;
@@ -1366,7 +1371,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         readSheets();
         invalidateFud();
         // A `fudic.json` that does not read says so, as the build does (finding 150).
-        sayInDev(server.config.logger, [...project.errors, ...styleErrors, ...styleWarnings]);
+        // And what the libraries' sheets and the icons say, which only the whole chain tells.
+        sayInDev(server.config.logger, [...project.errors, ...styleErrors, ...styleWarnings, ...chainSaid()]);
         server.environments.client.hot.send({ type: 'full-reload', path: '*' });
       };
       // Read once the files are quiet (finding 141): a file written in two goes — emptied, then
@@ -1375,7 +1381,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const onSheetFile = (file: string): void => {
         const path = slash(file);
         const name = path.slice(path.lastIndexOf('/') + 1);
-        if (name !== CONFIG_FILE && !path.endsWith('.css') && !linked.reads(path)) return;
+        // An icon that comes or goes too: every page may use it by its name.
+        if (name !== CONFIG_FILE && !path.endsWith('.css') && !ICON_FILE.test(path) && !linked.reads(path)) return;
         clearTimeout(settling);
         settling = setTimeout(reread, SHEETS_SETTLE_MS);
         settling.unref();
@@ -1886,9 +1893,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // report naming the package instead of one per document that happens to compose a
       // component from it.
       if (styleChains !== null) {
-        styleChains.chainOfPackage(root);
+        const said = chainSaid();
         guidedSheets = new Set([...styleChains.guidedSheets(root)].map((s) => `fudic.json "${s}"`));
-        await report(this, styleChains.diagnostics);
+        await report(this, said);
       }
       // The published runtime this build links instead of compiling (SDD-45 §4.2). Discovered
       // here, before anything resolves an import: from `buildStart` on, `@fudic/core` is a set
@@ -3461,6 +3468,9 @@ export function errorPageLine(discovered: Pick<DiscoverResult, 'errorPage' | 'er
  */
 /** What dev names the build it never makes: the manifest's `build`, and the suffix of its link chunks. */
 const DEV_BUILD = 'dev';
+
+/** An icon of a guide: a `.svg` directly in a folder `icons`. */
+const ICON_FILE = /\/icons\/[^/]+\.svg$/u;
 
 /** The link pass as dev runs it for `"dev": "preview"`: its chunks by the name the worker asks for. */
 interface DevLink {

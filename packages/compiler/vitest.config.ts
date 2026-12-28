@@ -53,6 +53,9 @@ export default defineConfig({
         'src/css/rules.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'src/css/selectors.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'src/css/flatten.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // The icons of the guide a page uses, and what a file says about them.
+        'src/emit/icons.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        'src/emit/icon-facts.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'src/emit/surface.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'src/emit/prune.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'src/emit/page-sheets.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },

@@ -44,6 +44,8 @@ export {
   type ProjectStyle,
 } from './module.js';
 export { lintProjectStyle } from './styles-lint.js';
+export { declaredIconProps, graphIconProps, iconDiagnostics, iconsReadBy, sheetIconDiagnostics, type IconPropsOf } from './icons.js';
+export { ICON_TYPE } from './icon-facts.js';
 export { compactProjectCss } from './project-styles.js';
 export {
   emitComponentClientModule,

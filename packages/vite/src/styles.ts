@@ -17,6 +17,7 @@ import {
   judgeUses,
   lintProjectStyle,
   projectSheetDiagnostics,
+  sheetIconDiagnostics,
   type Diagnostic,
   type GuidePiece,
   type GuideSheet,
@@ -36,12 +37,15 @@ import {
 } from '@fudic/config';
 import {
   chainGuide,
+  chainIcons,
   dependencyChain,
   owningPackage,
   readPackagePieces,
   type ChainGuide,
   type FudicPackage,
   type GuideFs,
+  type GuideIcon,
+  type IconFs,
 } from '@fudic/resolve';
 
 export interface StylesResult {
@@ -95,6 +99,8 @@ export interface PackageSheets {
   readonly guides: readonly PackageGuide[];
   /** Their pieces, in the same order: what the editor's advice and the build's is about. */
   readonly pieces: readonly GuidePiece[];
+  /** The icons of the chain, by name. */
+  readonly icons: ReadonlyMap<string, GuideIcon>;
 }
 
 /**
@@ -113,10 +119,11 @@ export interface PackageSheets {
  * whenever a sheet, a guide or `fudic.json` changes — and every page of an app asks the same
  * files of the same packages.
  */
-function remembering(io: GuideFs): GuideFs {
+function remembering(io: GuideFs & IconFs): GuideFs & IconFs {
   const files = new Map<string, string | undefined>();
   const reals = new Map<string, string>();
   const folders = new Map<string, readonly string[] | undefined>();
+  const drawings = new Map<string, readonly string[]>();
   const kept = <T>(memory: Map<string, T>, key: string, ask: (key: string) => T): T => {
     if (!memory.has(key)) memory.set(key, ask(key));
     return memory.get(key) as T;
@@ -125,12 +132,13 @@ function remembering(io: GuideFs): GuideFs {
     readFile: (path) => kept(files, path, (p) => io.readFile(p)),
     realPath: (path) => kept(reals, path, (p) => io.realPath(p)),
     cssFiles: (dir) => kept(folders, dir, (d) => io.cssFiles(d)),
+    svgFiles: (dir) => kept(drawings, dir, (d) => io.svgFiles(d)),
   };
 }
 
 export class ProjectStyleChains {
   readonly #root: string;
-  readonly #io: GuideFs;
+  readonly #io: GuideFs & IconFs;
   readonly #config: ConfigIo;
   /** Package root → the sheets it declares itself. */
   readonly #own = new Map<string, StylesResult>();
@@ -140,7 +148,7 @@ export class ProjectStyleChains {
   readonly #ofFile = new Map<string, PackageSheets>();
   readonly #diagnostics: FileDiagnostic[] = [];
 
-  constructor(root: string, io: GuideFs) {
+  constructor(root: string, io: GuideFs & IconFs) {
     // Under its real name, because that is the spelling `owningPackage` answers with: a
     // build whose root is reached through a symlink would otherwise read its own sheets
     // twice, under two keys, and report what it found about them twice too.
@@ -205,6 +213,11 @@ export class ProjectStyleChains {
   /** The pieces of the guides of the chain of `file`: what its components may adopt from them. */
   piecesFor(file: string): readonly GuidePiece[] {
     return this.#sheetsFor(file).pieces;
+  }
+
+  /** The icons a file may use: the ones of the chain of the package that owns it, by name. */
+  iconsFor(file: string): ReadonlyMap<string, GuideIcon> {
+    return this.#sheetsFor(file).icons;
   }
 
   /** Entry file → its guides, flattened from its folder. */
@@ -326,6 +339,21 @@ export class ProjectStyleChains {
     return guide;
   }
 
+  /**
+   * `FUD1642` over the sheets of one package of a chain — the ones its `fudic.json` lists and the
+   * files of its guide — that read an icon the chain has not.
+   */
+  #unknownIcons(pkg: FudicPackage, own: StylesResult, guide: PackageGuide | undefined, icons: readonly string[]): readonly FileDiagnostic[] {
+    const files = new Set([...[...own.global, ...own.optional].map((s) => s.file), ...(guide?.reads ?? [])]);
+    return [...files].flatMap((path) => {
+      const said = sheetIconDiagnostics(this.#io.readFile(path) ?? '', icons);
+      // A file of the guide the project extracted is the project's, whoever's sheet reads it.
+      const extracted = path.startsWith(`${this.#root}/`) ? path.slice(this.#root.length + 1) : path;
+      const file = path.startsWith(`${pkg.root}/`) ? pieceFile(pkg, this.#root, path) : extracted;
+      return said.map((d) => ({ ...d, file }));
+    });
+  }
+
   /** A global sheet of the guide's package, read from the file that replaced it (`base.css`). */
   #replacedSheet(sheet: HostStyle, replaced: ChainGuide): HostStyle {
     const file = replaced.redirect(sheet.file);
@@ -356,6 +384,9 @@ export class ProjectStyleChains {
     };
     const chain = dependencyChain(packageRoot, this.#io);
     const replaced = this.#replacedGuide(packageRoot, chain);
+    const drawn = chainIcons(chain, this.#io, packageRoot === this.#root ? CONFIG_FILE : packageRoot);
+    this.#say(drawn.diagnostics);
+    const names = [...drawn.icons.keys()];
     for (const pkg of chain) {
       // By name where it has one, by directory where it does not: a diagnostic has to name
       // something the author can go and look at, and a private package often has no name.
@@ -367,8 +398,9 @@ export class ProjectStyleChains {
       for (const sheet of own.optional) {
         if (claim(sheet, by)) optional.set(sheet.specifier, sheet);
       }
-      if (own.guide === undefined) continue;
-      const guide = replaced?.base.root === pkg.root ? this.#guideOf(pkg, own, replaced) : own.guide;
+      const guide = own.guide === undefined || replaced?.base.root !== pkg.root ? own.guide : this.#guideOf(pkg, own, replaced);
+      this.#say(this.#unknownIcons(pkg, own, guide, names));
+      if (guide === undefined) continue;
       guides.push(guide);
       // The pieces are chosen by name like `styles`, and share their names: one module map.
       for (const piece of guide.pieces) {
@@ -378,7 +410,7 @@ export class ProjectStyleChains {
         pieces.push(piece);
       }
     }
-    const sheets = { global, optional, guides, pieces };
+    const sheets = { global, optional, guides, pieces, icons: drawn.icons };
     this.#chain.set(packageRoot, sheets);
     return sheets;
   }

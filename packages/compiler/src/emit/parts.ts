@@ -48,6 +48,7 @@ export const HEAD_NEEDS = {
   headScript: [{ loads: 'script', piece: 'a <script src> of the head' }],
   headModule: [{ loads: 'script', piece: 'a <script type="module" src> of the head' }],
   importMap: [{ loads: 'inline-script', piece: 'the import map' }],
+  icons: [{ loads: 'data-image', piece: 'the icons of the guide' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
 
 /**

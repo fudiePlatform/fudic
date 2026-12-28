@@ -16,7 +16,7 @@ import type { ElementNode } from '../html/index.js';
 import type { Span } from '../types/index.js';
 import { cssFormOf, isComponentLink, isLayoutLink, isSnippetLink, type CssForm } from '../document/index.js';
 import type { AssetLinker } from './assets.js';
-import { flattenImports, plainSheet, type FileDiagnostic, type FlatSheet } from '../css/index.js';
+import { flattenImports, originOf, plainSheet, type FileDiagnostic, type FlatSheet } from '../css/index.js';
 import type { EmitOptions } from './module.js';
 import {
   asksInline,
@@ -33,6 +33,7 @@ import {
 import { compactStyleCss } from './css-compact.js';
 import type { CspNeed } from '@fudic/config';
 import type { StyleNode } from '../css/index.js';
+import { iconSheet, pageIcons, sheetIconDiagnostics } from './icons.js';
 import { compactProjectCss, projectAdoptOf, projectCss, type ProjectStyle } from './project-styles.js';
 import { prunePage, sheetDiagnostics, type PageSheet } from './prune.js';
 import { allComponents, type DocumentGraph } from './resolve.js';
@@ -133,7 +134,11 @@ export function guideOf(
   sheets: PageSheets | null,
 ): { readonly expr: string | null; readonly needs: readonly CspNeed[] } {
   if (sheets !== null) return { expr: sheets.guide, needs: sheets.needs };
-  const guide = pageGuide(graph, options, linker, (i) => compactProjectCss(options.guides![i]!.sheet.css));
+  const cssOf = (i: number): string => compactProjectCss(options.guides![i]!.sheet.css);
+  // Whole sheets: the page reads whatever they read.
+  const kept = [...(options.guides ?? []).map((_, i) => cssOf(i)), ...(options.projectStyles ?? []).map(projectCss)];
+  const icons = iconSheet(pageIcons(graph, kept, new Set()), options.icons);
+  const guide = pageGuide(graph, options, linker, cssOf, icons);
   return { expr: guide.expr, needs: guide.needs };
 }
 
@@ -163,21 +168,26 @@ function pageSheetElement(
  * The style guides and the icon a page writes into its head, as one JS expression, or `null`
  * when it has neither. `cssOf` is what the page kept of each guide; whole when it prunes
  * nothing. Each guide goes as a `<link>` to its copy when the host publishes copies, inside a
- * `<style>` when it does not; one the page kept nothing of goes not at all.
+ * `<style>` when it does not; one the page kept nothing of goes not at all. `icons` declares the
+ * icons the page uses: it goes at the start of the first guide, or in a sheet of its own.
  */
 export function pageGuide(
   graph: DocumentGraph,
   options: EmitOptions,
   linker: AssetLinker,
   cssOf: (index: number) => string,
+  icons = '',
 ): { readonly expr: string | null; readonly hints: readonly EarlyHint[]; readonly needs: readonly CspNeed[] } {
   const parts: string[] = [];
   const hints: EarlyHint[] = [];
   let embeds = false;
-  (options.guides ?? []).forEach((guide, i) => {
-    const css = cssOf(i);
-    if (css === '') return;
-    const url = linker.sheetRef(guide.spec, linker.cssLinked(css));
+  const sheets = (options.guides ?? []).map((guide, i) => ({ spec: guide.spec, css: cssOf(i) })).filter((s) => s.css !== '');
+  if (icons !== '') {
+    const [first, ...rest] = sheets;
+    sheets.splice(0, sheets.length, first === undefined ? { spec: './icons.css', css: icons } : { ...first, css: `${icons}\n${first.css}` }, ...rest);
+  }
+  sheets.forEach(({ spec, css }) => {
+    const url = linker.sheetRef(spec, linker.cssLinked(css));
     if (url === null) {
       embeds = true;
       parts.push(`'<style' + $nonce + '>' + ${linker.sheetText(css)} + '</style>'`);
@@ -191,7 +201,8 @@ export function pageGuide(
     const href = linker.maybeRef(options.icon, 'head') ?? JSON.stringify(options.icon);
     parts.push(`'<link rel="icon" href="' + ${href} + '">'`);
   }
-  return { expr: parts.length === 0 ? null : parts.join(' + '), hints, needs: embeds ? HEAD_NEEDS.embeddedSheet : [] };
+  const needs = [...(embeds ? HEAD_NEEDS.embeddedSheet : []), ...(icons === '' ? [] : HEAD_NEEDS.icons)];
+  return { expr: parts.length === 0 ? null : parts.join(' + '), hints, needs };
 }
 
 const isFrameworkLink = (el: ElementNode): boolean =>
@@ -463,7 +474,7 @@ export function planPageSheets(
       css: cssOf.get(s.key)!,
       files: s.flat.files,
       contributing: contributingOf.get(s.key)!,
-      diagnostics: sheetDiagnostics(s.flat),
+      diagnostics: [...sheetDiagnostics(s.flat), ...unknownIcons(s.flat, options.icons)],
       sites: sitesOf(s),
     })),
     ...(options.projectStyles ?? []).map((s) => ({
@@ -472,9 +483,12 @@ export function planPageSheets(
     })),
   ];
   const embeds = elements.some((e) => e.embeds === true);
+  // Read off what the page kept: a rule that left takes its icon with it.
+  const icons = iconSheet(pageIcons(graph, pruned.value.map((s) => s.css), new Set(linked.map((s) => s.el))), options.icons);
   if (form !== null) {
-    // The guide first, then each joined sheet as the page had it: the cascade it always had.
+    // The icons, that the author's CSS may declare again; the guide, then each joined sheet as the page had it: the cascade it always had.
     const css = [
+      icons,
       ...guides.map((_, i) => cssOf.get(`guide:${i}`)!),
       ...[...merged].map((s) => withMedia(cssOf.get(s.key)!, mergedMedia(s.el))),
     ]
@@ -491,10 +505,10 @@ export function planPageSheets(
       fonts: fontHintsOf(graph, linker),
       guide: null,
       css: icon === null ? sheet.expr : `${sheet.expr} + ${icon}`,
-      needs: [...(sheet.embeds === true ? HEAD_NEEDS.pageSheet : []), ...(embeds ? HEAD_NEEDS.embeddedSheet : [])],
+      needs: [...(sheet.embeds === true ? HEAD_NEEDS.pageSheet : []), ...(embeds ? HEAD_NEEDS.embeddedSheet : []), ...(icons === '' ? [] : HEAD_NEEDS.icons)],
     };
   }
-  const guide = pageGuide(graph, options, linker, (i) => cssOf.get(`guide:${i}`)!);
+  const guide = pageGuide(graph, options, linker, (i) => cssOf.get(`guide:${i}`)!, icons);
   return {
     layout,
     own: (el) => own.get(el) ?? null,
@@ -504,8 +518,18 @@ export function planPageSheets(
     fonts: fontHintsOf(graph, linker),
     guide: guide.expr,
     css: null,
-    needs: guide.needs.length > 0 || embeds ? HEAD_NEEDS.embeddedSheet : [],
+    needs: [...(embeds ? HEAD_NEEDS.embeddedSheet : []), ...guide.needs],
   };
+}
+
+/** `FUD1642` over each icon a linked sheet reads that there is not, in the file that reads it. */
+function unknownIcons(sheet: FlatSheet, icons: EmitOptions['icons']): readonly FileDiagnostic[] {
+  if (icons === undefined) return [];
+  return sheetIconDiagnostics(sheet.css, [...icons.keys()]).map((diagnostic) => {
+    const { file, offset } = originOf(sheet, diagnostic.span.start);
+    const length = diagnostic.span.end - diagnostic.span.start;
+    return { file, diagnostic: { ...diagnostic, span: { start: offset, end: offset + length } } };
+  });
 }
 
 /** A joined sheet's CSS under the `media` its `<link>` had: `@media print { … }`. */

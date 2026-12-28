@@ -102,7 +102,7 @@ async function buildWorkspace(files: Readonly<Record<string, string>> = {}): Pro
     'libs/guide/button.css': ':where(button) { padding: 0; }',
     'libs/guide/select.css': ':where(select) { background: url(./icons/arrow.svg) no-repeat; }',
     'libs/guide/fonts/inter.woff2': 'wOF2-not-really',
-    'libs/guide/icons/arrow.svg': '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>',
+    'libs/guide/icons/arrow.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8"><path d="M0 0"/></svg>',
     'libs/guide/logo.svg': '<svg xmlns="http://www.w3.org/2000/svg"><circle r="1"/></svg>',
 
     'libs/ui/package.json': manifest('@acme/ui', {

@@ -30,6 +30,7 @@ import {
 } from './constructs.js';
 import type { Anchor } from './writer.js';
 import { formSendDiagnostics } from './controls.js';
+import { iconFacts, type IconFacts } from './icon-facts.js';
 import { deferredSpans, serverCut } from './server-cut.js';
 import {
   changeableBindings,
@@ -522,6 +523,8 @@ export interface ExtractedCode {
    * that names this tag.
    */
   readonly providers: ZoneCode;
+  /** What this `@code` says about the icons of the guide: the props that take one, and from where. */
+  readonly icons: IconFacts;
   /**
    * What Oxc had to say about this `@code`, already in source coordinates (BUG-13 §5.3).
    *
@@ -813,6 +816,7 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
         rewritten,
       ),
     ),
+    icons: iconFacts(allStatements, props, (node) => source.slice(map(node.start), map(node.end))),
     diagnostics: [...result.diagnostics, ...own],
   };
 }

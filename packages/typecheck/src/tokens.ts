@@ -7,6 +7,9 @@
  * how a sheet adopted into a shadow root is written; `:root`, how a page's is. A custom property
  * in any other rule is a variable local to that rule, not a token.
  *
+ * An icon of the guide is one too, `--guide-icon-<name>`: a page declares the ones it uses, so no
+ * sheet does, and its value here is the file it is drawn in.
+ *
  * Documented the way a prop is: a `/** … *\/` right before the declaration.
  *
  * Never throws. A sheet that cannot be read or parsed is a diagnostic and a list with fewer
@@ -17,7 +20,8 @@ import { CONFIG_FILE, readProjectStyles, type ConfigIo } from '@fudic/config';
 import { posix } from 'node:path';
 import { parseCssRules, parseImport, type CssDeclaration, type CssRule, type Span } from '@fudic/compiler';
 import type { FileDiagnostic } from '@fudic/diagnostics';
-import { dependencyChain, nodePackageFs, type PackageFs } from '@fudic/resolve';
+import { chainIcons, dependencyChain, ICON_PROPERTY, ICONS_DIR, nodeGuideFs, type IconFs, type PackageFs } from '@fudic/resolve';
+import { iconFsOf } from './icons.js';
 import { toPosix } from './paths.js';
 
 /** One token, where it is declared and what it says. */
@@ -46,8 +50,11 @@ export interface ProjectTokens {
   readonly diagnostics: readonly FileDiagnostic[];
 }
 
-/** What reading the tokens needs of the world: the dependency walk's port, nothing more. */
-export type TokenIo = PackageFs;
+/**
+ * What reading the tokens needs of the world: the dependency walk's port, and a way to list the
+ * icons. One that lists nothing gives no icon.
+ */
+export type TokenIo = PackageFs & Partial<Pick<IconFs, 'svgFiles'>> & { readDirectory?(path: string): readonly string[] };
 
 /** The selectors a token is declared under. */
 const TOKEN_SELECTORS = new Set([':host', ':root']);
@@ -57,7 +64,7 @@ const TOKEN_SELECTORS = new Set([':host', ':root']);
  * package, its global styles before its optional ones. A name declared twice stays twice, in
  * that order — the last one wins in CSS, and the list says the same.
  */
-export function projectTokens(root: string, io: TokenIo = nodePackageFs()): ProjectTokens {
+export function projectTokens(root: string, io: TokenIo = nodeGuideFs()): ProjectTokens {
   const project = toPosix(io.realPath(root));
   const config: ConfigIo = {
     exists: (path) => io.readFile(path) !== undefined,
@@ -67,7 +74,8 @@ export function projectTokens(root: string, io: TokenIo = nodePackageFs()): Proj
 
   const tokens: Token[] = [];
   const diagnostics: FileDiagnostic[] = [];
-  for (const pkg of dependencyChain(root, io)) {
+  const chain = dependencyChain(root, io);
+  for (const pkg of chain) {
     // Both sides through the same `toPosix`: the walk spells a drive letter as Windows does,
     // this package lowers it, and a project compared to itself must not come out as a library.
     const from = toPosix(pkg.root) === project ? null : pkg.name;
@@ -104,6 +112,19 @@ export function projectTokens(root: string, io: TokenIo = nodePackageFs()): Proj
         });
       }
     }
+  }
+  const drawn = chainIcons(chain, io.svgFiles === undefined ? iconFsOf(io) : (io as IconFs), CONFIG_FILE).icons;
+  for (const { name, path, from } of drawn.values()) {
+    tokens.push({
+      name: `${ICON_PROPERTY}${name}`,
+      value: `${ICONS_DIR}/${name}.svg`,
+      group: 'icon',
+      doc: 'An icon. Draw it as a mask, in the colour of the text: `mask: var(…) center / contain no-repeat; background: currentColor`.',
+      from: toPosix(from.root) === project ? null : from.name,
+      style: { name: ICONS_DIR, global: true },
+      path,
+      span: { start: 0, end: 0 },
+    });
   }
   return { tokens, diagnostics };
 }

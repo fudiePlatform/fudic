@@ -215,7 +215,7 @@ function buildLayoutModule(
         ? {}
         : { onCss: () => headW.line(`head += ${SLOTS}.css?.(${devJoined?.expr ?? "''"}) ?? '';`) }),
       // The guide is the route's too: it is pruned for the page, and only the route knows it.
-      ...(cssForm === null && ((options.guides?.length ?? 0) > 0 || options.icon !== undefined)
+      ...(cssForm === null && ((options.guides?.length ?? 0) > 0 || options.icon !== undefined || (options.icons?.size ?? 0) > 0)
         ? { onGuide: () => headW.line(`head += ${SLOTS}.guide?.() ?? '';`) }
         : {}),
     },

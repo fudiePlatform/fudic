@@ -35,6 +35,32 @@ function tree(
 
 const names = (tokens: readonly Token[]): readonly string[] => tokens.map((token) => token.name);
 
+describe('the icons of the guide', () => {
+  const files = {
+    ...tree({}, { guide: { pieces: 'g' } }),
+    [`${LIB}/fudic.json`]: JSON.stringify({ kind: 'lib', guide: { sheet: 'guide.css' } }),
+    [`${LIB}/icons/close.svg`]: '<svg viewBox="0 0 1 1"/>',
+    [`${APP}/g/icons/logo.svg`]: '<svg viewBox="0 0 1 1"/>',
+  };
+  const inside = (dir: string): string[] => Object.keys(files).filter((p) => p.startsWith(`${dir}/`)).map((p) => p.slice(dir.length + 1));
+  const shown = [
+    ['--guide-icon-close', 'icons/close.svg', '@acme/guia', `${LIB}/icons/close.svg`],
+    ['--guide-icon-logo', 'icons/logo.svg', null, `${APP}/g/icons/logo.svg`],
+  ];
+
+  it('are tokens whose value is their file, through either way of listing a folder', () => {
+    for (const io of [{ readDirectory: inside }, { svgFiles: (dir: string) => inside(dir).sort() }]) {
+      const { tokens } = projectTokens(APP, { ...memoryPackages(files), ...io });
+      expect(tokens.map((t) => [t.name, t.value, t.from, t.path])).toEqual(shown);
+      expect(tokens[0]).toMatchObject({ group: 'icon', style: { name: 'icons', global: true } });
+    }
+  });
+
+  it('are none for a port that lists nothing', () => {
+    expect(projectTokens(APP, memoryPackages(files)).tokens).toEqual([]);
+  });
+});
+
 describe('projectTokens', () => {
   const LIB_CSS =
     ':host {\n' +

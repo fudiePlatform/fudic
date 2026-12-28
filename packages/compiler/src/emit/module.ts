@@ -202,6 +202,11 @@ export interface EmitOptions {
    * relative to the entry. The author's own `<link rel="icon">` wins.
    */
   readonly icon?: string;
+  /**
+   * The icons of the guide the entry's chain has: name → the value of its custom property. The
+   * page declares the ones it uses. Absent, and no page declares any.
+   */
+  readonly icons?: ReadonlyMap<string, string>;
 }
 
 /** A style guide as the emit receives it: its entry sheet, flattened by the host's reads. */
