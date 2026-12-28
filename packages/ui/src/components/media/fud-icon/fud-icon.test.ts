@@ -17,3 +17,10 @@ test('with no name, it is what is written inside', async () => {
   expect(root.querySelector('svg')).toBeNull();
   expect(root.querySelector('slot')).not.toBeNull();
 });
+
+test('with no label its own tag is hidden, so what is written inside is too; with one it is not', async () => {
+  const hidden = async (props: Record<string, unknown>) => (await mount(FudIcon, { props })).host.getAttribute('aria-hidden');
+  expect(await hidden({})).toBe('true');
+  expect(await hidden({ label: '' })).toBe('true');
+  expect(await hidden({ label: 'In stock' })).toBeNull();
+});

@@ -37,19 +37,23 @@
       inline-size: 1.5rem;
       block-size: 1.5rem;
     }
-    svg,
-    ::slotted(svg) {
+    svg {
       display: block;
       inline-size: 100%;
       block-size: 100%;
-    }
-    svg {
       fill: currentColor;
+    }
+    /* What is written inside is the page's, and a rule of the page wins over this one: the guide
+       makes every <svg> as big as its text. The size is this component's to say. */
+    ::slotted(svg) {
+      display: block !important;
+      inline-size: 100% !important;
+      block-size: 100% !important;
     }
   </style>
 </head>
 
-<fud-icon>
+<fud-icon aria-hidden=@(label === undefined || label === "" ? "true" : undefined)>
   <template shadowrootmode="open">
     <span
       class="box"
@@ -57,8 +61,7 @@
       class:md=@(size === "md")
       class:lg=@(size === "lg")
       role=@(label !== undefined && label !== "" ? "img" : undefined)
-      aria-label=@(label !== "" ? label : undefined)
-      aria-hidden=@(label === undefined || label === "" ? "true" : undefined)>
+      aria-label=@(label !== "" ? label : undefined)>
       @if (name !== undefined) {
         <svg
           style:background=@("var(--guide-icon-" + name + "--paint, none)")
