@@ -1,6 +1,8 @@
-# The tests of a BUG or an SDD, run on GitHub instead of a laptop. Two ways in:
-# - A push to an sdd-* or bug-* branch runs what the branch affects: the packages it changed since
-#   main, the ones that depend on them, and the end-to-end suites of the apps among them.
+# The tests, run on GitHub instead of a laptop. Three ways in:
+# - A pull request to main, draft or not, runs on every push what it affects: the packages it
+#   changes, the ones that depend on them, and the end-to-end suites of the apps among them. One of
+#   documents alone affects nothing and ends green at once: main asks for the `close` job.
+# - The `release` workflow runs everything before it publishes.
 # - By hand, `gh workflow run close --ref <branch>`, runs everything: the close of a BUG or an SDD.
 #   With `-f only="deploy, config"`, those packages and nothing else, built with what they need:
 #   a change tried in minutes, while the tests are being written.
@@ -10,10 +12,9 @@
 name: close
 
 on:
-  push:
-    branches: ['sdd-*', 'bug-*']
-    # A push of documents alone runs nothing.
-    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+    branches: [main]
+  workflow_call:
   workflow_dispatch:
     inputs:
       scope:
@@ -26,14 +27,18 @@ on:
         type: string
         default: ''
 
+permissions:
+  contents: read
+
 # A second run on the same branch replaces the first. Nothing is lost: what is affected is
-# measured against main, so the latest run covers every commit before it.
+# measured against main, so the latest run covers every commit before it. `github.workflow` is
+# `release` when that one calls: a run by hand on main does not cancel a release.
 concurrency:
-  group: close-${{ github.ref }}
+  group: close-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 env:
-  SCOPE: ${{ github.event_name == 'push' && 'affected' || inputs.scope }}
+  SCOPE: ${{ github.event_name == 'pull_request' && 'affected' || inputs.scope || 'all' }}
 
 jobs:
   # What runs, read from the workspace: a new package joins without editing this file. The split
@@ -59,7 +64,7 @@ jobs:
           pnpm -r ls --json --depth -1 > "$RUNNER_TEMP/ws.json"
           node .github/scripts/close-plan.mjs "$RUNNER_TEMP/ws.json" "$SCOPE" "$ONLY"
         env:
-          ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.only || '' }}
+          ONLY: ${{ inputs.only }}
 
   # `pnpm build` once. Everything git ignores except dependencies and reports is what the build
   # made (dist, runtime, bundles, vendored binaries), and it travels to the other jobs as one archive.

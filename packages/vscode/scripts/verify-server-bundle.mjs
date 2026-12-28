@@ -14,16 +14,19 @@
  *
  * Plain JavaScript, and part of `build` rather than a test, for the same reason as its siblings:
  * the defect lives in the build output and cannot be reproduced from the sources.
+ *
+ * With the folder of an unpacked `.vsix` (`verify-server-bundle.mjs <folder>/extension`) the server is
+ * that one: how a release tries each platform's package on a machine of that platform.
  */
 
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const TIMEOUT_MS = 60_000;
-const SERVER = fileURLToPath(new URL('../dist/server.mjs', import.meta.url));
+const SERVER = join(resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url))), 'dist', 'server.mjs');
 const WORKSPACE = fileURLToPath(new URL('../../language-server/fixtures', import.meta.url));
 const DOCUMENT = join(WORKSPACE, 'src', 'blog', '[slug].fud');
 
@@ -178,8 +181,25 @@ const fallback = logs.find((message) =>
 );
 if (fallback !== undefined) fail(`the project TypeScript did not load: ${fallback}`);
 
+// And the formatter, the other native binary: it is loaded on the first format, so nothing above
+// touched it. The CSS of a `<style>` is laid out by it and by nothing else.
+const FORMATTED = 'color: rebeccapurple;';
+const messyUri = pathToFileURL(join(dirname(DOCUMENT), 'messy.fud')).href;
+const messy = '<head>\n<title>Messy</title>\n<style>p{color:rebeccapurple}</style>\n</head>\n\n<p>Hello</p>\n';
+send({
+  method: 'textDocument/didOpen',
+  params: { textDocument: { uri: messyUri, languageId: LANGUAGE_ID, version: 1, text: messy } },
+});
+const edits = await request('textDocument/formatting', {
+  textDocument: { uri: messyUri },
+  options: { tabSize: 2, insertSpaces: true },
+});
+if (!(edits ?? []).some((edit) => edit.newText.includes(FORMATTED))) {
+  fail(`the formatter does not work: it answered ${JSON.stringify(edits)?.slice(0, 300)}`);
+}
+
 settled = true;
 clearTimeout(timer);
 child.kill();
-console.log(`bundled server verified: loads the project TypeScript and completes ${LANGUAGE_ID}.`);
+console.log(`bundled server verified: loads the project TypeScript, completes and formats ${LANGUAGE_ID}.`);
 process.exit(0);

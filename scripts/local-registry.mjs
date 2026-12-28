@@ -24,7 +24,7 @@
  */
 
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -36,6 +36,7 @@ const CONFIG = join(HERE, 'verdaccio.yaml');
 
 export const PORT = 4873;
 export const REGISTRY = `http://localhost:${PORT}`;
+export const NPM = 'https://registry.npmjs.org/';
 
 /** How pnpm names this registry's folder inside its metadata cache. */
 const CACHE_KEY = `localhost+${PORT}`;
@@ -130,9 +131,12 @@ async function waitUntilReady() {
 /**
  * Build (unless `build` is false), wipe, start Verdaccio and publish `@fudic/*` to it. Answers the
  * function that stops it: `scripts/verify-generated.mjs` installs from it and then stops it.
+ *
+ * With `packages`, a folder of `.tgz`, nothing is built or packed: those files are published, the
+ * same ones a release sends to npm.
  */
-export async function startRegistry({ build = true } = {}) {
-  if (build) {
+export async function startRegistry({ build = true, packages } = {}) {
+  if (build && packages === undefined) {
     console.log('› building the workspace, so what gets published is what was just built');
     run('pnpm', ['-r', 'build']);
   }
@@ -161,10 +165,28 @@ export async function startRegistry({ build = true } = {}) {
   // a release. `pnpm` rewrites `workspace:*` into the real version as it packs, which is the
   // other half of why this is a faithful rehearsal.
   console.log('› publishing @fudic/* to the local registry');
+  if (packages !== undefined) {
+    const files = readdirSync(packages).filter((name) => name.endsWith('.tgz'));
+    if (files.length === 0) throw new Error(`no .tgz in ${packages}`);
+    for (const file of files) run('pnpm', ['publish', file, '--registry', REGISTRY, '--no-git-checks'], packages);
+    return stop;
+  }
   // By name, not by path: a path filter matches nothing in a checkout under a dot folder
   // (`.claude/worktrees/…`). The examples are `@fudic/*` too, and private, so publish skips them.
   run('pnpm', ['-r', '--filter', '@fudic/*', 'publish', '--registry', REGISTRY, '--no-git-checks']);
   return stop;
+}
+
+/**
+ * Installs the CLI in `folder` from `registry`, at the version of this checkout, and answers its
+ * `bin.js`: the command a user has after `npm install -g @fudic/cli`, and not the one of the repo.
+ */
+export function installCli(folder, registry) {
+  const { version } = JSON.parse(readFileSync(join(ROOT, 'packages', 'core', 'package.json'), 'utf8'));
+  mkdirSync(folder, { recursive: true });
+  // The scope too: a machine that tries unpublished versions has `@fudic` on the local registry.
+  run('npm', ['install', '--prefix', '.', '--no-audit', '--no-fund', `--registry=${registry}`, `--@fudic:registry=${registry}`, `@fudic/cli@${version}`], folder);
+  return join(folder, 'node_modules', '@fudic', 'cli', 'dist', 'bin.js');
 }
 
 async function main() {
