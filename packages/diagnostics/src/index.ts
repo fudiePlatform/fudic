@@ -556,3 +556,6 @@ export * from './codes/FUD1622.js';
 export * from './codes/FUD1623.js';
 export * from './codes/FUD1630.js';
 export * from './codes/FUD1631.js';
+export * from './codes/FUD1640.js';
+export * from './codes/FUD1641.js';
+export * from './codes/FUD1642.js';

@@ -67,6 +67,15 @@ describe('FUD1545: the page policy blocks what fudic emits (criterion 10)', () =
     expect(findings('page', csp("img-src 'self'"), [policy])).toEqual([]);
   });
 
+  it('an image written in the CSS: img-src, or default-src behind it, has to name data:', () => {
+    const icons: CspNeed = { loads: 'data-image', piece: 'the icons of the guide' };
+    expect(findings('page', HEADERS_TEMPLATES.page, [icons, polyfill, main, style, policy])).toEqual([]);
+    expect(findings('page', csp("img-src 'self' *"), [icons])).toEqual(['FUD1545 add img-src data: @img-src']);
+    expect(findings('page', csp("default-src 'self'"), [icons])).toEqual(['FUD1545 add default-src data: @default-src']);
+    expect(findings('page', csp("script-src 'self'"), [icons])).toEqual([]);
+    expect(readCspNeeds(JSON.stringify({ 'page.headers': [icons] }))).toEqual({ page: [icons] });
+  });
+
   it('the same need from many pages is reported once', () => {
     expect(findings('page', csp("script-src 'self'"), [polyfill, polyfill])).toHaveLength(1);
   });

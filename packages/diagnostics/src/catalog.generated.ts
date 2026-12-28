@@ -528,6 +528,9 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1623: ['warning', "A connector's warning"],
   FUD1630: ['error', "Connector for another contract"],
   FUD1631: ['error', "Unknown deploy environment"],
+  FUD1640: ['error', "The icon cannot be read from the code"],
+  FUD1641: ['error', "A file of icons/ is not an icon"],
+  FUD1642: ['error', "There is no such icon"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

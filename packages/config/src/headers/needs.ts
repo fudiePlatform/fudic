@@ -18,11 +18,12 @@ import { HEADERS_FILES } from './parse.js';
  *
  * - `inline-script`, `inline-style`: an element with its code inside.
  * - `script`: an element that loads a script from the app (`<script src>`, `modulepreload`, `importmap`).
+ * - `data-image`: an image written in the CSS as a `data:` URL.
  * - `eval`: code that evaluates text (`new Function`).
  * - `policy`: a Trusted Types policy, by its name.
  */
 export type CspNeed =
-  | { readonly loads: 'inline-script' | 'inline-style' | 'script' | 'eval'; readonly piece: string }
+  | { readonly loads: 'inline-script' | 'inline-style' | 'script' | 'data-image' | 'eval'; readonly piece: string }
   | { readonly loads: 'policy'; readonly policy: string; readonly piece: string };
 
 /** What a policy says about fudic's needs: something to add, or something to remove. */
@@ -39,10 +40,11 @@ export interface NeedFinding {
 const FUDIC_POLICIES: readonly string[] = ['fudic'];
 
 /** Where the browser looks for each kind of need, most specific first. */
-const CHAINS: Readonly<Record<'inline-script' | 'inline-style' | 'script' | 'eval', readonly string[]>> = {
+const CHAINS: Readonly<Record<'inline-script' | 'inline-style' | 'script' | 'data-image' | 'eval', readonly string[]>> = {
   'inline-script': ['script-src-elem', 'script-src', 'default-src'],
   script: ['script-src-elem', 'script-src', 'default-src'],
   'inline-style': ['style-src-elem', 'style-src', 'default-src'],
+  'data-image': ['img-src', 'default-src'],
   eval: ['script-src', 'default-src'],
 };
 
@@ -107,6 +109,9 @@ function judge(policy: CspPolicy, need: CspNeed): Verdict {
   switch (need.loads) {
     case 'eval':
       return sources.includes("'unsafe-eval'") ? { ok: true, directive, by: "'unsafe-eval'" } : blocked("'unsafe-eval'");
+    // `*` lets in every host and no `data:`: a policy has to name it.
+    case 'data-image':
+      return sources.includes('data:') ? { ok: true } : blocked('data:');
     case 'script': {
       if (sources.includes("'strict-dynamic'")) return nonce ? { ok: true, directive, by: NONCE_SOURCE } : blocked(NONCE_SOURCE);
       if (sources.some((s) => s === "'self'" || s === '*' || s === 'https:' || s === 'http:')) return { ok: true };
@@ -134,7 +139,7 @@ function judgePolicy(directive: CspDirective | undefined, name: string): Verdict
 export const CSP_NEEDS_FILE = '.fudic/csp-needs.json';
 
 /** The kinds of need a piece declares without a name. */
-const LOADS: ReadonlySet<string> = new Set(['inline-script', 'inline-style', 'script', 'eval']);
+const LOADS: ReadonlySet<string> = new Set(['inline-script', 'inline-style', 'script', 'data-image', 'eval']);
 
 /**
  * What `.fudic/csp-needs.json` says the output of `page.headers` and `sw.headers` needs, by kind.
