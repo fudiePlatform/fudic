@@ -52,7 +52,8 @@
 
 .site-header ul {
   display: flex;
-  gap: var(--guide-space-5);
+  flex-wrap: wrap;
+  gap: var(--guide-space-2) var(--guide-space-5);
   margin: 0;
   padding: 0;
   list-style: none;

@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'button', 'switch', 'text-field', 'dialog'];
+const PAGES = ['', 'button', 'switch', 'text-field', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -96,10 +96,22 @@ test.describe('fud-switch', () => {
 });
 
 test.describe('fud-text-field', () => {
+  /**
+   * What the browser takes as the description of `field`. It is given as elements, because the
+   * host's come from another tree, and then the attribute is empty: Playwright reads only that.
+   */
+  const described = (field: Locator): Promise<string> =>
+    field.evaluate((el) =>
+      ((el as unknown as { ariaDescribedByElements: readonly Element[] | null }).ariaDescribedByElements ?? [])
+        .map((by) => by.textContent!.trim())
+        .filter((text) => text !== '')
+        .join(' '),
+    );
+
   test('its label names it, and its help describes it', async ({ page }) => {
     await page.goto('/components/text-field');
     const field = page.getByRole('textbox', { name: 'Email' });
-    await expect(field).toHaveAccessibleDescription('We only write to confirm your account.');
+    await expect.poll(() => described(field)).toBe('We only write to confirm your account.');
     await expect(field).toHaveAttribute('autocomplete', 'email');
     await page.locator('fud-text-field').getByText('Email', { exact: true }).click();
     await expect(field).toBeFocused();
@@ -112,17 +124,29 @@ test.describe('fud-text-field', () => {
     await field.fill('not an email');
     await field.blur();
     await expect(field).toHaveAttribute('aria-invalid', 'true');
-    await expect(field).toHaveAccessibleDescription(
-      'We only write to confirm your account. That does not look like an email.',
-    );
+    await expect
+      .poll(() => described(field))
+      .toBe('We only write to confirm your account. That does not look like an email.');
     await audit(page);
     await field.fill('ana@example.com');
     await expect(field).not.toHaveAttribute('aria-invalid');
-    await expect(field).toHaveAccessibleDescription('We only write to confirm your account.');
+    await expect.poll(() => described(field)).toBe('We only write to confirm your account.');
+  });
+});
+
+test.describe('fud-icon', () => {
+  test('with a label it is an image with that name, and without one nobody hears it', async ({ page }) => {
+    await page.goto('/components/icon');
+    const example = page.locator('fud-icon-example');
+    await expect(example.getByRole('img')).toHaveCount(1);
+    await expect(example.getByRole('img', { name: 'In stock' })).toBeVisible();
   });
 });
 
 test.describe('fud-dialog', () => {
+  /** What the example says of the answer: the code of the page has a status of its own. */
+  const answer = (page: Page): Locator => page.locator('fud-dialog-example').getByRole('status');
+
   const opened = async (page: Page): Promise<Locator> => {
     await page.goto('/components/dialog');
     const trigger = page.getByRole('button', { name: 'Delete…' });
@@ -151,7 +175,7 @@ test.describe('fud-dialog', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(page.getByRole('button', { name: 'Delete…' })).toBeFocused();
-    await expect(page.getByRole('status')).toHaveText('Nothing was deleted.');
+    await expect(answer(page)).toHaveText('Nothing was deleted.');
   });
 
   test('the answer is reached with Tab, closes it, and is told', async ({ page }) => {
@@ -160,13 +184,13 @@ test.describe('fud-dialog', () => {
     await tabTo(page, page.getByRole('button', { name: 'Delete', exact: true }));
     await page.keyboard.press('Enter');
     await expect(dialog).toBeHidden();
-    await expect(page.getByRole('status')).toHaveText('Deleted.');
+    await expect(answer(page)).toHaveText('Deleted.');
   });
 
   test('the cross closes it, and answers nothing', async ({ page }) => {
     const dialog = await opened(page);
     await dialog.getByRole('button', { name: 'Close' }).click();
     await expect(dialog).toBeHidden();
-    await expect(page.getByRole('status')).toHaveText('Nothing was deleted.');
+    await expect(answer(page)).toHaveText('Nothing was deleted.');
   });
 });

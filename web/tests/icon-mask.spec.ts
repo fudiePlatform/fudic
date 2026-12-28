@@ -105,7 +105,9 @@ for (const [where, path, at] of [
   await page.waitForLoadState('networkidle');
   // Before any picture: Playwright adds a `<style>` of its own to take one, and WebKit tells it.
   expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual([]);
-  // The cross goes through the middle, and leaves the middle of each side empty.
+  // Four times bigger: at its own size a line is two pixels wide, and the one in the middle may be
+  // half drawn. The cross goes through the middle, and leaves the middle of each side empty.
+  await page.locator(at).first().evaluate((el) => (el as HTMLElement).style.setProperty('zoom', '4'));
   const { middle } = await drawn(page, `${at} >> nth=0`);
   const ink = await page.locator(at).first().evaluate((el) => {
     const canvas = document.createElement('canvas').getContext('2d')!;
