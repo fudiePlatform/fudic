@@ -1,6 +1,6 @@
 {
   "name": "@fudic/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The client runtime of Fudic, a Backend for Frontend (BFF) built on Web Components: signals, tasks, pipes and hydration.",
   "type": "module",
   "license": "MIT",

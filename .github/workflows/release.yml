@@ -9,8 +9,8 @@
 #    projects of `fudic new` and the solutions of the tutorials install from it. The extension's
 #    server runs on a machine of each platform.
 # 3. It stops, and waits for somebody to approve it.
-# 4. npm, then the extension; both are tried again from where users get them, and last the tag and
-#    the GitHub release.
+# 4. npm, then the extension, on the Marketplace and on Open VSX; all are tried again from where users
+#    get them, and last the tag and the GitHub release.
 #
 # No token is kept anywhere: npm and the Marketplace trust this file of this repository, by its name.
 # If it stops halfway, run what failed again: what is already published is skipped.
@@ -320,6 +320,46 @@ jobs:
             [ "$attempt" = 80 ] || sleep 30
           done
           echo "::error::The Marketplace has not validated:$missing"
+          exit 1
+
+  # The same files, for Cursor, Windsurf, Antigravity and VSCodium. Open VSX trusts a workflow only once
+  # the namespace has a verified owner; until then, a token in the secret OVSX_PAT. The version does
+  # not wait for this job.
+  publish-open-vsx:
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    env:
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: extension
+          path: ${{ runner.temp }}/extension
+      - name: Publish
+        run: |
+          [ -n "$OVSX_PAT" ] || { echo "::error::There is no OVSX_PAT secret: gh secret set OVSX_PAT"; exit 1; }
+          curl -sf -o /dev/null https://open-vsx.org/api/fudic || npx --yes ovsx@1.5.0 create-namespace fudic
+          npx --yes ovsx@1.5.0 publish --skip-duplicate --packagePath "$RUNNER_TEMP"/extension/*.vsix
+      - name: Every platform can be installed from Open VSX
+        timeout-minutes: 45
+        run: |
+          version=$(unzip -p "$RUNNER_TEMP/extension/fudic-vscode-linux-x64.vsix" extension/package.json | jq -r .version)
+          for attempt in $(seq 80); do
+            missing=
+            for file in "$RUNNER_TEMP"/extension/*.vsix; do
+              target=$(basename "$file" .vsix)
+              target=${target#fudic-vscode-}
+              curl -sf --max-time 60 -o /dev/null "https://open-vsx.org/api/fudic/fudic-vscode/$target/$version" || missing="$missing $target"
+            done
+            [ -z "$missing" ] && exit 0
+            echo "Not there yet:$missing"
+            [ "$attempt" = 80 ] || sleep 30
+          done
+          echo "::error::Open VSX does not offer:$missing"
           exit 1
 
   tag:
