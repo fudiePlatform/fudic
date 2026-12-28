@@ -293,6 +293,11 @@ bloqueado, el de respaldo `@oxc-parser/binding-wasm32-wasi` cargado en los 196 p
 WASM. Queda por confirmar en StackBlitz, el día que se publique, Rolldown (el bundler de Vite 8) en
 WASM: en Windows no se puede probar porque no resuelve rutas `C:\`.
 
+**Confirmado el 2026-12-28:** `first-app` corre en StackBlitz, Rolldown incluido. El botón sigue sin ponerse:
+ver los tutoriales online está **aparcado** en
+[IDEA-10](../../sdd/ideas/IDEA-10-tutoriales-online-y-extension-web.md), con lo que se sabe de StackBlitz,
+Codespaces y CodeSandbox.
+
 ## 6. Orden de trabajo
 
 **En pausa desde el 2026-11-25, por decisión de Pedro.** No se escriben más tutoriales hasta
