@@ -290,12 +290,13 @@ Y lo que **no** hay que copiar, porque aquí lo hace el navegador o estropea la 
 **Fudic no hace nada con las imágenes**, y Pedro lo recordó al cierre. No las redimensiona, no las comprime
 ni cambia su formato. Lo único que hace es publicar con su hash la de un `src`. Por eso:
 
-- **El componente trabaja con las imágenes que le den:** quien lo usa trae sus tamaños y sus formatos, o las
-  direcciones de su servicio de imágenes, y el componente escribe bien el `srcset`, el `sizes` y lo demás.
+- **El componente trabaja con las imágenes que le den:** quien lo usa trae sus tamaños y sus formatos ya
+  preparados, y el componente escribe bien el `srcset`, el `sizes` y lo demás.
 - **Antes hay que resolver el `srcset` en el build:** los ficheros locales que nombra no se publican.
   `packages/compiler/src/emit/assets.ts` lo deja dicho como pendiente.
-- **Fudic no va a generar tamaños ni formatos.** Decidido por Pedro el 2026-12-28: de eso ya se encargan otros
-  servicios, como los de Cloudflare. No se vuelve a proponer.
+- **Fudic no va a generar tamaños ni formatos.** Decidido por Pedro el 2026-12-28. No le parece mala idea,
+  pero un profesional prepara sus imágenes y no lo delega en una herramienta ni en un servicio como
+  Cloudflare Images. No se vuelve a proponer.
 
 ### Lo que sale de la librería de Angular
 
