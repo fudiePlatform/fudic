@@ -47,7 +47,7 @@
   "scripts": {
     "test": "vitest run",
     "spec": "fudic-workbench run",
-    "test:e2e": "fudic-workbench run"
+    "test:e2e": "node node_modules/@fudic/workbench/dist/bin.js run"
   },
   "dependencies": {
     "@fudic/guide": "workspace:*"

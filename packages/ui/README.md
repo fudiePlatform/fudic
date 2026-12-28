@@ -18,6 +18,7 @@ Link the ones a page uses. The build takes those and nothing else:
 |---|---|
 | `actions` | `fud-button` |
 | `forms` | `fud-text-field`, `fud-switch` |
+| `media` | `fud-icon` |
 | `overlays` | `fud-dialog` |
 
 Rest the pointer on a tag in the editor to read its props, slots, events and parts, or see each
