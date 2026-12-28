@@ -1,0 +1,228 @@
+# IDEA-11 — La suite de componentes `@fudic/ui`, y el relevo
+
+> **Estado:** en marcha. Cierre de la sesión del 2026-12-28.
+> **Para quién:** la sesión que siga. La primera parte es el relevo; la segunda, el mapa de la suite.
+> **Rama:** `worktree-fudic-ui`, en el worktree `.claude/worktrees/fudic-ui`. PR en borrador:
+> [#17](https://github.com/fudiePlatform/fudic/pull/17). Nada de esto está en `main` ni publicado.
+
+## Parte 1 — El relevo
+
+### Qué quiere Pedro
+
+Una suite **completa**, instalable como librería (`@fudic/ui`), de calidad extrema y tendiendo al 100 %
+en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/components/`.
+
+### Dónde estamos
+
+| Componente | Criterios | Aspecto | Cerrado |
+|---|---|---|---|
+| `fud-icon` | aprobados (12) | aprobado | sí |
+| `fud-spinner` | aprobados (9) | aprobado | sí |
+| `fud-button` | **por reaprobar**: eran 16 y con `round` son 17 | por aprobar | no |
+| `fud-submit` | por aprobar (10) | por aprobar | no |
+| `fud-reset` | por aprobar (6) | por aprobar | no |
+| `fud-link-button` | por aprobar (8) | por aprobar | no |
+| `fud-switch`, `fud-text-field`, `fud-dialog` | borradores sin criterios: **se rehacen** | — | no |
+
+SDD-96 (los iconos de la guía) está en `Hecho`.
+
+GitHub, en el commit `5729ba82`: todo en verde menos un test de navegador, que es el punto 1 de abajo.
+Ningún paquete baja de cobertura respecto a `main`.
+
+### Por dónde seguir
+
+1. **Arreglar `fud-submit`: un Enter temprano se pierde.** Su botón nativo lo pone el código del componente.
+   Si alguien pulsa Enter en un campo antes de que ese código llegue, el navegador no encuentra botón de
+   enviar y no hace nada. Comprobado reteniendo `fud-submit.js` 4 segundos: con el código a tiempo dice
+   «Sent.»; sin él, nada. Por eso falla a veces
+   `web/tests/components-a11y.spec.ts`, «Enter in a field sends the form, once it is valid».
+   No se arregla esperando en el test.
+   - Ojo con la solución evidente, enviar cuando llegue la tecla repetida: un formulario de **un solo campo**
+     lo envía ya el navegador sin botón, y se enviaría dos veces.
+   - Primero el test que lo provoca siempre, con el código retenido.
+2. **Que Pedro apruebe** los criterios y el aspecto de los cuatro botones. Nunca se aprueba en su nombre.
+   Con su sí: `fudic approve <ruta del .fud>`, y `fudic_look`, `fudic_record look` y `fudic_record done`.
+3. **Rehacer los tres borradores**, hablando antes sus props:
+   - `fud-dialog`: avisa con `emit`/`bus:` y tiene que ser una prop función; solo sale centrado; el foco se
+     iba a la cruz, y la cruz se montaba sobre el título. Falta decidir posiciones y tamaños.
+   - `fud-text-field`: no admite icono ni botón dentro.
+   - `fud-switch`: pasa los tests, pero no tiene criterios ni se han hablado sus props.
+4. Seguir por el mapa de la parte 2.
+
+### Cómo se trabaja un componente
+
+1. Se proponen las props a Pedro, en corto, y se espera su sí. Uno a uno.
+2. Se escriben el `.fudspec` y el `.fixture.ts`, y él aprueba los criterios.
+3. Rojo, vista, y verde. Todo con su historial (`.fudlog`).
+4. `.example.fud`, página en `web/apps/components`, menú, portada, traducciones y su bloque en
+   `web/tests/components-a11y.spec.ts`.
+5. Él aprueba el aspecto, y se cierra.
+
+El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delante. Fue para esos tres.
+
+### Reglas que ya han costado una corrección
+
+- Avisar a quien usa el componente es el evento nativo o una prop función. El bus, no.
+- **Sin JavaScript siempre que se pueda.** `fud-button`, `fud-icon`, `fud-spinner` y `fud-link-button`
+  descargan cero, y sus criterios lo comprueban. `formassociated` despierta el componente al cargar: solo
+  para controles con valor.
+- El dedo tiene 44 × 44 píxeles aunque se dibuje menos: `::after` transparente. Con menos de 12 píxeles
+  entre dos pequeños, las zonas se pisan.
+- Solo se animan `transform` y `opacity`, y sobre una caja HTML, no dentro del `<svg>`.
+- `loading` no es `disabled`: conserva el foco.
+- Nada dibujado dos veces. El aspecto de lo que se pulsa está en `packages/ui/src/styles/press.css`, que se
+  adopta por nombre: `press`.
+- La cobertura no baja en ningún paquete, y el código nuevo nace al 100 %.
+- En la máquina de Pedro no se corren suites ni Playwright. En local, el fichero que se toca; el resto, en
+  GitHub con el push.
+- Un hallazgo de fudic se arregla en la misma sesión.
+
+### Lo que ya hay para reutilizar
+
+Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
+
+| Término | Dice que |
+|---|---|
+| `then animates <el> "transform"` | solo se mueve eso |
+| `then needs-no-code <el>` | no descarga JavaScript |
+| `then press-area <el> 44` | responde en un cuadrado de ese tamaño |
+| `then circle <el>` | es un círculo completo |
+| `when in-a-form <el>` | está en un formulario de dos campos, y un `<output>` cuenta qué le pasa |
+
+### Cabos sueltos, sin arreglar
+
+- `fudic approve <tag>` y `fudic g showcase` no encuentran un componente que está en una carpeta de
+  categoría. `approve` funciona con la ruta del `.fud`.
+- La ficha de un componente solo lista los tokens de su propio `<style>`. Los botones los usan desde la hoja
+  común, así que su página ya no los enseña.
+- WAVE marca como sospechoso un enlace cuyo texto es solo «Button» o «Link». Por eso el menú en inglés dice
+  «Buttons». Pasará igual con otros.
+
+### Trampas del entorno
+
+- Tras tocar `exports` en `packages/ui/package.json` o su `fudic.json`, hay que **reiniciar** `fudic dev`
+  (`node ../packages/cli/dist/bin.js dev`, desde `web`). Si no, las páginas dan error 500.
+- `fudic dev` usa el `dist` de los paquetes: si se toca `vite`, `core` o el compilador, se construye antes.
+- `web/apps/components/src/snippets/contracts.fud` lo escribe `contracts.mjs`. Hay que lanzarlo tras cambiar
+  un ejemplo o una prop, y después `fudic translate` en `components` y en `site`.
+- `fudic test` en `web/libs/ui` crea ficheros `.fudlog` que no van al repositorio: se borran.
+- Un `git push` dijo «Everything up-to-date» sin haber subido nada. Conviene comprobarlo con
+  `git ls-remote origin worktree-fudic-ui`.
+- La cifra de JavaScript crítico (2,43 KiB en la portada, el README y `web/discovery/llms.ts`) es la suma de
+  los `modulepreload` de prioridad normal, con brotli de calidad 4, que es la de Cloudflare.
+
+## Parte 2 — El mapa de la suite
+
+La lista que se habló con Pedro, «unos 45», son 47 contados uno a uno. Con los cuatro que han salido después
+(`icon`, `submit`, `reset` y `link-button`) son **51**.
+
+Lo de cada fila es un **punto de partida, no un acuerdo**: ni los nombres ni las props están hablados. La
+columna «Base» es el elemento o el patrón estándar del que partir; donde dice JS, no parece haber forma de
+hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mirar su soporte:
+`packages/ui` declara `"baseline": "widely"`.
+
+### Acciones
+
+| Componente | Base | Estado o nota |
+|---|---|---|
+| `fud-button` | `<button>` | hecho, por aprobar |
+| `fud-submit` | `<button type="submit">`, JS | hecho, por aprobar; queda el Enter temprano |
+| `fud-reset` | `form.reset()`, JS | hecho, por aprobar |
+| `fud-link-button` | `<a>` | hecho, por aprobar |
+| Grupo de botones | `role="group"` con nombre | reutiliza `press` |
+| Menú | `popover` y patrón *menu button*, JS | flechas, Inicio, Fin y buscar por letra |
+| Barra de herramientas | patrón *toolbar*, JS | una sola parada de tabulador |
+
+### Formularios
+
+| Componente | Base | Estado o nota |
+|---|---|---|
+| `fud-text-field` | `<input>` | borrador, se rehace |
+| `fud-switch` | `<input type="checkbox" role="switch">` | borrador, se rehace |
+| Área de texto | `<textarea>` | crece con el texto; comparte etiqueta, ayuda y error con el campo |
+| Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso |
+| Select | `<select>` | el nativo antes que uno propio |
+| Combobox | patrón *combobox*, JS | el más difícil: filtrar, teclado y resultados del servidor |
+| Checkbox | `<input type="checkbox">` | también el estado intermedio |
+| Radio | `<fieldset>` y `<input type="radio">` | el grupo es el componente |
+| Slider | `<input type="range">` | uno o dos extremos: decidir |
+| Fecha | `<input type="date">` | decidir si basta el nativo o hace falta calendario |
+| Hora | `<input type="time">` | igual que la fecha |
+| Color | `<input type="color">` | |
+| Ficheros | `<input type="file">` | arrastrar, lista y progreso; fudic ya tiene subidas |
+| Valoración | grupo de radios | estrellas que se leen como «3 de 5» |
+
+Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
+
+### Capas
+
+| Componente | Base | Estado o nota |
+|---|---|---|
+| `fud-dialog` | `<dialog>` | borrador, se rehace |
+| Panel lateral | `<dialog>` | puede ser el diálogo con otra posición: decidir |
+| Popover | atributo `popover` | |
+| Tooltip | `popover` y `aria-describedby` | también con foco, y se cierra con Escape |
+| Confirmación | `<dialog>` | el diálogo con sus dos respuestas ya puestas |
+
+### Navegación
+
+| Componente | Base | Estado o nota |
+|---|---|---|
+| Pestañas | patrón *tabs*, JS | |
+| Migas | `<nav>` y `<ol>` | sin JavaScript |
+| Paginación | `<nav>` y enlaces | sin JavaScript; reutiliza `press` |
+| Pasos | `<ol>` y `aria-current="step"` | sin JavaScript |
+| Menú lateral | `<nav>` y `<details>` | el de la web es un buen ejemplo |
+| Árbol | patrón *tree view*, JS | |
+
+### Datos
+
+| Componente | Base | Estado o nota |
+|---|---|---|
+| Tabla | `<table>` | orden, selección y desplazamiento a 320 píxeles |
+| Lista | `<ul>` | |
+| Tarjeta | `<article>` | un solo enlace, aunque se pulse entera |
+| Badge | texto | el color nunca es lo único que informa |
+| Avatar | `<img>` | iniciales si falla la imagen |
+| Etiqueta | texto y botón de quitar | |
+| Estadística | `<dl>` | |
+
+### Avisos
+
+| Componente | Base | Estado o nota |
+|---|---|---|
+| `fud-spinner` | `role="progressbar"` | cerrado |
+| Alerta | `role="alert"` o `role="status"` | según la urgencia |
+| Toast | `popover` y región viva, JS | con tiempo para leerlo, y sin robar el foco |
+| Progreso | `<progress>` | |
+| Skeleton | CSS | respeta quien pide menos movimiento |
+| Estado vacío | texto, icono y acción | |
+
+### Estructura
+
+| Componente | Base | Estado o nota |
+|---|---|---|
+| Acordeón | `<details name>` | sin JavaScript |
+| Separador | `<hr>` | |
+| Paneles redimensionables | patrón *window splitter*, JS | también con teclado |
+| Carrusel | `scroll-snap`, JS | no se mueve solo |
+| Scroll | `overflow` | alcanzable con teclado |
+
+### Imágenes
+
+| Componente | Base | Estado o nota |
+|---|---|---|
+| `fud-icon` | `<svg>` | cerrado |
+
+### Orden propuesto
+
+1. Los tres borradores: campo de texto, interruptor y diálogo. De ahí salen la etiqueta, la ayuda y el error
+   de todos los formularios, y la posición de todas las capas.
+2. Lo que casi no necesita código y completa una app: checkbox, radio, área, select, alerta, badge, tarjeta,
+   acordeón, migas y paginación.
+3. Popover, tooltip y menú, que comparten la colocación.
+4. Pestañas, toast, tabla y número.
+5. Combobox, fecha y hora: los difíciles, cuando lo anterior esté probado.
+6. El resto.
+
+El orden es una propuesta. Lo decide Pedro.
