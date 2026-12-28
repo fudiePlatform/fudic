@@ -1375,6 +1375,15 @@ importers:
       '@playwright/test':
         specifier: 1.62.0
         version: 1.62.0
+      '@web/mcp':
+        specifier: workspace:*
+        version: link:apps/mcp
+      '@web/site':
+        specifier: workspace:*
+        version: link:apps/site
+      '@web/tutorials':
+        specifier: workspace:*
+        version: link:apps/tutorials
       ajv:
         specifier: 8.20.0
         version: 8.20.0
