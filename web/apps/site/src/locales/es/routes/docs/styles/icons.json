@@ -4,7 +4,7 @@
       "source": "<0><1>forced-colors</1></0>: el modo de alto contraste.",
       "translation": "<0><1>forced-colors</1></0>: el modo de alto contraste.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 37
+      "at": 38
     },
     "5c3c0afc": {
       "source": "Los iconos · Fudic",
@@ -114,131 +114,137 @@
       "where": "src/routes/docs/styles/icons.fud",
       "at": 17
     },
-    "2ce6e079": {
-      "source": "Cada icono es una custom property, <0>--guide-icon-</0> y su nombre. Las custom properties se heredan, así que el icono llega también dentro de un componente. Se dibuja como máscara sobre un fondo del color del texto:",
-      "translation": "Cada icono es una custom property, <0>--guide-icon-</0> y su nombre. Las custom properties se heredan, así que el icono llega también dentro de un componente. Se dibuja como máscara sobre un fondo del color del texto:",
+    "78aaac98": {
+      "source": "Fudic escribe por ti el dibujo en el CSS de la página, en una custom property con el nombre del icono: <0>--guide-icon-close</0>. No tienes que declararla ni enlazar el fichero. Basta con usarla, y llega también dentro de un componente, porque las custom properties se heredan.",
+      "translation": "Fudic escribe por ti el dibujo en el CSS de la página, en una custom property con el nombre del icono: <0>--guide-icon-close</0>. No tienes que declararla ni enlazar el fichero. Basta con usarla, y llega también dentro de un componente, porque las custom properties se heredan.",
       "where": "src/routes/docs/styles/icons.fud",
       "at": 18
+    },
+    "6b47cd87": {
+      "source": "Tú escribes solo la regla que la dibuja, como máscara sobre un fondo del color del texto:",
+      "translation": "Tú escribes solo la regla que la dibuja, como máscara sobre un fondo del color del texto:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 19
     },
     "ca3ce54e": {
       "source": "Este es el icono <0>close</0>, dibujado así en esta página:",
       "translation": "Este es el icono <0>close</0>, dibujado así en esta página:",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 19
+      "at": 20
     },
     "895aff86": {
       "source": "La segunda regla es para el modo de alto contraste. En ese modo el navegador cambia los fondos, y sin esa regla el icono no se vería.",
       "translation": "La segunda regla es para el modo de alto contraste. En ese modo el navegador cambia los fondos, y sin esa regla el icono no se vería.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 20
+      "at": 21
     },
     "6810d61d": {
       "source": "Un componente que recibe un icono declara la prop con el tipo <0>Icon</0>, que es la unión de los nombres de tu proyecto. No hay que importarlo:",
       "translation": "Un componente que recibe un icono declara la prop con el tipo <0>Icon</0>, que es la unión de los nombres de tu proyecto. No hay que importarlo:",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 21
+      "at": 22
     },
     "9d3a308f": {
       "source": "Al escribir <0>.name=\"…\"</0>, el editor ofrece los iconos que hay, y uno que no existe es un error de tipos. Al añadir un fichero a la carpeta, su nombre aparece sin reiniciar nada.",
       "translation": "Al escribir <0>.name=\"…\"</0>, el editor ofrece los iconos que hay, y uno que no existe es un error de tipos. Al añadir un fichero a la carpeta, su nombre aparece sin reiniciar nada.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 22
+      "at": 23
     },
     "7c3486a3": {
       "source": "Fudic lee en el código qué iconos necesita cada página, así que los nombres tienen que estar escritos. Si hay dos posibles, se escriben los dos:",
       "translation": "Fudic lee en el código qué iconos necesita cada página, así que los nombres tienen que estar escritos. Si hay dos posibles, se escriben los dos:",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 23
+      "at": 24
     },
     "ba0b41c6": {
       "source": "Si el icono depende de un dato, los nombres van en un objeto de <0>@code</0>, y la página lleva todos los del objeto:",
       "translation": "Si el icono depende de un dato, los nombres van en un objeto de <0>@code</0>, y la página lleva todos los del objeto:",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 24
+      "at": 25
     },
     "0a4f24e2": {
       "source": "Cualquier otra expresión es un error (<0><1>FUD1640</1></0>), porque la página se publicaría sin ese icono.",
       "translation": "Cualquier otra expresión es un error (<0><1>FUD1640</1></0>), porque la página se publicaría sin ese icono.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 25
+      "at": 26
     },
     "aad76ca4": {
       "source": "Puedes tener doscientos iconos: una página que usa tres lleva tres. Fudic mira la ruta, su layout y todos sus componentes, y escribe los iconos en el CSS de la página. Van en el HTML o en una hoja, según <0>cómo llega el CSS</0>.",
       "translation": "Puedes tener doscientos iconos: una página que usa tres lleva tres. Fudic mira la ruta, su layout y todos sus componentes, y escribe los iconos en el CSS de la página. Van en el HTML o en una hoja, según <0>cómo llega el CSS</0>.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 26
+      "at": 27
     },
     "48d78254": {
       "source": "Cada dibujo va una vez, aunque se use muchas.",
       "translation": "Cada dibujo va una vez, aunque se use muchas.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 27
+      "at": 28
     },
     "4e29d99e": {
       "source": "Un icono dentro de un <0>@if</0> que aún no se pinta también va, y al abrirlo no se pide nada a la red.",
       "translation": "Un icono dentro de un <0>@if</0> que aún no se pinta también va, y al abrirlo no se pide nada a la red.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 28
+      "at": 29
     },
     "c83c1501": {
       "source": "Una página sin iconos no lleva nada.",
       "translation": "Una página sin iconos no lleva nada.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 29
+      "at": 30
     },
     "1f9c9395": {
       "source": "Un <0><svg></0> escrito en el markup es HTML estándar y funciona igual que siempre. Conserva sus colores, así que es la forma de poner un logo de varios. Va en la página donde se escribe, tantas veces como se escriba.",
       "translation": "Un <0><svg></0> escrito en el markup es HTML estándar y funciona igual que siempre. Conserva sus colores, así que es la forma de poner un logo de varios. Va en la página donde se escribe, tantas veces como se escriba.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 30
+      "at": 31
     },
     "e77060e7": {
       "source": "Un fichero de <0>icons/</0> sin <1>viewBox</1>, que no es un SVG o con un nombre no válido detiene el build (<2><3>FUD1641</3></2>).",
       "translation": "Un fichero de <0>icons/</0> sin <1>viewBox</1>, que no es un SVG o con un nombre no válido detiene el build (<2><3>FUD1641</3></2>).",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 31
+      "at": 32
     },
     "0e6a1b36": {
       "source": "Un CSS que lee un icono que no existe también lo detiene (<0><1>FUD1642</1></0>).",
       "translation": "Un CSS que lee un icono que no existe también lo detiene (<0><1>FUD1642</1></0>).",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 32
+      "at": 33
     },
     "458a5664": {
       "source": "El navegador trata la máscara como una imagen, y la política de seguridad necesita <0>img-src data:</0>. Los ficheros que crea <1>fudic new</1> ya la llevan, y el build avisa si falta (<2><3>FUD1545</3></2>).",
       "translation": "El navegador trata la máscara como una imagen, y la política de seguridad necesita <0>img-src data:</0>. Los ficheros que crea <1>fudic new</1> ya la llevan, y el build avisa si falta (<2><3>FUD1545</3></2>).",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 33
+      "at": 34
     },
     "2b45187d": {
       "source": "El nombre <0>Icon</0> es global. Un <1>Icon</1> que declares o importes en un fichero es el tuyo en ese fichero.",
       "translation": "El nombre <0>Icon</0> es global. Un <1>Icon</1> que declares o importes en un fichero es el tuyo en ese fichero.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 34
+      "at": 35
     },
     "583bd50c": {
       "source": "<0><1>mask</1></0>: cómo un dibujo recorta un fondo.",
       "translation": "<0><1>mask</1></0>: cómo un dibujo recorta un fondo.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 35
+      "at": 36
     },
     "e77053fa": {
       "source": "<0><1>viewBox</1></0>: el lienzo de un SVG.",
       "translation": "<0><1>viewBox</1></0>: el lienzo de un SVG.",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 36
+      "at": 37
     },
     "7993b471": {
       "source": "La guía de estilos",
       "translation": "La guía de estilos",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 38
+      "at": 39
     },
     "26e3fade": {
       "source": "La marca",
       "translation": "La marca",
       "where": "src/routes/docs/styles/icons.fud",
-      "at": 39
+      "at": 40
     }
   }
 }

@@ -64,7 +64,9 @@ src/guide/icons/close.svg    close, en lugar del de @@fudic/guide</code></pre>
 
 <h2 id="css">Dibujarlo con CSS</h2>
 
-<p>Cada icono es una custom property, <code>--guide-icon-</code> y su nombre. Las custom properties se heredan, así que el icono llega también dentro de un componente. Se dibuja como máscara sobre un fondo del color del texto:</p>
+<p>Fudic escribe por ti el dibujo en el CSS de la página, en una custom property con el nombre del icono: <code>--guide-icon-close</code>. No tienes que declararla ni enlazar el fichero. Basta con usarla, y llega también dentro de un componente, porque las custom properties se heredan.</p>
+
+<p>Tú escribes solo la regla que la dibuja, como máscara sobre un fondo del color del texto:</p>
 
 <ui-code>
 <pre translate="no"><code>.close &#123;
