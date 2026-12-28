@@ -146,7 +146,7 @@ form profileForm
 
 <p>El <code>id</code> lo pone la página en el tag, y el label apunta a él. El <code>id="field"</code> de dentro no choca con nada: los <code>id</code> de un shadow root son locales a él. Arranca <code>npx fudic dev</code>, abre <code>http://localhost:5173/</code> y mira el código fuente con Ctrl+U:</p>
 
-<pre class="output" translate="no"><code>&lt;myapp-input data-fud-id="0" data-fud-adopt="base input myapp-input" id="alias" aria-describedby="fud-e-profileForm-alias"&gt;&lt;template shadowrootmode="open" shadowrootdelegatesfocus shadowrootreferencetarget="field" shadowrootadoptedstylesheets="base input myapp-input"&gt; …</code></pre>
+<pre class="output" translate="no"><code>&lt;myapp-input data-fud-id="1" data-fud-adopt="base input myapp-input" id="alias" aria-describedby="fud-e-profileForm-alias"&gt;&lt;template shadowrootmode="open" shadowrootdelegatesfocus shadowrootreferencetarget="field" shadowrootadoptedstylesheets="base input myapp-input"&gt; …</code></pre>
 
 <p>El <code>aria-describedby</code> del error está en el tag, como en un input, y <code>formassociated</code> se ha convertido en <code>shadowrootdelegatesfocus</code>, el atributo estándar que pasa el foco al primer elemento enfocable de dentro.</p>
 
