@@ -17,6 +17,7 @@ import { runtimeAlias } from './helpers/alias.js';
 const LAYOUT = `<!DOCTYPE html>
 <html lang="es">
 <head>
+  <link rel="preload" href="../text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../app.css">
   <link rel="icon" href="../logo.svg">
   @RenderHead()
@@ -36,6 +37,7 @@ function project(): string {
   const files: Record<string, string> = {
     'fudic.json': '{"id":"app"}',
     'src/app.css': 'main { color: rebeccapurple; }\n',
+    'src/text.woff2': 'a font',
     'src/logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>\n',
     'src/layouts/_layout.fud': LAYOUT,
     'src/routes/index.fud': '<link rel="layout" href="../layouts/_layout.fud">\n<head><title>Inicio</title></head>\n<p>inicio</p>\n',
@@ -48,7 +50,7 @@ function project(): string {
 }
 
 /** The status of the page and of every sheet and icon its head links. */
-async function linkedUnder(base: string): Promise<{ page: number; links: Record<string, number> }> {
+async function linkedUnder(base: string): Promise<{ page: number; links: Record<string, number>; font: string; header: string }> {
   const server = await createServer({
     root: project(),
     base,
@@ -65,7 +67,8 @@ async function linkedUnder(base: string): Promise<{ page: number; links: Record<
     const hrefs = [...html.matchAll(/<link rel="(?:stylesheet|icon)" href="([^"]+)"/gu)].map((m) => m[1]!);
     const links: Record<string, number> = {};
     for (const href of hrefs) links[href] = (await fetch(new URL(href, `${origin}${base}`))).status;
-    return { page: res.status, links };
+    const font = /<link rel="preload" href="([^"]+)"/u.exec(html)![1]!;
+    return { page: res.status, links, font, header: res.headers.get('link')! };
   } finally {
     await server.close();
   }
@@ -82,6 +85,13 @@ describe('the assets a layout links, in dev', () => {
       expect(href.startsWith('/admin/admin/'), href).toBe(false);
       expect(links[href], href).toBe(200);
     }
+  }, 120000);
+
+  it.each(['/', '/admin/'])('under %s: the font the header brings forward is the one of the page, so it is downloaded once', async (base) => {
+    const { font, header } = await linkedUnder(base);
+    expect(font.startsWith(base)).toBe(true);
+    expect(header).toContain(`<${font}>; rel=preload; as=font`);
+    expect(header.match(/as=font/gu)).toHaveLength(1);
   }, 120000);
 
   it('at /: the same, as before', async () => {
