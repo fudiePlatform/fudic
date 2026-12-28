@@ -71,25 +71,28 @@ Permite que GitHub publique sin contraseñas ni tokens. Hace falta que los 31 pa
 
   Al pedir la verificación, marcar la casilla de no volver a preguntar en 5 minutos.
 
-- [ ] **Open VSX,** de donde instalan Cursor, Windsurf, Antigravity y VSCodium. Lo hace Pedro:
+- [ ] **Open VSX,** de donde instalan Cursor, Windsurf, Antigravity y VSCodium. Solo deja publicar sin token
+  cuando la extensión ya está allí y el nombre `fudic` tiene dueño, así que la primera va a mano. Lo hace
+  Pedro:
   1. Cuenta en <https://accounts.eclipse.org/user/register>, con su usuario de GitHub en *GitHub Username*.
-  2. Entrar con GitHub en <https://open-vsx.org>, y en *Settings* → *Profile*, *Log in with Eclipse* y firmar
-     el *Publisher Agreement*.
-  3. En *Settings* → *Access Tokens*, generar un token y guardarlo en GitHub. El comando lo pide, y no se
-     escribe en ningún otro sitio:
+  2. Entrar con GitHub en <https://open-vsx.org>. En *Settings* → *Profile*, *Log in with Eclipse*, con correo y
+     contraseña, y firmar el *Publisher Agreement*. En *Access Tokens*, generar un token.
+  3. Publicar los `.vsix` que están en el Marketplace:
 
      ```powershell
-     gh secret set OVSX_PAT --repo fudiePlatform/fudic
+     $env:OVSX_PAT = Read-Host "Token"
+     npx ovsx create-namespace fudic
+     npx ovsx publish --packagePath (Get-ChildItem "<carpeta>\*.vsix").FullName
+     Remove-Item Env:OVSX_PAT
      ```
 
-  El botón crea el nombre `fudic` la primera vez. **La propiedad del nombre se pide aparte,** con una issue
-  en <https://github.com/EclipseFdn/open-vsx.org/issues/new/choose> que resuelve una persona: horas o días.
-  Quita el aviso de «no verificado». Con ella concedida, registrar `release.yml` en *Trusted Publishers*,
-  y borrar el token.
-- [ ] **Cuando la extensión se vea en Open VSX,** enlazarla en los dos README, el del repo y el de la
-  extensión.
+  4. Pedir la propiedad del nombre con una issue en
+     <https://github.com/EclipseFdn/open-vsx.org/issues/new/choose>. La resuelve una persona: horas o días.
+  5. Con ella concedida: en *Settings* → *Trusted Publishers*, repositorio `fudiePlatform/fudic`, workflow
+     `release.yml`, entorno vacío. Y borrar el token.
+  6. Enlazar Open VSX en los dos README, el del repo y el de la extensión.
 
-**No renombrar `release.yml`:** npm y el Marketplace se fían de ese nombre exacto.
+**No renombrar `release.yml`:** npm, el Marketplace y Open VSX se fían de ese nombre exacto.
 
 **Paquete nuevo en `packages/`.** El botón no puede publicar uno que aún no existe en npm. La primera
 vez se publica a mano, como en la 0.1.0, y después se repite `trust-npm.mjs`: a los que ya la tienen no
@@ -119,7 +122,7 @@ Identificador: `fudic.fudic-vscode`.
 | El botón falla en `publish-npm` por permisos | La confianza no está activada o caducó: repetir `trust-npm.mjs` |
 | El botón falla en `publish-extension` por permisos | Revisar *Trusted Publishing* en el publisher |
 | El botón falla en «Every platform is in the public listing» | El Marketplace aceptó un `.vsix` y no lo ha validado. Mirar su estado en el publisher, pestaña *Manage*: si sigue en *Verifying*, esperar; si no aparece, relanzar solo `publish-extension`: vuelve a subir los que falten. Pasó con cinco de los seis de la 0.1.0 |
-| El botón falla en `publish-open-vsx` | npm y el Marketplace ya están. Mirar <https://open-vsx.org/user-settings/extensions>: si dice *Under review*, está enviada y hay que esperar, no volver a publicar. Si pasan días, pedir la revisión con una issue |
+| El botón falla en `publish-open-vsx` | npm y el Marketplace ya están. Si falla al publicar, falta el *Trusted Publisher*: activarlo y relanzar solo ese paso. Si falla al comprobar, mirar <https://open-vsx.org/user-settings/extensions>: si dice *Under review*, está enviada y hay que esperar, no volver a publicar. Si pasan días, pedir la revisión con una issue |
 | La versión publicada tiene un fallo | No se puede reemplazar. Arreglarlo y sacar la siguiente |
 | Es grave y nadie debe instalarla | `npm deprecate "@fudic/cli@0.1.1" "Use 0.1.2"`, y sacar la siguiente |
 
