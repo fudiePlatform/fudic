@@ -214,8 +214,9 @@ jobs:
         if: failure()
         with:
           name: playwright-${{ strategy.job-index }}
+          # No `**`: it follows the links of node_modules, which go round and round.
           path: |
-            examples/**/test-results/
+            examples/*/test-results/
             web/test-results/
           retention-days: 7
 
