@@ -1,0 +1,55 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/actions/fud-reset.example.fud">
+
+<head>
+  <title>Botón de vaciar · Componentes de Fudic</title>
+  <meta name="description" content="El botón de vaciar de Fudic: devuelve cada campo del formulario a su valor inicial.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Botón de vaciar · Componentes de Fudic">
+  <meta property="og:description" content="Devuelve cada campo del formulario a su valor inicial.">
+  <meta property="og:url" content="https://fudic.dev/components/reset">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("reset")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Botón de vaciar</h1>
+
+<p class="lede">Devuelve cada campo del formulario en el que está a su valor inicial, y se ve igual que un <a href="/components/button">botón</a>.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live" lang="en"><fud-reset-example></fud-reset-example></div>
+
+<ui-code>@render fudResetCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Es <code>secondary</code> si no dices otra cosa, para que no compita con el de enviar.</li>
+  <li>Borra lo escrito sin preguntar. Si perderlo es grave, pregunta antes con un <a href="/components/dialog">diálogo</a>.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Su código no frena la carga: se pide cuando el botón entra en pantalla.</p>
+
+@render fudResetContract()

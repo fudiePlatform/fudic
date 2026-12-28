@@ -3,6 +3,9 @@ import { visit } from '@fudic/testing';
 
 const COMPONENTS = [
   ['button', 'Botón', 'fud-button-example'],
+  ['submit', 'Botón de enviar', 'fud-submit-example'],
+  ['reset', 'Botón de vaciar', 'fud-reset-example'],
+  ['link-button', 'Enlace con aspecto de botón', 'fud-link-button-example'],
   ['spinner', 'Indicador de espera', 'fud-spinner-example'],
   ['switch', 'Interruptor', 'fud-switch-example'],
   ['text-field', 'Campo de texto', 'fud-text-field-example'],

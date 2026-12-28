@@ -1,0 +1,100 @@
+{
+  "routes/link-button.fud": {
+    "c93bd4c0": {
+      "source": "Enlace con aspecto de botón · Componentes de Fudic",
+      "translation": "Link button · Fudic components",
+      "where": "src/routes/link-button.fud",
+      "at": 0
+    },
+    "7c9fb309": {
+      "source": "Un enlace de Fudic con aspecto de botón: lleva a otra página, y es un enlace nativo que no descarga JavaScript.",
+      "translation": "A link of Fudic that looks like a button: it goes to another page, and it is a native link that downloads no JavaScript.",
+      "where": "src/routes/link-button.fud",
+      "at": 1
+    },
+    "d929bd73": {
+      "source": "Lleva a otra página, y se ve como un botón.",
+      "translation": "It goes to another page, and it looks like a button.",
+      "where": "src/routes/link-button.fud",
+      "at": 2
+    },
+    "b8c08b56": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/link-button.fud",
+      "at": 3
+    },
+    "b8cb0446": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/link-button.fud",
+      "at": 4
+    },
+    "ce789fce": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/link-button.fud",
+      "at": 5
+    },
+    "8d5f2369": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/link-button.fud",
+      "at": 6
+    },
+    "011c43a0": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/link-button.fud",
+      "at": 7
+    },
+    "76d15211": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/link-button.fud",
+      "at": 8
+    },
+    "c936bcc5": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/link-button.fud",
+      "at": 9
+    },
+    "86f0bbd2": {
+      "source": "Enlace con aspecto de botón",
+      "translation": "Link button",
+      "where": "src/routes/link-button.fud",
+      "at": 10
+    },
+    "ee73a06e": {
+      "source": "Lleva a otra página, y se ve igual que un <0>botón</0>.",
+      "translation": "It goes to another page, and it looks the same as a <0>button</0>.",
+      "where": "src/routes/link-button.fud",
+      "at": 11
+    },
+    "24c8f974": {
+      "source": "Un enlace lleva a otra página, y un botón hace algo en esta. Un lector de pantalla los anuncia distinto, así que elige por lo que hace y no por cómo se ve.",
+      "translation": "A link goes to another page, and a button does something on this one. A screen reader announces them differently, so choose by what it does and not by how it looks.",
+      "where": "src/routes/link-button.fud",
+      "at": 12
+    },
+    "92a50358": {
+      "source": "Es un <0><a></0>: se abre en otra pestaña, se copia y se guarda como cualquier enlace.",
+      "translation": "It is an <0><a></0>: it opens in another tab, is copied and is saved like any link.",
+      "where": "src/routes/link-button.fud",
+      "at": 13
+    },
+    "3e6ce7c4": {
+      "source": "El dedo tiene 44 × 44 píxeles en todos los tamaños.",
+      "translation": "A finger has 44 × 44 pixels in every size.",
+      "where": "src/routes/link-button.fud",
+      "at": 14
+    },
+    "5f9aced2": {
+      "source": "Es solo HTML y CSS: no descarga JavaScript.",
+      "translation": "It is only HTML and CSS: it downloads no JavaScript.",
+      "where": "src/routes/link-button.fud",
+      "at": 15
+    }
+  }
+}

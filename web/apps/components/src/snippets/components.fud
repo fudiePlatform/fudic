@@ -7,6 +7,9 @@
       <p class="nav-category">Acciones</p>
       <ul>
         <li><a href="/components/button" aria-current=@(current === "button" ? "page" : null)>Botón</a></li>
+        <li><a href="/components/submit" aria-current=@(current === "submit" ? "page" : null)>Botón de enviar</a></li>
+        <li><a href="/components/reset" aria-current=@(current === "reset" ? "page" : null)>Botón de vaciar</a></li>
+        <li><a href="/components/link-button" aria-current=@(current === "link-button" ? "page" : null)>Enlace con aspecto de botón</a></li>
       </ul>
     </li>
     <li>

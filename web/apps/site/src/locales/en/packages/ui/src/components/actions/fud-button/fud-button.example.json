@@ -54,11 +54,17 @@
       "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
       "at": 8
     },
+    "5ab77fe3": {
+      "source": "Round",
+      "translation": "Round",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 9
+    },
     "4f3695f0": {
       "source": "As wide as its place",
       "translation": "As wide as its place",
       "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
-      "at": 9
+      "at": 10
     }
   }
 }

@@ -55,6 +55,9 @@
 <h2 id="actions">Acciones</h2>
 <ul>
   <li><a href="/components/button">Botón</a>: una acción de la página.</li>
+  <li><a href="/components/submit">Botón de enviar</a>: envía el formulario en el que está.</li>
+  <li><a href="/components/reset">Botón de vaciar</a>: devuelve los campos a su valor inicial.</li>
+  <li><a href="/components/link-button">Enlace con aspecto de botón</a>: lleva a otra página.</li>
 </ul>
 
 <h2 id="feedback">Avisos</h2>

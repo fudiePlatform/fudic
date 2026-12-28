@@ -24,59 +24,77 @@
       "where": "src/snippets/components.fud",
       "at": 3
     },
+    "a11bf411": {
+      "source": "Botón de enviar",
+      "translation": "Submit button",
+      "where": "src/snippets/components.fud",
+      "at": 4
+    },
+    "7f54bebc": {
+      "source": "Botón de vaciar",
+      "translation": "Reset button",
+      "where": "src/snippets/components.fud",
+      "at": 5
+    },
+    "482f53f2": {
+      "source": "Enlace con aspecto de botón",
+      "translation": "Link button",
+      "where": "src/snippets/components.fud",
+      "at": 6
+    },
     "5821034e": {
       "source": "Avisos",
       "translation": "Feedback",
       "where": "src/snippets/components.fud",
-      "at": 4
+      "at": 7
     },
     "0332efdf": {
       "source": "Indicador de espera",
       "translation": "Spinner",
       "where": "src/snippets/components.fud",
-      "at": 5
+      "at": 8
     },
     "a977980a": {
       "source": "Formularios",
       "translation": "Forms",
       "where": "src/snippets/components.fud",
-      "at": 6
+      "at": 9
     },
     "03c7e709": {
       "source": "Interruptor",
       "translation": "Switch",
       "where": "src/snippets/components.fud",
-      "at": 7
+      "at": 10
     },
     "f23999c3": {
       "source": "Campo de texto",
       "translation": "Text field",
       "where": "src/snippets/components.fud",
-      "at": 8
+      "at": 11
     },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Images",
       "where": "src/snippets/components.fud",
-      "at": 9
+      "at": 12
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icon",
       "where": "src/snippets/components.fud",
-      "at": 10
+      "at": 13
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Overlays",
       "where": "src/snippets/components.fud",
-      "at": 11
+      "at": 14
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Dialog",
       "where": "src/snippets/components.fud",
-      "at": 12
+      "at": 15
     }
   }
 }

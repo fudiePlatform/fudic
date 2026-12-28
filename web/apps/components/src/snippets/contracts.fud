@@ -31,6 +31,8 @@
       &lt;fud-button .size=&quot;lg&quot;&gt;Large&lt;/fud-button&gt;
       &lt;fud-button .variant=&quot;secondary&quot;&gt;&lt;fud-icon slot=&quot;start&quot; .name=&quot;close&quot;&gt;&lt;/fud-icon&gt;Clear&lt;/fud-button&gt;
       &lt;fud-button .variant=&quot;ghost&quot; .label=&quot;Close&quot;&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-button&gt;
+      &lt;fud-button .round=true .label=&quot;Dismiss&quot;&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-button&gt;
+      &lt;fud-button .variant=&quot;secondary&quot; .round=true&gt;Round&lt;/fud-button&gt;
     &lt;/div&gt;
     &lt;fud-button .block=true&gt;As wide as its place&lt;/fud-button&gt;
   &lt;/template&gt;
@@ -48,8 +50,9 @@
 <tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes the button out of use, and out of the tab order.</td></tr>
 <tr><th scope="row"><code>loading</code></th><td><code>boolean</code></td><td><code>false</code></td><td>What it started is on its way: the spinner takes the place of <code>start</code>, and the focus stays. A press still reaches the page, which knows what is running.</td></tr>
 <tr><th scope="row"><code>loadingLabel</code></th><td><code>string</code></td><td><code>&quot;Loading&quot;</code></td><td>What a screen reader says while it is loading, in the language of the page.</td></tr>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name of a button that only shows an icon.</td></tr>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
 <tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
+<tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
 </tbody>
 </table></div>
 
@@ -58,9 +61,200 @@
 
 <h2 id="parts">Parts</h2>
 <ul><li><code>button</code></li></ul>
+  </div>
+}
 
-<h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-ink</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-accent</code></li><li><code>--guide-on-danger</code></li><li><code>--guide-danger</code></li><li><code>--guide-space-1</code></li><li><code>--guide-space-3</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-space-5</code></li><li><code>--guide-text-lg</code></li></ul>
+@snippet fudLinkButtonCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-link-button.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/media/fud-icon.fud&quot;&gt;
+
+&lt;head&gt;
+  &lt;style&gt;
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;fud-link-button-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot;&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;fud-link-button .href=&quot;/components/&quot;&gt;Every component&lt;/fud-link-button&gt;
+      &lt;fud-link-button .href=&quot;/components/icon&quot; .variant=&quot;secondary&quot;&gt;The icon&lt;/fud-link-button&gt;
+      &lt;fud-link-button .href=&quot;/components/spinner&quot; .variant=&quot;ghost&quot;&gt;The spinner&lt;/fud-link-button&gt;
+      &lt;fud-link-button .href=&quot;/components/&quot; .variant=&quot;secondary&quot; .round=true .label=&quot;Close&quot;&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-link-button&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/fud-link-button-example&gt;</code></pre>
+}
+
+@snippet fudLinkButtonContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>href</code></th><td><code>string</code></td><td>Required</td><td>Where it goes.</td></tr>
+<tr><th scope="row"><code>variant</code></th><td><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot;</code></td><td><code>&quot;primary&quot;</code></td><td>How much it stands out: one &quot;primary&quot; per view.</td></tr>
+<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td><code>&quot;md&quot;</code></td><td>&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
+<tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
+<tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li>The content between its tags</li><li><code>start</code></li><li><code>end</code></li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>link</code></li></ul>
+  </div>
+}
+
+@snippet fudResetCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-reset.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const said = signal(&quot;&quot;);
+
+  function sent(event: Event) {
+    event.preventDefault();
+    said.set(&quot;Sent.&quot;);
+  }
+
+  function emptied() {
+    said.set(&quot;The form is empty.&quot;);
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    form {
+      display: grid;
+      gap: var(--guide-space-4);
+      max-inline-size: 24rem;
+    }
+    label {
+      display: grid;
+      gap: var(--guide-space-1);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;fud-reset-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;label input p&quot;&gt;
+    &lt;form @@submit=@@sent @@reset=@@emptied&gt;
+      &lt;label&gt;Name &lt;input name=&quot;name&quot; autocomplete=&quot;name&quot; required&gt;&lt;/label&gt;
+      &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;&gt;&lt;/label&gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+        &lt;fud-reset&gt;Clear&lt;/fud-reset&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/fud-reset-example&gt;</code></pre>
+}
+
+@snippet fudResetContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>variant</code></th><td><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td><code>&quot;secondary&quot;</code></td><td>How much it stands out: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
+<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td><code>&quot;md&quot;</code></td><td>&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
+<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes the button out of use, and out of the tab order.</td></tr>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
+<tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
+<tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li>The content between its tags</li><li><code>start</code></li><li><code>end</code></li></ul>
+  </div>
+}
+
+@snippet fudSubmitCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const said = signal(&quot;&quot;);
+
+  function sent(event: Event) {
+    event.preventDefault();
+    said.set(&quot;Sent.&quot;);
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    form {
+      display: grid;
+      gap: var(--guide-space-4);
+      max-inline-size: 24rem;
+    }
+    label {
+      display: grid;
+      gap: var(--guide-space-1);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;fud-submit-example&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;label input p&quot;&gt;
+    &lt;form @@submit=@@sent&gt;
+      &lt;label&gt;Name &lt;input name=&quot;name&quot; autocomplete=&quot;name&quot; required&gt;&lt;/label&gt;
+      &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;&gt;&lt;/label&gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/fud-submit-example&gt;</code></pre>
+}
+
+@snippet fudSubmitContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>variant</code></th><td><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td><code>&quot;primary&quot;</code></td><td>How much it stands out: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
+<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td><code>&quot;md&quot;</code></td><td>&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
+<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes the button out of use, and out of the tab order.</td></tr>
+<tr><th scope="row"><code>loading</code></th><td><code>boolean</code></td><td><code>false</code></td><td>The form is on its way: the spinner takes the place of <code>start</code>, the focus stays, and the form is not sent again.</td></tr>
+<tr><th scope="row"><code>loadingLabel</code></th><td><code>string</code></td><td><code>&quot;Loading&quot;</code></td><td>What a screen reader says while it is loading, in the language of the page.</td></tr>
+<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
+<tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
+<tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li>The content between its tags</li><li><code>start</code></li><li><code>end</code></li></ul>
   </div>
 }
 

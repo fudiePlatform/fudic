@@ -1,0 +1,28 @@
+{
+  "fud-reset-example": {
+    "ca69d9ca": {
+      "source": "Name",
+      "translation": "Name",
+      "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
+      "at": 0
+    },
+    "1601d023": {
+      "source": "Email",
+      "translation": "Email",
+      "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
+      "at": 1
+    },
+    "6e92dea6": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
+      "at": 2
+    },
+    "3823ffc4": {
+      "source": "Clear",
+      "translation": "Clear",
+      "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
+      "at": 3
+    }
+  }
+}

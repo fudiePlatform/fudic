@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'button', 'spinner', 'switch', 'text-field', 'icon', 'dialog'];
+const PAGES = ['', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -94,6 +94,50 @@ test.describe('fud-button', () => {
     await tabTo(page, page.getByRole('button', { name: 'Delete' }));
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Not yet' })).not.toBeFocused();
+  });
+});
+
+test.describe('fud-submit and fud-reset', () => {
+  const example = (page: Page): Locator => page.locator('fud-reset-example');
+
+  test('Enter in a field sends the form, once it is valid', async ({ page }) => {
+    await page.goto('/components/reset');
+    const name = example(page).getByRole('textbox', { name: 'Name' });
+    await example(page).getByRole('textbox', { name: 'Email' }).press('Enter');
+    // The browser stops it: the name is required, and it is where the focus goes.
+    await expect(name).toBeFocused();
+    await expect(example(page).getByText('Sent.')).toHaveCount(0);
+    await name.fill('Ana');
+    await name.press('Enter');
+    await expect(example(page).getByText('Sent.')).toBeVisible();
+  });
+
+  test('each one is pressed with the keyboard, and does its own', async ({ page }) => {
+    await page.goto('/components/reset');
+    const name = example(page).getByRole('textbox', { name: 'Name' });
+    await name.fill('Ana');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(example(page).getByRole('button', { name: 'Send' })).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(example(page).getByText('Sent.')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(example(page).getByRole('button', { name: 'Clear' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(example(page).getByText('The form is empty.')).toBeVisible();
+    await expect(name).toHaveValue('');
+  });
+});
+
+test.describe('fud-link-button', () => {
+  test('it is a link, in the language of the page, and Enter follows it', async ({ page }) => {
+    await page.goto('/components/es/link-button');
+    const link = page.locator('fud-link-button-example').getByRole('link', { name: 'The icon' });
+    await expect(link).toHaveAttribute('href', '/components/es/icon');
+    await tabTo(page, link);
+    expect(await outlined(link)).toBe(true);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/components\/es\/icon$/u);
   });
 });
 

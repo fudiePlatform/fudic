@@ -90,35 +90,53 @@
       "where": "src/routes/index.fud",
       "at": 14
     },
+    "dfaa0324": {
+      "source": "<0>Botón de enviar</0>: envía el formulario en el que está.",
+      "translation": "<0>Botón de enviar</0>: envía el formulario en el que está.",
+      "where": "src/routes/index.fud",
+      "at": 15
+    },
+    "0b166547": {
+      "source": "<0>Botón de vaciar</0>: devuelve los campos a su valor inicial.",
+      "translation": "<0>Botón de vaciar</0>: devuelve los campos a su valor inicial.",
+      "where": "src/routes/index.fud",
+      "at": 16
+    },
+    "b67ef3f7": {
+      "source": "<0>Enlace con aspecto de botón</0>: lleva a otra página.",
+      "translation": "<0>Enlace con aspecto de botón</0>: lleva a otra página.",
+      "where": "src/routes/index.fud",
+      "at": 17
+    },
     "4a1c7532": {
       "source": "<0>Indicador de espera</0>: algo está en camino, y no se sabe cuánto tarda.",
       "translation": "<0>Indicador de espera</0>: algo está en camino, y no se sabe cuánto tarda.",
       "where": "src/routes/index.fud",
-      "at": 15
+      "at": 18
     },
     "388e8097": {
       "source": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
       "translation": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
       "where": "src/routes/index.fud",
-      "at": 16
+      "at": 19
     },
     "5c95a630": {
       "source": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
       "translation": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
       "where": "src/routes/index.fud",
-      "at": 17
+      "at": 20
     },
     "26f7e728": {
       "source": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "translation": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "where": "src/routes/index.fud",
-      "at": 18
+      "at": 21
     },
     "a06d9252": {
       "source": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "translation": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "where": "src/routes/index.fud",
-      "at": 19
+      "at": 22
     }
   }
 }

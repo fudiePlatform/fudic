@@ -30,7 +30,6 @@
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
-        <li><a href="#tokens">Tokens</a></li>
       </ul>
   </ui-toc>
 }
@@ -54,6 +53,6 @@
 </ul>
 
 <h2 id="forms">En un formulario</h2>
-<p>No envía el formulario en el que está: un botón dentro de un shadow root no pertenece a ninguno de fuera. Escribe ahí un <code>&lt;button type="submit"&gt;</code> o un <code>&lt;button type="reset"&gt;</code>, que tu guía de estilos ya dibuja.</p>
+<p>Para enviarlo está el <a href="/components/submit">botón de enviar</a>, y para vaciarlo, el <a href="/components/reset">botón de vaciar</a>. Tienen las mismas props y los mismos slots, y se ven igual.</p>
 
 @render fudButtonContract()
