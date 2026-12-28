@@ -45,6 +45,7 @@ import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js'
 import { holeSlot } from './compose.js';
 import { apiFields, apiImports } from './api-links.js';
 import { guideOf, planPageSheets, type PageSheets } from './page-sheets.js';
+import { FUD1644 } from '@fudic/diagnostics';
 import type { Diagnostic } from '../types/index.js';
 import {
   deliveredSheet,
@@ -80,8 +81,7 @@ const OPEN = '$open';
 function layoutSpecifierOf(layout: ResolvedLayout, options: EmitOptions): string {
   const injected = options.layoutSpecifier;
   if (injected !== undefined) return quoteSpecifier(injected(layout));
-  const base = layout.path.split(/[\\/]/u).pop() ?? layout.path;
-  const stem = base.replace(/\.[^.]+$/u, '');
+  const stem = layout.path.replace(/^.*[\\/]/su, '').replace(/\.[^.]+$/u, '');
   return quoteSpecifier(`./${stem}${options.importExt ?? '.mjs'}`);
 }
 
@@ -210,6 +210,7 @@ function buildLayoutModule(
       // A layout is compiled once and shared, so the answer cannot be baked into the route.
       onRuntime: (form) => headW.line(`head += ${SLOTS}.runtime(${form === 'inline'});`),
       ...(sheet === undefined ? {} : { sheet }),
+      onIcons: () => headW.line(`head += ${SLOTS}.icons?.() ?? '';`),
       // The page's one stylesheet is the route's, and the guide goes in it.
       ...(cssForm === null
         ? {}
@@ -343,6 +344,7 @@ function buildRouteModule(
   const devJoined = cssForm !== null && sheets === null && route.head !== undefined ? joinedSheetsExpr(source, route.head, linker) : undefined;
   // The style guides and the icon, built now for the same reason as the project's sheets.
   const guide = guideOf(graph, options, linker, sheets);
+  const { icons } = guide;
   const guideExpr = guide.expr;
   // What this route puts in its page that the CSP has to let in (SDD-84 §3.4), as each writer
   // says: the sheets and the guide, its head contributions, the shared head and its runtime.
@@ -471,6 +473,10 @@ function buildRouteModule(
             : devJoined === undefined
               ? {}
               : { sheet: (el: ElementNode) => (devJoined.joined.has(el) ? "''" : null) }),
+          // The page's own marker wins over its layout's; this one is written where it stands.
+          onIcons: () => {
+            if (icons.sprite !== undefined) headW.line(`head += ${JSON.stringify(icons.sprite.preload)};`);
+          },
         },
         headW,
       ),
@@ -535,7 +541,7 @@ function buildRouteModule(
   // route's. One map computed here would be missing half the page.
   // What the page says about its own client half (SDD-39 §4.2, §4.7). `FUD0621` comes out of
   // the same read: a `data` the client reads and no `load` ever filled is knowable here.
-  const routeDiagnostics: Diagnostic[] = [];
+  const routeDiagnostics: Diagnostic[] = icons.unfit.map((name) => FUD1644({ span: route.layoutLink.openSpan, name }));
   // The layout contract (SDD-40 §4.7): a prop the chain REQUIRES and this route does not
   // resolve, over the `<link rel="layout">` that declares the relation. The emit is where it
   // belongs and not the semantic pass, for the same reason the emit owns the chain at all —
@@ -581,11 +587,13 @@ function buildRouteModule(
   // exactly as a component's does (BUG-24 §4.6), and the server needs only its identity: the
   // body hands it over and the route's state registers it. Stubbed as a component stubs it
   // (finding 8: `chosen is not defined` in the prerender).
-  const entry = entryHalf(graph);
-  for (const cell of entry === undefined ? [] : entryCellSlots(graph, entry)) {
+  // A route has one: `entryHalf` answers none for a component alone.
+  for (const cell of entryCellSlots(graph, entryHalf(graph)!)) {
     if (cell.kind === 'fn') w.line(`const ${cell.name} = () => {}; // inert callback (SSR)`);
   }
   if (parted) w.line(`let ${PARTS};`);
+  // Before anything is painted: every component of the page writes its icons with it.
+  if (icons.sprite !== undefined) w.line(`$w.sprite(${JSON.stringify(icons.sprite.url)});`);
   w.line('await layout($w, data, io, {');
   w.indent();
   w.line('head() {');
@@ -600,6 +608,14 @@ function buildRouteModule(
     w.line('guide() {');
     w.indent();
     w.line(`return ${guideExpr};`);
+    w.dedent();
+    w.line('},');
+  }
+  // What the layout's `fudic:icons` marker becomes for THIS page: the preload of its sprite.
+  if (icons.sprite?.own === false) {
+    w.line('icons() {');
+    w.indent();
+    w.line(`return ${JSON.stringify(icons.sprite.preload)};`);
     w.dedent();
     w.line('},');
   }

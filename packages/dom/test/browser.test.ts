@@ -21,6 +21,26 @@ describe('browserDom construction', () => {
   });
 });
 
+describe('browserDom.setUrl of an icon', () => {
+  const href = (tag: string, value: string): string | null => {
+    const el = dom.element(tag, 'svg') as Element;
+    dom.setUrl(el, 'href', value);
+    return el.getAttribute('href');
+  };
+
+  it('is of the sprite the page preloads, and of no file when it preloads none', () => {
+    expect(href('use', 'fudic:icons#close')).toBe('#close');
+    document.head.innerHTML = '<link data-fud-icons rel="preload" as="image" href="/icons.svg">';
+    try {
+      expect(href('use', 'fudic:icons#close')).toBe('/icons.svg#close');
+      expect(href('use', '/mine.svg#a')).toBe('/mine.svg#a');
+      expect(href('a', 'fudic:icons#close')).toBe('about:blank');
+    } finally {
+      document.head.innerHTML = '';
+    }
+  });
+});
+
 describe('browserDom classes: only their own tokens move', () => {
   it('toggleClass puts a token in and takes it out, and a class added some other way stays', () => {
     const el = dom.element('div') as Element;

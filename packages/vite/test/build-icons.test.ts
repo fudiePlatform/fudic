@@ -176,6 +176,53 @@ describe('where they go', () => {
   }, 180_000);
 });
 
+/** A component that draws the icon it is given as `fud-icon` does. */
+const DRAWN = `@code {
+  const { name } = props<{ name: Icon }>();
+}
+<app-icon>
+  <template shadowrootmode="open"><svg style:mask=@("var(--guide-icon-" + name + "--mask, none)")><use href=@("fudic:icons#" + name)></use></svg></template>
+</app-icon>
+`;
+const SPRITE = '<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">';
+
+describe('in a sprite the page downloads', () => {
+  it('the page or its layout asks for it, the page wins, and two with the same icons share the file', async () => {
+    const page = (head: string): string => USES.replace('<app-panel>', `<head>${head}</head>\n<app-panel>`);
+    const built = await buildApp({
+      'src/layouts/_layout.fud': LAYOUT(`<link rel="stylesheet" href="fudic:css?inline">${SPRITE}`),
+      'src/components/app-icon.fud': DRAWN,
+      'src/routes/index.fud': USES,
+      'src/routes/own.fud': page(SPRITE),
+      'src/routes/inside.fud': page(SPRITE.replace('fudic:icons', 'fudic:icons?inline')),
+    });
+    expect(built.said).not.toContain('FUD16');
+    const at = (name: string): string => built.file(`${name}.html`) || built.file(`${name}/index.html`);
+    const url = /<link data-fud-icons [^>]*href="([^"]+)"/u.exec(at('index'))![1]!;
+    for (const html of [at('index'), at('own')]) {
+      expect(html.split('data-fud-icons')).toHaveLength(2);
+      expect(html).toContain(`<link data-fud-icons rel="preload" as="image" type="image/svg+xml" href="${url}">`);
+      expect(html.match(new RegExp(`<use href="${url}#logo">`, 'gu'))).toHaveLength(2);
+      // Only the one a CSS reads is in the page.
+      expect(declared(html)).toEqual(['close']);
+    }
+    expect([...built.file(url.slice(1)).matchAll(/<symbol id="([^"]+)"/gu)].map((m) => m[1])).toEqual(['i7', 'logo']);
+    expect(at('inside')).not.toContain('data-fud-icons');
+    expect(declared(at('inside'))).toEqual(['close', 'i7', 'logo']);
+    expect(at('none')).not.toContain('data-fud-icons');
+  }, 120_000);
+
+  it('is what one that mixes its colours with the text needs', async () => {
+    const mixed = { 'src/guide/icons/logo.svg': '<svg viewBox="0 0 24 24"><path fill="red" d="M1 1"/><path fill="currentColor" d="M2 2"/></svg>' };
+    const [inside, sprite] = await Promise.all([
+      buildApp(mixed),
+      buildApp({ ...mixed, 'src/layouts/_layout.fud': LAYOUT(SPRITE) }),
+    ]);
+    expect(inside.said).toContain('FUD1644');
+    expect(sprite.said).not.toContain('FUD1644');
+  }, 120_000);
+});
+
 describe('what is wrong stops the build', () => {
   it('a file that is no icon, a CSS that reads none, a value nobody can read', async () => {
     const [bad, unknown, unread] = await Promise.all([

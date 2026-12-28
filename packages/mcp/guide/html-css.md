@@ -331,8 +331,15 @@ Every project starts with one: a standalone app has it in `src/guide/`, a worksp
 - Edit the guide where it is: change a token in `tokens.css`, a piece in its file. Restyling one
   zone or one component of the app is setting a token on it, in a sheet the layout links:
   `.promo { --guide-accent: #0f7b3f; }`.
-- **Icons are files**: `icons/close.svg` in the guide is the icon `close`, and any CSS of the page or
-  of a component draws it as a mask, in the colour of the text:
+- **Icons are files**: `icons/close.svg` in the guide is the icon `close`. Draw it with `fud-icon`, of
+  `@fudic/ui`: `<fud-icon .name="close"></fud-icon>`, with no CSS. What is `currentColor` in the
+  drawing takes the colour of the text, and what has a colour of its own keeps it.
+- The page carries each drawing once, in its CSS. For a sprite the browser downloads and keeps, the
+  `<head>` of the page, or of its layout for all of its pages, has
+  `<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">`. The page wins over its
+  layout; `fudic:icons?inline` keeps one page's icons inside. An icon that mixes `currentColor` with
+  colours of its own needs the sprite (`FUD1644`).
+- Only where no element fits (a `::before`), your CSS reads the icon itself:
 
 ```css
 .close { mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }

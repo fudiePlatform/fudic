@@ -163,6 +163,13 @@ describe('the components wear their sheets as files (criteria 7, 9)', () => {
 });
 
 describe('sheetUrlsOf: the files of one tag', () => {
+  it('knows the ones of the component being compiled, which is in no graph of its own', () => {
+    const { options } = host();
+    const own = resolveComponents('/ui/x-card.fud', memoryIo({ '/ui/x-card.fud': CARD }));
+    expect(own.components.has('x-card')).toBe(false);
+    expect(sheetUrlsOf(own, options, linker(options))!('x-card')).toMatch(/\/assets\/x-card\.css$/u);
+  });
+
   const g = (): DocumentGraph => graph();
   const linker = (o: EmitOptions) => new AssetLinker(true, undefined, o.assetUrl);
 

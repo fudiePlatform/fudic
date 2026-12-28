@@ -184,14 +184,21 @@ import {
   FUD0803,
   FUD0852,
   FUD1570,
+  FUD1640,
   type FileDiagnostic,
   type FudDiagnostic,
 } from '@fudic/diagnostics';
 
 /** The code of two error pages in the chain, read off its function: no code is written by hand. */
 const AMBIGUOUS_ERROR_PAGE = FUD1570({ file: '', libraries: [] }).code;
-/** The code of an `inject` nothing registers, the same way. */
-const UNREGISTERED = FUD0680({ file: '', span: { start: 0, end: 0 }, provider: '' }).code;
+/**
+ * What a page a harness wrote is not asked, the same way: an `inject` nothing registers — the host
+ * registers (finding 86) — and an icon nobody can read off the code — a test gives it as a value.
+ */
+const HOSTED_ASIDE: ReadonlySet<string> = new Set([
+  FUD0680({ file: '', span: { start: 0, end: 0 }, provider: '' }).code,
+  FUD1640({ file: '', span: { start: 0, end: 0 }, tag: '', prop: '' }).code,
+]);
 import { devUrl, devManifest, devClientTag, devClientPrefix, withInlineSourceMap } from './dev.js';
 import {
   documentFiles,
@@ -2406,6 +2413,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //
       // Compiled through the build's memory (`compileFud`): the link pass and the edge pass
       // ask for the same module later and get this one instead of compiling it again.
+      // A page a harness wrote to mount one component: what it gives it is not in its code.
+      const hosted = userOptions.providedByHost?.test(path) === true;
       const compiled = await compileFud(
         path,
         fudIo,
@@ -2414,6 +2423,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         linked,
         compileFor(locale),
         sourceLabel(),
+        hosted,
       );
       if (compiled === null) {
         return null;
@@ -2455,9 +2465,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // then every error of this file in one failure. A diagnostic that names another file
       // says so: a snippet's body is reported in the snippet's file. What the typecheck
       // already said is not said again.
-      // A page the host fills the registry of answers no `FUD0680`: the host registers (finding 86).
-      const hosted = userOptions.providedByHost?.test(path) === true;
-      await report(this, [...diagnostics, ...result.diagnostics.filter((d) => !hosted || d.code !== UNREGISTERED)], path);
+      await report(this, [...diagnostics, ...result.diagnostics.filter((d) => !hosted || !HOSTED_ASIDE.has(d.code))], path);
       // Already stripped, for the same reason as `?ioc` and `?client`: since SDD-34 the
       // neutral zone of `@code` reaches this module verbatim, so a `const f: Form<Post> =
       // form(schema)` makes it TypeScript. The `.fud` map went IN as `inMap`, so the map

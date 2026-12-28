@@ -171,6 +171,51 @@ describe('the text of an icon', () => {
     expect(drawn(text)).toBe(text);
   });
 
+  const read = (text: string, name = 'x') => {
+    const icon = readIcon(name, text);
+    if ('problem' in icon) throw new Error(icon.problem);
+    return icon;
+  };
+
+  it('is a <symbol> with what the root says to its shapes, and not what it says as a file', () => {
+    expect(read('<svg xmlns="http://www.w3.org/2000/svg" id="l" width="9" height="9" viewBox="0 0 9 9" fill="none" stroke-width="2"><path d="M1 1"/></svg>').symbol).toBe(
+      '<symbol id="x" viewBox="0 0 9 9" fill="none" stroke-width="2"><path d="M1 1"/></symbol>',
+    );
+    expect(read('<svg viewBox="0 0 9 9"/>').symbol).toBe('<symbol id="x" viewBox="0 0 9 9"></symbol>');
+  });
+
+  it('keeps its ids and its classes apart from the ones of the other icons', () => {
+    const { symbol } = read(
+      '<svg viewBox="0 0 9 9" class="r"><style>.a,.r #g{fill:url(#g);width:.5px}</style><linearGradient id="g"><stop stop-color="#abc"/></linearGradient>' +
+        '<path class="a b" fill="url(#g)"/><use href="#g"/><use xlink:href="#out"/></svg>',
+      'logo',
+    );
+    expect(symbol).toBe(
+      '<symbol id="logo" viewBox="0 0 9 9" class="logo-r"><style>.logo-a,.logo-r #logo-g{fill:url(#logo-g);width:.5px}</style><linearGradient id="logo-g"><stop stop-color="#abc"/></linearGradient>' +
+        '<path class="logo-a logo-b" fill="url(#logo-g)"/><use href="#logo-g"/><use xlink:href="#out"/></symbol>',
+    );
+  });
+
+  it.each([
+    ['<path d="M1 1"/>', 'text'],
+    ['<path fill="currentColor"/>', 'text'],
+    ['<g fill="none" stroke="currentColor"><path/><circle/></g>', 'text'],
+    ['<path fill="red"/>', 'own'],
+    ['<g fill="#fff"><path/></g>', 'own'],
+    ['<g style="fill:#fff"><path/></g>', 'own'],
+    ['<linearGradient id="a"><stop stop-color="red"/></linearGradient><path fill="url(#a)"/>', 'own'],
+    ['<style>.a{fill:red}</style><path class="a"/>', 'own'],
+    ['<style>.a{fill:currentColor}</style><path class="a"/>', 'text'],
+    ['<image href="data:image/png;base64,x"/>', 'own'],
+    ['<g fill="red"><path/></g><path/>', 'both'],
+    ['<path fill="red" stroke="currentColor"/>', 'both'],
+    ['<clipPath id="a"><rect fill="red"/></clipPath><path fill="none" stroke="currentColor" clip-path="url(#a)"/>', 'text'],
+    ['<mask id="a"><rect fill="#fff"/></mask><path fill="red" mask="url(#a)"/>', 'own'],
+    ['<path/></g></g><path fill="none"/>', 'text'],
+  ])('%s takes its colours from: %s', (inside, colours) => {
+    expect(read(`<svg viewBox="0 0 9 9">${inside}</svg>`).colours).toBe(colours);
+  });
+
   it.each([
     ['Close', svg('x'), 'name'],
     ['a--b', svg('x'), 'name'],

@@ -444,6 +444,15 @@ export const SNIPPETS: readonly FudSnippet[] = [
     requiresUndecided: true,
     suggest: true,
   },
+  // Where the icons of the page go: its own `<head>` says it, or its layout's for all of its pages.
+  {
+    label: 'preload-icons',
+    detail: 'the icons of the page, in a sprite the browser keeps',
+    scope: 'markup',
+    roles: ['route', 'layout'],
+    body: '<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">',
+    placement: 'in-head',
+  },
 
   // `@render`, wherever markup is written and there is a snippet to render. Accepting it opens
   // the names the projection has in scope — local, imported and namespaced.

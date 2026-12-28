@@ -13,7 +13,7 @@
 import { FUD1592, FUD1641, type FileDiagnostic } from '@fudic/diagnostics';
 import { dependsOn } from './guide-pieces.js';
 import type { FudicPackage, PackageFs } from './libraries.js';
-import { readIcon } from './svg-icon.js';
+import { readIcon, type IconDrawing } from './svg-icon.js';
 
 /** The folder of the icons, inside the folder of a guide or of its extracted pieces. */
 export const ICONS_DIR = 'icons';
@@ -28,15 +28,13 @@ export interface IconFs extends PackageFs {
 }
 
 /** One icon as a package receives it. */
-export interface GuideIcon {
+export interface GuideIcon extends IconDrawing {
   /** The file's name without `.svg`: what a component is given. */
   readonly name: string;
   /** Absolute path of the file that wins, POSIX. */
   readonly path: string;
   /** The package it comes from. */
   readonly from: FudicPackage;
-  /** The value of its custom property: `url("data:image/svg+xml,…")`. */
-  readonly value: string;
 }
 
 /** The icons of a chain, and what is wrong with the files that are none. */
@@ -83,7 +81,7 @@ export function chainIcons(chain: readonly FudicPackage[], io: IconFs, file: str
           FUD1592({ file, name: `${ICONS_DIR}/${fileName}`, first: shownName(previous.from), second: shownName(from) }),
         );
       }
-      found.set(name, { name, path, from, value: read.value });
+      found.set(name, { name, path, from, ...read });
     }
   }
   const icons = new Map([...found.keys()].sort().map((name) => [name, found.get(name)!]));

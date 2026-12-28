@@ -338,14 +338,14 @@ function guideFiles(id: string, guides: readonly GuideSheet[]): readonly string[
 function guideOptions(
   id: string,
   styles: ProjectStyles,
-): { guides?: readonly GuideSheet[]; icon?: string; icons?: ReadonlyMap<string, string> } {
+): { guides?: readonly GuideSheet[]; icon?: string; icons?: ReadonlyMap<string, GuideIcon> } {
   const guides = styles.guidesFor(id);
   const icon = styles.iconFor(id);
   const icons = styles.iconsFor(id);
   return {
     ...(guides.length === 0 ? {} : { guides }),
     ...(icon === undefined ? {} : { icon }),
-    ...(icons.size === 0 ? {} : { icons: new Map([...icons].map(([name, drawn]) => [name, drawn.value])) }),
+    ...(icons.size === 0 ? {} : { icons }),
   };
 }
 
@@ -383,7 +383,7 @@ function emitOptionsFor(
     // copy by its content, so the host, the SW pass, the edge pass and dev write one URL.
     ...(assets === undefined
       ? {}
-      : { pruneStyles: true, assetSheet: assetSheetFrom(assets, baseDir) }),
+      : { pruneStyles: true, assetSheet: assetSheetFrom(assets, baseDir), iconSprite: (svg: string) => assets.sprite(svg) }),
     // And with `css: "link"`, every sheet of the page is a file the same registry names
     // (SDD-73 §3.5): the head's `<style>`, an `?inline` sheet, each component's.
     ...(assets?.linkCss === true
@@ -513,6 +513,7 @@ export function transformFud(
   assets?: LinkedAssets,
   i18n?: LocaleCompile,
   sourceLabel?: SourceLabel,
+  anyIcon = false,
 ): TransformResult | null {
   if (!id.endsWith('.fud')) {
     return null;
@@ -522,7 +523,7 @@ export function transformFud(
   const resolved = resolveDocument(id, io);
   const graph = resolved.value;
   const origin = graph.entryOrigin;
-  const options = emitOptionsFor(id, graph, routeName, styles, assets, i18n, sourceLabel);
+  const options = { ...emitOptionsFor(id, graph, routeName, styles, assets, i18n, sourceLabel), ...(anyIcon ? { anyIcon } : {}) };
   const out = emitFor(id, graph, options);
   const sheetFiles = assets === undefined ? [] : recordSheets(id, out, assets);
   return {

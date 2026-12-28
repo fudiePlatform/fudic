@@ -41,6 +41,7 @@ import {
 } from './assets.js';
 import { rebaseSpec, type EarlyHint, type PageSheets, type SheetUse } from './page-sheets.js';
 import { compactStyleCss } from './css-compact.js';
+import type { PageIconMap } from './icons.js';
 import type { LocaleCompile } from '../i18n/localize.js';
 import { codeOf, diHelpers } from './oxc-code.js';
 import { propDefaults, restGroups } from './rest.js';
@@ -203,10 +204,23 @@ export interface EmitOptions {
    */
   readonly icon?: string;
   /**
-   * The icons of the guide the entry's chain has: name → the value of its custom property. The
-   * page declares the ones it uses. Absent, and no page declares any.
+   * The icons of the guide the entry's chain has, by name. The page carries the ones it uses.
+   * Absent, and no page carries any.
    */
-  readonly icons?: ReadonlyMap<string, string>;
+  readonly icons?: PageIconMap;
+  /**
+   * Whether a page that is given an icon nobody can read off its code carries all of them, instead
+   * of lacking it: a page the host writes to mount one component, whose props are data. Nobody
+   * downloads those pages, so what they weigh does not matter.
+   */
+  readonly anyIcon?: boolean;
+  /**
+   * Where the sprite of a page is published, INJECTED: the host names it by its content. `href` is
+   * for the `<link>` of the `<head>` and `url` for a `<use>` anywhere in the page — a dev server
+   * may join its base onto the first and never onto the second. Absent, and the icons stay in the
+   * page whatever its marker says.
+   */
+  readonly iconSprite?: (svg: string) => { readonly href: string; readonly url: string };
 }
 
 /** A style guide as the emit receives it: its entry sheet, flattened by the host's reads. */

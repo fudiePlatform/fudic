@@ -531,6 +531,8 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1640: ['error', "The icon cannot be read from the code"],
   FUD1641: ['error', "A file of icons/ is not an icon"],
   FUD1642: ['error', "There is no such icon"],
+  FUD1643: ['error', "Where the page's sprite of icons goes"],
+  FUD1644: ['error', "An icon that needs the sprite"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

@@ -10,7 +10,7 @@
  */
 
 import { STREAM_BUFFER } from '@fudic/conventions';
-import { escapeAttr, escapeText, guardUrl, htmlOf } from '@fudic/dom';
+import { escapeAttr, escapeText, guardUrl, htmlOf, iconUrl } from '@fudic/dom';
 import { liveText, textareaText } from './attr-ops.js';
 import { HydrationSlices, type CellDecl, type HydrationPart, type HydrationState } from './slices.js';
 import { encoder, statics } from './statics.js';
@@ -69,6 +69,8 @@ export interface HtmlWriter {
   mark(): void;
   /** Text put at the mark; several go in the order they were called. */
   insert(text: string): void;
+  /** The URL of the page's sprite of icons, for every `<use>` written from here on. */
+  sprite(url: string): void;
   /** Hand on everything pending. */
   flush(): void;
 }
@@ -210,6 +212,7 @@ class Writer implements HtmlWriter {
   readonly #slices = new HydrationSlices();
   #chunks: Chunks;
   #select: string | undefined;
+  #sprite = '';
   #held: HeldOption | undefined;
 
   constructor(sink: (chunk: Uint8Array) => void, options: WriterOptions) {
@@ -234,7 +237,8 @@ class Writer implements HtmlWriter {
     this.#chunks.text(escapeAttr(value));
   }
   url(tag: string, name: string, value: unknown): void {
-    this.attr(guardUrl(tag, name, value));
+    const url = guardUrl(tag, name, value);
+    this.attr(tag === 'use' ? iconUrl(url, this.#sprite) : url);
   }
   html(value: unknown): void {
     this.#chunks.text(htmlOf(value));
@@ -242,6 +246,8 @@ class Writer implements HtmlWriter {
 
   start(tag: StartTag): void {
     const t = tag as StartTagImpl;
+    const href = t.tag === 'use' ? t.get('href') : undefined;
+    if (href !== undefined) t.set('href', iconUrl(href, this.#sprite));
     if (this.#select === undefined || t.tag.toLowerCase() !== 'option') {
       this.#chunks.text(t.html());
       return;
@@ -298,6 +304,10 @@ class Writer implements HtmlWriter {
   }
   hydrationPart(): HydrationPart {
     return this.#slices.part();
+  }
+
+  sprite(url: string): void {
+    this.#sprite = url;
   }
 
   mark(): void {

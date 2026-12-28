@@ -71,6 +71,28 @@ function plugin(): any {
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
+describe('providedByHost, and the icon a test gives', () => {
+  const ICON = `@code {
+  const { name } = props<{ name: Icon }>();
+}
+<x-mark><template shadowrootmode="open"><svg><use href=@("fudic:icons#" + name)></use></svg></template></x-mark>
+`;
+  const GIVEN = `<link rel="layout" href="./_layout.fud">
+<link rel="component" href="./x-mark.fud">
+<x-mark .name=@(data["name"])></x-mark>
+`;
+
+  it('is a value: the page of a harness compiles, and any other says FUD1640', async () => {
+    for (const dir of ['routes', 'hosted']) {
+      writeFileSync(join(root, dir, 'x-mark.fud'), ICON);
+      writeFileSync(join(root, dir, 'given.fud'), GIVEN);
+    }
+    const out = await plugin().transform.call(context(), '', join(root, 'hosted', 'given.fud'));
+    expect(out.code).toContain('x-mark');
+    await expect(plugin().transform.call(context(), '', join(root, 'routes', 'given.fud'))).rejects.toThrow(/FUD1640/u);
+  });
+});
+
 describe('providedByHost (finding 86)', () => {
   it('a page the host fills the registry of compiles: the host registers', async () => {
     const out = await plugin().transform.call(context(), '', join(root, 'hosted', 'page.fud'));

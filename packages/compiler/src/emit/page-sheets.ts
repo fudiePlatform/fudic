@@ -33,7 +33,7 @@ import {
 import { compactStyleCss } from './css-compact.js';
 import type { CspNeed } from '@fudic/config';
 import type { StyleNode } from '../css/index.js';
-import { iconSheet, pageIcons, sheetIconDiagnostics } from './icons.js';
+import { iconsMarkerOf, pageIcons, planIcons, sheetIconDiagnostics, spritePreload } from './icons.js';
 import { compactProjectCss, projectAdoptOf, projectCss, type ProjectStyle } from './project-styles.js';
 import { prunePage, sheetDiagnostics, type PageSheet } from './prune.js';
 import { allComponents, type DocumentGraph } from './resolve.js';
@@ -100,7 +100,30 @@ function fudName(path: string): string {
   return file.replace(/\.fud$/u, '');
 }
 
+/** The icons of a page as its `<head>` and its writer need them. */
+export interface PageIconSet {
+  /** The CSS that declares the ones the page carries. */
+  readonly css: string;
+  /** Its sprite: the preload that asks for it, who writes it, and its URL for a `<use>`. */
+  readonly sprite?: { readonly preload: string; readonly own: boolean; readonly url: string };
+  /** The ones only a sprite can draw, in a page with none. */
+  readonly unfit: readonly string[];
+}
+
+/** The icons of the page of `graph`: `kept` and `delivered` as `pageIcons` takes them. */
+function iconSetOf(graph: DocumentGraph, options: EmitOptions, kept: readonly string[], delivered: ReadonlySet<ElementNode>): PageIconSet {
+  const marker = iconsMarkerOf(graph);
+  const publish = options.iconSprite;
+  const used = pageIcons(graph, kept, delivered);
+  const use = options.anyIcon === true && used.unread ? { ...used, given: new Set(options.icons?.keys()) } : used;
+  const { css, sprite, unfit } = planIcons(use, options.icons, publish === undefined ? 'inline' : (marker?.form ?? 'inline'));
+  if (sprite === undefined) return { css, unfit };
+  const { href, url } = publish!(sprite);
+  return { css, unfit, sprite: { preload: spritePreload(marker!, href), own: marker!.own, url } };
+}
+
 export interface PageSheets {
+  readonly icons: PageIconSet;
   /** The element for each of the layout's keys: what `route.sheet(key)` returns. */
   readonly layout: ReadonlyMap<string, string>;
   /** What an element of the entry's own `<head>` becomes, or `null` to write it as ever. */
@@ -132,14 +155,14 @@ export function guideOf(
   options: EmitOptions,
   linker: AssetLinker,
   sheets: PageSheets | null,
-): { readonly expr: string | null; readonly needs: readonly CspNeed[] } {
-  if (sheets !== null) return { expr: sheets.guide, needs: sheets.needs };
+): { readonly expr: string | null; readonly needs: readonly CspNeed[]; readonly icons: PageIconSet } {
+  if (sheets !== null) return { expr: sheets.guide, needs: sheets.needs, icons: sheets.icons };
   const cssOf = (i: number): string => compactProjectCss(options.guides![i]!.sheet.css);
   // Whole sheets: the page reads whatever they read.
   const kept = [...(options.guides ?? []).map((_, i) => cssOf(i)), ...(options.projectStyles ?? []).map(projectCss)];
-  const icons = iconSheet(pageIcons(graph, kept, new Set()), options.icons);
-  const guide = pageGuide(graph, options, linker, cssOf, icons);
-  return { expr: guide.expr, needs: guide.needs };
+  const icons = iconSetOf(graph, options, kept, new Set());
+  const guide = pageGuide(graph, options, linker, cssOf, icons.css);
+  return { expr: guide.expr, needs: guide.needs, icons };
 }
 
 /** The guide's icon, when no `<head>` of the page links one: a JS expression, or `null`. */
@@ -484,7 +507,8 @@ export function planPageSheets(
   ];
   const embeds = elements.some((e) => e.embeds === true);
   // Read off what the page kept: a rule that left takes its icon with it.
-  const icons = iconSheet(pageIcons(graph, pruned.value.map((s) => s.css), new Set(linked.map((s) => s.el))), options.icons);
+  const iconSet = iconSetOf(graph, options, pruned.value.map((s) => s.css), new Set(linked.map((s) => s.el)));
+  const icons = iconSet.css;
   if (form !== null) {
     // The icons, that the author's CSS may declare again; the guide, then each joined sheet as the page had it: the cascade it always had.
     const css = [
@@ -497,6 +521,7 @@ export function planPageSheets(
     const sheet = pageSheetElement(graph, css, form, linker);
     const icon = pageIcon(graph, options, linker);
     return {
+      icons: iconSet,
       layout,
       own: (el) => own.get(el) ?? null,
       projectStyles,
@@ -510,6 +535,7 @@ export function planPageSheets(
   }
   const guide = pageGuide(graph, options, linker, (i) => cssOf.get(`guide:${i}`)!, icons);
   return {
+    icons: iconSet,
     layout,
     own: (el) => own.get(el) ?? null,
     projectStyles,

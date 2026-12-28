@@ -14,7 +14,7 @@ import { FUD1640, FUD1642 } from '@fudic/diagnostics';
 import { classifyAttribute } from '../binding/index.js';
 import type { ControlNode } from '../control/index.js';
 import type { StyleNode } from '../css/index.js';
-import type { StructuredDocument } from '../document/index.js';
+import { ICONS_MARKER, iconsMarkerForm, type IconsForm, type StructuredDocument } from '../document/index.js';
 import type { Attribute, ElementNode, HtmlContent, InlineCodeNode } from '../html/index.js';
 import { loopHeaderNames, patternNames, type OxcNode } from '../oxc/index.js';
 import { child, children, field, nameOf, unwrap } from '../semantic/view-ast.js';
@@ -62,19 +62,76 @@ function readsIn(css: string, offset: number): readonly IconRead[] {
   });
 }
 
-/** The CSS that declares `names`, in alphabetical order; `''` when none of them is an icon. */
-export function iconSheet(names: Iterable<string>, icons: ReadonlyMap<string, string> | undefined): string {
-  const declared = [...new Set(names)]
-    .sort()
-    .flatMap((name) => (icons?.has(name) === true ? [`--guide-icon-${name}:${icons.get(name)!}`] : []));
-  return declared.length === 0 ? '' : `:root{${declared.join(';')}}`;
+/** One icon as the host read it: what its custom property holds, its `<symbol>`, and its colours. */
+export interface PageIcon {
+  readonly value: string;
+  readonly symbol: string;
+  /** Where its colours come from: the text beside it, the drawing itself, or some from each. */
+  readonly colours: 'text' | 'own' | 'both';
+}
+
+export type PageIconMap = ReadonlyMap<string, PageIcon>;
+
+/** What one page does with its icons. */
+export interface IconPlan {
+  /** The CSS that declares the ones the page carries; `''` with none. */
+  readonly css: string;
+  /** The sprite of the ones its components draw by name, when the page asks for one and draws any. */
+  readonly sprite?: string;
+  /** The ones a page with no sprite cannot draw as they are. */
+  readonly unfit: readonly string[];
+}
+
+/** What the ones drawn by name in the colour of the text are painted with: what a forced palette changes. */
+const INK = '--guide-icon--ink';
+
+/**
+ * The icons of one page, where `form` says. The ones some CSS reads are always declared: a sheet
+ * has no `<use>`. The ones drawn by name go in the sprite, or are declared with how to draw them:
+ * `--paint`, the background of the box, and `--mask`, its shape, for one that takes the colour of
+ * the text. The two hyphens are what no icon's name has.
+ */
+export function planIcons(use: Pick<IconUse, 'read' | 'given'>, icons: PageIconMap | undefined, form: IconsForm): IconPlan {
+  const known = (names: ReadonlySet<string>): (readonly [string, PageIcon])[] =>
+    [...names].sort().flatMap((name) => (icons?.has(name) === true ? [[name, icons.get(name)!] as const] : []));
+  const given = known(use.given);
+  const inline = form === 'inline' ? given : [];
+  const declared = known(new Set([...use.read, ...inline.map(([name]) => name)]));
+  const rules = declared.map(([name, icon]) => `--guide-icon-${name}:${icon.value}`);
+  let ink = false;
+  for (const [name, { colours }] of inline) {
+    const image = `var(--guide-icon-${name}) center/contain no-repeat`;
+    if (colours === 'text') {
+      ink = true;
+      rules.push(`--guide-icon-${name}--mask:${image}`, `--guide-icon-${name}--paint:var(${INK})`);
+    } else rules.push(`--guide-icon-${name}--paint:${image}`);
+  }
+  // A forced palette replaces a background, but not one that is already a colour of the system.
+  const forced = ink ? `@media (forced-colors:active){:root{${INK}:CanvasText}}` : '';
+  if (ink) rules.push(`${INK}:currentColor`);
+  const sprite = form === 'file' && given.length > 0;
+  return {
+    css: rules.length === 0 ? '' : `:root{${rules.join(';')}}${forced}`,
+    ...(sprite ? { sprite: `<svg xmlns="http://www.w3.org/2000/svg">${given.map(([, icon]) => icon.symbol).join('')}</svg>` } : {}),
+    unfit: inline.filter(([, icon]) => icon.colours === 'both').map(([name]) => name),
+  };
+}
+
+/** The icons of a page by how it draws them. */
+export interface IconUse {
+  /** Read by some CSS. */
+  readonly read: ReadonlySet<string>;
+  /** Given by its name to a prop of type `Icon`. */
+  readonly given: ReadonlySet<string>;
+  /** Whether some value cannot be read: which others the page is given, nobody knows. */
+  readonly unread: boolean;
 }
 
 /**
  * Every icon the page of `graph` uses. `kept` is the CSS the page kept of its sheets, and
  * `delivered` the `<style>`s of its heads that are among them: the rest are read as written.
  */
-export function pageIcons(graph: DocumentGraph, kept: readonly string[], delivered: ReadonlySet<ElementNode>): ReadonlySet<string> {
+export function pageIcons(graph: DocumentGraph, kept: readonly string[], delivered: ReadonlySet<ElementNode>): IconUse {
   const propsOf = graphIconProps(graph);
   const entry = graph.entry as CodeDocument;
   const files = [
@@ -82,13 +139,45 @@ export function pageIcons(graph: DocumentGraph, kept: readonly string[], deliver
     ...graph.layouts.map((l) => fileIcons(l.source, l.doc, codeOfDocument(l.source, l.doc), propsOf)),
     ...[...graph.components.values()].map((c) => fileIcons(c.source, c.doc, codeOf(c), propsOf)),
   ];
-  const names = new Set(kept.flatMap(iconsReadBy));
+  const read = new Set(kept.flatMap(iconsReadBy));
+  const given = new Set<string>();
   for (const file of files) {
-    for (const [style, reads] of file.styles) if (!delivered.has(style)) for (const read of reads) names.add(read.name);
-    for (const read of file.inline) names.add(read.name);
-    for (const name of file.given) names.add(name);
+    for (const [style, reads] of file.styles) if (!delivered.has(style)) for (const { name } of reads) read.add(name);
+    for (const { name } of file.inline) read.add(name);
+    for (const name of file.given) given.add(name);
   }
-  return names;
+  return { read, given, unread: files.some((file) => file.unread.length > 0) };
+}
+
+/** The marker that says where the icons of a page go: the page's own, or else its layout's. */
+export interface IconsMarker {
+  readonly el: ElementNode;
+  readonly source: string;
+  readonly form: IconsForm;
+  /** Whether it is written in the `<head>` of the page itself. */
+  readonly own: boolean;
+}
+
+export function iconsMarkerOf(graph: DocumentGraph): IconsMarker | undefined {
+  const heads = [
+    ...('head' in graph.entry && graph.entry.head !== undefined ? [{ head: graph.entry.head, source: graph.entrySource, own: true }] : []),
+    ...graph.layouts.map((l) => ({ head: l.doc.head, source: l.source, own: false })),
+  ];
+  for (const { head, source, own } of heads) {
+    for (const el of head.children) {
+      const form = el.type === 'element' ? iconsMarkerForm(el) : null;
+      if (form !== null) return { el: el as ElementNode, source, form, own };
+    }
+  }
+  return undefined;
+}
+
+/**
+ * The preload of the sprite, as the author wrote it, with its URL. `data-fud-icons` is how the
+ * browser finds the sprite of the page for an icon it draws later.
+ */
+export function spritePreload({ el, source }: IconsMarker, url: string): string {
+  return source.slice(el.span.start, el.span.end).replace('<link', '<link data-fud-icons').replace(ICONS_MARKER, () => url);
 }
 
 /** The props of type `Icon` of each component of `graph`. */

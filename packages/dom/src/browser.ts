@@ -9,7 +9,7 @@
 
 import { NS, type Ns } from './ns.js';
 import { type DomClient, type LiveProperty } from './dom.js';
-import { guardUrl } from './url.js';
+import { guardUrl, iconUrl } from './url.js';
 import { htmlOf } from './html.js';
 import { trustedHtmlOf } from './trusted.js';
 import { attrsDiff } from './attrs.js';
@@ -32,6 +32,9 @@ function applyClass(el: Element, diff: ClassDiff): void {
   if (add.length > 0) list.add(...add);
 }
 
+/** The sprite of the page as it is now, off the preload its `<head>` has; `''` when it has none. */
+const pageSprite = (): string => document.querySelector('link[data-fud-icons]')?.getAttribute('href') ?? '';
+
 export const browserDom: DomClient<Node> = {
   element(tag: string, ns: Ns = 'html'): Node {
     return ns === 'html'
@@ -49,7 +52,9 @@ export const browserDom: DomClient<Node> = {
     (el as Element).setAttribute(name, value);
   },
   setUrl(el: Node, name: string, value: unknown): void {
-    (el as Element).setAttribute(name, guardUrl((el as Element).localName, name, value));
+    const tag = (el as Element).localName;
+    const url = guardUrl(tag, name, value);
+    (el as Element).setAttribute(name, tag === 'use' ? iconUrl(url, pageSprite()) : url);
   },
   setHtml(el: Node, value: unknown): void {
     // Through the `fudic` policy: under Trusted Types a plain string is refused (SDD-84 §4.6).

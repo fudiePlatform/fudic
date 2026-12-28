@@ -16,7 +16,7 @@ import {
   type DocumentGraph,
   type EmitOptions,
 } from '../../src/emit/index.js';
-import { iconSheet, pageIcons } from '../../src/emit/icons.js';
+import { pageIcons, planIcons, type PageIcon } from '../../src/emit/icons.js';
 import { parseStructured } from '../../src/document/index.js';
 import { plainSheet } from '../../src/css/index.js';
 import type { ElementNode } from '../../src/html/index.js';
@@ -41,7 +41,10 @@ function graphOf(files: Record<string, string>): DocumentGraph {
 const route = (markup: string, code = ''): string =>
   `<link rel="layout" href="./_layout.fud">\n${LINK}${markup}\n${code === '' ? '' : `@code {\n${code}\n}\n`}`;
 
-const iconsOf = (graph: DocumentGraph, kept: readonly string[] = []): string[] => [...pageIcons(graph, kept, new Set())].sort();
+const iconsOf = (graph: DocumentGraph, kept: readonly string[] = [], delivered: ReadonlySet<ElementNode> = new Set()): string[] => {
+  const { read, given } = pageIcons(graph, kept, delivered);
+  return [...new Set([...read, ...given])].sort();
+};
 
 /** The icons and the FUD1640 of a component `x-box` that holds `markup`, in a page that uses it. */
 function box(markup: string, code = '') {
@@ -187,7 +190,7 @@ describe('the icons a CSS reads', () => {
     expect(iconsOf(graph, ['p{mask:var(--guide-icon-kept)}'])).toEqual(['attr', 'body', 'kept', 'layout', 'own', 'prop']);
     // A <style> the page delivers pruned is among the kept ones, and is not read twice.
     const style = graph.layouts[0]!.doc.head.children.find((n) => n.type === 'element' && n.name === 'style');
-    expect([...pageIcons(graph, [], new Set([style as ElementNode]))].sort()).toEqual(['attr', 'body', 'own', 'prop']);
+    expect(iconsOf(graph, [], new Set([style as ElementNode]))).toEqual(['attr', 'body', 'own', 'prop']);
   });
 
   it('one that does not exist is FUD1642 over its name, in a .fud and in a sheet', () => {
@@ -219,20 +222,48 @@ describe('the icons a CSS reads', () => {
 });
 
 describe('the rule that declares them', () => {
-  const ICONS = new Map(['up', 'close', 'guide', ...Array.from({ length: 200 }, (_, i) => `i${i}`)].map((n) => [n, `url("data:image/svg+xml,${n}")`]));
+  const icon = (n: string, colours: PageIcon['colours'] = 'text'): PageIcon => ({
+    value: `url("data:image/svg+xml,${n}")`,
+    symbol: `<symbol id="${n}"/>`,
+    colours,
+  });
+  const ICONS = new Map(['up', 'close', 'guide', ...Array.from({ length: 200 }, (_, i) => `i${i}`)].map((n) => [n, icon(n)] as const));
 
   it('has each once, in alphabetical order, and none that is not there', () => {
-    expect(iconSheet(['up', 'close', 'up', 'nope'], ICONS)).toBe(
+    const read = (...names: string[]) => ({ read: new Set(names), given: new Set<string>() });
+    expect(planIcons(read('up', 'close', 'nope'), ICONS, 'inline').css).toBe(
       ':root{--guide-icon-close:url("data:image/svg+xml,close");--guide-icon-up:url("data:image/svg+xml,up")}',
     );
-    expect(iconSheet(['nope'], ICONS)).toBe('');
-    expect(iconSheet(['up'], undefined)).toBe('');
+    expect(planIcons(read('nope'), ICONS, 'inline').css).toBe('');
+    expect(planIcons(read('up'), undefined, 'inline')).toEqual({ css: '', unfit: [] });
+  });
+
+  it('says how to draw one given by its name: in the colour of the text, or in its own', () => {
+    const icons = new Map([['up', icon('up')], ['logo', icon('logo', 'own')], ['mix', icon('mix', 'both')]]);
+    const { css, unfit, sprite } = planIcons({ read: new Set(['up']), given: new Set(['up', 'logo', 'mix']) }, icons, 'inline');
+    expect(css).toContain('--guide-icon-up--mask:var(--guide-icon-up) center/contain no-repeat;--guide-icon-up--paint:var(--guide-icon--ink)');
+    expect(css).toContain('--guide-icon-logo--paint:var(--guide-icon-logo) center/contain no-repeat');
+    expect(css).not.toContain('logo--mask');
+    expect(css).toMatch(/--guide-icon--ink:currentColor\}@media \(forced-colors:active\)\{:root\{--guide-icon--ink:CanvasText\}\}$/u);
+    expect(css.match(/data:image/gu)).toHaveLength(3);
+    expect(unfit).toEqual(['mix']);
+    expect(sprite).toBeUndefined();
+  });
+
+  it('with a sprite, has only the ones a CSS reads', () => {
+    const icons = new Map([['up', icon('up')], ['mix', icon('mix', 'both')], ['arrow', icon('arrow')]]);
+    expect(planIcons({ read: new Set(['arrow']), given: new Set(['up', 'mix']) }, icons, 'file')).toEqual({
+      css: `:root{--guide-icon-arrow:${icon('arrow').value}}`,
+      sprite: '<svg xmlns="http://www.w3.org/2000/svg"><symbol id="mix"/><symbol id="up"/></svg>',
+      unfit: [],
+    });
+    expect(planIcons({ read: new Set(), given: new Set() }, icons, 'file')).toEqual({ css: '', unfit: [] });
   });
 
   /** The page over `head`, with a guide that uses an icon in a rule the page may not keep. */
-  function page(markup: string, options: Partial<EmitOptions> = {}, head = '') {
+  function page(markup: string, options: Partial<EmitOptions> = {}, head = '', own = '') {
     const copies: string[] = [];
-    const graph = graphOf({ '/app/_layout.fud': LAYOUT(head), '/app/p.fud': route(markup) });
+    const graph = graphOf({ '/app/_layout.fud': LAYOUT(head), '/app/p.fud': route(`${own === '' ? '' : `<head>${own}</head>\n`}${markup}`) });
     const guides = [{ spec: './guide.css', sheet: plainSheet('./guide.css', 'select{mask:var(--guide-icon-guide)} p{color:red}') }];
     const all: EmitOptions = {
       linkAssets: true,
@@ -252,7 +283,87 @@ describe('the rule that declares them', () => {
   }
 
   const USED = '<p>x</p><x-icon .name="up"></x-icon>';
-  const RULE = ':root{--guide-icon-up:url("data:image/svg+xml,up")}';
+  const RULE =
+    ':root{--guide-icon-up:url("data:image/svg+xml,up");--guide-icon-up--mask:var(--guide-icon-up) center/contain no-repeat;' +
+    '--guide-icon-up--paint:var(--guide-icon--ink);--guide-icon--ink:currentColor}' +
+    '@media (forced-colors:active){:root{--guide-icon--ink:CanvasText}}';
+
+  describe('in a sprite', () => {
+    const FILE = '<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">';
+    const INLINE = '<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons?inline">';
+    const WRITTEN = '<link data-fud-icons rel="preload" as="image" type="image/svg+xml" href="/s.svg">';
+    const sprites: string[] = [];
+    const published: Partial<EmitOptions> = {
+      iconSprite: (svg) => {
+        sprites.push(svg);
+        return { href: '/s.svg', url: '/base/s.svg' };
+      },
+    };
+
+    it('the layout asks for it, and the page gives it its own', () => {
+      sprites.length = 0;
+      const { out, copies, layout } = page(USED, published, FILE);
+      expect(sprites).toEqual(['<svg xmlns="http://www.w3.org/2000/svg"><symbol id="up"/></svg>']);
+      expect(copies).toEqual(['p{color:red}']);
+      expect(out.code).toContain('$w.sprite("/base/s.svg");');
+      expect(out.code).toContain(`return ${JSON.stringify(WRITTEN)};`);
+      expect(layout).toContain(`.icons?.() ?? ''`);
+      expect(layout).not.toContain('fudic:icons');
+      expect(out.needs.some((n) => n.loads === 'data-image')).toBe(false);
+      expect(out.diagnostics).toEqual([]);
+    });
+
+    it('the page asks for it, with a layout that says nothing or the opposite', () => {
+      for (const head of ['', INLINE, FILE]) {
+        const { out } = page(USED, published, head, FILE);
+        expect(out.code, head).toContain(`head += ${JSON.stringify(WRITTEN)};`);
+        expect(out.code, head).toContain('$w.sprite("/base/s.svg");');
+        // Written once: the slot of the layout's marker is not there to answer.
+        expect(out.code.split('data-fud-icons'), head).toHaveLength(2);
+      }
+    });
+
+    it('the page that wants them inline wins over its layout', () => {
+      const { out, copies } = page(USED, published, FILE, INLINE);
+      expect(out.code).not.toContain('sprite');
+      expect(out.code).not.toContain('fudic:icons');
+      expect(copies[0]).toContain(RULE);
+    });
+
+    it('a page that draws none asks for nothing, and one nobody publishes for keeps them', () => {
+      const none = page('<p>x</p>', published, '', FILE);
+      expect(none.out.code).not.toMatch(/sprite|icons/u);
+      expect(page(USED, {}, FILE).copies[0]).toContain(RULE);
+    });
+
+    it('with fudic:css, and in a page whose sheets go whole', () => {
+      const css = page(USED, published, `<link rel="stylesheet" href="fudic:css">${FILE}`);
+      expect(css.copies).toEqual(['p{color:red}']);
+      expect(css.out.code).toContain('$w.sprite(');
+      expect(page(USED, { ...published, pruneStyles: false }, FILE).out.code).toContain('$w.sprite(');
+    });
+
+    it('a page a harness wrote carries all of them when it is given one nobody can read, and only then', () => {
+      const UNREAD = '<x-icon .name=@(data["name"])></x-icon>';
+      const icons = new Map([['up', icon('up')], ['down', icon('down')]]);
+      sprites.length = 0;
+      page(UNREAD, { ...published, icons, anyIcon: true }, FILE);
+      page(USED, { ...published, icons, anyIcon: true }, FILE);
+      page(UNREAD, { ...published, icons }, FILE);
+      expect(sprites.map((svg) => [...svg.matchAll(/id="(\w+)"/gu)].map((m) => m[1]))).toEqual([['down', 'up'], ['up']]);
+      const { icons: _all, ...noIcons } = { icons, ...published };
+      expect(emitRouteModuleMapped(graphOf({ '/app/p.fud': route(UNREAD) }), { ...noIcons, anyIcon: true }).code).not.toContain('sprite');
+    });
+
+    it('is what an icon that mixes its colours with the text needs: FUD1644 without it', () => {
+      const icons = new Map([['up', icon('up', 'both')]]);
+      const [said, ...more] = page(USED, { ...published, icons }).out.diagnostics;
+      expect(more).toEqual([]);
+      expect(said).toMatchObject({ code: 'FUD1644', message: expect.stringContaining('"up"') });
+      expect(page(USED, { ...published, icons }, FILE).out.diagnostics).toEqual([]);
+    });
+  });
+
 
   it('goes with the guide, and a page that uses none gains nothing', () => {
     const { out, copies } = page(USED);

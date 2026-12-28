@@ -8,7 +8,7 @@
  */
 
 import type { AttributeValuePart, ElementNode, HtmlContent } from '../html/index.js';
-import { cssMarkerForm, isComponentLink, isLayoutLink, isServerLink, isSnippetLink } from '../document/index.js';
+import { cssMarkerForm, iconsMarkerForm, isComponentLink, isLayoutLink, isServerLink, isSnippetLink } from '../document/index.js';
 import type { Span } from '../types/index.js';
 import type { StyleNode } from '../css/index.js';
 import type { ComponentGraph, ResolvedComponent, ResolvedLayout } from './resolve.js';
@@ -311,7 +311,7 @@ export function headElementExpr(source: string, el: ElementNode, linker: AssetLi
     const parts = attr.value;
     const first = parts[0];
     const last = parts[parts.length - 1];
-    if (parts.length === 0 || first === undefined || last === undefined) continue;
+    if (first === undefined || last === undefined) continue;
     // Every part is text: an element whose attributes carry a `@` never gets here, it goes
     // through `writeOpenTag` instead (BUG-44).
     // `'head'`: this is a document's own head, so what it links is what every page needs to
@@ -699,6 +699,11 @@ export function writeHeadElements(
      */
     readonly onCss?: () => void;
     /**
+     * What the `fudic:icons` marker becomes here: the preload of the page's sprite, which only the
+     * route knows, or nothing. Absent, the marker is not honoured.
+     */
+    readonly onIcons?: () => void;
+    /**
      * What a prunable stylesheet becomes here (SDD-49 §4.6): a JS expression for its element,
      * or `null` for one this head writes as it always did. Absent — no pruning — and every
      * sheet is written as the author wrote it.
@@ -739,6 +744,10 @@ export function writeHeadElements(
     if (isFrameworkLink(child)) continue;
     if (options.onCss !== undefined && cssMarkerForm(child) !== null) {
       options.onCss();
+      continue;
+    }
+    if (options.onIcons !== undefined && iconsMarkerForm(child) !== null) {
+      options.onIcons();
       continue;
     }
     const pruned = options.sheet?.(child) ?? null;

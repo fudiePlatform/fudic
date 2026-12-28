@@ -331,8 +331,15 @@ crea una donde no la hay. Se nombra en `fudic.json`:
 - La guía se edita donde está: un token en `tokens.css`, un trozo en su fichero. Retocar una zona
   o un componente de la app es poner un token sobre él, en una hoja que enlaza el layout:
   `.promo { --guide-accent: #0f7b3f; }`.
-- **Los iconos son ficheros**: `icons/close.svg` en la guía es el icono `close`, y cualquier CSS de la
-  página o de un componente lo dibuja como máscara, con el color del texto:
+- **Los iconos son ficheros**: `icons/close.svg` en la guía es el icono `close`. Dibújalo con
+  `fud-icon`, de `@fudic/ui`: `<fud-icon .name="close"></fud-icon>`, sin CSS. Lo que en el dibujo es
+  `currentColor` toma el color del texto, y lo que tiene un color propio lo conserva.
+- La página lleva cada dibujo una vez, en su CSS. Para un sprite que el navegador descarga y guarda,
+  el `<head>` de la página, o el de su layout para todas las suyas, lleva
+  `<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">`. La página manda sobre su
+  layout; `fudic:icons?inline` deja dentro los iconos de una página. Un icono que mezcla
+  `currentColor` con colores propios necesita el sprite (`FUD1644`).
+- Solo donde no cabe un elemento (un `::before`), tu CSS lee el icono:
 
 ```css
 .close { mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }

@@ -39,7 +39,7 @@ export {
   type GuideIcon,
   type IconFs,
 } from './guide-icons.js';
-export { type IconProblem } from './svg-icon.js';
+export { type IconColours, type IconDrawing, type IconProblem } from './svg-icon.js';
 export {
   errorPageOf,
   libraryErrorFiles,

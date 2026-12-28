@@ -1,0 +1,9 @@
+<link rel="layout" href="../layouts/_layout.fud">
+<link rel="component" href="../components/app-icon.fud">
+
+<head>
+  <title>Home</title>
+  <link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">
+</head>
+
+<app-icon .name="logo"></app-icon>

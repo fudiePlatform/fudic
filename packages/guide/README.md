@@ -38,9 +38,13 @@ list, and `--all` copies every file. Extracting `guide.css` gives you the list o
 an `@import` to drop a piece, add one to add a piece of your own. The editor can do the same from
 the file of a piece.
 
-**Icons.** Every `.svg` in `icons/` is an icon, named after its file: a custom property,
-`--guide-icon-<name>`, that any CSS reads, inside a component too. Drawn as a mask, it takes the
-colour of the text:
+**Icons.** Every `.svg` in `icons/` is an icon, named after its file. Draw it with `fud-icon`, of
+`@fudic/ui`: `<fud-icon .name="close"></fud-icon>`. What is `currentColor` in the drawing takes the
+colour of the text, and what has a colour of its own keeps it. The icons a page uses go inside it, or
+in a sprite with `<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">` in the
+`<head>` of the page or of its layout.
+
+Where no element fits, your CSS reads the icon as a custom property, `--guide-icon-<name>`:
 
 ```css
 .close { mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }

@@ -42,6 +42,7 @@ import {
   FUD1580,
   FUD1583,
   FUD1591,
+  FUD1643,
   FUD0823,
   FUD0824,
   FUD0834,
@@ -210,6 +211,28 @@ export function cssFormOf(heads: readonly ElementNode[]): CssForm | null {
     }
   }
   return null;
+}
+
+/** What says where a page's icons go: `<link rel="preload" as="image" href="fudic:icons">`. */
+export const ICONS_MARKER = 'fudic:icons';
+
+/** How the icons a page draws by name travel: in a sprite the browser keeps, or inside the page. */
+export type IconsForm = 'file' | 'inline';
+
+/**
+ * Which form of the icons marker `el` is, or `null` when it is not one: a preload of an image
+ * whose literal `href` is `fudic:icons` or `fudic:icons?inline`.
+ */
+export function iconsMarkerForm(el: ElementNode): IconsForm | null {
+  if (el.name !== 'link') return null;
+  const literal = (name: string): string | undefined => {
+    const attr = findAttr(el, name);
+    return attr === undefined ? undefined : staticValue(attr);
+  };
+  if (literal('rel')?.toLowerCase() !== 'preload' || literal('as')?.toLowerCase() !== 'image') return null;
+  const href = literal('href');
+  if (href === ICONS_MARKER) return 'file';
+  return href === `${ICONS_MARKER}?inline` ? 'inline' : null;
 }
 
 /** True if `el` is `<link>` with a static `rel="server"`: a `.fudapi` linked (SDD-60 §3.14). */
@@ -407,28 +430,48 @@ export function structureDocument(
   checkSnippetBodies(structured.value.snippets, bodies);
   rejectDuplicateSnippets(structured.value.snippets, bodies);
   rejectMisplacedRuntime(doc.children, structured.value, bodies);
-  rejectMisplacedCss(doc.children, structured.value, bodies);
+  const { value } = structured;
+  // A page has one stylesheet, and its layout says where it goes (SDD-89 §3.6). A layout names no
+  // layout (`FUD0439`), so its head is the whole page's.
+  const shell = value.type === 'layout-document' ? value.head : undefined;
+  rejectMisplaced(doc.children, shell, cssMarkerForm, bodies, (span, twice) =>
+    FUD1591({ span, problem: twice ? 'twice' : 'outside-layout' }),
+  );
+  // Where its icons go, the page itself says too: it is the one that knows which it draws.
+  const head = shell ?? (value.type === 'route-document' ? value.head : undefined);
+  rejectMisplaced(doc.children, head, iconsMarkerForm, bodies, (span, twice) =>
+    FUD1643({ span, problem: twice ? 'twice' : 'outside-head' }),
+  );
   if (bodies.length === 0) return structured;
   return withDiagnostics(structured.value, [...structured.diagnostics, ...bodies]);
 }
 
 /**
- * `FUD1591` over every stylesheet marker that is not a direct child of a layout's `<head>`, and
- * over every one after the first there (SDD-89 §3.6): a page has one stylesheet, and the layout
- * says where it goes. A layout names no layout (`FUD0439`), so its head is the whole page's.
+ * `report` over every marker that is not a direct child of `head`, the one it belongs in, and over
+ * every one after the first there.
  */
-function rejectMisplacedCss(nodes: readonly unknown[], structured: StructuredDocument, diagnostics: Diagnostic[]): void {
-  const allowed = structured.type === 'layout-document' ? new Set<unknown>(structured.head.children) : new Set<unknown>();
+function rejectMisplaced(
+  nodes: readonly unknown[],
+  head: ElementNode | undefined,
+  formOf: (el: ElementNode) => string | null,
+  diagnostics: Diagnostic[],
+  report: (at: Span, twice: boolean) => Diagnostic,
+): void {
+  const allowed = new Set<unknown>(head?.children);
   let seen = false;
+  eachElement(nodes, (el) => {
+    if (formOf(el) === null) return;
+    if (!allowed.has(el) || seen) diagnostics.push(report(el.span, allowed.has(el)));
+    else seen = true;
+  });
+}
+
+/** Every element under `nodes`, through the children of any kind of node: a branch of a Razor construct too. */
+function eachElement(nodes: readonly unknown[], see: (el: ElementNode) => void): void {
   const visit = (node: unknown): void => {
-    if (typeof node !== 'object' || node === null) return;
     const el = node as ElementNode;
-    if (el.type === 'element' && cssMarkerForm(el) !== null) {
-      if (!allowed.has(el)) diagnostics.push(FUD1591({ span: el.span, problem: 'outside-layout' }));
-      else if (seen) diagnostics.push(FUD1591({ span: el.span, problem: 'twice' }));
-      else seen = true;
-    }
-    for (const value of Object.values(node)) {
+    if (el.type === 'element') see(el);
+    for (const value of Object.values(el)) {
       if (Array.isArray(value)) value.forEach(visit);
       else if (typeof value === 'object' && value !== null && 'type' in value) visit(value);
     }
@@ -440,21 +483,13 @@ function rejectMisplacedCss(nodes: readonly unknown[], structured: StructuredDoc
  * `FUD1583` over every runtime marker that is not a direct child of a layout's `<head>` (SDD-88).
  * The runtime is the layout's: its marker is where every page that links it gets its scripts.
  * Anywhere else — a route's `<head>` or markup, a component, a layout's `<body>` — it was written
- * as it is and the page got no runtime. Every kind of node is walked through its children, the
- * branches of a Razor construct included.
+ * as it is and the page got no runtime.
  */
 function rejectMisplacedRuntime(nodes: readonly unknown[], structured: StructuredDocument, diagnostics: Diagnostic[]): void {
   const allowed = structured.type === 'layout-document' ? new Set<unknown>(structured.head.children) : new Set<unknown>();
-  const visit = (node: unknown): void => {
-    if (typeof node !== 'object' || node === null) return;
-    const el = node as ElementNode;
-    if (el.type === 'element' && isRuntimeMarker(el) && !allowed.has(el)) diagnostics.push(FUD1583({ span: el.span }));
-    for (const value of Object.values(node)) {
-      if (Array.isArray(value)) value.forEach(visit);
-      else if (typeof value === 'object' && value !== null && 'type' in value) visit(value);
-    }
-  };
-  nodes.forEach(visit);
+  eachElement(nodes, (el) => {
+    if (isRuntimeMarker(el) && !allowed.has(el)) diagnostics.push(FUD1583({ span: el.span }));
+  });
 }
 
 function byRole(source: string, doc: HtmlDocument): ParseResult<StructuredDocument> {
@@ -769,9 +804,8 @@ function structureRoute(doc: HtmlDocument): ParseResult<StructuredDocument> {
   }
   rejectSnippetsOutside(doc.children, new Set(snippets), diagnostics);
 
-  // `structureDocument` only routes here when a layout link exists, so the non-optional
-  // field is always filled; the placeholder keeps the type total without a cast.
-  const link = layoutLink ?? placeholder('link', emptySpan(doc.span.start));
+  // There is one: a document with no layout link is no route (`byRole`).
+  const link = layoutLink!;
   const found = collectDirectives(doc.children);
   rejectDirectives(found, { render: false, section: true }, diagnostics);
   rejectDuplicateNames(found.sections, 'section', diagnostics);
@@ -786,7 +820,7 @@ function structureRoute(doc: HtmlDocument): ParseResult<StructuredDocument> {
     type: 'route-document',
     span: doc.span,
     layoutLink: link,
-    layoutHref: layoutLink === undefined ? '' : layoutHrefOf(layoutLink, diagnostics),
+    layoutHref: layoutHrefOf(link, diagnostics),
     links,
     snippets,
     snippetLinks,
