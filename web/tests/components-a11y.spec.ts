@@ -196,7 +196,7 @@ test.describe('fud-spinner', () => {
 
 test.describe('fud-dialog', () => {
   /** What the example says of the answer: the code of the page has a status of its own. */
-  const answer = (page: Page): Locator => page.locator('fud-dialog-example').getByRole('status');
+  const answer = (page: Page): Locator => page.locator('fud-dialog-example p[role="status"]');
 
   const opened = async (page: Page): Promise<Locator> => {
     await page.goto('/components/dialog');

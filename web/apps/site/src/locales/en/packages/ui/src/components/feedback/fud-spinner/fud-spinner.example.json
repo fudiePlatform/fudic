@@ -1,0 +1,10 @@
+{
+  "fud-spinner-example": {
+    "2f126e38": {
+      "source": "Saving…",
+      "translation": "Saving…",
+      "where": "../../../packages/ui/src/components/feedback/fud-spinner/fud-spinner.example.fud",
+      "at": 0
+    }
+  }
+}

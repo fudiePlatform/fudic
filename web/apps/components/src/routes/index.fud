@@ -54,7 +54,7 @@
 
 <h2 id="actions">Acciones</h2>
 <ul>
-  <li><a href="/components/button">Botón</a>: una acción de la página, o enviar un formulario.</li>
+  <li><a href="/components/button">Botón</a>: una acción de la página.</li>
 </ul>
 
 <h2 id="feedback">Avisos</h2>

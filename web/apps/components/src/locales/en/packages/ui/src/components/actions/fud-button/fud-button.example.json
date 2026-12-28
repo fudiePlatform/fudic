@@ -29,6 +29,36 @@
       "translation": "Not yet",
       "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
       "at": 4
+    },
+    "90d8095c": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 5
+    },
+    "65744a6e": {
+      "source": "Small",
+      "translation": "Small",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 6
+    },
+    "f94ba031": {
+      "source": "Large",
+      "translation": "Large",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 7
+    },
+    "0db4790e": {
+      "source": "Clear",
+      "translation": "Clear",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 8
+    },
+    "4f3695f0": {
+      "source": "As wide as its place",
+      "translation": "As wide as its place",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 9
     }
   }
 }

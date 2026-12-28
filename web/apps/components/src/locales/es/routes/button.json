@@ -1,20 +1,26 @@
 {
   "routes/button.fud": {
+    "31634070": {
+      "source": "El dedo tiene 44 × 44 píxeles en todos los tamaños. El pequeño se dibuja de 32, y responde también alrededor: separa dos pequeños 12 píxeles o más, para que sus zonas no se pisen.",
+      "translation": "El dedo tiene 44 × 44 píxeles en todos los tamaños. El pequeño se dibuja de 32, y responde también alrededor: separa dos pequeños 12 píxeles o más, para que sus zonas no se pisen.",
+      "where": "src/routes/button.fud",
+      "at": 15
+    },
     "45ce2134": {
       "source": "Botón · Componentes de Fudic",
       "translation": "Botón · Componentes de Fudic",
       "where": "src/routes/button.fud",
       "at": 0
     },
-    "e6562148": {
-      "source": "El botón de Fudic: cuatro pesos visuales, envío de formularios y un nombre accesible también cuando solo lleva un icono.",
-      "translation": "El botón de Fudic: cuatro pesos visuales, envío de formularios y un nombre accesible también cuando solo lleva un icono.",
+    "e4ea0b59": {
+      "source": "El botón de Fudic: cuatro pesos visuales, tres tamaños, iconos, un estado de carga que conserva el foco, y nada de JavaScript que descargar.",
+      "translation": "El botón de Fudic: cuatro pesos visuales, tres tamaños, iconos, un estado de carga que conserva el foco, y nada de JavaScript que descargar.",
       "where": "src/routes/button.fud",
       "at": 1
     },
-    "69d44b08": {
-      "source": "Una acción de la página, o enviar un formulario.",
-      "translation": "Una acción de la página, o enviar un formulario.",
+    "7fcb63b6": {
+      "source": "Una acción de la página, sin JavaScript que descargar.",
+      "translation": "Una acción de la página, sin JavaScript que descargar.",
       "where": "src/routes/button.fud",
       "at": 2
     },
@@ -36,59 +42,71 @@
       "where": "src/routes/button.fud",
       "at": 5
     },
+    "9fc7989f": {
+      "source": "En un formulario",
+      "translation": "En un formulario",
+      "where": "src/routes/button.fud",
+      "at": 6
+    },
     "5c507272": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/button.fud",
-      "at": 6
+      "at": 7
     },
     "8d0e7d66": {
       "source": "Slots",
       "translation": "Slots",
       "where": "src/routes/button.fud",
-      "at": 7
+      "at": 8
     },
     "58a4b730": {
       "source": "Parts",
       "translation": "Parts",
       "where": "src/routes/button.fud",
-      "at": 8
+      "at": 9
     },
     "6a2bdab9": {
       "source": "Tokens",
       "translation": "Tokens",
       "where": "src/routes/button.fud",
-      "at": 9
+      "at": 10
     },
     "b3045e05": {
       "source": "Botón",
       "translation": "Botón",
       "where": "src/routes/button.fud",
-      "at": 10
-    },
-    "eaeaff90": {
-      "source": "Una acción de la página, o enviar el formulario en el que está.",
-      "translation": "Una acción de la página, o enviar el formulario en el que está.",
-      "where": "src/routes/button.fud",
       "at": 11
+    },
+    "15306df1": {
+      "source": "Una acción de la página. Es solo HTML y CSS: no descarga JavaScript.",
+      "translation": "Una acción de la página. Es solo HTML y CSS: no descarga JavaScript.",
+      "where": "src/routes/button.fud",
+      "at": 12
     },
     "6c22f1a1": {
       "source": "Es un <0><button></0>: responde a Intro y a la barra espaciadora.",
       "translation": "Es un <0><button></0>: responde a Intro y a la barra espaciadora.",
       "where": "src/routes/button.fud",
-      "at": 12
+      "at": 13
     },
     "b9848f16": {
       "source": "Su nombre es su texto. Si solo lleva un icono, ponle <0>.label</0>.",
       "translation": "Su nombre es su texto. Si solo lleva un icono, ponle <0>.label</0>.",
       "where": "src/routes/button.fud",
-      "at": 13
-    },
-    "4a210a73": {
-      "source": "Mide 44 píxeles de alto o más, para acertar con el dedo.",
-      "translation": "Mide 44 píxeles de alto o más, para acertar con el dedo.",
-      "where": "src/routes/button.fud",
       "at": 14
+    },
+    "283cd8b9": {
+      "source": "Con <0>.loading</0> conserva el foco, y un lector de pantalla oye <1>.loadingLabel</1>. La pulsación sigue llegando a tu página, que es la que sabe qué hay en marcha.",
+      "translation": "Con <0>.loading</0> conserva el foco, y un lector de pantalla oye <1>.loadingLabel</1>. La pulsación sigue llegando a tu página, que es la que sabe qué hay en marcha.",
+      "where": "src/routes/button.fud",
+      "at": 16
+    },
+    "340d6024": {
+      "source": "No envía el formulario en el que está: un botón dentro de un shadow root no pertenece a ninguno de fuera. Escribe ahí un <0><button type=\"submit\"></0> o un <1><button type=\"reset\"></1>, que tu guía de estilos ya dibuja.",
+      "translation": "No envía el formulario en el que está: un botón dentro de un shadow root no pertenece a ninguno de fuera. Escribe ahí un <0><button type=\"submit\"></0> o un <1><button type=\"reset\"></1>, que tu guía de estilos ya dibuja.",
+      "where": "src/routes/button.fud",
+      "at": 17
     }
   }
 }

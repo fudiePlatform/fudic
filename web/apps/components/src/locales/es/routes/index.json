@@ -84,9 +84,9 @@
       "where": "src/routes/index.fud",
       "at": 13
     },
-    "9b849005": {
-      "source": "<0>Botón</0>: una acción de la página, o enviar un formulario.",
-      "translation": "<0>Botón</0>: una acción de la página, o enviar un formulario.",
+    "2bb6f8ea": {
+      "source": "<0>Botón</0>: una acción de la página.",
+      "translation": "<0>Botón</0>: una acción de la página.",
       "where": "src/routes/index.fud",
       "at": 14
     },
