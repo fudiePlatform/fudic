@@ -30,6 +30,8 @@ beforeAll(() => {
     'node_modules/pkg/hidden.fud': component('pkg-hidden'),
     'dist/out.fud': component('dist-out'),
     '.git/x.fud': component('git-x'),
+    // What /_guide writes: a mistake in it is no error of the project.
+    '.fudic/guide/components/app-x.fud': component('app-x'),
   };
   for (const [relative, text] of Object.entries(files)) {
     const file = join(ROOT, relative);

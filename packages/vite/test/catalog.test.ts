@@ -64,7 +64,7 @@ describe('what a page mounts', () => {
   });
 
   it('the base case of its fixture, when what it requires is plain values', () => {
-    const [entry] = find({ '/p/src/x-a.fud': component('x-a', "a: 'b' | 2", 'x'), '/p/src/x-a.fixture.ts': '' });
+    const [entry] = find({ '/p/src/x-a.fud': component('x-a', "a: 'b' | 2", 'x'), '/p/src/x-a.fixture.ts': "export default {\n  base: { a: 'b' },\n};\n" });
     expect(entry!.live).toEqual({ kind: 'base', fixture: '../../../src/x-a.fixture', props: ['a'] });
     const page = componentPage(entry!, 'l.fud');
     expect(page).toContain("import cases from '../../../src/x-a.fixture';");
@@ -72,15 +72,20 @@ describe('what a page mounts', () => {
     expect(page).toContain('<x-a .a=@aCase></x-a>');
   });
 
-  it('nothing when it requires what a page cannot write, or has no fixture: the page says what to do', () => {
+  it('nothing when it requires what a page cannot write, or has no base case: the page says what to do', () => {
     const [signal, bare] = find({
+      '/p/src/x-b.fixture.ts': "export default {\n  minimal: { a: 'b' },\n};\n",
       '/p/src/x-a.fud': component('x-a', 'a: Signal<number>'),
-      '/p/src/x-a.fixture.ts': '',
+      '/p/src/x-a.fixture.ts': 'export default {\n  base: { a: 1 },\n};\n',
       '/p/src/x-b.fud': component('x-b', 'a: string'),
     });
     expect(signal!.live).toEqual({ kind: 'none' });
     expect(bare!.live).toEqual({ kind: 'none' });
     expect(componentPage(bare!, 'l.fud')).toContain('<code>x-b.example.fud</code>');
+  });
+
+  it('nothing when it has no fixture', () => {
+    expect(find({ '/p/src/x-a.fud': component('x-a', 'a: string') })[0]!.live).toEqual({ kind: 'none' });
   });
 
   it('skips what is no component, and what cannot be read', () => {

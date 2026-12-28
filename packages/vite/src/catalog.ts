@@ -62,6 +62,9 @@ export function categoryName(category: string): string {
 /** A type whose value a page can read out of a fixture: text, numbers, booleans and their literals. */
 const PLAIN_TYPE = /^(?:\s*\|?\s*(?:string|number|boolean|true|false|-?\d+(?:\.\d+)?|'[^']*'|"[^"]*"))+\s*$/u;
 
+/** The `base` case of a fixture, as a key of its cases. */
+const BASE_CASE = /^\s*(?:base|'base'|"base")\s*:/mu;
+
 /** The components of the project at `root` and of its libraries, as pages in `dir` write them. */
 export function catalogOf(root: string, dir: string, fs: LibraryFs): readonly CatalogEntry[] {
   const found = new Map<string, CatalogEntry>();
@@ -116,7 +119,8 @@ function liveOf(
   const required = contract.props.filter((prop) => prop.required);
   if (required.length === 0) return { kind: 'bare' };
   const plain = required.every((prop) => prop.type !== undefined && PLAIN_TYPE.test(prop.type));
-  if (own && plain && fs.readFile(`${stem}.fixture.ts`) !== undefined) {
+  // A fixture need not have a `base`: its cases are named as its author likes.
+  if (own && plain && BASE_CASE.test(fs.readFile(`${stem}.fixture.ts`) ?? '')) {
     return { kind: 'base', fixture: hrefOf(`${stem}.fixture`)!, props: required.map((prop) => prop.name) };
   }
   return { kind: 'none' };
