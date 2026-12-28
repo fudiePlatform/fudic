@@ -5,7 +5,7 @@
 > `@fudic/typecheck` · `@fudic/cli` · `@fudic/language-server` · `@fudic/diagnostics` · documentación
 > **Depende de:** 49 (el CSS de la página, podado), 79 (la guía), 89 (las piezas que se extraen y
 > `fudic:css`) — todas en `Hecho`.
-> **Rango de diagnósticos:** `FUD1640`–`FUD1649` (nuevo; usa `FUD1640`–`FUD1642`).
+> **Rango de diagnósticos:** `FUD1640`–`FUD1649` (nuevo; usa `FUD1640`–`FUD1643`).
 > **Decisiones de gramática:** ninguna.
 > **Origen:** conversación con Pedro del 2026-12-28, al preparar `fud-icon` y `fud-button`.
 >
@@ -94,6 +94,22 @@ escribe. Sus demás props y sus criterios se acuerdan aparte, antes de escribirl
 - **El editor** los ofrece en una prop de tipo `Icon`, y un nombre que no existe es un error de
   tipos. Los ofrece también dentro de `var(--guide-icon-`.
 
+### 3.4. En la página o en un sprite que se descarga
+
+Lo elige el layout, con un marcador en su `<head>`, como el CSS:
+
+| En el layout | Dónde van los iconos |
+|---|---|
+| nada | en el CSS de la página (§4.2) |
+| `<link rel="icons" href="fudic:icons?inline">` | en el HTML de la página, también si el CSS va en su hoja |
+| `<link rel="icons" href="fudic:icons">` | en un sprite `.svg` aparte, que el navegador descarga y guarda en caché |
+
+- El sprite es **por página** y lleva solo los iconos que esa página usa. Dos páginas con los mismos
+  iconos comparten fichero.
+- Un componente se escribe igual en los tres casos: `<fud-icon .name="close">`.
+- Como el marcador del CSS, va una sola vez y en el `<head>` del layout. En otro sitio, o repetido,
+  es `FUD1643`.
+
 ## 4. Diseño
 
 ### 4.1. Qué iconos usa una página
@@ -142,6 +158,7 @@ Una regla `:root` con los usados, en orden alfabético, dentro del CSS de la pá
 | `FUD1640` | error | El valor de una prop `Icon` no se puede leer (§4.1). El mensaje enseña el objeto de nombres. |
 | `FUD1641` | error | Un fichero de `icons/` sin `viewBox`, que no es un SVG, o con un nombre no válido. |
 | `FUD1642` | error | Un CSS lee `var(--guide-icon-x)` y no hay ningún icono `x`. |
+| `FUD1643` | error | El marcador `fudic:icons` está fuera del `<head>` de un layout, o dos veces (§3.4). |
 
 ## 5. Los iconos que trae `@fudic/guide`
 
@@ -167,6 +184,10 @@ Los que use `@fudic/ui`, y cada uno entra con el componente que lo necesita. Los
 10. Una página con iconos no da ninguna violación de su CSP.
 11. Un SVG pegado dentro de un componente se ve con sus propios colores, y no entra en el registro.
 12. El código nuevo, al 100 % en las cuatro métricas.
+13. Con `fudic:icons`, una página que usa 3 iconos de 200 pide un solo sprite, con esos 3 y ninguno
+    más. Su HTML y su CSS no llevan ningún dibujo. Otra página con los mismos 3 pide el mismo fichero.
+14. Un icono del sprite se ve dentro de un componente en los cuatro motores del criterio 9, con el
+    color del texto.
 
 ## 7. Fuera de alcance
 
@@ -196,3 +217,5 @@ Lo que decidió la redacción y Pedro aprobó el 2026-12-28:
    la carpeta. En el editor, con varios proyectos abiertos, es la suma de los iconos de todos.
 5. **Con alto contraste** el navegador cambia el fondo del elemento: quien dibuja un icono con
    `background: currentColor` añade `@media (forced-colors: active) { … background: CanvasText }`.
+6. **El sprite descargado (§3.4)** no estaba: la primera redacción solo dejaba los iconos en línea o
+   dentro de la hoja de la página. Lo echó en falta Pedro el 2026-12-28 y aprobó elegirlo en el layout.

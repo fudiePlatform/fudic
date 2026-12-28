@@ -1,7 +1,7 @@
 # SDD-96 — Tareas
 
 > **SDD:** [SDD-96 — Los iconos de la guía](./SDD-96-iconos-de-la-guia.md)
-> **Progreso:** 13 / 13 escritas; falta `close` en verde en GitHub.
+> **Progreso:** 13 / 19; falta el sprite que se descarga (fase 6).
 >
 > **Orden.** Primero lo que puede tumbar el diseño: que se vea en los cuatro navegadores (fase 1).
 > Después el registro, lo que lleva cada página, y lo que lo enseña.
@@ -39,3 +39,14 @@
 
 - [x] **13.** `close.svg` en `@fudic/guide`, su README, la página de iconos de la documentación, las
   notas de cambios y la guía del MCP.
+
+## Fase 6 — El sprite que se descarga (§3.4)
+
+- [ ] **14. La prueba en navegadores** (criterio 14): qué forma de pintar desde un sprite descargado,
+  dentro de un shadow root, aceptan los cuatro motores. Decide cómo se escribe el sprite.
+- [ ] **15. El marcador** `fudic:icons`, con y sin `?inline`, y `FUD1643`.
+- [ ] **16. El build**: el sprite de cada página, con su hash (criterio 13), y su CSP.
+- [ ] **17. `fudic dev`**: lo mismo que el build, y recarga al cambiar un icono.
+- [ ] **18. El editor y la documentación**: el marcador en la guía del MCP, la web y las notas de
+  cambios.
+- [ ] **19.** `close` en verde en GitHub.
