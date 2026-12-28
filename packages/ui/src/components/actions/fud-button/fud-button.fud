@@ -1,41 +1,42 @@
+<link rel="component" href="../../feedback/fud-spinner/fud-spinner.fud">
+
 @code {
   /**
-   * A button for an action on the page. What is written between its tags is its text, and its
-   * accessible name; an icon alone needs `label`. With `type="submit"` it sends the form it is in.
+   * A button for an action on the page. It is a native `<button>`, and it downloads no code: the
+   * page listens to it with its own `@click`. What is written between its tags is its text and its
+   * accessible name; an icon alone needs `label`. It sends no form: a button in a shadow root
+   * belongs to none outside it.
    */
-  const { variant = "primary", type = "button", label, disabled = false } = props<{
-    /** Visual weight: one "primary" per view, "danger" for what cannot be undone. */
+  const { variant = "primary", size = "md", disabled = false, loading = false, loadingLabel = "Loading", label, block = false } = props<{
+    /** How much it stands out: one "primary" per view, "danger" for what cannot be undone. */
     variant?: "primary" | "secondary" | "ghost" | "danger";
-    /** "submit" validates and sends the form around it; "reset" empties it. */
-    type?: "button" | "submit" | "reset";
-    /** The accessible name of a button that only shows an icon. */
-    label?: string;
+    /** "sm" is drawn 32 pixels high, "md" 44 and "lg" 52. A finger has 44 by 44 in all of them. */
+    size?: "sm" | "md" | "lg";
     /** Takes the button out of use, and out of the tab order. */
     disabled?: boolean;
+    /** What it started is on its way: the spinner takes the place of `start`, and the focus stays. A press still reaches the page, which knows what is running. */
+    loading?: boolean;
+    /** What a screen reader says while it is loading, in the language of the page. */
+    loadingLabel?: string;
+    /** The accessible name of a button that only shows an icon. */
+    label?: string;
+    /** As wide as the place it is in. */
+    block?: boolean;
   }>();
-
-  let form: HTMLFormElement | null = null;
-
-  onConnect((host) => {
-    form = host.closest("form");
-  });
-
-  // A button inside a shadow root belongs to no form outside it, so it asks the form itself.
-  function press() {
-    if (type === "submit") form?.requestSubmit();
-    if (type === "reset") form?.reset();
-  }
 }
 
 <head>
   <style>
     :host {
-      display: inline-flex;
+      position: relative;
+      display: inline-block;
+    }
+    :host([data-block]) {
+      display: block;
     }
     button {
-      /* WCAG 2.5.8 asks for 24px; a finger, for 44. */
+      position: relative;
       min-block-size: 2.75rem;
-      inline-size: 100%;
     }
     .secondary {
       color: var(--guide-ink);
@@ -50,10 +51,55 @@
       color: var(--guide-on-danger);
       background: var(--guide-danger);
     }
+    .sm {
+      min-block-size: 2rem;
+      padding: var(--guide-space-1) var(--guide-space-3);
+      font-size: var(--guide-text-sm);
+    }
+    /* Drawn small, pressed as big as the others: a finger needs 44 by 44 pixels. */
+    .sm::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: max(100%, 2.75rem);
+      block-size: 2.75rem;
+      transform: translate(-50%, -50%);
+    }
+    .lg {
+      min-block-size: 3.25rem;
+      padding: var(--guide-space-3) var(--guide-space-5);
+      font-size: var(--guide-text-lg);
+    }
+    .icon {
+      inline-size: 2.75rem;
+      padding: 0;
+    }
+    .icon.sm {
+      inline-size: 2rem;
+    }
+    .icon.lg {
+      inline-size: 3.25rem;
+    }
+    /* Wins over the width of an icon alone. */
+    button.block {
+      inline-size: 100%;
+    }
+    .loading {
+      cursor: progress;
+    }
+    .status {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   </style>
 </head>
 
-<fud-button>
+<fud-button data-block=@(block ? "" : undefined)>
   <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="button">
     <button
       type="button"
@@ -61,8 +107,22 @@
       class:secondary=@(variant === "secondary")
       class:ghost=@(variant === "ghost")
       class:danger=@(variant === "danger")
-      aria-label=@label
-      disabled=@disabled
-      @click=@press><slot></slot></button>
+      class:sm=@(size === "sm")
+      class:lg=@(size === "lg")
+      class:icon=@(label !== undefined && label !== "")
+      class:block=@block
+      class:loading=@loading
+      aria-label=@(label !== "" ? label : undefined)
+      aria-disabled=@(loading ? "true" : undefined)
+      disabled=@disabled>
+      @if (loading) {
+        <fud-spinner></fud-spinner>
+      } else {
+        <slot name="start"></slot>
+      }
+      <slot></slot>
+      <slot name="end"></slot>
+    </button>
+    <span class="status" role="status">@(loading ? loadingLabel : "")</span>
   </template>
 </fud-button>
