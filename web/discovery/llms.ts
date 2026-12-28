@@ -3,11 +3,11 @@
  * follows the menus the pages themselves show, so its order and its names are the reader's.
  */
 
-import { LANGS, SITE, type AppName, type Lang, type Page } from './pages';
+import { APPS, SITE, type AppName, type Page } from './pages';
 
 const INTRO = `# Fudic
 
-> Fudic is a Backend for Frontend (BFF) built on Web Components and Declarative Shadow DOM. Components are \`.fud\` files: standard HTML, scoped CSS and TypeScript, with a small Razor-style \`@\` syntax. The server renders them, and JavaScript arrives only where a component needs it.
+> A Backend for Frontend (BFF) built on Web Components. A framework designed to disappear: you write standards (HTML, CSS and TypeScript), the server renders it with Declarative Shadow DOM, and JavaScript arrives only where a component needs it. What you learn is the web, not Fudic. Open source (MIT). Today the view renders in TypeScript on Node, Deno or Bun; C#, Java, Go, Rust and Python servers are on the way.
 
 Almost everything in a \`.fud\` file is the web platform: HTML, CSS, custom elements, \`<template shadowrootmode>\`, ES modules. What is Fudic's own is small: the \`@\` template syntax, \`.fudapi\` (the typed contract between a page and its server) and \`.fudspec\` (acceptance criteria that run in a real browser).
 
@@ -16,7 +16,11 @@ Almost everything in a \`.fud\` file is the web platform: HTML, CSS, custom elem
 - 0 JS on a page with no state
 - 155/100 · A+ in Mozilla Observatory, 12 of 12 mandatory tests
 
-## Start
+## Start here
+
+- [Home](${SITE}/): what Fudic is, and the measured figures above
+- [Getting started](${SITE}/docs/getting-started): create an app, first component, signal and click
+- [Working with the MCP](${SITE}/mcp/): how an agent builds with Fudic: a guide per version, compiler checks, and \`.fudspec\` criteria approved by the human
 
 Node.js 22.12 or later, and pnpm:
 
@@ -51,13 +55,17 @@ A component:
 
 - [Source code](https://github.com/fudiePlatform/fudic): MIT license
 - [Changelog](https://github.com/fudiePlatform/fudic/blob/main/CHANGELOG.md): what changes in each version and how to update
+
+## Core concepts
+
+- [Template syntax](${SITE}/docs/template-syntax): a \`.fud\` file is standard HTML with one mark added, the \`@\` (Razor syntax, TypeScript)
+- [Server functions](${SITE}/docs/server/functions): the \`.fudapi\` contract: declare, implement with \`handle\`, call by name
+- [Criteria](${SITE}/docs/testing): \`.fudspec\` acceptance criteria that run in a real browser
+- [Coming from React](${SITE}/docs/coming-from/react): every concept translated, and what to unlearn
 `;
 
-/** The heading of each app's pages, per language. */
-const HEADINGS: Readonly<Record<Lang, Readonly<Record<AppName, string>>>> = {
-  en: { site: 'Documentation', mcp: 'MCP', tutorials: 'Tutorials' },
-  es: { site: 'Documentación', mcp: 'MCP en español', tutorials: 'Tutoriales' },
-};
+/** The heading of each app's pages. */
+const HEADINGS: Readonly<Record<AppName, string>> = { site: 'Documentation', mcp: 'MCP', tutorials: 'Tutorials' };
 
 const ENTITIES: Readonly<Record<string, string>> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
@@ -146,25 +154,32 @@ function entriesOf(app: AppName, own: readonly Page[]): readonly Entry[] {
   return entries;
 }
 
-function sectionsOf(app: AppName, lang: Lang, pages: readonly Page[]): string {
-  const own = pages.filter((page) => page.app === app && page.lang === lang);
+const link = (name: string, url: string, about: string): string =>
+  `- [${name.replace(/[[\]]/gu, '\\$&')}](${url})${about === '' ? '' : `: ${about}`}`;
+
+/** The pages of an app in English, a section per chapter, each page with what it is about. */
+function sectionsOf(app: AppName, pages: readonly Page[]): string {
+  const own = pages.filter((page) => page.app === app && page.lang === 'en');
   const html = new Map(own.map((page) => [page.url, page.html]));
   const groups = new Map<string, string[]>([['', []]]);
   for (const { url, name, group } of entriesOf(app, own)) {
     const page = html.get(url);
-    // The English pages say what each one is about; the Spanish list is the same map, by name.
-    const about = lang === 'en' && page !== undefined ? descriptionOf(page) : '';
-    const line = `- [${name.replace(/[[\]]/gu, '\\$&')}](${url})${about === '' ? '' : `: ${about}`}`;
-    groups.set(group, [...(groups.get(group) ?? []), line]);
+    groups.set(group, [...(groups.get(group) ?? []), link(name, url, page === undefined ? '' : descriptionOf(page))]);
   }
-  const heading = HEADINGS[lang][app];
   return [...groups]
     .filter(([, lines]) => lines.length > 0)
-    .map(([group, lines]) => `## ${heading}${group === '' ? '' : `: ${group}`}\n\n${lines.join('\n')}\n`)
+    .map(([group, lines]) => `## ${HEADINGS[app]}${group === '' ? '' : `: ${group}`}\n\n${lines.join('\n')}\n`)
     .join('\n');
 }
 
+/** The same pages in Spanish, by name: `Optional` is what a reader short of room may skip. */
+function optionalOf(pages: readonly Page[]): string {
+  const lines = APPS.flatMap((app) =>
+    entriesOf(app, pages.filter((page) => page.app === app && page.lang === 'es')).map(({ name, url }) => link(name, url, '')),
+  );
+  return `## Optional\n\nThe same pages in Spanish.\n\n${lines.join('\n')}\n`;
+}
+
 export function llmsOf(pages: readonly Page[]): string {
-  const maps = LANGS.flatMap((lang) => (['site', 'mcp', 'tutorials'] as const).map((app) => sectionsOf(app, lang, pages)));
-  return [INTRO, ...maps].join('\n');
+  return [INTRO, ...APPS.map((app) => sectionsOf(app, pages)), optionalOf(pages)].join('\n');
 }

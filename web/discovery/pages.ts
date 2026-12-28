@@ -8,12 +8,11 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const SITE = 'https://fudic.dev';
-export const LANGS = ['en', 'es'] as const;
-export type Lang = (typeof LANGS)[number];
+export type Lang = 'en' | 'es';
 
 const APPS_DIR = fileURLToPath(new URL('../apps/', import.meta.url));
 /** The apps, in the order the site presents them. */
-const APPS = ['site', 'mcp', 'tutorials'] as const;
+export const APPS = ['site', 'mcp', 'tutorials'] as const;
 export type AppName = (typeof APPS)[number];
 
 /** Routes painted per request that only send the reader on to another page. */
