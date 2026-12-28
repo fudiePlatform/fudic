@@ -38,7 +38,7 @@ quien usa fudic trae la suya, escrita con `pnpm changeset`: `patch` si nadie tie
    ```
 
    Prueba la suite completa, los proyectos de `fudic new`, los tutoriales y la extensión en Windows,
-   Linux y macOS. Si algo falla, no publica nada.
+   Linux, Alpine y macOS. Si algo falla, no publica nada.
 
 4. **Dar el OK.** Con todo probado, *release* se para y GitHub avisa: *Review deployments* → *release* →
    *Approve and deploy*. Entonces publica en npm y en el Marketplace, comprueba que se puede instalar

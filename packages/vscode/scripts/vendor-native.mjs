@@ -16,8 +16,8 @@
  * (`vsce package --target win32-x64`, …) — the mechanism VS Code has for exactly this.
  *
  * With no argument, the bindings are this machine's. With a target of VS Code
- * (`vendor-native.mjs darwin-x64`) they are that platform's, which `pnpm install --os … --cpu …`
- * has to have brought: that is how one machine packages them all.
+ * (`vendor-native.mjs darwin-x64`) they are that platform's, which `pnpm install --os … --cpu …
+ * --libc …` has to have brought: that is how one machine packages them all.
  */
 
 import { createRequire } from 'node:module';
@@ -44,9 +44,13 @@ const ADDONS = [
 /** Never «whichever is installed»: with those of every platform there, the first is another machine's. */
 const target = process.argv[2] ?? `${process.platform}-${process.arch}`;
 
-/** Whether a binding is the one wanted: `binding-win32-x64-msvc` for `win32-x64`. A Linux package is glibc. */
+/**
+ * Whether a binding is the one wanted: `binding-win32-x64-msvc` for `win32-x64`. A Linux package is
+ * glibc; the musl one is `alpine-x64`, which VS Code installs in a dev container of Alpine.
+ */
 function isWanted(dependency) {
   const platform = dependency.slice(dependency.indexOf('/binding-') + '/binding-'.length);
+  if (target.startsWith('alpine-')) return platform === `${target.replace('alpine', 'linux')}-musl`;
   const suffixes = ['', '-msvc', '-gnu', ...(process.argv[2] === undefined ? ['-musl'] : [])];
   return suffixes.some((suffix) => platform === `${target}${suffix}`);
 }

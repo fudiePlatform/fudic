@@ -78,7 +78,7 @@ jobs:
           name: npm
           path: ${{ runner.temp }}/npm/*.tgz
 
-  # The six platforms on one machine. What differs between them is the parser and the formatter,
+  # The eight platforms on one machine: `alpine` is what VS Code installs in a dev container of Alpine. What differs between them is the parser and the formatter,
   # native binaries that npm already has built: `pnpm install` brings those of every platform.
   extension:
     runs-on: ubuntu-latest
@@ -89,20 +89,25 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile --os linux --os darwin --os win32 --cpu x64 --cpu arm64
+      - run: pnpm install --frozen-lockfile --os linux --os darwin --os win32 --cpu x64 --cpu arm64 --libc glibc --libc musl
       - run: pnpm --filter "fudic-vscode..." build
       - name: Package each platform
         working-directory: packages/vscode
         run: |
           # The Marketplace and VS Code show it in the Changelog tab.
           cp ../../CHANGELOG.md .
-          for target in win32-x64 win32-arm64 linux-x64 linux-arm64 darwin-x64 darwin-arm64; do
+          for target in win32-x64 win32-arm64 linux-x64 linux-arm64 alpine-x64 alpine-arm64 darwin-x64 darwin-arm64; do
+            case $target in
+              alpine-*) binding="linux-${target#alpine-}-musl" ;;
+              linux-*) binding="$target-gnu" ;;
+              *) binding=$target ;;
+            esac
             node scripts/vendor-native.mjs "$target"
             node scripts/verify-vsix.mjs
             pnpm run package --target "$target" --out "fudic-vscode-$target.vsix"
             # Both binaries, and of this platform only.
             unzip -Z1 "fudic-vscode-$target.vsix" | grep '\.node$' | tee "$RUNNER_TEMP/natives"
-            [ "$(wc -l < "$RUNNER_TEMP/natives")" = 2 ] && [ "$(grep -c "binding-$target" "$RUNNER_TEMP/natives")" = 2 ]
+            [ "$(wc -l < "$RUNNER_TEMP/natives")" = 2 ] && [ "$(grep -c "binding-$binding""$RUNNER_TEMP/natives")" = 2 ]
             unzip -Z1 "fudic-vscode-$target.vsix" | grep -qix 'extension/changelog.md'
           done
       - uses: actions/upload-artifact@v4
@@ -165,6 +170,9 @@ jobs:
           - { target: win32-arm64, os: windows-11-arm }
           - { target: linux-x64, os: ubuntu-latest }
           - { target: linux-arm64, os: ubuntu-24.04-arm }
+          # In a container, as in a dev container: GitHub has no Alpine machines.
+          - { target: alpine-x64, os: ubuntu-latest, image: 'node:22-alpine' }
+          - { target: alpine-arm64, os: ubuntu-24.04-arm, image: 'node:22-alpine' }
           - { target: darwin-x64, os: macos-15-intel }
           # Not macos-latest: the newest one can be so busy that GitHub gives up waiting for a machine.
           - { target: darwin-arm64, os: macos-15 }
@@ -187,13 +195,21 @@ jobs:
           name: extension
           path: vsix
       - run: |
-          [ "$(node -p 'process.platform + "-" + process.arch')" = "${{ matrix.target }}" ]
+          target=${{ matrix.target }}
+          [ "$(node -p 'process.platform + "-" + process.arch')" = "${target/alpine/linux}" ]
           # Out of the checkout, so nothing is resolved from its node_modules.
           mkdir ../unpacked
           file="vsix/fudic-vscode-${{ matrix.target }}.vsix"
           # The Windows machines have no unzip, and their own tar reads a zip.
           if [ "$RUNNER_OS" = Windows ]; then "$SYSTEMROOT/System32/tar.exe" -xf "$file" -C ../unpacked; else unzip -q "$file" -d ../unpacked; fi
-          node packages/vscode/scripts/verify-server-bundle.mjs ../unpacked/extension
+          if [ -n "$IMAGE" ]; then
+            folder=$(dirname "$PWD")
+            run=(docker run --rm --volume "$folder:$folder" --workdir "$PWD" "$IMAGE")
+            "${run[@]}" cat /etc/alpine-release
+          fi
+          "${run[@]}" node packages/vscode/scripts/verify-server-bundle.mjs ../unpacked/extension
+        env:
+          IMAGE: ${{ matrix.image }}
 
   # An environment nobody has to approve lets everything through, and GitHub creates a missing one like
   # that: without a reviewer this stops here.

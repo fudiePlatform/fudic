@@ -47,9 +47,10 @@ las versiones no coinciden.
 
 - [x] `close` corre en los pull requests hacia `main` con lo afectado, y en verde si solo cambian `docs/`.
 - [x] `release` pasa la suite completa y prueba los mismos ficheros que publica: los proyectos de
-  `fudic new`, los tutoriales y la extensión en sus seis plataformas.
+  `fudic new`, los tutoriales y la extensión en sus ocho plataformas.
+- [x] La extensión también para Alpine, x64 y ARM: es la que VS Code instala en un dev container de Alpine.
 - [x] Se para a esperar el OK, publica, y comprueba que se instala desde npm y que el Marketplace ha
-  validado las seis plataformas. El 2026-12-24 aceptó cinco y no las publicó, con el workflow en verde.
+  validado todas las plataformas. El 2026-12-24 aceptó cinco y no las publicó, con el workflow en verde.
 - [x] Las comprobaciones de los tutoriales, al día: 14 estaban desfasadas porque no corrían en GitHub.
 - [x] Los 31 paquetes dicen qué Node necesitan. Lo pone `.pnpmfile.mjs` al empaquetar.
 - [x] README y licencia en los 31. `release` falla si a alguno le faltan.
