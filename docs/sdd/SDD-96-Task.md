@@ -1,7 +1,7 @@
 # SDD-96 — Tareas
 
 > **SDD:** [SDD-96 — Los iconos de la guía](./SDD-96-iconos-de-la-guia.md)
-> **Progreso:** 0 / 13 — no se empieza hasta que Pedro apruebe la SDD.
+> **Progreso:** 0 / 13 — aprobada; se empieza cuando Pedro lo diga.
 >
 > **Orden.** Primero lo que puede tumbar el diseño: que se vea en los cuatro navegadores (fase 1).
 > Después el registro, lo que lleva cada página, y lo que lo enseña.

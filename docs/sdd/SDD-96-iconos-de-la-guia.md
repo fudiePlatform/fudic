@@ -1,6 +1,6 @@
 # SDD-96 — Los iconos de la guía: un fichero por icono, y en cada página solo los que usa
 
-> **Estado:** `Borrador` — pendiente de la revisión de Pedro.
+> **Estado:** `Listo` (2026-12-28, aprobada por Pedro) — [tareas](./SDD-96-Task.md).
 > **Paquetes:** `@fudic/guide` · `@fudic/resolve` · `@fudic/compiler` · `@fudic/vite` ·
 > `@fudic/typecheck` · `@fudic/cli` · `@fudic/language-server` · `@fudic/diagnostics` · documentación
 > **Depende de:** 49 (el CSS de la página, podado), 79 (la guía), 89 (las piezas que se extraen y
@@ -174,9 +174,9 @@ Los que use `@fudic/ui`, y cada uno entra con el componente que lo necesita. Los
 - Descargar o empaquetar una colección de iconos.
 - Iconos de varios colores por nombre: para eso está el SVG pegado, o `<img>`.
 
-## 8. Para revisar
+## 8. Decisiones de la redacción
 
-Lo que esta redacción decide y no estaba hablado:
+Lo que decidió la redacción y Pedro aprobó el 2026-12-28:
 
 1. El tipo se llama `Icon` y es global, como `props`.
 2. Un nombre que Fudic no puede leer es un error, no un aviso.
