@@ -44,7 +44,8 @@ Ningún paquete baja de cobertura respecto a `main`.
    Con su sí: `fudic approve <ruta del .fud>`, y `fudic_look`, `fudic_record look` y `fudic_record done`.
 3. **Rehacer los tres borradores**, hablando antes sus props:
    - `fud-dialog`: avisa con `emit`/`bus:` y tiene que ser una prop función; solo sale centrado; el foco se
-     iba a la cruz, y la cruz se montaba sobre el título. Falta decidir posiciones y tamaños.
+     iba a la cruz, y la cruz se montaba sobre el título. Falta decidir posiciones y tamaños, contando ya
+     con el panel lateral y el inferior, que son el mismo `<dialog>`.
    - `fud-text-field`: no admite icono ni botón dentro.
    - `fud-switch`: pasa los tests, pero no tiene criterios ni se han hablado sus props.
 4. Seguir por el mapa de la parte 2.
@@ -113,8 +114,13 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
 
 ## Parte 2 — El mapa de la suite
 
-La lista que se habló con Pedro, «unos 45», son 47 contados uno a uno. Con los cuatro que han salido después
-(`icon`, `submit`, `reset` y `link-button`) son **51**.
+La primera lista eran «unos 45». Pedro vio al cierre que faltaban bastantes, entre ellos el *scroll spy* y el
+panel inferior. Con el repaso son **87**. La lista sigue abierta: algunos se juntarán en uno, y otros no
+merecerán la pena.
+
+Varios pueden ser **el mismo componente con otra forma**, y eso se decide antes de escribirlos: el diálogo,
+el panel lateral, el inferior y la confirmación son un `<dialog>`; fecha y rango comparten calendario; y
+selección múltiple y paleta de comandos comparten combobox.
 
 Lo de cada fila es un **punto de partida, no un acuerdo**: ni los nombres ni las props están hablados. La
 columna «Base» es el elemento o el patrón estándar del que partir; donde dice JS, no parece haber forma de
@@ -132,6 +138,11 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Grupo de botones | `role="group"` con nombre | reutiliza `press` |
 | Menú | `popover` y patrón *menu button*, JS | flechas, Inicio, Fin y buscar por letra |
 | Barra de herramientas | patrón *toolbar*, JS | una sola parada de tabulador |
+| Botón conmutable | `<button aria-pressed>` | encendido o apagado: negrita, silencio |
+| Control segmentado | grupo de radios | elegir una de pocas: día, semana, mes |
+| Botón partido | `<button>` y menú, JS | la acción principal y sus variantes |
+| Copiar | `<button>`, JS | hay uno en `ui-code`, de la web |
+| Volver arriba | `<a href="#">` | aparece al bajar |
 
 ### Formularios
 
@@ -151,6 +162,13 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Color | `<input type="color">` | |
 | Ficheros | `<input type="file">` | arrastrar, lista y progreso; fudic ya tiene subidas |
 | Valoración | grupo de radios | estrellas que se leen como «3 de 5» |
+| Grupo de campos | `<fieldset>` y `<legend>` | título, ayuda y error de varios campos |
+| Contraseña | `<input type="password">`, JS | enseñarla y ocultarla |
+| Búsqueda | `<search>` e `<input type="search">` | con botón de borrar |
+| Código de un solo uso | un `<input autocomplete="one-time-code">` | un solo campo, no seis |
+| Selección múltiple | combobox con etiquetas, JS | sobre el combobox |
+| Rango de fechas | dos fechas o calendario, JS | depende de lo que se decida en Fecha |
+| Campo con añadidos | `<input>` con texto o botón a los lados | «€», «https://»: puede ser el campo de texto con slots |
 
 Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
 
@@ -160,9 +178,15 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 |---|---|---|
 | `fud-dialog` | `<dialog>` | borrador, se rehace |
 | Panel lateral | `<dialog>` | puede ser el diálogo con otra posición: decidir |
+| Panel inferior (*bottom sheet*) | `<dialog>`, JS para arrastrar | sube desde abajo en el móvil. Arrastrar nunca es la única forma de cerrarlo |
 | Popover | atributo `popover` | |
 | Tooltip | `popover` y `aria-describedby` | también con foco, y se cierra con Escape |
 | Confirmación | `<dialog>` | el diálogo con sus dos respuestas ya puestas |
+| Menú contextual | el menú, con `contextmenu`, JS | siempre con otra forma de llegar a lo mismo |
+| Tarjeta al pasar (*hover card*) | `popover`, JS | también con foco |
+| Paleta de comandos | `<dialog>` y combobox, JS | sobre el combobox |
+| Visor de imágenes | `<dialog>` | ampliar, anterior y siguiente |
+| Visita guiada | `popover`, JS | paso a paso sobre la página |
 
 ### Navegación
 
@@ -174,6 +198,12 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 | Pasos | `<ol>` y `aria-current="step"` | sin JavaScript |
 | Menú lateral | `<nav>` y `<details>` | el de la web es un buen ejemplo |
 | Árbol | patrón *tree view*, JS | |
+| Índice de la página (*scroll spy*) | `<nav>` y `IntersectionObserver`, JS | marca la sección que se está leyendo; hay uno en `ui-toc`, de la web |
+| Saltar al contenido | `<a>` | lo primero de cada página; hay uno en la web |
+| Cabecera con menú móvil | `<header>` y `popover` | hay una en la web, sin JavaScript |
+| Barra inferior del móvil | `<nav>` | de tres a cinco destinos |
+| Selector de idioma | enlaces con `hreflang` | hay uno en `ui-lang`, de la web |
+| Selector de tema | `<button aria-pressed>`, JS | hay uno en `ui-theme`, de la web |
 
 ### Datos
 
@@ -186,6 +216,12 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 | Avatar | `<img>` | iniciales si falla la imagen |
 | Etiqueta | texto y botón de quitar | |
 | Estadística | `<dl>` | |
+| Lista de descripción | `<dl>` | nombre y valor |
+| Línea de tiempo | `<ol>` y `<time>` | |
+| Calendario | patrón *grid*, JS | la base de fecha y de rango |
+| Código | `<pre>` y copiar | hay uno en `ui-code`, de la web |
+| Tecla | `<kbd>` | |
+| Lista larga | `content-visibility` o virtual, JS | probar antes si basta el CSS |
 
 ### Avisos
 
@@ -197,6 +233,8 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 | Progreso | `<progress>` | |
 | Skeleton | CSS | respeta quien pide menos movimiento |
 | Estado vacío | texto, icono y acción | |
+| Banda de aviso | `role="status"` | arriba de la página, y se puede cerrar |
+| Medidor | `<meter>` | espacio usado, fuerza de una contraseña |
 
 ### Estructura
 
@@ -207,12 +245,16 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 | Paneles redimensionables | patrón *window splitter*, JS | también con teclado |
 | Carrusel | `scroll-snap`, JS | no se mueve solo |
 | Scroll | `overflow` | alcanzable con teclado |
+| Desplegable | `<details>` | uno solo; varios son el acordeón |
+| Scroll infinito | `IntersectionObserver`, JS | con botón «ver más» y el pie alcanzable |
 
 ### Imágenes
 
 | Componente | Base | Estado o nota |
 |---|---|---|
 | `fud-icon` | `<svg>` | cerrado |
+| Imagen | `<img>` y `<picture>` | reserva su sitio, así la página no salta |
+| Galería | lista y visor | sobre el visor de imágenes |
 
 ### Orden propuesto
 
@@ -220,9 +262,11 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
    de todos los formularios, y la posición de todas las capas.
 2. Lo que casi no necesita código y completa una app: checkbox, radio, área, select, alerta, badge, tarjeta,
    acordeón, migas y paginación.
-3. Popover, tooltip y menú, que comparten la colocación.
-4. Pestañas, toast, tabla y número.
-5. Combobox, fecha y hora: los difíciles, cuando lo anterior esté probado.
-6. El resto.
+3. Lo que la web ya tiene hecho y solo hay que llevar a la librería: índice de la página, saltar al contenido,
+   cabecera con menú móvil, idioma, tema, código y copiar.
+4. Panel lateral y panel inferior, sobre el diálogo. Popover, tooltip y menú, que comparten la colocación.
+5. Pestañas, toast, tabla y número.
+6. Combobox, calendario, fecha y hora: los difíciles, cuando lo anterior esté probado.
+7. El resto.
 
 El orden es una propuesta. Lo decide Pedro.
