@@ -1,0 +1,32 @@
+# @fudic/ui
+
+Fudic's component library: accessible components drawn with the tokens of your style guide.
+
+```sh
+pnpm add @fudic/ui
+```
+
+Link the ones a page uses. The build takes those and nothing else:
+
+```html
+<link rel="component" href="@fudic/ui/actions/fud-button.fud">
+
+<fud-button .variant="secondary">Cancel</fud-button>
+```
+
+| Category | Components |
+|---|---|
+| `actions` | `fud-button` |
+| `forms` | `fud-text-field`, `fud-switch` |
+| `overlays` | `fud-dialog` |
+
+Rest the pointer on a tag in the editor to read its props, slots, events and parts.
+
+**Your style.** Every colour, space and radius is a token of [`@fudic/guide`](https://github.com/fudiePlatform/fudic/tree/main/packages/guide#readme):
+change the token and the components follow, in light and dark. What a token does not reach has a
+`part`: `fud-button::part(button) { … }`.
+
+**Accessibility.** The components are native elements underneath (`<button>`, `<input>`,
+`<dialog>`), so the keyboard, the focus and what a screen reader says are the browser's own.
+Texts a component writes by itself, such as the name of a dialog's close button, are props: pass
+them in the language of your page.

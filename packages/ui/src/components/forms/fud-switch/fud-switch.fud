@@ -1,0 +1,93 @@
+@code {
+  /**
+   * A setting that is on or off, and takes effect at once. For a choice that is sent later with a
+   * form, a checkbox says it better. It announces `switched` with its new state.
+   */
+  import { signal } from "@fudic/core";
+  import { emit } from "@fudic/dom";
+
+  const { label, checked = false, disabled = false } = props<{
+    /** What it switches. It does not change with the state: the state is announced apart. */
+    label: string;
+    /** Whether it starts on. */
+    checked?: boolean;
+    /** Takes it out of use. */
+    disabled?: boolean;
+  }>();
+
+  const on = signal(checked);
+
+  function change(value: boolean) {
+    on.set(value);
+    /** The new state: `true` when it is on. */
+    emit("switched", value);
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--guide-space-3);
+      min-block-size: 2.75rem;
+      cursor: pointer;
+    }
+    input {
+      appearance: none;
+      flex: none;
+      inline-size: 2.75rem;
+      block-size: 1.5rem;
+      padding: 0.1875rem;
+      background: var(--guide-surface);
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-full);
+      cursor: inherit;
+    }
+    input::before {
+      content: "";
+      display: block;
+      inline-size: 1rem;
+      block-size: 1rem;
+      background: var(--guide-line);
+      border-radius: var(--guide-radius-full);
+      transition: translate var(--guide-duration-fast) var(--guide-easing);
+    }
+    input:checked {
+      background: var(--guide-accent);
+      border-color: var(--guide-accent);
+    }
+    input:checked::before {
+      background: var(--guide-on-accent);
+      translate: 1.25rem;
+    }
+    :host(:dir(rtl)) input:checked::before {
+      translate: -1.25rem;
+    }
+    /* Forced colours drop the backgrounds: the thumb and its side still say the state. */
+    @media (forced-colors: active) {
+      input::before,
+      input:checked::before {
+        background: ButtonText;
+      }
+    }
+  </style>
+</head>
+
+<fud-switch>
+  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="label input">
+    <label part="label">
+      <input
+        type="checkbox"
+        role="switch"
+        part="switch"
+        checked=@on()
+        disabled=@disabled
+        @change=@change($value)>
+      <span>@label</span>
+    </label>
+  </template>
+</fud-switch>

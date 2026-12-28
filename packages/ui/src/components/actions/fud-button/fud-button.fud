@@ -1,0 +1,68 @@
+@code {
+  /**
+   * A button for an action on the page. What is written between its tags is its text, and its
+   * accessible name; an icon alone needs `label`. With `type="submit"` it sends the form it is in.
+   */
+  const { variant = "primary", type = "button", label, disabled = false } = props<{
+    /** Visual weight: one "primary" per view, "danger" for what cannot be undone. */
+    variant?: "primary" | "secondary" | "ghost" | "danger";
+    /** "submit" validates and sends the form around it; "reset" empties it. */
+    type?: "button" | "submit" | "reset";
+    /** The accessible name of a button that only shows an icon. */
+    label?: string;
+    /** Takes the button out of use, and out of the tab order. */
+    disabled?: boolean;
+  }>();
+
+  let form: HTMLFormElement | null = null;
+
+  onConnect((host) => {
+    form = host.closest("form");
+  });
+
+  // A button inside a shadow root belongs to no form outside it, so it asks the form itself.
+  function press() {
+    if (type === "submit") form?.requestSubmit();
+    if (type === "reset") form?.reset();
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: inline-flex;
+    }
+    button {
+      /* WCAG 2.5.8 asks for 24px; a finger, for 44. */
+      min-block-size: 2.75rem;
+      inline-size: 100%;
+    }
+    .secondary {
+      color: var(--guide-ink);
+      background: var(--guide-surface);
+      border-color: var(--guide-line);
+    }
+    .ghost {
+      color: var(--guide-accent);
+      background: transparent;
+    }
+    .danger {
+      color: var(--guide-on-danger);
+      background: var(--guide-danger);
+    }
+  </style>
+</head>
+
+<fud-button>
+  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="button">
+    <button
+      type="button"
+      part="button"
+      class:secondary=@(variant === "secondary")
+      class:ghost=@(variant === "ghost")
+      class:danger=@(variant === "danger")
+      aria-label=@label
+      disabled=@disabled
+      @click=@press><slot></slot></button>
+  </template>
+</fud-button>

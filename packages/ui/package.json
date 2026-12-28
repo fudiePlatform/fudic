@@ -1,0 +1,68 @@
+{
+  "name": "@fudic/ui",
+  "version": "0.1.1",
+  "description": "Fudic's component library: accessible components for actions, forms, overlays, navigation, data and feedback, drawn with the tokens of your style guide.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pedro Hurtado",
+  "homepage": "https://github.com/fudiePlatform/fudic/tree/main/packages/ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fudiePlatform/fudic.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/fudiePlatform/fudic/issues"
+  },
+  "keywords": [
+    "fudic",
+    "fudie",
+    "components",
+    "web components",
+    "accessibility",
+    "declarative shadow dom"
+  ],
+  "files": [
+    "src/components",
+    "!src/**/*.test.ts",
+    "!src/**/*.fudspec",
+    "fudic.json",
+    "README.md"
+  ],
+  "exports": {
+    "./fudic.json": "./fudic.json",
+    "./actions/*.fud": "./src/components/actions/*/*.fud",
+    "./actions/*.fixture": "./src/components/actions/*/*.fixture.ts",
+    "./forms/*.fud": "./src/components/forms/*/*.fud",
+    "./forms/*.fixture": "./src/components/forms/*/*.fixture.ts",
+    "./overlays/*.fud": "./src/components/overlays/*/*.fud",
+    "./overlays/*.fixture": "./src/components/overlays/*/*.fixture.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fudic/guide": "workspace:*"
+  },
+  "peerDependencies": {
+    "@fudic/core": "workspace:*",
+    "@fudic/dom": "workspace:*",
+    "@fudic/forms": "workspace:*"
+  },
+  "devDependencies": {
+    "@fudic/core": "workspace:*",
+    "@fudic/dom": "workspace:*",
+    "@fudic/forms": "workspace:*",
+    "@fudic/ssr": "workspace:*",
+    "@fudic/terms": "workspace:*",
+    "@fudic/testing": "workspace:*",
+    "@fudic/tsconfig": "workspace:*",
+    "@fudic/typecheck": "workspace:*",
+    "@fudic/vite": "workspace:*",
+    "vite": "8.0.16",
+    "vitest": "4.1.9"
+  }
+}

@@ -1,0 +1,92 @@
+@code {
+  /**
+   * A dialog over the page. The browser keeps the focus inside, closes it with Escape, makes the
+   * page behind inert and gives the focus back to the button that opened it.
+   *
+   * Put the button that opens it in `slot="trigger"`, and the ones that answer in
+   * `slot="actions"`: pressing one of those closes it, and `closed` says which by its `value`.
+   */
+  import { emit } from "@fudic/dom";
+
+  const { title, closeLabel = "Close" } = props<{
+    /** What the dialog is about: its visible title and its accessible name. */
+    title: string;
+    /** The accessible name of the button with the cross, in the language of the page. */
+    closeLabel?: string;
+  }>();
+
+  let dialog: HTMLDialogElement | null = null;
+
+  function open() {
+    if (dialog !== null && !dialog.open) {
+      dialog.returnValue = "";
+      dialog.showModal();
+    }
+  }
+
+  function dismiss() {
+    dialog?.close("");
+  }
+
+  function answer(event: Event) {
+    const button = (event.target as Element).closest<HTMLElement>("[value]");
+    if (button !== null) dialog?.close(button.getAttribute("value") ?? "");
+  }
+
+  function closed() {
+    /** The `value` of the action that closed it; empty when it was dismissed. */
+    emit("closed", dialog?.returnValue ?? "");
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: inline-block;
+    }
+    header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--guide-space-4);
+    }
+    .title {
+      margin: 0;
+      font-size: var(--guide-text-xl);
+      font-weight: var(--guide-weight-bold);
+      line-height: var(--guide-leading-tight);
+    }
+    .close {
+      flex: none;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      margin: calc(-1 * var(--guide-space-2));
+      padding: 0;
+      color: var(--guide-ink);
+      background: transparent;
+    }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: end;
+      gap: var(--guide-space-2);
+      margin-block-start: var(--guide-space-5);
+    }
+  </style>
+</head>
+
+<fud-dialog>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="button dialog p svg">
+    <slot name="trigger" @click=@open></slot>
+    <dialog ref="@dialog" part="dialog" aria-labelledby="title" @close=@closed>
+      <header>
+        <p id="title" class="title" part="title">@title</p>
+        <button type="button" class="close" part="close" aria-label=@closeLabel @click=@dismiss>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <slot></slot>
+      <footer><slot name="actions" @click=@answer></slot></footer>
+    </dialog>
+  </template>
+</fud-dialog>
