@@ -11,7 +11,7 @@
  * strategy reader) is exported for testing and reuse.
  */
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 export { type Route, type RoutingResult, routesFromFiles } from './routing.js';
 export { type RenderChunkOptions, emitRenderChunk } from './wrapper.js';

@@ -10,7 +10,7 @@
  * `@fudic/core`.
  */
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 export { NS, type Ns } from './ns.js';
 export { type Dom, type DomClient, type LiveProperty } from './dom.js';

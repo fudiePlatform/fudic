@@ -1,7 +1,7 @@
 {
   "name": "fudic-vscode",
   "displayName": "Fudic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "IntelliSense, formatting and a workbench for Fudic, a Backend for Frontend (BFF) built on Web Components.",
   "publisher": "fudic",
   "icon": "icon.png",

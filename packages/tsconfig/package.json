@@ -1,6 +1,6 @@
 {
   "name": "@fudic/tsconfig",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared strict TypeScript base config for fudic packages.",
   "private": true,
   "license": "MIT",

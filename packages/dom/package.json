@@ -1,6 +1,6 @@
 {
   "name": "@fudic/dom",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The DOM contract of Fudic, a Backend for Frontend (BFF) built on Web Components, and its browser adapter.",
   "type": "module",
   "license": "MIT",

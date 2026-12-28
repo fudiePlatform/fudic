@@ -1,6 +1,6 @@
 {
   "name": "@fudic/compiler",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The compiler of .fud files, for Fudic, a Backend for Frontend (BFF) built on Web Components.",
   "type": "module",
   "license": "MIT",

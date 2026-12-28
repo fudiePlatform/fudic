@@ -1,6 +1,6 @@
 # Publicar fudic
 
-Cómo sacar una versión nueva a npm y al Marketplace de VS Code. Los 31 paquetes y la extensión llevan
+Cómo sacar una versión nueva a npm, al Marketplace de VS Code y a Open VSX. Los 31 paquetes y la extensión llevan
 siempre **el mismo número** y salen juntos.
 
 - [Publicar una versión](#publicar-una-versión): lo de cada vez.
@@ -41,8 +41,8 @@ quien usa fudic trae la suya, escrita con `pnpm changeset`: `patch` si nadie tie
    Linux, Alpine y macOS. Si algo falla, no publica nada.
 
 4. **Dar el OK.** Con todo probado, *release* se para y GitHub avisa: *Review deployments* → *release* →
-   *Approve and deploy*. Entonces publica en npm y en el Marketplace, comprueba que se puede instalar
-   desde los dos, y crea la versión en GitHub.
+   *Approve and deploy*. Entonces publica en npm, en el Marketplace y en Open VSX, comprueba que se
+   puede instalar desde los tres, y crea la versión en GitHub.
 
 5. **Publicar la web:**
 
@@ -59,7 +59,7 @@ Permite que GitHub publique sin contraseñas ni tokens. Hace falta que los 31 pa
 - [x] El workflow, en `main`.
 - [x] **Marketplace.** En <https://marketplace.visualstudio.com/manage>, publisher `fudic`, página
   *Trusted Publishing*: repositorio `fudiePlatform/fudic`, workflow `release.yml`, entorno vacío.
-- [ ] **Quién da el OK.** En GitHub, *Settings* → *Environments*: el entorno `release`, con Pedro en
+- [x] **Quién da el OK.** En GitHub, *Settings* → *Environments*: el entorno `release`, con Pedro en
   *Required reviewers* y solo para la rama `main`. Sin nadie ahí, *release* se niega a publicar.
 - [ ] **npm, justo antes de pulsar el botón por primera vez.** Si en dos días no se publica nada, npm lo
   anula y hay que repetirlo. Lo hace un dueño de `@fudic` (Pedro o `alvxrog`):
@@ -70,6 +70,24 @@ Permite que GitHub publique sin contraseñas ni tokens. Hace falta que los 31 pa
   ```
 
   Al pedir la verificación, marcar la casilla de no volver a preguntar en 5 minutos.
+
+- [ ] **Open VSX,** de donde instalan Cursor, Windsurf, Antigravity y VSCodium. Lo hace Pedro:
+  1. Cuenta en <https://accounts.eclipse.org/user/register>, con su usuario de GitHub en *GitHub Username*.
+  2. Entrar con GitHub en <https://open-vsx.org>, y en *Settings* → *Profile*, *Log in with Eclipse* y firmar
+     el *Publisher Agreement*.
+  3. En *Settings* → *Access Tokens*, generar un token y guardarlo en GitHub. El comando lo pide, y no se
+     escribe en ningún otro sitio:
+
+     ```powershell
+     gh secret set OVSX_PAT --repo fudiePlatform/fudic
+     ```
+
+  El botón crea el nombre `fudic` la primera vez. **La propiedad del nombre se pide aparte,** con una issue
+  en <https://github.com/EclipseFdn/open-vsx.org/issues/new/choose> que resuelve una persona: horas o días.
+  Quita el aviso de «no verificado». Con ella concedida, registrar `release.yml` en *Trusted Publishers*,
+  y borrar el token.
+- [ ] **Cuando la extensión se vea en Open VSX,** enlazarla en los dos README, el del repo y el de la
+  extensión.
 
 **No renombrar `release.yml`:** npm y el Marketplace se fían de ese nombre exacto.
 
@@ -101,6 +119,7 @@ Identificador: `fudic.fudic-vscode`.
 | El botón falla en `publish-npm` por permisos | La confianza no está activada o caducó: repetir `trust-npm.mjs` |
 | El botón falla en `publish-extension` por permisos | Revisar *Trusted Publishing* en el publisher |
 | El botón falla en «Every platform is in the public listing» | El Marketplace aceptó un `.vsix` y no lo ha validado. Mirar su estado en el publisher, pestaña *Manage*: si sigue en *Verifying*, esperar; si no aparece, relanzar solo `publish-extension`: vuelve a subir los que falten. Pasó con cinco de los seis de la 0.1.0 |
+| El botón falla en `publish-open-vsx` | npm y el Marketplace ya están. Mirar <https://open-vsx.org/user-settings/extensions>: si dice *Under review*, está enviada y hay que esperar, no volver a publicar. Si pasan días, pedir la revisión con una issue |
 | La versión publicada tiene un fallo | No se puede reemplazar. Arreglarlo y sacar la siguiente |
 | Es grave y nadie debe instalarla | `npm deprecate "@fudic/cli@0.1.1" "Use 0.1.2"`, y sacar la siguiente |
 
