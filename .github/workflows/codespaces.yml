@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          # It finds pnpm in package.json and would look for it: nothing is installed here.
+          package-manager-cache: false
       # The folder is called as the repo: the containers name `/workspaces/fudic`.
       - run: |
           mkdir -p ../tree/fudic
