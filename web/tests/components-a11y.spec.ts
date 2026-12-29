@@ -177,7 +177,7 @@ test.describe('fud-submit and fud-reset', () => {
 test.describe('fud-link-button', () => {
   test('it is a link, in the language of the page, and Enter follows it', async ({ page }) => {
     await page.goto('/components/es/link-button');
-    const link = page.locator('fud-link-button-example').getByRole('link', { name: 'The icon' });
+    const link = page.locator('fud-link-button-example').getByRole('link', { name: 'El icono' });
     await expect(link).toHaveAttribute('href', '/components/es/icon');
     await tabTo(page, link);
     expect(await outlined(link)).toBe(true);
@@ -447,18 +447,20 @@ test.describe('fud-text-field, with what the server says', () => {
 });
 
 test('no field is up until somebody touches it, and each one is told whole before that', async ({ page }) => {
-  for (const [path, tag, role, name] of [
-    ['textarea', 'fud-textarea', 'textbox', 'Message'],
-    ['switch', 'fud-switch', 'switch', 'Weekly summary'],
+  // Pages where no field has its label outside: one of those is up from the start, and its class with it.
+  for (const [path, tag, name] of [
+    ['radio', 'fud-radio', 'Shipping'],
+    ['cards', 'fud-cards', 'Plan'],
+    ['rating', 'fud-rating', 'The service'],
   ] as const) {
     await page.goto(`/components/${path}`);
     await page.waitForLoadState('networkidle');
     const cold = () => page.evaluate((it) => customElements.get(it) === undefined, tag);
     expect(await cold()).toBe(true);
     // Its name and its help are in the HTML: a screen reader needs none of its code.
-    const field = page.getByRole(role, { name, exact: true });
-    await expect(field).toHaveAccessibleDescription(/\S/u);
-    await field.focus();
+    const group = page.getByRole('radiogroup', { name });
+    await expect(group).toHaveAccessibleDescription(/\S/u);
+    await group.getByRole('radio').first().focus();
     await expect.poll(cold).toBe(false);
   }
 });
@@ -482,7 +484,7 @@ for (const [lang, path, label, keep, empty, short] of [
     test('are in the language of the page', async ({ page }) => {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
-      const field = page.getByRole('textbox', { name: label });
+      const field = page.getByRole('textbox', { name: label, exact: true });
       const host = page.locator('fud-textarea[name="notes"]');
       await page.getByRole('button', { name: keep }).click();
       await expect(host).toContainText(empty);
@@ -549,7 +551,7 @@ test.describe('fud-textarea', () => {
     await expect(message).toBeFocused();
     await expect(message).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('demo-textarea fud-textarea').first()).toContainText('Write your message.');
-    const notes = page.getByRole('textbox', { name: 'Notes' });
+    const notes = page.getByRole('textbox', { name: 'Notes', exact: true });
     await page.getByRole('button', { name: 'Keep' }).click();
     await expect(notes).toBeFocused();
     await expect(page.locator('fud-textarea[name="notes"]')).toContainText('Fill in this field.');

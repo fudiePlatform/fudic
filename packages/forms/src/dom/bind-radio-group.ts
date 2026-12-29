@@ -9,9 +9,11 @@
 import { effect } from '@fudic/core';
 import type { Control } from '../types.js';
 import { ValidateOn } from '../validate-on.js';
-import { radiosIn } from '../field.js';
 import type { Cleanup, ErrorSlot } from './types.js';
 import { bindErrors, follow, on, undo, valueToPaint } from './wiring.js';
+
+/** Its radios now. Asked here, and not to the base of a component: a page may have none. */
+const radiosIn = (group: HTMLElement): HTMLInputElement[] => [...group.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
 
 export function bindRadioGroup(group: HTMLElement, control: Control<string>, slot: ErrorSlot): Cleanup {
   const paint = (): void => {

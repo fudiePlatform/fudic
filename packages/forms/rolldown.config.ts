@@ -77,7 +77,7 @@ const PIECES: Readonly<Record<string, string>> = {
   validators: 'bundle/validators.ts',
   typed: 'bundle/typed.ts',
   messages: 'src/messages.ts',
-  element: 'src/element.ts',
+  element: 'bundle/element.ts',
   // A control-component whose control is optional: the native half, for who needs it.
   'field-element': 'src/field-element.ts',
   // One that sends its form (`formassociated="submit"`).
@@ -89,6 +89,7 @@ const PIECES: Readonly<Record<string, string>> = {
   'bind-number': 'src/dom/bind-number.ts',
   'bind-checkbox': 'src/dom/bind-checkbox.ts',
   'bind-radio': 'src/dom/bind-radio.ts',
+  'bind-radio-group': 'src/dom/bind-radio-group.ts',
   'bind-select': 'src/dom/bind-select.ts',
   'bind-select-multiple': 'src/dom/bind-select-multiple.ts',
   'bind-group': 'src/dom/bind-group.ts',
@@ -144,6 +145,7 @@ const FRONTIERS: Readonly<Record<string, string>> = {
   'src/async-flag.ts': 'flags',
   'src/messages.ts': 'messages',
   'src/element.ts': 'element',
+  'src/field.ts': 'element',
   'src/field-element.ts': 'field-element',
   'src/submit-element.ts': 'submit-element',
   'src/native-field.ts': 'field-element',
@@ -184,6 +186,7 @@ const FRONTIERS: Readonly<Record<string, string>> = {
   'src/dom/bind-number.ts': 'bind-number',
   'src/dom/bind-checkbox.ts': 'bind-checkbox',
   'src/dom/bind-radio.ts': 'bind-radio',
+  'src/dom/bind-radio-group.ts': 'bind-radio-group',
   'src/dom/bind-select.ts': 'bind-select',
   'src/dom/bind-select-multiple.ts': 'bind-select-multiple',
   'src/dom/bind-group.ts': 'bind-group',
