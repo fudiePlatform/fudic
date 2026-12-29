@@ -223,6 +223,8 @@ test.describe('fud-text-field', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/components/text-field');
     const field = page.getByRole('textbox', { name: 'Email' });
+    // Its error is told on leaving it, which only a field that is already up hears.
+    await page.waitForLoadState('networkidle');
     await field.fill('not an email');
     await field.blur();
     await expect(field).toHaveAttribute('aria-invalid', 'true');
@@ -259,6 +261,33 @@ test.describe('fud-text-field, in a form without fudic', () => {
     await name.press('Enter');
     await expect(page.locator('fud-text-field-example p[role="status"]')).toHaveText('Booked by Eva, for 20 €');
     await expect(name).not.toHaveAttribute('aria-invalid');
+  });
+});
+
+test('what is written in fud-text-field before its code comes stays, and so it does when it is painted again', async ({ page }) => {
+  await page.route(/\/ui\/h\//u, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    await route.continue();
+  });
+  await page.goto('/components/text-field');
+  const name = page.getByRole('textbox', { name: 'Name' });
+  await name.fill('Ana');
+  await page.waitForLoadState('networkidle');
+  await expect(name).toHaveValue('Ana');
+  await page.getByRole('button', { name: 'Book' }).click();
+  await expect(page.locator('fud-text-field[name="name"]')).toContainText('Ana has already booked.');
+  await expect(name).toHaveValue('Ana');
+});
+
+test.describe('fud-text-field, with its label outside', () => {
+  test('the label names it and takes the focus into it', async ({ page }) => {
+    await page.goto('/components/text-field');
+    const phone = page.locator('#phone input');
+    await expect
+      .poll(() => phone.evaluate((el) => ((el as unknown as { ariaLabelledByElements: readonly Element[] | null }).ariaLabelledByElements ?? []).map((by) => by.textContent)))
+      .toEqual(['Phone (optional)']);
+    await page.locator('label[for="phone"]').click();
+    await expect(phone).toBeFocused();
   });
 });
 

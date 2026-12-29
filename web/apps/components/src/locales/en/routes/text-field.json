@@ -126,9 +126,9 @@
       "where": "src/routes/text-field.fud",
       "at": 20
     },
-    "b3e5430f": {
-      "source": "Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <0><label for=\"email\"></0>, y ese <1>id</1> en <2><fud-text-field></2>.",
-      "translation": "If you need it somewhere else, or with more than text, write it yourself: <0><label for=\"email\"></0>, and that <1>id</1> on <2><fud-text-field></2>.",
+    "dd866107": {
+      "source": "Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <0><label for=\"phone\"></0>, y ese <1>id</1> en <2><fud-text-field></2>.",
+      "translation": "If you need it somewhere else, or with more than text, write it yourself: <0><label for=\"phone\"></0>, and that <1>id</1> on <2><fud-text-field></2>.",
       "where": "src/routes/text-field.fud",
       "at": 21
     },
