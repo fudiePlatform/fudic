@@ -17,14 +17,15 @@
     :host {
       display: block;
     }
-    fud-submit {
+    .send {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
       margin-block-start: var(--guide-space-3);
     }
     .said {
       margin: 0;
-    }
-    .said:not(:empty) {
-      margin-block-start: var(--guide-space-3);
     }
     .summary:has(li) {
       margin-block-end: var(--guide-space-3);
@@ -46,14 +47,16 @@
 
 <demo-switch>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <form control=@settingsForm form:=@saveSettings @fudic:result=@saved>
+    <form control=@settingsForm form:=@saveSettings @fudic:result=@saved @change=@(() => said.set(""))>
       <div class="summary" summary=@settingsForm fields></div>
       <fud-switch .label="Weekly summary" .help="Every Monday, by email." control=@settingsForm.weekly></fud-switch>
       <fud-switch .label="Security alerts" control=@settingsForm.alerts></fud-switch>
       <fud-switch .label="Offers from our partners" control=@settingsForm.offers></fud-switch>
       <fud-switch .label="Beta features" .help="Not in your plan." .disabled=@(true)></fud-switch>
-      <fud-submit>Save</fud-submit>
-      <p class="said" role="status">@(settingsForm.$errors() === null ? said() : "")</p>
+      <div class="send">
+        <fud-submit>Save</fud-submit>
+        <p class="said" role="status">@(settingsForm.$errors() === null ? said() : "")</p>
+      </div>
     </form>
   </template>
 </demo-switch>

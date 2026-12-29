@@ -27,6 +27,7 @@
         <li><a href="#example">Ejemplo</a></li>
         <li><a href="#use">Cómo se usa</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#slots">Slots</a></li>
         <li><a href="#tokens">Tokens</a></li>
         <li><a href="#docs">En la documentación</a></li>
       </ul>

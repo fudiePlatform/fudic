@@ -25,11 +25,11 @@ test.each(COMPONENTS)('/%s shows the component alive, its code and its contract'
   expect(page.getByRole('link', { current: 'page' })).toHaveAttribute('href', `/components/es/${path}`);
 });
 
-test.each(COMPONENTS)('/%s: every link of its table of contents has a heading', async (path) => {
+test.each(COMPONENTS)('/%s: its table of contents and its headings are the same', async (path) => {
   const page = await visit(`/es/${path}`);
   const ids = page.queryAll('ui-toc a').map((link) => link.getAttribute('href')!);
   expect(ids.length).toBeGreaterThan(0);
-  expect(ids.filter((id) => page.query(id) === null)).toEqual([]);
+  expect(ids).toEqual(page.queryAll('main h2[id]').map((heading) => `#${heading.id}`));
 });
 
 test('the home lists every component', async () => {
