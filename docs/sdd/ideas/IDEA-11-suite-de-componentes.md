@@ -25,8 +25,11 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-dialog` | aprobados (47) | aprobado | sí |
 | `fud-error` | aprobados (4) | aprobado | sí |
 | `fud-text-field` | aprobados (20) | aprobado | sí |
-| `fud-switch` | escritos (15), a falta de aprobar | a falta de aprobar | no |
-| `fud-summary` | propuesta aprobada; escritos (6) | a falta de aprobar | no |
+| `fud-switch` | aprobados (15) | aprobado | sí |
+| `fud-summary` | aprobados (6) | aprobado | sí |
+
+**Cerrado es cerrado** (Pedro, 2026-12-29): `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo
+compone o una hoja con la que se dibuja cambia sin que Pedro lo apruebe otra vez y su `.fudlog` lo diga (`fudic_record`).
 
 SDD-96 (los iconos de la guía) está en `Hecho`.
 
@@ -51,7 +54,7 @@ Ningún paquete baja de cobertura respecto a `main`.
      El asterisco lo explica el formulario, no el campo. Sin control, los mensajes son del componente (`wording`, con `t()`)
      y salen en el idioma de la página; el `.error` de la página se quita al editar, y nunca hay dos errores a la vez. La hoja común
      `field` (`src/styles/field.css`) es la de todos los campos.
-   - `fud-switch`: **rehecho el 2026-12-29, a falta de que Pedro apruebe criterios y aspecto**. Sin bus: se usa como una
+   - `fud-switch`: **rehecho y cerrado el 2026-12-29**. Sin bus: se usa como una
      casilla, con `change` y `$value`, que ahora traspasa el host de un componente de formulario. Para volver atrás si el servidor dice que no, una señal en `.checked`, como en
      `examples/basic`. Sin `required` ni `readonly`.
    - **La ayuda y el error comparten sitio** en todos los campos (`.room` de `field.css`), aprobado el 2026-12-29: cuando sale
@@ -172,7 +175,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Componente | Base | Estado o nota |
 |---|---|---|
 | `fud-text-field` | `<input>` | hecho |
-| `fud-switch` | `<input type="checkbox" role="switch">` | hecho, a falta de aprobar |
+| `fud-switch` | `<input type="checkbox" role="switch">` | cerrado |
 | Área de texto | `<textarea>` | crece con el texto; comparte etiqueta, ayuda y error con el campo |
 | Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso. En Angular se llamaba `stepper`; aquí «Pasos» es otra cosa |
 | Select | `<select>` | el nativo antes que uno propio |
@@ -195,7 +198,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Campo con añadidos | `<input>` con texto o botón a los lados | «€», «https://»: puede ser el campo de texto con slots |
 
 | `fud-error` | texto en la etiqueta y un `<slot>` | el mensaje de un campo, dentro del campo. Como `app-error` de `examples/basic` |
-| `fud-summary` | lista de enlaces | hecho, a falta de aprobar |
+| `fud-summary` | lista de enlaces | cerrado |
 
 Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
 

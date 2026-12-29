@@ -26,3 +26,5 @@ export { openTunnel, type Spawn, type Tunnel, type TunnelResult } from './tunnel
 export { startHttp, type HttpEntry, type HttpOptions } from './http.js';
 export { parseArgs, USAGE, DEFAULT_PORT, type Options, type Parsed } from './args.js';
 export { main, nodeDeps, type MainDeps } from './main.js';
+/** The hash of how a component looks, as its history signs it: for a test that keeps an approved one as it is. */
+export { lookHashOf } from './look-hash.js';

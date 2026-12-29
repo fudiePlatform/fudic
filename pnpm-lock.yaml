@@ -1253,12 +1253,18 @@ importers:
       '@fudic/forms':
         specifier: workspace:*
         version: link:../forms
+      '@fudic/history':
+        specifier: workspace:*
+        version: link:../history
       '@fudic/http':
         specifier: workspace:*
         version: link:../http
       '@fudic/i18n':
         specifier: workspace:*
         version: link:../i18n
+      '@fudic/mcp':
+        specifier: workspace:*
+        version: link:../mcp
       '@fudic/ssr':
         specifier: workspace:*
         version: link:../ssr

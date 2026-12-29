@@ -8,6 +8,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { parseCssRules, type CssRule } from '@fudic/compiler';
+import { nodeIo, unitState } from '@fudic/history';
+import { lookHashOf } from '@fudic/mcp';
 import { createProjectChecker, parseFud } from '@fudic/typecheck';
 import { contractOf, typedContract } from '@fudic/typecheck/contract';
 
@@ -84,6 +86,13 @@ describe.each(components)('$tag', ({ file }) => {
     expect(contract.doc).toBeTruthy();
     expect(contract.props.filter((prop) => prop.doc === undefined).map((prop) => prop.name)).toEqual([]);
     expect(contract.events.filter((event) => event.doc === undefined).map((event) => event.name)).toEqual([]);
+  });
+
+  // Closed is closed: a change in it, in what it is made of or in how it is drawn is red here until
+  // Pedro approves it again and its history says so (`fudic_record`).
+  test('is as it was approved', async () => {
+    const { approval, look, tests, spec, done } = await unitState(file, { ...nodeIo(ROOT), lookHash: async (path) => lookHashOf(path, ROOT, ROOT) });
+    expect({ approval, look, tests: tests.state, spec: spec.state, done }).toEqual({ approval: 'valid', look: 'valid', tests: 'pass', spec: 'pass', done: true });
   });
 
   test('has its tests and its example beside it', () => {
