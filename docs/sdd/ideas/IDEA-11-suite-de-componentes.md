@@ -22,7 +22,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-submit` | aprobados (10) | aprobado, con la prop `form` | sí |
 | `fud-reset` | aprobados (6) | aprobado | sí |
 | `fud-link-button` | aprobados (8) | aprobado | sí |
-| `fud-dialog` | aprobados (43) | aprobado | sí |
+| `fud-dialog` | aprobados (47) | aprobado | sí |
 | `fud-switch`, `fud-text-field` | borradores sin criterios: **se rehacen** | — | no |
 
 SDD-96 (los iconos de la guía) está en `Hecho`.
@@ -41,7 +41,8 @@ Ningún paquete baja de cobertura respecto a `main`.
    - `fud-dialog`: **hecho y cerrado el 2026-12-29**. Es también el panel lateral y el inferior:
      `placement` con nueve posiciones y `edge` para pegarlo a su lado. Avisa con `close` en su etiqueta,
      con la respuesta (`data-value`) en `event.detail`; admite un formulario, y `open` es una señal para
-     abrirlo y cerrarlo desde la página.
+     abrirlo y cerrarlo desde la página. Al cerrarse limpia su formulario, y con `alert` es un `alertdialog`
+     que lee también su texto.
    - `fud-text-field`: no admite icono ni botón dentro.
    - `fud-switch`: pasa los tests, pero no tiene criterios ni se han hablado sus props.
 4. Seguir por el mapa de la parte 2.
