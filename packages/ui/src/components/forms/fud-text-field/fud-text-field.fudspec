@@ -93,6 +93,23 @@ criterion what-the-page-says-is-read-after-the-help
     attribute role:textbox/"Email" aria-invalid "true"
     described role:textbox/"Email" "We never share it. Ana is already in."
 
+criterion what-the-page-says-goes-away-when-the-field-is-edited
+  given
+    props error
+  when
+    type role:textbox/"Email" "eva"
+  then
+    described role:textbox/"Email" "We never share it."
+
+criterion the-field-says-it-in-the-words-of-the-page-and-not-of-the-browser
+  given
+    props required
+  when
+    in-a-plain-form fud-text-field
+    click role:button/"Send"
+  then
+    described role:textbox/"Email" "Fill in this field."
+
 criterion when-the-error-comes-nothing-moves
   given
     props required

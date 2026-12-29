@@ -1,5 +1,6 @@
 ---
 "@fudic/forms": patch
+"@fudic/dom": patch
 "@fudic/compiler": patch
 ---
 

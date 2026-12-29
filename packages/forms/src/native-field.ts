@@ -28,12 +28,20 @@ function sentBy(field: NativeField, name: string | null): File | string | FormDa
   return entries;
 }
 
+/** Says what is wrong with a field, from its `validity`. With `''`, the browser says it. */
+export type Wording = (field: NativeField) => string;
+
+/** What is wrong with the field, or `''`. A disabled one is not validated, whatever its `validity` says. */
+function wrongWith(field: NativeField, wording: Wording | null): string {
+  if (field.disabled || field.validity.valid) return '';
+  return wording?.(field) || field.validationMessage;
+}
+
 /** Tells the form what the field holds now, and whether it is valid. */
-export function report(host: HTMLElement, internals: ElementInternals, field: NativeField): void {
+export function report(host: HTMLElement, internals: ElementInternals, field: NativeField, wording: Wording | null): void {
   internals.setFormValue(sentBy(field, host.getAttribute('name')));
-  // A disabled field is not validated, and its `validity` still says what it would be.
   if (field.disabled || field.validity.valid) internals.setValidity({});
-  else internals.setValidity(field.validity, field.validationMessage, field);
+  else internals.setValidity(field.validity, wrongWith(field, wording), field);
 }
 
 /** The form whose button is being pressed: what the browser checks now, it checks to send it. */
@@ -66,11 +74,54 @@ const firstWrong = (form: HTMLFormElement): Element | undefined =>
     return willValidate && validity?.valid === false;
   });
 
+/** The field of each host that is followed. */
+const fields = new WeakMap<Element, NativeField>();
+
+/** The element with the focus, inside whatever component it is. */
+function focused(): Element | null {
+  let at = document.activeElement;
+  while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement;
+  return at;
+}
+
+/** The form sent last, and where the focus was: what the server says of it is still to come. */
+let sent: { readonly form: HTMLFormElement; readonly from: Element | null } | null = null;
+let looking = false;
+
+/** Notes that the form was sent. Every field of it hears it, and once is enough. */
+export function noteSent(form: HTMLFormElement): void {
+  sent = { form, from: focused() };
+  lookForWrong();
+}
+
+/**
+ * Takes the focus to the first field that is marked as wrong, once the form is sent: the page has
+ * said what the server answered. If the user has gone somewhere else meanwhile, they stay there.
+ *
+ * In a task of its own, when every field has been told: the first one told may not be the first.
+ */
+export function lookForWrong(): void {
+  if (sent === null || looking) return;
+  looking = true;
+  setTimeout(() => {
+    looking = false;
+    const { form, from } = sent!;
+    if (focused() !== from) {
+      sent = null;
+      return;
+    }
+    const wrong = [...form.elements].find((el) => (fields.get(el) ?? el).getAttribute('aria-invalid') === 'true');
+    if (wrong === undefined) return;
+    sent = null;
+    (wrong as HTMLElement).focus();
+  });
+}
+
 /**
  * Keeps telling it, as the user edits the field, and says in `message` what the browser says of it.
  *
  * Late to accuse and quick to forgive, as a field of `@fudic/forms`: nothing while it is written for
- * the first time, the words of the browser on leaving it wrong or on sending the form, and then every
+ * the first time, what is wrong on leaving it wrong or on sending the form, and then every
  * key counts.
  *
  * When the user sends the form, the bubble of the browser would say the same on top of the message, so
@@ -82,16 +133,17 @@ export function followField(
   internals: ElementInternals,
   field: NativeField,
   message: HTMLElement | null,
+  wording: () => Wording | null,
 ): Cleanup {
   const say = (): void => {
-    tell(field, message, field.disabled ? '' : field.validationMessage);
+    tell(field, message, wrongWith(field, wording()));
   };
   const input = (): void => {
-    report(host, internals, field);
+    report(host, internals, field, wording());
     if (message !== null && message.textContent !== '') say();
   };
   const change = (): void => {
-    report(host, internals, field);
+    report(host, internals, field, wording());
     say();
   };
   const invalid = (event: Event): void => {
@@ -103,10 +155,11 @@ export function followField(
     if (firstWrong(form) === host) setTimeout(() => host.focus());
   };
   listenToSends();
+  fields.set(host, field);
   field.addEventListener('input', input);
   field.addEventListener('change', change);
   host.addEventListener('invalid', invalid);
-  report(host, internals, field);
+  report(host, internals, field, wording());
   return () => {
     field.removeEventListener('input', input);
     field.removeEventListener('change', change);
@@ -123,50 +176,6 @@ export function tell(field: NativeField, message: HTMLElement | null, text: stri
   message.textContent = text;
   if (text === '') field.removeAttribute('aria-invalid');
   else field.setAttribute('aria-invalid', 'true');
-}
-
-/** What the view writes in a field: its text, or whether it is ticked. */
-type Written = string | boolean;
-
-const nameOf = (field: NativeField): 'value' | 'checked' => (isTicked(field) ? 'checked' : 'value');
-
-/** What the server painted in the field, whatever the user has done to it since. */
-export function paintedIn(field: NativeField): Written {
-  if (field.localName === 'select') {
-    const options = [...(field as HTMLSelectElement).options];
-    return (options.findLast((option) => option.hasAttribute('selected')) ?? options[0])?.value ?? '';
-  }
-  return isTicked(field) ? (field as HTMLInputElement).defaultChecked : (field as HTMLInputElement).defaultValue;
-}
-
-/**
- * Runs an update of the component without letting it take away what the user has written. The view
- * writes the value of a field on every pass, and the one of this component is what the field STARTS
- * with: said again, it is no news. A different one is, and it is also what a reset goes back to.
- *
- * Returns what the view has written last, for the next time. The field itself is not touched unless
- * there is something new, so the caret stays where it is.
- */
-export function keepingEdits(field: NativeField, painted: Written, update: () => void): Written {
-  const name = nameOf(field);
-  const own = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), name)!;
-  let last = painted;
-  Object.defineProperty(field, name, {
-    configurable: true,
-    // The view compares before it writes: with what it said last, not with what the user has written.
-    get: () => last,
-    set: (next: Written) => {
-      last = next;
-      if (field.localName !== 'select') Object.assign(field, name === 'checked' ? { defaultChecked: next } : { defaultValue: next });
-      own.set!.call(field, next);
-    },
-  });
-  try {
-    update();
-  } finally {
-    delete (field as Partial<Record<typeof name, unknown>>)[name];
-  }
-  return last;
 }
 
 /** Back to what the field was written with, as the browser resets one of its own. */

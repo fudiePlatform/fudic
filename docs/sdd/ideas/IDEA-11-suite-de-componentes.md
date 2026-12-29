@@ -45,7 +45,8 @@ Ningún paquete baja de cobertura respecto a `main`.
      que lee también su texto.
    - `fud-text-field` y `fud-error`: **hechos, a falta de que Pedro apruebe criterios y aspecto**. Con `inputmode`
      para el teclado del móvil. El botón de mostrar la contraseña no va dentro: es un ejemplo en la página, con `slot="end"`.
-     El asterisco lo explica el formulario, no el campo. La hoja común
+     El asterisco lo explica el formulario, no el campo. Sin control, los mensajes son del componente (`wording`, con `t()`)
+     y salen en el idioma de la página; el `.error` de la página se quita al editar, y nunca hay dos errores a la vez. La hoja común
      `field` (`src/styles/field.css`) es la de todos los campos.
    - `fud-switch`: pasa los tests, pero no tiene criterios ni se han hablado sus props.
 4. Seguir por el mapa de la parte 2.

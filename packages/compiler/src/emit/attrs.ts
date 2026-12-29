@@ -492,9 +492,16 @@ export interface ValueSink {
    * control (SDD-74 §4.4), which compares with the DOM instead. Only a sink that repeats has one.
    * `initial` is what a control the browser creates gets once, before: its default, as the server
    * paints it (SDD-85 §4.2). `select` says `initial` calls `$selectDefault`, which the module then
-   * has to import (decision 42).
+   * has to import (decision 42). `start` is the write of a field that may have a control: the value
+   * it starts with, which leaves alone what the user has written.
    */
-  live?(expr: string, write: (value: string) => string, initial: (value: string) => string, select: boolean): void;
+  live?(
+    expr: string,
+    write: (value: string) => string,
+    initial: (value: string) => string,
+    select: boolean,
+    start: (value: string) => string,
+  ): void;
 }
 
 /** The writes an element's attributes are made of. */
@@ -668,7 +675,8 @@ export function writeElementAttrs(
         const initial = select
           ? ($v: string): string => `$selectDefault(${v}, ${$v});`
           : ($v: string): string => `$dom.setDefault(${v}, ${name}, ${$v});`;
-        if (values.live !== undefined) values.live(expr, write, initial, select);
+        const start = ($v: string): string => `$fieldStart(${v}, ${name}, ${$v});`;
+        if (values.live !== undefined) values.live(expr, write, initial, select, start);
         else values.bound(expr, write);
         continue;
       }

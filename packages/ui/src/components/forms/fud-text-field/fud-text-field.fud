@@ -6,11 +6,14 @@
    *
    * With the forms of fudic, give it its field: `control=@signup.email`. Without them it is an
    * `<input>` like any other: write its `name` on the tag, and the rules of the browser —`required`,
-   * `minlength`, `pattern`— stop the form and say what is wrong in the same place.
+   * `minlength`, `pattern`— stop the form and say what is wrong in the same place, in the language of
+   * the page.
    *
    * An icon, a unit or a button goes in `slot="start"` or `slot="end"`.
    */
+  import { signal } from "@fudic/core";
   import type { Control } from "@fudic/forms";
+  import type { FudicFieldElement as Field } from "@fudic/forms/field-element";
 
   const {
     ctrl,
@@ -40,7 +43,11 @@
     value?: string;
     /** A hint under the field, read after its name. */
     help?: string;
-    /** What your page has found wrong with it, when there is no control: what the server answered, for example. */
+    /**
+     * What your page has found wrong with it, when there is no control: what the server answered, for
+     * example. It goes away as soon as the user edits the field. When the form is sent, the field says
+     * what is here: empty it once the server has said yes.
+     */
     error?: string;
     /** It has to be filled in. The label gets a `*`: say what it means once, at the top of the form. */
     required?: boolean;
@@ -57,6 +64,42 @@
     /** The regular expression it has to match, for the rules of the browser. Say it in `help` too. */
     pattern?: string;
   }>();
+
+  /** The error of the page that the user has answered by editing the field: it is not said again. */
+  const answered = signal<string | undefined>(undefined);
+
+  function answer() {
+    answered.set(error);
+  }
+
+  const wording = (field: { type: string; validity: ValidityState }) => {
+    const { valueMissing, typeMismatch, patternMismatch, tooShort } = field.validity;
+    if (valueMissing) return t("Fill in this field.");
+    if (typeMismatch && type === "email") return t("That does not look like an email.");
+    if (typeMismatch) return t("That does not look like a web address.");
+    if (tooShort) return t("It is too short. The minimum is {n}.", { n: minlength ?? 0 });
+    if (patternMismatch) return t("It does not have the right format.");
+    return "";
+  };
+
+  onConnect((host) => {
+    const field = host as Field;
+    field.wording = wording;
+    const { form } = field;
+    const sent = () => answered.set(undefined);
+    // The field has just said what is wrong with it: two errors at once would be one too many.
+    const stopped = (event: Event) => {
+      if (event.defaultPrevented) answer();
+    };
+    form?.addEventListener("submit", sent);
+    form?.addEventListener("reset", answer);
+    host.addEventListener("invalid", stopped);
+    return () => {
+      form?.removeEventListener("submit", sent);
+      form?.removeEventListener("reset", answer);
+      host.removeEventListener("invalid", stopped);
+    };
+  });
 }
 
 <fud-text-field>
@@ -89,14 +132,15 @@
         minlength=@minlength
         maxlength=@maxlength
         pattern=@pattern
-        aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+        aria-invalid=@(error !== undefined && error !== "" && error !== answered() ? "true" : undefined)
         aria-describedby="help said"
-        control=@ctrl>
+        control=@ctrl
+        @input=@answer>
       <slot name="end"></slot>
     </div>
     <span id="help" class="help" part="help">@help</span>
     <div class="room">
-      <fud-error id="said" part="error">@error</fud-error>
+      <fud-error id="said" part="error">@(error === answered() ? "" : error)</fud-error>
       <fud-error id="wrong" part="error" error=@ctrl></fud-error>
     </div>
   </template>

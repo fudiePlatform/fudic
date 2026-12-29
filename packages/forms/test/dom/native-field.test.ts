@@ -403,63 +403,100 @@ describe('an Enter', () => {
   });
 });
 
-describe('an update of its component', () => {
-  /** What the view does with the value of the field on every pass: the property, if it is not that. */
-  const live = (name: 'value' | 'checked', next: unknown) => (field: HTMLInputElement) => {
-    if (field[name] !== next) Object.assign(field, { [name]: next });
+describe('what the page says once the form is sent', () => {
+  const later = () => new Promise((resolve) => setTimeout(resolve, 5));
+  /** Two fields in a form, the first one told second, and a button with the focus. */
+  const page = () => {
+    form = document.createElement('form');
+    const button = document.createElement('button');
+    document.body.append(form, button);
+    const first = host('<input id="f">');
+    const second = host('<input id="f">');
+    form.append(first.el, second.el);
+    Object.defineProperty(form, 'elements', { value: [first.el, second.el], configurable: true });
+    const went: string[] = [];
+    first.el.focus = () => void went.push('first');
+    second.el.focus = () => void went.push('second');
+    for (const { el } of [second, first]) el.formAssociatedCallback(form);
+    button.focus();
+    return { first, second, went, button, send: () => form!.dispatchEvent(new Event('submit')) };
   };
+  const mark = (field: HTMLInputElement) => field.setAttribute('aria-invalid', 'true');
 
-  it('does not take away what the user has written, before the first one or after', () => {
-    const { el, field, said, update } = host('<input id="f" value="Ana">');
-    field.value = 'Eva';
-    update(live('value', 'Ana'));
-    expect(field.value).toBe('Eva');
-    expect(said().value).toBe('Eva');
-    field.value = 'Eva M';
-    update(live('value', 'Ana'));
-    expect(field.value).toBe('Eva M');
-    el.formResetCallback();
-    expect(field.value).toBe('Ana');
+  it('takes the focus to the first field that is wrong, when it comes, and once', async () => {
+    const { first, second, went, send } = page();
+    send();
+    await later();
+    expect(went).toEqual([]);
+    second.update(mark);
+    first.update(mark);
+    await later();
+    expect(went).toEqual(['first']);
+    first.update(mark);
+    await later();
+    expect(went).toEqual(['first']);
   });
 
-  it('writes a value that is new, and a reset goes back to it', () => {
-    const { el, field, said, update } = host('<input id="f" value="Ana">');
-    field.value = 'Eva';
-    update(live('value', 'Bob'));
-    expect(field.value).toBe('Bob');
-    expect(said().value).toBe('Bob');
-    field.value = 'x';
-    el.formResetCallback();
-    expect(field.value).toBe('Bob');
-    // And it is an ordinary field again.
-    field.value = 'free';
-    expect(field.value).toBe('free');
+  it('goes to a field of the page too, when the page marks it', async () => {
+    const { first, second, send } = page();
+    const own = document.createElement('input');
+    form!.append(own);
+    mark(own);
+    Object.defineProperty(form, 'elements', { value: [first.el, own, second.el] });
+    send();
+    await later();
+    expect(document.activeElement).toBe(own);
   });
 
-  it('does the same with a box', () => {
-    const { field, update } = host('<input id="f" type="checkbox">');
-    field.checked = true;
-    update(live('checked', false));
-    expect(field.checked).toBe(true);
-    update(live('checked', true));
-    update(live('checked', false));
-    expect(field.checked).toBe(false);
-    expect(field.defaultChecked).toBe(false);
+  it('leaves the user where they are, if they have gone somewhere else', async () => {
+    const { first, second, went, send } = page();
+    send();
+    await later();
+    second.field.focus();
+    first.update(mark);
+    await later();
+    first.update(mark);
+    await later();
+    expect(went).toEqual([]);
   });
 
-  it('and with a list, marked or not', () => {
-    const marked = host('<select id="f"><option>A</option><option selected>B</option><option>C</option></select>');
-    marked.field.value = 'C';
-    marked.update(live('value', 'B'));
-    expect(marked.field.value).toBe('C');
-    marked.update(live('value', 'A'));
-    expect(marked.field.value).toBe('A');
-    const plain = host('<select id="f"><option>A</option><option>B</option></select>');
-    plain.field.value = 'B';
-    plain.update(live('value', 'A'));
-    expect(plain.field.value).toBe('B');
-    const none = host('<select id="f"></select>');
-    none.update(live('value', ''));
-    expect(none.said().value).toBe('');
+  it('says nothing of a form it has left, nor of one of @fudic/forms, which does it itself', async () => {
+    const { first, second, went, send } = page();
+    first.el.formAssociatedCallback(null);
+    second.el.formAssociatedCallback(null);
+    expect(first.el.form).toBe(form);
+    send();
+    first.update(mark);
+    const owned = host('<input id="f">', [formOf({ email: control('') }).email]);
+    owned.el.formAssociatedCallback(form);
+    send();
+    first.update(mark);
+    await later();
+    expect(went).toEqual([]);
+  });
+});
+
+describe('its own words', () => {
+  it('replace the ones of the browser, and an empty one leaves them', () => {
+    const { el, field, said } = host('<input id="f">');
+    el.wording = (own) => (own.validity.valueMissing ? 'Fill it in.' : '');
+    expect(said().valid).toBe(true);
+    const wrong = (flags: Partial<ValidityState>) => {
+      Object.defineProperty(field, 'validity', { value: { valid: false, ...flags }, configurable: true });
+      Object.defineProperty(field, 'validationMessage', { value: 'The browser.', configurable: true });
+      field.dispatchEvent(new Event('input'));
+      return said().message;
+    };
+    expect(wrong({ valueMissing: true })).toBe('Fill it in.');
+    expect(wrong({ badInput: true })).toBe('The browser.');
+  });
+
+  it('wait for a field that is not there yet, and are not for one with a control', () => {
+    const early = document.createElement(host('<input id="f">').el.localName) as Host;
+    early.wording = () => 'x';
+    expect(told.get(early)!.message).toBeUndefined();
+    const owned = host('<input id="f">', [formOf({ email: control('') }).email]);
+    owned.el.wording = () => 'x';
+    expect(owned.said().valid).toBe(true);
   });
 });

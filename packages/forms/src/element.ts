@@ -136,8 +136,7 @@ export abstract class FudicControlElement extends FudicElement {
    */
   override u(props: readonly unknown[]): void {
     const crossed = props.some(isControl);
-    if (this.control === null && !crossed) this.repaint(() => super.u(props));
-    else super.u(props);
+    super.u(props);
     if (crossed) this.#wire(props);
     else this.moved();
   }
@@ -165,11 +164,6 @@ export abstract class FudicControlElement extends FudicElement {
   /** Follows its field, when nobody has crossed a control. Here nobody does: a control is required. */
   protected followField(_field: NativeField): Cleanup | null {
     return null;
-  }
-
-  /** An update of the view with no control, which only `FudicFieldElement` has something to say of. */
-  protected repaint(update: () => void): void {
-    update();
   }
 
   /** Something other than the user has moved the field, and there is no control. */

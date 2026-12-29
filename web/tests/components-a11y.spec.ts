@@ -272,8 +272,69 @@ test.describe('fud-text-field, in a form without fudic', () => {
     await expect(name).toHaveAttribute('aria-invalid', 'true');
     await name.fill('Eva');
     await name.press('Enter');
-    await expect(page.locator('fud-text-field-example p[role="status"]')).toHaveText('Booked by Eva, for 20 €');
+    await expect(page.locator('fud-text-field-example form').nth(1).locator('p[role="status"]')).toHaveText('Booked by Eva, for 20 €');
     await expect(name).not.toHaveAttribute('aria-invalid');
+  });
+});
+
+test.describe('fud-text-field, with what the server says', () => {
+  // The browser speaks Spanish and the page English: every message is of the page.
+  test.use({ locale: 'es-ES' });
+
+  test('one error at a time, in the language of the page, with the focus on it, and gone when it is edited', async ({ page }) => {
+    await page.goto('/components/text-field');
+    await page.waitForLoadState('networkidle');
+    const host = page.locator('fud-text-field[name="name"]');
+    const name = page.getByRole('textbox', { name: 'Name' });
+    const book = page.getByRole('button', { name: 'Book' });
+    const tall = await host.evaluate((el) => el.offsetHeight);
+    const says = async (text: string) => {
+      await expect.poll(() => host.evaluate((el) => [...el.shadowRoot!.querySelectorAll('fud-error')].map((e) => e.textContent).join(''))).toBe(text);
+      expect(await host.evaluate((el) => el.offsetHeight)).toBe(tall);
+    };
+
+    await name.fill('Ana');
+    await book.click();
+    await says('Ana has already booked.');
+    await expect(name).toBeFocused();
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+
+    await name.fill('');
+    await says('');
+    await expect(name).not.toHaveAttribute('aria-invalid');
+    await book.click();
+    await says('Fill in this field.');
+    await expect(name).toBeFocused();
+
+    // The same answer to the same name is said again.
+    await name.fill('Ana');
+    await says('');
+    await book.click();
+    await says('Ana has already booked.');
+
+    await name.fill('Luis');
+    await book.click();
+    await says('');
+    await expect(page.getByText('Booked by Luis, for 20 €')).toBeVisible();
+  });
+
+  test('Enter in another field takes the focus to the one that is wrong', async ({ page }) => {
+    await page.goto('/components/text-field');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('textbox', { name: 'Name' }).fill('Ana');
+    await page.getByRole('textbox', { name: 'Price' }).press('Enter');
+    await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
+  });
+
+  test('what each form answers stays under it', async ({ page }) => {
+    await page.goto('/components/text-field');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('textbox', { name: 'Email' }).fill('ana@example.com');
+    await page.getByRole('button', { name: 'Sign up' }).click();
+    await page.getByRole('textbox', { name: 'Name' }).fill('Luis');
+    await page.getByRole('button', { name: 'Book' }).click();
+    await expect(page.locator('fud-text-field-example form').nth(0)).toContainText('Signed up: ana@example.com');
+    await expect(page.locator('fud-text-field-example form').nth(1)).toContainText('Booked by Luis, for 20 €');
   });
 });
 

@@ -58,6 +58,8 @@ const PIECES: Readonly<Record<string, string>> = {
   // The default of a `<select>` the browser creates (SDD-85 decision 42): only the chunk that
   // creates a `<select>` imports it, so a page with none does not carry it.
   select: 'src/select.ts',
+  // What a field with no control starts with: only a component that says it imports it.
+  'field-start': 'src/field-start.ts',
 };
 
 /**
@@ -85,6 +87,7 @@ const FRONTIERS: Readonly<Record<string, string>> = {
   'src/trusted.ts': 'trusted',
   'src/template.ts': 'template',
   'src/select.ts': 'select',
+  'src/field-start.ts': 'field-start',
 };
 
 /** Absolute path → the piece that owns it, resolved once so the hook below is a lookup. */

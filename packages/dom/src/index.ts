@@ -34,4 +34,5 @@ export {
   templateInOf,
 } from './template.js';
 export { selectDefault } from './select.js';
+export { fieldStart } from './field-start.js';
 export { POLICY_NAME, TRUSTED_TYPES_NEEDS, trustedHtmlOf, trustedScriptUrlOf } from './trusted.js';

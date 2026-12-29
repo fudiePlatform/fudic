@@ -60,8 +60,10 @@
 <h2 id="native">Sin él</h2>
 <ul>
   <li>Escribe su <code>name</code> en <code>&lt;fud-text-field&gt;</code>, como en un <code>&lt;input&gt;</code>: su valor viaja con el formulario, y <code>reset</code> lo devuelve al inicial.</li>
-  <li>Con <code>.required</code>, <code>.minlength</code> o <code>.pattern</code>, el navegador no deja enviarlo mal, y su mensaje sale en el mismo sitio.</li>
-  <li>Lo que diga tu servidor va en <code>.error</code>.</li>
+  <li>Con <code>.required</code>, <code>.minlength</code> o <code>.pattern</code>, el navegador no deja enviarlo mal, y el mensaje sale en el mismo sitio.</li>
+  <li>Ese mensaje lo escribe el campo en el idioma de la página, no en el del navegador. Está con los demás textos de tu app: <a href="/docs/i18n/catalogs">tradúcelo o cámbialo</a> ahí.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>. Se quita en cuanto se edita el campo, y nunca salen dos errores a la vez.</li>
+  <li>Al enviar, el campo dice lo que haya en <code>.error</code>: vacíalo cuando el servidor conteste que sí.</li>
   <li>Tu página oye su <code>change</code>, y lee lo escrito en <code>value</code>.</li>
 </ul>
 
@@ -125,7 +127,7 @@
 <ul>
   <li>Pulsar la etiqueta lleva al campo, esté dentro o fuera.</li>
   <li>El lector de pantalla lee la ayuda y, cuando lo hay, el error.</li>
-  <li>Al enviar un formulario con algo mal, el foco va al primer campo que lo está.</li>
+  <li>Al enviar un formulario con algo mal, el foco va al primer campo que lo está, lo diga el navegador o tu servidor. Si mientras tanto has ido a otro sitio, te quedas donde estás.</li>
   <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
   <li>Con <code>.autocomplete</code>, el navegador ofrece rellenarlo.</li>
   <li>En el móvil, <code>.type</code> elige el teclado. Cuando no basta, dilo con <code>.inputmode</code>: <code>numeric</code> para un número entero, <code>decimal</code> para un precio con céntimos. <code>.pattern</code> no lo cambia.</li>

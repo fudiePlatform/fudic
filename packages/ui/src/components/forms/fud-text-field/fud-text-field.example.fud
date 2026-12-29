@@ -5,14 +5,15 @@
 @code {
   import { signal } from "@fudic/core";
 
-  const said = signal("");
+  const signedUp = signal("");
+  const booked = signal("");
   const taken = signal("");
 
   // With the forms of fudic: its rules, its words and its value come from the form.
-  function signedUp(event: Event) {
+  function signUp(event: Event) {
     if (event.defaultPrevented) return;
     event.preventDefault();
-    said.set(`Signed up: ${signupExample.email()}`);
+    signedUp.set(`Signed up: ${signupExample.email()}`);
   }
 
   // Without them: a form like any other. What the server says goes in `.error`.
@@ -20,7 +21,7 @@
     event.preventDefault();
     const { name, price } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
     taken.set(name === "Ana" ? "Ana has already booked." : "");
-    said.set(name === "Ana" ? "" : `Booked by ${name}, for ${price} €`);
+    booked.set(name === "Ana" ? "" : `Booked by ${name}, for ${price} €`);
   }
 }
 
@@ -50,15 +51,12 @@
     .said {
       margin: 0;
     }
-    .said:not(:empty) {
-      margin-block-start: var(--guide-space-4);
-    }
   </style>
 </head>
 
 <fud-text-field-example>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <form control=@signupExample @submit=@signedUp>
+    <form control=@signupExample @submit=@signUp>
       <p class="legend">Fields with * are required.</p>
       <fud-text-field
         .label="Email"
@@ -68,6 +66,7 @@
         .required=@(true)
         control=@signupExample.email></fud-text-field>
       <fud-submit>Sign up</fud-submit>
+      <p class="said" role="status">@signedUp()</p>
     </form>
 
     <form @submit=@book>
@@ -75,7 +74,7 @@
       <fud-text-field name="name" .label="Name" .autocomplete="name" .error=@taken() .required=@(true)></fud-text-field>
       <fud-text-field name="price" .label="Price" .value="20" .inputmode="numeric" .pattern="[0-9]+" .help="A whole number."><span slot="end">€</span></fud-text-field>
       <fud-submit>Book</fud-submit>
+      <p class="said" role="status">@booked()</p>
     </form>
-    <p class="said" role="status">@said()</p>
   </template>
 </fud-text-field-example>

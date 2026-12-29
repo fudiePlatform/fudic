@@ -322,6 +322,7 @@ function buildRouteClientModule(
   for (const line of apiImports(graph)) w.line(line);
   if (refreshes) w.line(loadImport(graph)!);
   if (usage.selects) templates.createsSelect();
+  if (usage.starts) templates.startsField();
   writeTemplates(w, templates);
   w.line('');
   // A default export and NOT a custom element: a route is not defined, not instantiated and

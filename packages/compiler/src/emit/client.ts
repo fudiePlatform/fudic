@@ -478,6 +478,7 @@ function buildComponentClientModule(
   // `c` and its handlers reach them (SDD-60 §3.14).
   for (const line of apiImports(graph)) w.line(line);
   if (usage.selects) templates.createsSelect();
+  if (usage.starts) templates.startsField();
   writeTemplates(w, templates);
   w.line('');
   w.line(`customElements.define(${JSON.stringify(comp.tag)}, class extends ${base} {`);

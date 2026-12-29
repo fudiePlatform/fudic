@@ -456,11 +456,13 @@ export interface CoreUsage {
    * import.
    */
   selects: boolean;
+  /** Whether any walk gives a field with an optional control its first value, through `fieldStart`. */
+  starts: boolean;
 }
 
 /** A file starts owing `@fudic/core` nothing but `FudicElement`. */
 export function coreUsage(): CoreUsage {
-  return { subscribes: false, creates: false, guarded: false, selects: false };
+  return { subscribes: false, creates: false, guarded: false, selects: false, starts: false };
 }
 
 export interface MarkupOptions {
@@ -790,19 +792,20 @@ export class ClientMarkupEmitter {
    * closes the hole BUG-12 §3.3.c left open for the inside of a loop.
    */
   #sinkFor(el?: ElementNode): ValueSink {
-    // A field with a control has one owner of its value, and it is the control: what the view says is
-    // for when nobody gives it one.
+    // A field with a control has one owner of its value, and it is the control. With none it is the user:
+    // what the view says is only what the field starts with.
     const site = el === undefined ? undefined : this.#hookup.controls.sites.get(el);
-    const unowned = site === undefined ? '' : `if ((${site.node}) == null) `;
     return {
       repeats: true,
       once: (expr, write) => this.#applyValue([expr], write, false, false, true),
       bound: (expr, write) => this.#applyValue([expr], write, false, false, true),
       // A control `c` creates gets its default first, as the server paints it, and after its
       // children: the `<option>`s a `<select>` value picks may come from a block inside it.
-      live: (expr, write, initial, select) => {
+      live: (expr, write, initial, select, start) => {
         if (select) this.#usage.selects = true;
-        const slot = this.#applyValue([expr], ($v) => unowned + write($v), false, true);
+        if (site !== undefined) this.#usage.starts = true;
+        const said = site === undefined ? write : ($v: string): string => `if ((${site.node}) == null) ${start($v)}`;
+        const slot = this.#applyValue([expr], said, false, true);
         this.#defaults.push(initial(this.#inPlace ? `$x[${slot}]` : expr));
       },
       // A native spread, or `class=@expr`. `h` writes nothing — the server painted it — but it
