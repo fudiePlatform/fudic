@@ -50,6 +50,38 @@ describe('a field with an optional control', () => {
     expect(html(f.email)).toContain('aria-invalid="true"');
   });
 
+  it('answers to a form by itself only when nobody has to give it its control', () => {
+    const base = (type: string, html = '<input id="f" control=@ctrl>', bridge = ' shadowrootreferencetarget="f"'): string => {
+      const io = memoryIo({
+        '/page.fud': '<link rel="component" href="./x-f.fud">\n<html><head></head><body><x-f></x-f></body></html>\n',
+        '/x-f.fud': `@code {\n  const { ctrl } = props<{ ${type} }>();\n}\n<x-f><template shadowrootmode="open" formassociated${bridge}>${html}</template></x-f>\n`,
+      });
+      const one = resolveComponents('/page.fud', io);
+      return /extends (\w+)/u.exec(emitComponentClientModule(one, one.components.get('x-f')!))![1]!;
+    };
+    expect(base('ctrl?: Control<unknown>')).toBe('FudicFieldElement');
+    expect(base('ctrl: Control<unknown>')).toBe('FudicControlElement');
+    expect(base('ctrl?: Control<unknown>', '<input id="f">')).toBe('FudicFieldElement');
+    // With no field named there is none to answer with.
+    expect(base('ctrl?: Control<unknown>', undefined, '')).toBe('FudicControlElement');
+  });
+
+  it('binds a type that is a prop as its types say, when they all are the same field', () => {
+    const bind = (type: string, attr = '@type'): string => {
+      const io = memoryIo({
+        '/page.fud': '<link rel="component" href="./x-f.fud">\n<html><head></head><body><x-f></x-f></body></html>\n',
+        '/x-f.fud': `@code {\n  const { ctrl, type } = props<{ ctrl: Control<unknown>; type?: ${type} }>();\n}\n<x-f><template shadowrootmode="open" formassociated><input type=${attr} control=@ctrl></template></x-f>\n`,
+      });
+      const one = resolveComponents('/page.fud', io);
+      return /import \{ (\w+) \} from '@fudic\/forms\/dom'/u.exec(emitComponentClientModule(one, one.components.get('x-f')!))![1]!;
+    };
+    expect(bind('"text" | "email" | "datetime-local"')).toBe('bindText');
+    expect(bind("'number' | 'range'")).toBe('bindNumber');
+    for (const mixed of ['"text" | "number"', '"submit"', 'string', 'Kind']) expect(bind(mixed)).toBe('bindByType');
+    expect(bind('"text"', '"@type"')).toBe('bindText');
+    expect(bind('"text"', '"@(type)x"')).toBe('bindByType');
+  });
+
   it('tells its base where the error of its field is, when the field is the one it names', () => {
     const named = (html: string): string => {
       const io = memoryIo({

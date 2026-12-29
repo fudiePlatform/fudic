@@ -36,6 +36,7 @@ import {
   emitSection,
   emitSectionsContract,
   emitSlot,
+  emitFormContract,
   emitSlotsContract,
 } from './template/sections.js';
 import { emitDanglingAt, emitInterpolation, emitRaw } from './template/text.js';
@@ -76,6 +77,7 @@ export function emitClientVirtual(
   emitCode(w, doc, props);
   emitSectionsContract(w, doc);
   emitSlotsContract(w, doc);
+  emitFormContract(w, doc);
 
   // A page, a route and a layout have no shadow root of their own, so nothing at their top
   // level is inside a component: the host starts as nothing, and a `slot=` written there is

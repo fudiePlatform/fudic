@@ -165,6 +165,20 @@ function inputBind(type: string | null | undefined): ControlTarget {
 }
 
 /**
+ * The target of an `<input>` whose `type` is a prop, read off the TYPE of the prop: a list of
+ * literals that all bind the same way has one binding, and the component does not download the
+ * others. `declared` is the source of that type, `"text" | "email"`; anything else is `null`, and
+ * the choice stays for the browser.
+ */
+export function targetOfTypes(declared: string | undefined): ControlTarget | null {
+  if (declared === undefined || !/^\s*\|?\s*(?:"[\w-]*"|'[\w-]*')(?:\s*\|\s*(?:"[\w-]*"|'[\w-]*'))*\s*$/u.test(declared)) return null;
+  const targets = declared.match(/[\w-]+/gu)?.map((type) => inputBind(type)) ?? [];
+  const [first] = targets;
+  if (first?.kind !== 'value') return null;
+  return targets.every((one) => one.kind === 'value' && one.bind === first.bind) ? first : null;
+}
+
+/**
  * Classify one `control` binding by the element it sits on (decision 109).
  *
  * `isComponent` is injected rather than looked up: who is a declared component tag is graph

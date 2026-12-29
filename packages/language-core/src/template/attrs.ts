@@ -351,7 +351,8 @@ function emitProps(ctx: TemplateContext, el: ElementNode, bindings: readonly Ent
 
   // Only what was WRITTEN: an empty literal when the tag carries no plain attribute, because
   // nothing has to be checked then and nothing asks from here any more.
-  ctx.w.scaffold('$attrs<{}>({', el.openSpan);
+  const module = globals.some(isFormAttr) ? ctx.aliases.moduleOf(el.name) : undefined;
+  ctx.w.scaffold(module === undefined ? '$attrs<{}>({' : `$attrs<$FormAttrsOf<typeof import('${module}')>>({`, el.openSpan);
   emitEntries(ctx, globals);
   ctx.w.scaffold(globals.length === 0 ? '});\n' : '\n});\n');
 
@@ -360,6 +361,11 @@ function emitProps(ctx: TemplateContext, el: ElementNode, bindings: readonly Ent
   // A spread is checked against EVERY key nothing else writes, required ones included, so the
   // completeness of the tag is already its call's to report — on the object that lacks the key.
   if (spreads.length === 0) emitRequired(ctx, el, alias, written);
+}
+
+/** One of the attributes HTML gives a form-associated element. */
+function isFormAttr({ attr }: Entry): boolean {
+  return typeof attr.name === 'string' && /^(name|form|disabled|readonly)$/u.test(attr.name);
 }
 
 /**

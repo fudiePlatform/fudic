@@ -6,13 +6,7 @@
  */
 
 import type { Cleanup } from '@fudic/core';
-
-/** The native elements that hold a value. */
-export type NativeField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-
-export function isNativeField(el: Element | null): el is NativeField {
-  return el !== null && /^(input|select|textarea)$/u.test(el.localName);
-}
+import type { NativeField } from './field.js';
 
 const isTicked = (field: NativeField): boolean => /^(checkbox|radio)$/u.test(field.type);
 

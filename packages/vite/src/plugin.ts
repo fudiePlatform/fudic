@@ -1593,7 +1593,15 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         );
         // After the coordinator, which waits for the graphs and not for these.
         startChecking();
-        setImmediate(saidAtStart);
+        // On its own, out of the start's promise: a file deleted meanwhile is said, and dev goes on.
+        setImmediate(() => {
+          if (closed) return;
+          try {
+            saidAtStart();
+          } catch (error) {
+            logger?.error(`fudic: dev's start failed: ${String(error)}`);
+          }
+        });
       };
       const saidAtStart = (): void => {
         reporter.report(

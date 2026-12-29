@@ -137,6 +137,12 @@ interface $Pipe<in T> { readonly kind: string; format(value: T, locale: string):
 declare function $pipe<T>(value: NoInfer<T>, pipe: $Pipe<T>): string;
 declare function $attrs<T>(a: T & $GlobalAttrs): void;
 /**
+ * What HTML lets be written on a form-associated element: a component marked \`formassociated\`
+ * says it is one by exporting \`$formAttrs\`, and the tag that carries one of these asks its module.
+ */
+interface $FormAttrs { name?: $Scalar; form?: $Scalar; disabled?: $Scalar; readonly?: $Scalar }
+type $FormAttrsOf<M> = M extends { readonly $formAttrs: infer A } ? A : {};
+/**
  * The attributes of a component's OWN identity tag: HTML's, plus any name its author picks to
  * reflect a prop on the host. Only the value is held to a scalar.
  */

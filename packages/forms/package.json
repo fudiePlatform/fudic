@@ -48,6 +48,10 @@
       "types": "./dist/element.d.ts",
       "import": "./dist/element.js"
     },
+    "./field-element": {
+      "types": "./dist/field-element.d.ts",
+      "import": "./dist/field-element.js"
+    },
     "./package.json": "./package.json"
   },
   "fudic": {

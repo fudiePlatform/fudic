@@ -29,12 +29,12 @@
  * That keeps the compiler out of a coupling it does not need: the emit crosses a value, and
  * what the child makes of it is the child's.
  *
- * **Without a control it is a native field** (`native-field.ts`). Whoever does not use the forms of
- * fudic uses its components as an `<input>`: `name`, `required`, `FormData`, `reset`, `change`.
+ * **Without a control it is a native field**, and that is `FudicFieldElement` (`field-element.ts`):
+ * the emit extends it when the control is optional, and nobody else downloads it.
  */
 
 import { FudicElement, effect, type Cleanup } from '@fudic/core';
-import { followField, isNativeField, report, resetField, tell, type NativeField } from './native-field.js';
+import { isNativeField, sendOnEnter, type NativeField } from './field.js';
 import { RELAYED, relay } from './relay.js';
 import type { Control } from './types.js';
 
@@ -75,9 +75,6 @@ export abstract class FudicControlElement extends FudicElement {
   /** Read by the browser when the class is defined — which is why the marker is compile-time. */
   static readonly formAssociated = true;
 
-  /** The id of the element with the `error=` of its field, copied by the emit; `null` without one. */
-  static readonly messageTarget: string | null = null;
-
   /** `ElementInternals`, created in the constructor: the only moment it can be. */
   protected readonly internals: ElementInternals;
 
@@ -85,9 +82,6 @@ export abstract class FudicControlElement extends FudicElement {
   protected control: Control<unknown> | null = null;
 
   #wiring: Cleanup | null = null;
-
-  /** The native field this follows while nobody has crossed a control. */
-  #native: NativeField | null = null;
 
   /** Whether the field was disabled by its own component, before a `<fieldset>` disabled it too. */
   #ownDisabled: boolean | null = null;
@@ -143,70 +137,64 @@ export abstract class FudicControlElement extends FudicElement {
   override u(props: readonly unknown[]): void {
     super.u(props);
     if (props.some(isControl)) this.#wire(props);
-    // A prop may have moved what the field holds, whether it is required, or its disabled.
-    else if (this.#native !== null) report(this, this.internals, this.#native);
+    else this.moved();
   }
 
   /** The value of its field, as a native one gives it. */
   get value(): string {
-    return this.#field()?.value ?? '';
+    return this.field()?.value ?? '';
   }
 
   /** Whether its box is ticked, as a native one says it. */
   get checked(): boolean {
-    return (this.#field() as Partial<HTMLInputElement> | null)?.checked === true;
-  }
-
-  /** The browser calls it when its `<form>` is reset. With a control, the form puts it back. */
-  formResetCallback(): void {
-    if (this.#native === null) return;
-    resetField(this.#native);
-    tell(this.#native, this.#message(), '');
-    report(this, this.internals, this.#native);
+    return (this.field() as Partial<HTMLInputElement> | null)?.checked === true;
   }
 
   /** The browser calls it when a `<fieldset>` around it, or its own attribute, disables it. */
   formDisabledCallback(disabled: boolean): void {
-    const field = this.#field();
+    const field = this.field();
     if (field === null) return;
     this.#ownDisabled ??= field.disabled;
     field.disabled = disabled || this.#ownDisabled;
     if (!disabled) this.#ownDisabled = null;
-    if (this.#native === null) return;
-    report(this, this.internals, this.#native);
-    if (disabled) tell(this.#native, this.#message(), '');
+    if (this.control === null) this.moved();
   }
 
+  /** Follows its field, when nobody has crossed a control. Here nobody does: a control is required. */
+  protected followField(_field: NativeField): Cleanup | null {
+    return null;
+  }
+
+  /** Something other than the user has moved the field, and there is no control. */
+  protected moved(): void {}
+
   /** The native field its author named as the target of the bridge, or `null`. */
-  #field(): NativeField | null {
+  protected field(): NativeField | null {
     const id = this.#fieldId();
     const field = id === null ? null : (this.shadowRoot?.getElementById(id) ?? null);
     return isNativeField(field) ? field : null;
   }
 
-  /** Where its author writes the error of the field, or `null`. */
-  #message(): HTMLElement | null {
-    const id = (this.constructor as typeof FudicControlElement).messageTarget;
-    return id === null ? null : this.shadowRoot!.getElementById(id);
-  }
-
   /** Follows its control, or without one its field; and tells the page of a `change`. */
   #start(props: readonly unknown[]): void {
     this.#wire(props);
-    const field = this.#field();
+    const field = this.field();
     if (field === null) return;
     // It does not cross the shadow boundary, unlike `input`: the page would never hear it.
     field.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })));
-    if (this.control !== null) return;
-    this.#native = field;
+    sendOnEnter(this.internals, field);
     this.#attach();
   }
 
   /** Follows what there is to follow, once: a host that is moved leaves the page and comes back. */
   #attach(): void {
     if (this.#wiring !== null) return;
-    if (this.control !== null) this.#followControl(this.control);
-    else if (this.#native !== null) this.#wiring = followField(this, this.internals, this.#native, this.#message());
+    if (this.control !== null) {
+      this.#followControl(this.control);
+      return;
+    }
+    const field = this.field();
+    if (field !== null) this.#wiring = this.followField(field);
   }
 
   override disconnectedCallback(): void {
@@ -279,7 +267,6 @@ export abstract class FudicControlElement extends FudicElement {
     const control = props.find(isControl);
     if (control === undefined) return;
     this.#unwire();
-    this.#native = null;
     this.control = control;
     this.#attach();
   }

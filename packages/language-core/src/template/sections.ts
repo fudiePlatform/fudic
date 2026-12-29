@@ -19,6 +19,7 @@ import type {
   Span,
   StructuredDocument,
 } from '@fudic/compiler';
+import { isFormAssociated } from '@fudic/compiler';
 import { LITERAL_NAME_CAPS } from '../caps.js';
 import { slotsAlias } from './attrs.js';
 import { nestedContent, templateContent } from '../imports.js';
@@ -138,6 +139,12 @@ export function emitSlotsContract(w: VirtualWriter, doc: StructuredDocument): vo
     w.scaffold("'");
   });
   w.scaffold(';\n');
+}
+
+/** A component marked `formassociated` says so, and its tag takes `name`, `form`, `disabled` and `readonly`. */
+export function emitFormContract(w: VirtualWriter, doc: StructuredDocument): void {
+  if (doc.type !== 'component-document' || doc.template === undefined || !isFormAssociated(doc.template)) return;
+  w.scaffold('export declare const $formAttrs: $FormAttrs;\n');
 }
 
 /**

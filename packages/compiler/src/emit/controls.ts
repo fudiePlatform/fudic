@@ -37,6 +37,7 @@ import {
   isRadio,
   pairMarkers,
   staticId,
+  targetOfTypes,
   type ControlTarget,
   type MarkerKind,
   type MarkerName,
@@ -192,6 +193,8 @@ export interface PlanContext {
   readonly isFormAssociated: (tag: string) => boolean;
   /** The root `<template>` of the component, for its bridge; absent for a page. */
   readonly template?: ElementNode;
+  /** The source of the type a prop declares; absent when nothing is known of the props. */
+  readonly typeOf?: (prop: string) => string | undefined;
   /** The field a node names in a linked form (SDD-81 §3.7); absent when nothing is known. */
   readonly field?: FieldOf;
 }
@@ -220,7 +223,7 @@ export function planControls(
     for (const attr of el.attributes) {
       const binding = classifyAttribute(attr, source).value;
       if (binding.type !== 'control') continue;
-      const target = controlTarget(el, ctx.isComponent(el.name));
+      const target = narrowed(el, controlTarget(el, ctx.isComponent(el.name)), source, ctx);
       if (target.kind === 'unsupported') continue;
       found.push({ el, target, node: source.slice(binding.value.expr.start, binding.value.expr.end) });
     }
@@ -312,6 +315,15 @@ export function planControls(
     });
   }
   return { sites, markers, ids, field: bridge?.id ?? null };
+}
+
+/** An `<input type=@t>` whose `t` is a prop of known types: the binding they all share, when they do. */
+function narrowed(el: ElementNode, target: ControlTarget, source: string, ctx: PlanContext): ControlTarget {
+  if (target.kind !== 'value' || target.dynamicType !== true) return target;
+  const type = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'type')!;
+  const [only, ...more] = type.value;
+  if (only?.type !== 'razor-expression' || more.length > 0) return target;
+  return targetOfTypes(ctx.typeOf?.(source.slice(only.expr.start, only.expr.end).trim())) ?? target;
 }
 
 /**

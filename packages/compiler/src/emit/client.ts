@@ -30,7 +30,7 @@ import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, typ
 import { arrivesUndefined, localOf, missingProps, propDefaults, restAssignments, restGroups } from './rest.js';
 import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
-import { planControls, messageOfField } from './controls.js';
+import { messageOfField, planControls, type ControlPlan } from './controls.js';
 import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
 import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
 import { mayStayTags } from './page-level.js';
@@ -294,6 +294,7 @@ function buildComponentClientModule(
       isFormAssociated: (t) => formAssociatedTags(graph).has(t),
       field: apiFields(graph),
       template: comp.doc.template!,
+      typeOf: (name) => props.find((p) => localOf(p) === name)?.type,
     }),
     // What tells a `control` whose node CROSSED from the parent (decision 112) from one this
     // component already holds. The two are hooked up at different moments, and only the first
@@ -422,7 +423,10 @@ function buildComponentClientModule(
   // shadow root that delegates focus. `FudicElement` is still imported for nothing it uses,
   // so it is not: the base is one name or the other, never both.
   const formAssociated = isFormAssociated(comp.doc.template!);
-  const base = formAssociated ? 'FudicControlElement' : 'FudicElement';
+  // One whose control nobody has to give answers to a form by itself then, and that is a class of
+  // its own (`FudicFieldElement`): with a control that is always there, nobody downloads it.
+  const fieldAlone = formAssociated && mayLackControl(hookup.controls, props);
+  const base = fieldAlone ? 'FudicFieldElement' : formAssociated ? 'FudicControlElement' : 'FudicElement';
   // Each channel brings only its own name: a component with a signal of its own carries
   // `subscribe`, one that only reads a store carries `subscribeIf`, and one that does both
   // carries the two. Nothing pays for the channel it does not use (§6.20).
@@ -444,7 +448,7 @@ function buildComponentClientModule(
   ];
   const core = [...(formAssociated ? [] : ['FudicElement']), ...channels].join(', ');
   if (!formAssociated || channels.length > 0) w.line(`import { ${core} } from '@fudic/core';`);
-  if (formAssociated) w.line("import { FudicControlElement } from '@fudic/forms/element';");
+  if (formAssociated) w.line(`import { ${base} } from '@fudic/forms/${fieldAlone ? 'field-element' : 'element'}';`);
   if (injects || provides) {
     // The two halves of resolving on this side: the helper the rewrite named, and the page's
     // tree, which turns the node the payload carried into the container it stands for.
@@ -485,7 +489,7 @@ function buildComponentClientModule(
   if (target !== null) w.line(`static referenceTarget = ${JSON.stringify(target)};`);
   // Where that field's `error=` is. Used without a control, the base writes there what the browser
   // says of the field: nobody else would.
-  const message = messageOfField(hookup.controls);
+  const message = fieldAlone ? messageOfField(hookup.controls) : null;
   if (message !== null) w.line(`static messageTarget = ${JSON.stringify(message)};`);
   // The options its author wrote on the root template (SDD-57 §6.9): an instance created at
   // runtime opens the shadow root the server declared.
@@ -810,6 +814,16 @@ export function repaintIfWritten(
 }
 
 /** Whether a prop can arrive with nothing in it: written with `?`, and with no default. */
+/**
+ * Whether nobody has to give the field of a control-component its control: the prop is optional, or
+ * there is none. The field is the one its author names as the target of the bridge.
+ */
+function mayLackControl(plan: ControlPlan, props: readonly Prop[]): boolean {
+  if (plan.field === null) return false;
+  const nodes = [...plan.sites.values()].filter((site) => site.target.kind !== 'form').map((site) => site.node.trim());
+  return nodes.every((node) => props.some((p) => localOf(p) === node && mayBeMissing(p)));
+}
+
 const mayBeMissing = (p: Prop): boolean => p.optional && p.def === undefined;
 
 /** The hooks a `@code` registers, by kind: what decides which moments the controller runs. */

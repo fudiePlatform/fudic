@@ -326,3 +326,20 @@ describe('SDD-81 §3.8: a file input in the editor', () => {
     expect(typecheckCorpus(corpus('<input type="file" control="@f.titulo">')).map((d) => d.sourceText)).toEqual(['titulo']);
   });
 });
+
+describe('the attributes HTML gives a form-associated element', () => {
+  const badge = (marker: string): string =>
+    CONTROL_BADGE.replace('ctrl: Control', 'ctrl?: Control')
+      .replace('shadowrootmode="open"', `shadowrootmode="open"${marker}`)
+      .replace('<span class="badge">@ctrl()</span>', '<input control=@ctrl>');
+  const tag = '<app-badge name="email" form="signup" disabled readonly></app-badge>';
+
+  it('go on the tag of a component marked formassociated', () => {
+    expect(typecheckCorpus(corpus(tag, badge(' formassociated'))).map(describeDiag)).toEqual([]);
+  });
+
+  it('and on no other', () => {
+    const [first] = typecheckCorpus(corpus(tag, badge('')));
+    expect(first).toMatchObject({ code: 2353, sourceText: 'name' });
+  });
+});

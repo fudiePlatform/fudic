@@ -7,8 +7,8 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Controller } from '@fudic/core';
-import { control, form, required } from '../../src/contract/index.js';
-import { FudicControlElement } from '../../src/element.js';
+import { control, form as formOf, required } from '../../src/contract/index.js';
+import { FudicFieldElement } from '../../src/field-element.js';
 
 interface Told {
   value: unknown;
@@ -22,6 +22,7 @@ HTMLElement.prototype.attachInternals = function attachInternals(this: HTMLEleme
   told.set(this, state);
   return {
     labels: [],
+    form,
     setFormValue: (value: unknown) => {
       state.value = value;
     },
@@ -32,8 +33,10 @@ HTMLElement.prototype.attachInternals = function attachInternals(this: HTMLEleme
   } as unknown as ElementInternals;
 };
 
+/** The form every host of a test is in. */
+let form: HTMLFormElement | null = null;
 let count = 0;
-type Host = FudicControlElement & { h(props: readonly unknown[]): void; c(props: readonly unknown[]): void };
+type Host = FudicFieldElement & { h(props: readonly unknown[]): void; c(props: readonly unknown[]): void };
 
 /** A component whose shadow root holds `html`, with the element of id `f` as its field. */
 function host(html: string, props: readonly unknown[] = [], attrs: Record<string, string> = { name: 'x' }) {
@@ -41,7 +44,7 @@ function host(html: string, props: readonly unknown[] = [], attrs: Record<string
   let updated: (field: Element) => void = () => {};
   customElements.define(
     tag,
-    class extends FudicControlElement {
+    class extends FudicFieldElement {
       static override referenceTarget = 'f';
       static override messageTarget = html.includes('id="m"') ? 'm' : null;
       static c($props: readonly unknown[]): Controller {
@@ -78,6 +81,7 @@ function host(html: string, props: readonly unknown[] = [], attrs: Record<string
 }
 
 beforeEach(() => {
+  form = null;
   document.body.innerHTML = '';
 });
 
@@ -260,7 +264,7 @@ describe('the page', () => {
 
 describe('with a control', () => {
   it('the control decides, also when it comes later', () => {
-    const f = form({ a: control('from the form', [required]) });
+    const f = formOf({ a: control('from the form', [required]) });
     const { el, field, said, edit } = host('<input id="f" value="native">');
     expect(said().value).toBe('native');
     el.u([undefined, undefined, f.a]);
@@ -274,7 +278,7 @@ describe('with a control', () => {
   });
 
   it('from the start, and after a move', () => {
-    const f = form({ a: control('one') });
+    const f = formOf({ a: control('one') });
     const { el, said } = host('<input id="f">', [undefined, undefined, f.a]);
     const box = document.createElement('div');
     document.body.append(box);
@@ -295,7 +299,7 @@ it('one with no field in it is left alone', () => {
 it('one whose author named no field is left alone too', () => {
   customElements.define(
     'x-unnamed',
-    class extends FudicControlElement {
+    class extends FudicFieldElement {
       static c(): Controller {
         return { c: () => {}, h: () => {}, u: () => {}, r: () => {} };
       }
@@ -309,4 +313,50 @@ it('one whose author named no field is left alone too', () => {
   document.body.append(el);
   el.c([]);
   expect([el.value, el.checked, told.get(el)!.value]).toEqual(['', false, undefined]);
+});
+
+describe('an Enter', () => {
+  /** What an Enter in a field does to a form of `html`, whose elements the test DOM is told. */
+  const press = async (html: string, own = '<input id="f">', init: KeyboardEventInit = {}, stop = false) => {
+    form = document.createElement('form');
+    form.innerHTML = html;
+    document.body.append(form);
+    const sent = vi.fn();
+    form.requestSubmit = sent;
+    for (const button of form.querySelectorAll('button, input[type=image]')) button.addEventListener('click', (event) => {
+      event.preventDefault();
+      sent(button.id);
+    });
+    const { el, field } = host(own);
+    Object.defineProperty(form, 'elements', { value: [...form.querySelectorAll('input:not([type=image]), button'), el] });
+    form.append(el);
+    if (stop) document.body.addEventListener('keydown', (event) => event.preventDefault(), { once: true });
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true, cancelable: true, ...init }));
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    return sent.mock.calls;
+  };
+
+  it('presses the button that sends the form', async () => {
+    expect(await press('<input><button type="button" id="no"></button><button id="yes"></button>')).toEqual([['yes']]);
+    expect(await press('<input><input type="image" id="image">')).toEqual([['image']]);
+  });
+
+  it('with no button, sends a form of one field, and no other', async () => {
+    expect(await press('')).toEqual([[]]);
+    expect(await press('<input>')).toEqual([]);
+  });
+
+  it('does nothing when the page takes it, in a text of several lines, or while a word is composed', async () => {
+    expect(await press('', undefined, {}, true)).toEqual([]);
+    expect(await press('', '<textarea id="f"></textarea>')).toEqual([]);
+    expect(await press('', undefined, { isComposing: true })).toEqual([]);
+    expect(await press('', undefined, { key: 'a' })).toEqual([]);
+  });
+
+  it('does nothing out of a form', async () => {
+    const { field } = host('<input id="f">');
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(document.querySelector('form')).toBeNull();
+  });
 });
