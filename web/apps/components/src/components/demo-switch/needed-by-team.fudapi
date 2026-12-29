@@ -1,0 +1,5 @@
+# What a team asks of its people. Only the server knows it.
+rule needed-by-team
+  on field bool
+  runs server
+  fails needed-by-team

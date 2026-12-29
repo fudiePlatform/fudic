@@ -1,5 +1,4 @@
 <link rel="component" href="./fud-switch.fud">
-<link rel="server" href="../../../examples/signup.fudapi">
 
 <fud-switch-example>
   <template shadowrootmode="open">
@@ -7,8 +6,5 @@
     <fud-switch .label="Security alerts" .checked=@(true)></fud-switch>
     <fud-switch .label="Public profile" .checked=@(true) .error="Add a photo first."></fud-switch>
     <fud-switch .label="Beta features" .help="Not in your plan." .disabled=@(true)></fud-switch>
-    <form control=@settingsExample>
-      <fud-switch .label="Offers from our partners" control=@settingsExample.offers></fud-switch>
-    </form>
   </template>
 </fud-switch-example>

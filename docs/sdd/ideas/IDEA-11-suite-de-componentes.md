@@ -73,6 +73,8 @@ El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delant
   `preventDefault`, ni esperas fingidas. Las demos que envían son de la web (`web/apps/components/src/components/demo-*`),
   con su `.fudapi`; los `.example.fud` de la librería no llaman a ningún servidor.
   Sus funciones pasan por `use csrf` (`src/http.fudapi`).
+  Un formulario se envía entero, nunca campo a campo; lo que solo sabe el servidor es una regla `runs server`; y el
+  `summary=` va arriba y con `fields`. Lo que nadie recoge, un 403 o un 500, llega solo a la página de error.
 - Cada página de componente enlaza con lo suyo de la documentación, y enseña el `.fudapi` de su formulario.
 - Avisar a quien usa el componente es el evento nativo o una prop función. El bus, no.
 - **Sin JavaScript siempre que se pueda.** `fud-button`, `fud-icon`, `fud-spinner` y `fud-link-button`

@@ -2,8 +2,8 @@
 
 @code {
   /**
-   * A setting that is on or off, and takes effect at once. For a choice that is sent later with a
-   * form, or one that has to be accepted, a checkbox says it better.
+   * A setting that is on or off. By itself it takes effect at once; in a form, when it is sent. For
+   * something that has to be accepted, a checkbox says it better.
    *
    * It is used as an `<input type="checkbox">`: the page listens to its `change`, and
    * `$value` says whether it is on: `@change=@save($value)`. To take it back when the server says no, give `.checked` a signal: it follows the signal.
@@ -58,7 +58,7 @@
     .help {
       margin-block-start: calc(-1 * var(--guide-space-2));
     }
-    .help:empty + fud-error {
+    .help:empty ~ fud-error:not(:empty) {
       margin-block-start: calc(-1 * var(--guide-space-2));
     }
     input {

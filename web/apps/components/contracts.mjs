@@ -42,12 +42,10 @@ ${contractMarkup(contract)}
 }`;
 });
 
-// The form each demo sends, with the function that receives it, as their `.fudapi` says them.
+// The `.fudapi` of each demo: its form, its rules and the function that receives it.
 for (const [name, demo] of [['signupForm', 'demo-text-field'], ['settingsForm', 'demo-switch']]) {
   const api = readFileSync(`${app}src/components/${demo}/${demo}.fudapi`, 'utf8').replaceAll('\r\n', '\n').trim();
-  const own = api.split(/\n\n(?=\S)/u).filter((block) => block.includes(`form ${name}`));
-  if (own.length !== 2) throw new Error(`contracts: ${name} is not declared, or nothing receives it`);
-  snippets.push(`@snippet ${name}() {\n  <pre translate="no"><code>${fudText(own.join('\n\n'))}</code></pre>\n}`);
+  snippets.push(`@snippet ${name}() {\n  <pre translate="no"><code>${fudText(api)}</code></pre>\n}`);
 }
 
 const text = `@* Written by contracts.mjs from @fudic/ui: do not edit it, build the app again. *@\n\n${snippets.join('\n\n')}\n`;

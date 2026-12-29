@@ -120,15 +120,15 @@
       "where": "src/routes/text-field.fud",
       "at": 18
     },
-    "a9c18c58": {
-      "source": "Si es válido, <0><1>form:=</1></0> lo envía. Lo que contesta el servidor llega a <2><3>fudic:result</3> o a <4>fudic:error</4></2>.",
-      "translation": "If it is valid, <0><1>form:=</1></0> sends it. What the server answers comes to <2><3>fudic:result</3> or to <4>fudic:error</4></2>.",
+    "6e89e0b2": {
+      "source": "Si es válido, <0><1>form:=</1></0> lo envía. Lo que contesta el servidor llega a <2><3>fudic:result</3></2>. Un fallo que no esperas, como un 403 o un 500, lleva a tu página de error; para quedarte en la página, recógelo con <4>fudic:error</4>.",
+      "translation": "If it is valid, <0><1>form:=</1></0> sends it. What the server answers comes to <2><3>fudic:result</3></2>. A failure you do not expect, like a 403 or a 500, takes the user to your error page; to stay in the page, take it with <4>fudic:error</4>.",
       "where": "src/routes/text-field.fud",
       "at": 19
     },
-    "04063b53": {
-      "source": "Lo que rechaza y no es de un campo, como un correo que ya tiene cuenta, sale en el <0><1>summary</1></0>.",
-      "translation": "What it refuses and is of no field, like an email that already has an account, shows in the <0><1>summary</1></0>.",
+    "b8ee1e94": {
+      "source": "Lo que rechaza y no es de un campo, como un correo que ya tiene cuenta, sale en el <0><1>summary</1></0>. Con <2>fields</2>, lista también el error de cada campo, con un enlace a él.",
+      "translation": "What it refuses and is of no field, like an email that already has an account, shows in the <0><1>summary</1></0>. With <2>fields</2>, it also lists the error of each field, with a link to it.",
       "where": "src/routes/text-field.fud",
       "at": 20
     },

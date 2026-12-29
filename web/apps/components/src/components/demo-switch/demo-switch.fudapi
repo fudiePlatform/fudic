@@ -1,12 +1,8 @@
 form settingsForm
+  weekly  bool = false
+  alerts  bool = true
+    needed-by-team  "Your team needs them on."
   offers  bool = true
 
 put saveSettings
   form settingsForm
-
-# One setting, saved as it changes. A 409 is the page's to paint.
-put saveSetting
-  catches 409
-  fails needed 409 "Your team needs the security alerts on."
-  name  str
-  on    bool

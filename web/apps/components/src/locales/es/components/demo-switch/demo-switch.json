@@ -7,10 +7,10 @@
       "at": 0
     }
   },
-  "saveSetting.needed": {
-    "c29088e4": {
-      "source": "Your team needs the security alerts on.",
-      "translation": "Your team needs the security alerts on.",
+  "settingsForm.alerts.needed-by-team": {
+    "93c014c1": {
+      "source": "Your team needs them on.",
+      "translation": "Your team needs them on.",
       "where": "src/components/demo-switch/demo-switch.fudapi",
       "at": 0
     }

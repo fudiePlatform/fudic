@@ -356,31 +356,12 @@
 &lt;link rel=&quot;server&quot; href=&quot;./demo-switch.fudapi&quot;&gt;
 
 @@code {
-  import { signal, task } from &quot;@@fudic/core&quot;;
+  import { signal } from &quot;@@fudic/core&quot;;
 
-  // On their own, they take effect at once: each change is saved as it is made.
-  const summary = signal(false);
-  const alerts = signal(true);
-  const saving = task(saveSetting);
-
-  async function setSummary(on: boolean) {
-    summary.set(on);
-    const saved = await saving.run({ name: &quot;summary&quot;, on });
-    if (!saved.ok) summary.set(!on);
-  }
-
-  // The server says no to this one: the signal goes back, and the switch with it.
-  async function setAlerts(on: boolean) {
-    alerts.set(on);
-    const saved = await saving.run({ name: &quot;alerts&quot;, on });
-    if (!saved.ok) alerts.set(!on);
-  }
-
-  // In a form of fudic, it is one more field.
   const said = signal(&quot;&quot;);
 
   function saved() {
-    said.set(`Saved, with offers ${settingsForm.offers() ? &quot;on&quot; : &quot;off&quot;}`);
+    said.set(&quot;Your settings are saved.&quot;);
   }
 }
 
@@ -389,45 +370,43 @@
     :host {
       display: block;
     }
-    form {
-      display: grid;
-      gap: var(--guide-space-3);
-      margin-block-start: var(--guide-space-5);
-      padding-block-start: var(--guide-space-5);
-      border-block-start: 1px solid var(--guide-rule);
-    }
     fud-submit {
-      justify-self: start;
+      margin-block-start: var(--guide-space-3);
     }
     .said {
       margin: 0;
     }
-    fud-switch + .said:not(:empty) {
+    .said:not(:empty) {
       margin-block-start: var(--guide-space-3);
     }
-    .summary {
+    .summary:has(li) {
+      margin-block-end: var(--guide-space-3);
+      padding: var(--guide-space-3) var(--guide-space-4);
       color: var(--guide-danger);
+      border: 1px solid;
+      border-radius: var(--guide-radius-md);
     }
     .summary ul {
       margin: 0;
       padding: 0;
       list-style: none;
     }
+    .summary a {
+      color: inherit;
+    }
   &lt;/style&gt;
 &lt;/head&gt;
 
 &lt;demo-switch&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;fud-switch .label=&quot;Weekly summary&quot; .help=&quot;Every Monday, by email.&quot; .checked=@@summary() @@change=@@setSummary($value)&gt;&lt;/fud-switch&gt;
-    &lt;fud-switch .label=&quot;Security alerts&quot; .checked=@@alerts() @@change=@@setAlerts($value)&gt;&lt;/fud-switch&gt;
-    &lt;fud-switch .label=&quot;Beta features&quot; .help=&quot;Not in your plan.&quot; .disabled=@@(true)&gt;&lt;/fud-switch&gt;
-    &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@saving.message()&lt;/p&gt;
-
     &lt;form control=@@settingsForm form:=@@saveSettings @@fudic:result=@@saved&gt;
+      &lt;div class=&quot;summary&quot; summary=@@settingsForm fields&gt;&lt;/div&gt;
+      &lt;fud-switch .label=&quot;Weekly summary&quot; .help=&quot;Every Monday, by email.&quot; control=@@settingsForm.weekly&gt;&lt;/fud-switch&gt;
+      &lt;fud-switch .label=&quot;Security alerts&quot; control=@@settingsForm.alerts&gt;&lt;/fud-switch&gt;
       &lt;fud-switch .label=&quot;Offers from our partners&quot; control=@@settingsForm.offers&gt;&lt;/fud-switch&gt;
-      &lt;div class=&quot;summary&quot; summary=@@settingsForm&gt;&lt;/div&gt;
+      &lt;fud-switch .label=&quot;Beta features&quot; .help=&quot;Not in your plan.&quot; .disabled=@@(true)&gt;&lt;/fud-switch&gt;
       &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
-      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(settingsForm.$errors() === null ? said() : &quot;&quot;)&lt;/p&gt;
     &lt;/form&gt;
   &lt;/template&gt;
 &lt;/demo-switch&gt;</code></pre>
@@ -470,14 +449,10 @@
   const taken = signal(&quot;&quot;);
 
   // With the forms of fudic: its rules, its words and its value come from the form, which is sent
-  // when it is valid, and says how it went.
+  // when it is valid, and says what the server has answered.
   function welcome(email: string) {
     answer.set(`Signed up: ${email}`);
     signupForm.$reset();
-  }
-
-  function failed(error: Error) {
-    answer.set(`It could not be sent: ${error.message}`);
   }
 
   // Without them: a form like any other. What the server says goes in `.error`.
@@ -515,20 +490,31 @@
     .said {
       margin: 0;
     }
-    .summary {
+    .summary:has(li) {
+      padding: var(--guide-space-3) var(--guide-space-4);
       color: var(--guide-danger);
+      border: 1px solid;
+      border-radius: var(--guide-radius-md);
+    }
+    /* Empty, it is there for a screen reader and takes no room. */
+    .summary:not(:has(li)) {
+      margin-block-end: calc(-1 * var(--guide-space-3));
     }
     .summary ul {
       margin: 0;
       padding: 0;
       list-style: none;
     }
+    .summary a {
+      color: inherit;
+    }
   &lt;/style&gt;
 &lt;/head&gt;
 
 &lt;demo-text-field&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@welcome @@fudic:error=@@failed&gt;
+    &lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@welcome&gt;
+      &lt;div class=&quot;summary&quot; summary=@@signupForm fields&gt;&lt;/div&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field
         .label=&quot;Email&quot;
@@ -537,7 +523,6 @@
         .help=&quot;We only write to confirm your account.&quot;
         .required=@@(true)
         control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
-      &lt;div class=&quot;summary&quot; summary=@@signupForm&gt;&lt;/div&gt;
       &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
       &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(signupForm.$errors() === null ? answer() : &quot;&quot;)&lt;/p&gt;
     &lt;/form&gt;
@@ -831,6 +816,9 @@ post subscribe
 
 @snippet settingsForm() {
   <pre translate="no"><code>form settingsForm
+  weekly  bool = false
+  alerts  bool = true
+    needed-by-team  &quot;Your team needs them on.&quot;
   offers  bool = true
 
 put saveSettings

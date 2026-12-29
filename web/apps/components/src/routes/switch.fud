@@ -42,7 +42,7 @@
 
 <h2 id="example">Ejemplo</h2>
 
-<p>Los tres primeros se aplican al momento. Apaga «Security alerts» para ver qué pasa cuando el servidor dice que no. El último va en un formulario de fudic.</p>
+<p>Apaga «Security alerts» y guarda: el servidor dice que no, y el error sale en su interruptor y en el resumen, con un enlace a él.</p>
 
 <div class="live" lang="en"><demo-switch></demo-switch></div>
 
@@ -51,25 +51,26 @@
 <h2 id="page">En tu página</h2>
 <ul>
   <li>Se usa como un <code>&lt;input type="checkbox"&gt;</code>: escucha su <code>change</code>, y <a href="/docs/template-syntax/events#value"><code>$value</code></a> dice si está encendido: <code>@@change=@@save($value)</code>.</li>
-  <li>Para guardar cada cambio, dale una señal en <code>.checked</code> y llama al servidor con una <a href="/docs/server/task">tarea</a>. Si dice que no, devuelve la señal a como estaba, y el interruptor la sigue.</li>
+  <li>Suelto, se aplica al momento. Para guardar cada cambio, dale una señal en <code>.checked</code> y llama al servidor con una <a href="/docs/server/task">tarea</a>. Si dice que no, devuelve la señal a como estaba, y el interruptor la sigue.</li>
   <li>Cuando vuelve a su sitio ya no está mal: el motivo va en un texto de la página, con <code>role="status"</code>. <code>.error</code> es para lo que sigue mal, y se queda hasta que lo quites.</li>
 </ul>
 
 <h2 id="form">En un formulario</h2>
-<p>El formulario se <a href="/docs/forms">declara una vez</a>, con su valor inicial y con la función que lo recibe:</p>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus valores, sus <a href="/docs/server/rules">reglas</a> y la función que lo recibe entero:</p>
 
 <ui-code .path="src/components/demo-switch/demo-switch.fudapi">@render settingsForm()</ui-code>
 
-<p>En la página solo se nombra. El interruptor no necesita código:</p>
+<p>En la página solo se nombra. Los interruptores no necesitan código:</p>
 
 <ui-code><pre translate="no"><code>&lt;form control=@@settingsForm form:=@@saveSettings @@fudic:result=@@saved&gt;
-  &lt;fud-switch .label="Offers from our partners" control=@@settingsForm.offers&gt;&lt;/fud-switch&gt;
-  &lt;div summary=@@settingsForm&gt;&lt;/div&gt;
+  &lt;div summary=@@settingsForm fields&gt;&lt;/div&gt;
+  &lt;fud-switch .label="Weekly summary" control=@@settingsForm.weekly&gt;&lt;/fud-switch&gt;
+  &lt;fud-switch .label="Security alerts" control=@@settingsForm.alerts&gt;&lt;/fud-switch&gt;
   &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
 &lt;/form&gt;</code></pre></ui-code>
 
 <ul>
-  <li>Lo que el servidor rechace sale en el <a href="/docs/forms/binding#summary"><code>summary</code></a>.</li>
+  <li>Lo que el servidor rechaza sale en su interruptor, y también en el <a href="/docs/forms/binding#summary"><code>summary</code></a>: con <code>fields</code>, lista cada error con un enlace a su campo.</li>
   <li>En un formulario que no es de fudic, escribe su <code>name</code> en <code>&lt;fud-switch&gt;</code>. Encendido envía <code>on</code>, o lo que digas en <code>.value</code>. Apagado no envía nada, como una casilla.</li>
   <li>No tiene <code>.required</code>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.</li>
 </ul>

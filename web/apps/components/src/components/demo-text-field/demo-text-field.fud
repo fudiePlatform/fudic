@@ -10,14 +10,10 @@
   const taken = signal("");
 
   // With the forms of fudic: its rules, its words and its value come from the form, which is sent
-  // when it is valid, and says how it went.
+  // when it is valid, and says what the server has answered.
   function welcome(email: string) {
     answer.set(`Signed up: ${email}`);
     signupForm.$reset();
-  }
-
-  function failed(error: Error) {
-    answer.set(`It could not be sent: ${error.message}`);
   }
 
   // Without them: a form like any other. What the server says goes in `.error`.
@@ -55,20 +51,31 @@
     .said {
       margin: 0;
     }
-    .summary {
+    .summary:has(li) {
+      padding: var(--guide-space-3) var(--guide-space-4);
       color: var(--guide-danger);
+      border: 1px solid;
+      border-radius: var(--guide-radius-md);
+    }
+    /* Empty, it is there for a screen reader and takes no room. */
+    .summary:not(:has(li)) {
+      margin-block-end: calc(-1 * var(--guide-space-3));
     }
     .summary ul {
       margin: 0;
       padding: 0;
       list-style: none;
     }
+    .summary a {
+      color: inherit;
+    }
   </style>
 </head>
 
 <demo-text-field>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <form control=@signupForm form:=@subscribe @fudic:result=@welcome @fudic:error=@failed>
+    <form control=@signupForm form:=@subscribe @fudic:result=@welcome>
+      <div class="summary" summary=@signupForm fields></div>
       <p class="legend">Fields with * are required.</p>
       <fud-text-field
         .label="Email"
@@ -77,7 +84,6 @@
         .help="We only write to confirm your account."
         .required=@(true)
         control=@signupForm.email></fud-text-field>
-      <div class="summary" summary=@signupForm></div>
       <fud-submit>Sign up</fud-submit>
       <p class="said" role="status">@(signupForm.$errors() === null ? answer() : "")</p>
     </form>

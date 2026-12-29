@@ -187,11 +187,7 @@ test.describe('fud-link-button', () => {
 });
 
 test.describe('fud-switch', () => {
-  test('Space changes it, its name stays, and each change is saved', async ({ page }) => {
-    const saved: number[] = [];
-    page.on('response', (response) => {
-      if (response.url().includes('saveSetting')) saved.push(response.status());
-    });
+  test('Space changes it, its name stays, and so does pressing its label', async ({ page }) => {
     await page.goto('/components/switch');
     const control = page.getByRole('switch', { name: 'Weekly summary' });
     await expect(control).not.toBeChecked();
@@ -199,42 +195,44 @@ test.describe('fud-switch', () => {
     expect(await outlined(control)).toBe(true);
     await page.keyboard.press('Space');
     await expect(control).toBeChecked();
-    await page.keyboard.press('Space');
-    await expect(control).not.toBeChecked();
-    await expect.poll(() => saved).toEqual([204, 204]);
+    await page.locator('demo-switch').getByText('Weekly summary').click();
     await expect(control).not.toBeChecked();
   });
 
-  test('it goes back when the server says no, and the page says why, until the next one that is saved', async ({ page }) => {
+  test('what the server refuses is told in its switch and in the summary, whose link goes to it, and goes away once it is right', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/components/switch');
+    await page.waitForLoadState('networkidle');
     const alerts = page.getByRole('switch', { name: 'Security alerts' });
-    const why = page.locator('demo-switch').getByText('Your team needs the security alerts on.');
+    const why = page.locator('demo-switch fud-switch').getByText('Your team needs them on.');
+    const summary = page.locator('demo-switch .summary');
+    const link = summary.getByRole('link', { name: 'Your team needs them on.' });
+    const save = page.getByRole('button', { name: 'Save' });
+    const saved = page.locator('demo-switch').getByText('Your settings are saved.');
+    await save.click();
+    await expect(saved).toBeVisible();
     await alerts.click();
+    await save.click();
     await expect(why).toBeVisible();
-    await expect(alerts).toBeChecked();
-    // It is as it has to be: nothing is wrong with it.
-    await expect(alerts).not.toHaveAttribute('aria-invalid');
+    await expect(saved).toHaveCount(0);
+    await expect(alerts).toHaveAttribute('aria-invalid', 'true');
+    await expect(summary).toBeFocused();
     await audit(page);
-    await page.getByRole('switch', { name: 'Weekly summary' }).click();
+    await link.click();
+    await expect(alerts).toBeFocused();
+    await page.keyboard.press('Space');
     await expect(why).toHaveCount(0);
-  });
-
-  test('pressing its label changes it, also in a form of fudic, which sends it', async ({ page }) => {
-    await page.goto('/components/switch');
-    const offers = page.getByRole('switch', { name: 'Offers from our partners' });
-    await expect(offers).toBeChecked();
-    await page.locator('demo-switch').getByText('Offers from our partners').click();
-    await expect(offers).not.toBeChecked();
-    await page.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText('Saved, with offers off')).toBeVisible();
+    await expect(summary).toHaveText('');
+    await expect(alerts).not.toHaveAttribute('aria-invalid');
+    await save.click();
+    await expect(saved).toBeVisible();
   });
 });
 
 test('the functions of the demos refuse a call that comes from another site', async ({ page, request }) => {
   await page.goto('/components/switch');
-  const sending = page.waitForRequest((sent) => sent.url().endsWith('/saveSetting'));
-  await page.getByRole('switch', { name: 'Weekly summary' }).click();
+  const sending = page.waitForRequest((sent) => sent.url().endsWith('/saveSettings'));
+  await page.getByRole('button', { name: 'Save' }).click();
   const sent = await sending;
   // The call of the page, made again: as it was, without what only a page of the site can put, and from another site.
   const { 'x-fudic-csrf': mark, ...headers } = sent.headers();
@@ -243,6 +241,23 @@ test('the functions of the demos refuse a call that comes from another site', as
   expect(await again({ 'x-fudic-csrf': mark! })).toBe(204);
   expect(await again({})).toBe(403);
   expect(await again({ 'x-fudic-csrf': mark!, 'sec-fetch-site': 'cross-site' })).toBe(403);
+});
+
+test('a call the server refuses, that nobody waits for, takes the page to the one of errors', async ({ page }) => {
+  await page.route(/\/_fudic\/fn\//u, async (route) => {
+    const { 'x-fudic-csrf': _mark, ...headers } = route.request().headers();
+    await route.continue({ headers });
+  });
+  await page.goto('/components/switch');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page).toHaveURL(/\/_fudic\/error\/403/u);
+
+  await page.goto('/components/text-field');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('textbox', { name: 'Email' }).fill('ana@example.com');
+  await page.getByRole('button', { name: 'Sign up' }).click();
+  await expect(page).toHaveURL(/\/_fudic\/error\/403/u);
 });
 
 test.describe('fud-text-field', () => {

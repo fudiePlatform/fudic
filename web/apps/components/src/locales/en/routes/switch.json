@@ -6,11 +6,11 @@
       "where": "src/routes/switch.fud",
       "at": 21
     },
-    "66204589": {
-      "source": "Lo que el servidor rechace sale en el <0><1>summary</1></0>.",
-      "translation": "What the server refuses shows in the <0><1>summary</1></0>.",
+    "91376630": {
+      "source": "En la página solo se nombra. Los interruptores no necesitan código:",
+      "translation": "The page only names it. The switches need no code:",
       "where": "src/routes/switch.fud",
-      "at": 19
+      "at": 18
     },
     "dafee56d": {
       "source": "Interruptor · Componentes de Fudic",
@@ -90,9 +90,9 @@
       "where": "src/routes/switch.fud",
       "at": 12
     },
-    "4b09eb79": {
-      "source": "Los tres primeros se aplican al momento. Apaga «Security alerts» para ver qué pasa cuando el servidor dice que no. El último va en un formulario de fudic.",
-      "translation": "The first three take effect at once. Turn “Security alerts” off to see what happens when the server says no. The last one is in a form of fudic.",
+    "040f4b78": {
+      "source": "Apaga «Security alerts» y guarda: el servidor dice que no, y el error sale en su interruptor y en el resumen, con un enlace a él.",
+      "translation": "Turn “Security alerts” off and save: the server says no, and the error shows in its switch and in the summary, with a link to it.",
       "where": "src/routes/switch.fud",
       "at": 13
     },
@@ -102,9 +102,9 @@
       "where": "src/routes/switch.fud",
       "at": 14
     },
-    "261fe66c": {
-      "source": "Para guardar cada cambio, dale una señal en <0>.checked</0> y llama al servidor con una <1>tarea</1>. Si dice que no, devuelve la señal a como estaba, y el interruptor la sigue.",
-      "translation": "To save each change, give it a signal in <0>.checked</0> and call the server with a <1>task</1>. If it says no, put the signal back as it was, and the switch follows it.",
+    "6cc235ef": {
+      "source": "Suelto, se aplica al momento. Para guardar cada cambio, dale una señal en <0>.checked</0> y llama al servidor con una <1>tarea</1>. Si dice que no, devuelve la señal a como estaba, y el interruptor la sigue.",
+      "translation": "By itself, it takes effect at once. To save each change, give it a signal in <0>.checked</0> and call the server with a <1>task</1>. If it says no, put the signal back as it was, and the switch follows it.",
       "where": "src/routes/switch.fud",
       "at": 15
     },
@@ -114,17 +114,17 @@
       "where": "src/routes/switch.fud",
       "at": 16
     },
-    "5cbc1289": {
-      "source": "El formulario se <0>declara una vez</0>, con su valor inicial y con la función que lo recibe:",
-      "translation": "The form is <0>declared once</0>, with its first value and with the function that receives it:",
+    "ddea0403": {
+      "source": "El formulario se <0>declara una vez</0>, con sus valores, sus <1>reglas</1> y la función que lo recibe entero:",
+      "translation": "The form is <0>declared once</0>, with its values, its <1>rules</1> and the function that receives it whole:",
       "where": "src/routes/switch.fud",
       "at": 17
     },
-    "a20fd787": {
-      "source": "En la página solo se nombra. El interruptor no necesita código:",
-      "translation": "The page only names it. The switch needs no code:",
+    "975f1b6b": {
+      "source": "Lo que el servidor rechaza sale en su interruptor, y también en el <0><1>summary</1></0>: con <2>fields</2>, lista cada error con un enlace a su campo.",
+      "translation": "What the server refuses shows in its switch, and also in the <0><1>summary</1></0>: with <2>fields</2>, it lists each error with a link to its field.",
       "where": "src/routes/switch.fud",
-      "at": 18
+      "at": 19
     },
     "981ac0ec": {
       "source": "En un formulario que no es de fudic, escribe su <0>name</0> en <1><fud-switch></1>. Encendido envía <2>on</2>, o lo que digas en <3>.value</3>. Apagado no envía nada, como una casilla.",
