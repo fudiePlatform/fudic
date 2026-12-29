@@ -183,8 +183,10 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 
 - `control` es **opcional**. Quien no usa los formularios de fudic usa igual sus controles.
 - Sin `control`, el componente se comporta como un `<input>`: `name`, `required`, `disabled`, `FormData`,
-  `reset` y `change`. Propuesto: hacerlo una vez en la base (`FudicControlElement`), para que lo herede
-  cualquier control, también los de un usuario.
+  `reset` y `change`. **Hecho** en la base (`FudicControlElement`, `packages/forms/src/native-field.ts`): lo
+  hereda cualquier control, también los de un usuario.
+- **La etiqueta va dentro por defecto y fuera si hace falta** (acordado). `.label` es opcional: con ella la
+  pinta el campo; sin ella, el autor escribe su `<label for>` y `shadowrootreferencetarget` la lleva al campo.
 - **El error se queda dentro del campo, en un `fud-error`.** El `error=` y el `id` van en su etiqueta, que está
   en el mismo árbol que el `<input>`: así `aria-describedby` llega. Propuesto: sale en el mismo sitio venga de
   la página (`.error`), de `@fudic/forms` o del navegador.

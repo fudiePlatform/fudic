@@ -1449,7 +1449,16 @@ export class ClientMarkupEmitter {
     const marker = this.#hookup.controls.markers.get(el);
     if (marker?.bind !== 'bindMessage') return;
     this.#hookup.binds.add(marker.bind);
-    this.#hook.line(`${v} && $d.push(bindMessage(${v}, ${marker.node}));`);
+    // A control that arrives as a prop may move, or never come: as in `#writeBinding`.
+    const prop = this.#crossedProp(marker.node);
+    if (prop === null) {
+      this.#hook.line(`${v} && $d.push(bindMessage(${v}, ${marker.node}));`);
+      return;
+    }
+    this.#hookup.rebound.add(prop);
+    const node = `$fc${this.#controlTemps++}`;
+    this.#hookup.rebind.line(`const ${node} = ${marker.node};`);
+    this.#hookup.rebind.line(`${v} && ${node} && $cd.push(bindMessage(${v}, ${node}));`);
   }
 
   /**

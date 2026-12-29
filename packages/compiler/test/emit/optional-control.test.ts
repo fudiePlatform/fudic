@@ -1,0 +1,58 @@
+/**
+ * A control-component used without `control=`: its `ctrl` is optional, and nobody gives it. The
+ * server paints the field with no error, and the browser binds nothing.
+ */
+
+import { describe, expect, it } from 'vitest';
+import { control, form } from '@fudic/forms/contract';
+import { emitComponentClientModule, emitComponentModule, resolveComponents } from '../../src/emit/index.js';
+import { componentHtml, evalModule, type ServerRender } from './_render.js';
+import { memoryIo } from './_support.js';
+
+const graph = resolveComponents(
+  '/page.fud',
+  memoryIo({
+    '/page.fud': '<link rel="component" href="./x-field.fud">\n<html><head></head><body><x-field></x-field></body></html>\n',
+    '/x-field.fud':
+      '@code {\n  const { ctrl } = props<{ ctrl?: Control<unknown> }>();\n}\n' +
+      '<x-field><template shadowrootmode="open" formassociated><input control=@ctrl><p error=@ctrl></p></template></x-field>\n',
+  }),
+);
+
+/** The same field, with its input in a component of its own: the message is written by the parent. */
+const crossing = resolveComponents(
+  '/page.fud',
+  memoryIo({
+    '/page.fud': '<link rel="component" href="./x-around.fud">\n<html><head></head><body><x-around></x-around></body></html>\n',
+    '/x-input.fud':
+      '@code {\n  const { ctrl } = props<{ ctrl?: Control<unknown> }>();\n}\n' +
+      '<x-input><template shadowrootmode="open" formassociated><input control=@ctrl></template></x-input>\n',
+    '/x-around.fud':
+      '<link rel="component" href="./x-input.fud">\n@code {\n  const { ctrl } = props<{ ctrl?: Control<unknown> }>();\n}\n' +
+      '<x-around><template shadowrootmode="open"><x-input control=@ctrl></x-input><p error=@ctrl></p></template></x-around>\n',
+  }),
+);
+
+const field = graph.components.get('x-field')!;
+
+describe('a field with an optional control', () => {
+  const html = (ctrl: unknown): string =>
+    componentHtml(evalModule(emitComponentModule(graph, field), ['render'])['render'] as ServerRender, 'x-field', { ctrl });
+
+  it('is painted with no error when nobody gives it', () => {
+    expect(html(undefined)).toContain('<p id="fud-e-ctrl"></p>');
+    expect(html(undefined)).not.toContain('aria-invalid');
+  });
+
+  it('is painted with its error when somebody does', () => {
+    const f = form({ email: control('') });
+    f.$setErrors({ email: { taken: true } });
+    expect(html(f.email)).toContain('aria-invalid="true"');
+  });
+
+  it('writes the message of a control that crosses only when there is one, and again when it moves', () => {
+    const js = emitComponentClientModule(crossing, crossing.components.get('x-around')!);
+    expect(js).toMatch(/const (\$fc\d) = ctrl;\s+\$n\d && \1 && \$cd\.push\(bindMessage\(\$n\d, \1\)\);/u);
+    expect(js).toMatch(/if \(2 in \$p\) \$cb\(\);/u);
+  });
+});

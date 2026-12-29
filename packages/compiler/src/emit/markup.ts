@@ -53,7 +53,7 @@ import { emitItems, itemEnd as endOf, itemStart as startOf, type EmitItem, type 
 import { closesBody, isConstructNode, markerSites, textMayFollow } from './marker.js';
 import { adoptListOf, type ProjectAdopt } from './project-styles.js';
 import { awaitedField, blocksOf, loopHead, rawChild, type LoopNode } from './constructs.js';
-import { EMPTY_CONTROLS, type ControlPlan, type MarkerSite } from './controls.js';
+import { askOf, EMPTY_CONTROLS, type ControlPlan, type MarkerSite } from './controls.js';
 import { SOURCE_ATTRIBUTE, type SourceStamp } from './source-locations.js';
 import { headScriptNeeds } from './parts.js';
 import { PieceWriter, StaticTable } from './pieces.js';
@@ -886,7 +886,7 @@ export class MarkupEmitter {
       if (site.noValidate) writes.push({ name: 'novalidate', value: '' });
       if (site.accept !== undefined) writes.push({ name: 'accept', value: site.accept });
       if (site.target.kind === 'value') {
-        writes.push({ name: 'aria-invalid', value: 'true', when: `${site.node}.touched() && ${site.node}.errors()` });
+        writes.push({ name: 'aria-invalid', value: 'true', when: `${askOf(site.node)}touched() && ${site.node}.errors()` });
       }
     }
     const marker = this.#controls.markers.get(el);

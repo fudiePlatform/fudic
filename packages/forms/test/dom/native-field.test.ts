@@ -1,0 +1,255 @@
+/**
+ * @vitest-environment happy-dom
+ *
+ * A control-component used without `control=`: to its form it is the native field it holds. What
+ * `ElementInternals` does with what it is told is the browser's; here, what it is told.
+ */
+
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Controller } from '@fudic/core';
+import { control, form, required } from '../../src/contract/index.js';
+import { FudicControlElement } from '../../src/element.js';
+
+interface Told {
+  value: unknown;
+  valid: boolean;
+  message: string | undefined;
+}
+const told = new WeakMap<HTMLElement, Told>();
+
+HTMLElement.prototype.attachInternals = function attachInternals(this: HTMLElement): ElementInternals {
+  const state: Told = { value: undefined, valid: true, message: undefined };
+  told.set(this, state);
+  return {
+    labels: [],
+    setFormValue: (value: unknown) => {
+      state.value = value;
+    },
+    setValidity: (flags: Partial<ValidityState>, message?: string) => {
+      state.valid = message === undefined && Object.keys(flags).length === 0;
+      state.message = message;
+    },
+  } as unknown as ElementInternals;
+};
+
+let count = 0;
+type Host = FudicControlElement & { h(props: readonly unknown[]): void; c(props: readonly unknown[]): void };
+
+/** A component whose shadow root holds `html`, with the element of id `f` as its field. */
+function host(html: string, props: readonly unknown[] = [], attrs: Record<string, string> = { name: 'x' }) {
+  const tag = `x-native-${count++}`;
+  let updated: (field: Element) => void = () => {};
+  customElements.define(
+    tag,
+    class extends FudicControlElement {
+      static override referenceTarget = 'f';
+      static c($props: readonly unknown[]): Controller {
+        const shadow = $props[1] as ShadowRoot;
+        return {
+          c: () => {
+            shadow.innerHTML = html;
+          },
+          h: () => {},
+          u: () => updated(shadow.querySelector('#f')!),
+          r: () => {},
+        };
+      }
+    } as unknown as CustomElementConstructor,
+  );
+  const el = document.createElement(tag) as Host;
+  for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
+  document.body.append(el);
+  el.c(props);
+  const field = el.shadowRoot!.querySelector('#f') as HTMLInputElement;
+  return {
+    el,
+    field,
+    said: () => told.get(el)!,
+    edit: (change: () => void, type = 'input') => {
+      change();
+      field.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+    },
+    update: (change: (field: HTMLInputElement) => void) => {
+      updated = change as (field: Element) => void;
+      el.u([]);
+    },
+  };
+}
+
+beforeEach(() => {
+  document.body.innerHTML = '';
+});
+
+describe('what its form receives', () => {
+  it('its text, from the start and as it is edited', () => {
+    const { el, field, said, edit } = host('<input id="f" value="Ana">');
+    expect(said().value).toBe('Ana');
+    edit(() => (field.value = 'Eva'));
+    expect(said().value).toBe('Eva');
+    expect(el.value).toBe('Eva');
+  });
+
+  it('a box, only when it is ticked', () => {
+    const { el, field, said, edit } = host('<input id="f" type="checkbox" value="yes">');
+    expect(said().value).toBeNull();
+    expect(el.checked).toBe(false);
+    edit(() => (field.checked = true), 'change');
+    expect(said().value).toBe('yes');
+    expect(el.checked).toBe(true);
+  });
+
+  it('several options, one by one under its name, and none without it', () => {
+    const html = '<select id="f" multiple><option value="a" selected>A</option><option value="b">B</option><option value="c" selected>C</option></select>';
+    expect((host(html).said().value as FormData).getAll('x')).toEqual(['a', 'c']);
+    expect(host(html, [], {}).said().value).toBeNull();
+    expect(host('<select id="f" multiple><option>A</option></select>').said().value).toBeNull();
+  });
+
+  it('its files', () => {
+    const { field, said, edit } = host('<input id="f" type="file">');
+    expect(said().value).toBeNull();
+    const file = new File(['x'], 'a.txt');
+    edit(() => Object.defineProperty(field, 'files', { value: [file] }), 'change');
+    expect((said().value as FormData).getAll('x')).toHaveLength(1);
+  });
+
+  it('what a new prop has moved', () => {
+    const { said, update } = host('<input id="f">');
+    update((field) => (field.value = 'from the page'));
+    expect(said().value).toBe('from the page');
+  });
+});
+
+describe('whether it is valid', () => {
+  it('as the browser says, with its own words', () => {
+    const { field, said, edit } = host('<input id="f" required>');
+    Object.defineProperty(field, 'validationMessage', { value: 'Fill it', configurable: true });
+    edit(() => {});
+    expect(said()).toMatchObject({ valid: false, message: 'Fill it' });
+    edit(() => (field.value = 'x'));
+    expect(said().valid).toBe(true);
+  });
+
+  it('a disabled one sends nothing and stops nobody, and gets back what it had', () => {
+    const { el, field, said } = host('<input id="f" required value="">');
+    el.formDisabledCallback(true);
+    el.formDisabledCallback(true);
+    expect(field.disabled).toBe(true);
+    expect(said()).toMatchObject({ value: null, valid: true });
+    el.formDisabledCallback(false);
+    expect(field.disabled).toBe(false);
+    expect(said().value).toBe('');
+  });
+
+  it('one its component had disabled stays so when the fieldset is enabled', () => {
+    const { el, field } = host('<input id="f" disabled>');
+    el.formDisabledCallback(true);
+    el.formDisabledCallback(false);
+    expect(field.disabled).toBe(true);
+  });
+});
+
+describe('a reset', () => {
+  it.each([
+    ['text', '<input id="f" value="Ana">', (f: HTMLInputElement) => (f.value = 'Eva'), 'Ana'],
+    ['a textarea', '<textarea id="f">Ana</textarea>', (f: HTMLInputElement) => (f.value = 'Eva'), 'Ana'],
+    ['a box', '<input id="f" type="checkbox" value="yes" checked>', (f: HTMLInputElement) => (f.checked = false), 'yes'],
+    ['a list', '<select id="f"><option>A</option><option selected>B</option></select>', (f: HTMLInputElement) => (f.value = 'A'), 'B'],
+    ['a list with none marked', '<select id="f"><option>A</option><option>B</option></select>', (f: HTMLInputElement) => (f.value = 'B'), 'A'],
+  ])('puts back %s', (_name, html, change, before) => {
+    const { el, field, said, edit } = host(html);
+    edit(() => change(field), 'change');
+    el.formResetCallback();
+    expect(said().value).toBe(before);
+  });
+
+  it('puts back several options', () => {
+    const { el, field, said, edit } = host('<select id="f" multiple><option selected>A</option><option>B</option></select>');
+    const [a, b] = (field as unknown as HTMLSelectElement).options;
+    edit(() => {
+      a!.selected = false;
+      b!.selected = true;
+    }, 'change');
+    el.formResetCallback();
+    expect((said().value as FormData).getAll('x')).toEqual(['A']);
+  });
+
+  it('empties the files', () => {
+    const { el, field } = host('<input id="f" type="file">');
+    const set = vi.spyOn(field, 'value', 'set');
+    el.formResetCallback();
+    expect(set).toHaveBeenCalledWith('');
+  });
+});
+
+describe('the page', () => {
+  it('hears its change, once', () => {
+    const { el, field, edit } = host('<input id="f">');
+    const heard = vi.fn();
+    el.addEventListener('change', heard);
+    edit(() => (field.value = 'x'), 'change');
+    expect(heard).toHaveBeenCalledTimes(1);
+    expect((heard.mock.calls[0]![0] as Event).target).toBe(el);
+  });
+
+  it('may move it: it goes on telling its form', () => {
+    const { el, field, said, edit } = host('<input id="f">');
+    const box = document.createElement('div');
+    document.body.append(box);
+    box.append(el);
+    edit(() => (field.value = 'moved'));
+    expect(said().value).toBe('moved');
+    el.remove();
+    edit(() => (field.value = 'gone'));
+    expect(said().value).toBe('moved');
+  });
+});
+
+describe('with a control', () => {
+  it('the control decides, also when it comes later', () => {
+    const f = form({ a: control('from the form', [required]) });
+    const { el, field, said, edit } = host('<input id="f" value="native">');
+    expect(said().value).toBe('native');
+    el.u([undefined, undefined, f.a]);
+    expect(said().value).toBe('from the form');
+    edit(() => (field.value = 'typed'));
+    expect(said().value).toBe('from the form');
+    el.formResetCallback();
+    expect(field.value).toBe('typed');
+    el.formDisabledCallback(true);
+    expect(field.disabled).toBe(true);
+  });
+
+  it('from the start, and after a move', () => {
+    const f = form({ a: control('one') });
+    const { el, said } = host('<input id="f">', [undefined, undefined, f.a]);
+    const box = document.createElement('div');
+    document.body.append(box);
+    box.append(el);
+    f.a.set('two');
+    expect(said().value).toBe('two');
+  });
+});
+
+it('one with no field in it is left alone', () => {
+  const { el, said } = host('<div id="f"></div>');
+  el.formResetCallback();
+  el.formDisabledCallback(true);
+  el.u([]);
+  expect([el.value, el.checked, said().value]).toEqual(['', false, undefined]);
+});
+
+it('one whose author named no field is left alone too', () => {
+  customElements.define(
+    'x-unnamed',
+    class extends FudicControlElement {
+      static c(): Controller {
+        return { c: () => {}, h: () => {}, u: () => {}, r: () => {} };
+      }
+    } as unknown as CustomElementConstructor,
+  );
+  const el = document.createElement('x-unnamed') as Host;
+  document.body.append(el);
+  el.c([]);
+  expect([el.value, el.checked, told.get(el)!.value]).toEqual(['', false, undefined]);
+});

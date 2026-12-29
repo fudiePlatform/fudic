@@ -167,6 +167,14 @@ export function issueIdOf(summary: string, path: string): string {
   return `${summary}-${path.replaceAll('.', '-')}`;
 }
 
+/**
+ * The node and the dot that reads it. One written as a bare name may be a prop nobody gave — a
+ * control-component used without `control=` — and then there is nothing to read.
+ */
+export function askOf(node: string): string {
+  return /^[\w$]+$/u.test(node.trim()) ? `${node}?.` : `${node}.`;
+}
+
 /** What the plan needs to know besides the markup. */
 export interface PlanContext {
   /** Whether a tag is a declared component — graph knowledge, injected. */
@@ -250,7 +258,7 @@ export function planControls(
       links,
       // Touched, exactly as the client's effect asks: an untouched field is unfilled, not
       // wrong, and the two branches cannot disagree about that or the hydration would repaint.
-      text: summary ? '' : `(${marker.node}.touched() ? ${marker.node}.message() : '')`,
+      text: summary ? '' : `(${askOf(marker.node)}touched() ? ${marker.node}.message() : '')`,
       bind: marker.kind === 'crossing' ? 'bindMessage' : null,
     });
   }

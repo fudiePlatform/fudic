@@ -113,6 +113,14 @@ describe('`control` on a native element', () => {
     expect(typecheckCorpus(corpus(`<input control="@f.title">`)).map(describeDiag)).toEqual([]);
   });
 
+  it('takes one that may be missing: a component used without `control=`', () => {
+    const badge = CONTROL_BADGE.replace('ctrl: Control', 'ctrl?: Control').replace(
+      '<span class="badge">@ctrl()</span>',
+      '<input control=@ctrl><small error=@ctrl></small>',
+    );
+    expect(typecheckCorpus(corpus('<app-badge></app-badge>', badge)).map(describeDiag)).toEqual([]);
+  });
+
   it('reports a misspelt path ON the path — the literal promise of §4.9', () => {
     const diags = typecheckCorpus(corpus(`<input control="@f.titulo">`));
 
