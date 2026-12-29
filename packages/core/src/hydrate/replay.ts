@@ -150,8 +150,10 @@ export function withhold(event: Event, target: EventTarget): void {
  * passed and the event is no longer being dispatched, so `composedPath()` is empty and
  * `target` has been retargeted back. What the replay needs has to be read synchronously,
  * inside the capture listener.
+ *
+ * It answers whether nobody cancelled the repeated gesture, as `dispatchEvent` does.
  */
-export function replayer(event: Event, target: EventTarget): () => void {
+export function replayer(event: Event, target: EventTarget): () => boolean {
   const type = event.type;
   const init = initOf(event);
   const Ctor = type === 'click' && opensPicker(target) ? Event : (event.constructor as EventCtor);
@@ -164,6 +166,6 @@ export function replayer(event: Event, target: EventTarget): () => void {
       // `document.createEvent`. The gesture is worth more than its exact class.
       replay = new Event(type, init);
     }
-    target.dispatchEvent(replay);
+    return target.dispatchEvent(replay);
   };
 }

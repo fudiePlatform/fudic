@@ -24,6 +24,7 @@
  * replay, which here would be a second execution.
  */
 
+import { escapeOf } from './escape.js';
 import { ID_ATTR, idOf, type ElementRegistry, type InstanceState } from './registry.js';
 
 export interface CaptureConfig {
@@ -35,7 +36,7 @@ export interface CaptureConfig {
    * even arrived.
    */
   readonly withhold: (event: Event, target: EventTarget) => void;
-  readonly replayer: (event: Event, target: EventTarget) => () => void;
+  readonly replayer: (event: Event, target: EventTarget) => () => boolean;
   /**
    * Path 2, delegated. The capturer decides WHICH path an event takes; the order
    * bus→cascade→host→replay is the orchestrator's, and that is why this module depends on
@@ -98,20 +99,44 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
   /** Not hydrated, or hydrating: what a gesture still has to wait for. */
   const notUp = (id: number): boolean => !state.hydrated.has(id) || pending.has(id);
 
+  /** Hold a gesture, and hand back its turn: repeated, and for an Escape, what the browser does. */
+  const hold = (event: Event, target: EventTarget): (() => void) => {
+    withhold(event, target);
+    const replay = replayer(event, target);
+    const escape = escapeOf(event);
+    return () => {
+      if (replay()) escape?.();
+    };
+  };
+  /**
+   * An Escape this capturer does not hold, with gestures still waiting: the focus is not always in
+   * what was pressed, and what they open is what it closes.
+   */
+  const behind = (event: Event): void => {
+    const queue = [...pending.values()].at(-1);
+    if (queue === undefined) return;
+    const escape = escapeOf(event);
+    if (escape === null) return;
+    queue.push(() => {
+      if (!event.defaultPrevented) escape();
+    });
+  };
+
   return (event: Event): void => {
     const hit = targeted(event.composedPath(), notUp, listensAround);
     if (hit === null) {
+      behind(event);
       return;
     }
     const id = idOf(hit.host);
     const queue = pending.get(id);
     if (queue !== undefined) {
       // PATH 2, still in flight: this one waits behind the first.
-      withhold(event, hit.target);
-      queue.push(replayer(event, hit.target));
+      queue.push(hold(event, hit.target));
       return;
     }
     if (state.hydrated.has(id)) {
+      behind(event);
       return; // PATH 1
     }
     const tag = hit.host.localName;
@@ -126,8 +151,7 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
 
     // PATH 2. The half-done gesture must not take effect: it is replayed in full once
     // everything the user's handler presupposes alive is alive.
-    withhold(event, hit.target);
-    const waiting = [replayer(event, hit.target)];
+    const waiting = [hold(event, hit.target)];
     pending.set(id, waiting);
     onCold(hit.host, id, () => {
       // Out of the queue BEFORE replaying, so each replay re-enters as path 1.

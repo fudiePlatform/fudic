@@ -106,7 +106,7 @@ export interface Started {
 /** How the first half holds a gesture and gives it back: it owns them, and lends them here. */
 export interface GestureHands {
   readonly withhold: (event: Event, target: EventTarget) => void;
-  readonly replayer: (event: Event, target: EventTarget) => () => void;
+  readonly replayer: (event: Event, target: EventTarget) => () => boolean;
 }
 
 /**
