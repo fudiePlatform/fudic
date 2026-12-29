@@ -155,12 +155,27 @@ describe('whether it is valid', () => {
 });
 
 describe('its error, where its author writes it', () => {
-  const wrong = () => {
+  const wrong = (before = '') => {
+    form = document.createElement('form');
+    form.innerHTML = `${before}<button><b></b></button><button type="button" id="other"></button>`;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    document.body.append(form);
+    const own = form;
     const one = host('<input id="f" required><p id="m"></p>');
     // The test DOM has no words of its own.
     Object.defineProperty(one.field, 'validationMessage', { get: () => (one.field.value === '' ? 'Fill it' : ''), configurable: true });
     const message = one.el.shadowRoot!.querySelector('#m')!;
-    return { ...one, seen: () => [message.textContent, one.field.getAttribute('aria-invalid')] };
+    Object.defineProperty(own, 'elements', { value: [...own.querySelectorAll('input'), one.el] });
+    Object.defineProperty(one.el, 'validity', { value: { valid: false } });
+    const focus = vi.spyOn(one.el, 'focus');
+    /** What the browser does with a press: the click, and then it tells each wrong field. */
+    const send = (selector = 'button b') => {
+      own.querySelector<HTMLElement>(selector)!.click();
+      const invalid = new Event('invalid', { cancelable: true });
+      one.el.dispatchEvent(invalid);
+      return invalid;
+    };
+    return { ...one, send, focus, seen: () => [message.textContent, one.field.getAttribute('aria-invalid')] };
   };
 
   it('is not said while it is written for the first time, but on leaving it', () => {
@@ -171,13 +186,39 @@ describe('its error, where its author writes it', () => {
     expect(seen()).toEqual(['Fill it', 'true']);
   });
 
-  it('is said when the form is sent, and goes away with the key that puts it right', () => {
-    const { el, field, edit, seen } = wrong();
-    const invalid = new Event('invalid', { cancelable: true });
-    el.dispatchEvent(invalid);
+  it('is said when the form is sent, in place of the bubble, and goes away with the key that puts it right', async () => {
+    const { field, edit, seen, send, focus } = wrong();
+    expect(send().defaultPrevented).toBe(true);
     expect(seen()).toEqual(['Fill it', 'true']);
-    expect(invalid.defaultPrevented).toBe(false);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(focus).toHaveBeenCalledTimes(1);
     edit(() => (field.value = 'x'));
+    expect(seen()).toEqual(['', null]);
+  });
+
+  it('leaves the focus to a wrong field that comes before, and not to one that is right or out of use', async () => {
+    const first = wrong('<input required>');
+    Object.defineProperty(document.querySelector('form input'), 'validity', { value: { valid: false } });
+    first.send();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(first.focus).not.toHaveBeenCalled();
+    document.body.innerHTML = '';
+    const second = wrong('<input>');
+    Object.defineProperty(document.querySelector('form input'), 'willValidate', { value: false });
+    second.send();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(second.focus).toHaveBeenCalledTimes(1);
+  });
+
+  it('is left to the browser when it is the page that asks', async () => {
+    const { el, seen, send } = wrong();
+    expect(send('#other').defaultPrevented).toBe(false);
+    send();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    el.formResetCallback();
+    const later = new Event('invalid', { cancelable: true });
+    el.dispatchEvent(later);
+    expect(later.defaultPrevented).toBe(false);
     expect(seen()).toEqual(['', null]);
   });
 
@@ -185,8 +226,9 @@ describe('its error, where its author writes it', () => {
     ['reset', (el: Host) => el.formResetCallback()],
     ['disabled', (el: Host) => el.formDisabledCallback(true)],
   ])('goes away when it is %s', (_name, act) => {
-    const { el, seen } = wrong();
-    el.dispatchEvent(new Event('invalid'));
+    const { el, seen, send } = wrong();
+    send();
+    expect(seen()).toEqual(['Fill it', 'true']);
     act(el);
     expect(seen()).toEqual(['', null]);
   });

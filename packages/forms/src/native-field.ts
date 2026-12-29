@@ -36,12 +36,46 @@ export function report(host: HTMLElement, internals: ElementInternals, field: Na
   else internals.setValidity(field.validity, field.validationMessage, field);
 }
 
+/** The form whose button is being pressed: what the browser checks now, it checks to send it. */
+let sending: HTMLFormElement | null = null;
+let listening = false;
+
+/** Notes every press of a button that sends a form, wherever the button is. Once for the page. */
+function listenToSends(): void {
+  if (listening) return;
+  listening = true;
+  document.addEventListener(
+    'click',
+    (event) => {
+      const button = event.composedPath().find((el) => /^(submit|image)$/u.test(String((el as Partial<HTMLButtonElement>).type)));
+      if (button === undefined) return;
+      sending = (button as HTMLButtonElement).form;
+      // The browser checks the form right after the click, before the next task.
+      setTimeout(() => {
+        sending = null;
+      });
+    },
+    true,
+  );
+}
+
+/** The first element of the form the browser would stop at. */
+const firstWrong = (form: HTMLFormElement): Element | undefined =>
+  [...form.elements].find((el) => {
+    const { validity, willValidate = true } = el as Partial<HTMLInputElement>;
+    return willValidate && validity?.valid === false;
+  });
+
 /**
  * Keeps telling it, as the user edits the field, and says in `message` what the browser says of it.
  *
  * Late to accuse and quick to forgive, as a field of `@fudic/forms`: nothing while it is written for
  * the first time, the words of the browser on leaving it wrong or on sending the form, and then every
- * key counts. The bubble of the browser is not cancelled: it is what takes the user to the field.
+ * key counts.
+ *
+ * When the user sends the form, the bubble of the browser would say the same on top of the message, so
+ * it is cancelled, and the focus is taken to the first field that is wrong as the browser would. When
+ * it is the code of the page that asks (`checkValidity`, `reportValidity`), the browser answers alone.
  */
 export function followField(
   host: HTMLElement,
@@ -60,14 +94,23 @@ export function followField(
     report(host, internals, field);
     say();
   };
+  const invalid = (event: Event): void => {
+    const form = internals.form;
+    if (message === null || form === null || sending !== form) return;
+    event.preventDefault();
+    say();
+    // After the browser has gone to a wrong field of its own, that may come later in the form.
+    if (firstWrong(form) === host) setTimeout(() => host.focus());
+  };
+  listenToSends();
   field.addEventListener('input', input);
   field.addEventListener('change', change);
-  host.addEventListener('invalid', say);
+  host.addEventListener('invalid', invalid);
   report(host, internals, field);
   return () => {
     field.removeEventListener('input', input);
     field.removeEventListener('change', change);
-    host.removeEventListener('invalid', say);
+    host.removeEventListener('invalid', invalid);
   };
 }
 
