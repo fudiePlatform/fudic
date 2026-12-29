@@ -31,6 +31,11 @@
 }
 
 /* What goes under the label, close to its text. */
-:where(.room) {
+:where(label + .room) {
   margin-block-start: calc(-1 * var(--guide-space-2));
+}
+
+/* With no label of its own, its first line is beside the control. */
+:where(.room:first-child) {
+  margin-block-start: calc((2.75rem - var(--guide-text-sm) * var(--guide-leading-normal)) / 2);
 }

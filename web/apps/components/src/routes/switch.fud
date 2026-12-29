@@ -15,6 +15,15 @@
   <meta property="og:description" content="Un ajuste que está encendido o apagado, y se aplica al momento.">
   <meta property="og:url" content="https://fudic.dev/components/switch">
   <meta property="og:site_name" content="Fudic">
+  <style>
+    .choice {
+      display: flex;
+      align-items: center;
+    }
+    .choice label {
+      margin: 0;
+    }
+  </style>
 </head>
 
 @section nav {
@@ -85,13 +94,29 @@
   <li>Si la necesitas en otro sitio, escríbela tú: <code>&lt;label for="news"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-switch&gt;</code>. El interruptor no pinta ninguna.</li>
 </ul>
 
+<p>Una etiqueta tuya la colocas tú. Para ponerla al lado y a la misma altura, basta con una fila:</p>
+
 <div class="live" lang="en" translate="no">
-  <label for="news">News <small>(once a month)</small></label>
-  <fud-switch id="news" name="news" .help="You can leave whenever you want."></fud-switch>
+  <div class="choice">
+    <fud-switch id="news" name="news"></fud-switch>
+    <label for="news">News <small>(once a month)</small></label>
+  </div>
 </div>
 
-<ui-code><pre translate="no"><code>&lt;label for="news"&gt;News &lt;small&gt;(once a month)&lt;/small&gt;&lt;/label&gt;
-&lt;fud-switch id="news" name="news" .help="You can leave whenever you want."&gt;&lt;/fud-switch&gt;</code></pre></ui-code>
+<ui-code><pre translate="no"><code>&lt;div class="choice"&gt;
+  &lt;fud-switch id="news" name="news"&gt;&lt;/fud-switch&gt;
+  &lt;label for="news"&gt;News &lt;small&gt;(once a month)&lt;/small&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  .choice &#123;
+    display: flex;
+    align-items: center;
+  &#125;
+  .choice label &#123;
+    margin: 0;
+  &#125;
+&lt;/style&gt;</code></pre></ui-code>
 
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>

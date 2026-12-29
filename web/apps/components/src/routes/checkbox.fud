@@ -15,6 +15,15 @@
   <meta property="og:description" content="Algo que se acepta, o una de varias cosas que se eligen.">
   <meta property="og:url" content="https://fudic.dev/components/checkbox">
   <meta property="og:site_name" content="Fudic">
+  <style>
+    .choice {
+      display: flex;
+      align-items: center;
+    }
+    .choice label {
+      margin: 0;
+    }
+  </style>
 </head>
 
 @section nav {
@@ -71,13 +80,29 @@
   <li>Dila en positivo: «Quiero el resumen», y no «No quiero el resumen». Marcar para decir que no confunde.</li>
 </ul>
 
+<p>Una etiqueta tuya la colocas tú. Para ponerla al lado y a la misma altura, basta con una fila:</p>
+
 <div class="live" lang="en" translate="no">
-  <label for="call">Call me <small>(before you come)</small></label>
-  <fud-checkbox id="call" name="call"></fud-checkbox>
+  <div class="choice">
+    <fud-checkbox id="call" name="call"></fud-checkbox>
+    <label for="call">Call me <small>(before you come)</small></label>
+  </div>
 </div>
 
-<ui-code><pre translate="no"><code>&lt;label for="call"&gt;Call me &lt;small&gt;(before you come)&lt;/small&gt;&lt;/label&gt;
-&lt;fud-checkbox id="call" name="call"&gt;&lt;/fud-checkbox&gt;</code></pre></ui-code>
+<ui-code><pre translate="no"><code>&lt;div class="choice"&gt;
+  &lt;fud-checkbox id="call" name="call"&gt;&lt;/fud-checkbox&gt;
+  &lt;label for="call"&gt;Call me &lt;small&gt;(before you come)&lt;/small&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  .choice &#123;
+    display: flex;
+    align-items: center;
+  &#125;
+  .choice label &#123;
+    margin: 0;
+  &#125;
+&lt;/style&gt;</code></pre></ui-code>
 
 <h2 id="fudic">Con un formulario de fudic</h2>
 <p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>

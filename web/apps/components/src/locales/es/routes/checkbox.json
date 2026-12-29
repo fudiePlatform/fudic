@@ -150,119 +150,125 @@
       "where": "src/routes/checkbox.fud",
       "at": 24
     },
+    "9d367360": {
+      "source": "Una etiqueta tuya la colocas tú. Para ponerla al lado y a la misma altura, basta con una fila:",
+      "translation": "Una etiqueta tuya la colocas tú. Para ponerla al lado y a la misma altura, basta con una fila:",
+      "where": "src/routes/checkbox.fud",
+      "at": 25
+    },
     "1ad15c5c": {
       "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
       "translation": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
       "where": "src/routes/checkbox.fud",
-      "at": 25
+      "at": 26
     },
     "eb9a7de4": {
       "source": "La regla <0>required</0> no sirve aquí: una casilla sin marcar ya tiene un valor, <1>false</1>. Para lo que hay que aceptar, <2>escribe la tuya</2>:",
       "translation": "La regla <0>required</0> no sirve aquí: una casilla sin marcar ya tiene un valor, <1>false</1>. Para lo que hay que aceptar, <2>escribe la tuya</2>:",
       "where": "src/routes/checkbox.fud",
-      "at": 26
+      "at": 27
     },
     "6542e6ac": {
       "source": "En la página, la casilla solo necesita su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
       "translation": "En la página, la casilla solo necesita su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
       "where": "src/routes/checkbox.fud",
-      "at": 27
+      "at": 28
     },
     "58a8fcef": {
       "source": "Escribe su <0>name</0> en <1><fud-checkbox></1>. Marcada envía <2>on</2>, o lo que digas en <3>.value</3>. Desmarcada no envía nada. <4>name</4> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.",
       "translation": "Escribe su <0>name</0> en <1><fud-checkbox></1>. Marcada envía <2>on</2>, o lo que digas en <3>.value</3>. Desmarcada no envía nada. <4>name</4> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.",
       "where": "src/routes/checkbox.fud",
-      "at": 28
+      "at": 29
     },
     "5d28f177": {
       "source": "Varias con el mismo <0>name</0> envían el <1>.value</1> de cada una que esté marcada. Ponlas en un <2><fieldset></2> con su <3><legend></3>, que dice de qué son.",
       "translation": "Varias con el mismo <0>name</0> envían el <1>.value</1> de cada una que esté marcada. Ponlas en un <2><fieldset></2> con su <3><legend></3>, que dice de qué son.",
       "where": "src/routes/checkbox.fud",
-      "at": 29
+      "at": 30
     },
     "40456f5c": {
       "source": "Con <0>.required</0>, el formulario no se envía hasta marcarla. El mensaje sale debajo y en el idioma de la página.",
       "translation": "Con <0>.required</0>, el formulario no se envía hasta marcarla. El mensaje sale debajo y en el idioma de la página.",
       "where": "src/routes/checkbox.fud",
-      "at": 30
+      "at": 31
     },
     "60b07ccc": {
       "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien cambia la casilla.",
       "translation": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien cambia la casilla.",
       "where": "src/routes/checkbox.fud",
-      "at": 31
+      "at": 32
     },
     "75b7bb69": {
       "source": "El lector de pantalla la anuncia como casilla, con su texto y su estado: marcada, desmarcada o a medias.",
       "translation": "El lector de pantalla la anuncia como casilla, con su texto y su estado: marcada, desmarcada o a medias.",
       "where": "src/routes/checkbox.fud",
-      "at": 32
+      "at": 33
     },
     "69d64f8e": {
       "source": "También lee la ayuda y, cuando lo hay, el error.",
       "translation": "También lee la ayuda y, cuando lo hay, el error.",
       "where": "src/routes/checkbox.fud",
-      "at": 33
+      "at": 34
     },
     "c48b7a29": {
       "source": "Cambia con la barra espaciadora, y también al pulsar su texto.",
       "translation": "Cambia con la barra espaciadora, y también al pulsar su texto.",
       "where": "src/routes/checkbox.fud",
-      "at": 34
+      "at": 35
     },
     "5fbc43c8": {
       "source": "El estado no depende solo del color: marcada lleva una marca, y a medias, una raya.",
       "translation": "El estado no depende solo del color: marcada lleva una marca, y a medias, una raya.",
       "where": "src/routes/checkbox.fud",
-      "at": 35
+      "at": 36
     },
     "3ed66472": {
       "source": "Un dedo tiene 44 × 44 píxeles para pulsarla, aunque se dibuje más pequeña.",
       "translation": "Un dedo tiene 44 × 44 píxeles para pulsarla, aunque se dibuje más pequeña.",
       "where": "src/routes/checkbox.fud",
-      "at": 36
+      "at": 37
     },
     "e59a7c63": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "where": "src/routes/checkbox.fud",
-      "at": 37
+      "at": 38
     },
     "8f606935": {
       "source": "El texto, el aspecto y los tres estados se pintan en el servidor. Su código se ejecuta cuando alguien la toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
       "translation": "El texto, el aspecto y los tres estados se pintan en el servidor. Su código se ejecuta cuando alguien la toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
       "where": "src/routes/checkbox.fud",
-      "at": 38
+      "at": 39
     },
     "554c8aaa": {
       "source": "Hay dos que sí despiertan al cargar, y solo ellas: la que está a medias, porque HTML no tiene un atributo para ese estado y sonaría desmarcada, y <0>la que lleva tu propio <1><label></1></0>.",
       "translation": "Hay dos que sí despiertan al cargar, y solo ellas: la que está a medias, porque HTML no tiene un atributo para ese estado y sonaría desmarcada, y <0>la que lleva tu propio <1><label></1></0>.",
       "where": "src/routes/checkbox.fud",
-      "at": 39
+      "at": 40
     },
     "4929c456": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "where": "src/routes/checkbox.fud",
-      "at": 40
+      "at": 41
     },
     "ca4bd576": {
       "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
       "translation": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
       "where": "src/routes/checkbox.fud",
-      "at": 41
+      "at": 42
     },
     "29556f25": {
       "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
       "translation": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
       "where": "src/routes/checkbox.fud",
-      "at": 42
+      "at": 43
     },
     "6b0055b8": {
       "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "translation": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "where": "src/routes/checkbox.fud",
-      "at": 43
+      "at": 44
     }
   }
 }
