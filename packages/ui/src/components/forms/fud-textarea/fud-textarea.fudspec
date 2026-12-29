@@ -181,3 +181,29 @@ criterion empty-it-is-as-tall-as-its-rows
     props six
   then
     min-height role:textbox/"Message" 130
+
+criterion without-a-limit-there-is-no-counter
+  given
+    props base
+  then
+    count fud-textarea>data 0
+
+criterion the-counter-follows-what-is-written-and-stops-nobody
+  given
+    props counted
+  when
+    type role:textbox/"Message" "teen and more"
+  then
+    text fud-textarea>data "17 / 10"
+    value role:textbox/"Message" "Fourteen and more"
+    text role:status "17 of 10 characters"
+
+criterion the-counter-is-there-with-the-error-and-nothing-moves
+  given
+    props counted
+  when
+    measured fud-textarea
+    refused fud-textarea "We need the date."
+  then
+    as-tall fud-textarea
+    visible fud-textarea>data

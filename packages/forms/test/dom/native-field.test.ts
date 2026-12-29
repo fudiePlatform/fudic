@@ -576,3 +576,80 @@ describe('what the page says is wrong with it', () => {
     expect(field.getAttribute('aria-invalid')).toBe('true');
   });
 });
+
+describe('how much of its limit is used', () => {
+  const html = (value = 'Four') => `<input id="f" value="${value}"><i data-count="10"></i><p data-count-words="%n of %max characters"></p>`;
+  const parts = (el: Host) => {
+    const [shown, said] = ['[data-count]', '[data-count-words]'].map((it) => el.shadowRoot!.querySelector(it)!);
+    return { shown: shown!, said: said! };
+  };
+
+  it('is shown as it is written, past the limit too', () => {
+    const { el, field, edit } = host(html());
+    const { shown } = parts(el);
+    expect(shown.textContent).toBe('4 / 10');
+    edit(() => (field.value = 'Twelve chars'));
+    expect(shown.textContent).toBe('12 / 10');
+    expect(shown.hasAttribute('data-over')).toBe(true);
+    el.formResetCallback();
+    expect(shown.textContent).toBe('4 / 10');
+    expect(shown.hasAttribute('data-over')).toBe(false);
+  });
+
+  it('is told near the end, once the user stops, and not when it starts there', () => {
+    vi.useFakeTimers();
+    try {
+      const { el, field, edit } = host(html('Nine char'));
+      const { said } = parts(el);
+      vi.runAllTimers();
+      expect(said.textContent).toBe('');
+      edit(() => (field.value = 'Ten charac'));
+      expect(said.textContent).toBe('');
+      edit(() => (field.value = 'Eleven char'));
+      vi.advanceTimersByTime(1000);
+      expect(said.textContent).toBe('11 of 10 characters');
+      // The same length again is nothing new to tell.
+      edit(() => (field.value = 'Eleven chat'));
+      expect(vi.getTimerCount()).toBe(0);
+      edit(() => (field.value = 'Few'));
+      expect(said.textContent).toBe('');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('follows its control, and nothing once it leaves the page', () => {
+    const { email } = formOf({ email: control('Ana') });
+    const { el } = host('<input id="f"><i data-count="10"></i>', [email]);
+    const { shown } = parts(el);
+    expect(shown.textContent).toBe('3 / 10');
+    email.set('Marta');
+    expect(shown.textContent).toBe('5 / 10');
+    el.remove();
+    email.set('X');
+    expect(shown.textContent).toBe('5 / 10');
+  });
+
+  it('counts again when it comes back to the page', () => {
+    const { el, field, edit } = host(html());
+    el.remove();
+    edit(() => (field.value = 'Five!'));
+    expect(parts(el).shown.textContent).toBe('4 / 10');
+    document.body.append(el);
+    expect(parts(el).shown.textContent).toBe('5 / 10');
+    edit(() => (field.value = 'Six!!!'));
+    expect(parts(el).shown.textContent).toBe('6 / 10');
+  });
+
+  it('counts what it finds when it comes up over what the server painted', () => {
+    const { el, field } = host(html());
+    field.value = 'Seven!!';
+    el.h([]);
+    expect(parts(el).shown.textContent).toBe('7 / 10');
+  });
+
+  it('a control with nothing in it counts none', () => {
+    const { el } = host('<input id="f"><i data-count="10"></i>', [formOf({ email: control<string | null>(null) }).email]);
+    expect(parts(el).shown.textContent).toBe('0 / 10');
+  });
+});

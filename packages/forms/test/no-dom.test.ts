@@ -115,6 +115,7 @@ describe('zero DOM', () => {
         relative(SRC, f).startsWith('dom') ||
         relative(SRC, f) === 'element.ts' ||
         relative(SRC, f) === 'field-element.ts' ||
+        relative(SRC, f) === 'submit-element.ts' ||
         relative(SRC, f) === 'relay.ts',
     );
     expect(browser).toEqual([]);
@@ -128,6 +129,7 @@ describe('zero DOM', () => {
     const browser = new Set([
       ...(await reachable(join(SRC, 'element.ts'))),
       ...(await reachable(join(SRC, 'field-element.ts'))),
+      ...(await reachable(join(SRC, 'submit-element.ts'))),
       ...(await reachable(join(SRC, 'dom', 'index.ts'))),
     ]);
     const all = await sources(SRC);

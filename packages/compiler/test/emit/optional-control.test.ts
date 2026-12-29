@@ -51,10 +51,10 @@ describe('a field with an optional control', () => {
   });
 
   it('answers to a form by itself only when nobody has to give it its control', () => {
-    const base = (type: string, html = '<input id="f" control=@ctrl>', bridge = ' shadowrootreferencetarget="f"'): string => {
+    const base = (type: string, html = '<input id="f" control=@ctrl>', bridge = ' shadowrootreferencetarget="f"', marker = 'formassociated'): string => {
       const io = memoryIo({
         '/page.fud': '<link rel="component" href="./x-f.fud">\n<html><head></head><body><x-f></x-f></body></html>\n',
-        '/x-f.fud': `@code {\n  const { ctrl } = props<{ ${type} }>();\n}\n<x-f><template shadowrootmode="open" formassociated${bridge}>${html}</template></x-f>\n`,
+        '/x-f.fud': `@code {\n  const { ctrl } = props<{ ${type} }>();\n}\n<x-f><template shadowrootmode="open" ${marker}${bridge}>${html}</template></x-f>\n`,
       });
       const one = resolveComponents('/page.fud', io);
       return /extends (\w+)/u.exec(emitComponentClientModule(one, one.components.get('x-f')!))![1]!;
@@ -64,6 +64,9 @@ describe('a field with an optional control', () => {
     expect(base('ctrl?: Control<unknown>', '<input id="f">')).toBe('FudicFieldElement');
     // With no field named there is none to answer with.
     expect(base('ctrl?: Control<unknown>', undefined, '')).toBe('FudicControlElement');
+    // One that sends its form holds no value, and nothing else in it has to move for it to come up.
+    expect(base('label?: string', '<b>Send</b>', '', 'formassociated="submit"')).toBe('FudicSubmitElement');
+    expect(base('label?: string', '<b>Send</b>', '', 'formassociated="other"')).toBe('FudicControlElement');
   });
 
   it('binds a type that is a prop as its types say, when they all are the same field', () => {

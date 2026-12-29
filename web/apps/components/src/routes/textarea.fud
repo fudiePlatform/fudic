@@ -91,6 +91,8 @@
 <ul>
   <li><code>.maxlength</code> no deja escribir más, y lo que sobra al pegar un texto se pierde sin aviso. Di el límite en <code>.help</code>, para que se sepa antes de empezar.</li>
   <li>Con un formulario de fudic, usa la regla <code>max-length</code>: deja pegarlo todo y dice que sobra, y nadie pierde lo que traía.</li>
+  <li>El contador es opcional. <code>.counter=@@(500)</code> enseña cuánto llevas: <code>480 / 500</code>. Sale al lado de la ayuda y sigue ahí con el error, que es cuando más falta hace.</li>
+  <li>El contador no corta: solo informa. Un lector de pantalla no lo oye en cada tecla, porque no dejaría escribir. Lo dice cuando paras, y solo cerca del límite.</li>
 </ul>
 
 <h2 id="accessibility">Accesibilidad</h2>

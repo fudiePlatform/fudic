@@ -25,36 +25,10 @@
     /** Round ends; with an icon alone, a full circle. */
     round?: boolean;
   }>();
-
-  // A button in a shadow root belongs to no form outside it, so the form gets a native one that
-  // nobody sees: the one Enter presses, and the one this presses.
-  let native: HTMLButtonElement | null = null;
-
-  function guard(event: Event) {
-    // The page already heard the press on this component: it does not hear another one.
-    event.stopPropagation();
-    if (disabled || loading) event.preventDefault();
-  }
-
-  onConnect((host) => {
-    const button = document.createElement("button");
-    button.type = "submit";
-    button.hidden = true;
-    button.slot = "native";
-    if (form !== undefined) button.setAttribute("form", form);
-    button.addEventListener("click", guard);
-    host.append(button);
-    native = button;
-    return () => button.remove();
-  });
-
-  function send() {
-    native?.click();
-  }
 }
 
-<fud-submit data-block=@(block ? "" : undefined)>
-  <template shadowrootmode="open" shadowrootdelegatesfocus formassociated shadowrootadoptedstylesheets="press">
+<fud-submit data-block=@(block ? "" : undefined) data-off=@(disabled || loading ? "" : undefined) form=@form>
+  <template shadowrootmode="open" shadowrootdelegatesfocus formassociated="submit" shadowrootadoptedstylesheets="press">
     <fud-button
       exportparts="button"
       .variant=@variant
@@ -64,7 +38,6 @@
       .round=@round
       .disabled=@disabled
       .loading=@loading
-      .loadingLabel=@loadingLabel
-      @click=@send><slot name="start" slot="start"></slot><slot></slot><slot name="end" slot="end"></slot></fud-button>
+      .loadingLabel=@loadingLabel><slot name="start" slot="start"></slot><slot></slot><slot name="end" slot="end"></slot></fud-button>
   </template>
 </fud-submit>

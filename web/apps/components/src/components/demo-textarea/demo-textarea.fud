@@ -55,6 +55,7 @@
       <fud-textarea
         .label=@t("Message")
         .help=@t("Between 10 and 500 characters.")
+        .counter=@(500)
         .required=@(true)
         control=@contactForm.message></fud-textarea>
       <fud-submit>Send</fud-submit>

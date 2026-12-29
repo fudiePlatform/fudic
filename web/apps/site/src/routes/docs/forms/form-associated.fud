@@ -26,6 +26,7 @@
         <li><a href="#marker">formassociated</a></li>
         <li><a href="#bridge">El label: shadowrootreferencetarget</a></li>
         <li><a href="#label">El label va fuera</a></li>
+        <li><a href="#submit">Un botón que envía</a></li>
         <li><a href="#cost">Cuándo se descarga</a></li>
         <li><a href="#mdn">El estándar, en MDN</a></li>
       </ul>
@@ -91,6 +92,15 @@
 <pre translate="no"><code>&lt;app-label&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;/app-label&gt;
 &lt;app-input id="email" control=@@userForm.email&gt;&lt;/app-input&gt;</code></pre>
 </ui-code>
+
+<h2 id="submit">Un botón que envía</h2>
+
+<p>Un componente que envía su formulario no tiene valor: escribe <code>formassociated="submit"</code>. Fudic le da al formulario un botón nativo que nadie ve, así que también se envía con Intro, y pulsar el componente lo pulsa.</p>
+
+<ul>
+  <li>Con un <code>form</code> en el host, envía el formulario con ese <code>id</code>, aunque esté fuera de él.</li>
+  <li>Con <code>data-off</code> en el host, no envía nada. Es para un botón desactivado o que ya está enviando.</li>
+</ul>
 
 <h2 id="cost">Cuándo se descarga</h2>
 

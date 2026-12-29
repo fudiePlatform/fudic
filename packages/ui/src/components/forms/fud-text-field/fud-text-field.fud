@@ -27,6 +27,7 @@
     autocomplete,
     minlength,
     maxlength,
+    counter,
     pattern,
   } = props<{
     /** The field of a form of fudic. It is written `control=@signup.email`, as on an `<input>`. */
@@ -59,10 +60,49 @@
     minlength?: number;
     /** The most characters it lets write. */
     maxlength?: number;
+    /**
+     * The limit it counts up to: `480 / 500`, beside the help. Without it there is no counter. It
+     * stops nobody: what does is `maxlength`, or the rule of your form. A screen reader hears it near the end.
+     */
+    counter?: number;
     /** The regular expression it has to match, for the rules of the browser. Say it in `help` too. */
     pattern?: string;
   }>();
 }
+
+<head>
+  <style>
+    /* What is used of the limit, beside the help and never under it: it is there with the error too. */
+    .foot {
+      display: flex;
+      gap: var(--guide-space-3);
+    }
+    .room {
+      flex: 1;
+      min-inline-size: 0;
+    }
+    .count {
+      margin-block-start: var(--guide-space-1);
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+      font-variant-numeric: tabular-nums;
+      line-height: var(--guide-leading-normal);
+      white-space: nowrap;
+    }
+    .count[data-over] {
+      color: var(--guide-danger);
+      font-weight: bold;
+    }
+    .status {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  </style>
+</head>
 
 <fud-text-field>
   <template
@@ -99,17 +139,23 @@
         control=@ctrl>
       <slot name="end"></slot>
     </div>
-    <div class="room">
-      <span id="help" class="help" part="help">@help</span>
-      <fud-error id="said" part="error" data-page-error>@error</fud-error>
-      <fud-error
-        id="wrong"
-        part="error"
-        data-value-missing=@t("Fill in this field.")
-        data-type-mismatch=@(type === "email" ? t("That does not look like an email.") : t("That does not look like a web address."))
-        data-too-short=@(minlength === undefined ? undefined : t("It is too short. The minimum is {n}.", { n: minlength }))
-        data-pattern-mismatch=@t("It does not have the right format.")
-        error=@ctrl></fud-error>
+    <div class="foot">
+      <div class="room">
+        <span id="help" class="help" part="help">@help</span>
+        <fud-error id="said" part="error" data-page-error>@error</fud-error>
+        <fud-error
+          id="wrong"
+          part="error"
+          data-value-missing=@t("Fill in this field.")
+          data-type-mismatch=@(type === "email" ? t("That does not look like an email.") : t("That does not look like a web address."))
+          data-too-short=@(minlength === undefined ? undefined : t("It is too short. The minimum is {n}.", { n: minlength }))
+          data-pattern-mismatch=@t("It does not have the right format.")
+          error=@ctrl></fud-error>
+      </div>
+      @if (counter !== undefined) {
+        <data class="count" part="count" aria-hidden="true" data-count=@counter>@(ctrl === undefined ? (value ?? "").length : "–") / @counter</data>
+        <span class="status" role="status" data-count-words=@t("%n of %max characters")></span>
+      }
     </div>
   </template>
 </fud-text-field>

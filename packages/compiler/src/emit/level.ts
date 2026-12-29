@@ -24,7 +24,7 @@
 
 import { allComponents, componentOf, type ComponentGraph, type DocumentGraph, type ResolvedComponent } from './resolve.js';
 import type { ElementNode, HtmlContent } from '../html/index.js';
-import { bridgeOf, classifyAttribute, isFormAssociated, shadowOptionsOf, type ShadowOptions } from '../binding/index.js';
+import { bridgeOf, classifyAttribute, isFormAssociated, sendsForm, shadowOptionsOf, type ShadowOptions } from '../binding/index.js';
 import { blocksOf, collectTemplateJs } from './constructs.js';
 import { storeImports } from './stores.js';
 import { codeOf, codeOfDocument, type ExtractedCode } from './oxc-code.js';
@@ -205,6 +205,7 @@ export function isIntrinsicallyHydratable(comp: ResolvedComponent): boolean {
     code.clientRuns ||
     code.di.some((d) => d.kind === 'inject') ||
     hasHookup(comp) ||
+    (comp.doc.template !== undefined && sendsForm(comp.doc.template)) ||
     passesFunctionIn(comp.source, comp.doc.host === undefined ? templateOf(comp) : [comp.doc.host], code.clientFunctions) ||
     setsElementPropertyIn(comp.source, templateOf(comp)) ||
     viewReadsIn(comp.source, templateOf(comp), storeImports(comp))

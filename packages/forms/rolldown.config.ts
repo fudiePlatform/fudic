@@ -80,6 +80,8 @@ const PIECES: Readonly<Record<string, string>> = {
   element: 'src/element.ts',
   // A control-component whose control is optional: the native half, for who needs it.
   'field-element': 'src/field-element.ts',
+  // One that sends its form (`formassociated="submit"`).
+  'submit-element': 'src/submit-element.ts',
   // The browser half: one binder per shape of field, which is why there is no `switch`.
   wiring: 'bundle/wiring.ts',
   'bind-form': 'src/dom/bind-form.ts',
@@ -143,6 +145,7 @@ const FRONTIERS: Readonly<Record<string, string>> = {
   'src/messages.ts': 'messages',
   'src/element.ts': 'element',
   'src/field-element.ts': 'field-element',
+  'src/submit-element.ts': 'submit-element',
   'src/native-field.ts': 'field-element',
   'src/validators/validator.ts': 'validators',
   'src/validators/server.ts': 'validators',

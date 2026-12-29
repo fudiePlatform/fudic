@@ -5,7 +5,8 @@
  * whose components always take a control does not download it.
  */
 
-import type { Cleanup } from '@fudic/core';
+import { effect, type Cleanup } from '@fudic/core';
+import { counter } from './count.js';
 import { FudicControlElement } from './element.js';
 import type { NativeField } from './field.js';
 import {
@@ -33,6 +34,55 @@ export abstract class FudicFieldElement extends FudicControlElement {
   /** What the page says is wrong with it, where its author marked it with `data-page-error`. */
   get #page(): PageError {
     return (this.#said ??= pageError(this.shadowRoot!.querySelector('[data-page-error]')));
+  }
+
+  #count: ((length: number) => void) | null = null;
+  #counting: Cleanup | null = null;
+
+  override h(props: readonly unknown[]): void {
+    super.h(props);
+    this.#follow();
+  }
+
+  override c(props: readonly unknown[]): void {
+    super.c(props);
+    this.#follow();
+  }
+
+  override u(props: readonly unknown[]): void {
+    super.u(props);
+    this.#follow();
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    // Moved in the page, it leaves and comes back.
+    if (this.#count !== null) this.#follow();
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#counting?.();
+    this.#counting = null;
+  }
+
+  /** Counts what is written, where its author asks for it: from the control, or from the field. */
+  #follow(): void {
+    this.#count ??= counter(this.shadowRoot!);
+    const count = this.#count;
+    const field = this.field();
+    if (count === null || field === null) return;
+    const { control } = this;
+    if (control === null) {
+      count(field.value.length);
+      if (this.#counting !== null) return;
+      const input = (): void => count(field.value.length);
+      field.addEventListener('input', input);
+      this.#counting = () => field.removeEventListener('input', input);
+      return;
+    }
+    this.#counting?.();
+    this.#counting = effect(() => count(String(control() ?? '').length));
   }
 
   /** The form it belongs to, as a native field says it. */
@@ -74,6 +124,7 @@ export abstract class FudicFieldElement extends FudicControlElement {
     const field = this.field();
     if (field === null || this.control !== null) return;
     resetField(field);
+    this.#count?.(field.value.length);
     report(this, this.internals, field, this.#message());
     this.#page.answer(field);
     tell(field, this.#message(), '');

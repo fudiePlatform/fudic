@@ -67,6 +67,7 @@ export {
   controlTarget,
   isRadio,
   isFormAssociated,
+  sendsForm,
   targetOfTypes,
   FORM_ASSOCIATED_ATTR,
   CONTROL_PROP,

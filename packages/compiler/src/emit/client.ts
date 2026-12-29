@@ -32,7 +32,7 @@ import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
 import { graphValue } from './component-value.js';
 import { messageOfField, planControls, type ControlPlan } from './controls.js';
-import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
+import { isFormAssociated, sendsForm, shadowOptionsOf } from '../binding/index.js';
 import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
 import { mayStayTags } from './page-level.js';
 import { rootContext } from './display.js';
@@ -428,7 +428,14 @@ function buildComponentClientModule(
   // One whose control nobody has to give answers to a form by itself then, and that is a class of
   // its own (`FudicFieldElement`): with a control that is always there, nobody downloads it.
   const fieldAlone = formAssociated && mayLackControl(hookup.controls, props);
-  const base = fieldAlone ? 'FudicFieldElement' : formAssociated ? 'FudicControlElement' : 'FudicElement';
+  // And one that sends its form is another.
+  const [base, module] = !formAssociated
+    ? ['FudicElement', '']
+    : sendsForm(comp.doc.template!)
+      ? ['FudicSubmitElement', 'submit-element']
+      : fieldAlone
+        ? ['FudicFieldElement', 'field-element']
+        : ['FudicControlElement', 'element'];
   // Each channel brings only its own name: a component with a signal of its own carries
   // `subscribe`, one that only reads a store carries `subscribeIf`, and one that does both
   // carries the two. Nothing pays for the channel it does not use (§6.20).
@@ -450,7 +457,7 @@ function buildComponentClientModule(
   ];
   const core = [...(formAssociated ? [] : ['FudicElement']), ...channels].join(', ');
   if (!formAssociated || channels.length > 0) w.line(`import { ${core} } from '@fudic/core';`);
-  if (formAssociated) w.line(`import { ${base} } from '@fudic/forms/${fieldAlone ? 'field-element' : 'element'}';`);
+  if (formAssociated) w.line(`import { ${base} } from '@fudic/forms/${module}';`);
   if (injects || provides) {
     // The two halves of resolving on this side: the helper the rewrite named, and the page's
     // tree, which turns the node the payload carried into the container it stands for.

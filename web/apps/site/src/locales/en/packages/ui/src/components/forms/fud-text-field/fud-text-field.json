@@ -22,7 +22,7 @@
       "source": "It is too short. The minimum is {n}.",
       "translation": "It is too short. The minimum is {n}.",
       "holes": {
-        "n": "minlength ?? 0"
+        "n": "minlength"
       },
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
       "at": 3
@@ -32,6 +32,12 @@
       "translation": "It does not have the right format.",
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
       "at": 4
+    },
+    "bfe6381b": {
+      "source": "%n of %max characters",
+      "translation": "%n of %max characters",
+      "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
+      "at": 5
     }
   }
 }

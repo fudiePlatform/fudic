@@ -29,6 +29,7 @@
         <li><a href="#example">Ejemplo</a></li>
         <li><a href="#fudic">Con un formulario de fudic</a></li>
         <li><a href="#native">Sin él</a></li>
+        <li><a href="#limit">El límite de caracteres</a></li>
         <li><a href="#label">La etiqueta</a></li>
         <li><a href="#password">Una contraseña</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
@@ -81,6 +82,13 @@
   <li>Lo que diga tu servidor va en <code>.error</code>. Se quita en cuanto se edita el campo, y nunca salen dos errores a la vez.</li>
   <li>Al enviar, el campo dice lo que haya en <code>.error</code>: vacíalo cuando el servidor conteste que sí.</li>
   <li>Tu página oye su <code>change</code>, y <a href="/docs/template-syntax/events#value"><code>$value</code></a> es lo escrito: <code>@@change=@@save($value)</code>.</li>
+</ul>
+
+<h2 id="limit">El límite de caracteres</h2>
+<ul>
+  <li><code>.maxlength</code> no deja escribir más. Di el límite en <code>.help</code>, para que se sepa antes de empezar.</li>
+  <li>El contador es opcional. <code>.counter=@@(500)</code> enseña cuánto llevas: <code>480 / 500</code>. Sale al lado de la ayuda y sigue ahí con el error, que es cuando más falta hace.</li>
+  <li>El contador no corta: solo informa. Un lector de pantalla no lo oye en cada tecla, porque no dejaría escribir. Lo dice cuando paras, y solo cerca del límite.</li>
 </ul>
 
 <h2 id="label">La etiqueta</h2>

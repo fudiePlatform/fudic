@@ -177,3 +177,29 @@ criterion it-fits-in-320-pixels
     props long
   then
     fits fud-text-field
+
+criterion without-a-limit-there-is-no-counter
+  given
+    props base
+  then
+    count fud-text-field>data 0
+
+criterion the-counter-follows-what-is-written-and-stops-nobody
+  given
+    props counted
+  when
+    type role:textbox/"Email" "teen and more"
+  then
+    text fud-text-field>data "17 / 10"
+    value role:textbox/"Email" "Fourteen and more"
+    text role:status "17 of 10 characters"
+
+criterion the-counter-is-there-with-the-error-and-nothing-moves
+  given
+    props counted
+  when
+    measured fud-text-field
+    refused fud-text-field "We need the date."
+  then
+    as-tall fud-text-field
+    visible fud-text-field>data

@@ -55,6 +55,12 @@ export function isFormAssociated(el: ElementNode): boolean {
   );
 }
 
+/** Whether the marker says `formassociated="submit"`: the component sends its form, and holds no value. */
+export function sendsForm(el: ElementNode): boolean {
+  const marker = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === FORM_ASSOCIATED_ATTR);
+  return marker?.value.length === 1 && marker.value[0]!.type === 'attribute-text' && marker.value[0]!.value === 'submit';
+}
+
 /**
  * The bind functions of `@fudic/forms/dom`: six chosen at compile time, one per FORM of
  * element (§3.2), plus `bindByType` for the `<input type="@t">` that has no compile-time

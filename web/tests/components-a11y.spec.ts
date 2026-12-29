@@ -513,6 +513,27 @@ test.describe('fud-textarea', () => {
     await expect(page.getByText('Your message is on its way.')).toHaveCount(0);
   });
 
+  test('the counter follows what is written, says it near the end, and stops nobody', async ({ page }) => {
+    await page.goto('/components/textarea');
+    const host = page.locator('demo-textarea fud-textarea').first();
+    const count = host.locator('data');
+    // Its form knows what it holds, and says it once the field is up.
+    await expect(count).toHaveText('– / 500');
+    // Told apart from the text of the field: it is not read on every key.
+    await expect(count).toHaveAttribute('aria-hidden', 'true');
+    const message = page.getByRole('textbox', { name: 'Message' });
+    await message.focus();
+    await expect(count).toHaveText('0 / 500');
+    await message.fill('x'.repeat(100));
+    await expect(count).toHaveText('100 / 500');
+    await expect(host.getByRole('status')).toBeEmpty();
+    await message.fill('x'.repeat(510));
+    await expect(count).toHaveText('510 / 500');
+    await expect(host.getByRole('status')).toHaveText('510 of 500 characters');
+    await expect(message).toHaveValue('x'.repeat(510));
+    await audit(page);
+  });
+
   test('empty, each form stops with its message and the focus on the field, and nothing for axe', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/components/textarea');

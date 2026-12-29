@@ -87,6 +87,7 @@ fud-textarea::part(box) &#123;
   <li><code>label</code>, <code>help</code> y <code>error</code> son la etiqueta, la ayuda y el error de cualquier campo.</li>
   <li><code>box</code> es el marco de un campo en el que se escribe, e <code>input</code> es donde se escribe. Están separados porque dentro del marco cabe también un icono o un botón.</li>
   <li><code>switch</code> es el interruptor, que no tiene marco.</li>
+  <li><code>count</code> es el contador de un campo de texto, si lo pides.</li>
   <li><code>button</code> es el botón, también en el de enviar y en el de vaciar.</li>
   <li><code>close</code> es la cruz de un diálogo. No se llama <code>button</code> para que no la cambies sin querer al cambiar tus botones.</li>
 </ul>

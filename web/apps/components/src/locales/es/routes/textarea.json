@@ -180,65 +180,77 @@
       "where": "src/routes/textarea.fud",
       "at": 29
     },
+    "a1712f00": {
+      "source": "El contador es opcional. <0>.counter=@(500)</0> enseña cuánto llevas: <1>480 / 500</1>. Sale al lado de la ayuda y sigue ahí con el error, que es cuando más falta hace.",
+      "translation": "El contador es opcional. <0>.counter=@(500)</0> enseña cuánto llevas: <1>480 / 500</1>. Sale al lado de la ayuda y sigue ahí con el error, que es cuando más falta hace.",
+      "where": "src/routes/textarea.fud",
+      "at": 30
+    },
+    "1989e300": {
+      "source": "El contador no corta: solo informa. Un lector de pantalla no lo oye en cada tecla, porque no dejaría escribir. Lo dice cuando paras, y solo cerca del límite.",
+      "translation": "El contador no corta: solo informa. Un lector de pantalla no lo oye en cada tecla, porque no dejaría escribir. Lo dice cuando paras, y solo cerca del límite.",
+      "where": "src/routes/textarea.fud",
+      "at": 31
+    },
     "c3eed41f": {
       "source": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "translation": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "where": "src/routes/textarea.fud",
-      "at": 30
+      "at": 32
     },
     "14a6bcf0": {
       "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "translation": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "where": "src/routes/textarea.fud",
-      "at": 31
+      "at": 33
     },
     "531dedd6": {
       "source": "Intro hace una línea nueva y no envía el formulario.",
       "translation": "Intro hace una línea nueva y no envía el formulario.",
       "where": "src/routes/textarea.fud",
-      "at": 32
+      "at": 34
     },
     "2bab0f54": {
       "source": "Al enviar con algo mal, el foco va al primer campo que lo está.",
       "translation": "Al enviar con algo mal, el foco va al primer campo que lo está.",
       "where": "src/routes/textarea.fud",
-      "at": 33
+      "at": 35
     },
     "65d3f3bf": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "where": "src/routes/textarea.fud",
-      "at": 34
+      "at": 36
     },
     "e9841b01": {
       "source": "Crecer, la etiqueta, la ayuda y el aspecto no usan JavaScript. El campo lo descarga para pertenecer a su formulario, porque un <0><textarea></0> dentro de un shadow root no se envía con el de fuera. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <1>no al cargar la página</1>.",
       "translation": "Crecer, la etiqueta, la ayuda y el aspecto no usan JavaScript. El campo lo descarga para pertenecer a su formulario, porque un <0><textarea></0> dentro de un shadow root no se envía con el de fuera. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <1>no al cargar la página</1>.",
       "where": "src/routes/textarea.fud",
-      "at": 35
+      "at": 37
     },
     "20e966a8": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "where": "src/routes/textarea.fud",
-      "at": 36
+      "at": 38
     },
     "1082a4f9": {
       "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "translation": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "where": "src/routes/textarea.fud",
-      "at": 37
+      "at": 39
     },
     "3c820834": {
       "source": "<0>Los catálogos</0>: traducir los mensajes del campo.",
       "translation": "<0>Los catálogos</0>: traducir los mensajes del campo.",
       "where": "src/routes/textarea.fud",
-      "at": 38
+      "at": 40
     },
     "74f39075": {
       "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "translation": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "where": "src/routes/textarea.fud",
-      "at": 39
+      "at": 41
     }
   }
 }

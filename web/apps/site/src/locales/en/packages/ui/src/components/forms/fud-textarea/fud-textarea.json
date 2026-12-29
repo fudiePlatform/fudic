@@ -10,10 +10,16 @@
       "source": "It is too short. The minimum is {n}.",
       "translation": "It is too short. The minimum is {n}.",
       "holes": {
-        "n": "minlength ?? 0"
+        "n": "minlength"
       },
       "where": "../../../packages/ui/src/components/forms/fud-textarea/fud-textarea.fud",
       "at": 1
+    },
+    "3793ff54": {
+      "source": "%n of %max characters",
+      "translation": "%n of %max characters",
+      "where": "../../../packages/ui/src/components/forms/fud-textarea/fud-textarea.fud",
+      "at": 2
     }
   }
 }

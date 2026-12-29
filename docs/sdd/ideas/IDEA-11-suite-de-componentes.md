@@ -24,9 +24,9 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-link-button` | aprobados (8) | aprobado | sí |
 | `fud-dialog` | aprobados (47) | aprobado | sí |
 | `fud-error` | aprobados (4) | aprobado | sí |
-| `fud-text-field` | aprobados (20) | aprobado | sí |
+| `fud-text-field` | 23: los 3 del contador, por aprobar | el contador, por aprobar | sí, reabierto |
 | `fud-switch` | aprobados (16) | aprobado | sí |
-| `fud-textarea` | 20, por aprobar | por aprobar | no |
+| `fud-textarea` | 23, por aprobar | por aprobar | no |
 | `fud-summary` | aprobados (6) | aprobado | sí |
 
 **Cerrado es cerrado** (Pedro, 2026-12-29): `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo

@@ -13,7 +13,9 @@ import {
   emitRouteModule,
   resolveDocument,
   resolveComponents,
+  controlTags,
   formAssociatedTags,
+  hydratableTags,
   type ComponentGraph,
   type DocumentGraph,
 } from '../../src/emit/index.js';
@@ -132,6 +134,15 @@ describe('the marker joins `fud-controls`, and never `fud-eager`', () => {
     expect(page).not.toContain('fud-eager');
     // The plain component of the same page hydrates too — and by gesture, not by this list.
     expect(page).not.toContain('app-plain"]');
+  });
+
+  it('a component that sends its form is in it, with nothing else in it that moves', () => {
+    const io = memoryIo({
+      '/page.fud': '<link rel="component" href="./x-send.fud">\n<html><head></head><body><x-send></x-send></body></html>\n',
+      '/x-send.fud': '<x-send><template shadowrootmode="open" formassociated="submit"><b>Send</b></template></x-send>\n',
+    });
+    const graph = resolveComponents('/page.fud', io);
+    expect(controlTags(graph, hydratableTags(graph))).toEqual(['x-send']);
   });
 
   it('a page with no control-component publishes no list at all', () => {

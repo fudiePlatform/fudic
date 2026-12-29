@@ -52,6 +52,10 @@
       "types": "./dist/field-element.d.ts",
       "import": "./dist/field-element.js"
     },
+    "./submit-element": {
+      "types": "./dist/submit-element.d.ts",
+      "import": "./dist/submit-element.js"
+    },
     "./package.json": "./package.json"
   },
   "fudic": {

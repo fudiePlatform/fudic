@@ -88,7 +88,7 @@ export const TEMPLATE_ATTRIBUTES: readonly TemplateAttribute[] = [
     insertText: 'formassociated',
     suggest: false,
     hover:
-      '**`formassociated`** · fudic\n\nMarks a control component: a fudic marker, not part of the standard, that fudic means to propose.\n\nIt decides its class (`FudicControlElement`), `delegatesFocus` and that it hydrates when the page loads. The bridge (`shadowrootreferencetarget`) is standard and the author writes it; fudic supplies the fallback where it is missing.',
+      '**`formassociated`** · fudic\n\nMarks a control component: a fudic marker, not part of the standard, that fudic means to propose.\n\nIt decides its class (`FudicControlElement`) and `delegatesFocus`. It hydrates when it is touched or its form is sent. A component that sends its form, and holds no value, says `formassociated="submit"`. The bridge (`shadowrootreferencetarget`) is standard and the author writes it; fudic supplies the fallback where it is missing.',
   },
 ];
 

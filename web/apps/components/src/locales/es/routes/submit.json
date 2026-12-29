@@ -96,9 +96,9 @@
       "where": "src/routes/submit.fud",
       "at": 15
     },
-    "bc64800c": {
-      "source": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan.",
-      "translation": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan.",
+    "f8a432c3": {
+      "source": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan, y no se ejecuta al cargar: espera a que lo pulsen o a un Intro en el formulario.",
+      "translation": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan, y no se ejecuta al cargar: espera a que lo pulsen o a un Intro en el formulario.",
       "where": "src/routes/submit.fud",
       "at": 16
     },

@@ -32,6 +32,12 @@
       "translation": "No tiene el formato correcto.",
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
       "at": 4
+    },
+    "bfe6381b": {
+      "source": "%n of %max characters",
+      "translation": "%n de %max caracteres",
+      "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
+      "at": 5
     }
   }
 }
