@@ -108,7 +108,7 @@
       color: var(--guide-muted);
     }
     .none:has(:checked:not(:focus-visible)) fud-icon {
-      opacity: 0;
+      visibility: hidden;
     }
     /* The radio is all of its star, and is not drawn. */
     input {

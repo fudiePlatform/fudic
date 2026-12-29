@@ -681,6 +681,13 @@ describe.each([
     expect(field.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('goes away too when the view put its text there after the field was followed', () => {
+    const { field, place, edit } = told(TAKEN);
+    place.replaceChildren(document.createTextNode(TAKEN));
+    edit(() => (field.value = 'E'));
+    expect(place.textContent).toBe('');
+  });
+
   it('the same one is said again once the page has taken it away', () => {
     const { field, place, edit, says } = told(TAKEN);
     edit(() => (field.value = 'E'));

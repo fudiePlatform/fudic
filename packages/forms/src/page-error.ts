@@ -27,8 +27,10 @@ export interface PageError {
 }
 
 export function pageError(place: Element | null, message: Element | null): PageError {
-  const nodes = place === null ? [] : [...place.childNodes];
-  const textOf = (): string => nodes.map((node) => node.textContent).join('');
+  /** The nodes of the view, while they are out of their place; `null` while they are in it. */
+  let out: readonly ChildNode[] | null = null;
+  // Read when it is asked, and not kept: the view may still be putting its text there.
+  const textOf = (): string => (out ?? [...(place?.childNodes ?? [])]).map((node) => node.textContent).join('');
   /** What the page said last, and whether the user has answered it. */
   let seen = textOf();
   let answered = false;
@@ -38,11 +40,16 @@ export function pageError(place: Element | null, message: Element | null): PageE
     if (wrong) field.setAttribute('aria-invalid', 'true');
     else field.removeAttribute('aria-invalid');
   };
+  const takeOut = (): void => {
+    out ??= [...place!.childNodes];
+    place!.replaceChildren();
+  };
   /** The page's own words, where they go. */
   const show = (field: Element): void => {
     answered = false;
     if (place === message) told = '';
-    place!.replaceChildren(...nodes);
+    if (out !== null) place!.replaceChildren(...out);
+    out = null;
     if (seen !== '') mark(field, true);
   };
 
@@ -51,7 +58,7 @@ export function pageError(place: Element | null, message: Element | null): PageE
       seen = textOf();
       if (answered || seen === '') return;
       answered = true;
-      for (const node of nodes) node.remove();
+      takeOut();
       mark(field, false);
     },
     look(field) {
@@ -66,8 +73,9 @@ export function pageError(place: Element | null, message: Element | null): PageE
     tell(field, text) {
       if (message === null || text === told) return;
       told = text;
-      if (text !== '') message.textContent = text;
-      else message.replaceChildren(...(place === message && !answered ? nodes : []));
+      if (place === message) takeOut();
+      message.textContent = text;
+      if (place === message && text === '' && !answered) show(field);
       mark(field, text !== '');
     },
     get telling() {
