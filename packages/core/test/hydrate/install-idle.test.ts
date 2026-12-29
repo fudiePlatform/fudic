@@ -441,6 +441,82 @@ describe('a form sent before what comes up at load is up (criterion 18)', () => 
   });
 });
 
+describe('an Enter before the button that sends the form is there', () => {
+  /** A form of two fields whose button comes with the code of `ins-send`, which the test holds. */
+  function form(parent: ParentNode): { field: HTMLInputElement; sent: () => number; arrive: () => void } {
+    const f = document.createElement('form');
+    f.innerHTML = '<input name="name"><input name="email">';
+    let sent = 0;
+    parent.appendChild(f);
+    return {
+      field: f.querySelector('input')!,
+      sent: () => sent,
+      arrive: () => {
+        const button = document.createElement('button');
+        button.type = 'submit';
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+          sent += 1;
+        });
+        f.appendChild(button);
+      },
+    };
+  }
+
+  function held(): { readonly until: Promise<void>; readonly release: () => void } {
+    let release!: () => void;
+    const until = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    return { until, release };
+  }
+
+  function enter(field: HTMLInputElement): void {
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, composed: true }));
+  }
+
+  it.each(['before', 'after'] as const)('in a form of the page, %s the rest is up', async (moment) => {
+    publish({ eager: ['ins-send'], state: [[0, 1], ['V']] });
+    app = document.createElement('div');
+    document.body.appendChild(app);
+    host('ins-send', 0, app);
+    const { field, sent, arrive } = form(app);
+    const { until, release } = held();
+    const { idle, open } = heldIdle();
+    const r = run({ idle }, { tag: 'ins-send', until });
+    if (moment === 'after') {
+      open();
+      await r.started;
+    }
+    enter(field);
+    await settle();
+    expect(sent()).toBe(0);
+    arrive();
+    release();
+    await settle();
+    expect(sent()).toBe(1);
+  });
+
+  it('in a form inside a component', async () => {
+    publish({ eager: ['ins-send'], state: [[0, 1, 2], ['F', 'V']], tree: { 'ins-form': ['ins-send'] } });
+    app = document.createElement('div');
+    document.body.appendChild(app);
+    const owner = host('ins-form', 0, app);
+    host('ins-send', 1, owner.shadowRoot!);
+    const { field, sent, arrive } = form(owner.shadowRoot!);
+    const { until, release } = held();
+    const { idle } = heldIdle();
+    run({ idle }, { tag: 'ins-send', until });
+    enter(field);
+    await settle();
+    expect(sent()).toBe(0);
+    arrive();
+    release();
+    await settle();
+    expect(sent()).toBe(1);
+  });
+});
+
 describe('the defaults', () => {
   it('the idle is requestIdleCallback with no timeout', async () => {
     const calls: unknown[][] = [];

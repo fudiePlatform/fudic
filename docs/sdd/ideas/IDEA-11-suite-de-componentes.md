@@ -18,30 +18,24 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 |---|---|---|---|
 | `fud-icon` | aprobados (12) | aprobado | sí |
 | `fud-spinner` | aprobados (9) | aprobado | sí |
-| `fud-button` | **por reaprobar**: eran 16 y con `round` son 17 | por aprobar | no |
-| `fud-submit` | por aprobar (10) | por aprobar | no |
-| `fud-reset` | por aprobar (6) | por aprobar | no |
-| `fud-link-button` | por aprobar (8) | por aprobar | no |
+| `fud-button` | aprobados (17) | aprobado | sí |
+| `fud-submit` | aprobados (10) | aprobado | sí |
+| `fud-reset` | aprobados (6) | aprobado | sí |
+| `fud-link-button` | aprobados (8) | aprobado | sí |
 | `fud-switch`, `fud-text-field`, `fud-dialog` | borradores sin criterios: **se rehacen** | — | no |
 
 SDD-96 (los iconos de la guía) está en `Hecho`.
 
-GitHub, en el commit `5729ba82`: todo en verde menos un test de navegador, que es el punto 1 de abajo.
+GitHub, en el commit `5729ba82`: todo en verde menos un test de navegador, el del Enter temprano, arreglado el
+2026-12-29.
 Ningún paquete baja de cobertura respecto a `main`.
 
 ### Por dónde seguir
 
-1. **Arreglar `fud-submit`: un Enter temprano se pierde.** Su botón nativo lo pone el código del componente.
-   Si alguien pulsa Enter en un campo antes de que ese código llegue, el navegador no encuentra botón de
-   enviar y no hace nada. Comprobado reteniendo `fud-submit.js` 4 segundos: con el código a tiempo dice
-   «Sent.»; sin él, nada. Por eso falla a veces
-   `web/tests/components-a11y.spec.ts`, «Enter in a field sends the form, once it is valid».
-   No se arregla esperando en el test.
-   - Ojo con la solución evidente, enviar cuando llegue la tecla repetida: un formulario de **un solo campo**
-     lo envía ya el navegador sin botón, y se enviaría dos veces.
-   - Primero el test que lo provoca siempre, con el código retenido.
-2. **Que Pedro apruebe** los criterios y el aspecto de los cuatro botones. Nunca se aprueba en su nombre.
-   Con su sí: `fudic approve <ruta del .fud>`, y `fudic_look`, `fudic_record look` y `fudic_record done`.
+1. **Hecho el 2026-12-29: el Enter temprano de `fud-submit`.** Lo espera el runtime
+   (`packages/core/src/hydrate/enter.ts`), así que vale para cualquier botón de enviar que ponga un
+   componente. El formulario de un solo campo lo envía el navegador, y no se toca.
+2. **Hecho el 2026-12-29: los cuatro botones**, aprobados por Pedro y cerrados.
 3. **Rehacer los tres borradores**, hablando antes sus props:
    - `fud-dialog`: avisa con `emit`/`bus:` y tiene que ser una prop función; solo sale centrado; el foco se
      iba a la cruz, y la cruz se montaba sobre el título. Falta decidir posiciones y tamaños, contando ya
@@ -110,7 +104,7 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
 - `fudic test` en `web/libs/ui` crea ficheros `.fudlog` que no van al repositorio: se borran.
 - Un `git push` dijo «Everything up-to-date» sin haber subido nada. Conviene comprobarlo con
   `git ls-remote origin worktree-fudic-ui`.
-- La cifra de JavaScript crítico (2,43 KiB en la portada, el README y `web/discovery/llms.ts`) es la suma de
+- La cifra de JavaScript crítico (2,44 KiB en la portada, el README y `web/discovery/llms.ts`) es la suma de
   los `modulepreload` de prioridad normal, con brotli de calidad 4, que es la de Cloudflare.
 
 ## Parte 2 — El mapa de la suite
@@ -132,10 +126,10 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 
 | Componente | Base | Estado o nota |
 |---|---|---|
-| `fud-button` | `<button>` | hecho, por aprobar |
-| `fud-submit` | `<button type="submit">`, JS | hecho, por aprobar; queda el Enter temprano |
-| `fud-reset` | `form.reset()`, JS | hecho, por aprobar |
-| `fud-link-button` | `<a>` | hecho, por aprobar |
+| `fud-button` | `<button>` | cerrado |
+| `fud-submit` | `<button type="submit">`, JS | cerrado |
+| `fud-reset` | `form.reset()`, JS | cerrado |
+| `fud-link-button` | `<a>` | cerrado |
 | Grupo de botones | `role="group"` con nombre | reutiliza `press` |
 | Menú | `popover` y patrón *menu button*, JS | flechas, Inicio, Fin y buscar por letra |
 | Barra de herramientas | patrón *toolbar*, JS | una sola parada de tabulador |

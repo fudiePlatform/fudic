@@ -182,7 +182,8 @@ export function installHydration(options: HydrationOptions): Hydration {
     }
     const path = event.composedPath();
     const target = path[0];
-    if (target === undefined || !onInstance(path)) return;
+    // An Enter counts anywhere: the button that sends its form may still be on its way (`enter.ts`).
+    if (target === undefined || (!onInstance(path) && (event as KeyboardEvent).key !== 'Enter')) return;
     // Nothing is up yet: the gesture waits for the runtime, and is repeated once it is in.
     withhold(event, target);
     const replay = replayer(event, target);

@@ -35,6 +35,7 @@ import {
 import { createCascade } from './cascade.js';
 import { createBusPrehydrator } from './bus.js';
 import { createCapturer } from './capture.js';
+import { createEnter } from './enter.js';
 import {
   deferredOnce,
   importDeferred,
@@ -301,7 +302,7 @@ export function startHydration(
     replay(); // 6 — one replay, and only on this path
   };
 
-  const capture = createCapturer({
+  const capturer = createCapturer({
     state,
     registry,
     ...hands,
@@ -453,6 +454,13 @@ export function startHydration(
       root: doc,
     });
   }
+  const eager = (): Promise<void> | null => eagerRunning;
+  // Before the capturer, which may hold the event: an Enter whose button is still to come.
+  const enter = createEnter(eager);
+  const capture = (event: Event): void => {
+    enter(event);
+    capturer(event);
+  };
   doc.dispatchEvent(new CustomEvent(READY_EVENT));
-  return { cells, capture, onPart, onPartsDone, eager: () => eagerRunning };
+  return { cells, capture, onPart, onPartsDone, eager };
 }

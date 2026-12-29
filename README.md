@@ -22,7 +22,7 @@ Fudic stops sending.
 
 - **100 · 100 · 100 · 100** in Lighthouse, on mobile and desktop
   ([how it is measured](https://fudic.dev/docs/performance/lighthouse))
-- **2.43 KiB** of JavaScript on the critical path ([what they are](https://fudic.dev/#standard))
+- **2.44 KiB** of JavaScript on the critical path ([what they are](https://fudic.dev/#standard))
 - **0 JS** on a page with no state ([why](https://fudic.dev/#standard))
 - **155/100 · A+** in Mozilla Observatory, 12 of 12 mandatory tests
   ([how to get it](https://fudic.dev/tutorials/observatory))

@@ -112,6 +112,30 @@ test.describe('fud-submit and fud-reset', () => {
     await expect(example(page).getByText('Sent.')).toBeVisible();
   });
 
+  test('an Enter before the code of the button arrives is not lost, and sends once', async ({ page }) => {
+    let release = (): void => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let asked = (): void => {};
+    const wanted = new Promise<void>((resolve) => {
+      asked = resolve;
+    });
+    await page.route(/\/fud-submit\.js/u, async (route) => {
+      asked();
+      await held;
+      await route.continue();
+    });
+    await page.goto('/components/reset');
+    await wanted;
+    const name = example(page).getByRole('textbox', { name: 'Name' });
+    await name.fill('Ana');
+    await name.press('Enter');
+    await expect(example(page).getByText('Sent.')).toHaveCount(0);
+    release();
+    await expect(example(page).getByText('Sent.')).toBeVisible();
+  });
+
   test('each one is pressed with the keyboard, and does its own', async ({ page }) => {
     await page.goto('/components/reset');
     const name = example(page).getByRole('textbox', { name: 'Name' });
