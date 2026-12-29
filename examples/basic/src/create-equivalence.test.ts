@@ -20,6 +20,17 @@ function tree(root: ParentNode): string {
   return lines.join('\n');
 }
 
+/**
+ * What a field shows, and the attribute that says it in HTML. The server writes that attribute, for
+ * who has no script yet; the browser writes what is seen. So what is compared is what is seen.
+ */
+function shown(el: Element): { readonly attr: string; readonly state: string } | null {
+  if (el instanceof HTMLOptionElement) return { attr: 'selected', state: String(el.selected) };
+  if (el instanceof HTMLTextAreaElement) return { attr: 'value', state: el.value };
+  if (!(el instanceof HTMLInputElement)) return null;
+  return el.type === 'checkbox' || el.type === 'radio' ? { attr: 'checked', state: String(el.checked) } : { attr: 'value', state: el.value };
+}
+
 function walk(parent: ParentNode, depth: number, out: string[]): void {
   const pad = '  '.repeat(depth);
   let text: string | null = null;
@@ -47,17 +58,19 @@ function walk(parent: ParentNode, depth: number, out: string[]): void {
     // not (SDD-83 §4.6): happy-dom's declarative shadow roots never do, its `attachShadow` does.
     const init = (el as Element & { shadowInit?: () => ShadowRootInit }).shadowInit?.();
     const delegates = init?.delegatesFocus === true;
+    const field = shown(el);
     const attrs = [...el.attributes]
       .filter((a) => a.name !== 'data-fud-id' && a.name !== 'data-fud-ioc' && !(a.name === 'class' && a.value === ''))
-      .filter((a) => !(delegates && a.name === 'tabindex'))
+      .filter((a) => !(delegates && a.name === 'tabindex') && a.name !== field?.attr)
       .map((a) => `${a.name}=${JSON.stringify(a.value)}`)
+      .concat(field === null ? [] : [`${field.attr}:${JSON.stringify(field.state)}`])
       .sort();
     out.push(`${pad}<${el.namespaceURI === 'http://www.w3.org/1999/xhtml' ? '' : `${el.namespaceURI}:`}${el.localName}${attrs.map((a) => ` ${a}`).join('')}>`);
     if (el.shadowRoot !== null) {
       out.push(`${pad}  #shadow`);
       walk(el.shadowRoot, depth + 2, out);
     }
-    walk(el, depth + 1, out);
+    if (!(el instanceof HTMLTextAreaElement)) walk(el, depth + 1, out);
   }
   flush();
 }
