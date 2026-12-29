@@ -258,7 +258,7 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 | 6 | Ficheros | `bindFile`, reglas `accept` y `max-size`, subidas | lista, quitar y arrastrar |
 | 7 | Slider, un extremo | `bindNumber` | enseñar el valor |
 | 8 | Tarjetas para elegir | radio y casilla | uno solo para una o varias opciones |
-| 9 | Combobox | nada | solo si aparece un caso que el select no cubra: buscar en una lista muy larga o en el servidor. Con JavaScript propio |
+| 9 | Combobox | nada | se hace (Pedro, 2026-12-29). Para buscar en una lista muy larga o en el servidor; el resto es del select. Con JavaScript propio |
 | 10 | Selección múltiple | varias casillas con el mismo `name` | con pocas opciones ya está hecho. Con muchas, va sobre el combobox |
 | 11 | Calendario y rango de fechas | nada | solo si no basta el del navegador |
 
