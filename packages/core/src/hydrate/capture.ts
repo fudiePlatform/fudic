@@ -109,6 +109,22 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
     };
   };
   /**
+   * The `change` of a field whose component is on its way. It does not cross the shadow boundary, so
+   * nothing above hears it; but no field changes without the focus or an `input` before, and those do.
+   * From them on it is listened for in the field itself, until its turn comes.
+   */
+  const holdChange = (event: Event, target: EventTarget, queue: (() => void)[]): void => {
+    if (event.type !== 'focusin' && event.type !== 'input') return;
+    const late = (change: Event): void => {
+      change.stopImmediatePropagation();
+      queue.push(replayer(change, target));
+    };
+    target.addEventListener('change', late, true);
+    queue.push(() => {
+      target.removeEventListener('change', late, true);
+    });
+  };
+  /**
    * An Escape this capturer does not hold, with gestures still waiting: the focus is not always in
    * what was pressed, and what they open is what it closes.
    */
@@ -133,6 +149,7 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
     if (queue !== undefined) {
       // PATH 2, still in flight: this one waits behind the first.
       queue.push(hold(event, hit.target));
+      holdChange(event, hit.target, queue);
       return;
     }
     if (state.hydrated.has(id)) {
@@ -152,6 +169,7 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
     // PATH 2. The half-done gesture must not take effect: it is replayed in full once
     // everything the user's handler presupposes alive is alive.
     const waiting = [hold(event, hit.target)];
+    holdChange(event, hit.target, waiting);
     pending.set(id, waiting);
     onCold(hit.host, id, () => {
       // Out of the queue BEFORE replaying, so each replay re-enters as path 1.
