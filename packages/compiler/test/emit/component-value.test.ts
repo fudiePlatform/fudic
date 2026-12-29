@@ -31,6 +31,9 @@ describe('the value of a component', () => {
     expect(typeOf(field('<div>@if (true) { <input id="f"> }</div>'))).toBe('string');
     expect(typeOf(field('<input id="f" type="number">'))).toBe('number | null');
     expect(typeOf(field('<select id="f" multiple></select>'))).toBe('string[]');
+    // The group of its radios: the one chosen, that the host answers.
+    expect(typeOf(field('<fieldset id="f">@foreach (const x of ["a"]) key (x) { <input type="radio" value=@x> }</fieldset>'))).toBe('string');
+    expect(typeOf(field('<fieldset id="f"><input></fieldset>'))).toBe('none');
     expect(valueOf(field('<input id="f" type="checkbox">'))).toMatchObject({ what: 'checked of the checkbox in <x-f>' });
   });
 

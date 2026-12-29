@@ -296,6 +296,87 @@ describe('a reset', () => {
   });
 });
 
+describe('a group of radios', () => {
+  const GROUP = (attrs = '', one = '') =>
+    `<fieldset id="f" ${attrs}><legend>Size</legend><input type="radio" name="r" value="s" ${one}><input type="radio" name="r" value="m"><input type="radio" name="r" value="l"></fieldset><p id="m"></p>`;
+  const radios = (el: Host) => [...el.shadowRoot!.querySelectorAll('input')];
+  /** What the user does: it is chosen, and says so. */
+  const choose = (radio: HTMLInputElement) => {
+    radio.checked = true;
+    for (const type of ['input', 'change']) radio.dispatchEvent(new Event(type, { bubbles: true }));
+  };
+
+  it('sends the one chosen, whichever it is, and nothing with none', () => {
+    const { el, said } = host(GROUP());
+    expect([el.value, said().value]).toEqual(['', null]);
+    const heard = vi.fn();
+    el.addEventListener('change', heard);
+    choose(radios(el)[2]!);
+    expect([el.value, said().value]).toEqual(['l', 'l']);
+    choose(radios(el)[1]!);
+    expect([el.value, said().value]).toEqual(['m', 'm']);
+    expect(heard).toHaveBeenCalledTimes(2);
+  });
+
+  it('a reset goes back to the one it started with', () => {
+    const { el, said } = host(GROUP('', 'checked'));
+    choose(radios(el)[1]!);
+    el.formResetCallback();
+    expect(said().value).toBe('s');
+    expect(radios(el).map((radio) => radio.checked)).toEqual([true, false, false]);
+  });
+
+  it('disabled, whole, sends nothing, and comes back as it was', () => {
+    const { el, field, said } = host(GROUP('', 'checked'));
+    el.formDisabledCallback(true);
+    expect([field.disabled, said().value]).toEqual([true, null]);
+    el.formDisabledCallback(false);
+    expect([field.disabled, said().value]).toEqual([false, 's']);
+  });
+
+  it('with an option out of use, another speaks for the group', () => {
+    const { el, said } = host(GROUP('', 'disabled'));
+    const [first, second] = radios(el);
+    for (const [radio, words] of [[first!, 'no'], [second!, 'Choose one']] as const) {
+      Object.defineProperty(radio, 'validity', { value: { valid: false, valueMissing: true } });
+      Object.defineProperty(radio, 'validationMessage', { value: words });
+    }
+    el.u([]);
+    expect(said()).toMatchObject({ value: null, valid: false, message: 'Choose one' });
+    for (const radio of radios(el)) radio.disabled = true;
+    el.u([]);
+    expect(said()).toMatchObject({ value: null, valid: true });
+  });
+
+  it('says that one is missing on the group, on leaving it and not on going through it', () => {
+    const { el, field } = host(GROUP());
+    const [first, second] = radios(el);
+    Object.defineProperty(first!, 'validity', { value: { valid: false, valueMissing: true } });
+    Object.defineProperty(first!, 'validationMessage', { value: 'Choose one' });
+    first!.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: second! }));
+    expect(field.hasAttribute('aria-invalid')).toBe(false);
+    first!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    expect(el.shadowRoot!.querySelector('#m')!.textContent).toBe('Choose one');
+    choose(second!);
+    expect(field.hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('with no option yet it says nothing, and hears the ones that come', () => {
+    const { el, field, said, update } = host('<fieldset id="f"></fieldset>');
+    expect(said()).toMatchObject({ value: null, valid: true });
+    update((group) => (group.innerHTML = '<input type="radio" name="r" value="new">'));
+    choose(field.querySelector('input')!);
+    expect([el.value, said().value]).toEqual(['new', 'new']);
+  });
+
+  it('pressing its label of the page chooses nothing', () => {
+    const { el } = host(GROUP());
+    el.click();
+    expect(el.value).toBe('');
+  });
+});
+
 describe('the page', () => {
   it('hears its change, once', () => {
     const { el, field, edit } = host('<input id="f">');

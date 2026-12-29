@@ -34,7 +34,7 @@
  */
 
 import { FudicElement, effect, type Cleanup } from '@fudic/core';
-import { isNativeField, sendOnEnter, type NativeField } from './field.js';
+import { fieldIn, isFieldTarget, sendOnEnter, type FieldTarget, type NativeField } from './field.js';
 import { RELAYED, relay } from './relay.js';
 import type { Control } from './types.js';
 
@@ -141,9 +141,10 @@ export abstract class FudicControlElement extends FudicElement {
     else this.moved();
   }
 
-  /** The value of its field, as a native one gives it. */
+  /** The value of its field, as a native one gives it. Of a group of radios, the one chosen. */
   get value(): string {
-    return this.field()?.value ?? '';
+    const field = this.field();
+    return field === null || (field !== this.target() && !this.checked) ? '' : field.value;
   }
 
   /** Whether its box is ticked, as a native one says it. */
@@ -153,7 +154,7 @@ export abstract class FudicControlElement extends FudicElement {
 
   /** The browser calls it when a `<fieldset>` around it, or its own attribute, disables it. */
   formDisabledCallback(disabled: boolean): void {
-    const field = this.field();
+    const field = this.target();
     if (field === null) return;
     this.#ownDisabled ??= field.disabled;
     field.disabled = disabled || this.#ownDisabled;
@@ -162,29 +163,36 @@ export abstract class FudicControlElement extends FudicElement {
   }
 
   /** Follows its field, when nobody has crossed a control. Here nobody does: a control is required. */
-  protected followField(_field: NativeField): Cleanup | null {
+  protected followField(_target: FieldTarget): Cleanup | null {
     return null;
   }
 
   /** Something other than the user has moved the field, and there is no control. */
   protected moved(): void {}
 
-  /** The native field its author named as the target of the bridge, or `null`. */
-  protected field(): NativeField | null {
+  /** What its author named as the target of the bridge: its field, the group of its radios, or `null`. */
+  protected target(): FieldTarget | null {
     const id = this.#fieldId();
-    const field = id === null ? null : (this.shadowRoot?.getElementById(id) ?? null);
-    return isNativeField(field) ? field : null;
+    const target = id === null ? null : (this.shadowRoot?.getElementById(id) ?? null);
+    return isFieldTarget(target) ? target : null;
+  }
+
+  /** The native field inside: of a group of radios, the one that speaks for them. */
+  protected field(): NativeField | null {
+    const target = this.target();
+    return target === null ? null : fieldIn(target);
   }
 
   /** Follows its control, or without one its field; and tells the page of a `change`. */
   #start(props: readonly unknown[]): void {
     this.#wire(props);
-    const field = this.field();
+    const field = this.target();
     if (field === null) return;
     // It does not cross the shadow boundary, unlike `input`: the page would never hear it.
     field.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })));
     // Where there is no bridge, pressing a `<label for>` of the page presses the host and nothing in
     // it. A field of text only needs the focus, that is delegated; a box has to be pressed.
+    // A group is not one box: its label names it and presses none of its radios.
     if (/^(checkbox|radio)$/u.test(field.type)) {
       this.addEventListener('click', (event) => {
         if (event.composedPath()[0] === this) field.click();
@@ -201,8 +209,8 @@ export abstract class FudicControlElement extends FudicElement {
       this.#followControl(this.control);
       return;
     }
-    const field = this.field();
-    if (field !== null) this.#wiring = this.followField(field);
+    const target = this.target();
+    if (target !== null) this.#wiring = this.followField(target);
   }
 
   override disconnectedCallback(): void {

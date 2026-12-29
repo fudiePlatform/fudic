@@ -6,14 +6,18 @@
  */
 
 import type { Cleanup } from '@fudic/core';
-import type { NativeField } from './field.js';
+import { fieldIn, radiosIn, type FieldTarget, type NativeField } from './field.js';
 import type { PageError } from './page-error.js';
 
 const isTicked = (field: NativeField): boolean => /^(checkbox|radio)$/u.test(field.type);
 
+/** Whether it is out of use: by itself, or with the group it is in. */
+const isOff = (target: FieldTarget, field: NativeField | null): boolean => target.disabled || field === null || field.disabled;
+
 /** What the field sends, as the browser sends it: nothing for an unticked box or a disabled field. */
-function sentBy(field: NativeField, name: string | null): File | string | FormData | null {
-  if (field.disabled) return null;
+function sentBy(target: FieldTarget, name: string | null): File | string | FormData | null {
+  const field = fieldIn(target);
+  if (field === null || isOff(target, field)) return null;
   if (isTicked(field)) return (field as HTMLInputElement).checked ? field.value : null;
   const many =
     field.type === 'file'
@@ -39,17 +43,19 @@ const FLAWS = ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooShort', 't
  * (`data-value-missing="Fill in this field."`): they are in the language of the page, and the server
  * has painted them. For a flaw with none, the browser says it in its own language.
  */
-function wrongWith(field: NativeField, message: HTMLElement | null): string {
-  if (field.disabled || field.validity.valid) return '';
+function wrongWith(target: FieldTarget, message: HTMLElement | null): string {
+  const field = fieldIn(target);
+  if (field === null || isOff(target, field) || field.validity.valid) return '';
   const flaw = FLAWS.find((name) => field.validity[name]);
   return (flaw === undefined ? undefined : message?.dataset[flaw]) || field.validationMessage;
 }
 
 /** Tells the form what the field holds now, and whether it is valid. */
-export function report(host: HTMLElement, internals: ElementInternals, field: NativeField, message: HTMLElement | null): void {
-  internals.setFormValue(sentBy(field, host.getAttribute('name')));
-  if (field.disabled || field.validity.valid) internals.setValidity({});
-  else internals.setValidity(field.validity, wrongWith(field, message), field);
+export function report(host: HTMLElement, internals: ElementInternals, target: FieldTarget, message: HTMLElement | null): void {
+  const field = fieldIn(target);
+  internals.setFormValue(sentBy(target, host.getAttribute('name')));
+  if (field === null || isOff(target, field) || field.validity.valid) internals.setValidity({});
+  else internals.setValidity(field.validity, wrongWith(target, message), field);
 }
 
 /** The form whose button is being pressed: what the browser checks now, it checks to send it. */
@@ -94,7 +100,7 @@ const firstWrong = (form: HTMLFormElement): Element | undefined =>
   });
 
 /** The field of each host that is followed. */
-const fields = new WeakMap<Element, NativeField>();
+const fields = new WeakMap<Element, FieldTarget>();
 
 /** The element with the focus, inside whatever component it is. */
 function focused(): Element | null {
@@ -150,7 +156,7 @@ export function lookForWrong(): void {
 export function followField(
   host: HTMLElement,
   internals: ElementInternals,
-  field: NativeField,
+  field: FieldTarget,
   message: HTMLElement | null,
   page: PageError,
 ): Cleanup {
@@ -169,6 +175,10 @@ export function followField(
     report(host, internals, field, message);
     say();
   };
+  // From one radio to another of its group, nobody has left it.
+  const leave = (event: Event): void => {
+    if (!field.contains((event as FocusEvent).relatedTarget as Node | null)) say();
+  };
   const invalid = (event: Event): void => {
     const form = internals.form;
     if (message === null || form === null || sending !== form) return;
@@ -182,13 +192,13 @@ export function followField(
   field.addEventListener('input', input);
   field.addEventListener('change', change);
   // Left as it was, there is no change to hear: an empty one that has to be filled in is told too.
-  field.addEventListener('focusout', say);
+  field.addEventListener('focusout', leave);
   host.addEventListener('invalid', invalid);
   report(host, internals, field, message);
   return () => {
     field.removeEventListener('input', input);
     field.removeEventListener('change', change);
-    field.removeEventListener('focusout', say);
+    field.removeEventListener('focusout', leave);
     host.removeEventListener('invalid', invalid);
   };
 }
@@ -197,7 +207,7 @@ export function followField(
  * Writes the message of a field, and marks it. With nothing said and nothing to say it touches
  * nothing: the page may have marked the field for reasons of its own.
  */
-export function tell(field: NativeField, message: HTMLElement | null, text: string): void {
+export function tell(field: FieldTarget, message: HTMLElement | null, text: string): void {
   if (message === null || message.textContent === text) return;
   message.textContent = text;
   if (text === '') field.removeAttribute('aria-invalid');
@@ -205,7 +215,11 @@ export function tell(field: NativeField, message: HTMLElement | null, text: stri
 }
 
 /** Back to what the field was written with, as the browser resets one of its own. */
-export function resetField(field: NativeField): void {
+export function resetField(field: FieldTarget): void {
+  if (field.localName === 'fieldset') {
+    for (const radio of radiosIn(field)) radio.checked = radio.defaultChecked;
+    return;
+  }
   if (field.localName === 'select') {
     const select = field as HTMLSelectElement;
     const marked = [...select.options].map((option) => option.hasAttribute('selected'));

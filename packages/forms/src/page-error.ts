@@ -7,15 +7,13 @@
  * nodes and all, and put back when there is something to say again.
  */
 
-import type { NativeField } from './field.js';
-
 export interface PageError {
   /** The user has edited the field: it is not said any more. */
-  answer(field: NativeField): void;
+  answer(field: Element): void;
   /** The view may have written another one: if it has, it is said. */
-  look(field: NativeField): void;
+  look(field: Element): void;
   /** The form has been sent: what the page says of it counts again. */
-  sent(field: NativeField): void;
+  sent(field: Element): void;
 }
 
 const textOf = (nodes: readonly Node[]): string => nodes.map((node) => node.textContent).join('');
@@ -24,7 +22,7 @@ export function pageError(place: Element | null): PageError {
   /** What was taken out, and what it said then. */
   let kept: { readonly nodes: readonly ChildNode[]; readonly text: string } | null = null;
 
-  const sent = (field: NativeField): void => {
+  const sent = (field: Element): void => {
     if (kept === null) return;
     const { nodes } = kept;
     kept = null;

@@ -1,12 +1,12 @@
 /**
  * What `$value` reads off the tag of a component: the value of its FIELD, the element its author
  * named in `shadowrootreferencetarget`. The host answers `value` and `checked` as the field would. So `<fud-switch @change=@save($value)>` is given a `boolean`, and a text field
- * its `string`, as the native ones are.
+ * its `string`, as the native ones are. A `<fieldset>` is the group of its radios, and its value the one chosen.
  *
  * It is read off the child's own template, once, by the build, the check and the editor.
  */
 
-import { bridgeOf, isFormAssociated, staticId, valueOf, valueOfTypes, type ComponentValue, type ValueOf } from '../binding/index.js';
+import { bridgeOf, isFormAssociated, isRadio, staticId, valueOf, valueOfTypes, type ComponentValue, type ValueOf } from '../binding/index.js';
 import type { ComponentDocument } from '../document/index.js';
 import type { ElementNode } from '../html/index.js';
 import { walkElements } from './level.js';
@@ -24,7 +24,7 @@ export function componentValue(source: string, doc: ComponentDocument, code: () 
     if (id !== undefined && staticId(el) === id) field ??= el;
   });
   if (field === undefined) return undefined;
-  const own = valueOf(field);
+  const own = valueOf(field.name.toLowerCase() === 'fieldset' ? (radioIn(field) ?? field) : field);
   const value = own.kind === 'dynamic' ? valueOfTypes(typeOfField(field, source, code())) : own;
   if (value.kind !== 'value') return value;
   // The host answers `value` and `checked`. Files and a list of options are read off the field itself:
@@ -35,6 +35,15 @@ export function componentValue(source: string, doc: ComponentDocument, code: () 
     what: `${value.what} in <${doc.name}>`,
     read: inside ? (el) => value.read(`${el}.shadowRoot.getElementById(${JSON.stringify(id)})`) : value.read,
   };
+}
+
+/** The first radio of a group. */
+function radioIn(group: ElementNode): ElementNode | undefined {
+  let radio: ElementNode | undefined;
+  walkElements(group.children, (el) => {
+    if (isRadio(el)) radio ??= el;
+  });
+  return radio;
 }
 
 /** The type of the prop an `<input type=@type>` takes its `type` from, as written. */

@@ -9,7 +9,7 @@ import { effect, type Cleanup } from '@fudic/core';
 import { counter } from './count.js';
 import { FudicControlElement } from './element.js';
 import { mixed } from './mixed.js';
-import type { NativeField } from './field.js';
+import type { FieldTarget } from './field.js';
 import {
   followField,
   lookForWrong,
@@ -99,7 +99,7 @@ export abstract class FudicFieldElement extends FudicControlElement {
   #form: HTMLFormElement | null = null;
 
   readonly #sent = (): void => {
-    const field = this.field();
+    const field = this.target();
     if (field === null || this.control !== null) return;
     this.#page.sent(field);
     noteSent(this.#form!);
@@ -112,12 +112,12 @@ export abstract class FudicFieldElement extends FudicControlElement {
     form?.addEventListener('submit', this.#sent);
   }
 
-  protected override followField(field: NativeField): Cleanup {
-    return followField(this, this.internals, field, this.#message(), this.#page);
+  protected override followField(target: FieldTarget): Cleanup {
+    return followField(this, this.internals, target, this.#message(), this.#page);
   }
 
   protected override moved(): void {
-    const field = this.field();
+    const field = this.target();
     if (field === null) return;
     report(this, this.internals, field, this.#message());
     this.#page.look(field);
@@ -127,10 +127,10 @@ export abstract class FudicFieldElement extends FudicControlElement {
 
   /** The browser calls it when its `<form>` is reset. With a control, the form puts it back. */
   formResetCallback(): void {
-    const field = this.field();
+    const field = this.target();
     if (field === null || this.control !== null) return;
     resetField(field);
-    this.#count?.(field.value.length);
+    this.#count?.(this.value.length);
     report(this, this.internals, field, this.#message());
     this.#page.answer(field);
     tell(field, this.#message(), '');

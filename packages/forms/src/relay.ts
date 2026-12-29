@@ -72,7 +72,8 @@ function labelsOf(field: HTMLElement, inside: boolean): readonly Element[] {
 
 /** Whether the field is named from inside its own shadow root. */
 function named(field: HTMLElement, own: Own): boolean {
-  return own.label !== null || own.labelledBy !== null || labelsOf(field, true).length > 0;
+  // The `<legend>` of a group is its label.
+  return own.label !== null || own.labelledBy !== null || field.querySelector(':scope > legend') !== null || labelsOf(field, true).length > 0;
 }
 
 /**
