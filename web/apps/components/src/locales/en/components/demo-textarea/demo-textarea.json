@@ -8,9 +8,9 @@
     }
   },
   "contactForm.message.min-length": {
-    "e8dcd903": {
-      "source": "Tell us a little more.",
-      "translation": "Tell us a little more.",
+    "fcac9465": {
+      "source": "Tell us a little more: at least 10 characters.",
+      "translation": "Tell us a little more: at least 10 characters.",
       "where": "src/components/demo-textarea/demo-textarea.fudapi",
       "at": 1
     }

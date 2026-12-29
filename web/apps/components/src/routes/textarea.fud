@@ -51,6 +51,8 @@
 
 <ui-code>@render fudTextareaCode()</ui-code>
 
+<p>Los textos de la vista se traducen solos. Solo llevan <a href="/docs/i18n"><code>t()</code></a> los que van en una prop o en el código.</p>
+
 <h2 id="height">La altura</h2>
 <ul>
   <li><code>.rows</code> dice cuántas líneas enseña vacía. Es una pista para quien escribe: dos líneas piden una nota, y ocho, una explicación.</li>
@@ -80,7 +82,7 @@
 
 <h2 id="native">Sin él</h2>
 <ul>
-  <li>Escribe su <code>name</code> en <code>&lt;fud-textarea&gt;</code>, como en un <code>&lt;textarea&gt;</code>: su valor viaja con el formulario, y <code>reset</code> lo devuelve al inicial.</li>
+  <li>Escribe su <code>name</code> en <code>&lt;fud-textarea&gt;</code>, como en un <code>&lt;textarea&gt;</code>: su valor viaja con el formulario, y <code>reset</code> lo devuelve al inicial. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.</li>
   <li>Con <code>.required</code> o <code>.minlength</code>, el navegador no deja enviarlo mal. El mensaje sale debajo del campo y en el idioma de la página, porque el del navegador puede ser otro.</li>
   <li>Lo que diga tu servidor va en <code>.error</code>. Se quita en cuanto se edita el campo, porque lo que estaba mal ya no está escrito.</li>
 </ul>

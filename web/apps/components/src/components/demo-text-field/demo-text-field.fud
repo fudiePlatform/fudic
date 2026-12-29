@@ -41,7 +41,9 @@
       color: var(--guide-muted);
       font-size: var(--guide-text-sm);
     }
+    /* Its room is there before it is said: nothing under it moves. */
     .said {
+      min-block-size: 1lh;
       margin: 0;
     }
   </style>

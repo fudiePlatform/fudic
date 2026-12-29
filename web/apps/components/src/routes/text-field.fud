@@ -52,6 +52,8 @@
 
 <ui-code>@render fudTextFieldCode()</ui-code>
 
+<p>Los textos de la vista se traducen solos. Solo llevan <a href="/docs/i18n"><code>t()</code></a> los que van en una prop o en el código.</p>
+
 <h2 id="fudic">Con un formulario de fudic</h2>
 <p>El formulario se <a href="/docs/forms">declara una vez</a>, con su valor, sus reglas y sus mensajes, y con la función que lo recibe:</p>
 
@@ -73,7 +75,7 @@
 
 <h2 id="native">Sin él</h2>
 <ul>
-  <li>Escribe su <code>name</code> en <code>&lt;fud-text-field&gt;</code>, como en un <code>&lt;input&gt;</code>: su valor viaja con el formulario, y <code>reset</code> lo devuelve al inicial.</li>
+  <li>Escribe su <code>name</code> en <code>&lt;fud-text-field&gt;</code>, como en un <code>&lt;input&gt;</code>: su valor viaja con el formulario, y <code>reset</code> lo devuelve al inicial. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.</li>
   <li>Con <code>.required</code>, <code>.minlength</code> o <code>.pattern</code>, el navegador no deja enviarlo mal, y el mensaje sale en el mismo sitio.</li>
   <li>Ese mensaje lo escribe el campo en el idioma de la página, no en el del navegador. Está con los demás textos de tu app: <a href="/docs/i18n/catalogs">tradúcelo o cámbialo</a> ahí.</li>
   <li>Lo que diga tu servidor va en <code>.error</code>. Se quita en cuanto se edita el campo, y nunca salen dos errores a la vez.</li>

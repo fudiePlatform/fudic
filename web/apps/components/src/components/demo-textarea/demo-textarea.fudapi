@@ -3,7 +3,7 @@ form contactForm
 
   message  str = ""
     required          "Write your message."
-    min-length 10     "Tell us a little more."
+    min-length 10     "Tell us a little more: at least 10 characters."
     max-length 500    "It is too long. The maximum is 500."
 
 # Receives the message.

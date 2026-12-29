@@ -234,9 +234,9 @@
       "where": "src/routes/design.fud",
       "at": 37
     },
-    "a2b53b32": {
-      "source": "<0>La ayuda y el error comparten sitio</0>, y ese sitio está siempre reservado. Cuando sale un error nada se mueve, y nadie pulsa lo que no quería.",
-      "translation": "<0>The help and the error share a place</0>, and that place is always kept. When an error comes nothing moves, and nobody presses what they did not mean to.",
+    "23cfb7a9": {
+      "source": "<0>La ayuda y el error comparten sitio</0>, y ese sitio está siempre reservado. Cuando sale un error nada se mueve, y nadie pulsa lo que no quería. Como el error tapa la ayuda, escribe en él cómo arreglarlo: «al menos 10 caracteres», y no solo «demasiado corto».",
+      "translation": "<0>The help and the error share a place</0>, and that place is always kept. When an error comes nothing moves, and nobody presses what they did not mean to. As the error covers the help, write in it how to put it right: “at least 10 characters”, and not just “too short”.",
       "where": "src/routes/design.fud",
       "at": 38
     },

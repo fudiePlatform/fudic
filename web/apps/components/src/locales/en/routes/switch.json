@@ -138,9 +138,9 @@
       "where": "src/routes/switch.fud",
       "at": 21
     },
-    "981ac0ec": {
-      "source": "En un formulario que no es de fudic, escribe su <0>name</0> en <1><fud-switch></1>. Encendido envía <2>on</2>, o lo que digas en <3>.value</3>. Apagado no envía nada, como una casilla.",
-      "translation": "In a form that is not of fudic, write its <0>name</0> on <1><fud-switch></1>. On, it sends <2>on</2>, or what you say in <3>.value</3>. Off, it sends nothing, as a checkbox.",
+    "cfb0ff99": {
+      "source": "En un formulario que no es de fudic, escribe su <0>name</0> en <1><fud-switch></1>. Encendido envía <2>on</2>, o lo que digas en <3>.value</3>. Apagado no envía nada, como una casilla. <4>name</4> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.",
+      "translation": "In a form that is not of fudic, write its <0>name</0> on <1><fud-switch></1>. On, it sends <2>on</2>, or what you say in <3>.value</3>. Off, it sends nothing, as a checkbox. <4>name</4> is not in the table of props because it is an HTML attribute: it goes on the tag, with no dot.",
       "where": "src/routes/switch.fud",
       "at": 22
     },

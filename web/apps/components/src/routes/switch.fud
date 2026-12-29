@@ -74,7 +74,7 @@
 <ul>
   <li>Lo que el servidor rechaza sale en su interruptor, y también en <a href="/components/summary"><code>fud-summary</code></a>, con un enlace a él. El error ocupa el sitio de la ayuda, y nada se mueve.</li>
   <li><a href="/docs/reference/forms#send"><code>$sent()</code></a> dice que se guardó, hasta que cambias algo o vuelves a enviar.</li>
-  <li>En un formulario que no es de fudic, escribe su <code>name</code> en <code>&lt;fud-switch&gt;</code>. Encendido envía <code>on</code>, o lo que digas en <code>.value</code>. Apagado no envía nada, como una casilla.</li>
+  <li>En un formulario que no es de fudic, escribe su <code>name</code> en <code>&lt;fud-switch&gt;</code>. Encendido envía <code>on</code>, o lo que digas en <code>.value</code>. Apagado no envía nada, como una casilla. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.</li>
   <li>No tiene <code>.required</code>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.</li>
 </ul>
 

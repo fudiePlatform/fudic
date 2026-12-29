@@ -531,7 +531,9 @@
       color: var(--guide-muted);
       font-size: var(--guide-text-sm);
     }
+    /* Its room is there before it is said: nothing under it moves. */
     .said {
+      min-block-size: 1lh;
       margin: 0;
     }
   &lt;/style&gt;
@@ -634,6 +636,10 @@
     }
     p {
       margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
     }
     .legend {
       color: var(--guide-muted);
@@ -973,7 +979,7 @@ post bookVisit
 
   message  str = &quot;&quot;
     required          &quot;Write your message.&quot;
-    min-length 10     &quot;Tell us a little more.&quot;
+    min-length 10     &quot;Tell us a little more: at least 10 characters.&quot;
     max-length 500    &quot;It is too long. The maximum is 500.&quot;
 
 # Receives the message.

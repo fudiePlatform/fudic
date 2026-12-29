@@ -94,7 +94,7 @@ fud-textarea::part(box) &#123;
 
 <h2 id="fields">Los campos</h2>
 <ul>
-  <li><strong>La ayuda y el error comparten sitio</strong>, y ese sitio está siempre reservado. Cuando sale un error nada se mueve, y nadie pulsa lo que no quería.</li>
+  <li><strong>La ayuda y el error comparten sitio</strong>, y ese sitio está siempre reservado. Cuando sale un error nada se mueve, y nadie pulsa lo que no quería. Como el error tapa la ayuda, escribe en él cómo arreglarlo: «al menos 10 caracteres», y no solo «demasiado corto».</li>
   <li><strong>El error de tu página, el de <code>.error</code>, se quita al editar el campo.</strong> Hablaba de un valor que ya no está. Si el servidor vuelve a decir lo mismo, se muestra otra vez.</li>
   <li><strong>Sale un solo error a la vez.</strong> Dos mensajes juntos obligan a adivinar cuál va primero.</li>
   <li><strong>Los mensajes están en el idioma de la página.</strong> Los del navegador salen en el suyo, que puede ser otro.</li>

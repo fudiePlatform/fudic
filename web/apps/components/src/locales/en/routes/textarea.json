@@ -102,137 +102,143 @@
       "where": "src/routes/textarea.fud",
       "at": 16
     },
+    "5ac2313c": {
+      "source": "Los textos de la vista se traducen solos. Solo llevan <0><1>t()</1></0> los que van en una prop o en el código.",
+      "translation": "The texts of the view are translated by themselves. Only the ones in a prop or in the code take <0><1>t()</1></0>.",
+      "where": "src/routes/textarea.fud",
+      "at": 17
+    },
     "bbcd2a30": {
       "source": "<0>.rows</0> dice cuántas líneas enseña vacía. Es una pista para quien escribe: dos líneas piden una nota, y ocho, una explicación.",
       "translation": "<0>.rows</0> says how many lines it shows when empty. It is a hint for whoever writes: two lines ask for a note, and eight for an explanation.",
       "where": "src/routes/textarea.fud",
-      "at": 17
+      "at": 18
     },
     "e785f7ec": {
       "source": "Después crece con el texto, para que se pueda releer entero sin desplazarse dentro de una caja pequeña. Lo hace el navegador con <0><1>field-sizing</1></0>, sin código.",
       "translation": "After that it grows with the text, so all of it can be read again without scrolling inside a small box. The browser does it with <0><1>field-sizing</1></0>, with no code.",
       "where": "src/routes/textarea.fud",
-      "at": 18
+      "at": 19
     },
     "fd5b81b1": {
       "source": "Un navegador que aún no lo tiene enseña las líneas de <0>.rows</0> y se desplaza por dentro, como cualquier <1><textarea></1>.",
       "translation": "A browser that does not have it yet shows the lines of <0>.rows</0> and scrolls inside, as any <1><textarea></1>.",
       "where": "src/routes/textarea.fud",
-      "at": 19
+      "at": 20
     },
     "1884d46d": {
       "source": "No tiene un máximo, porque cuánto cabe depende de tu página. Ponlo tú:",
       "translation": "It has no maximum, because how much fits depends on your page. Set it yourself:",
       "where": "src/routes/textarea.fud",
-      "at": 20
+      "at": 21
     },
     "1f3cf5e8": {
       "source": "El formulario se <0>declara una vez</0>, con sus reglas y sus mensajes, y con la función que lo recibe:",
       "translation": "The form is <0>declared once</0>, with its rules and its messages, and with the function that receives it:",
       "where": "src/routes/textarea.fud",
-      "at": 21
+      "at": 22
     },
     "1111f8d2": {
       "source": "En la página, el campo solo necesita su <0>control</0>:",
       "translation": "In the page, the field only needs its <0>control</0>:",
       "where": "src/routes/textarea.fud",
-      "at": 22
+      "at": 23
     },
     "5191ade5": {
       "source": "Las reglas y los mensajes son los del formulario. Aquí <0>.required</0> pinta el asterisco y lo anuncia el lector de pantalla.",
       "translation": "The rules and the messages are the form's. Here <0>.required</0> draws the asterisk, and a screen reader says it.",
       "where": "src/routes/textarea.fud",
-      "at": 23
-    },
-    "aec34d66": {
-      "source": "Escribe su <0>name</0> en <1><fud-textarea></1>, como en un <2><textarea></2>: su valor viaja con el formulario, y <3>reset</3> lo devuelve al inicial.",
-      "translation": "Write its <0>name</0> on <1><fud-textarea></1>, as on a <2><textarea></2>: its value goes with the form, and <3>reset</3> takes it back to the first one.",
-      "where": "src/routes/textarea.fud",
       "at": 24
+    },
+    "e87218f4": {
+      "source": "Escribe su <0>name</0> en <1><fud-textarea></1>, como en un <2><textarea></2>: su valor viaja con el formulario, y <3>reset</3> lo devuelve al inicial. <4>name</4> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.",
+      "translation": "Write its <0>name</0> on <1><fud-textarea></1>, as on a <2><textarea></2>: its value goes with the form, and <3>reset</3> takes it back to the first one. <4>name</4> is not in the table of props because it is an HTML attribute: it goes on the tag, with no dot.",
+      "where": "src/routes/textarea.fud",
+      "at": 25
     },
     "d04e25b9": {
       "source": "Con <0>.required</0> o <1>.minlength</1>, el navegador no deja enviarlo mal. El mensaje sale debajo del campo y en el idioma de la página, porque el del navegador puede ser otro.",
       "translation": "With <0>.required</0> or <1>.minlength</1>, the browser does not let it be sent wrong. The message comes under the field and in the language of the page, because the browser's may be another.",
       "where": "src/routes/textarea.fud",
-      "at": 25
+      "at": 26
     },
     "b89c34ea": {
       "source": "Lo que diga tu servidor va en <0>.error</0>. Se quita en cuanto se edita el campo, porque lo que estaba mal ya no está escrito.",
       "translation": "What your server says goes in <0>.error</0>. It goes away as soon as the field is edited, because what was wrong is no longer written there.",
       "where": "src/routes/textarea.fud",
-      "at": 26
+      "at": 27
     },
     "cea38088": {
       "source": "<0>.maxlength</0> no deja escribir más, y lo que sobra al pegar un texto se pierde sin aviso. Di el límite en <1>.help</1>, para que se sepa antes de empezar.",
       "translation": "<0>.maxlength</0> does not let anybody write more, and what does not fit when a text is pasted is lost without a word. Say the limit in <1>.help</1>, so it is known before starting.",
       "where": "src/routes/textarea.fud",
-      "at": 27
+      "at": 28
     },
     "31422b83": {
       "source": "Con un formulario de fudic, usa la regla <0>max-length</0>: deja pegarlo todo y dice que sobra, y nadie pierde lo que traía.",
       "translation": "With a form of fudic, use the rule <0>max-length</0>: it lets everything be pasted and says it is too long, and nobody loses what they brought.",
       "where": "src/routes/textarea.fud",
-      "at": 28
+      "at": 29
     },
     "c3eed41f": {
       "source": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "translation": "Pressing the label goes to the field, whether it is inside or outside.",
       "where": "src/routes/textarea.fud",
-      "at": 29
+      "at": 30
     },
     "14a6bcf0": {
       "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "translation": "A screen reader reads the help and, when there is one, the error.",
       "where": "src/routes/textarea.fud",
-      "at": 30
+      "at": 31
     },
     "531dedd6": {
       "source": "Intro hace una línea nueva y no envía el formulario.",
       "translation": "Enter makes a new line and does not send the form.",
       "where": "src/routes/textarea.fud",
-      "at": 31
+      "at": 32
     },
     "2bab0f54": {
       "source": "Al enviar con algo mal, el foco va al primer campo que lo está.",
       "translation": "When it is sent with something wrong, the focus goes to the first field that is.",
       "where": "src/routes/textarea.fud",
-      "at": 32
+      "at": 33
     },
     "65d3f3bf": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "The room of the error is already there: the form does not jump when it comes.",
       "where": "src/routes/textarea.fud",
-      "at": 33
+      "at": 34
     },
     "e9841b01": {
       "source": "Crecer, la etiqueta, la ayuda y el aspecto no usan JavaScript. El campo lo descarga para pertenecer a su formulario, porque un <0><textarea></0> dentro de un shadow root no se envía con el de fuera. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <1>no al cargar la página</1>.",
       "translation": "Growing, the label, the help and the look use no JavaScript. The field downloads it to belong to its form, because a <0><textarea></0> inside a shadow root is not sent with the one outside. Its code runs when somebody touches it or when the form is sent, <1>not when the page loads</1>.",
       "where": "src/routes/textarea.fud",
-      "at": 34
+      "at": 35
     },
     "20e966a8": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
       "where": "src/routes/textarea.fud",
-      "at": 35
+      "at": 36
     },
     "1082a4f9": {
       "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "translation": "<0>Submitting to the server</0>: <1>form:=</1>, and the errors that stay in the form.",
       "where": "src/routes/textarea.fud",
-      "at": 36
+      "at": 37
     },
     "3c820834": {
       "source": "<0>Los catálogos</0>: traducir los mensajes del campo.",
       "translation": "<0>Catalogs</0>: translating the messages of the field.",
       "where": "src/routes/textarea.fud",
-      "at": 37
+      "at": 38
     },
     "74f39075": {
       "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "translation": "<0>Form-associated controls</0>: how a field like this one is made.",
       "where": "src/routes/textarea.fud",
-      "at": 38
+      "at": 39
     }
   }
 }
