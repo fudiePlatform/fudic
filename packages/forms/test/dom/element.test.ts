@@ -253,3 +253,10 @@ describe('the internals follow the control', () => {
     expect(writes).toBe(0);
   });
 });
+
+it('an update before its control has come is only the one of its view', () => {
+  const el = mount();
+  el.c([]);
+  el.u([]);
+  expect(el.seenControl).toBeNull();
+});

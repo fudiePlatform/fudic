@@ -381,9 +381,9 @@ The page writes its label and marker as it would for a native control:
   of a summary entry, `aria-labelledby`, `aria-label` — the bridge does not forward, anywhere.
   `FudicControlElement` hands it to the field with element reflection
   (`ariaDescribedByElements`, `ariaLabelledByElements`), merged with what the field already has.
-  **Where there is no bridge** (Safari, Firefox) it also associates the labels pointing at the
-  host (`internals.labels`). The day the bridge is everywhere that half goes, and the HTML does
-  not change.
+  It also associates the labels pointing at the host (`internals.labels`): it is what names the
+  field **where there is no bridge** (Safari, Firefox), and what axe and Lighthouse read where
+  there is one. A name given both ways is said once.
 - **An outside marker.** `error=` next to a control-component host pairs with it: the compiler
   writes `aria-describedby` on the host and the parent writes the text into the marker. A
   wrapper like `app-error` paints it with a `<slot>` and hides with `:host(:empty)`. Next to a

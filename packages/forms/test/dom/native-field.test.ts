@@ -402,3 +402,64 @@ describe('an Enter', () => {
     expect(document.querySelector('form')).toBeNull();
   });
 });
+
+describe('an update of its component', () => {
+  /** What the view does with the value of the field on every pass: the property, if it is not that. */
+  const live = (name: 'value' | 'checked', next: unknown) => (field: HTMLInputElement) => {
+    if (field[name] !== next) Object.assign(field, { [name]: next });
+  };
+
+  it('does not take away what the user has written, before the first one or after', () => {
+    const { el, field, said, update } = host('<input id="f" value="Ana">');
+    field.value = 'Eva';
+    update(live('value', 'Ana'));
+    expect(field.value).toBe('Eva');
+    expect(said().value).toBe('Eva');
+    field.value = 'Eva M';
+    update(live('value', 'Ana'));
+    expect(field.value).toBe('Eva M');
+    el.formResetCallback();
+    expect(field.value).toBe('Ana');
+  });
+
+  it('writes a value that is new, and a reset goes back to it', () => {
+    const { el, field, said, update } = host('<input id="f" value="Ana">');
+    field.value = 'Eva';
+    update(live('value', 'Bob'));
+    expect(field.value).toBe('Bob');
+    expect(said().value).toBe('Bob');
+    field.value = 'x';
+    el.formResetCallback();
+    expect(field.value).toBe('Bob');
+    // And it is an ordinary field again.
+    field.value = 'free';
+    expect(field.value).toBe('free');
+  });
+
+  it('does the same with a box', () => {
+    const { field, update } = host('<input id="f" type="checkbox">');
+    field.checked = true;
+    update(live('checked', false));
+    expect(field.checked).toBe(true);
+    update(live('checked', true));
+    update(live('checked', false));
+    expect(field.checked).toBe(false);
+    expect(field.defaultChecked).toBe(false);
+  });
+
+  it('and with a list, marked or not', () => {
+    const marked = host('<select id="f"><option>A</option><option selected>B</option><option>C</option></select>');
+    marked.field.value = 'C';
+    marked.update(live('value', 'B'));
+    expect(marked.field.value).toBe('C');
+    marked.update(live('value', 'A'));
+    expect(marked.field.value).toBe('A');
+    const plain = host('<select id="f"><option>A</option><option>B</option></select>');
+    plain.field.value = 'B';
+    plain.update(live('value', 'A'));
+    expect(plain.field.value).toBe('B');
+    const none = host('<select id="f"></select>');
+    none.update(live('value', ''));
+    expect(none.said().value).toBe('');
+  });
+});

@@ -125,6 +125,50 @@ export function tell(field: NativeField, message: HTMLElement | null, text: stri
   else field.setAttribute('aria-invalid', 'true');
 }
 
+/** What the view writes in a field: its text, or whether it is ticked. */
+type Written = string | boolean;
+
+const nameOf = (field: NativeField): 'value' | 'checked' => (isTicked(field) ? 'checked' : 'value');
+
+/** What the server painted in the field, whatever the user has done to it since. */
+export function paintedIn(field: NativeField): Written {
+  if (field.localName === 'select') {
+    const options = [...(field as HTMLSelectElement).options];
+    return (options.findLast((option) => option.hasAttribute('selected')) ?? options[0])?.value ?? '';
+  }
+  return isTicked(field) ? (field as HTMLInputElement).defaultChecked : (field as HTMLInputElement).defaultValue;
+}
+
+/**
+ * Runs an update of the component without letting it take away what the user has written. The view
+ * writes the value of a field on every pass, and the one of this component is what the field STARTS
+ * with: said again, it is no news. A different one is, and it is also what a reset goes back to.
+ *
+ * Returns what the view has written last, for the next time. The field itself is not touched unless
+ * there is something new, so the caret stays where it is.
+ */
+export function keepingEdits(field: NativeField, painted: Written, update: () => void): Written {
+  const name = nameOf(field);
+  const own = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), name)!;
+  let last = painted;
+  Object.defineProperty(field, name, {
+    configurable: true,
+    // The view compares before it writes: with what it said last, not with what the user has written.
+    get: () => last,
+    set: (next: Written) => {
+      last = next;
+      if (field.localName !== 'select') Object.assign(field, name === 'checked' ? { defaultChecked: next } : { defaultValue: next });
+      own.set!.call(field, next);
+    },
+  });
+  try {
+    update();
+  } finally {
+    delete (field as Partial<Record<typeof name, unknown>>)[name];
+  }
+  return last;
+}
+
 /** Back to what the field was written with, as the browser resets one of its own. */
 export function resetField(field: NativeField): void {
   if (field.localName === 'select') {

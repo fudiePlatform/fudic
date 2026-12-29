@@ -62,11 +62,12 @@ describe('relay', () => {
     ]);
   });
 
-  it('with a bridge, the labels are left to the browser', () => {
+  it('with a bridge, which gives the labels of the host to the field, it names it too', () => {
     const { host, field } = world();
-    relay(host, field, null);
-    expect(reflected(field).ariaLabelledByElements).toBeNull();
-    expect(reflected(field).ariaDescribedByElements).toBeNull();
+    const label = document.getElementById('lab')!;
+    Object.defineProperty(field, 'labels', { value: [label] });
+    relay(host, field, []);
+    expect(reflected(field).ariaLabelledByElements).toEqual([label]);
   });
 
   it('merges behind the field description, and adds no name to a field that has one', () => {
@@ -168,17 +169,18 @@ describe('FudicControlElement relays', () => {
     expect(reflected(field).ariaDescribedByElements).toEqual([document.getElementById('err')]);
   });
 
-  it('leaves the labels to a native bridge', () => {
+  it('associates its labels with a native bridge too', () => {
     Object.defineProperty(ShadowRoot.prototype, 'referenceTarget', {
       configurable: true,
       get: () => 'campo',
     });
     const el = document.createElement('relay-field') as Probe;
-    labelsOf.set(el, [document.createElement('label')]);
+    const label = document.createElement('label');
+    labelsOf.set(el, [label]);
     document.body.append(el);
     el.c([form({ a: control('') }).a]);
     const field = el.shadowRoot!.getElementById('campo')!;
-    expect(reflected(field).ariaLabelledByElements).toBeNull();
+    expect(reflected(field).ariaLabelledByElements).toEqual([label]);
   });
 
   it('hydrates and relays too, and a second pass does not observe twice', () => {

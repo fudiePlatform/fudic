@@ -789,7 +789,11 @@ export class ClientMarkupEmitter {
    * `$a`, because a block instance owns its nodes for as long as it lives — which is what
    * closes the hole BUG-12 §3.3.c left open for the inside of a loop.
    */
-  #sinkFor(): ValueSink {
+  #sinkFor(el?: ElementNode): ValueSink {
+    // A field with a control has one owner of its value, and it is the control: what the view says is
+    // for when nobody gives it one.
+    const site = el === undefined ? undefined : this.#hookup.controls.sites.get(el);
+    const unowned = site === undefined ? '' : `if ((${site.node}) == null) `;
     return {
       repeats: true,
       once: (expr, write) => this.#applyValue([expr], write, false, false, true),
@@ -798,7 +802,7 @@ export class ClientMarkupEmitter {
       // children: the `<option>`s a `<select>` value picks may come from a block inside it.
       live: (expr, write, initial, select) => {
         if (select) this.#usage.selects = true;
-        const slot = this.#applyValue([expr], write, false, true);
+        const slot = this.#applyValue([expr], ($v) => unowned + write($v), false, true);
         this.#defaults.push(initial(this.#inPlace ? `$x[${slot}]` : expr));
       },
       // A native spread, or `class=@expr`. `h` writes nothing — the server painted it — but it
@@ -1409,7 +1413,7 @@ export class ClientMarkupEmitter {
         this.#create,
         this.#linker,
         this.#host(false),
-        this.#sinkFor(),
+        this.#sinkFor(el),
         this.#literal,
       );
       this.#elementProps(el, v);

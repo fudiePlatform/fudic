@@ -82,6 +82,17 @@ describe('a field with an optional control', () => {
     expect(bind('"text"', '"@(type)x"')).toBe('bindByType');
   });
 
+  it('writes a value of the view only while there is no control', () => {
+    const io = memoryIo({
+      '/page.fud': '<link rel="component" href="./x-f.fud">\n<html><head></head><body><x-f></x-f></body></html>\n',
+      '/x-f.fud': '@code {\n  const { ctrl, value } = props<{ ctrl?: Control<unknown>; value?: string }>();\n}\n<x-f><template shadowrootmode="open" formassociated><input value=@value control=@ctrl><input value=@value></template></x-f>\n',
+    });
+    const one = resolveComponents('/page.fud', io);
+    const js = emitComponentClientModule(one, one.components.get('x-f')!);
+    expect(js).toMatch(/\$v = \(value\);\s+if \(\(ctrl\) == null\) \$dom\.setLive\(\$n0, "value", \$v\);/u);
+    expect(js).toMatch(/\$v = \(value\);\s+\$dom\.setLive\(\$n1, "value", \$v\);/u);
+  });
+
   it('tells its base where the error of its field is, when the field is the one it names', () => {
     const named = (html: string): string => {
       const io = memoryIo({

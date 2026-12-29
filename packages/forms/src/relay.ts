@@ -6,13 +6,13 @@
  * them, and this module is where they meet:
  *
  * - **Reference Target** forwards to the field what points AT the host: a `<label for>`, another
- *   element's `aria-labelledby`. The component's author writes it; where a browser has it, the
- *   labels need nothing from here.
+ *   element's `aria-labelledby`. The component's author writes it.
  * - **Element reflection** (`ariaLabelledByElements`, `ariaDescribedByElements`) lets an element
  *   of a shadow root reference elements of the trees around it. That is how what is written ON
  *   the host — `aria-describedby` of an outside marker, `aria-labelledby`, `aria-label` — reaches
  *   the field, bridge or no bridge, because the bridge does not forward those. And it is how the
- *   host's labels (`internals.labels`) reach the field where there is no bridge.
+ *   host's labels (`internals.labels`) reach the field where there is no bridge, and where there is
+ *   one, how axe and Lighthouse see them: the name comes from the reference alone, said once.
  *
  * It REFERENCES and never copies: a name stays alive when its text changes, includes a
  * wrapper's shadow content, and leaves the `*` in `aria-hidden` out.
@@ -64,17 +64,22 @@ function resolve(from: Element, ids: string | null): Element[] {
     .filter((el): el is HTMLElement => el !== null);
 }
 
+/** The labels of the field, and whether each one is in its own shadow root. */
+function labelsOf(field: HTMLElement, inside: boolean): readonly Element[] {
+  const labels = [...((field as Partial<HTMLInputElement>).labels ?? [])];
+  return labels.filter((label) => (label.getRootNode() === field.getRootNode()) === inside);
+}
+
 /** Whether the field is named from inside its own shadow root. */
 function named(field: HTMLElement, own: Own): boolean {
-  const labels = (field as Partial<HTMLInputElement>).labels;
-  return own.label !== null || own.labelledBy !== null || (labels?.length ?? 0) > 0;
+  return own.label !== null || own.labelledBy !== null || labelsOf(field, true).length > 0;
 }
 
 /**
- * Carries to `field` what `host` says. `labels` are the host's own labels when there is no
- * native bridge to forward them, and `null` when there is one.
+ * Carries to `field` what `host` says. `labels` are the host's own: with a native bridge it has none,
+ * because the browser has given them to the field.
  */
-export function relay(host: HTMLElement, field: HTMLElement, labels: readonly Element[] | null): void {
+export function relay(host: HTMLElement, field: HTMLElement, labels: readonly Element[]): void {
   const own = ownOf(field);
   const hasName = named(field, own);
   const reflect = field as unknown as Reflecting;
@@ -85,7 +90,7 @@ export function relay(host: HTMLElement, field: HTMLElement, labels: readonly El
   const labelled = [
     ...resolve(field, own.labelledBy),
     ...resolve(host, host.getAttribute('aria-labelledby')),
-    ...(hasName || labels === null ? [] : labels),
+    ...(hasName ? [] : [...labels, ...labelsOf(field, false)]),
   ];
   reflect.ariaLabelledByElements = labelled.length > 0 ? labelled : null;
 

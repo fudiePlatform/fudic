@@ -135,8 +135,10 @@ export abstract class FudicControlElement extends FudicElement {
    * with no control in it is not a payload that cleared it.
    */
   override u(props: readonly unknown[]): void {
-    super.u(props);
-    if (props.some(isControl)) this.#wire(props);
+    const crossed = props.some(isControl);
+    if (this.control === null && !crossed) this.repaint(() => super.u(props));
+    else super.u(props);
+    if (crossed) this.#wire(props);
     else this.moved();
   }
 
@@ -163,6 +165,11 @@ export abstract class FudicControlElement extends FudicElement {
   /** Follows its field, when nobody has crossed a control. Here nobody does: a control is required. */
   protected followField(_field: NativeField): Cleanup | null {
     return null;
+  }
+
+  /** An update of the view with no control, which only `FudicFieldElement` has something to say of. */
+  protected repaint(update: () => void): void {
+    update();
   }
 
   /** Something other than the user has moved the field, and there is no control. */
@@ -222,19 +229,16 @@ export abstract class FudicControlElement extends FudicElement {
   }
 
   /**
-   * What the host says, carried to the field (BUG-42 §4.8). Its labels only where the browser
-   * has no bridge: with one, the `<label for>` already reaches the field, and relaying it too
-   * would say the name twice. The day the bridge is everywhere, the `labels` argument goes.
+   * What the host says, carried to the field (BUG-42 §4.8). Its labels too, where the browser has a
+   * bridge as well: the name is said once, because a reference replaces the `<label>` instead of
+   * adding to it, and what checks a page (axe, Lighthouse) does not know of the bridge.
    */
   #relay(): void {
     const id = this.#fieldId();
     const field = id === null ? null : (this.shadowRoot?.getElementById(id) ?? null);
     if (field === null) return;
-    const bridged =
-      'referenceTarget' in ShadowRoot.prototype &&
-      Boolean((this.shadowRoot as ShadowRoot & { referenceTarget?: string | null }).referenceTarget);
     // `labels` is typed as a list of nodes, and every node in it is a `<label>`.
-    relay(this, field, bridged ? null : ([...this.internals.labels] as Element[]));
+    relay(this, field, [...this.internals.labels] as Element[]);
   }
 
   /**

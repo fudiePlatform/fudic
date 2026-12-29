@@ -8,7 +8,7 @@
 import type { Cleanup } from '@fudic/core';
 import { FudicControlElement } from './element.js';
 import type { NativeField } from './field.js';
-import { followField, report, resetField, tell } from './native-field.js';
+import { followField, keepingEdits, paintedIn, report, resetField, tell } from './native-field.js';
 
 export abstract class FudicFieldElement extends FudicControlElement {
   /** The id of the element with the `error=` of its field, copied by the emit; `null` without one. */
@@ -22,6 +22,15 @@ export abstract class FudicFieldElement extends FudicControlElement {
 
   protected override followField(field: NativeField): Cleanup {
     return followField(this, this.internals, field, this.#message());
+  }
+
+  /** What the view wrote last in the field. Before its first update, what the server painted. */
+  #painted: string | boolean | null = null;
+
+  protected override repaint(update: () => void): void {
+    const field = this.field();
+    if (field === null) update();
+    else this.#painted = keepingEdits(field, this.#painted ?? paintedIn(field), update);
   }
 
   protected override moved(): void {
