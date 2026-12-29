@@ -12,9 +12,9 @@
       "where": "src/components/demo-text-field/demo-text-field.fud",
       "at": 1
     },
-    "71d45e30": {
-      "source": "Signed up:",
-      "translation": "Signed up:",
+    "2ad570de": {
+      "source": "You are signed up.",
+      "translation": "You are signed up.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
       "at": 2
     },

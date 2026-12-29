@@ -114,47 +114,53 @@
       "where": "src/routes/summary.fud",
       "at": 18
     },
+    "37ca72ed": {
+      "source": "Para vaciarlo al enviarse, llama a su <0>$reset()</0> desde <1><2>fudic:result</2></1>. <3>$sent()</3> se queda.",
+      "translation": "Para vaciarlo al enviarse, llama a su <0>$reset()</0> desde <1><2>fudic:result</2></1>. <3>$sent()</3> se queda.",
+      "where": "src/routes/summary.fud",
+      "at": 19
+    },
     "bad56956": {
       "source": "Pásale tú la lista. Con <0>href</0>, el error enlaza al campo con ese <1>id</1>:",
       "translation": "Pásale tú la lista. Con <0>href</0>, el error enlaza al campo con ese <1>id</1>:",
       "where": "src/routes/summary.fud",
-      "at": 19
+      "at": 20
     },
     "6ad277f0": {
       "source": "Al fallar el envío, el foco va al primer campo que está mal.",
       "translation": "Al fallar el envío, el foco va al primer campo que está mal.",
       "where": "src/routes/summary.fud",
-      "at": 20
+      "at": 21
     },
     "fb6d6180": {
       "source": "El lector de pantalla anuncia el resumen sin mover el foco (<0>role=\"status\"</0>).",
       "translation": "El lector de pantalla anuncia el resumen sin mover el foco (<0>role=\"status\"</0>).",
       "where": "src/routes/summary.fud",
-      "at": 21
+      "at": 22
     },
     "3c211d8e": {
       "source": "Cada error es un enlace con el mismo texto que sale en su campo.",
       "translation": "Cada error es un enlace con el mismo texto que sale en su campo.",
       "where": "src/routes/summary.fud",
-      "at": 22
+      "at": 23
     },
     "aa355028": {
       "source": "<0>Enlazar la vista</0>: <1>control</1>, <2>error</2> y <3>summary</3>.",
       "translation": "<0>Enlazar la vista</0>: <1>control</1>, <2>error</2> y <3>summary</3>.",
       "where": "src/routes/summary.fud",
-      "at": 23
+      "at": 24
     },
     "200e671e": {
       "source": "<0>Validación y validez</0>: cuándo se dice un error, y cuándo se quita.",
       "translation": "<0>Validación y validez</0>: cuándo se dice un error, y cuándo se quita.",
       "where": "src/routes/summary.fud",
-      "at": 24
+      "at": 25
     },
     "59aef841": {
       "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "translation": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "where": "src/routes/summary.fud",
-      "at": 25
+      "at": 26
     }
   }
 }

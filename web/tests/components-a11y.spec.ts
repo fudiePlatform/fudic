@@ -235,6 +235,37 @@ test.describe('fud-switch', () => {
   });
 });
 
+test.describe('fud-summary', () => {
+  test('it lists what is wrong under the button, takes to each field, and once sent the form is empty and says so', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/summary');
+    await page.waitForLoadState('networkidle');
+    const demo = page.locator('demo-summary');
+    const book = page.getByRole('button', { name: 'Book' });
+    const [name, email, day] = ['Name', 'Email', 'Day'].map((label) => page.getByRole('textbox', { name: label })) as [Locator, Locator, Locator];
+    const wrong = demo.locator('fud-summary').getByRole('listitem');
+    const at = (await book.boundingBox())!.y + (await page.evaluate(() => scrollY));
+    await book.click();
+    await expect(wrong).toHaveText(['Write your name.', 'Write your email.', 'Say which day you are coming.']);
+    await expect(name).toBeFocused();
+    expect((await book.boundingBox())!.y + (await page.evaluate(() => scrollY))).toBe(at);
+    await audit(page);
+    await wrong.nth(2).getByRole('link').click();
+    await expect(day).toBeFocused();
+    await name.fill('Ana');
+    await email.fill('ana@example.com');
+    await day.fill('Saturday');
+    await book.click();
+    await expect(wrong).toHaveText(['We are full that day. Choose another one.']);
+    await expect(wrong.getByRole('link')).toHaveCount(0);
+    await day.fill('Monday');
+    await book.click();
+    await expect(demo).toContainText('Your visit is booked.');
+    for (const field of [name, email, day]) await expect(field).toHaveValue('');
+    await expect(wrong).toHaveCount(0);
+  });
+});
+
 test('the functions of the demos refuse a call that comes from another site', async ({ page, request }) => {
   await page.goto('/components/switch');
   const sending = page.waitForRequest((sent) => sent.url().endsWith('/saveSettings'));
@@ -393,7 +424,7 @@ test.describe('fud-text-field, with what the server says', () => {
     await audit(page);
     await page.getByRole('textbox', { name: 'Email' }).fill('ana@example.com');
     await page.getByRole('button', { name: 'Sign up' }).click();
-    await expect(form).toContainText('Signed up: ana@example.com');
+    await expect(form).toContainText('You are signed up.');
     await expect(form.locator('fud-summary').getByRole('listitem')).toHaveCount(0);
   });
 
@@ -404,14 +435,14 @@ test.describe('fud-text-field, with what the server says', () => {
     await page.getByRole('button', { name: 'Sign up' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill('Luis');
     await page.getByRole('button', { name: 'Book' }).click();
-    await expect(page.locator('demo-text-field form').nth(0)).toContainText('Signed up: ana@example.com');
+    await expect(page.locator('demo-text-field form').nth(0)).toContainText('You are signed up.');
     await expect(page.locator('demo-text-field form').nth(1)).toContainText('Booked by Luis, for 20 €');
     // It is of what was sent: with something else written, it is not there beside an error.
     await page.getByRole('textbox', { name: 'Name' }).fill('');
     await page.getByRole('button', { name: 'Book' }).click();
     await expect(page.locator('demo-text-field form').nth(1)).toContainText('Fill in this field.');
     await expect(page.locator('demo-text-field form').nth(1)).not.toContainText('Booked by');
-    await expect(page.locator('demo-text-field form').nth(0)).toContainText('Signed up: ana@example.com');
+    await expect(page.locator('demo-text-field form').nth(0)).toContainText('You are signed up.');
   });
 });
 

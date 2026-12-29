@@ -216,9 +216,9 @@
       "where": "src/routes/docs/reference/forms.fud",
       "at": 33
     },
-    "117f2359": {
-      "source": "<0><1>$sent()</1></0>: si el último envío de <2>form:=</2> fue bien y no se ha cambiado nada desde entonces. Es lo que dice «guardado».",
-      "translation": "<0><1>$sent()</1></0>: whether the last send of <2>form:=</2> went well and nothing has changed since. It is what says “saved”.",
+    "af19bbc9": {
+      "source": "<0><1>$sent()</1></0>: si el último envío de <2>form:=</2> fue bien y no se ha cambiado nada desde entonces. Es lo que dice «guardado». Vaciar el formulario con <3>$reset()</3> al recibir <4>fudic:result</4> no lo quita.",
+      "translation": "<0><1>$sent()</1></0>: whether the last send of <2>form:=</2> went well and nothing has changed since. It is what says “saved”. Emptying the form with <3>$reset()</3> on <4>fudic:result</4> does not take it away.",
       "where": "src/routes/docs/reference/forms.fud",
       "at": 34
     },

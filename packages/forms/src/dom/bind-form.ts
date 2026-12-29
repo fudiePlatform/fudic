@@ -175,7 +175,7 @@ export function bindForm(
       const at = internals.epoch();
       void send!(form, { onProgress: (p) => internals.progress!(p), signal: internals.send!() }).then(
         (value) => {
-          // Before the page hears it: a `$reset` in its handler is after the send.
+          // Before the page hears it: a `$reset` in its handler empties a form that is sent.
           internals.sent!(at);
           el.dispatchEvent(new CustomEvent('fudic:result', { detail: value, bubbles: true, composed: true }));
         },

@@ -354,13 +354,15 @@ export function build<S extends Schema>(
       });
     },
     resetAll: (loaded) => {
+      // Emptied by the page once it is sent, it is still sent; by the user, that is another matter.
+      const kept = loaded !== true && untrack(sentAt) === valueEpoch();
       epoch += 1;
       each((_, node) => {
         node.resetAll(loaded);
       });
       summary.set(null);
       submitted.set(false);
-      sentAt.set(-1);
+      sentAt.set(kept ? valueEpoch() : -1);
     },
     clearAll: () => {
       each((_, node) => {

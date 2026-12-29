@@ -306,8 +306,9 @@ export interface FormApi<S extends Schema> {
   /** A submit was attempted. `bindForm` marks it; `$reset` and `$set` clear it. Tracked. */
   readonly $submitted: Readable<boolean>;
   /**
-   * The last send of `form:=` went well, and what the form holds is still what was sent. A change,
-   * another submit, `$reset` or `$set` put it back to `false`. Tracked.
+   * The last send of `form:=` went well, and nothing has changed since: a change, another
+   * submit, a reset of the user or `$set` put it back to `false`. `$reset()` does not, so a page may
+   * empty the form when it hears `fudic:result`. Tracked.
    */
   readonly $sent: Readable<boolean>;
   /**

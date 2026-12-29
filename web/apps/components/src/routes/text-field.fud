@@ -59,7 +59,7 @@
 
 <p>En la página solo se nombra. El campo no necesita nada más:</p>
 
-<ui-code><pre translate="no"><code>&lt;form control=@@signupForm form:=@@subscribe&gt;
+<ui-code><pre translate="no"><code>&lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@signupForm.$reset()&gt;
   &lt;fud-text-field .label="Email" .type="email" control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
   &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
   &lt;fud-summary .issues=@@signupForm.$issues()&gt;&lt;/fud-summary&gt;

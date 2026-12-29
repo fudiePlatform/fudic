@@ -465,20 +465,35 @@ describe('$sent: the last send went well, and nothing has changed since', () => 
     expect(f.$sent()).toBe(false);
   });
 
-  it('says nothing of what was changed while it was on its way, nor after a reset or a load', async () => {
-    const { f, submit } = setup(() => Promise.resolve());
+  it('says nothing of what was changed while it was on its way, nor after a reset of the user or a load', async () => {
+    const { f, el, submit } = setup(() => Promise.resolve());
     f.a.set('x');
     submit();
     f.a.set('later');
     await flush();
     expect(f.$sent()).toBe(false);
-    for (const back of [() => f.$reset(), () => f.$set({ a: 'x', b: '' })]) {
+    for (const back of [() => el.reset(), () => f.$set({ a: 'x', b: '' })]) {
       f.a.set('x');
       submit();
       await flush();
       expect(f.$sent()).toBe(true);
       back();
+      await flush();
       expect(f.$sent()).toBe(false);
     }
+  });
+
+  it('stays when the page empties the form on hearing it, until something is written', async () => {
+    const { f, el, submit } = setup(() => Promise.resolve());
+    el.addEventListener('fudic:result', () => f.$reset());
+    f.a.set('x');
+    submit();
+    await flush();
+    expect(f.a()).toBe('');
+    expect(f.$sent()).toBe(true);
+    f.a.set('y');
+    expect(f.$sent()).toBe(false);
+    f.$reset();
+    expect(f.$sent()).toBe(false);
   });
 });

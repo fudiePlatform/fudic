@@ -49,7 +49,7 @@
 
 <demo-text-field>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <form control=@signupForm form:=@subscribe>
+    <form control=@signupForm form:=@subscribe @fudic:result=@signupForm.$reset()>
       <p class="legend">Fields with * are required.</p>
       <fud-text-field
         .label="Email"
@@ -59,7 +59,7 @@
         .required=@(true)
         control=@signupForm.email></fud-text-field>
       <fud-submit>Sign up</fud-submit>
-      <p class="said" role="status">@(signupForm.$sent() ? `Signed up: ${signupForm.email()}` : "")</p>
+      <p class="said" role="status">@(signupForm.$sent() ? "You are signed up." : "")</p>
       <fud-summary .issues=@signupForm.$issues()></fud-summary>
     </form>
 

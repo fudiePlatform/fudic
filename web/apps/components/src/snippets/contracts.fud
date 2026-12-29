@@ -380,10 +380,10 @@
 
 &lt;demo-summary&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form control=@@visitForm form:=@@bookVisit&gt;
+    &lt;form control=@@visitForm form:=@@bookVisit @@fudic:result=@@visitForm.$reset()&gt;
       &lt;fud-text-field .label=&quot;Name&quot; .autocomplete=&quot;name&quot; control=@@visitForm.name&gt;&lt;/fud-text-field&gt;
       &lt;fud-text-field .label=&quot;Email&quot; .type=&quot;email&quot; .autocomplete=&quot;email&quot; control=@@visitForm.email&gt;&lt;/fud-text-field&gt;
-      &lt;fud-text-field .label=&quot;Day&quot; .help=&quot;From Monday to Saturday.&quot; control=@@visitForm.day&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field .label=&quot;Day&quot; .help=&quot;Saturdays fill up soon.&quot; control=@@visitForm.day&gt;&lt;/fud-text-field&gt;
       &lt;div class=&quot;send&quot;&gt;
         &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
         &lt;p role=&quot;status&quot;&gt;@@(visitForm.$sent() ? &quot;Your visit is booked.&quot; : &quot;&quot;)&lt;/p&gt;
@@ -533,7 +533,7 @@
 
 &lt;demo-text-field&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form control=@@signupForm form:=@@subscribe&gt;
+    &lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@signupForm.$reset()&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field
         .label=&quot;Email&quot;
@@ -543,7 +543,7 @@
         .required=@@(true)
         control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
       &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
-      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(signupForm.$sent() ? `Signed up: ${signupForm.email()}` : &quot;&quot;)&lt;/p&gt;
+      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(signupForm.$sent() ? &quot;You are signed up.&quot; : &quot;&quot;)&lt;/p&gt;
       &lt;fud-summary .issues=@@signupForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
 

@@ -58,6 +58,7 @@
   <li>El enlace a cada campo lo pone fudic. No tienes que escribir su <code>id</code>.</li>
   <li>Ponlo debajo del botón de enviar. Así, cuando sale, nada de lo que hay encima se mueve.</li>
   <li><a href="/docs/reference/forms#send"><code>$sent()</code></a> dice que el envío fue bien, hasta que cambias algo o vuelves a enviar.</li>
+  <li>Para vaciarlo al enviarse, llama a su <code>$reset()</code> desde <a href="/docs/forms/events"><code>fudic:result</code></a>. <code>$sent()</code> se queda.</li>
 </ul>
 
 <h2 id="native">Sin él</h2>

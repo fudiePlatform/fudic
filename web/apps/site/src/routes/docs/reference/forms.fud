@@ -85,7 +85,7 @@
 
 <ul>
   <li><strong><code>$submitted()</code></strong>: si se intentó enviar.</li>
-  <li><strong><code>$sent()</code></strong>: si el último envío de <code>form:=</code> fue bien y no se ha cambiado nada desde entonces. Es lo que dice «guardado».</li>
+  <li><strong><code>$sent()</code></strong>: si el último envío de <code>form:=</code> fue bien y no se ha cambiado nada desde entonces. Es lo que dice «guardado». Vaciar el formulario con <code>$reset()</code> al recibir <code>fudic:result</code> no lo quita.</li>
   <li><strong><code>$progress()</code></strong>: los bytes que mueve el envío de <code>form:=</code> en curso, <code>&#123; loaded, total, phase &#125;</code>, o <code>null</code>.</li>
   <li><strong><code>$cancel()</code></strong>: aborta ese envío, con la subida incluida. No llega resultado ni error.</li>
   <li><strong><code>$catches(status)</code></strong>: si un rechazo con ese status se queda en el formulario. Por defecto, <code>400</code>, <code>409</code> y <code>422</code>.</li>
