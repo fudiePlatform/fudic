@@ -400,7 +400,7 @@
 
 &lt;demo-switch&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form control=@@settingsForm form:=@@saveSettings @@fudic:result=@@saved @@change=@@(() =&gt; said.set(&quot;&quot;))&gt;
+    &lt;form control=@@settingsForm form:=@@saveSettings @@fudic:result=@@saved&gt;
       &lt;div class=&quot;summary&quot; summary=@@settingsForm fields&gt;&lt;/div&gt;
       &lt;fud-switch .label=&quot;Weekly summary&quot; .help=&quot;Every Monday, by email.&quot; control=@@settingsForm.weekly&gt;&lt;/fud-switch&gt;
       &lt;fud-switch .label=&quot;Security alerts&quot; control=@@settingsForm.alerts&gt;&lt;/fud-switch&gt;
