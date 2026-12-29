@@ -63,15 +63,17 @@
 
 <p>En la página solo se nombra. Los interruptores no necesitan código:</p>
 
-<ui-code><pre translate="no"><code>&lt;form control=@@settingsForm form:=@@saveSettings @@fudic:result=@@saved&gt;
-  &lt;div summary=@@settingsForm fields&gt;&lt;/div&gt;
+<ui-code><pre translate="no"><code>&lt;form control=@@settingsForm form:=@@saveSettings&gt;
   &lt;fud-switch .label="Weekly summary" control=@@settingsForm.weekly&gt;&lt;/fud-switch&gt;
   &lt;fud-switch .label="Security alerts" control=@@settingsForm.alerts&gt;&lt;/fud-switch&gt;
   &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
+  &lt;p role="status"&gt;@@(settingsForm.$sent() ? "Your settings are saved." : "")&lt;/p&gt;
+  &lt;fud-summary .issues=@@settingsForm.$issues()&gt;&lt;/fud-summary&gt;
 &lt;/form&gt;</code></pre></ui-code>
 
 <ul>
-  <li>Lo que el servidor rechaza sale en su interruptor, y también en el <a href="/docs/forms/binding#summary"><code>summary</code></a>: con <code>fields</code>, lista cada error con un enlace a su campo.</li>
+  <li>Lo que el servidor rechaza sale en su interruptor, y también en <a href="/components/summary"><code>fud-summary</code></a>, con un enlace a él. El error ocupa el sitio de la ayuda, y nada se mueve.</li>
+  <li><a href="/docs/reference/forms#send"><code>$sent()</code></a> dice que se guardó, hasta que cambias algo o vuelves a enviar.</li>
   <li>En un formulario que no es de fudic, escribe su <code>name</code> en <code>&lt;fud-switch&gt;</code>. Encendido envía <code>on</code>, o lo que digas en <code>.value</code>. Apagado no envía nada, como una casilla.</li>
   <li>No tiene <code>.required</code>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.</li>
 </ul>

@@ -1,0 +1,27 @@
+<link rel="component" href="./fud-summary.fud">
+<link rel="component" href="../fud-text-field/fud-text-field.fud">
+<link rel="component" href="../../actions/fud-submit/fud-submit.fud">
+<link rel="server" href="../../../examples/signup.fudapi">
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    fud-submit {
+      justify-self: start;
+    }
+  </style>
+</head>
+
+<fud-summary-example>
+  <template shadowrootmode="open">
+    <form control=@signupExample>
+      <fud-text-field .label="Email" .type="email" .autocomplete="email" control=@signupExample.email></fud-text-field>
+      <fud-submit>Sign up</fud-submit>
+      <fud-summary .issues=@signupExample.$issues()></fud-summary>
+    </form>
+  </template>
+</fud-summary-example>

@@ -350,20 +350,74 @@
   </div>
 }
 
+@snippet fudSummaryCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-text-field.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-summary.fudapi&quot;&gt;
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-2);
+      max-inline-size: 26rem;
+    }
+    .send {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+    }
+    p {
+      margin: 0;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-summary&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@visitForm form:=@@bookVisit&gt;
+      &lt;fud-text-field .label=&quot;Name&quot; .autocomplete=&quot;name&quot; control=@@visitForm.name&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field .label=&quot;Email&quot; .type=&quot;email&quot; .autocomplete=&quot;email&quot; control=@@visitForm.email&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field .label=&quot;Day&quot; .help=&quot;From Monday to Saturday.&quot; control=@@visitForm.day&gt;&lt;/fud-text-field&gt;
+      &lt;div class=&quot;send&quot;&gt;
+        &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
+        &lt;p role=&quot;status&quot;&gt;@@(visitForm.$sent() ? &quot;Your visit is booked.&quot; : &quot;&quot;)&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;fud-summary .label=&quot;Check this:&quot; .issues=@@visitForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-summary&gt;</code></pre>
+}
+
+@snippet fudSummaryContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>issues</code></th><td role="cell"><code>readonly Issue[]</code></td><td role="cell"><span class="contract-default"><code>[]</code></span></td><td role="cell">What is wrong, in the order of the form. With <code>href</code>, the <code>#id</code> of its field, it is a link to it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is said before the list: &quot;Check these fields:&quot;, for example.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>list</code></li><li><code>label</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-danger</code></li><li><code>--guide-space-3</code></li><li><code>--guide-space-4</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-space-1</code></li><li><code>--guide-weight-bold</code></li></ul>
+  </div>
+}
+
 @snippet fudSwitchCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-switch.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
 &lt;link rel=&quot;server&quot; href=&quot;./demo-switch.fudapi&quot;&gt;
-
-@@code {
-  import { signal } from &quot;@@fudic/core&quot;;
-
-  const said = signal(&quot;&quot;);
-
-  function saved() {
-    said.set(&quot;Your settings are saved.&quot;);
-  }
-}
 
 &lt;head&gt;
   &lt;style&gt;
@@ -377,39 +431,27 @@
       gap: var(--guide-space-3);
       margin-block-start: var(--guide-space-3);
     }
-    .said {
+    p {
       margin: 0;
     }
-    .summary:has(li) {
-      margin-block-end: var(--guide-space-3);
-      padding: var(--guide-space-3) var(--guide-space-4);
-      color: var(--guide-danger);
-      border: 1px solid;
-      border-radius: var(--guide-radius-md);
-    }
-    .summary ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .summary a {
-      color: inherit;
+    fud-summary {
+      margin-block-start: var(--guide-space-3);
     }
   &lt;/style&gt;
 &lt;/head&gt;
 
 &lt;demo-switch&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form control=@@settingsForm form:=@@saveSettings @@fudic:result=@@saved&gt;
-      &lt;div class=&quot;summary&quot; summary=@@settingsForm fields&gt;&lt;/div&gt;
+    &lt;form control=@@settingsForm form:=@@saveSettings&gt;
       &lt;fud-switch .label=&quot;Weekly summary&quot; .help=&quot;Every Monday, by email.&quot; control=@@settingsForm.weekly&gt;&lt;/fud-switch&gt;
       &lt;fud-switch .label=&quot;Security alerts&quot; control=@@settingsForm.alerts&gt;&lt;/fud-switch&gt;
       &lt;fud-switch .label=&quot;Offers from our partners&quot; control=@@settingsForm.offers&gt;&lt;/fud-switch&gt;
       &lt;fud-switch .label=&quot;Beta features&quot; .help=&quot;Not in your plan.&quot; .disabled=@@(true)&gt;&lt;/fud-switch&gt;
       &lt;div class=&quot;send&quot;&gt;
         &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
-        &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(settingsForm.$errors() === null ? said() : &quot;&quot;)&lt;/p&gt;
+        &lt;p role=&quot;status&quot;&gt;@@(settingsForm.$sent() ? &quot;Your settings are saved.&quot; : &quot;&quot;)&lt;/p&gt;
       &lt;/div&gt;
+      &lt;fud-summary .issues=@@settingsForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
   &lt;/template&gt;
 &lt;/demo-switch&gt;</code></pre>
@@ -441,24 +483,17 @@
 
 @snippet fudTextFieldCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-text-field.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
 &lt;link rel=&quot;server&quot; href=&quot;./demo-text-field.fudapi&quot;&gt;
 
 @@code {
   import { signal } from &quot;@@fudic/core&quot;;
 
-  const answer = signal(&quot;&quot;);
   const booked = signal(&quot;&quot;);
   const taken = signal(&quot;&quot;);
 
-  // With the forms of fudic: its rules, its words and its value come from the form, which is sent
-  // when it is valid, and says what the server has answered.
-  function welcome(email: string) {
-    answer.set(`Signed up: ${email}`);
-    signupForm.$reset();
-  }
-
-  // Without them: a form like any other. What the server says goes in `.error`.
+  // Without the forms of fudic, a form like any other. What the server says goes in `.error`.
   function book(event: Event) {
     event.preventDefault();
     const { name, price } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
@@ -493,31 +528,12 @@
     .said {
       margin: 0;
     }
-    .summary:has(li) {
-      padding: var(--guide-space-3) var(--guide-space-4);
-      color: var(--guide-danger);
-      border: 1px solid;
-      border-radius: var(--guide-radius-md);
-    }
-    /* Empty, it is there for a screen reader and takes no room. */
-    .summary:not(:has(li)) {
-      margin-block-end: calc(-1 * var(--guide-space-3));
-    }
-    .summary ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .summary a {
-      color: inherit;
-    }
   &lt;/style&gt;
 &lt;/head&gt;
 
 &lt;demo-text-field&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@welcome&gt;
-      &lt;div class=&quot;summary&quot; summary=@@signupForm fields&gt;&lt;/div&gt;
+    &lt;form control=@@signupForm form:=@@subscribe&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field
         .label=&quot;Email&quot;
@@ -527,7 +543,8 @@
         .required=@@(true)
         control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
       &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
-      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(signupForm.$errors() === null ? answer() : &quot;&quot;)&lt;/p&gt;
+      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(signupForm.$sent() ? `Signed up: ${signupForm.email()}` : &quot;&quot;)&lt;/p&gt;
+      &lt;fud-summary .issues=@@signupForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
 
     &lt;form @@submit=@@book @@input=@@(() =&gt; booked.set(&quot;&quot;))&gt;
@@ -826,4 +843,20 @@ post subscribe
 
 put saveSettings
   form settingsForm</code></pre>
+}
+
+@snippet visitForm() {
+  <pre translate="no"><code>form visitForm
+  name  str = &quot;&quot;
+    required       &quot;Write your name.&quot;
+  email  str = &quot;&quot;
+    required       &quot;Write your email.&quot;
+    pattern email  &quot;That does not look like an email.&quot;
+  day  str = &quot;&quot;
+    required       &quot;Say which day you are coming.&quot;
+
+# Only the server knows which days are taken.
+post bookVisit
+  form visitForm
+  fails full 409 &quot;We are full that day. Choose another one.&quot;</code></pre>
 }

@@ -1,0 +1,85 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-summary/demo-summary.fud">
+
+<head>
+  <title>Resumen de errores · Componentes de Fudic</title>
+  <meta name="description" content="El resumen de errores de un formulario en Fudic: todo lo que está mal en una lista, con un enlace a cada campo.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Resumen de errores · Componentes de Fudic">
+  <meta property="og:description" content="Todo lo que está mal en un formulario, con un enlace a cada campo.">
+  <meta property="og:url" content="https://fudic.dev/components/summary">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("summary")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Resumen de errores</h1>
+
+<p class="lede">Todo lo que está mal en un formulario, con un enlace a cada campo.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<p>Envíalo sin rellenar y pulsa un error: te lleva a su campo. Rellénalo con <code>Saturday</code> como día: el servidor dice que no, y como eso no es de un campo, sale sin enlace.</p>
+
+<div class="live" lang="en"><demo-summary></demo-summary></div>
+
+<ui-code>@render fudSummaryCode()</ui-code>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas, sus mensajes y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-summary/demo-summary.fudapi">@render visitForm()</ui-code>
+
+<ul>
+  <li>Dale <a href="/docs/reference/forms#summary"><code>$issues()</code></a>: los errores que hay, en el orden de los campos. Lo que se corrige desaparece.</li>
+  <li>El enlace a cada campo lo pone fudic. No tienes que escribir su <code>id</code>.</li>
+  <li>Ponlo debajo del botón de enviar. Así, cuando sale, nada de lo que hay encima se mueve.</li>
+  <li><a href="/docs/reference/forms#send"><code>$sent()</code></a> dice que el envío fue bien, hasta que cambias algo o vuelves a enviar.</li>
+</ul>
+
+<h2 id="native">Sin él</h2>
+<p>Pásale tú la lista. Con <code>href</code>, el error enlaza al campo con ese <code>id</code>:</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-summary .issues=@@([
+  &#123; path: "email", message: "Write your email.", href: "#email" &#125;,
+  &#123; path: "", message: "Sign-ups are closed today." &#125;,
+])&gt;&lt;/fud-summary&gt;</code></pre></ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Al fallar el envío, el foco va al primer campo que está mal.</li>
+  <li>El lector de pantalla anuncia el resumen sin mover el foco (<code>role="status"</code>).</li>
+  <li>Cada error es un enlace con el mismo texto que sale en su campo.</li>
+</ul>
+
+@render fudSummaryContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms/binding">Enlazar la vista</a>: <code>control</code>, <code>error</code> y <code>summary</code>.</li>
+  <li><a href="/docs/forms/validation">Validación y validez</a>: cuándo se dice un error, y cuándo se quita.</li>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+</ul>

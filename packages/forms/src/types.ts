@@ -306,6 +306,11 @@ export interface FormApi<S extends Schema> {
   /** A submit was attempted. `bindForm` marks it; `$reset` and `$set` clear it. Tracked. */
   readonly $submitted: Readable<boolean>;
   /**
+   * The last send of `form:=` went well, and what the form holds is still what was sent. A change,
+   * another submit, `$reset` or `$set` put it back to `false`. Tracked.
+   */
+  readonly $sent: Readable<boolean>;
+  /**
    * Whether the whole tree and its own rules hold, under each control's `validity` (BUG-42 §4.3).
    * Tracked and SILENT. A reading for the view, not the gate of the submit.
    */

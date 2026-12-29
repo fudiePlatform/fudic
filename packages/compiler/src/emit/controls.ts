@@ -275,6 +275,18 @@ export function planControls(
     });
   }
 
+  // A view that paints `$issues()` itself links to the fields too, so each one has an id to go to.
+  for (const form of found) {
+    if (form.target.kind !== 'form' || !paintsIssues(source, roots, form.node.trim())) continue;
+    const seen = new Set<string>();
+    for (const { el, node } of found) {
+      const path = node.trim();
+      if (!path.startsWith(`${form.node.trim()}.`) || seen.has(path)) continue;
+      seen.add(path); // the first radio of a group is where its link lands
+      if (staticId(el) === null && !ids.has(el)) ids.set(el, slotIdOf('fud-c-', path));
+    }
+  }
+
   // Radios first: the group decides who emits the call, and that is about the group rather
   // than about any one element in it.
   const radios = new Map<string, ElementNode[]>();
@@ -315,6 +327,11 @@ export function planControls(
     });
   }
   return { sites, markers, ids, field: bridge?.id ?? null };
+}
+
+/** Whether the template reads `form.$issues()`. */
+function paintsIssues(source: string, roots: readonly HtmlContent[], form: string): boolean {
+  return roots.some((root) => source.slice(root.span.start, root.span.end).includes(`${form}.$issues(`));
 }
 
 /** An `<input type=@t>` whose `t` is a prop of known types: the binding they all share, when they do. */

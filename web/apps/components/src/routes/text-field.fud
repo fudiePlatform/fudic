@@ -59,16 +59,16 @@
 
 <p>En la página solo se nombra. El campo no necesita nada más:</p>
 
-<ui-code><pre translate="no"><code>&lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@welcome&gt;
-  &lt;div summary=@@signupForm fields&gt;&lt;/div&gt;
+<ui-code><pre translate="no"><code>&lt;form control=@@signupForm form:=@@subscribe&gt;
   &lt;fud-text-field .label="Email" .type="email" control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
   &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
+  &lt;fud-summary .issues=@@signupForm.$issues()&gt;&lt;/fud-summary&gt;
 &lt;/form&gt;</code></pre></ui-code>
 
 <ul>
   <li>El error se dice al salir del campo, y desaparece en cuanto está bien.</li>
   <li>Si es válido, <a href="/docs/forms/submitting"><code>form:=</code></a> lo envía. Lo que contesta el servidor llega a <a href="/docs/forms/events"><code>fudic:result</code></a>. Un fallo que no esperas, como un 403 o un 500, lleva a tu página de error; para quedarte en la página, recógelo con <code>fudic:error</code>.</li>
-  <li>Lo que rechaza y no es de un campo, como un correo que ya tiene cuenta, sale en el <a href="/docs/forms/binding#summary"><code>summary</code></a>. Con <code>fields</code>, lista también el error de cada campo, con un enlace a él.</li>
+  <li>Lo que rechaza y no es de un campo, como un correo que ya tiene cuenta, sale en <a href="/components/summary"><code>fud-summary</code></a>, que lista también el error de cada campo, con un enlace a él.</li>
 </ul>
 
 <h2 id="native">Sin él</h2>

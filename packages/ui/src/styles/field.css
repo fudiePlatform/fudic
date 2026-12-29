@@ -67,7 +67,6 @@
 
 :where(.help) {
   display: block;
-  margin-block-start: var(--guide-space-1);
   color: var(--guide-muted);
   font-size: var(--guide-text-sm);
   line-height: var(--guide-leading-normal);
@@ -77,8 +76,18 @@
   display: none;
 }
 
-/* The line of the error is there before the error is: the form does not jump when it comes. */
+/* The help and the error share a place, as high as the longest of the two and never less than a line:
+   the form does not jump when the error comes. The help is still there for a screen reader. */
 :where(.room) {
+  display: grid;
   min-block-size: calc(var(--guide-text-sm) * var(--guide-leading-normal));
   margin-block-start: var(--guide-space-1);
+}
+
+:where(.room > *) {
+  grid-area: 1 / 1;
+}
+
+:where(.room:has(fud-error:not(:empty)) .help) {
+  visibility: hidden;
 }

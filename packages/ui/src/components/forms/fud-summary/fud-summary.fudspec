@@ -1,0 +1,44 @@
+component fud-summary
+
+criterion with-nothing-wrong-it-takes-no-room
+  given
+    props none
+  then
+    hidden fud-summary
+
+criterion it-lists-them-in-the-order-of-the-form
+  given
+    props several
+  then
+    says fud-summary "Check these fields: Sign-ups are closed today. Write your email. Choose a day."
+
+criterion its-link-goes-to-the-field-each-time-it-is-pressed
+  given
+    props one
+  when
+    beside-a-field fud-summary "email"
+    click role:link/"Write your email."
+    click role:link/"Write your email."
+  then
+    focused role:textbox/"email"
+    visible role:link/"Write your email."
+
+criterion what-is-of-no-field-has-no-link
+  given
+    props form
+  then
+    says fud-summary "Sign-ups are closed today."
+    count role:link 0
+
+criterion it-is-told-without-moving-the-focus
+  given
+    props one
+  then
+    visible role:status
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-summary

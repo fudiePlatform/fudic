@@ -1,16 +1,7 @@
 <link rel="component" href="@fudic/ui/forms/fud-switch.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
 <link rel="component" href="@fudic/ui/actions/fud-submit.fud">
 <link rel="server" href="./demo-switch.fudapi">
-
-@code {
-  import { signal } from "@fudic/core";
-
-  const said = signal("");
-
-  function saved() {
-    said.set("Your settings are saved.");
-  }
-}
 
 <head>
   <style>
@@ -24,39 +15,27 @@
       gap: var(--guide-space-3);
       margin-block-start: var(--guide-space-3);
     }
-    .said {
+    p {
       margin: 0;
     }
-    .summary:has(li) {
-      margin-block-end: var(--guide-space-3);
-      padding: var(--guide-space-3) var(--guide-space-4);
-      color: var(--guide-danger);
-      border: 1px solid;
-      border-radius: var(--guide-radius-md);
-    }
-    .summary ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .summary a {
-      color: inherit;
+    fud-summary {
+      margin-block-start: var(--guide-space-3);
     }
   </style>
 </head>
 
 <demo-switch>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <form control=@settingsForm form:=@saveSettings @fudic:result=@saved>
-      <div class="summary" summary=@settingsForm fields></div>
+    <form control=@settingsForm form:=@saveSettings>
       <fud-switch .label="Weekly summary" .help="Every Monday, by email." control=@settingsForm.weekly></fud-switch>
       <fud-switch .label="Security alerts" control=@settingsForm.alerts></fud-switch>
       <fud-switch .label="Offers from our partners" control=@settingsForm.offers></fud-switch>
       <fud-switch .label="Beta features" .help="Not in your plan." .disabled=@(true)></fud-switch>
       <div class="send">
         <fud-submit>Save</fud-submit>
-        <p class="said" role="status">@(settingsForm.$errors() === null ? said() : "")</p>
+        <p role="status">@(settingsForm.$sent() ? "Your settings are saved." : "")</p>
       </div>
+      <fud-summary .issues=@settingsForm.$issues()></fud-summary>
     </form>
   </template>
 </demo-switch>

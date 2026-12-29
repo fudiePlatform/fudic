@@ -25,7 +25,8 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-dialog` | aprobados (47) | aprobado | sí |
 | `fud-error` | aprobados (4) | aprobado | sí |
 | `fud-text-field` | aprobados (20) | aprobado | sí |
-| `fud-switch` | escritos (13), a falta de aprobar | a falta de aprobar | no |
+| `fud-switch` | escritos (15), a falta de aprobar | a falta de aprobar | no |
+| `fud-summary` | propuesta aprobada; escritos (6) | a falta de aprobar | no |
 
 SDD-96 (los iconos de la guía) está en `Hecho`.
 
@@ -52,7 +53,12 @@ Ningún paquete baja de cobertura respecto a `main`.
      `field` (`src/styles/field.css`) es la de todos los campos.
    - `fud-switch`: **rehecho el 2026-12-29, a falta de que Pedro apruebe criterios y aspecto**. Sin bus: se usa como una
      casilla, con `change` y `$value`, que ahora traspasa el host de un componente de formulario. Para volver atrás si el servidor dice que no, una señal en `.checked`, como en
-     `examples/basic`. Sin `required` ni `readonly`, y sin reservar el sitio del error.
+     `examples/basic`. Sin `required` ni `readonly`.
+   - **La ayuda y el error comparten sitio** en todos los campos (`.room` de `field.css`), aprobado el 2026-12-29: cuando sale
+     el error, nada se mueve.
+   - `fud-summary`: props `issues` y `label`, aprobadas el 2026-12-29. Recibe `$issues()`, como `form-errores` de
+     `examples/basic`, y va **debajo** del botón de enviar. El foco va al primer campo con error. El `id` de cada campo lo pone
+     el compilador cuando la vista usa `$issues()`.
 4. Seguir por el mapa de la parte 2.
 
 ### Cómo se trabaja un componente
@@ -69,12 +75,11 @@ El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delant
 ### Reglas que ya han costado una corrección
 
 - **No reinventar lo que fudic ya da.** Un formulario de fudic se envía con `form:=`, contesta con `@fudic:result` y
-  `@fudic:error`, y lo que no es de un campo va en `summary=`. Una llamada suelta es `task`. Nada de `@submit` con
+  `@fudic:error`, y sus errores van en `fud-summary`. «Guardado» es `$sent()`: ni señal, ni función, ni condición a mano. Una llamada suelta es `task`. Nada de `@submit` con
   `preventDefault`, ni esperas fingidas. Las demos que envían son de la web (`web/apps/components/src/components/demo-*`),
   con su `.fudapi`; los `.example.fud` de la librería no llaman a ningún servidor.
   Sus funciones pasan por `use csrf` (`src/http.fudapi`).
-  Un formulario se envía entero, nunca campo a campo; lo que solo sabe el servidor es una regla `runs server`; y el
-  `summary=` va arriba y con `fields`. Lo que nadie recoge, un 403 o un 500, llega solo a la página de error.
+  Un formulario se envía entero, nunca campo a campo; lo que solo sabe el servidor es una regla `runs server`;. Lo que nadie recoge, un 403 o un 500, llega solo a la página de error.
 - Cada página de componente enlaza con lo suyo de la documentación, y enseña el `.fudapi` de su formulario.
 - Avisar a quien usa el componente es el evento nativo o una prop función. El bus, no.
 - **Sin JavaScript siempre que se pueda.** `fud-button`, `fud-icon`, `fud-spinner` y `fud-link-button`
@@ -191,7 +196,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Campo con añadidos | `<input>` con texto o botón a los lados | «€», «https://»: puede ser el campo de texto con slots |
 
 | `fud-error` | texto en la etiqueta y un `<slot>` | el mensaje de un campo, dentro del campo. Como `app-error` de `examples/basic` |
-| `fud-summary` | lista de enlaces | los errores del formulario |
+| `fud-summary` | lista de enlaces | hecho, a falta de aprobar |
 
 Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
 
@@ -206,8 +211,7 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 - **El error se queda dentro del campo, en un `fud-error`.** El `error=` y el `id` van en su etiqueta, que está
   en el mismo árbol que el `<input>`: así `aria-describedby` llega. Propuesto: sale en el mismo sitio venga de
   la página (`.error`), de `@fudic/forms` o del navegador.
-- **`fud-summary`**, propuesto: recibe el foco al fallar el envío y cada error lleva a su campo. Se llena solo
-  con un formulario de fudic; sin él, la página le pasa la lista.
+- **`fud-summary`**: se llena con `$issues()` de un formulario de fudic; sin él, la página le pasa la lista.
 - **Color:** casilla, radio y `range`, nativos con `accent-color: var(--guide-accent)`; el interruptor, dibujado
   con ese token. Un error nunca se dice solo con color.
 

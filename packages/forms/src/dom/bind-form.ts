@@ -172,8 +172,11 @@ export function bindForm(
       // Its bytes feed `$progress()` while it is in flight (SDD-81 §3.6): the call says `null` once
       // it moves no more, whatever it came to.
       const internals = internalsOf(form as unknown as AnyNode);
+      const at = internals.epoch();
       void send!(form, { onProgress: (p) => internals.progress!(p), signal: internals.send!() }).then(
         (value) => {
+          // Before the page hears it: a `$reset` in its handler is after the send.
+          internals.sent!(at);
           el.dispatchEvent(new CustomEvent('fudic:result', { detail: value, bubbles: true, composed: true }));
         },
         (error: unknown) => {

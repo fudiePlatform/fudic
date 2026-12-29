@@ -10,6 +10,7 @@ const COMPONENTS = [
   ['switch', 'Interruptor', 'demo-switch'],
   ['text-field', 'Campo de texto', 'demo-text-field'],
   ['error', 'Error de un campo', 'fud-error-example'],
+  ['summary', 'Resumen de errores', 'demo-summary'],
   ['icon', 'Icono', 'fud-icon-example'],
   ['dialog', 'Diálogo', 'fud-dialog-example'],
 ] as const;

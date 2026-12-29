@@ -1,0 +1,41 @@
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/forms/fud-text-field.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-summary.fudapi">
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-2);
+      max-inline-size: 26rem;
+    }
+    .send {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+    }
+    p {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<demo-summary>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@visitForm form:=@bookVisit>
+      <fud-text-field .label="Name" .autocomplete="name" control=@visitForm.name></fud-text-field>
+      <fud-text-field .label="Email" .type="email" .autocomplete="email" control=@visitForm.email></fud-text-field>
+      <fud-text-field .label="Day" .help="From Monday to Saturday." control=@visitForm.day></fud-text-field>
+      <div class="send">
+        <fud-submit>Book</fud-submit>
+        <p role="status">@(visitForm.$sent() ? "Your visit is booked." : "")</p>
+      </div>
+      <fud-summary .label="Check this:" .issues=@visitForm.$issues()></fud-summary>
+    </form>
+  </template>
+</demo-summary>

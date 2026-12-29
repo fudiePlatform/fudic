@@ -90,6 +90,8 @@ export interface NodeInternals {
    * aborts them all (SDD-81 §3.6). A form only.
    */
   send?(): AbortSignal;
+  /** A send went well, of the values of this epoch. */
+  sent?(at: number): void;
   /** A child by name, for resolving a path. `undefined` when there is no such field. */
   child(name: string): AnyNode | undefined;
   /** Collects control errors into `out`, keyed by path. TRACKED. */

@@ -8,6 +8,7 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { effect } from '@fudic/core';
 import { DEFAULT_CATCHES } from '../../src/index.js';
 import { control, form, required } from '../../src/contract/index.js';
 import { bindForm, bindText } from '../../src/dom/index.js';
@@ -414,5 +415,70 @@ describe('the events reach the hosts outside (SDD-80 §3.7, criteria 29, 30)', (
     const heard = nested(() => Promise.reject(new HttpError(500)));
     await flush();
     expect(heard).toEqual(['inner fudic:error Error: HTTP 500', 'outer fudic:error Error: HTTP 500']);
+  });
+});
+
+describe('$sent: the last send went well, and nothing has changed since', () => {
+  it('is true once it is answered, and before the page hears it', async () => {
+    const { f, el, submit } = setup(() => Promise.resolve('ok'));
+    f.a.set('x');
+    let heard: boolean | undefined;
+    el.addEventListener('fudic:result', () => (heard = f.$sent()));
+    expect(f.$sent()).toBe(false);
+    submit();
+    expect(f.$sent()).toBe(false);
+    await flush();
+    expect(heard).toBe(true);
+    expect(f.$sent()).toBe(true);
+  });
+
+  it('is over with a change, also one that goes back, and an effect sees it', async () => {
+    const { f, submit } = setup(() => Promise.resolve());
+    f.a.set('x');
+    submit();
+    await flush();
+    const seen: boolean[] = [];
+    effect(() => {
+      seen.push(f.$sent());
+    });
+    f.b.set('y');
+    f.b.set('');
+    expect(f.$sent()).toBe(false);
+    await flush();
+    expect(seen[0]).toBe(true);
+    expect(seen.at(-1)).toBe(false);
+  });
+
+  it('is over while it is sent again, and stays so when the server refuses it', async () => {
+    let fails = false;
+    const { f, submit } = setup(() => (fails ? Promise.reject(new HttpError(409)) : Promise.resolve()));
+    f.a.set('x');
+    submit();
+    await flush();
+    fails = true;
+    submit();
+    expect(f.$sent()).toBe(false);
+    await flush();
+    f.a.set('z');
+    await f.a.validate();
+    expect(f.$errors()).toBeNull();
+    expect(f.$sent()).toBe(false);
+  });
+
+  it('says nothing of what was changed while it was on its way, nor after a reset or a load', async () => {
+    const { f, submit } = setup(() => Promise.resolve());
+    f.a.set('x');
+    submit();
+    f.a.set('later');
+    await flush();
+    expect(f.$sent()).toBe(false);
+    for (const back of [() => f.$reset(), () => f.$set({ a: 'x', b: '' })]) {
+      f.a.set('x');
+      submit();
+      await flush();
+      expect(f.$sent()).toBe(true);
+      back();
+      expect(f.$sent()).toBe(false);
+    }
   });
 });

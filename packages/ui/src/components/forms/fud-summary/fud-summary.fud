@@ -1,0 +1,82 @@
+@code {
+  /**
+   * What is wrong with a form, in one place, each thing with a link that goes to its field. Under the
+   * button that sends it, so nothing of what is above moves when it comes.
+   *
+   * With the forms of fudic, give it what the form says: `.issues=@signup.$issues()`. In any other,
+   * write the list yourself: `[{ path: "email", message: "Write your email.", href: "#email" }]`.
+   */
+  import type { Issue } from "@fudic/forms";
+
+  const { issues = [], label } = props<{
+    /** What is wrong, in the order of the form. With `href`, the `#id` of its field, it is a link to it. */
+    issues?: readonly Issue[];
+    /** What is said before the list: "Check these fields:", for example. */
+    label?: string;
+  }>();
+
+  // The browser looks for an `#id` in the document alone, and the field may be in a component.
+  function go(event: Event) {
+    const link = (event.target as Element).closest("a");
+    if (link === null || event.defaultPrevented) return;
+    const { host } = link.getRootNode() as ShadowRoot;
+    const field = (host.getRootNode() as Document | ShadowRoot).getElementById(link.hash.slice(1));
+    if (field === null) return;
+    event.preventDefault();
+    field.focus();
+    field.scrollIntoView({ block: "center" });
+  }
+}
+
+<head>
+  <style>
+    :where(:host) {
+      display: block;
+      color: var(--guide-danger);
+      overflow-wrap: anywhere;
+    }
+    .list:has(ul) {
+      padding: var(--guide-space-3) var(--guide-space-4);
+      border: 1px solid;
+      border-radius: var(--guide-radius-md);
+    }
+    p {
+      margin: 0 0 var(--guide-space-1);
+      font-weight: var(--guide-weight-bold);
+    }
+    ul {
+      margin: 0;
+    }
+    @supports selector(::marker) {
+      li::marker {
+        color: inherit;
+      }
+    }
+    a {
+      color: inherit;
+    }
+  </style>
+</head>
+
+<fud-summary>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p ul a">
+    <div class="list" role="status" part="list">
+      @if (issues.length > 0) {
+        @if (label !== undefined) {
+          <p part="label">@label</p>
+        }
+        <ul @click=@go>
+          @foreach (const issue of issues) key (issue.path + issue.message) {
+            <li>
+              @if (issue.href !== undefined) {
+                <a href=@issue.href>@issue.message</a>
+              } else {
+                @issue.message
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </template>
+</fud-summary>

@@ -138,8 +138,8 @@
         @input=@answer>
       <slot name="end"></slot>
     </div>
-    <span id="help" class="help" part="help">@help</span>
     <div class="room">
+      <span id="help" class="help" part="help">@help</span>
       <fud-error id="said" part="error">@(error === answered() ? "" : error)</fud-error>
       <fud-error id="wrong" part="error" error=@ctrl></fud-error>
     </div>

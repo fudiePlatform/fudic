@@ -111,3 +111,22 @@ criterion it-fits-in-320-pixels
     props long
   then
     fits fud-switch
+
+criterion when-the-error-comes-nothing-moves
+  given
+    props plain
+  when
+    measured fud-switch
+    refused fud-switch "Your team needs them on."
+  then
+    as-tall fud-switch
+
+criterion the-error-takes-the-place-of-the-help
+  given
+    props base
+  when
+    measured fud-switch
+    refused fud-switch "Your team needs them on."
+  then
+    as-tall fud-switch
+    hidden fud-switch>span

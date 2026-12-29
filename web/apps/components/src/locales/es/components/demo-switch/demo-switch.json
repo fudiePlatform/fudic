@@ -5,6 +5,12 @@
       "translation": "Save",
       "where": "src/components/demo-switch/demo-switch.fud",
       "at": 0
+    },
+    "9aa16cfb": {
+      "source": "Your settings are saved.",
+      "translation": "Your settings are saved.",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 1
     }
   },
   "settingsForm.alerts.needed-by-team": {

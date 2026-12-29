@@ -55,10 +55,7 @@
       cursor: not-allowed;
     }
     /* What goes under the label, close to its text. */
-    .help {
-      margin-block-start: calc(-1 * var(--guide-space-2));
-    }
-    .help:empty ~ fud-error:not(:empty) {
+    .room {
       margin-block-start: calc(-1 * var(--guide-space-2));
     }
     input {
@@ -142,9 +139,11 @@
         @if (label !== undefined) {
           <label for="field" part="label">@label</label>
         }
-        <span id="help" class="help" part="help">@help</span>
-        <fud-error id="said" part="error">@error</fud-error>
-        <fud-error id="wrong" part="error" error=@ctrl></fud-error>
+        <div class="room">
+          <span id="help" class="help" part="help">@help</span>
+          <fud-error id="said" part="error">@error</fud-error>
+          <fud-error id="wrong" part="error" error=@ctrl></fud-error>
+        </div>
       </div>
     </div>
   </template>

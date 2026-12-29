@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'icon', 'dialog'];
+const PAGES = ['', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -205,24 +205,30 @@ test.describe('fud-switch', () => {
     await page.waitForLoadState('networkidle');
     const alerts = page.getByRole('switch', { name: 'Security alerts' });
     const why = page.locator('demo-switch fud-switch').getByText('Your team needs them on.');
-    const summary = page.locator('demo-switch .summary');
+    const summary = page.locator('demo-switch fud-summary');
     const link = summary.getByRole('link', { name: 'Your team needs them on.' });
     const save = page.getByRole('button', { name: 'Save' });
     const saved = page.locator('demo-switch').getByText('Your settings are saved.');
     await save.click();
     await expect(saved).toBeVisible();
     await alerts.click();
+    const at = (await save.boundingBox())!.y;
     await save.click();
     await expect(why).toBeVisible();
     await expect(saved).toHaveCount(0);
     await expect(alerts).toHaveAttribute('aria-invalid', 'true');
-    await expect(summary).toBeFocused();
-    await audit(page);
-    await link.click();
     await expect(alerts).toBeFocused();
+    expect((await save.boundingBox())!.y).toBe(at);
+    await audit(page);
+    // Pressed again, it is still there: leaving the field does not take away what the server said.
+    for (let press = 0; press < 3; press += 1) {
+      await link.click();
+      await expect(alerts).toBeFocused();
+    }
     await page.keyboard.press('Space');
     await expect(why).toHaveCount(0);
-    await expect(summary).toHaveText('');
+    await expect(summary.getByRole('listitem')).toHaveCount(0);
+    await expect(saved).toHaveCount(0);
     await expect(alerts).not.toHaveAttribute('aria-invalid');
     await save.click();
     await expect(saved).toBeVisible();
@@ -383,12 +389,12 @@ test.describe('fud-text-field, with what the server says', () => {
     const form = page.locator('demo-text-field form').nth(0);
     await page.getByRole('textbox', { name: 'Email' }).fill('taken@example.com');
     await page.getByRole('button', { name: 'Sign up' }).click();
-    await expect(form.locator('.summary')).toHaveText('That email already has an account.');
+    await expect(form.locator('fud-summary')).toContainText('That email already has an account.');
     await audit(page);
     await page.getByRole('textbox', { name: 'Email' }).fill('ana@example.com');
     await page.getByRole('button', { name: 'Sign up' }).click();
     await expect(form).toContainText('Signed up: ana@example.com');
-    await expect(form.locator('.summary')).toHaveText('');
+    await expect(form.locator('fud-summary').getByRole('listitem')).toHaveCount(0);
   });
 
   test('what each form answers stays under it', async ({ page }) => {

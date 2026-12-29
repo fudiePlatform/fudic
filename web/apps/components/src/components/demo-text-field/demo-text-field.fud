@@ -1,22 +1,15 @@
 <link rel="component" href="@fudic/ui/forms/fud-text-field.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
 <link rel="component" href="@fudic/ui/actions/fud-submit.fud">
 <link rel="server" href="./demo-text-field.fudapi">
 
 @code {
   import { signal } from "@fudic/core";
 
-  const answer = signal("");
   const booked = signal("");
   const taken = signal("");
 
-  // With the forms of fudic: its rules, its words and its value come from the form, which is sent
-  // when it is valid, and says what the server has answered.
-  function welcome(email: string) {
-    answer.set(`Signed up: ${email}`);
-    signupForm.$reset();
-  }
-
-  // Without them: a form like any other. What the server says goes in `.error`.
+  // Without the forms of fudic, a form like any other. What the server says goes in `.error`.
   function book(event: Event) {
     event.preventDefault();
     const { name, price } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
@@ -51,31 +44,12 @@
     .said {
       margin: 0;
     }
-    .summary:has(li) {
-      padding: var(--guide-space-3) var(--guide-space-4);
-      color: var(--guide-danger);
-      border: 1px solid;
-      border-radius: var(--guide-radius-md);
-    }
-    /* Empty, it is there for a screen reader and takes no room. */
-    .summary:not(:has(li)) {
-      margin-block-end: calc(-1 * var(--guide-space-3));
-    }
-    .summary ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .summary a {
-      color: inherit;
-    }
   </style>
 </head>
 
 <demo-text-field>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <form control=@signupForm form:=@subscribe @fudic:result=@welcome>
-      <div class="summary" summary=@signupForm fields></div>
+    <form control=@signupForm form:=@subscribe>
       <p class="legend">Fields with * are required.</p>
       <fud-text-field
         .label="Email"
@@ -85,7 +59,8 @@
         .required=@(true)
         control=@signupForm.email></fud-text-field>
       <fud-submit>Sign up</fud-submit>
-      <p class="said" role="status">@(signupForm.$errors() === null ? answer() : "")</p>
+      <p class="said" role="status">@(signupForm.$sent() ? `Signed up: ${signupForm.email()}` : "")</p>
+      <fud-summary .issues=@signupForm.$issues()></fud-summary>
     </form>
 
     <form @submit=@book @input=@(() => booked.set(""))>

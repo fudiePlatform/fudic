@@ -86,6 +86,8 @@ export function build<S extends Schema>(
   let sending: AbortController | undefined;
   /** A submit was attempted (BUG-42 §4.7). Only `bindForm` sets it, through `markSubmitted`. */
   const submitted = signal(false);
+  /** The value epoch of the last send that went well; `-1` when there is none to speak of. */
+  const sentAt = signal(-1);
   /** The ids of its fields by path, once a `<form>` binds it: what `$issues()` links to. */
   const fieldIds = signal<Readonly<Record<string, string>>>({});
   /** The bytes the send of `form:=` has moved, while it is in flight (SDD-81 §3.6). */
@@ -182,6 +184,7 @@ export function build<S extends Schema>(
       epoch += 1;
       summary.set(null);
       submitted.set(false);
+      sentAt.set(-1);
     }
   };
 
@@ -327,6 +330,7 @@ export function build<S extends Schema>(
     issues,
     markSubmitted: () => {
       submitted.set(true);
+      sentAt.set(-1);
       each((_, node) => {
         node.markSubmitted();
       });
@@ -336,6 +340,9 @@ export function build<S extends Schema>(
     },
     progress: (p) => {
       progress.set(p);
+    },
+    sent: (at) => {
+      sentAt.set(at);
     },
     send: () => {
       sending ??= new AbortController();
@@ -353,6 +360,7 @@ export function build<S extends Schema>(
       });
       summary.set(null);
       submitted.set(false);
+      sentAt.set(-1);
     },
     clearAll: () => {
       each((_, node) => {
@@ -410,6 +418,12 @@ export function build<S extends Schema>(
     },
 
     $submitted: (): boolean => submitted(),
+
+    $sent: (): boolean => {
+      // The epoch is a plain count: what tells that it moved is the value.
+      read();
+      return sentAt() === valueEpoch();
+    },
 
     $valid: (): boolean => valid(),
 

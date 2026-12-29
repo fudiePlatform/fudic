@@ -24,6 +24,7 @@
         <li><a href="/components/switch" aria-current=@(current === "switch" ? "page" : null)>Interruptor</a></li>
         <li><a href="/components/text-field" aria-current=@(current === "text-field" ? "page" : null)>Campo de texto</a></li>
         <li><a href="/components/error" aria-current=@(current === "error" ? "page" : null)>Error de un campo</a></li>
+        <li><a href="/components/summary" aria-current=@(current === "summary" ? "page" : null)>Resumen de errores</a></li>
       </ul>
     </li>
     <li>

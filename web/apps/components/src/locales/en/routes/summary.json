@@ -1,0 +1,160 @@
+{
+  "routes/summary.fud": {
+    "7d2e7cfa": {
+      "source": "Resumen de errores · Componentes de Fudic",
+      "translation": "Error summary · Fudic components",
+      "where": "src/routes/summary.fud",
+      "at": 0
+    },
+    "1693b54e": {
+      "source": "El resumen de errores de un formulario en Fudic: todo lo que está mal en una lista, con un enlace a cada campo.",
+      "translation": "The error summary of a form in Fudic: everything that is wrong in one list, with a link to each field.",
+      "where": "src/routes/summary.fud",
+      "at": 1
+    },
+    "16db393c": {
+      "source": "Todo lo que está mal en un formulario, con un enlace a cada campo.",
+      "translation": "Everything wrong with a form, with a link to each field.",
+      "where": "src/routes/summary.fud",
+      "at": 2
+    },
+    "b40346a1": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/summary.fud",
+      "at": 3
+    },
+    "5732e7a0": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/summary.fud",
+      "at": 4
+    },
+    "e07d4049": {
+      "source": "Con un formulario de fudic",
+      "translation": "With a form of fudic",
+      "where": "src/routes/summary.fud",
+      "at": 5
+    },
+    "12c4836e": {
+      "source": "Sin él",
+      "translation": "Without it",
+      "where": "src/routes/summary.fud",
+      "at": 6
+    },
+    "812e5ecd": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/summary.fud",
+      "at": 7
+    },
+    "045d8980": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/summary.fud",
+      "at": 8
+    },
+    "61c39b2b": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/summary.fud",
+      "at": 9
+    },
+    "02fb8a71": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/summary.fud",
+      "at": 10
+    },
+    "3a7b3203": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/summary.fud",
+      "at": 11
+    },
+    "345af829": {
+      "source": "Resumen de errores",
+      "translation": "Error summary",
+      "where": "src/routes/summary.fud",
+      "at": 12
+    },
+    "093d510b": {
+      "source": "Envíalo sin rellenar y pulsa un error: te lleva a su campo. Rellénalo con <0>Saturday</0> como día: el servidor dice que no, y como eso no es de un campo, sale sin enlace.",
+      "translation": "Send it empty and press an error: it takes you to its field. Fill it in with <0>Saturday</0> as the day: the server says no, and since that belongs to no field, it has no link.",
+      "where": "src/routes/summary.fud",
+      "at": 13
+    },
+    "364d4ade": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas, sus mensajes y la función que lo recibe:",
+      "translation": "The form is <0>declared once</0>, with its rules, its messages and the function that receives it:",
+      "where": "src/routes/summary.fud",
+      "at": 14
+    },
+    "d73ddb87": {
+      "source": "Dale <0><1>$issues()</1></0>: los errores que hay, en el orden de los campos. Lo que se corrige desaparece.",
+      "translation": "Give it <0><1>$issues()</1></0>: the errors there are, in the order of the fields. What is put right goes away.",
+      "where": "src/routes/summary.fud",
+      "at": 15
+    },
+    "68393be9": {
+      "source": "El enlace a cada campo lo pone fudic. No tienes que escribir su <0>id</0>.",
+      "translation": "Fudic writes the link to each field. You do not have to write its <0>id</0>.",
+      "where": "src/routes/summary.fud",
+      "at": 16
+    },
+    "bdac7f1f": {
+      "source": "Ponlo debajo del botón de enviar. Así, cuando sale, nada de lo que hay encima se mueve.",
+      "translation": "Put it under the button that sends the form. That way, when it appears, nothing above it moves.",
+      "where": "src/routes/summary.fud",
+      "at": 17
+    },
+    "48fdc882": {
+      "source": "<0><1>$sent()</1></0> dice que el envío fue bien, hasta que cambias algo o vuelves a enviar.",
+      "translation": "<0><1>$sent()</1></0> says the form was sent, until you change something or send it again.",
+      "where": "src/routes/summary.fud",
+      "at": 18
+    },
+    "bad56956": {
+      "source": "Pásale tú la lista. Con <0>href</0>, el error enlaza al campo con ese <1>id</1>:",
+      "translation": "Pass the list yourself. With <0>href</0>, the error links to the field with that <1>id</1>:",
+      "where": "src/routes/summary.fud",
+      "at": 19
+    },
+    "6ad277f0": {
+      "source": "Al fallar el envío, el foco va al primer campo que está mal.",
+      "translation": "When sending fails, the focus goes to the first field that is wrong.",
+      "where": "src/routes/summary.fud",
+      "at": 20
+    },
+    "fb6d6180": {
+      "source": "El lector de pantalla anuncia el resumen sin mover el foco (<0>role=\"status\"</0>).",
+      "translation": "A screen reader announces the summary without moving the focus (<0>role=\"status\"</0>).",
+      "where": "src/routes/summary.fud",
+      "at": 21
+    },
+    "3c211d8e": {
+      "source": "Cada error es un enlace con el mismo texto que sale en su campo.",
+      "translation": "Each error is a link with the same text its field shows.",
+      "where": "src/routes/summary.fud",
+      "at": 22
+    },
+    "aa355028": {
+      "source": "<0>Enlazar la vista</0>: <1>control</1>, <2>error</2> y <3>summary</3>.",
+      "translation": "<0>Binding the view</0>: <1>control</1>, <2>error</2> and <3>summary</3>.",
+      "where": "src/routes/summary.fud",
+      "at": 23
+    },
+    "200e671e": {
+      "source": "<0>Validación y validez</0>: cuándo se dice un error, y cuándo se quita.",
+      "translation": "<0>Validation and validity</0>: when an error is shown, and when it is taken away.",
+      "where": "src/routes/summary.fud",
+      "at": 24
+    },
+    "59aef841": {
+      "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
+      "translation": "<0>Sending to the server</0>: <1>form:=</1>, and the errors that stay in the form.",
+      "where": "src/routes/summary.fud",
+      "at": 25
+    }
+  }
+}
