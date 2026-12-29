@@ -1,7 +1,6 @@
 /**
  * What `$value` reads off the tag of a component: the value of its FIELD, the element its author
- * named in `shadowrootreferencetarget`, and through the host, which answers `value` and `checked`
- * as the field would. So `<fud-switch @change=@save($value)>` is given a `boolean`, and a text field
+ * named in `shadowrootreferencetarget`. The host answers `value` and `checked` as the field would. So `<fud-switch @change=@save($value)>` is given a `boolean`, and a text field
  * its `string`, as the native ones are.
  *
  * It is read off the child's own template, once, by the build, the check and the editor.
@@ -27,7 +26,15 @@ export function componentValue(source: string, doc: ComponentDocument, code: () 
   if (field === undefined) return undefined;
   const own = valueOf(field);
   const value = own.kind === 'dynamic' ? valueOfTypes(typeOfField(field, source, code())) : own;
-  return value.kind === 'value' ? { ...value, what: `${value.what} in <${doc.name}>` } : value;
+  if (value.kind !== 'value') return value;
+  // The host answers `value` and `checked`. Files and a list of options are read off the field itself:
+  // answered by the host, every page with a control would download what only these two need.
+  const inside = value.type === 'string[]' || value.type.includes('File');
+  return {
+    ...value,
+    what: `${value.what} in <${doc.name}>`,
+    read: inside ? (el) => value.read(`${el}.shadowRoot.getElementById(${JSON.stringify(id)})`) : value.read,
+  };
 }
 
 /** The type of the prop an `<input type=@type>` takes its `type` from, as written. */

@@ -34,6 +34,18 @@ describe('the value of a component', () => {
     expect(valueOf(field('<input id="f" type="checkbox">'))).toMatchObject({ what: 'checked of the checkbox in <x-f>' });
   });
 
+  it('is read through the host, and files and lists off the field, so no page pays for them without one', () => {
+    const read = (html: string): string => {
+      const value = valueOf(field(html));
+      return value?.kind === 'value' ? value.read('$el') : '';
+    };
+    expect(read('<input id="f" type="checkbox">')).toBe('$el.checked');
+    expect(read('<select id="f"></select>')).toBe('$el.value');
+    expect(read('<select id="f" multiple></select>')).toBe('Array.from($el.shadowRoot.getElementById("f").selectedOptions, ($o) => $o.value)');
+    expect(read('<input id="f" type="file">')).toBe('($el.shadowRoot.getElementById("f").files?.[0] ?? null)');
+    expect(read('<input id="f" type="file" multiple>')).toBe('Array.from($el.shadowRoot.getElementById("f").files ?? [])');
+  });
+
   it('is read off the type of the prop, when that is where its `type` comes from', () => {
     const typed = (type: string, attr = '@type'): string => typeOf(field(`<input id="f" type=${attr}>`, `const { type } = props<{ type?: ${type} }>();`));
     expect(typed('"text" | "email" | "password"')).toBe('string');
