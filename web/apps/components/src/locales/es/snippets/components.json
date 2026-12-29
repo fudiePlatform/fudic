@@ -12,101 +12,113 @@
       "where": "src/snippets/components.fud",
       "at": 1
     },
+    "469c28c3": {
+      "source": "Cómo son, y por qué",
+      "translation": "Cómo son, y por qué",
+      "where": "src/snippets/components.fud",
+      "at": 2
+    },
     "d300656a": {
       "source": "Acciones",
       "translation": "Acciones",
       "where": "src/snippets/components.fud",
-      "at": 2
+      "at": 3
     },
     "4f034c1b": {
       "source": "Botón",
       "translation": "Botón",
       "where": "src/snippets/components.fud",
-      "at": 3
+      "at": 4
     },
     "a11bf411": {
       "source": "Botón de enviar",
       "translation": "Botón de enviar",
       "where": "src/snippets/components.fud",
-      "at": 4
+      "at": 5
     },
     "7f54bebc": {
       "source": "Botón de vaciar",
       "translation": "Botón de vaciar",
       "where": "src/snippets/components.fud",
-      "at": 5
+      "at": 6
     },
     "482f53f2": {
       "source": "Enlace con aspecto de botón",
       "translation": "Enlace con aspecto de botón",
       "where": "src/snippets/components.fud",
-      "at": 6
+      "at": 7
     },
     "5821034e": {
       "source": "Avisos",
       "translation": "Avisos",
       "where": "src/snippets/components.fud",
-      "at": 7
+      "at": 8
     },
     "0332efdf": {
       "source": "Indicador de espera",
       "translation": "Indicador de espera",
       "where": "src/snippets/components.fud",
-      "at": 8
+      "at": 9
     },
     "a977980a": {
       "source": "Formularios",
       "translation": "Formularios",
       "where": "src/snippets/components.fud",
-      "at": 9
+      "at": 10
     },
     "03c7e709": {
       "source": "Interruptor",
       "translation": "Interruptor",
       "where": "src/snippets/components.fud",
-      "at": 10
+      "at": 11
     },
     "f23999c3": {
       "source": "Campo de texto",
       "translation": "Campo de texto",
       "where": "src/snippets/components.fud",
-      "at": 11
+      "at": 12
+    },
+    "69cb926b": {
+      "source": "Área de texto",
+      "translation": "Área de texto",
+      "where": "src/snippets/components.fud",
+      "at": 13
     },
     "c15893ff": {
       "source": "Error de un campo",
       "translation": "Error de un campo",
       "where": "src/snippets/components.fud",
-      "at": 12
+      "at": 14
     },
     "b71d1aeb": {
       "source": "Resumen de errores",
       "translation": "Resumen de errores",
       "where": "src/snippets/components.fud",
-      "at": 13
+      "at": 15
     },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Imágenes",
       "where": "src/snippets/components.fud",
-      "at": 14
+      "at": 16
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icono",
       "where": "src/snippets/components.fud",
-      "at": 15
+      "at": 17
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Capas",
       "where": "src/snippets/components.fud",
-      "at": 16
+      "at": 18
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Diálogo",
       "where": "src/snippets/components.fud",
-      "at": 17
+      "at": 19
     }
   }
 }

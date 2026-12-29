@@ -54,9 +54,9 @@
       "where": "src/routes/docs/forms/form-associated.fud",
       "at": 7
     },
-    "76051c3f": {
-      "source": "Lo que cuesta",
-      "translation": "What it costs",
+    "237670e2": {
+      "source": "Cuándo se descarga",
+      "translation": "When it is downloaded",
       "where": "src/routes/docs/forms/form-associated.fud",
       "at": 8
     },
@@ -138,41 +138,77 @@
       "where": "src/routes/docs/forms/form-associated.fud",
       "at": 22
     },
-    "328eca49": {
-      "source": "Un componente normal se hidrata en su primera interacción (<0>Hidratación</0>). Uno con <1>formassociated</1> se hidrata al cargar la página: sin su código no es un campo, así que no puede esperar. Úsalo solo cuando un campo lo necesite de verdad. Para lo demás, usa un <2><input></2> nativo.",
-      "translation": "A regular component hydrates on its first interaction (<0>Hydration</0>). One with <1>formassociated</1> hydrates when the page loads: without its code it is not a field, so it cannot wait. Use it only when a field really needs it. For everything else, use a native <2><input></2>.",
+    "29e9fe4a": {
+      "source": "Un campo sigue el principio de Fudic, como cualquier componente: <0>su código se descarga cuando entra en pantalla, y se ejecuta cuando alguien lo toca</0> (<1>Hidratación</1>). Hasta entonces, el usuario ya tiene en el HTML su etiqueta, su ayuda y su error.",
+      "translation": "A field follows the principle of Fudic, as any component: <0>its code is downloaded when it comes into view, and runs when somebody touches it</0> (<1>Hydration</1>). Until then, the user already has its label, its help and its error in the HTML.",
       "where": "src/routes/docs/forms/form-associated.fud",
       "at": 23
+    },
+    "4ad2d6a7": {
+      "source": "<0>No pongas en un campo nada del ciclo de vida</0>: ni <1>onConnect</1>, ni <2>effect</2>, ni los hooks de hidratar. Con un <3>effect</3>, el campo se descarga y se ejecuta al cargar la página, aunque nadie lo toque.",
+      "translation": "<0>Put nothing of the lifecycle in a field</0>: no <1>onConnect</1>, no <2>effect</2>, none of the hydration hooks. With an <3>effect</3>, the field is downloaded and runs when the page loads, even if nobody touches it.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 24
+    },
+    "8eca66e3": {
+      "source": "No te hace falta. Unirlo a su formulario, validarlo, devolverlo a su valor inicial y quitar el error al editar lo hace ya la base de <0>@fudic/forms</0>.",
+      "translation": "You do not need it. The base of <0>@fudic/forms</0> already joins it to its form, checks it, takes it back to its first value and removes the error when it is edited.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 25
+    },
+    "1b0788dc": {
+      "source": "<0>Al enviar no se pierde nada.</0> Si hay campos que nadie ha tocado, Fudic detiene el envío, los despierta y lo repite. Así todos se validan y todos viajan.",
+      "translation": "<0>Nothing is lost when it is sent.</0> If there are fields nobody has touched, Fudic holds the send, wakes them up and repeats it. That way all of them are checked and all of them travel.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 26
+    },
+    "ad57b311": {
+      "source": "<0>La accesibilidad no espera.</0> Si el nombre, la descripción o el estado del campo vienen de fuera (<1><label for></1>, <2>aria-*</2> o un <3><fieldset></3>), ese campo sí despierta al cargar la página. Hasta que despierta, un lector de pantalla lo leería sin ellos.",
+      "translation": "<0>Accessibility does not wait.</0> If the name, the description or the state of the field come from outside (<1><label for></1>, <2>aria-*</2> or a <3><fieldset></3>), that field does wake up when the page loads. Until it does, a screen reader would read it without them.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 27
+    },
+    "b9c1c9ba": {
+      "source": "<0>Con la etiqueta dentro no hace falta despertarlo.</0> Es otra razón para que un componente pinte su propia etiqueta.",
+      "translation": "<0>With the label inside there is no need to wake it up.</0> It is one more reason for a component to draw its own label.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 28
+    },
+    "32e4d2f7": {
+      "source": "<0>Si lees el formulario por tu cuenta</0>, con <1>new FormData(form)</1> y sin enviarlo, faltan los campos que nadie ha tocado. Léelo en su <2>submit</2>.",
+      "translation": "<0>If you read the form yourself</0>, with <1>new FormData(form)</1> and without sending it, the fields nobody has touched are missing. Read it in its <2>submit</2>.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 29
     },
     "801a3c5d": {
       "source": "<0><1>ElementInternals</1></0>: lo que el navegador da a un campo de formulario personalizado.",
       "translation": "<0><1>ElementInternals</1></0>: what the browser gives a custom form field.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 24
+      "at": 30
     },
     "4f9a66de": {
       "source": "<0><1>delegatesFocus</1></0>: el foco que pasa al <2><input></2> de dentro.",
       "translation": "<0><1>delegatesFocus</1></0>: the focus that passes to the <2><input></2> inside.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 25
+      "at": 31
     },
     "de577fd9": {
       "source": "<0>La propuesta de Reference Target</0>, en el WICG.",
       "translation": "<0>The Reference Target proposal</0>, at the WICG.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 26
+      "at": 32
     },
     "9d1e431f": {
       "source": "Ficheros",
       "translation": "Files",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 27
+      "at": 33
     },
     "8e3cdd4b": {
       "source": "Qué hace",
       "translation": "What it does",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 28
+      "at": 34
     }
   }
 }

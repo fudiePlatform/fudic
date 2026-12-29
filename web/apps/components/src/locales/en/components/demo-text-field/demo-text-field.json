@@ -1,28 +1,74 @@
 {
   "demo-text-field": {
+    "00177b92": {
+      "source": "Ana has already booked.",
+      "translation": "Ana has already booked.",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 0
+    },
+    "328abcac": {
+      "source": "Booked by {name}, for {price} €",
+      "translation": "Booked by {name}, for {price} €",
+      "holes": {
+        "name": "String(name)",
+        "price": "String(price)"
+      },
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 1
+    },
     "60d3ea54": {
       "source": "Fields with * are required.",
       "translation": "Fields with * are required.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 0
+      "at": 2
+    },
+    "862bf658": {
+      "source": "Email",
+      "translation": "Email",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 3
+    },
+    "3f38dbe1": {
+      "source": "We only write to confirm your account.",
+      "translation": "We only write to confirm your account.",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 4
     },
     "c1bdc7d7": {
       "source": "Sign up",
       "translation": "Sign up",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 1
+      "at": 5
     },
     "2ad570de": {
       "source": "You are signed up.",
       "translation": "You are signed up.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 2
+      "at": 6
+    },
+    "3ce555d4": {
+      "source": "Name",
+      "translation": "Name",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 7
+    },
+    "dd5af1b8": {
+      "source": "Price",
+      "translation": "Price",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 8
+    },
+    "6e2e4c57": {
+      "source": "A whole number.",
+      "translation": "A whole number.",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 9
     },
     "1f999667": {
       "source": "Book",
       "translation": "Book",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 3
+      "at": 10
     }
   },
   "signupForm.email.pattern": {

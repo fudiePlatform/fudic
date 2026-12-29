@@ -13,8 +13,8 @@
   function book(event: Event) {
     event.preventDefault();
     const { name, price } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
-    taken.set(name === "Ana" ? "Ana has already booked." : "");
-    booked.set(name === "Ana" ? "" : `Booked by ${name}, for ${price} €`);
+    taken.set(name === "Ana" ? t("Ana has already booked.") : "");
+    booked.set(name === "Ana" ? "" : t("Booked by {name}, for {price} €", { name: String(name), price: String(price) }));
   }
 }
 
@@ -52,10 +52,10 @@
     <form control=@signupForm form:=@subscribe @fudic:result=@signupForm.$reset()>
       <p class="legend">Fields with * are required.</p>
       <fud-text-field
-        .label="Email"
+        .label=@t("Email")
         .type="email"
         .autocomplete="email"
-        .help="We only write to confirm your account."
+        .help=@t("We only write to confirm your account.")
         .required=@(true)
         control=@signupForm.email></fud-text-field>
       <fud-submit>Sign up</fud-submit>
@@ -65,8 +65,8 @@
 
     <form @submit=@book @input=@(() => booked.set(""))>
       <p class="legend">Fields with * are required.</p>
-      <fud-text-field name="name" .label="Name" .autocomplete="name" .error=@taken() .required=@(true)></fud-text-field>
-      <fud-text-field name="price" .label="Price" .value="20" .inputmode="numeric" .pattern="[0-9]+" .help="A whole number."><span slot="end">€</span></fud-text-field>
+      <fud-text-field name="name" .label=@t("Name") .autocomplete="name" .error=@taken() .required=@(true)></fud-text-field>
+      <fud-text-field name="price" .label=@t("Price") .value="20" .inputmode="numeric" .pattern="[0-9]+" .help=@t("A whole number.")><span slot="end">€</span></fud-text-field>
       <fud-submit>Book</fud-submit>
       <p class="said" role="status">@booked()</p>
     </form>

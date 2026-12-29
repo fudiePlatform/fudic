@@ -1,0 +1,12 @@
+form contactForm
+  validate-on blur input
+
+  message  str = ""
+    required          "Write your message."
+    min-length 10     "Tell us a little more."
+    max-length 500    "It is too long. The maximum is 500."
+
+# Receives the message.
+post sendMessage
+  form contactForm
+  fails closed 409 "We are closed today. Write to us tomorrow."

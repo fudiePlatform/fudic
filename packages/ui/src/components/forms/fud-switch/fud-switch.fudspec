@@ -88,6 +88,14 @@ criterion what-the-page-says-is-read-after-the-help
     attribute role:switch/"Email notifications" aria-invalid "true"
     described role:switch/"Email notifications" "Once a day at most. Your team needs them on."
 
+criterion what-the-page-says-goes-away-when-the-switch-is-changed
+  given
+    props error
+  when
+    click role:switch/"Email notifications"
+  then
+    described role:switch/"Email notifications" "Once a day at most."
+
 criterion disabled-it-is-not-sent
   given
     props disabled

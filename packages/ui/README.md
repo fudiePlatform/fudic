@@ -18,7 +18,7 @@ Link the ones a page uses. The build takes those and nothing else:
 |---|---|
 | `actions` | `fud-button`, `fud-submit`, `fud-reset`, `fud-link-button` |
 | `feedback` | `fud-spinner` |
-| `forms` | `fud-text-field`, `fud-error`, `fud-switch`, `fud-summary` |
+| `forms` | `fud-text-field`, `fud-textarea`, `fud-error`, `fud-switch`, `fud-summary` |
 | `media` | `fud-icon` |
 | `overlays` | `fud-dialog` |
 
@@ -31,7 +31,15 @@ The ones in `forms` need `@fudic/forms`: `fudic add forms`. Give them a field of
 
 **Your style.** Every colour, space and radius is a token of [`@fudic/guide`](https://github.com/fudiePlatform/fudic/tree/main/packages/guide#readme):
 change the token and the components follow, in light and dark. What a token does not reach has a
-`part`: `fud-button::part(button) { … }`.
+`part`: `fud-button::part(button) { … }`. The same thing has the same name in every component, so one
+rule serves several: every field has `label`, `help` and `error`, and the ones you write in have `box`
+and `input`. Your rule always wins over the component's.
+
+**The JavaScript they need, and no more.** What HTML and CSS can do is done with them: a button, a link,
+an icon and a spinner download nothing. A field does, because one inside a shadow root is not sent with
+the form outside.
+
+Why each rule is as it is: [How they are, and why](https://fudic.dev/components/design).
 
 **Accessibility.** The components are native elements underneath (`<button>`, `<input>`,
 `<dialog>`), so the keyboard, the focus and what a screen reader says are the browser's own.

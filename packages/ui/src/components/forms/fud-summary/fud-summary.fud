@@ -69,7 +69,7 @@
           @foreach (const issue of issues) key (issue.path + issue.message) {
             <li>
               @if (issue.href !== undefined) {
-                <a href=@issue.href>@issue.message</a>
+                <a href=@issue.href part="link">@issue.message</a>
               } else {
                 @issue.message
               }

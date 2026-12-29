@@ -3,6 +3,7 @@
 import { saveSettings } from 'fudic:components/demo-switch/demo-switch';
 import { bookVisit, BookVisitFails } from 'fudic:components/demo-summary/demo-summary';
 import { neededByTeam } from 'fudic:components/demo-switch/needed-by-team';
+import { sendMessage, SendMessageFails } from 'fudic:components/demo-textarea/demo-textarea';
 import { subscribe, SubscribeFails } from 'fudic:components/demo-text-field/demo-text-field';
 
 subscribe.handle((ctx) => {
@@ -13,6 +14,10 @@ subscribe.handle((ctx) => {
 
 bookVisit.handle((ctx) => {
   if (/^sat/iu.test(ctx.form.$value().day)) throw BookVisitFails.full();
+});
+
+sendMessage.handle((ctx) => {
+  if (/closed|cerrad/iu.test(ctx.form.$value().message)) throw SendMessageFails.closed();
 });
 
 /** This team asks for its alerts. */

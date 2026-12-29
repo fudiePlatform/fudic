@@ -52,6 +52,8 @@
 
 <p>En tu proyecto, <code>fudic dev</code> sirve <code>/_guide</code> con estas mismas fichas, y con las de tus propios componentes.</p>
 
+<p>Todos siguen las mismas reglas: los mismos nombres, el mismo comportamiento y la misma forma de cambiar su aspecto. Están en <a href="/components/design">Cómo son, y por qué</a>.</p>
+
 <h2 id="actions">Acciones</h2>
 <ul>
   <li><a href="/components/button">Botón</a>: una acción de la página.</li>
@@ -69,6 +71,7 @@
 <ul>
   <li><a href="/components/switch">Interruptor</a>: un ajuste que está encendido o apagado.</li>
   <li><a href="/components/text-field">Campo de texto</a>: una línea de texto, con su etiqueta, su ayuda y su error.</li>
+  <li><a href="/components/textarea">Área de texto</a>: varias líneas, en una caja que crece con lo escrito.</li>
   <li><a href="/components/error">Error de un campo</a>: lo que está mal, debajo del campo.</li>
   <li><a href="/components/summary">Resumen de errores</a>: todo lo que está mal en un formulario, con un enlace a cada campo.</li>
 </ul>

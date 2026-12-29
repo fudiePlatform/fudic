@@ -126,7 +126,7 @@
 <ul>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM" target="_blank" rel="noopener">Usar shadow DOM</a>: el aislamiento.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener">Custom properties</a>: los valores que cruzan el shadow root.</li>
-  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/exportparts" target="_blank" rel="noopener"><code>exportparts</code></a>: las piezas de un componente dentro de otro.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/exportparts" target="_blank" rel="noopener"><code>exportparts</code></a>: las piezas de un componente dentro de otro. Sin él, <code>::part()</code> no llega a ellas.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/adoptedStyleSheets" target="_blank" rel="noopener"><code>ShadowRoot.adoptedStyleSheets</code></a>: una hoja para muchos shadow roots.</li>
 </ul>
 

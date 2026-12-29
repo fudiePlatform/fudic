@@ -442,6 +442,11 @@ puede producirlo hoy; el atributo solo dice de qué clase hereda lo que se emite
 `<template shadowrootmode>` raíz de un componente —en un template anidado o en modo página— es
 `FUD0593`.
 
+> **Cambio (Pedro, 2026-12-29).** Un control-componente **ya no se levanta al cargar la página**. Sigue el principio
+> de Fudic: se descarga al entrar en pantalla y se levanta al tocarlo. Va en `fud-controls`, no en `fud-eager`, y el
+> runtime lo levanta también cuando se envía su formulario. Solo sube al cargar el que recibe de fuera su nombre, su
+> descripción o su estado (`<label for>`, `aria-*`, `<fieldset>`): la accesibilidad no espera.
+
 **112.** **Sobre un tag de componente, `control` cruza la referencia del nodo como prop.** El
 hijo recibe el `Control<T>` y lo enlaza a su `<input>` interno con las mismas reglas de la 109.
 Convive con la **decisión 151** —ninguna signal cruza el shadow boundary— y no la deroga: lo que

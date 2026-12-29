@@ -350,6 +350,11 @@ la nada. A partir de aquí:
 
 ### 4.5. `formassociated`: el marcador, la clase, y el JavaScript que sí se paga
 
+> **Cambio (Pedro, 2026-12-29): lo de `eager` de esta sección ya no vale.** Un tag marcado va en `fud-controls` y se
+> levanta con un gesto, como todos, y al enviar su formulario: el runtime retiene el envío, levanta los que falten y lo
+> repite. Lo mismo una ruta con `control`. Suben al cargar solo los que recibirían tarde un nombre, una descripción o un
+> `<fieldset>` de fuera (`toldFromOutside`, `packages/core/src/hydrate/start.ts`). Lo de levantar antes al **dueño** sigue igual.
+
 > **Nota (BUG-42, decisión 132).** `formassociated` es un marcador de fudic, no del estándar, y
 > fudic lo quiere **proponer**. El puente, `shadowrootreferencetarget`, es estándar y lo escribe
 > el autor en el mismo `<template>`; lo que añade `formassociated` es el respaldo sobre ese

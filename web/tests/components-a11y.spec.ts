@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
+const PAGES = ['', 'design', 'textarea', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -444,6 +444,123 @@ test.describe('fud-text-field, with what the server says', () => {
     await expect(page.locator('demo-text-field form').nth(1)).not.toContainText('Booked by');
     await expect(page.locator('demo-text-field form').nth(0)).toContainText('You are signed up.');
   });
+});
+
+test('no field is up until somebody touches it, and each one is told whole before that', async ({ page }) => {
+  for (const [path, tag, role, name] of [
+    ['textarea', 'fud-textarea', 'textbox', 'Message'],
+    ['switch', 'fud-switch', 'switch', 'Weekly summary'],
+  ] as const) {
+    await page.goto(`/components/${path}`);
+    await page.waitForLoadState('networkidle');
+    const cold = () => page.evaluate((it) => customElements.get(it) === undefined, tag);
+    expect(await cold()).toBe(true);
+    // Its name and its help are in the HTML: a screen reader needs none of its code.
+    const field = page.getByRole(role, { name, exact: true });
+    await expect(field).toHaveAccessibleDescription(/\S/u);
+    await field.focus();
+    await expect.poll(cold).toBe(false);
+  }
+});
+
+test('a form sent with fields nobody has touched is checked whole, and not sent', async ({ page }) => {
+  await page.goto('/components/text-field');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', { name: 'Book' }).click();
+  await expect(page.locator('fud-text-field[name="name"]')).toContainText('Fill in this field.');
+  await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
+  await expect(page).toHaveURL(/\/components\/text-field$/u);
+});
+
+for (const [lang, path, label, keep, empty, short] of [
+  ['en', '/components/textarea', 'Notes', 'Keep', 'Fill in this field.', 'It is too short. The minimum is 10.'],
+  ['es', '/components/es/textarea', 'Notas', 'Guardar', 'Rellena este campo.', 'Es demasiado corto. El mínimo es 10.'],
+] as const) {
+  test.describe(`the messages of a field, ${lang}`, () => {
+    // The browser speaks another language: what is read is the page's.
+    test.use({ locale: 'fr-FR' });
+    test('are in the language of the page', async ({ page }) => {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const field = page.getByRole('textbox', { name: label });
+      const host = page.locator('fud-textarea[name="notes"]');
+      await page.getByRole('button', { name: keep }).click();
+      await expect(host).toContainText(empty);
+      await expect(field).toHaveAttribute('aria-invalid', 'true');
+      await field.pressSequentially('abc');
+      await page.getByRole('button', { name: keep }).click();
+      await expect(host).toContainText(short);
+    });
+  });
+}
+
+test.describe('fud-textarea', () => {
+  test('it is told what it is for, grows with what is written, and Enter does not send', async ({ page }) => {
+    await page.goto('/components/textarea');
+    const message = page.getByRole('textbox', { name: 'Message' });
+    await expect(message).toHaveAccessibleDescription('Between 10 and 500 characters.');
+    await tabTo(page, message);
+    const empty = await message.evaluate((el) => el.offsetHeight);
+    await page.keyboard.type('One');
+    for (const line of ['Two', 'Three', 'Four', 'Five']) {
+      await page.keyboard.press('Enter');
+      await page.keyboard.type(line);
+    }
+    await expect(message).toHaveValue('One\nTwo\nThree\nFour\nFive');
+    expect(await message.evaluate((el) => el.offsetHeight)).toBeGreaterThan(empty);
+    // All of it is seen: there is nothing to scroll inside.
+    expect(await message.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+    await expect(page.getByText('Your message is on its way.')).toHaveCount(0);
+  });
+
+  test('empty, each form stops with its message and the focus on the field, and nothing for axe', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/textarea');
+    await page.waitForLoadState('networkidle');
+    const message = page.getByRole('textbox', { name: 'Message' });
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(message).toBeFocused();
+    await expect(message).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('demo-textarea fud-textarea').first()).toContainText('Write your message.');
+    const notes = page.getByRole('textbox', { name: 'Notes' });
+    await page.getByRole('button', { name: 'Keep' }).click();
+    await expect(notes).toBeFocused();
+    await expect(page.locator('fud-textarea[name="notes"]')).toContainText('Fill in this field.');
+    await notes.fill('Short');
+    await expect(page.locator('fud-textarea[name="notes"]')).toContainText('It is too short. The minimum is 10.');
+    await audit(page);
+    await notes.fill('Long enough now');
+    await page.getByRole('button', { name: 'Keep' }).click();
+    await expect(page.getByText('Kept: 15 characters.')).toBeVisible();
+  });
+
+  test('what the server says shows in the summary, and once sent the field is empty', async ({ page }) => {
+    await page.goto('/components/textarea');
+    await page.waitForLoadState('networkidle');
+    const message = page.getByRole('textbox', { name: 'Message' });
+    const send = page.getByRole('button', { name: 'Send' });
+    await message.fill('Are you closed today?');
+    await send.click();
+    await expect(page.locator('demo-textarea fud-summary')).toContainText('We are closed today.');
+    await message.fill('The door is broken.');
+    await send.click();
+    await expect(page.getByText('Your message is on its way.')).toBeVisible();
+    await expect(message).toHaveValue('');
+  });
+});
+
+test('a rule of the page reaches the button inside the one that sends and the one that resets', async ({ page }) => {
+  for (const path of ['submit', 'reset']) {
+    await page.goto(`/components/${path}`);
+    const tag = `fud-${path}`;
+    // The style is put where the component is: a part is reached from the tree that holds it.
+    await page.locator(tag).first().evaluate((el, name) => {
+      const style = document.createElement('style');
+      style.textContent = `${name}::part(button) { border-radius: 1px }`;
+      (el.getRootNode() as ShadowRoot).append(style);
+    }, tag);
+    await expect(page.locator(tag).first().getByRole('button')).toHaveCSS('border-radius', '1px');
+  }
 });
 
 test('what is written in fud-text-field before its code comes stays, and so it does when it is painted again', async ({ page }) => {

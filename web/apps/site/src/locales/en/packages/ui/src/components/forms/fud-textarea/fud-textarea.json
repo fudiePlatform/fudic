@@ -1,0 +1,19 @@
+{
+  "fud-textarea": {
+    "7afcb5cb": {
+      "source": "Fill in this field.",
+      "translation": "Fill in this field.",
+      "where": "../../../packages/ui/src/components/forms/fud-textarea/fud-textarea.fud",
+      "at": 0
+    },
+    "c9ab307b": {
+      "source": "It is too short. The minimum is {n}.",
+      "translation": "It is too short. The minimum is {n}.",
+      "holes": {
+        "n": "minlength ?? 0"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-textarea/fud-textarea.fud",
+      "at": 1
+    }
+  }
+}

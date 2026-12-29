@@ -2,25 +2,25 @@
   "fud-text-field": {
     "0c4cbe15": {
       "source": "Fill in this field.",
-      "translation": "Fill in this field.",
+      "translation": "Rellena este campo.",
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
       "at": 0
     },
     "604d4f28": {
       "source": "That does not look like an email.",
-      "translation": "That does not look like an email.",
+      "translation": "Eso no parece un correo.",
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
       "at": 1
     },
     "236cb63d": {
       "source": "That does not look like a web address.",
-      "translation": "That does not look like a web address.",
+      "translation": "Eso no parece una dirección web.",
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
       "at": 2
     },
     "3c2cdf1f": {
       "source": "It is too short. The minimum is {n}.",
-      "translation": "It is too short. The minimum is {n}.",
+      "translation": "Es demasiado corto. El mínimo es {n}.",
       "holes": {
         "n": "minlength ?? 0"
       },
@@ -29,7 +29,7 @@
     },
     "960c86f6": {
       "source": "It does not have the right format.",
-      "translation": "It does not have the right format.",
+      "translation": "No tiene el formato correcto.",
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
       "at": 4
     }

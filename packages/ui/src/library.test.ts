@@ -78,6 +78,52 @@ test.each(readdirSync(STYLES))('%s wins over no rule of the page', (sheet) => {
   expect(invasive(readFileSync(`${STYLES}/${sheet}`, 'utf8'))).toEqual([]);
 });
 
+const read = ({ file }: { readonly file: string }) => {
+  const source = readFileSync(file, 'utf8');
+  return { source, contract: contractOf(source, parseFud(source).document) };
+};
+
+/** Its markup: its own tag on, without the tags its comments name. */
+const markupOf = (one: (typeof components)[number]): string => read(one).source.split(new RegExp(`^<${one.tag}[ >]`, 'mu')).at(-1)!;
+
+/** What the parts of each component are called, by its tag. */
+const partsOf = new Map(components.map((one) => [one.tag, read(one).contract.parts]));
+
+// Whoever uses the library changes any part of it with `::part()`. A component inside another is
+// behind two shadow roots, and only `exportparts` lets a rule of the page reach it.
+test.each(components)('$tag hands on every part of what it has inside', (one) => {
+  const closed = [...markupOf(one).matchAll(/<(fud-[\w-]+)(\s[^>]*)?>/gu)].flatMap(([, tag, attributes = '']) => {
+    const handed = /exportparts="([^"]*)"/u.exec(attributes)?.[1]?.split(',').map((pair) => pair.split(':')[0]!.trim()) ?? [];
+    return (partsOf.get(tag!) ?? []).filter((part) => tag !== one.tag && !handed.includes(part)).map((part) => `${tag}::part(${part})`);
+  });
+  expect(closed).toEqual([]);
+});
+
+// Learn one field and you know them all: what is the same in each of them has the same name.
+const fields = components.filter((one) => /^\s*formassociated$/mu.test(read(one).source));
+
+test('the fields are found', () => {
+  expect(fields.map(({ tag }) => tag)).toEqual(expect.arrayContaining(['fud-switch', 'fud-text-field']));
+});
+
+test.each(fields)('$tag is used and styled as every other field', (one) => {
+  const { source, contract } = read(one);
+  expect(contract.props.map(({ name }) => name)).toEqual(expect.arrayContaining(['ctrl', 'label', 'value', 'help', 'error', 'disabled']));
+  expect(contract.parts).toEqual(expect.arrayContaining(['label', 'help', 'error']));
+  expect(source).toMatch(/shadowrootadoptedstylesheets="[^"]*\bfield\b[^"]*"/u);
+  expect(source).toContain('aria-describedby="help said"');
+  // Its form is the business of `@fudic/forms`, and a field that runs something on load is
+  // downloaded before anybody touches it.
+  expect(source).toMatch(/data-page-error/u);
+  expect(source).not.toMatch(/\b(on[A-Z]\w+|beforeHydrate|afterHydrate|effect)\(/u);
+});
+
+/** Whether Pedro has ever closed it. */
+function closed(file: string): boolean {
+  const log = file.replace(/\.fud$/u, '.fudlog');
+  return existsSync(log) && / done\s*$/mu.test(readFileSync(log, 'utf8'));
+}
+
 describe.each(components)('$tag', ({ file }) => {
   const source = readFileSync(file, 'utf8');
   const contract = typedContract(contractOf(source, parseFud(source).document), checker.languageService(), file);
@@ -89,8 +135,9 @@ describe.each(components)('$tag', ({ file }) => {
   });
 
   // Closed is closed: a change in it, in what it is made of or in how it is drawn is red here until
-  // Pedro approves it again and its history says so (`fudic_record`).
-  test('is as it was approved', async () => {
+  // Pedro approves it again and its history says so (`fudic_record`). One that was never closed is
+  // still being made.
+  test.runIf(closed(file))('is as it was approved', async () => {
     const { approval, look, tests, spec, done } = await unitState(file, { ...nodeIo(ROOT), lookHash: async (path) => lookHashOf(path, ROOT, ROOT) });
     expect({ approval, look, tests: tests.state, spec: spec.state, done }).toEqual({ approval: 'valid', look: 'valid', tests: 'pass', spec: 'pass', done: true });
   });

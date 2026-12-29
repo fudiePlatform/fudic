@@ -54,65 +54,71 @@
       "where": "src/routes/submit.fud",
       "at": 8
     },
+    "5194ecac": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/submit.fud",
+      "at": 9
+    },
     "74a149e4": {
       "source": "En la documentación",
       "translation": "En la documentación",
       "where": "src/routes/submit.fud",
-      "at": 9
+      "at": 10
     },
     "d9b5bedd": {
       "source": "Botón de enviar",
       "translation": "Botón de enviar",
       "where": "src/routes/submit.fud",
-      "at": 10
+      "at": 11
     },
     "581a19ce": {
       "source": "Envía el formulario en el que está, y se ve igual que un <0>botón</0>.",
       "translation": "Envía el formulario en el que está, y se ve igual que un <0>botón</0>.",
       "where": "src/routes/submit.fud",
-      "at": 11
+      "at": 12
     },
     "df51697c": {
       "source": "Antes de enviar, el navegador valida el formulario.",
       "translation": "Antes de enviar, el navegador valida el formulario.",
       "where": "src/routes/submit.fud",
-      "at": 12
+      "at": 13
     },
     "d9e8a12a": {
       "source": "Intro en un campo también lo envía, como con un botón nativo.",
       "translation": "Intro en un campo también lo envía, como con un botón nativo.",
       "where": "src/routes/submit.fud",
-      "at": 13
+      "at": 14
     },
     "ec880ba6": {
       "source": "Con <0>.loading</0> el formulario no se envía otra vez, ni pulsando ni con Intro. El foco no se mueve, y un lector de pantalla oye <1>.loadingLabel</1>.",
       "translation": "Con <0>.loading</0> el formulario no se envía otra vez, ni pulsando ni con Intro. El foco no se mueve, y un lector de pantalla oye <1>.loadingLabel</1>.",
       "where": "src/routes/submit.fud",
-      "at": 14
+      "at": 15
     },
     "bc64800c": {
       "source": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan.",
       "translation": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan.",
       "where": "src/routes/submit.fud",
-      "at": 15
+      "at": 16
     },
     "36832b7f": {
       "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "translation": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "where": "src/routes/submit.fud",
-      "at": 16
+      "at": 17
     },
     "11ac6d37": {
       "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "translation": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "where": "src/routes/submit.fud",
-      "at": 17
+      "at": 18
     },
     "3b4d023c": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "where": "src/routes/submit.fud",
-      "at": 18
+      "at": 19
     }
   }
 }

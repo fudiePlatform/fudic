@@ -1,0 +1,183 @@
+component fud-textarea
+
+criterion its-label-names-it-and-pressing-it-goes-to-the-field
+  given
+    props base
+  when
+    click fud-textarea>label
+  then
+    focused role:textbox/"Message"
+
+criterion its-help-describes-it
+  given
+    props base
+  then
+    described role:textbox/"Message" "A person reads it."
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-textarea "Your message"
+    click label
+  then
+    focused role:textbox/"Your message"
+
+criterion in-a-form-without-fudic-it-sends-what-is-written
+  given
+    props base
+  when
+    in-a-plain-form fud-textarea
+    type role:textbox/"Message" "The door is broken"
+    click role:button/"Send"
+  then
+    text output "field=The door is broken"
+
+criterion it-starts-with-its-value-and-a-reset-goes-back-to-it
+  given
+    props value
+  when
+    in-a-plain-form fud-textarea
+    type role:textbox/"Message" "The light is broken"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    value role:textbox/"Message" "The door is broken"
+    text output "field=The door is broken"
+
+criterion required-and-empty-it-stops-the-form-and-says-it
+  given
+    props required
+  when
+    in-a-plain-form fud-textarea
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:textbox/"Message"
+    attribute role:textbox/"Message" aria-invalid "true"
+    says-what-is-wrong role:textbox/"Message"
+
+criterion the-error-goes-away-with-the-key-that-puts-it-right
+  given
+    props required
+  when
+    in-a-plain-form fud-textarea
+    click role:button/"Send"
+    type role:textbox/"Message" "The door is broken"
+  then
+    described role:textbox/"Message" ""
+
+criterion it-is-not-wrong-while-it-is-written-for-the-first-time
+  given
+    props required
+  when
+    in-a-plain-form fud-textarea
+    type role:textbox/"Message" "T"
+  then
+    described role:textbox/"Message" ""
+
+criterion what-the-page-says-is-read-after-the-help
+  given
+    props error
+  then
+    attribute role:textbox/"Message" aria-invalid "true"
+    described role:textbox/"Message" "A person reads it. We need the date."
+
+criterion what-the-page-says-goes-away-when-the-field-is-edited
+  given
+    props error
+  when
+    type role:textbox/"Message" "On Monday"
+  then
+    described role:textbox/"Message" "A person reads it."
+
+criterion the-field-says-it-in-the-words-of-the-page-and-not-of-the-browser
+  given
+    props required
+  when
+    in-a-plain-form fud-textarea
+    click role:button/"Send"
+  then
+    described role:textbox/"Message" "Fill in this field."
+
+criterion when-the-error-comes-nothing-moves
+  given
+    props required
+  when
+    in-a-plain-form fud-textarea
+    measured fud-textarea
+    click role:button/"Send"
+  then
+    says-what-is-wrong role:textbox/"Message"
+    as-tall fud-textarea
+
+criterion disabled-it-is-not-sent-and-stops-nobody
+  given
+    props disabled
+  when
+    in-a-plain-form fud-textarea
+    click role:button/"Send"
+  then
+    disabled role:textbox/"Message"
+    text output "nothing"
+
+criterion readonly-it-is-sent
+  given
+    props readonly
+  when
+    in-a-plain-form fud-textarea
+    click role:button/"Send"
+  then
+    text output "field=The door is broken"
+
+criterion the-rules-of-the-browser-stop-the-form
+  given
+    props rules
+  when
+    in-a-plain-form fud-textarea
+    type role:textbox/"Message" "Short"
+    click role:button/"Send"
+  then
+    text output "not sent"
+    attribute role:textbox/"Message" aria-invalid "true"
+
+criterion it-is-easy-to-press
+  given
+    props base
+  then
+    min-height role:textbox/"Message" 42
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-textarea
+
+criterion enter-makes-a-line-and-does-not-send
+  given
+    props one
+  when
+    in-a-plain-form fud-textarea
+    type role:textbox/"Message" "The door is broken"
+    measured fud-textarea
+    press role:textbox/"Message" "Enter"
+  then
+    grown fud-textarea
+    text output "not sent"
+
+criterion it-grows-with-the-text
+  given
+    viewport 320 568
+    props one
+  when
+    measured fud-textarea
+    type role:textbox/"Message" "The door on the second floor does not close, and when it rains the water gets in and the carpet is wet the whole morning."
+  then
+    grown fud-textarea
+
+criterion empty-it-is-as-tall-as-its-rows
+  given
+    props six
+  then
+    min-height role:textbox/"Message" 130

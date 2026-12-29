@@ -1,0 +1,117 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Cómo son, y por qué · Componentes de Fudic</title>
+  <meta name="description" content="Las reglas que siguen todos los componentes de Fudic: el elemento del navegador, el JavaScript justo, los mismos nombres y un aspecto que puedes cambiar.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo son, y por qué · Componentes de Fudic">
+  <meta property="og:description" content="Las reglas que siguen todos los componentes de Fudic, y el porqué de cada una.">
+  <meta property="og:url" content="https://fudic.dev/components/design">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("design")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#native">El elemento del navegador</a></li>
+        <li><a href="#code">El JavaScript justo</a></li>
+        <li><a href="#style">Tu estilo</a></li>
+        <li><a href="#parts">Las partes</a></li>
+        <li><a href="#fields">Los campos</a></li>
+        <li><a href="#forms">Con y sin formularios de fudic</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Cómo son, y por qué</h1>
+
+<p class="lede">Todos los componentes siguen las mismas reglas. Cuando conoces uno, sabes usar los demás.</p>
+
+<h2 id="native">El elemento del navegador</h2>
+<p>Dentro de cada componente está el elemento estándar que ya conoces: <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;dialog&gt;</code>. El teclado, el foco y lo que oye un lector de pantalla los pone el navegador, y por eso funcionan igual que en cualquier otra página.</p>
+
+<h2 id="code">El JavaScript justo</h2>
+<p>Lo que se puede hacer con HTML y CSS se hace así, para que la página cargue antes y funcione desde el primer momento.</p>
+<ul>
+  <li>El botón, el enlace, el icono y el indicador de espera no descargan nada.</li>
+  <li>Los campos y los botones de enviar y de vaciar sí. Están dentro de un shadow root, y desde ahí el navegador no los une al formulario de fuera.</li>
+  <li>El código de un campo se descarga cuando entra en pantalla y se ejecuta al tocarlo, como el de cualquier componente. Su etiqueta, su ayuda y su error ya están en el HTML.</li>
+  <li>El código de un componente solo lo descargan las páginas que lo usan.</li>
+</ul>
+
+<ui-note .kind="important">
+  <p><strong>Ningún campo espera a costa de la accesibilidad.</strong> Si su etiqueta o su descripción están fuera, o está en un <code>&lt;fieldset&gt;</code>, despierta al cargar la página, para que un lector de pantalla lo lea bien sin tocar nada.</p>
+  <p>Al enviar tampoco se pierde nada: los campos que nadie ha tocado despiertan antes, se validan y viajan con los demás. <a href="/docs/forms/form-associated#cost">Cuándo se descarga un campo</a> lo cuenta entero.</p>
+</ui-note>
+
+<h2 id="style">Tu estilo</h2>
+<p>Hay dos formas de cambiar su aspecto. Empieza por la primera:</p>
+<ol>
+  <li><strong>Los tokens de tu guía</strong> cambian todos los componentes a la vez: el color, el espacio, las esquinas. Así un botón y un campo siempre van a juego, en claro y en oscuro.</li>
+  <li><strong>Las partes</strong> cambian algo concreto de un componente, con <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::part" target="_blank" rel="noopener"><code>::part()</code></a>, desde el CSS de tu página.</li>
+</ol>
+
+<ui-code><pre translate="no"><code>/* Every field. */
+fud-text-field::part(box),
+fud-textarea::part(box) &#123;
+  border-radius: 0;
+&#125;
+
+/* One of them. */
+#message::part(input) &#123;
+  max-block-size: 20rem;
+&#125;</code></pre></ui-code>
+
+<p>Tu regla gana siempre a la del componente, sin <code>!important</code>.</p>
+
+<h2 id="parts">Las partes</h2>
+<p>Lo mismo se llama igual en todos los componentes, para que una regla te valga en varios:</p>
+<ul>
+  <li><code>label</code>, <code>help</code> y <code>error</code> son la etiqueta, la ayuda y el error de cualquier campo.</li>
+  <li><code>box</code> es el marco de un campo en el que se escribe, e <code>input</code> es donde se escribe. Están separados porque dentro del marco cabe también un icono o un botón.</li>
+  <li><code>switch</code> es el interruptor, que no tiene marco.</li>
+  <li><code>button</code> es el botón, también en el de enviar y en el de vaciar.</li>
+  <li><code>close</code> es la cruz de un diálogo. No se llama <code>button</code> para que no la cambies sin querer al cambiar tus botones.</li>
+</ul>
+<p>La ficha de cada componente las lista todas, y tu editor también, al dejar el puntero sobre la etiqueta.</p>
+
+<h2 id="fields">Los campos</h2>
+<ul>
+  <li><strong>La ayuda y el error comparten sitio</strong>, y ese sitio está siempre reservado. Cuando sale un error nada se mueve, y nadie pulsa lo que no quería.</li>
+  <li><strong>El error de tu página, el de <code>.error</code>, se quita al editar el campo.</strong> Hablaba de un valor que ya no está. Si el servidor vuelve a decir lo mismo, se muestra otra vez.</li>
+  <li><strong>Sale un solo error a la vez.</strong> Dos mensajes juntos obligan a adivinar cuál va primero.</li>
+  <li><strong>Los mensajes están en el idioma de la página.</strong> Los del navegador salen en el suyo, que puede ser otro.</li>
+  <li><strong>La etiqueta va dentro o fuera.</strong> Con <code>.label</code> la pinta el campo, y no se puede olvidar unirlos. Si la necesitas en otro sitio, escribe tu <code>&lt;label for&gt;</code>.</li>
+  <li><strong>Un error no se dice solo con color.</strong> Siempre lleva su texto, porque hay quien no distingue el rojo.</li>
+</ul>
+
+<h2 id="forms">Con y sin formularios de fudic</h2>
+<p>Los mismos campos valen para las dos cosas:</p>
+<ul>
+  <li><strong>Con <code>control</code></strong>, las reglas y los mensajes son los de <a href="/docs/forms">tu formulario</a>, y son los mismos en el navegador y en el servidor.</li>
+  <li><strong>Sin él</strong>, escribe su <code>name</code>. El campo se envía, se valida y se vacía como uno del navegador, en cualquier <code>&lt;form&gt;</code>.</li>
+</ul>
+
+<ui-code><pre translate="no"><code>&lt;fud-textarea .label="Message" control=@@contactForm.message&gt;&lt;/fud-textarea&gt;
+
+&lt;fud-textarea .label="Message" name="message" .required=@@(true)&gt;&lt;/fud-textarea&gt;</code></pre></ui-code>
+
+<p>En los dos casos instala <code>@@fudic/forms</code> con <code>fudic add forms</code>: de ahí sale lo que une un campo a su formulario.</p>
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/styles">Estilos</a>: el shadow DOM, y las formas de llegar dentro.</li>
+  <li><a href="/docs/forms">El formulario</a>: declararlo una vez, con sus reglas y sus textos.</li>
+  <li><a href="/docs/forms/form-associated">Controles form-associated</a>: hacer un campo tuyo como estos.</li>
+</ul>

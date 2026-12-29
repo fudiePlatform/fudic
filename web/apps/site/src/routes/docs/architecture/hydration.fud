@@ -83,10 +83,12 @@
 
 <ul>
   <li>los que tienen un <code>effect</code>, o un <code>beforeHydrate</code>, <code>afterHydrate</code> u <code>onConnect</code> (<a href="/docs/reactivity/lifecycle">Ciclo de vida</a>);</li>
-  <li>los controles de formulario, porque un control a medio despertar no tiene etiqueta ni validez (<a href="/docs/forms/form-associated">Controles form-associated</a>).</li>
+  <li>un campo que recibe su nombre, su descripción o su estado desde fuera: un <code>&lt;label for&gt;</code>, un atributo <code>aria-*</code> o un <code>&lt;fieldset&gt;</code>. Un lector de pantalla puede leerlo sin tocar nada, y hasta que despierta no los tiene.</li>
 </ul>
 
 <p>Despiertan cuando el navegador queda libre. Con cada uno despierta el componente más externo que lo contiene, y con él todo lo que este pinta dentro.</p>
+
+<p id="forms">Los demás <a href="/docs/forms/form-associated">controles de formulario</a> despiertan como cualquier componente, al tocarlos. También despiertan cuando se envía su formulario: Fudic detiene el envío, despierta los que faltan y lo repite, para que ninguno se quede sin enviar ni sin validar.</p>
 
 <h2 id="javascript">El JavaScript que llega</h2>
 

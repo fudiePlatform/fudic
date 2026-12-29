@@ -71,9 +71,9 @@
 
 <h2>Y al lado, lo de siempre</h2>
 <p>
-  <code>app-input</code> está marcado <code>formassociated</code>, así que se define y se
-  hidrata <strong>al cargar</strong>: sin eso no sería etiquetable, no aportaría valor a un
-  <code>FormData</code> y no tendría validez. El contador de aquí abajo no: sigue sin
+  <code>app-input</code> tiene su etiqueta y su error <strong>fuera</strong>, así que se define y se
+  hidrata al cargar: hasta entonces un lector de pantalla leería un campo sin nombre. Con la
+  etiqueta dentro esperaría a que lo tocaras, o a que enviaras el formulario. El contador de aquí abajo no: sigue sin
   JavaScript hasta que lo tocas. Las dos cosas, en la misma página.
 </p>
 

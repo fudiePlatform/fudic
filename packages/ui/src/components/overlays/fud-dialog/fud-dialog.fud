@@ -457,6 +457,7 @@
           tabindex="-1">@title</p>
         <fud-button
           class="close"
+          exportparts="button: close"
           .variant="ghost"
           .round=@(true)
           .label=@closeLabel

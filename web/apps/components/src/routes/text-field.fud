@@ -48,7 +48,7 @@
 
 <p>El primer formulario es de fudic y el segundo no. Envíalos sin rellenar para ver sus errores. Los del servidor salen al registrarte con <code>taken@@example.com</code>, o al reservar con el nombre de Ana.</p>
 
-<div class="live" lang="en"><demo-text-field></demo-text-field></div>
+<div class="live"><demo-text-field></demo-text-field></div>
 
 <ui-code>@render fudTextFieldCode()</ui-code>
 

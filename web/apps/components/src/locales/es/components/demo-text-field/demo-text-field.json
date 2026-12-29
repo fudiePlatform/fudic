@@ -1,34 +1,80 @@
 {
   "demo-text-field": {
-    "60d3ea54": {
-      "source": "Fields with * are required.",
-      "translation": "Fields with * are required.",
+    "00177b92": {
+      "source": "Ana has already booked.",
+      "translation": "Ana ya tiene una reserva.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
       "at": 0
     },
-    "c1bdc7d7": {
-      "source": "Sign up",
-      "translation": "Sign up",
+    "328abcac": {
+      "source": "Booked by {name}, for {price} €",
+      "translation": "Reservado por {name}, por {price} €",
+      "holes": {
+        "name": "String(name)",
+        "price": "String(price)"
+      },
       "where": "src/components/demo-text-field/demo-text-field.fud",
       "at": 1
     },
-    "2ad570de": {
-      "source": "You are signed up.",
-      "translation": "You are signed up.",
+    "60d3ea54": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
       "at": 2
     },
-    "1f999667": {
-      "source": "Book",
-      "translation": "Book",
+    "862bf658": {
+      "source": "Email",
+      "translation": "Correo",
       "where": "src/components/demo-text-field/demo-text-field.fud",
       "at": 3
+    },
+    "3f38dbe1": {
+      "source": "We only write to confirm your account.",
+      "translation": "Solo te escribimos para confirmar tu cuenta.",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 4
+    },
+    "c1bdc7d7": {
+      "source": "Sign up",
+      "translation": "Darse de alta",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 5
+    },
+    "2ad570de": {
+      "source": "You are signed up.",
+      "translation": "Ya tienes tu cuenta.",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 6
+    },
+    "3ce555d4": {
+      "source": "Name",
+      "translation": "Nombre",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 7
+    },
+    "dd5af1b8": {
+      "source": "Price",
+      "translation": "Precio",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 8
+    },
+    "6e2e4c57": {
+      "source": "A whole number.",
+      "translation": "Un número entero.",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 9
+    },
+    "1f999667": {
+      "source": "Book",
+      "translation": "Reservar",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 10
     }
   },
   "signupForm.email.pattern": {
     "f6dec4fc": {
       "source": "That does not look like an email.",
-      "translation": "That does not look like an email.",
+      "translation": "Eso no parece un correo.",
       "where": "src/components/demo-text-field/demo-text-field.fudapi",
       "at": 1
     }
@@ -36,7 +82,7 @@
   "signupForm.email.required": {
     "a5c78d37": {
       "source": "Write your email.",
-      "translation": "Write your email.",
+      "translation": "Escribe tu correo.",
       "where": "src/components/demo-text-field/demo-text-field.fudapi",
       "at": 0
     }
@@ -44,7 +90,7 @@
   "subscribe.taken": {
     "4ee40bd8": {
       "source": "That email already has an account.",
-      "translation": "That email already has an account.",
+      "translation": "Ese correo ya tiene una cuenta.",
       "where": "src/components/demo-text-field/demo-text-field.fudapi",
       "at": 2
     }

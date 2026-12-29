@@ -114,9 +114,9 @@
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 17
     },
-    "88d59323": {
-      "source": "La excepción es el componente que tiene que estar escuchando desde el principio, como un reloj que avanza solo. Si tiene un <0>effect</0> en su <1>@code</1>, o un <2>beforeHydrate</2>, <3>afterHydrate</3> u <4>onConnect</4>, se hidrata al cargar la página.",
-      "translation": "La excepción es el componente que tiene que estar escuchando desde el principio, como un reloj que avanza solo. Si tiene un <0>effect</0> en su <1>@code</1>, o un <2>beforeHydrate</2>, <3>afterHydrate</3> u <4>onConnect</4>, se hidrata al cargar la página.",
+    "dbb5022c": {
+      "source": "La excepción es el componente que tiene que estar escuchando desde el principio, como un reloj que avanza solo. Si tiene un <0>effect</0> en su <1>@code</1>, o un <2>beforeHydrate</2>, <3>afterHydrate</3> u <4>onConnect</4>, se hidrata al cargar la página. Un campo de formulario no es una excepción: despierta al tocarlo o al enviar su formulario. Lo explica <5>Controles form-associated</5>.",
+      "translation": "La excepción es el componente que tiene que estar escuchando desde el principio, como un reloj que avanza solo. Si tiene un <0>effect</0> en su <1>@code</1>, o un <2>beforeHydrate</2>, <3>afterHydrate</3> u <4>onConnect</4>, se hidrata al cargar la página. Un campo de formulario no es una excepción: despierta al tocarlo o al enviar su formulario. Lo explica <5>Controles form-associated</5>.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 18
     },

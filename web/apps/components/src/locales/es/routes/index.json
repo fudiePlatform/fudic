@@ -84,71 +84,83 @@
       "where": "src/routes/index.fud",
       "at": 13
     },
+    "a9ba52a0": {
+      "source": "Todos siguen las mismas reglas: los mismos nombres, el mismo comportamiento y la misma forma de cambiar su aspecto. Están en <0>Cómo son, y por qué</0>.",
+      "translation": "Todos siguen las mismas reglas: los mismos nombres, el mismo comportamiento y la misma forma de cambiar su aspecto. Están en <0>Cómo son, y por qué</0>.",
+      "where": "src/routes/index.fud",
+      "at": 14
+    },
     "2bb6f8ea": {
       "source": "<0>Botón</0>: una acción de la página.",
       "translation": "<0>Botón</0>: una acción de la página.",
       "where": "src/routes/index.fud",
-      "at": 14
+      "at": 15
     },
     "dfaa0324": {
       "source": "<0>Botón de enviar</0>: envía el formulario en el que está.",
       "translation": "<0>Botón de enviar</0>: envía el formulario en el que está.",
       "where": "src/routes/index.fud",
-      "at": 15
+      "at": 16
     },
     "0b166547": {
       "source": "<0>Botón de vaciar</0>: devuelve los campos a su valor inicial.",
       "translation": "<0>Botón de vaciar</0>: devuelve los campos a su valor inicial.",
       "where": "src/routes/index.fud",
-      "at": 16
+      "at": 17
     },
     "b67ef3f7": {
       "source": "<0>Enlace con aspecto de botón</0>: lleva a otra página.",
       "translation": "<0>Enlace con aspecto de botón</0>: lleva a otra página.",
       "where": "src/routes/index.fud",
-      "at": 17
+      "at": 18
     },
     "4a1c7532": {
       "source": "<0>Indicador de espera</0>: algo está en camino, y no se sabe cuánto tarda.",
       "translation": "<0>Indicador de espera</0>: algo está en camino, y no se sabe cuánto tarda.",
       "where": "src/routes/index.fud",
-      "at": 18
+      "at": 19
     },
     "388e8097": {
       "source": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
       "translation": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
       "where": "src/routes/index.fud",
-      "at": 19
+      "at": 20
     },
     "5c95a630": {
       "source": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
       "translation": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
       "where": "src/routes/index.fud",
-      "at": 20
+      "at": 21
+    },
+    "0e41b605": {
+      "source": "<0>Área de texto</0>: varias líneas, en una caja que crece con lo escrito.",
+      "translation": "<0>Área de texto</0>: varias líneas, en una caja que crece con lo escrito.",
+      "where": "src/routes/index.fud",
+      "at": 22
     },
     "a3be20ca": {
       "source": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",
       "translation": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",
       "where": "src/routes/index.fud",
-      "at": 21
+      "at": 23
     },
     "217e1fa2": {
       "source": "<0>Resumen de errores</0>: todo lo que está mal en un formulario, con un enlace a cada campo.",
       "translation": "<0>Resumen de errores</0>: todo lo que está mal en un formulario, con un enlace a cada campo.",
       "where": "src/routes/index.fud",
-      "at": 22
+      "at": 24
     },
     "26f7e728": {
       "source": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "translation": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "where": "src/routes/index.fud",
-      "at": 23
+      "at": 25
     },
     "a06d9252": {
       "source": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "translation": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "where": "src/routes/index.fud",
-      "at": 24
+      "at": 26
     }
   }
 }

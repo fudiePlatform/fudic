@@ -1,0 +1,93 @@
+{
+  "contactForm.message.max-length": {
+    "9e5bfcfd": {
+      "source": "It is too long. The maximum is 500.",
+      "translation": "It is too long. The maximum is 500.",
+      "where": "src/components/demo-textarea/demo-textarea.fudapi",
+      "at": 2
+    }
+  },
+  "contactForm.message.min-length": {
+    "e8dcd903": {
+      "source": "Tell us a little more.",
+      "translation": "Tell us a little more.",
+      "where": "src/components/demo-textarea/demo-textarea.fudapi",
+      "at": 1
+    }
+  },
+  "contactForm.message.required": {
+    "4e475eac": {
+      "source": "Write your message.",
+      "translation": "Write your message.",
+      "where": "src/components/demo-textarea/demo-textarea.fudapi",
+      "at": 0
+    }
+  },
+  "demo-textarea": {
+    "5dabc5b6": {
+      "source": "Kept: {n} characters.",
+      "translation": "Kept: {n} characters.",
+      "holes": {
+        "n": "String(notes).length"
+      },
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 0
+    },
+    "43ab2451": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 1
+    },
+    "3a1395ad": {
+      "source": "Message",
+      "translation": "Message",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 2
+    },
+    "e63a97c7": {
+      "source": "Between 10 and 500 characters.",
+      "translation": "Between 10 and 500 characters.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 3
+    },
+    "78fe74f3": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 4
+    },
+    "875e9e31": {
+      "source": "Your message is on its way.",
+      "translation": "Your message is on its way.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 5
+    },
+    "c2c6ca06": {
+      "source": "Notes",
+      "translation": "Notes",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 6
+    },
+    "2c225b2e": {
+      "source": "From 10 to 200 characters.",
+      "translation": "From 10 to 200 characters.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 7
+    },
+    "58921b44": {
+      "source": "Keep",
+      "translation": "Keep",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 8
+    }
+  },
+  "sendMessage.closed": {
+    "33b50560": {
+      "source": "We are closed today. Write to us tomorrow.",
+      "translation": "We are closed today. Write to us tomorrow.",
+      "where": "src/components/demo-textarea/demo-textarea.fudapi",
+      "at": 3
+    }
+  }
+}

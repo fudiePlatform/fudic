@@ -10,3 +10,8 @@
 2026-12-29T17:35Z 427d92b spec_run    pass 20/20  hash f82ec7597eba
 2026-12-29T17:37Z 427d92b approved    by Pedro-Hurtado  spec 20 hash 9144cfe601e2
 2026-12-29T17:37Z 427d92b look        by Pedro-Hurtado  hash 70f749756d03
+2026-12-29T18:11Z cb11a8a tests       pass 5/5  hash d29af59493ce  tests fd8f42afad83
+2026-12-29T18:12Z cb11a8a spec_run    pass 20/20  hash d29af59493ce
+2026-12-29T18:14Z cb11a8a look        by Pedro-Hurtado  hash 554219603b9e
+2026-12-29T18:31Z cb11a8a tests       pass 5/5  hash 636da4e76d95  tests fd8f42afad83
+2026-12-29T18:32Z cb11a8a spec_run    fail 17/20  hash 636da4e76d95  required-and-empty-it-stops-the-form-and-says-it the-field-says-it-in-the-words-of-the-page-and-not-of-the-browser when-the-error-comes-nothing-moves

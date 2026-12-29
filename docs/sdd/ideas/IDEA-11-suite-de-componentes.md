@@ -25,7 +25,8 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-dialog` | aprobados (47) | aprobado | sí |
 | `fud-error` | aprobados (4) | aprobado | sí |
 | `fud-text-field` | aprobados (20) | aprobado | sí |
-| `fud-switch` | aprobados (15) | aprobado | sí |
+| `fud-switch` | aprobados (16) | aprobado | sí |
+| `fud-textarea` | 20, por aprobar | por aprobar | no |
 | `fud-summary` | aprobados (6) | aprobado | sí |
 
 **Cerrado es cerrado** (Pedro, 2026-12-29): `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo
@@ -75,6 +76,27 @@ Ningún paquete baja de cobertura respecto a `main`.
 
 El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delante. Fue para esos tres.
 
+### Uniformidad
+
+Pedro, 2026-12-29: «quiero uniformidad en toda la suite». Quien usa la librería no se encuentra con un muro, y quien conoce
+un campo los conoce todos. Lo comprueba `library.test.ts` en cada componente:
+
+- **Partes:** `label`, `help` y `error` en todo campo; `box` e `input` si se escribe en él; si no, el control se llama por
+  lo que es (`switch`). Un componente que lleva otro dentro deja pasar sus partes con `exportparts`.
+- **Props de todo campo:** `control`, `label`, `value`, `help`, `error` y `disabled`, con el mismo significado.
+- **El `.error` de la página se quita al editar**, en todos. Lo hace la base (`packages/forms/src/page-error.ts`) en el
+  elemento marcado `data-page-error`; los mensajes de `required` y demás van en `data-value-missing` y compañía, con `t()`.
+- **El cerrojo** solo mira los componentes que se cerraron alguna vez: uno a medias no pone GitHub en rojo.
+- **El porqué, para quien los usa**, está en la web, en `/components/design`. Cada página explica el suyo.
+- **Cero JavaScript siempre que se pueda, y nada al cargar.** Un campo se descarga al entrar en pantalla y se levanta al
+  tocarlo o al enviar su formulario. La prueba es el bloque `fud-eager` de la página construida: ahí no sale ningún campo.
+- **La accesibilidad está al 100 % y no se cambia por nada.** Un campo con la etiqueta fuera sí sube al cargar.
+
+**Dos reglas de Pedro (2026-12-29). Se le pregunta siempre, antes de escribirlo:**
+
+1. Cuando un componente vaya a usar algo del **ciclo de vida** (`onConnect`, `effect`, los hooks de hidratar).
+2. Cuando se ponga **CSS externo** a un componente: una hoja compartida o adoptada por nombre.
+
 ### Reglas que ya han costado una corrección
 
 - **No reinventar lo que fudic ya da.** Un formulario de fudic se envía con `form:=`, contesta con `@fudic:result` y
@@ -86,8 +108,7 @@ El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delant
 - Cada página de componente enlaza con lo suyo de la documentación, y enseña el `.fudapi` de su formulario.
 - Avisar a quien usa el componente es el evento nativo o una prop función. El bus, no.
 - **Sin JavaScript siempre que se pueda.** `fud-button`, `fud-icon`, `fud-spinner` y `fud-link-button`
-  descargan cero, y sus criterios lo comprueban. `formassociated` despierta el componente al cargar: solo
-  para controles con valor.
+  descargan cero, y sus criterios lo comprueban. `formassociated` ya no despierta al cargar.
 - El dedo tiene 44 × 44 píxeles aunque se dibuje menos: `::after` transparente. Con menos de 12 píxeles
   entre dos pequeños, las zonas se pisan.
 - Solo se animan `transform` y `opacity`, y sobre una caja HTML, no dentro del `<svg>`.
@@ -176,7 +197,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 |---|---|---|
 | `fud-text-field` | `<input>` | hecho |
 | `fud-switch` | `<input type="checkbox" role="switch">` | cerrado |
-| Área de texto | `<textarea>` | crece con el texto; comparte etiqueta, ayuda y error con el campo |
+| `fud-textarea` | `<textarea>` | hecho, por aprobar. Crece con el texto sin código (`field-sizing`) |
 | Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso. En Angular se llamaba `stepper`; aquí «Pasos» es otra cosa |
 | Select | `<select>` | el nativo antes que uno propio |
 | Combobox | patrón *combobox*, JS | el más difícil: filtrar, teclado y resultados del servidor |

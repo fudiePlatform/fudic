@@ -11,9 +11,7 @@
    *
    * An icon, a unit or a button goes in `slot="start"` or `slot="end"`.
    */
-  import { signal } from "@fudic/core";
   import type { Control } from "@fudic/forms";
-  import type { FudicFieldElement as Field } from "@fudic/forms/field-element";
 
   const {
     ctrl,
@@ -64,42 +62,6 @@
     /** The regular expression it has to match, for the rules of the browser. Say it in `help` too. */
     pattern?: string;
   }>();
-
-  /** The error of the page that the user has answered by editing the field: it is not said again. */
-  const answered = signal<string | undefined>(undefined);
-
-  function answer() {
-    answered.set(error);
-  }
-
-  const wording = (field: { type: string; validity: ValidityState }) => {
-    const { valueMissing, typeMismatch, patternMismatch, tooShort } = field.validity;
-    if (valueMissing) return t("Fill in this field.");
-    if (typeMismatch && type === "email") return t("That does not look like an email.");
-    if (typeMismatch) return t("That does not look like a web address.");
-    if (tooShort) return t("It is too short. The minimum is {n}.", { n: minlength ?? 0 });
-    if (patternMismatch) return t("It does not have the right format.");
-    return "";
-  };
-
-  onConnect((host) => {
-    const field = host as Field;
-    field.wording = wording;
-    const { form } = field;
-    const sent = () => answered.set(undefined);
-    // The field has just said what is wrong with it: two errors at once would be one too many.
-    const stopped = (event: Event) => {
-      if (event.defaultPrevented) answer();
-    };
-    form?.addEventListener("submit", sent);
-    form?.addEventListener("reset", answer);
-    host.addEventListener("invalid", stopped);
-    return () => {
-      form?.removeEventListener("submit", sent);
-      form?.removeEventListener("reset", answer);
-      host.removeEventListener("invalid", stopped);
-    };
-  });
 }
 
 <fud-text-field>
@@ -132,16 +94,22 @@
         minlength=@minlength
         maxlength=@maxlength
         pattern=@pattern
-        aria-invalid=@(error !== undefined && error !== "" && error !== answered() ? "true" : undefined)
+        aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
         aria-describedby="help said"
-        control=@ctrl
-        @input=@answer>
+        control=@ctrl>
       <slot name="end"></slot>
     </div>
     <div class="room">
       <span id="help" class="help" part="help">@help</span>
-      <fud-error id="said" part="error">@(error === answered() ? "" : error)</fud-error>
-      <fud-error id="wrong" part="error" error=@ctrl></fud-error>
+      <fud-error id="said" part="error" data-page-error>@error</fud-error>
+      <fud-error
+        id="wrong"
+        part="error"
+        data-value-missing=@t("Fill in this field.")
+        data-type-mismatch=@(type === "email" ? t("That does not look like an email.") : t("That does not look like a web address."))
+        data-too-short=@(minlength === undefined ? undefined : t("It is too short. The minimum is {n}.", { n: minlength }))
+        data-pattern-mismatch=@t("It does not have the right format.")
+        error=@ctrl></fud-error>
     </div>
   </template>
 </fud-text-field>

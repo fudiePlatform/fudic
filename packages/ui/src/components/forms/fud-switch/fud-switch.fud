@@ -24,7 +24,7 @@
     value?: string;
     /** A hint under the label, read after its name. */
     help?: string;
-    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It stays until your page takes it away. */
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user changes the switch. */
     error?: string;
     /** Out of use: nobody changes it, and it is not sent. */
     disabled?: boolean;
@@ -141,7 +141,7 @@
         }
         <div class="room">
           <span id="help" class="help" part="help">@help</span>
-          <fud-error id="said" part="error">@error</fud-error>
+          <fud-error id="said" part="error" data-page-error>@error</fud-error>
           <fud-error id="wrong" part="error" error=@ctrl></fud-error>
         </div>
       </div>

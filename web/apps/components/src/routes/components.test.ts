@@ -9,6 +9,7 @@ const COMPONENTS = [
   ['spinner', 'Indicador de espera', 'fud-spinner-example'],
   ['switch', 'Interruptor', 'demo-switch'],
   ['text-field', 'Campo de texto', 'demo-text-field'],
+  ['textarea', 'Área de texto', 'demo-textarea'],
   ['error', 'Error de un campo', 'fud-error-example'],
   ['summary', 'Resumen de errores', 'demo-summary'],
   ['icon', 'Icono', 'fud-icon-example'],
@@ -31,6 +32,14 @@ test.each(COMPONENTS)('/%s: its table of contents and its headings are the same'
   const ids = page.queryAll('ui-toc a').map((link) => link.getAttribute('href')!);
   expect(ids.length).toBeGreaterThan(0);
   expect(ids).toEqual(page.queryAll('main h2[id]').map((heading) => `#${heading.id}`));
+});
+
+test('/design says how they are and why, and each thing it names is there', async () => {
+  const page = await visit('/es/design');
+  expect(page.status).toBe(200);
+  const ids = page.queryAll('ui-toc a').map((link) => link.getAttribute('href')!);
+  expect(ids).toEqual(page.queryAll('main h2[id]').map((heading) => `#${heading.id}`));
+  expect(page.getByRole('link', { current: 'page' })).toHaveAttribute('href', '/components/es/design');
 });
 
 test('the home lists every component', async () => {

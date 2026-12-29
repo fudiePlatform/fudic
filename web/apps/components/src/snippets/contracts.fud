@@ -185,6 +185,9 @@
 
 <h2 id="slots">Slots</h2>
 <ul><li>The content between its tags</li><li><code>start</code></li><li><code>end</code></li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>button</code></li></ul>
   </div>
 }
 
@@ -256,6 +259,9 @@
 
 <h2 id="slots">Slots</h2>
 <ul><li>The content between its tags</li><li><code>start</code></li><li><code>end</code></li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>button</code></li></ul>
   </div>
 }
 
@@ -406,7 +412,7 @@
 </table></div>
 
 <h2 id="parts">Parts</h2>
-<ul><li><code>list</code></li><li><code>label</code></li></ul>
+<ul><li><code>list</code></li><li><code>label</code></li><li><code>link</code></li></ul>
 
 <h2 id="tokens">Tokens</h2>
 <ul><li><code>--guide-danger</code></li><li><code>--guide-space-3</code></li><li><code>--guide-space-4</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-space-1</code></li><li><code>--guide-weight-bold</code></li></ul>
@@ -468,7 +474,7 @@
 <tr role="row"><th role="rowheader" scope="row"><code>checked</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Whether it starts on, and what a reset goes back to. With a control, the form says it.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it sends when it is on, under its <code>name</code>: <code>on</code>, if you do not say it. Off, it sends nothing.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the label, read after its name.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It stays until your page takes it away.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user changes the switch.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
 </tbody>
 </table></div>
@@ -497,8 +503,8 @@
   function book(event: Event) {
     event.preventDefault();
     const { name, price } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
-    taken.set(name === &quot;Ana&quot; ? &quot;Ana has already booked.&quot; : &quot;&quot;);
-    booked.set(name === &quot;Ana&quot; ? &quot;&quot; : `Booked by ${name}, for ${price} €`);
+    taken.set(name === &quot;Ana&quot; ? t(&quot;Ana has already booked.&quot;) : &quot;&quot;);
+    booked.set(name === &quot;Ana&quot; ? &quot;&quot; : t(&quot;Booked by {name}, for {price} €&quot;, { name: String(name), price: String(price) }));
   }
 }
 
@@ -536,10 +542,10 @@
     &lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@signupForm.$reset()&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field
-        .label=&quot;Email&quot;
+        .label=@@t(&quot;Email&quot;)
         .type=&quot;email&quot;
         .autocomplete=&quot;email&quot;
-        .help=&quot;We only write to confirm your account.&quot;
+        .help=@@t(&quot;We only write to confirm your account.&quot;)
         .required=@@(true)
         control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
       &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
@@ -549,8 +555,8 @@
 
     &lt;form @@submit=@@book @@input=@@(() =&gt; booked.set(&quot;&quot;))&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-text-field name=&quot;name&quot; .label=&quot;Name&quot; .autocomplete=&quot;name&quot; .error=@@taken() .required=@@(true)&gt;&lt;/fud-text-field&gt;
-      &lt;fud-text-field name=&quot;price&quot; .label=&quot;Price&quot; .value=&quot;20&quot; .inputmode=&quot;numeric&quot; .pattern=&quot;[0-9]+&quot; .help=&quot;A whole number.&quot;&gt;&lt;span slot=&quot;end&quot;&gt;€&lt;/span&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field name=&quot;name&quot; .label=@@t(&quot;Name&quot;) .autocomplete=&quot;name&quot; .error=@@taken() .required=@@(true)&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field name=&quot;price&quot; .label=@@t(&quot;Price&quot;) .value=&quot;20&quot; .inputmode=&quot;numeric&quot; .pattern=&quot;[0-9]+&quot; .help=@@t(&quot;A whole number.&quot;)&gt;&lt;span slot=&quot;end&quot;&gt;€&lt;/span&gt;&lt;/fud-text-field&gt;
       &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
       &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@booked()&lt;/p&gt;
     &lt;/form&gt;
@@ -586,6 +592,106 @@
 
 <h2 id="parts">Parts</h2>
 <ul><li><code>label</code></li><li><code>box</code></li><li><code>input</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+  </div>
+}
+
+@snippet fudTextareaCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-textarea.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-textarea.fudapi&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const thanks = signal(&quot;&quot;);
+
+  // Without the forms of fudic, a form like any other: the browser checks it before this runs.
+  function keep(event: Event) {
+    event.preventDefault();
+    const { notes } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
+    thanks.set(t(&quot;Kept: {n} characters.&quot;, { n: String(notes).length }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-textarea&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@contactForm form:=@@sendMessage @@fudic:result=@@contactForm.$reset()&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-textarea
+        .label=@@t(&quot;Message&quot;)
+        .help=@@t(&quot;Between 10 and 500 characters.&quot;)
+        .required=@@(true)
+        control=@@contactForm.message&gt;&lt;/fud-textarea&gt;
+      &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@(contactForm.$sent() ? &quot;Your message is on its way.&quot; : &quot;&quot;)&lt;/p&gt;
+      &lt;fud-summary .issues=@@contactForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep @@input=@@(() =&gt; thanks.set(&quot;&quot;))&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-textarea name=&quot;notes&quot; .label=@@t(&quot;Notes&quot;) .rows=@@(2) .help=@@t(&quot;From 10 to 200 characters.&quot;) .minlength=@@(10) .maxlength=@@(200) .required=@@(true)&gt;&lt;/fud-textarea&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@thanks()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-textarea&gt;</code></pre>
+}
+
+@snippet fudTextareaContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic. It is written <code>control=@@contact.message</code>, as on a <code>&lt;textarea&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;message&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>rows</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>3</code></span></td><td role="cell">The lines it shows when it is empty: it tells the user how much you expect.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name. With <code>maxlength</code>, say the limit here.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user edits the field. When the form is sent, the field says what is here: empty it once the server has said yes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody writes in it, and it is not sent.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>readonly</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It is read and sent, and nobody writes in it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>street-address</code>, for example (WCAG 1.3.5).</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>minlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The fewest characters it takes, for the rules of the browser.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>maxlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most characters it lets write.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>box</code></li><li><code>input</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--rows</code></li></ul>
   </div>
 }
 
@@ -812,7 +918,7 @@
 <ul><li>The content between its tags</li><li><code>trigger</code></li><li><code>actions</code></li></ul>
 
 <h2 id="parts">Parts</h2>
-<ul><li><code>dialog</code></li><li><code>title</code></li><li><code>body</code></li><li><code>actions</code></li></ul>
+<ul><li><code>dialog</code></li><li><code>title</code></li><li><code>close</code></li><li><code>body</code></li><li><code>actions</code></li></ul>
 
 <h2 id="tokens">Tokens</h2>
 <ul><li><code>--guide-space-4</code></li><li><code>--width</code></li><li><code>--gap</code></li><li><code>--height</code></li><li><code>--guide-space-5</code></li><li><code>--guide-space-2</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-text-xl</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-leading-tight</code></li><li><code>--guide-space-3</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-duration</code></li><li><code>--guide-easing</code></li><li><code>--guide-duration-fast</code></li></ul>
@@ -859,4 +965,19 @@ put saveSettings
 post bookVisit
   form visitForm
   fails full 409 &quot;We are full that day. Choose another one.&quot;</code></pre>
+}
+
+@snippet contactForm() {
+  <pre translate="no"><code>form contactForm
+  validate-on blur input
+
+  message  str = &quot;&quot;
+    required          &quot;Write your message.&quot;
+    min-length 10     &quot;Tell us a little more.&quot;
+    max-length 500    &quot;It is too long. The maximum is 500.&quot;
+
+# Receives the message.
+post sendMessage
+  form contactForm
+  fails closed 409 &quot;We are closed today. Write to us tomorrow.&quot;</code></pre>
 }

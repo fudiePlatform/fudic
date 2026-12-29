@@ -192,9 +192,9 @@
       "where": "src/routes/form-control.fud",
       "at": 31
     },
-    "88ae0105": {
-      "source": "Lo que cuesta: un componente normal se hidrata en su primera interacción, y uno con <0>formassociated</0>, al cargar la página, porque sin su código no es un campo. En la pestaña Red, <1>myapp-input.js</1> se descarga antes de que toques nada. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <2><input></2> nativo.",
-      "translation": "What it costs: a regular component hydrates on its first interaction, while one with <0>formassociated</0> hydrates when the page loads, because without its code it is not a field. In the Network tab, <1>myapp-input.js</1> is downloaded before you touch anything. Use it when a field really needs it, and for everything else, a native <2><input></2>.",
+    "0919324e": {
+      "source": "Lo que cuesta: su <0><label></0> está fuera del componente, así que se hidrata al cargar la página, porque sin su código un lector de pantalla leería un campo sin nombre. En la pestaña Red, <1>myapp-input.js</1> se descarga antes de que toques nada. Con la etiqueta dentro del componente, esperaría a la primera interacción. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <2><input></2> nativo.",
+      "translation": "What it costs: its <0><label></0> is outside the component, so it hydrates when the page loads, because without its code a screen reader would read a field with no name. In the Network tab, <1>myapp-input.js</1> is downloaded before you touch anything. With the label inside the component, it would wait for the first interaction. Use it when a field really needs it, and for the rest, a native <2><input></2>.",
       "where": "src/routes/form-control.fud",
       "at": 32
     },

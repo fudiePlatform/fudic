@@ -3,6 +3,7 @@
   <p class="nav-back"><a href="/components/">Todos los componentes</a></p>
   <details class="toggle"><summary>Componentes</summary></details>
   <ul>
+    <li><a href="/components/design" aria-current=@(current === "design" ? "page" : null)>Cómo son, y por qué</a></li>
     <li>
       <p class="nav-category">Acciones</p>
       <ul>
@@ -23,6 +24,7 @@
       <ul>
         <li><a href="/components/switch" aria-current=@(current === "switch" ? "page" : null)>Interruptor</a></li>
         <li><a href="/components/text-field" aria-current=@(current === "text-field" ? "page" : null)>Campo de texto</a></li>
+        <li><a href="/components/textarea" aria-current=@(current === "textarea" ? "page" : null)>Área de texto</a></li>
         <li><a href="/components/error" aria-current=@(current === "error" ? "page" : null)>Error de un campo</a></li>
         <li><a href="/components/summary" aria-current=@(current === "summary" ? "page" : null)>Resumen de errores</a></li>
       </ul>

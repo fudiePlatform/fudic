@@ -114,9 +114,9 @@
       "where": "src/routes/switch.fud",
       "at": 16
     },
-    "bdd911ac": {
-      "source": "Cuando vuelve a su sitio ya no está mal: el motivo va en un texto de la página, con <0>role=\"status\"</0>. <1>.error</1> es para lo que sigue mal, y se queda hasta que lo quites.",
-      "translation": "Once it is back in place nothing is wrong with it: the reason goes in a text of the page, with <0>role=\"status\"</0>. <1>.error</1> is for what is still wrong, and it stays until you take it away.",
+    "8e0548d7": {
+      "source": "Cuando vuelve a su sitio ya no está mal: el motivo va en un texto de la página, con <0>role=\"status\"</0>. <1>.error</1> es para lo que sigue mal, y se quita en cuanto alguien cambia el interruptor, como en <2>los demás campos</2>.",
+      "translation": "Once it is back in place nothing is wrong with it: the reason goes in a text of the page, with <0>role=\"status\"</0>. <1>.error</1> is for what is still wrong, and it goes away as soon as somebody changes the switch, as in <2>the other fields</2>.",
       "where": "src/routes/switch.fud",
       "at": 17
     },
