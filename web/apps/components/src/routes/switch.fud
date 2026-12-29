@@ -5,6 +5,7 @@
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
 <link rel="component" href="../components/demo-switch/demo-switch.fud">
+<link rel="component" href="@fudic/ui/forms/fud-switch.fud">
 
 <head>
   <title>Interruptor · Componentes de Fudic</title>
@@ -81,8 +82,16 @@
 <h2 id="label">La etiqueta</h2>
 <ul>
   <li>Con <code>.label</code> la pinta el interruptor. Di lo que se enciende, y no cambies el texto con el estado.</li>
-  <li>Si la necesitas en otro sitio, escríbela tú: <code>&lt;label for="news"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-switch&gt;</code>.</li>
+  <li>Si la necesitas en otro sitio, escríbela tú: <code>&lt;label for="news"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-switch&gt;</code>. El interruptor no pinta ninguna.</li>
 </ul>
+
+<div class="live" lang="en" translate="no">
+  <label for="news">News <small>(once a month)</small></label>
+  <fud-switch id="news" name="news" .help="You can leave whenever you want."></fud-switch>
+</div>
+
+<ui-code><pre translate="no"><code>&lt;label for="news"&gt;News &lt;small&gt;(once a month)&lt;/small&gt;&lt;/label&gt;
+&lt;fud-switch id="news" name="news" .help="You can leave whenever you want."&gt;&lt;/fud-switch&gt;</code></pre></ui-code>
 
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>

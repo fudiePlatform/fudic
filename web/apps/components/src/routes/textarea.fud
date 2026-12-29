@@ -5,6 +5,7 @@
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
 <link rel="component" href="../components/demo-textarea/demo-textarea.fud">
+<link rel="component" href="@fudic/ui/forms/fud-textarea.fud">
 
 <head>
   <title>Área de texto · Componentes de Fudic</title>
@@ -29,6 +30,7 @@
         <li><a href="#fudic">Con un formulario de fudic</a></li>
         <li><a href="#native">Sin él</a></li>
         <li><a href="#limit">El límite de caracteres</a></li>
+        <li><a href="#label">La etiqueta</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#code">JavaScript</a></li>
         <li><a href="#props">Props</a></li>
@@ -94,6 +96,20 @@
   <li>El contador es opcional. <code>.counter=@@(500)</code> enseña cuánto llevas: <code>480 / 500</code>. Sale al lado de la ayuda y sigue ahí con el error, que es cuando más falta hace.</li>
   <li>El contador no corta: solo informa. Un lector de pantalla no lo oye en cada tecla, porque no dejaría escribir. Lo dice cuando paras, y solo cerca del límite.</li>
 </ul>
+
+<h2 id="label">La etiqueta</h2>
+<ul>
+  <li>Con <code>.label</code> la pinta el campo. Es lo normal.</li>
+  <li>Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <code>&lt;label for="delivery"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-textarea&gt;</code>. El campo no pinta ninguna.</li>
+</ul>
+
+<div class="live" lang="en" translate="no">
+  <label for="delivery">Delivery notes <small>(optional)</small></label>
+  <fud-textarea id="delivery" name="delivery" .rows=@(2) .help="Where to leave it if you are out."></fud-textarea>
+</div>
+
+<ui-code><pre translate="no"><code>&lt;label for="delivery"&gt;Delivery notes &lt;small&gt;(optional)&lt;/small&gt;&lt;/label&gt;
+&lt;fud-textarea id="delivery" name="delivery" .rows=@@(2) .help="Where to leave it if you are out."&gt;&lt;/fud-textarea&gt;</code></pre></ui-code>
 
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>

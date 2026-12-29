@@ -5,6 +5,7 @@
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
 <link rel="component" href="../components/demo-checkbox/demo-checkbox.fud">
+<link rel="component" href="@fudic/ui/forms/fud-checkbox.fud">
 
 <head>
   <title>Casilla · Componentes de Fudic</title>
@@ -78,6 +79,28 @@
   <li>Sin <code>.label</code>, la casilla no pinta ninguna etiqueta. El asterisco de lo obligatorio lo escribes tú en la tuya.</li>
   <li>Dilo en positivo: «Quiero el resumen», y no «No quiero el resumen». Marcar para decir que no confunde.</li>
 </ul>
+
+<p>Las tres formas, una al lado de otra: la etiqueta de la casilla, la tuya dentro y la tuya fuera.</p>
+
+<div class="live" lang="en" translate="no">
+  <fud-checkbox name="gift" .label="Gift wrap"></fud-checkbox>
+  
+  <fud-checkbox id="rules" name="rules">
+    <label for="rules">I have read the <a href="#label">rules</a></label>
+  </fud-checkbox>
+  
+  <label for="call">Call me before you come</label>
+  <fud-checkbox id="call" name="call"></fud-checkbox>
+</div>
+
+<ui-code><pre translate="no"><code>&lt;fud-checkbox name="gift" .label="Gift wrap"&gt;&lt;/fud-checkbox&gt;
+
+&lt;fud-checkbox id="rules" name="rules"&gt;
+  &lt;label for="rules"&gt;I have read the &lt;a href="#label"&gt;rules&lt;/a&gt;&lt;/label&gt;
+&lt;/fud-checkbox&gt;
+
+&lt;label for="call"&gt;Call me before you come&lt;/label&gt;
+&lt;fud-checkbox id="call" name="call"&gt;&lt;/fud-checkbox&gt;</code></pre></ui-code>
 
 <h2 id="fudic">Con un formulario de fudic</h2>
 <p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>

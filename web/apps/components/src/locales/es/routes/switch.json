@@ -150,9 +150,9 @@
       "where": "src/routes/switch.fud",
       "at": 24
     },
-    "d6182fc8": {
-      "source": "Si la necesitas en otro sitio, escríbela tú: <0><label for=\"news\"></0>, y ese <1>id</1> en <2><fud-switch></2>.",
-      "translation": "Si la necesitas en otro sitio, escríbela tú: <0><label for=\"news\"></0>, y ese <1>id</1> en <2><fud-switch></2>.",
+    "77a97075": {
+      "source": "Si la necesitas en otro sitio, escríbela tú: <0><label for=\"news\"></0>, y ese <1>id</1> en <2><fud-switch></2>. El interruptor no pinta ninguna.",
+      "translation": "Si la necesitas en otro sitio, escríbela tú: <0><label for=\"news\"></0>, y ese <1>id</1> en <2><fud-switch></2>. El interruptor no pinta ninguna.",
       "where": "src/routes/switch.fud",
       "at": 25
     },
