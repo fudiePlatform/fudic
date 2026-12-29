@@ -174,7 +174,24 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Rango de fechas | dos fechas o calendario, JS | depende de lo que se decida en Fecha |
 | Campo con añadidos | `<input>` con texto o botón a los lados | «€», «https://»: puede ser el campo de texto con slots |
 
+| `fud-error` | texto en la etiqueta y un `<slot>` | el mensaje de un campo, dentro del campo. Como `app-error` de `examples/basic` |
+| `fud-summary` | lista de enlaces | los errores del formulario |
+
 Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
+
+**Con o sin `@fudic/forms`** (requisito de Pedro, 2026-12-29; vale para todo el bloque):
+
+- `control` es **opcional**. Quien no usa los formularios de fudic usa igual sus controles.
+- Sin `control`, el componente se comporta como un `<input>`: `name`, `required`, `disabled`, `FormData`,
+  `reset` y `change`. Propuesto: hacerlo una vez en la base (`FudicControlElement`), para que lo herede
+  cualquier control, también los de un usuario.
+- **El error se queda dentro del campo, en un `fud-error`.** El `error=` y el `id` van en su etiqueta, que está
+  en el mismo árbol que el `<input>`: así `aria-describedby` llega. Propuesto: sale en el mismo sitio venga de
+  la página (`.error`), de `@fudic/forms` o del navegador.
+- **`fud-summary`**, propuesto: recibe el foco al fallar el envío y cada error lleva a su campo. Se llena solo
+  con un formulario de fudic; sin él, la página le pasa la lista.
+- **Color:** casilla, radio y `range`, nativos con `accent-color: var(--guide-accent)`; el interruptor, dibujado
+  con ese token. Un error nunca se dice solo con color.
 
 ### Capas
 
@@ -314,7 +331,7 @@ componente. Sirve para ver **qué** hace falta y qué falló, no para traer cód
 - **Fuera, por ser específicos:** el logo y la tarjeta de producto con precio. La tarjeta general, con sus
   slots, cubre la segunda.
 - **No hacen falta como componentes:** la trampa de foco, `inert` y el foco automático los da `<dialog>`; el
-  botón de cerrar es un `fud-button` con icono y `label`; el error de un campo es parte del campo.
+  botón de cerrar es un `fud-button` con icono y `label`; el error de un campo va dentro del campo, en un `fud-error`.
 
 Tres fallos que allí ya se pagaron, en `docs/` de ese repositorio:
 
