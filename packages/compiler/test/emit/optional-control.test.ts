@@ -50,6 +50,22 @@ describe('a field with an optional control', () => {
     expect(html(f.email)).toContain('aria-invalid="true"');
   });
 
+  it('says what its author wrote while there is no control, and then what its form says', () => {
+    const io = memoryIo({
+      '/page.fud': '<link rel="component" href="./x-f.fud">\n<html><head></head><body><x-f></x-f></body></html>\n',
+      '/x-e.fud': '<x-e><template shadowrootmode="open"><slot></slot></template></x-e>\n',
+      '/x-f.fud': '<link rel="component" href="./x-e.fud">\n@code {\n  const { ctrl, error } = props<{ ctrl?: Control<unknown>; error?: string }>();\n}\n<x-f><template shadowrootmode="open"><input control=@ctrl><p error=@ctrl>@error</p></template></x-f>\n',
+    });
+    const one = resolveComponents('/page.fud', io);
+    const render = evalModule(emitComponentModule(one, one.components.get('x-f')!), ['render'])['render'] as ServerRender;
+    const said = (props: object): string => /<p[^>]*>(.*)<\/p>/u.exec(componentHtml(render, 'x-f', props))![1]!;
+    const f = form({ email: control('', [], { messages: { taken: () => 'Taken.' } }) });
+    expect(said({ error: 'No room.' })).toBe('No room.');
+    expect(said({ error: 'No room.', ctrl: f.email })).toBe('');
+    f.$setErrors({ email: { taken: true } });
+    expect(said({ error: 'No room.', ctrl: f.email })).toBe('Taken.');
+  });
+
   it('answers to a form by itself only when nobody has to give it its control', () => {
     const base = (type: string, html = '<input id="f" control=@ctrl>', bridge = ' shadowrootreferencetarget="f"', marker = 'formassociated'): string => {
       const io = memoryIo({

@@ -36,7 +36,7 @@ import {
   type LoopNode,
 } from './constructs.js';
 import { assignedNames, freeReferences, type FragmentAst } from './scope.js';
-import type { HookupContext } from './events.js';
+import { newRebinding, type HookupContext } from './events.js';
 import type { Templates } from './template-html.js';
 import type { SnippetRegion } from '../expand/index.js';
 import {
@@ -247,6 +247,7 @@ export class BlockEmitter implements BlockSink {
   #declare(block: BuiltBlock, branch: Branch, node: ControlConstruct, at: BlockSite): void {
     const bodies = newBodies();
     const inner = new BlockEmitter(this.#ctx, new Set([...this.#changeable, ...block.params]));
+    const rebinding = newRebinding();
     const em = new ClientMarkupEmitter({
       source: this.#ctx.source,
       regions: this.#ctx.regions,
@@ -261,6 +262,7 @@ export class BlockEmitter implements BlockSink {
       // its edges already narrowed to where the construct sits (BUG-21 §4.2.b).
       at: at.at,
       trackRoots: true,
+      rebinding,
       // What the block's `u` reassigns moves with the row: a child fed from it is fed again
       // when the row really changed.
       params: new Set(block.params),
@@ -282,6 +284,11 @@ export class BlockEmitter implements BlockSink {
     const watches = em.watchImports(imports, bodies.hook, '$rp');
     if (watches) this.#ctx.usage.subscribes = true;
 
+    // The control of a prop may come after the block is up, or never: it is bound when it comes, and
+    // again if it is another. The owner calls `u` on every pass, so what has not moved stays bound.
+    const rebinds = !rebinding.calls.empty;
+    if (rebinds) bodies.hook.line('$cb();').line('$d.push(() => $cd.forEach((d) => d()));');
+
     const w = at.bodies.decls;
     w.line(`const ${block.name} = (${['$parent', '$anchor', ...block.params].join(', ')}) => {`);
     w.indent();
@@ -293,9 +300,21 @@ export class BlockEmitter implements BlockSink {
     w.appendWriter(bodies.decls);
     // Neither is written when it would be empty: a body of static markup has no value to apply.
     if (!bodies.apply.empty) writeClosure(w, '$a', bodies.apply, 'let $v;');
+    if (rebinds) {
+      w.line('const $cd = []; // the control bindings, remade when the node moves');
+      w.line('let $cn;');
+      w.line('const $cb = () => {').indent();
+      w.line(`const $x = [${[...rebinding.names].join(', ')}];`);
+      w.line('if ($cn?.every(($v, $i) => $v === $x[$i])) return;');
+      w.line('$cn = $x;');
+      w.line('for (const $c of $cd) $c();');
+      w.line('$cd.length = 0;');
+      w.appendWriter(rebinding.calls);
+      w.dedent().line('};');
+    }
     if (!bodies.hook.empty) writeClosure(w, '$s', bodies.hook);
     const applies = !bodies.apply.empty;
-    const pass = blockPass(applies, em.inPlace, updateCalls(bodies.update));
+    const pass = `${blockPass(applies, em.inPlace, updateCalls(bodies.update))}${rebinds ? ' $cb();' : ''}`;
     // The pass `u` runs, with the parameters as they stand: what a watched read calls.
     if (watches) w.line(`const $rp = () => { ${pass} };`);
     // The walk and the texts of the body, written once when both paths can share them.

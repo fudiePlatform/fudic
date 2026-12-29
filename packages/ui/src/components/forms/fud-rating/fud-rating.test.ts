@@ -23,9 +23,14 @@ test('with a control, the mark is the text of its form', async () => {
 test('to show a mark it draws the nearest half', async () => {
   const drawn = async (props: object) => {
     const t = await mount(FudRating, { via: 'client', props });
-    return [...t.host.shadowRoot!.querySelectorAll('.show > span')].map((star) => star.className);
+    return [...t.host.shadowRoot!.querySelectorAll('.show fud-icon')].map((star) => star.shadowRoot!.querySelector('use')!.getAttribute('href')!.split('#')[1]);
   };
-  expect(await drawn(cases.shown)).toEqual(['full', 'full', 'full', 'full', 'part']);
-  expect(await drawn(cases.half)).toEqual(['full', 'full', 'part', '', '']);
-  expect(await drawn(cases.unrated)).toEqual(['', '', '', '', '']);
+  expect(await drawn(cases.shown)).toEqual(['star', 'star', 'star', 'star', 'star-half']);
+  expect(await drawn(cases.half)).toEqual(['star', 'star', 'star-half', 'star-empty', 'star-empty']);
+  expect(await drawn(cases.unrated)).toEqual(Array(5).fill('star-empty'));
+});
+
+test('the server paints the one chosen, before any code runs', async () => {
+  const t = await mount(FudRating, { props: { ...cases.plain, value: 4 } });
+  expect([...t.host.shadowRoot!.querySelectorAll('input[checked]')].map((radio) => radio.getAttribute('value'))).toEqual(['4']);
 });

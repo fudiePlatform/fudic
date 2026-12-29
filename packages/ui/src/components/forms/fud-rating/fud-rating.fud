@@ -1,4 +1,5 @@
 <link rel="component" href="../fud-error/fud-error.fud">
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
 
 @code {
   /**
@@ -65,7 +66,7 @@
     }
     /* The room for the finger goes out of the edge: what is seen is in line with the title. */
     .stars:not(.show) {
-      margin-inline-start: -0.5rem;
+      margin-inline-start: -0.625rem;
     }
     /* A finger has 44 by 44 pixels, though the star is drawn smaller. */
     .star,
@@ -81,49 +82,32 @@
       border-radius: var(--guide-radius-md);
       cursor: pointer;
     }
-    svg {
-      display: block;
-      inline-size: 1.75rem;
-      block-size: 1.75rem;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linejoin: round;
+    /* One over the other: the full star is seen in the one chosen, and in every one before it. */
+    .star fud-icon {
+      grid-area: 1 / 1;
     }
-    .show svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+    .full {
+      visibility: hidden;
     }
-    .half,
-    .whole {
-      stroke: none;
-    }
-    /* The one chosen, and every one before it. */
-    .star:has(:checked) .whole,
-    .star:has(~ .star :checked) .whole,
-    .full .whole,
-    .part .half {
-      fill: currentColor;
+    .star:has(:checked) .full,
+    .star:has(~ .star :checked) .full {
+      visibility: visible;
     }
     /* Under the pointer, the mark that a press would give. */
     @media (hover: hover) {
-      fieldset:enabled .stars:has(.star:hover) .whole {
-        fill: none;
+      fieldset:enabled .stars:has(.star:hover) .full {
+        visibility: hidden;
       }
-      fieldset:enabled .stars .star:hover .whole,
-      fieldset:enabled .stars .star:has(~ .star:hover) .whole {
-        fill: currentColor;
+      fieldset:enabled .stars .star:hover .full,
+      fieldset:enabled .stars .star:has(~ .star:hover) .full {
+        visibility: visible;
       }
     }
     /* To take the mark back: seen when there is one. */
     .none {
       color: var(--guide-muted);
     }
-    .none svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-    }
-    .none:has(:checked:not(:focus-visible)) svg {
+    .none:has(:checked:not(:focus-visible)) fud-icon {
       opacity: 0;
     }
     /* The radio is all of its star, and is not drawn. */
@@ -167,13 +151,7 @@
       }
       <div class="stars show" part="stars" role="img" aria-label=@t("{n} of {max}", { n: value ?? 0, max })>
         @for (let n = 1; n <= max; n += 1) key (n) {
-          <span class:full=@(n <= (value ?? 0) + 0.25) class:part=@(n > (value ?? 0) + 0.25 && n <= (value ?? 0) + 0.75)>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="whole" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"></path>
-              <path class="half" d="M12 2.5v15.02l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"></path>
-              <path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"></path>
-            </svg>
-          </span>
+          <fud-icon .size="md" .name=@(n <= (value ?? 0) + 0.25 ? "star" : n <= (value ?? 0) + 0.75 ? "star-half" : "star-empty")></fud-icon>
         }
       </div>
       <span class="help" part="help">@help</span>
@@ -207,25 +185,21 @@
                 checked=@(n === value)
                 required=@required
                 aria-label=@t("{n} of {max}", { n, max })>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path class="whole" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"></path>
-                <path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"></path>
-              </svg>
+              <fud-icon class="empty" .size="lg" .name="star-empty"></fud-icon>
+              <fud-icon class="full" .size="lg" .name="star"></fud-icon>
             </label>
           }
           @if (!required) {
             <label class="none" part="none">
               <input type="radio" name="option" value="" checked=@(value === undefined) aria-label=@t("No rating")>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              <fud-icon .size="md" .name="close"></fud-icon>
             </label>
           }
         </div>
       }
       <div class="room">
         <span id="help" class="help" part="help">@help</span>
-        @* Two, and never both seen: the page writes the first, and the form or the browser the second. *@
-        <fud-error id="said" part="error" data-page-error>@error</fud-error>
-        <fud-error id="wrong" part="error" data-value-missing=@t("Give it a mark to go on.") error=@ctrl></fud-error>
+        <fud-error id="said" part="error" data-value-missing=@t("Give it a mark to go on.") error=@ctrl>@error</fud-error>
       </div>
     </fieldset>
   </template>

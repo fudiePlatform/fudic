@@ -196,9 +196,7 @@
       </div>
       <div class="room">
         <span id="help" class="help" part="help">@help</span>
-        @* Two, and never both seen: the page writes the first, and the form or the browser the second. *@
-        <fud-error id="said" part="error" data-page-error>@error</fud-error>
-        <fud-error id="wrong" part="error" data-value-missing=@t("Choose one to go on.") error=@ctrl></fud-error>
+        <fud-error id="said" part="error" data-value-missing=@t("Choose one to go on.") error=@ctrl>@error</fud-error>
       </div>
     </fieldset>
   </template>

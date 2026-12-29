@@ -38,6 +38,16 @@ function freshSlot(): HTMLElement {
   return slot;
 }
 
+it('a field given another control does not take to it what the one before had', () => {
+  const { el, slot } = field('<input type="text">');
+  const input = el as HTMLInputElement;
+  const [one, two] = [control('one'), control('two')];
+  bindText(input, one, slot)();
+  const off = bindText(input, two, slot);
+  expect([input.value, one(), two()]).toEqual(['two', 'one', 'two']);
+  off();
+});
+
 describe('bindText', () => {
   it('1. keeps what the user typed over the painted value, and the model takes it', () => {
     const { el, slot } = field('<input type="text" value="Ana">');

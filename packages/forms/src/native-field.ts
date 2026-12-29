@@ -164,12 +164,12 @@ export function followField(
     const wrong = wrongWith(field, message);
     // Two errors at once would be one too many.
     if (wrong !== '') page.answer(field);
-    tell(field, message, wrong);
+    page.tell(field, wrong);
   };
   const input = (): void => {
     report(host, internals, field, message);
     page.answer(field);
-    if (message !== null && message.textContent !== '') say();
+    if (page.telling) say();
   };
   const change = (): void => {
     report(host, internals, field, message);
@@ -201,17 +201,6 @@ export function followField(
     field.removeEventListener('focusout', leave);
     host.removeEventListener('invalid', invalid);
   };
-}
-
-/**
- * Writes the message of a field, and marks it. With nothing said and nothing to say it touches
- * nothing: the page may have marked the field for reasons of its own.
- */
-export function tell(field: FieldTarget, message: HTMLElement | null, text: string): void {
-  if (message === null || message.textContent === text) return;
-  message.textContent = text;
-  if (text === '') field.removeAttribute('aria-invalid');
-  else field.setAttribute('aria-invalid', 'true');
 }
 
 /** Back to what the field was written with, as the browser resets one of its own. */

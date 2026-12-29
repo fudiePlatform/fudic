@@ -16,7 +16,6 @@ import {
   noteSent,
   report,
   resetField,
-  tell,
 } from './native-field.js';
 import { pageError, type PageError } from './page-error.js';
 
@@ -32,9 +31,13 @@ export abstract class FudicFieldElement extends FudicControlElement {
 
   #said: PageError | null = null;
 
-  /** What the page says is wrong with it, where its author marked it with `data-page-error`. */
+  /**
+   * What the page says is wrong with it: inside the element with its `error=`, or in one of its own,
+   * that its author marked with `data-page-error`.
+   */
   get #page(): PageError {
-    return (this.#said ??= pageError(this.shadowRoot!.querySelector('[data-page-error]')));
+    const message = this.#message();
+    return (this.#said ??= pageError(this.shadowRoot!.querySelector('[data-page-error]') ?? message, message));
   }
 
   #count: ((length: number) => void) | null = null;
@@ -91,6 +94,15 @@ export abstract class FudicFieldElement extends FudicControlElement {
     this.#counting = effect(() => count(String(control() ?? '').length));
   }
 
+  protected override retaken(): void {
+    this.#counting?.();
+    this.#counting = null;
+    this.#count = null;
+    this.#mixed = null;
+    this.#said = null;
+    this.#follow();
+  }
+
   /** The form it belongs to, as a native field says it. */
   get form(): HTMLFormElement | null {
     return this.internals.form;
@@ -120,8 +132,9 @@ export abstract class FudicFieldElement extends FudicControlElement {
     const field = this.target();
     if (field === null) return;
     report(this, this.internals, field, this.#message());
-    this.#page.look(field);
-    if (field.disabled) tell(field, this.#message(), '');
+    // With a control it is its form that says it.
+    if (this.control === null) this.#page.look(field);
+    if (field.disabled) this.#page.tell(field, '');
     lookForWrong();
   }
 
@@ -133,6 +146,6 @@ export abstract class FudicFieldElement extends FudicControlElement {
     this.#count?.(this.value.length);
     report(this, this.internals, field, this.#message());
     this.#page.answer(field);
-    tell(field, this.#message(), '');
+    this.#page.tell(field, '');
   }
 }

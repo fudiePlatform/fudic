@@ -260,3 +260,27 @@ it('an update before its control has come is only the one of its view', () => {
   el.u([]);
   expect(el.seenControl).toBeNull();
 });
+
+describe('a field that is not the one it was', () => {
+  it('is the one the page reads', async () => {
+    customElements.define(
+      'app-retaken',
+      class extends FudicControlElement {
+        static override referenceTarget = 'f';
+        static c($props: readonly unknown[]): Controller {
+          const root = $props[1] as ShadowRoot;
+          return { c: () => void (root.innerHTML = '<input id="f" value="one">'), h: () => {}, u: () => {}, r: () => {} };
+        }
+      } as unknown as CustomElementConstructor,
+    );
+    const el = document.createElement('app-retaken') as Probe & { readonly value: string };
+    document.body.append(el);
+    el.c([]);
+    el.shadowRoot!.innerHTML = '<input id="f" value="two">';
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    let heard = 0;
+    el.addEventListener('change', () => (heard += 1));
+    el.shadowRoot!.querySelector('input')!.dispatchEvent(new Event('change'));
+    expect([el.value, heard]).toEqual(['two', 1]);
+  });
+});

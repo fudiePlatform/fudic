@@ -45,6 +45,11 @@ export interface Marker {
   readonly attr: MarkerName;
   /** A summary that also lists the errors of the fields (`fields`, decision 131). */
   readonly fields: boolean;
+  /**
+   * Whether its author wrote what it says while there is no control: `<p error=@ctrl>@error</p>`. The
+   * page has something to say of a field whose control nobody gave.
+   */
+  readonly own: boolean;
   /** The author's own static `id`, or `null` when the compiler has to write one. */
   readonly id: string | null;
 }
@@ -130,7 +135,8 @@ export function pairMarkers(
     named.add(m.node);
 
     const id = staticId(m.el);
-    if (id === undefined || hasContent(m.el)) {
+    const own = hasContent(m.el);
+    if (id === undefined || (own && (attr === SUMMARY_NAME || !isOneExpression(m.el)))) {
       problems.push(FUD0599({ span, attr }));
       continue;
     }
@@ -168,7 +174,7 @@ export function pairMarkers(
       problems.push(FUD0601({ span, node: m.node }));
       continue;
     }
-    markers.set(m.el, { node: m.node, kind: first.kind, attr, fields: attr === SUMMARY_NAME && hasFields(m.el), id });
+    markers.set(m.el, { node: m.node, kind: first.kind, attr, fields: attr === SUMMARY_NAME && hasFields(m.el), own, id });
     for (const t of targets) describedBy.set(t.el, m.el);
   }
 
@@ -215,6 +221,12 @@ export function idAttribute(el: ElementNode): Attribute | undefined {
 /** Whether the author wrote anything inside the marker that the runtime would overwrite. */
 function hasContent(el: ElementNode): boolean {
   return el.children.some((c) => c.type !== 'text' || c.value.trim() !== '');
+}
+
+/** Whether all it has inside is one expression: a text, that gives its place to the one of the control. */
+function isOneExpression(el: ElementNode): boolean {
+  const [only, ...more] = el.children.filter((c) => c.type !== 'text' || c.value.trim() !== '');
+  return only?.type === 'razor-expression' && more.length === 0;
 }
 
 /** What a walk of the blocks tells each element about where it sits. */

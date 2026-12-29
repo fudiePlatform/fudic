@@ -98,7 +98,20 @@ conversación entera, así que se trata de que Pedro intervenga dos veces, y no 
 - Un grupo de radios es un `<fieldset role="radiogroup" id="field" control=@ctrl>` con los radios en un `@foreach`. Las opciones, en una prop.
 - La valoración son radios, y no un `range`: así tiene `required`, se puede quitar y se rellena solo con CSS. Su campo es un `str`.
 - `disabled` de `fud-fieldset` no existe: sin JavaScript no llega a los campos.
-- `control=@ctrl` dentro de un `@if`, en un componente que se usa sin control, falla al despertar («control is not a function»). Se evita dejándolo fuera del `@if`. Sin arreglar.
+- Un fallo de fudic que sale al hacer un componente se arregla en fudic, no se esquiva. De aquí salieron: `control=` en un grupo de radios y dentro de un
+  `@if`, `t()` en una lista de datos, y el valor de un formulario que pasaba a otro al cambiar el `control`.
+
+### Composición: antes de escribir uno, mirar los que hay
+
+Pedro, 2026-12-30: «reutilizar de verdad los componentes y pensar en los que están hechos antes de abordar uno. Se llama composición».
+Salió de `fud-rating`, que dibujaba sus estrellas con tres `<path>` sueltos cada una, teniendo `fud-icon`.
+
+- **Lo primero de cada componente es una lista: qué piezas ya hechas lleva dentro.** Va en el mensaje inicial, con las props.
+- **Ningún `<svg>` suelto.** Un dibujo es un icono: `fud-icon`, y si falta, un `.svg` en `packages/guide/icons`. La página lo lleva una sola vez.
+- Un botón es `fud-button`; una espera, `fud-spinner`; un error, `fud-error`; una capa, `fud-dialog`. Lo que falte en una pieza hecha se le pregunta a
+  Pedro, porque está en `locked`: ni se copia ni se hace otra parecida.
+- Componer es usar el componente entero. No es compartir hojas de estilo ni trozos entre componentes: cada uno sigue siendo independiente.
+- **Un solo `fud-error` por componente:** `<fud-error error=@ctrl>@error</fud-error>`. Con control habla el formulario; sin él, la página o el navegador.
 
 ### Uniformidad
 

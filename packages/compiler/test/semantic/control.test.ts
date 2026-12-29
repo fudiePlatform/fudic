@@ -469,6 +469,11 @@ describe('FUD0599 — the runtime owns the marker’s text, and its id has to be
     ]);
   });
 
+  it('takes one expression: what it says while there is no control', () => {
+    expect(codes(component('<input control="@f.title"><p error="@f.title"> @(1 + 1) </p>'))).toEqual([]);
+    expect(codes(component('<input control="@f.title"><p error="@f.title">No: @(1 + 1)</p>'))).toEqual(['FUD0599']);
+  });
+
   it('reports an element inside it', () => {
     expect(codes(component('<input control="@f.title"><p error="@f.title"><b></b></p>'))).toEqual([
       'FUD0599',

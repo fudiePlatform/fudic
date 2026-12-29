@@ -69,7 +69,7 @@ const factories = new WeakMap<ComponentGraph, Map<string, FudicElementCtor>>();
  * it: the tests drive the factory directly, and `FudicElement`'s routing is already covered
  * by its own suite.
  */
-export function clientFactory(graph: ComponentGraph, tag: string): FudicElementCtor {
+export function clientFactory(graph: ComponentGraph, tag: string, more: Readonly<Record<string, unknown>> = {}): FudicElementCtor {
   const ofGraph = factories.get(graph) ?? new Map<string, FudicElementCtor>();
   factories.set(graph, ofGraph);
   let factory = ofGraph.get(tag);
@@ -101,8 +101,9 @@ export function clientFactory(graph: ComponentGraph, tag: string): FudicElementC
       '$painted',
       'emit',
       'customElements',
+      ...Object.keys(more),
       body,
-    )(FudicElement, signal, computed, effect, subscribe, subscribeIf, written, writtenIf, live, owned, hooks, painted, emit, registry);
+    )(FudicElement, signal, computed, effect, subscribe, subscribeIf, written, writtenIf, live, owned, hooks, painted, emit, registry, ...Object.values(more));
     factory = captured!;
     ofGraph.set(tag, factory);
   }

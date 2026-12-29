@@ -300,6 +300,56 @@ describe('a reset', () => {
   });
 });
 
+describe('a field inside an `@if`', () => {
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+  it('that comes later is followed as if it had always been there', async () => {
+    const { el, said } = host('<div id="place"></div><p id="m"></p>');
+    expect(said().value).toBeUndefined();
+    const place = el.shadowRoot!.querySelector('#place')!;
+    place.innerHTML = '<input id="f" value="Ana">';
+    await settle();
+    expect(said().value).toBe('Ana');
+    const heard = vi.fn();
+    el.addEventListener('change', heard);
+    const field = place.querySelector('input')!;
+    field.value = 'Eva';
+    for (const type of ['input', 'change']) field.dispatchEvent(new Event(type, { bubbles: true }));
+    expect(said().value).toBe('Eva');
+    expect(heard).toHaveBeenCalledTimes(1);
+  });
+
+  it('that goes away sends nothing and stops nobody, and another takes its place', async () => {
+    const { el, field, said } = host('<input id="f" type="checkbox" value="old" checked>');
+    field.remove();
+    await settle();
+    expect(said()).toMatchObject({ value: null, valid: true });
+    el.shadowRoot!.innerHTML = '<input id="f" type="checkbox" value="new">';
+    await settle();
+    el.click();
+    expect(said().value).toBe('new');
+    expect([field.checked, el.checked]).toEqual([true, true]);
+  });
+
+  it('with a control goes on answering to its form', async () => {
+    const f = formOf({ a: control('kept') });
+    const { el, field, said } = host('<input id="f">', [undefined, undefined, f.a]);
+    field.remove();
+    await settle();
+    expect(said().value).toBe('kept');
+    f.a.set('still');
+    expect(said().value).toBe('still');
+    expect(el.value).toBe('');
+  });
+
+  it('is counted too', async () => {
+    const { el } = host('<div id="place"></div><data data-count="5"></data>');
+    el.shadowRoot!.querySelector('#place')!.innerHTML = '<input id="f" value="Ana">';
+    await settle();
+    expect(el.shadowRoot!.querySelector('data')!.textContent).toBe('3 / 5');
+  });
+});
+
 describe('a group of radios', () => {
   const GROUP = (attrs = '', one = '') =>
     `<fieldset id="f" ${attrs}><legend>Size</legend><input type="radio" name="r" value="s" ${one}><input type="radio" name="r" value="m"><input type="radio" name="r" value="l"></fieldset><p id="m"></p>`;
@@ -593,13 +643,18 @@ describe('its own words', () => {
   });
 });
 
-describe('what the page says is wrong with it', () => {
+describe.each([
+  ['in the element of its messages', false],
+  ['in one of its own', true],
+])('what the page says is wrong with it, %s', (_where, apart) => {
   const TAKEN = 'Ana has already booked.';
   /** A field whose view says `error` of it, as one of `@fudic/ui` does. */
   function told(error: string, more = '') {
-    const page = host(`<input id="f" ${more} aria-invalid="true"><p id="m"></p><p data-page-error>${error}</p>`);
-    const place = page.el.shadowRoot!.querySelector('[data-page-error]')!;
-    const text = place.firstChild!;
+    const said = apart ? `<p id="m"></p><p data-page-error>${error}</p>` : `<p id="m">${error}</p>`;
+    const page = host(`<input id="f" ${more} ${error === '' ? '' : 'aria-invalid="true"'}>${said}`);
+    const place = page.el.shadowRoot!.querySelector(apart ? '[data-page-error]' : '#m')!;
+    // The view has its text there from the start, though it says nothing.
+    const text = place.firstChild ?? place.appendChild(document.createTextNode(''));
     return {
       ...page,
       place,
@@ -662,9 +717,37 @@ describe('what the page says is wrong with it', () => {
     Object.defineProperty(field, 'validity', { value: { valid: false, valueMissing: true }, configurable: true });
     Object.defineProperty(field, 'validationMessage', { value: 'Fill it in.', configurable: true });
     field.dispatchEvent(new Event('change'));
-    expect(place.textContent).toBe('');
+    if (apart) expect(place.textContent).toBe('');
     expect(el.shadowRoot!.querySelector('#m')!.textContent).toBe('Fill it in.');
     expect(field.getAttribute('aria-invalid')).toBe('true');
+    // Put right, neither is said: the user has answered both.
+    Object.defineProperty(field, 'validity', { value: { valid: true }, configurable: true });
+    field.dispatchEvent(new Event('input'));
+    expect([place.textContent, el.shadowRoot!.querySelector('#m')!.textContent]).toEqual(['', '']);
+    expect(field.hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('comes after what the browser found, and takes its place', () => {
+    const { field, place, says, el } = told(TAKEN);
+    const all = () => [...new Set([place.textContent, el.shadowRoot!.querySelector('#m')!.textContent])].filter(Boolean);
+    says('');
+    expect(all()).toEqual([]);
+    Object.defineProperty(field, 'validity', { value: { valid: false, valueMissing: true }, configurable: true });
+    Object.defineProperty(field, 'validationMessage', { value: 'Fill it in.', configurable: true });
+    field.dispatchEvent(new Event('change'));
+    expect(all()).toEqual(['Fill it in.']);
+    Object.defineProperty(field, 'validity', { value: { valid: true }, configurable: true });
+    field.dispatchEvent(new Event('input'));
+    says(TAKEN);
+    expect(all()).toEqual([TAKEN]);
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('is the business of its form when it has a control', () => {
+    const { el, place, says } = told(TAKEN);
+    el.u([undefined, undefined, formOf({ a: control('') }).a]);
+    says('There is no room.');
+    expect(place.textContent).toBe('There is no room.');
   });
 });
 

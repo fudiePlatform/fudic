@@ -83,6 +83,7 @@ import {
   eventHandler,
   isDatumEvent,
   type HookupContext,
+  type Rebinding,
 } from './events.js';
 import { FUD0291 } from '@fudic/diagnostics';
 
@@ -495,11 +496,10 @@ export interface MarkupOptions {
    */
   readonly trackRoots?: boolean;
   /**
-   * Whether this walk may defer a `control` whose node arrives as a prop into the factory's
-   * `$cb` (SDD-34 §4.6). Only the component's own walk can: `$cb` and `u` live in the
-   * factory, and a block's node variables do not.
+   * Where a `control` whose node arrives as a prop is bound (SDD-34 §4.6): the `$cb` of the closure
+   * this walk writes, the factory's or a block's. A route has none: nobody hands it props.
    */
-  readonly rebindable?: boolean;
+  readonly rebinding?: Rebinding;
   /**
    * The slot every root element of this walk is stamped with (SDD-48 §4.5): a block body
    * that sits at the root of a hole its layout slots.
@@ -545,7 +545,7 @@ export class ClientMarkupEmitter {
   readonly #usage: CoreUsage;
   readonly #hookup: HookupContext;
   readonly #trackRoots: boolean;
-  readonly #rebindable: boolean;
+  readonly #rebinding: Rebinding | undefined;
   /** The slot the roots of the walk in progress are stamped with, if any (SDD-48 §4.5). */
   #slot: string | undefined;
   readonly #nodes: string[] = [];
@@ -605,7 +605,7 @@ export class ClientMarkupEmitter {
     this.#usage = options.usage;
     this.#hookup = options.hookup;
     this.#trackRoots = options.trackRoots ?? false;
-    this.#rebindable = options.rebindable ?? false;
+    this.#rebinding = options.rebinding;
     this.#records = options.records ?? false;
     this.#slot = options.slot;
     this.#at = options.at;
@@ -1462,10 +1462,11 @@ export class ClientMarkupEmitter {
       this.#hook.line(`${v} && $d.push(bindMessage(${v}, ${marker.node}));`);
       return;
     }
-    this.#hookup.rebound.add(prop);
+    const { calls, names } = this.#rebinding!;
+    names.add(prop);
     const node = `$fc${this.#controlTemps++}`;
-    this.#hookup.rebind.line(`const ${node} = ${marker.node};`);
-    this.#hookup.rebind.line(`${v} && ${node} && $cd.push(bindMessage(${v}, ${node}));`);
+    calls.line(`const ${node} = ${marker.node};`);
+    calls.line(`${v} && ${node} && $cd.push(bindMessage(${v}, ${node}));`);
   }
 
   /**
@@ -1568,12 +1569,12 @@ export class ClientMarkupEmitter {
     // teardown and a hookup, never two live bindings on one element.
     const shape = this.#dynamicTypeProp(el, site.target);
     const deferred = prop !== null || shape !== null;
-    const out = deferred ? this.#hookup.rebind : this.#hook;
+    const out = deferred ? this.#rebinding!.calls : this.#hook;
     const list = deferred ? '$cd' : '$d';
-    if (shape !== null) this.#hookup.rebound.add(shape);
+    if (shape !== null) this.#rebinding!.names.add(shape);
     let node = site.node;
     if (prop !== null) {
-      this.#hookup.rebound.add(prop);
+      this.#rebinding!.names.add(prop);
       node = `$fc${this.#controlTemps++}`;
       // Once, into a const: the guard and the argument have to be the SAME evaluation, and
       // what the author wrote is an expression the emit does not get to run twice.
@@ -1645,7 +1646,7 @@ export class ClientMarkupEmitter {
    * existed, would call `bindText` with `null` and throw inside the hydration.
    */
   #crossedProp(expr: string): string | null {
-    if (!this.#rebindable) return null;
+    if (this.#rebinding === undefined) return null;
     const root = /^[A-Za-z_$][\w$]*/u.exec(expr)?.[0];
     return root !== undefined && this.#hookup.props.has(root) ? root : null;
   }

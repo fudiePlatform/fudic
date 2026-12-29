@@ -114,7 +114,8 @@ test.each(fields)('$tag is used and styled as every other field', (one) => {
   expect(source).toContain('aria-describedby="help said"');
   // Its form is the business of `@fudic/forms`, and a field that runs something on load is
   // downloaded before anybody touches it.
-  expect(source).toMatch(/data-page-error/u);
+  // What the page finds wrong is said where the rest is, or beside it.
+  expect(source).toMatch(/data-page-error|error=@ctrl>@error<\/fud-error>/u);
   expect(source).not.toMatch(/\b(on[A-Z]\w+|beforeHydrate|afterHydrate|effect)\(/u);
 });
 

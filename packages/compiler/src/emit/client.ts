@@ -28,7 +28,7 @@ import { snippetRegions } from '../expand/index.js';
 import { AssetLinker } from './assets.js';
 import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, type Prop } from './oxc-code.js';
 import { arrivesUndefined, localOf, missingProps, propDefaults, restAssignments, restGroups } from './rest.js';
-import { codeScope, hookupContext, templateDelegationJs } from './events.js';
+import { codeScope, hookupContext, newRebinding, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
 import { graphValue } from './component-value.js';
 import { messageOfField, planControls, type ControlPlan } from './controls.js';
@@ -320,6 +320,7 @@ function buildComponentClientModule(
   const templates = new Templates();
   const regions = snippetRegions(comp.doc);
   const ctx = blockContext(comp.source, scope, linker, ids, usage, hookup, watched, templates, regions);
+  const rebinding = newRebinding();
   const em = new ClientMarkupEmitter({
     source: comp.source,
     regions,
@@ -333,7 +334,7 @@ function buildComponentClientModule(
     at,
     // The factory's own walk, and the only one that can defer a crossed `control` to `$cb`:
     // `$cb`, `u` and the top-level node variables all live in this closure.
-    rebindable: true,
+    rebinding,
     records: true,
   });
   // A callback has no initialiser to fall back on, so its cell cannot be `??`-ed into the
@@ -393,7 +394,7 @@ function buildComponentClientModule(
   // that moment is empty and stays empty until `u` brings it (SDD-34 §4.6, BUG-12 §4.2).
   // `$cb` is therefore called from both ends — once on hookup, and again whenever one of the
   // props it reads moves — and it undoes what it made before, so calling it twice binds once.
-  const rebinds = !hookup.rebind.empty;
+  const rebinds = !rebinding.calls.empty;
   if (rebinds) bodies.hook.line('$cb();');
   const renews =
     (reactive.length > 0 || asked.length > 0 || watched.length > 0 || tasks.length > 0) && (em.writes > 0 || !bodies.update.empty);
@@ -568,7 +569,7 @@ function buildComponentClientModule(
     w.indent();
     w.line('for (const $x of $cd) $x();');
     w.line('$cd.length = 0;');
-    w.appendWriter(hookup.rebind);
+    w.appendWriter(rebinding.calls);
     w.dedent();
     w.line('};');
   }
@@ -664,7 +665,7 @@ function buildComponentClientModule(
   // And, after the pass, the bindings of a crossed node — but only when THAT prop is the one
   // that moved. A rebind tears listeners down and puts them back, so doing it on every
   // update would charge every prop of the component for a node that did not change.
-  const rebound = rebinds ? ` ${rebindGuard(props, hookup.rebound)}` : '';
+  const rebound = rebinds ? ` ${rebindGuard(props, rebinding.names)}` : '';
   w.line(
     props.length > 0
       ? `u: ($p) => { ${updateGuards(props)} ${pass}${rebound} },`

@@ -92,17 +92,6 @@ export interface HookupContext {
    */
   readonly props: ReadonlySet<string>;
   /**
-   * The bind calls of the top-level walk whose node can still arrive, and the prop names they
-   * depend on. `$cb` is written from the first and `u`'s guard from the second.
-   *
-   * They ride on the file's context and not on the walk's bodies because the FACTORY is what
-   * has to hold them: `u` lives there, and so do the node variables of the top level. A
-   * `control` inside an `@if` writes into its block's `s()` as before — that block is made
-   * again when the condition turns, and with it its binding.
-   */
-  readonly rebind: CodeWriter;
-  readonly rebound: Set<string>;
-  /**
    * The delegation of this file (SDD-37), paired once for both consumers.
    *
    * It rides here for the same reason `controls` does, and more sharply: delegation is the one
@@ -112,6 +101,18 @@ export interface HookupContext {
    */
   readonly delegation: DelegationPlan;
 }
+
+/**
+ * The bind calls of one walk whose node can still arrive, and the prop names they depend on. The
+ * closure that holds the node variables of the walk writes its `$cb` from the first, and what its
+ * `u` guards from the second: the factory for the top level, and each block for its own.
+ */
+export interface Rebinding {
+  readonly calls: CodeWriter;
+  readonly names: Set<string>;
+}
+
+export const newRebinding = (): Rebinding => ({ calls: new CodeWriter(), names: new Set() });
 
 export function hookupContext(
   template: TemplateJs,
@@ -130,8 +131,6 @@ export function hookupContext(
     controls,
     binds: new Set(),
     props,
-    rebind: new CodeWriter(),
-    rebound: new Set(),
     delegation,
   };
 }

@@ -86,7 +86,10 @@ export abstract class FudicControlElement extends FudicElement {
   /** Whether the field was disabled by its own component, before a `<fieldset>` disabled it too. */
   #ownDisabled: boolean | null = null;
 
-  /** Watches the host attributes the relay carries. */
+  /** What it follows now: a field inside an `@if` goes away, and another one comes. */
+  #taken: FieldTarget | null = null;
+
+  /** Watches the host attributes the relay carries, and whether its field is still the same. */
   #watch: MutationObserver | null = null;
 
   constructor() {
@@ -183,10 +186,33 @@ export abstract class FudicControlElement extends FudicElement {
     return target === null ? null : fieldIn(target);
   }
 
+  /** Another field has taken the place of the one it followed, or none has. */
+  protected retaken(): void {}
+
   /** Follows its control, or without one its field; and tells the page of a `change`. */
   #start(props: readonly unknown[]): void {
     this.#wire(props);
+    this.#take();
+    this.#attach();
+  }
+
+  /** The field is not the one it followed: what was heard of that one is heard of this one. */
+  #retake(): void {
+    if (this.target() === this.#taken) return;
+    this.#take();
+    if (this.control === null) {
+      this.#unwire();
+      this.internals.setFormValue(null);
+      this.internals.setValidity({});
+      this.#attach();
+    }
+    this.retaken();
+    this.#relay();
+  }
+
+  #take(): void {
     const field = this.target();
+    this.#taken = field;
     if (field === null) return;
     // It does not cross the shadow boundary, unlike `input`: the page would never hear it.
     field.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })));
@@ -195,11 +221,10 @@ export abstract class FudicControlElement extends FudicElement {
     // A group is not one box: its label names it and presses none of its radios.
     if (/^(checkbox|radio)$/u.test(field.type)) {
       this.addEventListener('click', (event) => {
-        if (event.composedPath()[0] === this) field.click();
+        if (event.composedPath()[0] === this && field === this.#taken) field.click();
       });
     }
     sendOnEnter(this.internals, field);
-    this.#attach();
   }
 
   /** Follows what there is to follow, once: a host that is moved leaves the page and comes back. */
@@ -231,9 +256,11 @@ export abstract class FudicControlElement extends FudicElement {
   #follow(): void {
     this.#relay();
     if (this.#watch !== null) return;
-    this.#watch = new MutationObserver(() => {
-      this.#relay();
+    this.#watch = new MutationObserver((records) => {
+      if (records.some((record) => record.type === 'attributes')) this.#relay();
+      this.#retake();
     });
+    if (this.shadowRoot !== null) this.#watch.observe(this.shadowRoot, { childList: true, subtree: true });
     this.#watch.observe(this, { attributes: true, attributeFilter: [...RELAYED] });
   }
 

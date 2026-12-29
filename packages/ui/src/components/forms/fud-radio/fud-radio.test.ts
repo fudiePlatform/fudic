@@ -25,5 +25,10 @@ test('with a control, its form says what is wrong with it', async () => {
   const t = await mount(FudRadio, { via: 'client', props: { ...cases.plain, ctrl: f.one } });
   f.$setErrors({ one: { gone: true } });
   await expect.poll(() => t.getByRole('radiogroup').getAttribute('aria-invalid')).toBe('true');
-  expect(t.query('#wrong')).not.toBeEmptyDOMElement();
+  expect(t.query('#said')).not.toBeEmptyDOMElement();
+});
+
+test('the server paints the one chosen, before any code runs', async () => {
+  const t = await mount(FudRadio, { props: { ...cases.plain, value: 'b' } });
+  expect([...t.host.shadowRoot!.querySelectorAll('input[checked]')].map((radio) => radio.getAttribute('value'))).toEqual(['b']);
 });

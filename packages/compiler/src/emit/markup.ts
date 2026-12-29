@@ -666,6 +666,16 @@ export class MarkupEmitter {
    * that value writes (decision 18), through `htmlOf`, the function the browser applies too.
    */
   #content(el: ElementNode): void {
+    // What its author wrote in the error of a control is said while there is no control.
+    const marker = this.#controls.markers.get(el);
+    if (marker?.own === true) {
+      this.#w.line(`if ((${marker.node}) == null) {`);
+      this.#w.indent();
+      this.emitChildren(el.children);
+      this.#w.dedent();
+      this.#w.line('}');
+      return;
+    }
     const raw = rawChild(el);
     if (raw === null) {
       this.emitChildren(el.children);
@@ -740,8 +750,9 @@ export class MarkupEmitter {
       `${renderName(el.name)}($w, ${h}, ${componentPropsExpr(this.#source, el, this.#signals, this.#declared(el.name))}, ${this.#ioc});`,
     );
     this.#depth++;
-    this.#content(el); // light DOM (projected by <slot>)
-    // A marker host's text goes into its light DOM, where the component's `<slot>` paints it.
+    // Its light DOM, projected by <slot>. A marker host's text goes there too, where the component's
+    // `<slot>` paints it.
+    this.#content(el);
     this.#markerText(el);
     this.#depth--;
     this.#w.html(`</${el.name}>`);
@@ -951,7 +962,7 @@ export class MarkupEmitter {
   #markerText(el: ElementNode): void {
     const marker = this.#controls.markers.get(el);
     if (marker === undefined) return;
-    this.#w.line(`{`);
+    this.#w.line(marker.own ? `if ((${marker.node}) != null) {` : `{`);
     this.#w.indent();
     if (marker.attr === 'summary') this.#summaryList(marker);
     else {

@@ -81,6 +81,9 @@ export function undo(all: readonly Cleanup[]): Cleanup {
   };
 }
 
+/** The elements that have had a control. */
+const bound = new WeakSet<Element>();
+
 /**
  * The element → control half of every binding: `input` and `change` write, `blur` leaves.
  *
@@ -100,6 +103,7 @@ export function undo(all: readonly Cleanup[]): Cleanup {
  * `edited` says the element already holds something the user did before this binding existed:
  * an autofill, or keys pressed while the component was still being fetched. It is newer than
  * the model, so it is READ at once — the model's write that follows would otherwise erase it.
+ * Only the first time: an element given another control holds what the one before wrote in it.
  */
 export function follow(
   targets: readonly Element[],
@@ -107,7 +111,9 @@ export function follow(
   read: () => void,
   edited: boolean,
 ): Cleanup[] {
-  if (edited) read();
+  // Once bound, what it holds is what its control said: given another, that is not the user's.
+  if (edited && !bound.has(targets[0]!)) read();
+  for (const el of targets) bound.add(el);
   const edit = (): void => {
     read();
     if ((control.validateOn() & ValidateOn.Input) !== 0 && control.touched()) void control.validate();

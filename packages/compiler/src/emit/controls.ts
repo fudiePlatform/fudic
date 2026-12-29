@@ -109,6 +109,8 @@ export interface MarkerSite {
   readonly kind: MarkerKind;
   /** Which attribute made it a marker. */
   readonly attr: MarkerName;
+  /** Whether its author wrote what it says while there is no control. */
+  readonly own: boolean;
   /** The id the bound element points at. */
   readonly id: string;
   /** Whether the compiler writes that id — false when the author wrote their own. */
@@ -268,6 +270,7 @@ export function planControls(
       node: marker.node,
       kind: marker.kind,
       attr: marker.attr,
+      own: marker.own,
       id,
       writesId: marker.id === null,
       live: summary && !hasAttribute(el, 'aria-live'),
