@@ -42,17 +42,17 @@
 @snippet fudButtonContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>variant</code></th><td><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td><code>&quot;primary&quot;</code></td><td>How much it stands out: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
-<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td><code>&quot;md&quot;</code></td><td>&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
-<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes the button out of use, and out of the tab order.</td></tr>
-<tr><th scope="row"><code>loading</code></th><td><code>boolean</code></td><td><code>false</code></td><td>What it started is on its way: the spinner takes the place of <code>start</code>, and the focus stays. A press still reaches the page, which knows what is running.</td></tr>
-<tr><th scope="row"><code>loadingLabel</code></th><td><code>string</code></td><td><code>&quot;Loading&quot;</code></td><td>What a screen reader says while it is loading, in the language of the page.</td></tr>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
-<tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
-<tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>variant</code></th><td role="cell"><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;primary&quot;</code></span></td><td role="cell">How much it stands out: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>size</code></th><td role="cell"><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;md&quot;</code></span></td><td role="cell">&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Takes the button out of use, and out of the tab order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>loading</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">What it started is on its way: the spinner takes the place of <code>start</code>, and the focus stays. A press still reaches the page, which knows what is running.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>loadingLabel</code></th><td role="cell"><code>string</code></td><td role="cell"><span class="contract-default"><code>&quot;Loading&quot;</code></span></td><td role="cell">What a screen reader says while it is loading, in the language of the page.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The accessible name when it only shows an icon.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>block</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">As wide as the place it is in.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>round</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Round ends; with an icon alone, a full circle.</td></tr>
 </tbody>
 </table></div>
 
@@ -94,15 +94,15 @@
 @snippet fudLinkButtonContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>href</code></th><td><code>string</code></td><td>Required</td><td>Where it goes.</td></tr>
-<tr><th scope="row"><code>variant</code></th><td><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot;</code></td><td><code>&quot;primary&quot;</code></td><td>How much it stands out: one &quot;primary&quot; per view.</td></tr>
-<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td><code>&quot;md&quot;</code></td><td>&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
-<tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
-<tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>href</code></th><td role="cell"><code>string</code></td><td role="cell">Required</td><td role="cell">Where it goes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>variant</code></th><td role="cell"><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;primary&quot;</code></span></td><td role="cell">How much it stands out: one &quot;primary&quot; per view.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>size</code></th><td role="cell"><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;md&quot;</code></span></td><td role="cell">&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The accessible name when it only shows an icon.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>block</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">As wide as the place it is in.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>round</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Round ends; with an icon alone, a full circle.</td></tr>
 </tbody>
 </table></div>
 
@@ -171,15 +171,15 @@
 @snippet fudResetContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>variant</code></th><td><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td><code>&quot;secondary&quot;</code></td><td>How much it stands out: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
-<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td><code>&quot;md&quot;</code></td><td>&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
-<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes the button out of use, and out of the tab order.</td></tr>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
-<tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
-<tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>variant</code></th><td role="cell"><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;secondary&quot;</code></span></td><td role="cell">How much it stands out: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>size</code></th><td role="cell"><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;md&quot;</code></span></td><td role="cell">&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Takes the button out of use, and out of the tab order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The accessible name when it only shows an icon.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>block</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">As wide as the place it is in.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>round</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Round ends; with an icon alone, a full circle.</td></tr>
 </tbody>
 </table></div>
 
@@ -239,18 +239,18 @@
 @snippet fudSubmitContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>variant</code></th><td><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td><code>&quot;primary&quot;</code></td><td>How much it stands out: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
-<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td><code>&quot;md&quot;</code></td><td>&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
-<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes the button out of use, and out of the tab order.</td></tr>
-<tr><th scope="row"><code>loading</code></th><td><code>boolean</code></td><td><code>false</code></td><td>The form is on its way: the spinner takes the place of <code>start</code>, the focus stays, and the form is not sent again.</td></tr>
-<tr><th scope="row"><code>loadingLabel</code></th><td><code>string</code></td><td><code>&quot;Loading&quot;</code></td><td>What a screen reader says while it is loading, in the language of the page.</td></tr>
-<tr><th scope="row"><code>form</code></th><td><code>string</code></td><td></td><td>The <code>id</code> of the form it sends, when it is not inside it: in the actions of a <code>fud-dialog</code>, for example.</td></tr>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
-<tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
-<tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>variant</code></th><td role="cell"><code>&quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;primary&quot;</code></span></td><td role="cell">How much it stands out: one &quot;primary&quot; per view, &quot;danger&quot; for what cannot be undone.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>size</code></th><td role="cell"><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;md&quot;</code></span></td><td role="cell">&quot;sm&quot; is drawn 32 pixels high, &quot;md&quot; 44 and &quot;lg&quot; 52. A finger has 44 by 44 in all of them.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Takes the button out of use, and out of the tab order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>loading</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">The form is on its way: the spinner takes the place of <code>start</code>, the focus stays, and the form is not sent again.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>loadingLabel</code></th><td role="cell"><code>string</code></td><td role="cell"><span class="contract-default"><code>&quot;Loading&quot;</code></span></td><td role="cell">What a screen reader says while it is loading, in the language of the page.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>form</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The <code>id</code> of the form it sends, when it is not inside it: in the actions of a <code>fud-dialog</code>, for example.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The accessible name when it only shows an icon.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>block</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">As wide as the place it is in.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>round</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Round ends; with an icon alone, a full circle.</td></tr>
 </tbody>
 </table></div>
 
@@ -291,11 +291,11 @@
 @snippet fudSpinnerContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td></td><td>&quot;sm&quot; is 16 pixels, &quot;md&quot; 20 and &quot;lg&quot; 24. Without it, as big as the text beside it.</td></tr>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>What is on its way, when no text beside it says so. Without it, screen readers skip the spinner.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>size</code></th><td role="cell"><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td role="cell"></td><td role="cell">&quot;sm&quot; is 16 pixels, &quot;md&quot; 20 and &quot;lg&quot; 24. Without it, as big as the text beside it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is on its way, when no text beside it says so. Without it, screen readers skip the spinner.</td></tr>
 </tbody>
 </table></div>
   </div>
@@ -375,20 +375,20 @@
 @snippet fudSwitchContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td>Required</td><td>What it switches. It does not change with the state: the state is announced apart.</td></tr>
-<tr><th scope="row"><code>checked</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Whether it starts on.</td></tr>
-<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes it out of use.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell">Required</td><td role="cell">What it switches. It does not change with the state: the state is announced apart.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>checked</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Whether it starts on.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Takes it out of use.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="events">Events</h2>
-<div class="contract-table" role="region" aria-label="Events" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Detail</th><th scope="col">When, and what it carries</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>switched</code></th><td><code>boolean</code></td><td>The new state: <code>true</code> when it is on.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Events">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Detail</th><th role="columnheader" scope="col">When, and what it carries</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>switched</code></th><td role="cell"><code>boolean</code></td><td role="cell">The new state: <code>true</code> when it is on.</td></tr>
 </tbody>
 </table></div>
 
@@ -480,22 +480,22 @@
 @snippet fudTextFieldContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>ctrl</code></th><td><code>Control&lt;unknown&gt;</code></td><td></td><td>The field of a form of fudic: <code>control=@@signup.email</code>.</td></tr>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;email&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
-<tr><th scope="row"><code>type</code></th><td><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;password&quot; | &quot;search&quot;</code></td><td><code>&quot;text&quot;</code></td><td>What it holds: it chooses the keyboard on a phone.</td></tr>
-<tr><th scope="row"><code>value</code></th><td><code>string</code></td><td></td><td>What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
-<tr><th scope="row"><code>help</code></th><td><code>string</code></td><td></td><td>A hint under the field, read after its name.</td></tr>
-<tr><th scope="row"><code>error</code></th><td><code>string</code></td><td></td><td>What your page has found wrong with it, when there is no control: what the server answered, for example.</td></tr>
-<tr><th scope="row"><code>required</code></th><td><code>boolean</code></td><td><code>false</code></td><td>It has to be filled in. The label gets a mark.</td></tr>
-<tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Out of use: nobody writes in it, and it is not sent.</td></tr>
-<tr><th scope="row"><code>readonly</code></th><td><code>boolean</code></td><td><code>false</code></td><td>It is read and sent, and nobody writes in it.</td></tr>
-<tr><th scope="row"><code>autocomplete</code></th><td><code>string</code></td><td></td><td>What the browser may fill in: <code>email</code>, <code>given-name</code>, <code>one-time-code</code>… (WCAG 1.3.5).</td></tr>
-<tr><th scope="row"><code>minlength</code></th><td><code>number</code></td><td></td><td>The fewest characters it takes, for the rules of the browser.</td></tr>
-<tr><th scope="row"><code>maxlength</code></th><td><code>number</code></td><td></td><td>The most characters it lets write.</td></tr>
-<tr><th scope="row"><code>pattern</code></th><td><code>string</code></td><td></td><td>The regular expression it has to match, for the rules of the browser. Say it in <code>help</code> too.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic: <code>control=@@signup.email</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;email&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>type</code></th><td role="cell"><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;password&quot; | &quot;search&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;text&quot;</code></span></td><td role="cell">What it holds: it chooses the keyboard on a phone.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a mark.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody writes in it, and it is not sent.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>readonly</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It is read and sent, and nobody writes in it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>email</code>, <code>given-name</code>, <code>one-time-code</code>… (WCAG 1.3.5).</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>minlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The fewest characters it takes, for the rules of the browser.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>maxlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most characters it lets write.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>pattern</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The regular expression it has to match, for the rules of the browser. Say it in <code>help</code> too.</td></tr>
 </tbody>
 </table></div>
 
@@ -540,12 +540,12 @@
 @snippet fudIconContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>name</code></th><td><code>Icon</code></td><td></td><td>The icon of the guide to draw: a file of its <code>icons/</code> folder. Without it, what is between the tags.</td></tr>
-<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td></td><td>&quot;sm&quot; is 16 pixels, &quot;md&quot; 20 and &quot;lg&quot; 24. Without it, as big as the text beside it.</td></tr>
-<tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>What the icon means, when no text beside it says so. Without it, screen readers skip the icon.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>name</code></th><td role="cell"><code>Icon</code></td><td role="cell"></td><td role="cell">The icon of the guide to draw: a file of its <code>icons/</code> folder. Without it, what is between the tags.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>size</code></th><td role="cell"><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;</code></td><td role="cell"></td><td role="cell">&quot;sm&quot; is 16 pixels, &quot;md&quot; 20 and &quot;lg&quot; 24. Without it, as big as the text beside it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the icon means, when no text beside it says so. Without it, screen readers skip the icon.</td></tr>
 </tbody>
 </table></div>
 
@@ -713,16 +713,16 @@
 @snippet fudDialogContract() {
   <div class="contract" lang="en" translate="no">
 <h2 id="props">Props</h2>
-<div class="contract-table" role="region" aria-label="Props" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>title</code></th><td><code>string</code></td><td>Required</td><td>What the dialog is about: its visible title and its accessible name.</td></tr>
-<tr><th scope="row"><code>open</code></th><td><code>Signal&lt;boolean&gt;</code></td><td></td><td>Whether it is open, as a signal of the page that starts at <code>false</code>. The page writes it to open or to close, and reads it: it follows the dialog, whoever opens or closes it.</td></tr>
-<tr><th scope="row"><code>placement</code></th><td><code>&quot;top-start&quot; | &quot;top&quot; | &quot;top-end&quot; | &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;bottom-start&quot; | &quot;bottom&quot; | &quot;bottom-end&quot;</code></td><td><code>&quot;center&quot;</code></td><td>Where it opens. &quot;start&quot; is the left, and the right in a page written from right to left.</td></tr>
-<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | &quot;full&quot;</code></td><td><code>&quot;md&quot;</code></td><td>How wide it is; against the top or the bottom edge, how high it can get.</td></tr>
-<tr><th scope="row"><code>edge</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Against its side of the window and as long as it: a side panel, or a bottom sheet. Pressing outside closes it, and the bottom one is dragged down too. The center and the corners have none.</td></tr>
-<tr><th scope="row"><code>alert</code></th><td><code>boolean</code></td><td><code>false</code></td><td>It warns before something that cannot be undone, like deleting. A screen reader announces it as an alert, and reads its text along with its title: keep it short.</td></tr>
-<tr><th scope="row"><code>closeLabel</code></th><td><code>string</code></td><td><code>&quot;Close&quot;</code></td><td>The accessible name of the button with the cross, in the language of the page.</td></tr>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>title</code></th><td role="cell"><code>string</code></td><td role="cell">Required</td><td role="cell">What the dialog is about: its visible title and its accessible name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>open</code></th><td role="cell"><code>Signal&lt;boolean&gt;</code></td><td role="cell"></td><td role="cell">Whether it is open, as a signal of the page that starts at <code>false</code>. The page writes it to open or to close, and reads it: it follows the dialog, whoever opens or closes it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>placement</code></th><td role="cell"><code>&quot;top-start&quot; | &quot;top&quot; | &quot;top-end&quot; | &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;bottom-start&quot; | &quot;bottom&quot; | &quot;bottom-end&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;center&quot;</code></span></td><td role="cell">Where it opens. &quot;start&quot; is the left, and the right in a page written from right to left.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>size</code></th><td role="cell"><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | &quot;full&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;md&quot;</code></span></td><td role="cell">How wide it is; against the top or the bottom edge, how high it can get.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>edge</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Against its side of the window and as long as it: a side panel, or a bottom sheet. Pressing outside closes it, and the bottom one is dragged down too. The center and the corners have none.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>alert</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It warns before something that cannot be undone, like deleting. A screen reader announces it as an alert, and reads its text along with its title: keep it short.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>closeLabel</code></th><td role="cell"><code>string</code></td><td role="cell"><span class="contract-default"><code>&quot;Close&quot;</code></span></td><td role="cell">The accessible name of the button with the cross, in the language of the page.</td></tr>
 </tbody>
 </table></div>
 

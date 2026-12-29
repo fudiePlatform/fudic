@@ -61,6 +61,19 @@ test('no page scrolls sideways at 320 pixels (WCAG 1.4.10)', async ({ page }) =>
   }
 });
 
+test('the tables of a component never scroll by themselves, so the keyboard does not stop in them', async ({ page }) => {
+  for (const width of [320, 700, 1280]) {
+    await page.setViewportSize({ width, height: 640 });
+    for (const path of PAGES) {
+      await page.goto(`/components/${path}`);
+      const wrong = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.contract-table')].filter((box) => box.scrollWidth > box.clientWidth || box.tabIndex >= 0).length,
+      );
+      expect(wrong, `${path} at ${width}`).toBe(0);
+    }
+  }
+});
+
 test.describe('the menu of the site', () => {
   test('on a phone a button opens it, Escape closes it, and the focus goes back', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });

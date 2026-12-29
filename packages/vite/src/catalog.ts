@@ -139,13 +139,16 @@ const inline = (text: string): string =>
 
 const code = (text: string): string => `<code>${fudText(text)}</code>`;
 
-/** A table that scrolls by itself where the page is narrow, so a keyboard has to reach it. */
+/**
+ * A table whose rows stack where the page is narrow: it never scrolls, so it is no stop for the
+ * keyboard. The roles say it is a table also then, when its CSS no longer lays it out as one.
+ */
 function table(caption: string, headers: readonly string[], rows: readonly (readonly string[])[]): string {
-  const head = headers.map((header) => `<th scope="col">${header}</th>`).join('');
+  const head = headers.map((header) => `<th role="columnheader" scope="col">${header}</th>`).join('');
   const body = rows
-    .map(([first, ...rest]) => `<tr><th scope="row">${first!}</th>${rest.map((cell) => `<td>${cell}</td>`).join('')}</tr>`)
+    .map(([first, ...rest]) => `<tr role="row"><th role="rowheader" scope="row">${first!}</th>${rest.map((cell) => `<td role="cell">${cell}</td>`).join('')}</tr>`)
     .join('\n');
-  return `<div class="contract-table" role="region" aria-label="${caption}" tabindex="0"><table>\n<thead><tr>${head}</tr></thead>\n<tbody>\n${body}\n</tbody>\n</table></div>`;
+  return `<div class="contract-table"><table role="table" aria-label="${caption}">\n<thead role="rowgroup"><tr role="row">${head}</tr></thead>\n<tbody role="rowgroup">\n${body}\n</tbody>\n</table></div>`;
 }
 
 /** The contract of a component as `.fud` markup: what the hover over its tag says, in tables. */
@@ -158,7 +161,7 @@ export function contractMarkup(contract: Contract): string {
     const rows = contract.props.map((prop) => [
       code(prop.name),
       prop.type === undefined ? '' : code(prop.type),
-      prop.required ? 'Required' : prop.default === undefined ? '' : code(prop.default),
+      prop.required ? 'Required' : prop.default === undefined ? '' : `<span class="contract-default">${code(prop.default)}</span>`,
       prop.doc === undefined ? '' : inline(prop.doc),
     ]);
     section('Props', table('Props', ['Name', 'Type', 'Default', 'What it is for'], rows));
@@ -227,8 +230,17 @@ ${script}<head>
   <style>
     main { max-inline-size: 60rem; margin: 0 auto; padding: var(--guide-space-5); }
     .live { padding: var(--guide-space-5); border: 1px solid var(--guide-rule); border-radius: var(--guide-radius-md); }
-    .contract-table { overflow-x: auto; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .contract-table { position: relative; container-type: inline-size; }
     .contract-table th { text-align: start; }
+    @container (inline-size < 40rem) {
+      .contract-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+      .contract-table :is(table, tbody, tr, th, td) { display: block; }
+      .contract-table tbody tr { padding-block: var(--guide-space-3); border-bottom: 1px solid var(--guide-rule); }
+      .contract-table tbody :is(th, td) { padding: 0; border: 0; overflow-wrap: anywhere; }
+      .contract-table tbody td:not(:empty) { margin-block-start: var(--guide-space-2); }
+      .contract-default::before { content: "Default: "; }
+    }
   </style>
 </head>
 
@@ -238,7 +250,7 @@ ${script}<head>
 ${contract.doc === undefined ? '' : docMarkup(contract.doc)}
 
 <div class="live">${mount}</div>
-${written === undefined ? '' : `\n<h2 id="code">Code</h2>\n<pre tabindex="0"><code>${fudText(written)}</code></pre>\n`}
+${written === undefined ? '' : `\n<h2 id="code">Code</h2>\n<pre><code>${fudText(written)}</code></pre>\n`}
 ${contractMarkup(contract)}
 `;
 }

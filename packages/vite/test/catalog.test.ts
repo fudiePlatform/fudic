@@ -149,9 +149,11 @@ describe('the markup of a contract', () => {
       tokens: ['--t'],
     });
     expect([...markup.matchAll(/<h2 id="(.*?)">/gu)].map((m) => m[1])).toEqual(['props', 'events', 'slots', 'parts', 'tokens']);
-    expect(markup).toContain('<td><code>Signal&lt;number&gt;</code></td><td>Required</td><td>Write <code>a=@@x</code>, or not.</td>');
-    expect(markup).toContain("<th scope=\"row\"><code>b</code></th><td></td><td><code>'x'</code></td><td></td>");
-    expect(markup).toContain('<th scope="row"><code>gone</code></th><td></td><td></td>');
+    expect(markup).toContain('<td role="cell"><code>Signal&lt;number&gt;</code></td><td role="cell">Required</td><td role="cell">Write <code>a=@@x</code>, or not.</td>');
+    expect(markup).toContain(`<th role="rowheader" scope="row"><code>b</code></th><td role="cell"></td><td role="cell"><span class="contract-default"><code>'x'</code></span></td><td role="cell"></td>`);
+    expect(markup).toContain('<th role="rowheader" scope="row"><code>gone</code></th><td role="cell"></td><td role="cell"></td>');
+    expect(markup).toContain('<table role="table" aria-label="Props">');
+    expect(markup).not.toContain('tabindex');
     expect(markup).toContain('<li>The content between its tags</li><li><code>icon</code></li>');
     expect(markup).toContain('<li><code>box</code></li><li>And parts computed at run time</li>');
   });

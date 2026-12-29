@@ -994,17 +994,47 @@ pre.output {
   border-radius: var(--guide-radius-md);
 }
 
-/* Narrower than its table, it scrolls by itself: the page never does. */
+/* Where it is narrow, each row stacks: the table never scrolls, so the keyboard need not stop in it. */
 .contract-table {
-  overflow-x: auto;
-}
-
-.contract-table:focus-visible {
-  outline: var(--guide-focus-width) solid var(--guide-focus);
-  outline-offset: 2px;
+  position: relative;
+  container-type: inline-size;
 }
 
 .contract-table th {
   text-align: start;
   white-space: nowrap;
+}
+
+@container (inline-size < 40rem) {
+  .contract-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .contract-table :is(table, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .contract-table tbody tr {
+    padding-block: var(--guide-space-3);
+    border-bottom: 1px solid var(--guide-rule);
+  }
+
+  .contract-table tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .contract-table tbody td:not(:empty) {
+    margin-block-start: var(--guide-space-2);
+  }
+
+  .contract-default::before {
+    content: "Default: ";
+  }
 }
