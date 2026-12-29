@@ -12,7 +12,7 @@
 import { effect } from '@fudic/core';
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
-import { bindErrors, follow, undo } from './wiring.js';
+import { bindErrors, follow, undo, valueToPaint } from './wiring.js';
 
 export function bindNumber(
   el: HTMLInputElement,
@@ -29,7 +29,7 @@ export function bindNumber(
       el.value !== el.defaultValue,
     ),
     effect(() => {
-      const value = control();
+      const value = valueToPaint(control);
       // Back through the same door it came: `null` is the empty string, which is what an
       // `<input type="number">` shows for «nothing».
       const text = value === null ? '' : String(value);

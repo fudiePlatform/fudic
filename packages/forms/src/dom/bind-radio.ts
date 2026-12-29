@@ -13,7 +13,7 @@
 import { effect } from '@fudic/core';
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
-import { bindErrors, follow, undo } from './wiring.js';
+import { bindErrors, follow, undo, valueToPaint } from './wiring.js';
 
 export function bindRadio(
   els: readonly HTMLInputElement[],
@@ -33,7 +33,7 @@ export function bindRadio(
   );
   offs.push(
     effect(() => {
-      const value = control();
+      const value = valueToPaint(control);
       for (const el of els) {
         const checked = el.value === value;
         if (el.checked !== checked) el.checked = checked;

@@ -120,7 +120,8 @@ export interface NodeInternals {
    */
   progress?(p: Progress | null): void;
   touchAll(): void;
-  resetAll(): void;
+  /** Back to the declared values, or with `loaded` to the last ones loaded. Clears the errors. */
+  resetAll(loaded?: boolean): void;
   clearAll(): void;
 }
 

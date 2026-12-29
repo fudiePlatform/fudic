@@ -336,10 +336,10 @@ export function build<S extends Schema>(
         node.touchAll();
       });
     },
-    resetAll: () => {
+    resetAll: (loaded) => {
       epoch += 1;
       each((_, node) => {
-        node.resetAll();
+        node.resetAll(loaded);
       });
       summary.set(null);
       submitted.set(false);

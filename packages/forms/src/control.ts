@@ -257,8 +257,8 @@ function build<T>(
     touchAll: () => {
       touched.set(true);
     },
-    resetAll: () => {
-      reset();
+    resetAll: (loaded) => {
+      rebase(loaded === true ? baseline : initial);
     },
     clearAll: () => {
       errors.set(null);

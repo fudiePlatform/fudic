@@ -10,7 +10,7 @@
 import { effect } from '@fudic/core';
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
-import { bindErrors, follow, undo } from './wiring.js';
+import { bindErrors, follow, undo, valueToPaint } from './wiring.js';
 
 export function bindSelect(
   el: HTMLSelectElement,
@@ -29,7 +29,7 @@ export function bindSelect(
       el.selectedOptions[0] !== ([...el.options].find((option) => option.defaultSelected) ?? el.options[0]),
     ),
     effect(() => {
-      const value = control();
+      const value = valueToPaint(control);
       if (el.value !== value) el.value = value;
     }),
     bindErrors([el], control, slot),

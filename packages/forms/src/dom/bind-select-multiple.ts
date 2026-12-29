@@ -10,7 +10,7 @@
 import { effect } from '@fudic/core';
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
-import { bindErrors, follow, undo } from './wiring.js';
+import { bindErrors, follow, undo, valueToPaint } from './wiring.js';
 
 export function bindSelectMultiple(
   el: HTMLSelectElement,
@@ -31,7 +31,7 @@ export function bindSelectMultiple(
       [...el.options].some((option) => option.selected !== option.defaultSelected),
     ),
     effect(() => {
-      const value = control();
+      const value = valueToPaint(control);
       for (const option of el.options) {
         // Per option, and compared first: `selected = selected` still counts as an attribute
         // write, and a select being rebuilt under a screen reader is an announcement.

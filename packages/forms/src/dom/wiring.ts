@@ -8,7 +8,7 @@
  * an error differently.
  */
 
-import { effect } from '@fudic/core';
+import { effect, signal } from '@fudic/core';
 import type { Control } from '../types.js';
 import { ValidateOn } from '../validate-on.js';
 import { delegate } from './delegation.js';
@@ -54,6 +54,24 @@ export function onSelf(el: Element, type: string, handler: (event: Event) => voi
   return () => {
     el.removeEventListener(type, handler, true);
   };
+}
+
+/** Moves when the browser has emptied a form: every field is painted again. */
+let times = 0;
+const emptied = signal(times);
+
+export function repaint(): void {
+  times += 1;
+  emptied.set(times);
+}
+
+/**
+ * The value a binding paints. The browser's `reset` writes the elements without telling anybody,
+ * so a control whose value has not moved would be left out of step with what is seen.
+ */
+export function valueToPaint<T>(control: Control<T>): T {
+  emptied();
+  return control();
 }
 
 /** Fold a list of teardowns into the one `Cleanup` a binding returns. */

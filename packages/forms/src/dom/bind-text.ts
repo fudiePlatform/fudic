@@ -10,7 +10,7 @@
 import { effect } from '@fudic/core';
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
-import { bindErrors, follow, undo } from './wiring.js';
+import { bindErrors, follow, undo, valueToPaint } from './wiring.js';
 
 export function bindText(
   el: HTMLInputElement | HTMLTextAreaElement,
@@ -35,7 +35,7 @@ export function bindText(
     // focused input moves the caret to the end, so re-writing the string the element already
     // holds would jump the cursor on every unrelated notification.
     effect(() => {
-      const value = control();
+      const value = valueToPaint(control);
       if (el.value !== value) el.value = value;
     }),
     bindErrors([el], control, slot),

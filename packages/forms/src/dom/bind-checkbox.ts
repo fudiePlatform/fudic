@@ -9,7 +9,7 @@
 import { effect } from '@fudic/core';
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
-import { bindErrors, follow, undo } from './wiring.js';
+import { bindErrors, follow, undo, valueToPaint } from './wiring.js';
 
 export function bindCheckbox(
   el: HTMLInputElement,
@@ -26,7 +26,7 @@ export function bindCheckbox(
       el.checked !== el.defaultChecked,
     ),
     effect(() => {
-      const value = control();
+      const value = valueToPaint(control);
       if (el.checked !== value) el.checked = value;
     }),
     bindErrors([el], control, slot),
