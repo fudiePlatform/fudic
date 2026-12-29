@@ -13,15 +13,15 @@
    * With the forms of fudic, give it its field: `control=@signup.terms`. In any other form, write its
    * `name` on the tag. Several with the same `name` send the `value` of each one that is on.
    *
-   * For a text with a link, write it inside instead of in `label`:
-   * `<fud-checkbox>I accept the <a href="/terms">terms</a></fud-checkbox>`.
+   * For a text with a link, write the label yourself, inside the tag or anywhere else in the page:
+   * `<fud-checkbox id="ok"><label for="ok">I accept the <a href="/terms">terms</a></label></fud-checkbox>`.
    */
   import type { Control } from "@fudic/forms";
 
   const { ctrl, label, checked = false, indeterminate = false, value, help, error, required = false, disabled = false } = props<{
     /** The field of a form of fudic. It is written `control=@signup.terms`, as on an `<input>`. */
     ctrl?: Control<unknown>;
-    /** What it asks. Without it, write the text inside the tag, or outside: `<label for="terms">`, with that `id` on the tag. */
+    /** What it asks. Without it, write yours: `<label for="terms">`, with that `id` on the tag. */
     label?: string;
     /** Whether it starts on, and what a reset goes back to. With a control, the form says it. */
     checked?: boolean;
@@ -33,7 +33,7 @@
     help?: string;
     /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user changes the checkbox. */
     error?: string;
-    /** It has to be on for its form to be sent. The label gets a `*`: say what it means once, at the top of the form. */
+    /** It has to be on for its form to be sent. Its label gets a `*`, and in one of yours you write it: say what it means once, at the top of the form. */
     required?: boolean;
     /** Out of use: nobody changes it, and it is not sent. */
     disabled?: boolean;
@@ -51,7 +51,8 @@
       min-inline-size: 0;
     }
     /* As high as a finger, and its text in the middle, beside the box. */
-    label {
+    label,
+    ::slotted(label) {
       display: block;
       box-sizing: border-box;
       min-block-size: 2.75rem;
@@ -60,7 +61,8 @@
       overflow-wrap: anywhere;
       cursor: pointer;
     }
-    .row:has(:disabled) label {
+    .row:has(:disabled) label,
+    .row:has(:disabled) ::slotted(label) {
       color: var(--guide-muted);
       cursor: not-allowed;
     }
@@ -161,14 +163,19 @@
         aria-describedby="help said"
         control=@ctrl>
       <div class="text">
-        <label for="field" part="label">
-          <slot>@label</slot>
-          @if (required) {
-            <span class="required" aria-hidden="true">*</span>
-          }
-        </label>
+        @if (label !== undefined) {
+          <label for="field" part="label">
+            @label
+            @if (required) {
+              <span class="required" aria-hidden="true">*</span>
+            }
+          </label>
+        } else {
+          <slot></slot>
+        }
         <div class="room">
           <span id="help" class="help" part="help">@help</span>
+          @* Two, and never both seen: the page writes the first, and the form or the browser the second. *@
           <fud-error id="said" part="error" data-page-error>@error</fud-error>
           <fud-error id="wrong" part="error" data-value-missing=@t("Check this box to go on.") error=@ctrl></fud-error>
         </div>

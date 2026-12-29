@@ -686,3 +686,21 @@ describe('a checkbox neither on nor off', () => {
     expect(field.checked).toBe(true);
   });
 });
+
+describe('a press on the host, that a label of the page makes where there is no bridge', () => {
+  it('presses its box, once', () => {
+    const { el, field } = host('<input id="f" type="checkbox">');
+    el.click();
+    expect(field.checked).toBe(true);
+    field.click();
+    expect(field.checked).toBe(false);
+  });
+
+  it('is nothing to a field of text', () => {
+    const { el, field } = host('<input id="f">');
+    const pressed = vi.fn();
+    field.addEventListener('click', pressed);
+    el.click();
+    expect(pressed).not.toHaveBeenCalled();
+  });
+});

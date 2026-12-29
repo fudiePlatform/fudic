@@ -7,7 +7,7 @@ import * as FudCheckbox from './fud-checkbox.fud';
 test('a label of the page reaches the checkbox through the host', async () => {
   const t = await mount(FudCheckbox, { via: 'client', props: cases.bare });
   expect(shadowOf(t.host)).toMatchObject({ delegatesFocus: true, referenceTarget: 'field' });
-  expect(t.query('label')).toHaveTextContent('');
+  expect(t.query('label')).toBeNull();
 });
 
 test('with a control, it is what its form says, and the form what it says', async () => {

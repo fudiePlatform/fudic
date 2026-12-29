@@ -35,6 +35,8 @@ export interface RuleSpec {
   /** `runs server`: skipped by the browser, implemented in `src/server`. */
   readonly server?: boolean;
   readonly async?: boolean;
+  /** The rule of a locale that is not the app's first: a question is answered by the first's. */
+  readonly second?: boolean;
   /** The browser variant of a `runs server` rule: it can have no implementation here. */
   readonly never?: boolean;
   /**
@@ -174,7 +176,8 @@ export function rule<V, P = {}, C extends string = never, X = never>(spec: RuleS
   if (spec.remote === true && spec.server === true) {
     const byName = remotes.get(spec.id) ?? new Map<string, RemoteRule>();
     remotes.set(spec.id, byName);
-    byName.set(spec.name, {
+    const known = byName.get(spec.name);
+    if (spec.second !== true || known === undefined || known.spec.second === true) byName.set(spec.name, {
       spec,
       implemented: () => slot.get() !== undefined,
       missing: () => slot.missing(),

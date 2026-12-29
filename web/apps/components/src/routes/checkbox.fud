@@ -66,13 +66,16 @@
 <h2 id="label">El texto</h2>
 <ul>
   <li>Con <code>.label</code> lo pinta la casilla.</li>
-  <li>Si lleva un enlace, escríbelo dentro de la etiqueta. El enlace se abre y no marca la casilla, y el resto del texto sí la marca:</li>
+  <li>Si lleva un enlace, escribe tú el <code>&lt;label&gt;</code>. El enlace se abre y no marca la casilla, y el resto del texto sí la marca:</li>
 </ul>
 
-<ui-code><pre translate="no"><code>&lt;fud-checkbox .required=@@(true)&gt;I accept the &lt;a href="/terms"&gt;terms&lt;/a&gt;&lt;/fud-checkbox&gt;</code></pre></ui-code>
+<ui-code><pre translate="no"><code>&lt;fud-checkbox id="terms" .required=@@(true)&gt;
+  &lt;label for="terms"&gt;I accept the &lt;a href="/terms"&gt;terms&lt;/a&gt; *&lt;/label&gt;
+&lt;/fud-checkbox&gt;</code></pre></ui-code>
 
 <ul>
-  <li>Si lo necesitas en otro sitio, escribe tu <code>&lt;label for="terms"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-checkbox&gt;</code>.</li>
+  <li>Dentro, tu <code>&lt;label&gt;</code> sale al lado de la casilla. También puede ir en otro sitio de la página: lo que los une es el <code>for</code> con el <code>id</code>.</li>
+  <li>Sin <code>.label</code>, la casilla no pinta ninguna etiqueta. El asterisco de lo obligatorio lo escribes tú en la tuya.</li>
   <li>Dilo en positivo: «Quiero el resumen», y no «No quiero el resumen». Marcar para decir que no confunde.</li>
 </ul>
 
@@ -113,7 +116,7 @@ rule accepted
 
 <h2 id="code">JavaScript</h2>
 <p>El texto, el aspecto y los tres estados se pintan en el servidor. Su código se ejecuta cuando alguien la toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
-<p>La que está a medias sí despierta al cargar, ella sola. HTML no tiene un atributo para ese estado, y sin su código un lector de pantalla la oiría desmarcada.</p>
+<p>Hay dos que sí despiertan al cargar, y solo ellas: la que está a medias, porque HTML no tiene un atributo para ese estado y sonaría desmarcada, y <a href="/components/design#waiting">la que lleva tu propio <code>&lt;label&gt;</code></a>.</p>
 
 @render fudCheckboxContract()
 

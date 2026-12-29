@@ -596,7 +596,7 @@ test.describe('fud-checkbox', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/components/checkbox');
     await page.waitForLoadState('networkidle');
-    const terms = page.getByRole('checkbox', { name: 'I accept the terms' });
+    const terms = page.locator('demo-checkbox fud-checkbox').first().getByRole('checkbox');
     await page.getByRole('button', { name: 'Send' }).click();
     await expect(terms).toBeFocused();
     await expect(terms).toHaveAttribute('aria-invalid', 'true');
@@ -604,6 +604,11 @@ test.describe('fud-checkbox', () => {
     await audit(page);
     await page.locator('demo-checkbox').getByRole('link', { name: 'terms', exact: true }).click();
     await expect(terms).not.toBeChecked();
+    // Its label is the page's: pressing its text checks the box in every browser.
+    const label = page.locator('demo-checkbox label[for="terms"]');
+    await label.click({ position: { x: 6, y: 20 } });
+    await expect(terms).toBeChecked();
+    await label.click({ position: { x: 6, y: 20 } });
     await tabTo(page, terms);
     await page.keyboard.press('Space');
     await expect(page.locator('demo-checkbox fud-checkbox').first()).not.toContainText('Accept the terms to go on.');

@@ -51,6 +51,8 @@ interface ModuleCtx extends EmitCtx {
   readonly imports: Map<string, Set<string>>;
   /** The app's `base`, written in the browser module only when it is not `/` (SDD-87 §3.5). */
   readonly base?: string;
+  /** The server module of a locale that is not the first: see `EmitModuleOptions`. */
+  readonly second: boolean;
 }
 
 export interface EmitModuleOptions {
@@ -58,6 +60,11 @@ export interface EmitModuleOptions {
   readonly i18n?: ApiLocale;
   /** The app's `base`, as Vite resolved it: `/admin/`. Only the browser side writes it. */
   readonly base?: string;
+  /**
+   * The module is of a locale that is not the app's first. Its functions and its remote rules say so
+   * on the server, which answers a call with the first locale's when both are loaded.
+   */
+  readonly second?: boolean;
 }
 
 /** Declarations in the order their values must exist. */
@@ -79,6 +86,7 @@ export function emitModule(source: ApiSource, index: ApiIndex, api: ApiContext, 
     side,
     ...(i18n !== undefined ? { texts: localizedTexts(source.file, i18n) } : {}),
     ...(side === 'browser' && base !== undefined && base !== '/' ? { base } : {}),
+    second: side === 'server' && options.second === true,
     http: new Set(),
     forms: new Set(),
     wire: new Set(),
@@ -184,6 +192,7 @@ function ruleOf(d: RuleDecl, c: ModuleCtx): string {
     ...(remote ? [`wire: ${json ? 'jsonWire' : 'binWire'}`] : []),
     ...(remote && !json ? [`sig: ${str(fnv1a(ruleCanonical(d, c.index)))}`] : []),
     ...(remote && c.base !== undefined ? [`base: ${str(c.base)}`] : []),
+    ...(remote && c.second ? ['second: true'] : []),
     ...(onServer && c.side === 'server' && (remote || d.uses.length > 0 || d.skips.length > 0)
       ? [`chain: ${ruleChain(level(d.uses, d.skips, undefined, c), c)}`]
       : []),
@@ -385,6 +394,7 @@ function fn(d: FnDecl, c: ModuleCtx): string {
       ? [`codes: { ${d.fails.map((f) => `${str(f.code.text)}: [${f.status.value}${f.detail === undefined ? '' : `, ${str(f.detail.text)}`}]`).join(', ')} }`]
       : []),
     ...(c.base !== undefined ? [`base: ${str(c.base)}`] : []),
+    ...(c.second ? ['second: true'] : []),
   ];
   return `export const ${d.name.text} = ${kind}({ ${fields.join(', ')} });${failsOf(pascal(d.name.text), d.fails, c)}`;
 }

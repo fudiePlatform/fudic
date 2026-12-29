@@ -13,6 +13,6 @@ export default {
   disabled: { label, checked: true, required: true, disabled: true },
   plain: { label },
   bare: {},
-  link: { $content: 'I accept the <a href="#terms">terms</a>' },
+  link: { $content: '<label for="ok">I accept the <a href="#terms">terms</a></label>' },
   long: { label: 'I have read how you use my data, with whom you share it and how long you keep it, and I agree', help: 'You can change your mind whenever you want, and we will delete everything you have given us.' },
 } satisfies Fixtures<$Props>;

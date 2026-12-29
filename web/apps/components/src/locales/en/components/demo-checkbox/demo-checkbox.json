@@ -21,9 +21,9 @@
       "where": "src/components/demo-checkbox/demo-checkbox.fud",
       "at": 1
     },
-    "43c51632": {
-      "source": "I accept the <0>terms</0>",
-      "translation": "I accept the <0>terms</0>",
+    "b44b2cee": {
+      "source": "I accept the <0>terms</0> <1>*</1>",
+      "translation": "I accept the <0>terms</0> <1>*</1>",
       "where": "src/components/demo-checkbox/demo-checkbox.fud",
       "at": 2
     },

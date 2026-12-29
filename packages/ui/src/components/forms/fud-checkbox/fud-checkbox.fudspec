@@ -27,7 +27,7 @@ criterion without-a-label-the-one-of-the-page-names-it
     props bare
   when
     labelled-outside fud-checkbox "Monthly summary"
-    click p>label
+    click label
   then
     checked role:checkbox/"Monthly summary"
 
@@ -178,15 +178,17 @@ criterion a-link-in-its-text-is-followed-and-does-not-check-it
   given
     props link
   when
+    known-as fud-checkbox "ok"
     click role:link/"terms"
   then
     unchecked role:checkbox/"I accept the terms"
 
-criterion pressing-a-text-written-inside-checks-it
+criterion pressing-a-label-written-inside-checks-it
   given
     props link
   when
-    click fud-checkbox>label
+    known-as fud-checkbox "ok"
+    click-at-the-start label
   then
     checked role:checkbox/"I accept the terms"
 

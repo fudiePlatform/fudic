@@ -643,7 +643,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    */
   const apiModule = (id: string, side: 'server' | 'browser', locale?: string): string | undefined => {
     const i18n = compileFor(locale);
-    const text = api.module(id, side, { base, ...(i18n !== undefined ? { i18n } : {}) });
+    // The functions are answered by the first locale's modules, whatever pages have been rendered.
+    const second = locale !== undefined && locale !== locales[0];
+    const text = api.module(id, side, { base, ...(i18n !== undefined ? { i18n } : {}), ...(second ? { second } : {}) });
     if (text === undefined || side === 'server' || nothingToImplement(api.source(id)!)) return text;
     return `import ${JSON.stringify(BROWSER_ROOT_ID)};\n${text}`;
   };
@@ -2823,10 +2825,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           (comp) => [slashes(clientId(comp.path)), comp.tag] as const,
         ),
         // A route's chunk has imports to warm exactly as a component's does, and it is filed
-        // under its NAME because that is what the runtime asks by (SDD-39 §4.7).
-        ...discoverReactiveRoutes(pages(), io).map(
-          (route) => [slashes(clientId(route.path)), route.name] as const,
-        ),
+        // under its NAME because that is what the runtime asks by (SDD-39 §4.7). One file is a
+        // route per locale, each with a name of its own: `contact` and `en-contact`.
+        ...discoverReactiveRoutes(pages(), io).map((route) => {
+          const id = slashes(clientId(route.path));
+          return [route.locale === undefined ? id : withLocale(id, route.locale), route.name] as const;
+        }),
       ]);
       const items = bundleItems(bundle);
       const hydrateDeps: Record<string, readonly string[]> = {};
@@ -2850,7 +2854,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         // A locale's chunk is `x.fud?client&locale=en`, and the runtime asks for it as
         // `en/<tag>` (SDD-58 §4.6): filed under that name, or the worker warms another file.
         const facade = item.type === 'chunk' ? slashes(item.facadeModuleId ?? '') : '';
-        const found = tagOfFacade.get(idWithoutLocale(facade));
+        const found = tagOfFacade.get(facade) ?? tagOfFacade.get(idWithoutLocale(facade));
         if (found === undefined) {
           continue;
         }

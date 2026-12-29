@@ -381,10 +381,12 @@
 &lt;/head&gt;
 
 &lt;demo-checkbox&gt;
-  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p a&quot;&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p a label&quot;&gt;
     &lt;form control=@@orderForm form:=@@placeOrder&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-checkbox .required=@@(true) control=@@orderForm.terms&gt;I accept the &lt;a href=&quot;#fudic&quot;&gt;terms&lt;/a&gt;&lt;/fud-checkbox&gt;
+      &lt;fud-checkbox id=&quot;terms&quot; .required=@@(true) control=@@orderForm.terms&gt;
+        &lt;label for=&quot;terms&quot;&gt;I accept the &lt;a href=&quot;#fudic&quot;&gt;terms&lt;/a&gt; &lt;span aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+      &lt;/fud-checkbox&gt;
       &lt;fud-checkbox .label=@@t(&quot;Gift wrap&quot;) .help=@@t(&quot;With a card, if you write one.&quot;) control=@@orderForm.gift&gt;&lt;/fud-checkbox&gt;
       &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@(orderForm.$sent() ? &quot;Your order is on its way.&quot; : &quot;&quot;)&lt;/p&gt;
@@ -415,13 +417,13 @@
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic. It is written <code>control=@@signup.terms</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it asks. Without it, write the text inside the tag, or outside: <code>&lt;label for=&quot;terms&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it asks. Without it, write yours: <code>&lt;label for=&quot;terms&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>checked</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Whether it starts on, and what a reset goes back to. With a control, the form says it.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>indeterminate</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Neither on nor off: it stands for several, and only some are on. It is only seen and heard: what is sent is <code>checked</code>. It goes away when the user presses it.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it sends when it is on, under its <code>name</code>: <code>on</code>, if you do not say it. Off, it sends nothing.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the label, read after its name.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user changes the checkbox.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be on for its form to be sent. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be on for its form to be sent. Its label gets a <code>*</code>, and in one of yours you write it: say what it means once, at the top of the form.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
 </tbody>
 </table></div>

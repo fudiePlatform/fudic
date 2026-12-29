@@ -183,6 +183,13 @@ export abstract class FudicControlElement extends FudicElement {
     if (field === null) return;
     // It does not cross the shadow boundary, unlike `input`: the page would never hear it.
     field.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })));
+    // Where there is no bridge, pressing a `<label for>` of the page presses the host and nothing in
+    // it. A field of text only needs the focus, that is delegated; a box has to be pressed.
+    if (/^(checkbox|radio)$/u.test(field.type)) {
+      this.addEventListener('click', (event) => {
+        if (event.composedPath()[0] === this) field.click();
+      });
+    }
     sendOnEnter(this.internals, field);
     this.#attach();
   }

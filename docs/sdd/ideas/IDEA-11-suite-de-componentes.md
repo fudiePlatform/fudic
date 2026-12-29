@@ -131,6 +131,9 @@ un campo los conoce todos. Lo comprueba `library.test.ts` en cada componente:
 - En la máquina de Pedro no se corren suites ni Playwright. En local, el fichero que se toca; el resto, en
   GitHub con el push.
 - Un hallazgo de fudic se arregla en la misma sesión.
+- **Ninguna etiqueta vacía.** Un campo pinta su `<label>` solo si le dan `.label`: vacío, impide que la de fuera le llegue en Firefox y Safari.
+- **Antes de enseñárselo a Pedro, se usa en Chrome, Edge y Firefox, en los dos idiomas y con el envío incluido.** Los criterios solo
+  corren en Chrome y no ven un 404 de la web ni una etiqueta que en Firefox no hace nada.
 
 ### Lo que ya hay para reutilizar
 
@@ -146,9 +149,6 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
 
 ### Cabos sueltos, sin arreglar
 
-- **`fudic dev` con dos idiomas:** al abrir una página en el segundo idioma, las funciones del servidor de esa página contestan 404
-  («has no implementation in src/server») hasta reiniciar o tocar un fichero de `src/server`. Visto el 2026-12-29 en `checkbox` y `textarea`.
-  El manejador carga la raíz de un solo idioma (`packages/vite/src/plugin.ts`, `rootId`). Falta encontrar la causa exacta.
 - **Publicar gasta el límite diario de Cloudflare KV.** `fudic deploy` guarda en KV una copia de los ficheros con hash, para las
   páginas que ya estaban abiertas (`packages/cloudflare/src/connector/kept-files.ts`). Hace una escritura por fichero, y el plan
   gratuito da 1.000 al día. El 2026-12-29 siete publicaciones guardaron 1.359 ficheros, y Cloudflare bloqueó las escrituras
