@@ -244,7 +244,7 @@ test.describe('fud-text-field, in a form without fudic', () => {
     const name = page.getByRole('textbox', { name: 'Name' });
     await expect(name).toBeFocused();
     await expect(name).toHaveAttribute('aria-invalid', 'true');
-    await expect(page.locator('fud-text-field[name="name"] fud-error').filter({ hasText: /./u })).toBeVisible();
+    await expect(page.locator('fud-text-field[name="name"] #wrong')).toBeVisible();
     await audit(page);
   });
 

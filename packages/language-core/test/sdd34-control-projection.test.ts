@@ -338,6 +338,10 @@ describe('the attributes HTML gives a form-associated element', () => {
     expect(typecheckCorpus(corpus(tag, badge(' formassociated'))).map(describeDiag)).toEqual([]);
   });
 
+  it('a tag nobody linked says only that', () => {
+    expect(typecheckCorpus(corpus('<app-nobody name="email"></app-nobody>')).map((d) => d.code)).toContain(2304);
+  });
+
   it('and on no other', () => {
     const [first] = typecheckCorpus(corpus(tag, badge('')));
     expect(first).toMatchObject({ code: 2353, sourceText: 'name' });
