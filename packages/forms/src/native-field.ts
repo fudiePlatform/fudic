@@ -42,18 +42,50 @@ export function report(host: HTMLElement, internals: ElementInternals, field: Na
   else internals.setValidity(field.validity, field.validationMessage, field);
 }
 
-/** Keeps telling it, as the user edits the field. */
-export function followField(host: HTMLElement, internals: ElementInternals, field: NativeField): Cleanup {
-  const tell = (): void => {
+/**
+ * Keeps telling it, as the user edits the field, and says in `message` what the browser says of it.
+ *
+ * Late to accuse and quick to forgive, as a field of `@fudic/forms`: nothing while it is written for
+ * the first time, the words of the browser on leaving it wrong or on sending the form, and then every
+ * key counts. The bubble of the browser is not cancelled: it is what takes the user to the field.
+ */
+export function followField(
+  host: HTMLElement,
+  internals: ElementInternals,
+  field: NativeField,
+  message: HTMLElement | null,
+): Cleanup {
+  const say = (): void => {
+    tell(field, message, field.disabled ? '' : field.validationMessage);
+  };
+  const input = (): void => {
     report(host, internals, field);
+    if (message !== null && message.textContent !== '') say();
   };
-  field.addEventListener('input', tell);
-  field.addEventListener('change', tell);
-  tell();
+  const change = (): void => {
+    report(host, internals, field);
+    say();
+  };
+  field.addEventListener('input', input);
+  field.addEventListener('change', change);
+  host.addEventListener('invalid', say);
+  report(host, internals, field);
   return () => {
-    field.removeEventListener('input', tell);
-    field.removeEventListener('change', tell);
+    field.removeEventListener('input', input);
+    field.removeEventListener('change', change);
+    host.removeEventListener('invalid', say);
   };
+}
+
+/**
+ * Writes the message of a field, and marks it. With nothing said and nothing to say it touches
+ * nothing: the page may have marked the field for reasons of its own.
+ */
+export function tell(field: NativeField, message: HTMLElement | null, text: string): void {
+  if (message === null || message.textContent === text) return;
+  message.textContent = text;
+  if (text === '') field.removeAttribute('aria-invalid');
+  else field.setAttribute('aria-invalid', 'true');
 }
 
 /** Back to what the field was written with, as the browser resets one of its own. */

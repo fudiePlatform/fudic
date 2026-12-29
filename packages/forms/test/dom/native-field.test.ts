@@ -43,6 +43,7 @@ function host(html: string, props: readonly unknown[] = [], attrs: Record<string
     tag,
     class extends FudicControlElement {
       static override referenceTarget = 'f';
+      static override messageTarget = html.includes('id="m"') ? 'm' : null;
       static c($props: readonly unknown[]): Controller {
         const shadow = $props[1] as ShadowRoot;
         return {
@@ -146,6 +147,58 @@ describe('whether it is valid', () => {
     el.formDisabledCallback(true);
     el.formDisabledCallback(false);
     expect(field.disabled).toBe(true);
+  });
+});
+
+describe('its error, where its author writes it', () => {
+  const wrong = () => {
+    const one = host('<input id="f" required><p id="m"></p>');
+    // The test DOM has no words of its own.
+    Object.defineProperty(one.field, 'validationMessage', { get: () => (one.field.value === '' ? 'Fill it' : ''), configurable: true });
+    const message = one.el.shadowRoot!.querySelector('#m')!;
+    return { ...one, seen: () => [message.textContent, one.field.getAttribute('aria-invalid')] };
+  };
+
+  it('is not said while it is written for the first time, but on leaving it', () => {
+    const { edit, seen } = wrong();
+    edit(() => {});
+    expect(seen()).toEqual(['', null]);
+    edit(() => {}, 'change');
+    expect(seen()).toEqual(['Fill it', 'true']);
+  });
+
+  it('is said when the form is sent, and goes away with the key that puts it right', () => {
+    const { el, field, edit, seen } = wrong();
+    const invalid = new Event('invalid', { cancelable: true });
+    el.dispatchEvent(invalid);
+    expect(seen()).toEqual(['Fill it', 'true']);
+    expect(invalid.defaultPrevented).toBe(false);
+    edit(() => (field.value = 'x'));
+    expect(seen()).toEqual(['', null]);
+  });
+
+  it.each([
+    ['reset', (el: Host) => el.formResetCallback()],
+    ['disabled', (el: Host) => el.formDisabledCallback(true)],
+  ])('goes away when it is %s', (_name, act) => {
+    const { el, seen } = wrong();
+    el.dispatchEvent(new Event('invalid'));
+    act(el);
+    expect(seen()).toEqual(['', null]);
+  });
+
+  it('is not said of a disabled field', () => {
+    const { field, edit, seen } = wrong();
+    field.disabled = true;
+    edit(() => {}, 'change');
+    expect(seen()).toEqual(['', null]);
+  });
+
+  it('leaves alone a mark the page has put', () => {
+    const { field, edit } = wrong();
+    field.setAttribute('aria-invalid', 'true');
+    edit(() => (field.value = 'x'), 'change');
+    expect(field.getAttribute('aria-invalid')).toBe('true');
   });
 });
 

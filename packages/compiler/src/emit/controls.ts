@@ -141,6 +141,15 @@ export interface ControlPlan {
   readonly field: string | null;
 }
 
+/** The id of the `error` marker of the field its author named as the target of the bridge. */
+export function messageOfField(plan: ControlPlan): string | null {
+  if (plan.field === null) return null;
+  for (const [el, site] of plan.sites) {
+    if (site.marker !== null && staticId(el) === plan.field) return plan.markers.get(site.marker)!.id;
+  }
+  return null;
+}
+
 /** A template with no form in it. */
 export const EMPTY_CONTROLS: ControlPlan = { sites: new Map(), markers: new Map(), ids: new Map(), field: null };
 

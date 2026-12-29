@@ -34,7 +34,7 @@
  */
 
 import { FudicElement, effect, type Cleanup } from '@fudic/core';
-import { followField, isNativeField, report, resetField, type NativeField } from './native-field.js';
+import { followField, isNativeField, report, resetField, tell, type NativeField } from './native-field.js';
 import { RELAYED, relay } from './relay.js';
 import type { Control } from './types.js';
 
@@ -74,6 +74,9 @@ export function formValueOf(value: unknown, name: string | null): File | string 
 export abstract class FudicControlElement extends FudicElement {
   /** Read by the browser when the class is defined — which is why the marker is compile-time. */
   static readonly formAssociated = true;
+
+  /** The id of the element with the `error=` of its field, copied by the emit; `null` without one. */
+  static readonly messageTarget: string | null = null;
 
   /** `ElementInternals`, created in the constructor: the only moment it can be. */
   protected readonly internals: ElementInternals;
@@ -158,6 +161,7 @@ export abstract class FudicControlElement extends FudicElement {
   formResetCallback(): void {
     if (this.#native === null) return;
     resetField(this.#native);
+    tell(this.#native, this.#message(), '');
     report(this, this.internals, this.#native);
   }
 
@@ -168,7 +172,9 @@ export abstract class FudicControlElement extends FudicElement {
     this.#ownDisabled ??= field.disabled;
     field.disabled = disabled || this.#ownDisabled;
     if (!disabled) this.#ownDisabled = null;
-    if (this.#native !== null) report(this, this.internals, this.#native);
+    if (this.#native === null) return;
+    report(this, this.internals, this.#native);
+    if (disabled) tell(this.#native, this.#message(), '');
   }
 
   /** The native field its author named as the target of the bridge, or `null`. */
@@ -176,6 +182,12 @@ export abstract class FudicControlElement extends FudicElement {
     const id = this.#fieldId();
     const field = id === null ? null : (this.shadowRoot?.getElementById(id) ?? null);
     return isNativeField(field) ? field : null;
+  }
+
+  /** Where its author writes the error of the field, or `null`. */
+  #message(): HTMLElement | null {
+    const id = (this.constructor as typeof FudicControlElement).messageTarget;
+    return id === null ? null : this.shadowRoot!.getElementById(id);
   }
 
   /** Follows its control, or without one its field; and tells the page of a `change`. */
@@ -194,7 +206,7 @@ export abstract class FudicControlElement extends FudicElement {
   #attach(): void {
     if (this.#wiring !== null) return;
     if (this.control !== null) this.#followControl(this.control);
-    else if (this.#native !== null) this.#wiring = followField(this, this.internals, this.#native);
+    else if (this.#native !== null) this.#wiring = followField(this, this.internals, this.#native, this.#message());
   }
 
   override disconnectedCallback(): void {

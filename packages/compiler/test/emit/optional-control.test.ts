@@ -50,6 +50,20 @@ describe('a field with an optional control', () => {
     expect(html(f.email)).toContain('aria-invalid="true"');
   });
 
+  it('tells its base where the error of its field is, when the field is the one it names', () => {
+    const named = (html: string): string => {
+      const io = memoryIo({
+        '/page.fud': '<link rel="component" href="./x-f.fud">\n<html><head></head><body><x-f></x-f></body></html>\n',
+        '/x-f.fud': `@code {\n  const { ctrl } = props<{ ctrl?: Control<unknown> }>();\n}\n<x-f><template shadowrootmode="open" formassociated shadowrootreferencetarget="f">${html}</template></x-f>\n`,
+      });
+      const one = resolveComponents('/page.fud', io);
+      return emitComponentClientModule(one, one.components.get('x-f')!);
+    };
+    expect(named('<input id="f" control=@ctrl><p error=@ctrl></p>')).toContain('static messageTarget = "fud-e-ctrl";');
+    expect(named('<input id="f" control=@ctrl><p id="m" error=@ctrl></p>')).toContain('static messageTarget = "m";');
+    expect(named('<input id="f" control=@ctrl>')).not.toContain('messageTarget');
+  });
+
   it('writes the message of a control that crosses only when there is one, and again when it moves', () => {
     const js = emitComponentClientModule(crossing, crossing.components.get('x-around')!);
     expect(js).toMatch(/const (\$fc\d) = ctrl;\s+\$n\d && \1 && \$cd\.push\(bindMessage\(\$n\d, \1\)\);/u);

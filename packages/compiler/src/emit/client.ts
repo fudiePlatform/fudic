@@ -30,7 +30,7 @@ import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, typ
 import { arrivesUndefined, localOf, missingProps, propDefaults, restAssignments, restGroups } from './rest.js';
 import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
-import { planControls } from './controls.js';
+import { planControls, messageOfField } from './controls.js';
 import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
 import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
 import { mayStayTags } from './page-level.js';
@@ -483,6 +483,10 @@ function buildComponentClientModule(
   // `FudicControlElement` carries the name and the description.
   const target = hookup.controls.field;
   if (target !== null) w.line(`static referenceTarget = ${JSON.stringify(target)};`);
+  // Where that field's `error=` is. Used without a control, the base writes there what the browser
+  // says of the field: nobody else would.
+  const message = messageOfField(hookup.controls);
+  if (message !== null) w.line(`static messageTarget = ${JSON.stringify(message)};`);
   // The options its author wrote on the root template (SDD-57 §6.9): an instance created at
   // runtime opens the shadow root the server declared.
   const shadow = shadowOptionsOf(comp.doc.template!);
