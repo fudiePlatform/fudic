@@ -273,7 +273,7 @@ test.describe('fud-dialog', () => {
     const trigger = page.getByRole('button', { name: 'Delete…' });
     await tabTo(page, trigger);
     await page.keyboard.press('Enter');
-    const dialog = page.getByRole('dialog', { name: 'Delete the project?' });
+    const dialog = page.getByRole('alertdialog', { name: 'Delete the project?' });
     await expect(dialog).toBeVisible();
     return dialog;
   };
@@ -342,6 +342,12 @@ test.describe('fud-dialog', () => {
     await email.press('Enter');
     await expect(page.getByRole('alert')).toHaveText('Ana is already in the project.');
     await audit(page);
+    // Closed without sending, it opens clean.
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await page.getByRole('button', { name: 'Invite…' }).press('Enter');
+    await expect(email).toHaveValue('');
+    await expect(page.locator('fud-dialog-example .problem')).toBeEmpty();
     await email.fill('bob@example.com');
     await email.press('Enter');
     await expect(dialog).toBeHidden();
