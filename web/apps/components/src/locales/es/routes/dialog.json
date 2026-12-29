@@ -162,23 +162,29 @@
       "where": "src/routes/dialog.fud",
       "at": 26
     },
+    "22d2aec3": {
+      "source": "Antes de algo que no tiene vuelta atrás, como borrar, ponle <0>.alert</0>: el lector de pantalla lo anuncia como una alerta y lee también su texto. Para lo demás, déjalo sin él.",
+      "translation": "Antes de algo que no tiene vuelta atrás, como borrar, ponle <0>.alert</0>: el lector de pantalla lo anuncia como una alerta y lee también su texto. Para lo demás, déjalo sin él.",
+      "where": "src/routes/dialog.fud",
+      "at": 27
+    },
     "086025c6": {
       "source": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "translation": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "where": "src/routes/dialog.fud",
-      "at": 27
+      "at": 28
     },
     "20682eb5": {
       "source": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
       "translation": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
       "where": "src/routes/dialog.fud",
-      "at": 28
+      "at": 29
     },
     "9b68bb5b": {
       "source": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "translation": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "where": "src/routes/dialog.fud",
-      "at": 29
+      "at": 30
     }
   }
 }

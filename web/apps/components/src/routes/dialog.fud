@@ -74,6 +74,7 @@
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>
   <li>Al abrirse, el foco va al elemento con <code>autofocus</code>, al primer campo del formulario o al título, y la página de detrás queda inactiva.</li>
+  <li>Antes de algo que no tiene vuelta atrás, como borrar, ponle <code>.alert</code>: el lector de pantalla lo anuncia como una alerta y lee también su texto. Para lo demás, déjalo sin él.</li>
   <li>Escape lo cierra, y el foco vuelve al botón que lo abrió.</li>
   <li>La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.</li>
   <li>Su nombre es su título. El de la cruz se traduce con <code>.closeLabel</code>.</li>

@@ -487,12 +487,47 @@
 
 &lt;head&gt;
   &lt;style&gt;
+    :host {
+      display: block;
+    }
     .row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: var(--guide-space-4);
+    }
+    .place {
+      align-items: end;
       margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-4);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    .field {
+      flex: 1 1 9rem;
+      max-inline-size: 14rem;
+    }
+    .names {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--guide-space-4);
+      margin-block-end: var(--guide-space-2);
+    }
+    .names label {
+      display: flex;
+      align-items: center;
+      gap: var(--guide-space-2);
+      min-block-size: 1.5rem;
+      margin: 0;
+    }
+    /* As high as the button at its side. */
+    select {
+      min-block-size: 2.75rem;
+    }
+    .said {
+      margin: 0;
+    }
+    .said:not(:empty) {
+      margin-block-start: var(--guide-space-4);
     }
     form {
       display: grid;
@@ -506,46 +541,49 @@
       margin: 0;
       color: var(--guide-danger);
     }
-    select {
-      inline-size: auto;
-    }
   &lt;/style&gt;
 &lt;/head&gt;
 
 &lt;fud-dialog-example&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p label select input&quot;&gt;
-    &lt;fud-dialog .title=&quot;Delete the project?&quot; @@close=@@answered&gt;
-      &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;danger&quot;&gt;Delete…&lt;/fud-button&gt;
-      &lt;p&gt;Its files and its history are deleted too. This cannot be undone.&lt;/p&gt;
-      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
-      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; data-value=&quot;delete&quot;&gt;Delete&lt;/fud-button&gt;
-    &lt;/fud-dialog&gt;
-    &lt;fud-dialog .title=&quot;Invite someone&quot; .open=@@inviting&gt;
-      &lt;fud-button slot=&quot;trigger&quot;&gt;Invite…&lt;/fud-button&gt;
-      &lt;form id=&quot;invite&quot; @@submit=@@invite @@reset=@@forget&gt;
-        &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;off&quot; required&gt;&lt;/label&gt;
-        &lt;label&gt;Message &lt;input name=&quot;message&quot;&gt;&lt;/label&gt;
-        &lt;p class=&quot;problem&quot; role=&quot;alert&quot;&gt;@@problem()&lt;/p&gt;
-      &lt;/form&gt;
-      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
-      &lt;fud-submit slot=&quot;actions&quot; .form=&quot;invite&quot; data-value=&quot;accept&quot;&gt;Send&lt;/fud-submit&gt;
-    &lt;/fud-dialog&gt;
-    &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
-
     &lt;div class=&quot;row&quot;&gt;
-      &lt;label for=&quot;placement&quot;&gt;Placement&lt;/label&gt;
-      &lt;select id=&quot;placement&quot; translate=&quot;no&quot; @@change=@@place&gt;
-        &lt;option&gt;top-start&lt;/option&gt;
-        &lt;option&gt;top&lt;/option&gt;
-        &lt;option&gt;top-end&lt;/option&gt;
-        &lt;option&gt;start&lt;/option&gt;
-        &lt;option&gt;center&lt;/option&gt;
-        &lt;option&gt;end&lt;/option&gt;
-        &lt;option&gt;bottom-start&lt;/option&gt;
-        &lt;option selected&gt;bottom&lt;/option&gt;
-        &lt;option&gt;bottom-end&lt;/option&gt;
-      &lt;/select&gt;
-      &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked @@change=@@against&gt; Edge&lt;/label&gt;
+      &lt;fud-dialog .title=&quot;Delete the project?&quot; .alert=@@(true) @@close=@@answered&gt;
+        &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;danger&quot;&gt;Delete…&lt;/fud-button&gt;
+        &lt;p&gt;Its files and its history are deleted too. This cannot be undone.&lt;/p&gt;
+        &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
+        &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; data-value=&quot;delete&quot;&gt;Delete&lt;/fud-button&gt;
+      &lt;/fud-dialog&gt;
+      &lt;fud-dialog .title=&quot;Invite someone&quot; .open=@@inviting&gt;
+        &lt;fud-button slot=&quot;trigger&quot;&gt;Invite…&lt;/fud-button&gt;
+        &lt;form id=&quot;invite&quot; @@submit=@@invite @@reset=@@forget&gt;
+          &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;off&quot; required&gt;&lt;/label&gt;
+          &lt;label&gt;Message &lt;input name=&quot;message&quot;&gt;&lt;/label&gt;
+          &lt;p class=&quot;problem&quot; role=&quot;alert&quot;&gt;@@problem()&lt;/p&gt;
+        &lt;/form&gt;
+        &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
+        &lt;fud-submit slot=&quot;actions&quot; .form=&quot;invite&quot; data-value=&quot;accept&quot;&gt;Send&lt;/fud-submit&gt;
+      &lt;/fud-dialog&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+
+    &lt;div class=&quot;row place&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;div class=&quot;names&quot;&gt;
+          &lt;label for=&quot;placement&quot;&gt;Placement&lt;/label&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked @@change=@@against&gt; Edge&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;select id=&quot;placement&quot; translate=&quot;no&quot; @@change=@@place&gt;
+          &lt;option&gt;top-start&lt;/option&gt;
+          &lt;option&gt;top&lt;/option&gt;
+          &lt;option&gt;top-end&lt;/option&gt;
+          &lt;option&gt;start&lt;/option&gt;
+          &lt;option&gt;center&lt;/option&gt;
+          &lt;option&gt;end&lt;/option&gt;
+          &lt;option&gt;bottom-start&lt;/option&gt;
+          &lt;option selected&gt;bottom&lt;/option&gt;
+          &lt;option&gt;bottom-end&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
       &lt;fud-dialog .title=&quot;Share&quot; .placement=@@placement() .edge=@@edge()&gt;
         &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;secondary&quot;&gt;Open it there&lt;/fud-button&gt;
         &lt;p&gt;Whoever has the link can see the project.&lt;/p&gt;
@@ -567,6 +605,7 @@
 <tr><th scope="row"><code>placement</code></th><td><code>&quot;top-start&quot; | &quot;top&quot; | &quot;top-end&quot; | &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;bottom-start&quot; | &quot;bottom&quot; | &quot;bottom-end&quot;</code></td><td><code>&quot;center&quot;</code></td><td>Where it opens. &quot;start&quot; is the left, and the right in a page written from right to left.</td></tr>
 <tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | &quot;full&quot;</code></td><td><code>&quot;md&quot;</code></td><td>How wide it is; against the top or the bottom edge, how high it can get.</td></tr>
 <tr><th scope="row"><code>edge</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Against its side of the window and as long as it: a side panel, or a bottom sheet. Pressing outside closes it, and the bottom one is dragged down too. The center and the corners have none.</td></tr>
+<tr><th scope="row"><code>alert</code></th><td><code>boolean</code></td><td><code>false</code></td><td>It warns before something that cannot be undone, like deleting. A screen reader announces it as an alert, and reads its text along with its title: keep it short.</td></tr>
 <tr><th scope="row"><code>closeLabel</code></th><td><code>string</code></td><td><code>&quot;Close&quot;</code></td><td>The accessible name of the button with the cross, in the language of the page.</td></tr>
 </tbody>
 </table></div>

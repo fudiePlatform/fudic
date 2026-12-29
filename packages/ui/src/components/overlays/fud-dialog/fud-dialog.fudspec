@@ -42,6 +42,25 @@ criterion opened-with-the-keyboard-the-title-is-not-marked
     focused role:heading/"Delete the project?"
     unmarked role:heading/"Delete the project?"
 
+criterion a-question-is-not-an-alert
+  given
+    props base
+  when
+    click role:button/"Open"
+  then
+    visible role:dialog/"Delete the project?"
+    hidden role:alertdialog/"Delete the project?"
+
+criterion before-what-cannot-be-undone-it-is-an-alert-with-its-text
+  given
+    props alert
+  when
+    click role:button/"Open"
+  then
+    visible role:alertdialog/"Delete the project?"
+    focused role:heading/"Delete the project?"
+    described role:alertdialog/"Delete the project?" "This cannot be undone."
+
 criterion with-a-form-the-focus-goes-to-its-first-field
   given
     props form

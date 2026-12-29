@@ -8,6 +8,7 @@ const $content = `${trigger}<p>This cannot be undone.</p>${actions}`;
 
 export default {
   base: { title, $content },
+  alert: { title, alert: true, $content },
   'long-title': { title: 'Delete the project, its files, its history and everything that was ever published from it?', $content },
   'long-text': { title, $content: `${trigger}${'<p>Its files and its history are deleted too.</p>'.repeat(60)}${actions}` },
   autofocus: { title, $content: `${trigger}<label>Name <input autofocus></label>${actions}` },

@@ -31,6 +31,7 @@
     placement = "center",
     size = "md",
     edge = false,
+    alert = false,
     closeLabel = "Close",
   } = props<{
     /** What the dialog is about: its visible title and its accessible name. */
@@ -58,6 +59,11 @@
      * outside closes it, and the bottom one is dragged down too. The center and the corners have none.
      */
     edge?: boolean;
+    /**
+     * It warns before something that cannot be undone, like deleting. A screen reader announces it as an
+     * alert, and reads its text along with its title: keep it short.
+     */
+    alert?: boolean;
     /** The accessible name of the button with the cross, in the language of the page. */
     closeLabel?: string;
   }>();
@@ -430,7 +436,9 @@
     <dialog
       ref=@dialog
       part="dialog"
+      role=@(alert ? "alertdialog" : undefined)
       aria-labelledby="title"
+      aria-describedby=@(alert ? "text" : undefined)
       data-placement=@placement
       data-size=@size
       data-edge=@(edge && (placement === 'top' || placement === 'bottom' || placement === 'start' || placement === 'end') ? '' : undefined)
@@ -464,7 +472,7 @@
             aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </fud-button>
       </header>
-      <div ref=@body class="body" part="body"><slot @submit=@sent></slot></div>
+      <div ref=@body id="text" class="body" part="body"><slot @submit=@sent></slot></div>
       <footer part="actions"><slot name="actions" @click=@answer></slot></footer>
     </dialog>
   </template>

@@ -162,23 +162,29 @@
       "where": "src/routes/dialog.fud",
       "at": 26
     },
+    "22d2aec3": {
+      "source": "Antes de algo que no tiene vuelta atrás, como borrar, ponle <0>.alert</0>: el lector de pantalla lo anuncia como una alerta y lee también su texto. Para lo demás, déjalo sin él.",
+      "translation": "Before something that cannot be undone, like deleting, give it <0>.alert</0>: a screen reader announces it as an alert, and reads its text too. For anything else, leave it out.",
+      "where": "src/routes/dialog.fud",
+      "at": 27
+    },
     "086025c6": {
       "source": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "translation": "Escape closes it, and the focus goes back to the button that opened it.",
       "where": "src/routes/dialog.fud",
-      "at": 27
+      "at": 28
     },
     "20682eb5": {
       "source": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
       "translation": "The bottom sheet is dragged to close it; Escape, the cross and pressing outside close it too.",
       "where": "src/routes/dialog.fud",
-      "at": 28
+      "at": 29
     },
     "9b68bb5b": {
       "source": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "translation": "Its name is its title. Translate the name of the cross with <0>.closeLabel</0>.",
       "where": "src/routes/dialog.fud",
-      "at": 29
+      "at": 30
     }
   }
 }
