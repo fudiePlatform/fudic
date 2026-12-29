@@ -444,22 +444,74 @@
 @@code {
   import { signal } from &quot;@@fudic/core&quot;;
 
-  const said = signal(&quot;&quot;);
+  type Placement = &quot;top-start&quot; | &quot;top&quot; | &quot;top-end&quot; | &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;bottom-start&quot; | &quot;bottom&quot; | &quot;bottom-end&quot;;
 
-  function answered(value: string) {
-    said.set(value === &quot;delete&quot; ? &quot;Deleted.&quot; : &quot;Nothing was deleted.&quot;);
+  const said = signal(&quot;&quot;);
+  const placement = signal&lt;Placement&gt;(&quot;bottom&quot;);
+  const edge = signal(true);
+
+  function remove() {
+    said.set(&quot;Deleted.&quot;);
+  }
+
+  function closed() {
+    if (said() !== &quot;Deleted.&quot;) said.set(&quot;Nothing was deleted.&quot;);
+  }
+
+  function place(event: Event) {
+    placement.set((event.currentTarget as HTMLSelectElement).value as Placement);
+  }
+
+  function against(event: Event) {
+    edge.set((event.currentTarget as HTMLInputElement).checked);
   }
 }
 
+&lt;head&gt;
+  &lt;style&gt;
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-4);
+      margin-block-start: var(--guide-space-5);
+    }
+    select {
+      inline-size: auto;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
 &lt;fud-dialog-example&gt;
-  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;fud-dialog .title=&quot;Delete the project?&quot; bus:closed=@@answered&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p label select input&quot;&gt;
+    &lt;fud-dialog .title=&quot;Delete the project?&quot; @@close=@@closed&gt;
       &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;danger&quot;&gt;Delete…&lt;/fud-button&gt;
       &lt;p&gt;Its files and its history are deleted too. This cannot be undone.&lt;/p&gt;
-      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;&quot;&gt;Cancel&lt;/fud-button&gt;
-      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; data-value=&quot;delete&quot;&gt;Delete&lt;/fud-button&gt;
+      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot;&gt;Cancel&lt;/fud-button&gt;
+      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; @@click=@@remove&gt;Delete&lt;/fud-button&gt;
     &lt;/fud-dialog&gt;
     &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;label for=&quot;placement&quot;&gt;Placement&lt;/label&gt;
+      &lt;select id=&quot;placement&quot; translate=&quot;no&quot; @@change=@@place&gt;
+        &lt;option&gt;top-start&lt;/option&gt;
+        &lt;option&gt;top&lt;/option&gt;
+        &lt;option&gt;top-end&lt;/option&gt;
+        &lt;option&gt;start&lt;/option&gt;
+        &lt;option&gt;center&lt;/option&gt;
+        &lt;option&gt;end&lt;/option&gt;
+        &lt;option&gt;bottom-start&lt;/option&gt;
+        &lt;option selected&gt;bottom&lt;/option&gt;
+        &lt;option&gt;bottom-end&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked @@change=@@against&gt; Edge&lt;/label&gt;
+      &lt;fud-dialog .title=&quot;Share&quot; .placement=@@placement() .edge=@@edge()&gt;
+        &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;secondary&quot;&gt;Open it there&lt;/fud-button&gt;
+        &lt;p&gt;Whoever has the link can see the project.&lt;/p&gt;
+        &lt;fud-button slot=&quot;actions&quot;&gt;Copy the link&lt;/fud-button&gt;
+      &lt;/fud-dialog&gt;
+    &lt;/div&gt;
   &lt;/template&gt;
 &lt;/fud-dialog-example&gt;</code></pre>
 }
@@ -471,15 +523,10 @@
 <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>title</code></th><td><code>string</code></td><td>Required</td><td>What the dialog is about: its visible title and its accessible name.</td></tr>
+<tr><th scope="row"><code>placement</code></th><td><code>&quot;top-start&quot; | &quot;top&quot; | &quot;top-end&quot; | &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;bottom-start&quot; | &quot;bottom&quot; | &quot;bottom-end&quot;</code></td><td><code>&quot;center&quot;</code></td><td>Where it opens. &quot;start&quot; is the left, and the right in a page written from right to left.</td></tr>
+<tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | &quot;full&quot;</code></td><td><code>&quot;md&quot;</code></td><td>How wide it is; against the top or the bottom edge, how high it can get.</td></tr>
+<tr><th scope="row"><code>edge</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Against its side of the window and as long as it: a side panel, or a bottom sheet. Pressing outside closes it, and the bottom one is dragged down too. The center and the corners have none.</td></tr>
 <tr><th scope="row"><code>closeLabel</code></th><td><code>string</code></td><td><code>&quot;Close&quot;</code></td><td>The accessible name of the button with the cross, in the language of the page.</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="events">Events</h2>
-<div class="contract-table" role="region" aria-label="Events" tabindex="0"><table>
-<thead><tr><th scope="col">Name</th><th scope="col">Detail</th><th scope="col">When, and what it carries</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>closed</code></th><td><code>string</code></td><td>The <code>data-value</code> of the action that closed it; empty when it was dismissed.</td></tr>
 </tbody>
 </table></div>
 
@@ -487,9 +534,9 @@
 <ul><li>The content between its tags</li><li><code>trigger</code></li><li><code>actions</code></li></ul>
 
 <h2 id="parts">Parts</h2>
-<ul><li><code>dialog</code></li><li><code>title</code></li><li><code>close</code></li></ul>
+<ul><li><code>dialog</code></li><li><code>title</code></li><li><code>body</code></li><li><code>actions</code></li></ul>
 
 <h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-space-4</code></li><li><code>--guide-text-xl</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-leading-tight</code></li><li><code>--guide-space-2</code></li><li><code>--guide-ink</code></li><li><code>--guide-space-5</code></li></ul>
+<ul><li><code>--guide-space-4</code></li><li><code>--width</code></li><li><code>--gap</code></li><li><code>--height</code></li><li><code>--guide-space-5</code></li><li><code>--guide-space-2</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-text-xl</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-leading-tight</code></li><li><code>--guide-space-3</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-duration</code></li><li><code>--guide-easing</code></li><li><code>--guide-duration-fast</code></li></ul>
   </div>
 }

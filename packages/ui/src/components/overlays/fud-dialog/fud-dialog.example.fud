@@ -4,21 +4,73 @@
 @code {
   import { signal } from "@fudic/core";
 
-  const said = signal("");
+  type Placement = "top-start" | "top" | "top-end" | "start" | "center" | "end" | "bottom-start" | "bottom" | "bottom-end";
 
-  function answered(value: string) {
-    said.set(value === "delete" ? "Deleted." : "Nothing was deleted.");
+  const said = signal("");
+  const placement = signal<Placement>("bottom");
+  const edge = signal(true);
+
+  function remove() {
+    said.set("Deleted.");
+  }
+
+  function closed() {
+    if (said() !== "Deleted.") said.set("Nothing was deleted.");
+  }
+
+  function place(event: Event) {
+    placement.set((event.currentTarget as HTMLSelectElement).value as Placement);
+  }
+
+  function against(event: Event) {
+    edge.set((event.currentTarget as HTMLInputElement).checked);
   }
 }
 
+<head>
+  <style>
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-4);
+      margin-block-start: var(--guide-space-5);
+    }
+    select {
+      inline-size: auto;
+    }
+  </style>
+</head>
+
 <fud-dialog-example>
-  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <fud-dialog .title="Delete the project?" bus:closed=@answered>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p label select input">
+    <fud-dialog .title="Delete the project?" @close=@closed>
       <fud-button slot="trigger" .variant="danger">Delete…</fud-button>
       <p>Its files and its history are deleted too. This cannot be undone.</p>
-      <fud-button slot="actions" .variant="secondary" data-value="">Cancel</fud-button>
-      <fud-button slot="actions" .variant="danger" data-value="delete">Delete</fud-button>
+      <fud-button slot="actions" .variant="secondary">Cancel</fud-button>
+      <fud-button slot="actions" .variant="danger" @click=@remove>Delete</fud-button>
     </fud-dialog>
     <p role="status">@said()</p>
+
+    <div class="row">
+      <label for="placement">Placement</label>
+      <select id="placement" translate="no" @change=@place>
+        <option>top-start</option>
+        <option>top</option>
+        <option>top-end</option>
+        <option>start</option>
+        <option>center</option>
+        <option>end</option>
+        <option>bottom-start</option>
+        <option selected>bottom</option>
+        <option>bottom-end</option>
+      </select>
+      <label><input type="checkbox" checked @change=@against> Edge</label>
+      <fud-dialog .title="Share" .placement=@placement() .edge=@edge()>
+        <fud-button slot="trigger" .variant="secondary">Open it there</fud-button>
+        <p>Whoever has the link can see the project.</p>
+        <fud-button slot="actions">Copy the link</fud-button>
+      </fud-dialog>
+    </div>
   </template>
 </fud-dialog-example>

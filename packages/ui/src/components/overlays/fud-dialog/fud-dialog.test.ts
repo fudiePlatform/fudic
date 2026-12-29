@@ -1,16 +1,37 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { mount } from '@fudic/testing';
-import fixtures from './fud-dialog.fixture';
+import cases from './fud-dialog.fixture';
 import * as FudDialog from './fud-dialog.fud';
 
-test('it starts closed, and its name is its visible title', async () => {
-  const t = await mount(FudDialog, { props: fixtures.base });
+const opened = async (props: (typeof cases)[keyof typeof cases]) => {
+  const t = await mount(FudDialog, { props });
+  // happy-dom takes no press from a slotted button to its slot: a browser does, in the criteria.
+  await t.click(t.query('slot[name="trigger"]')!);
   const dialog = t.query('dialog') as HTMLDialogElement;
-  expect(dialog.open).toBe(false);
-  expect(t.query(`#${dialog.getAttribute('aria-labelledby')}`)).toHaveTextContent('Delete the project?');
-});
+  expect(dialog.open).toBe(true);
+  return { t, dialog };
+};
 
 test('the cross has a name, in the language of the page', async () => {
-  const t = await mount(FudDialog, { props: { ...fixtures.base, closeLabel: 'Cerrar' } });
-  expect(t.query('.close')).toHaveAttribute('aria-label', 'Cerrar');
+  const { t } = await opened({ ...cases.base, closeLabel: 'Cerrar' });
+  expect(t.getByRole('button', { name: 'Cerrar' })).toBeTruthy();
+});
+
+test('a corner and the center have no edge to go against', async () => {
+  for (const placement of ['center', 'top-start', 'bottom-end'] as const) {
+    const { dialog } = await opened({ ...cases.base, placement, edge: true });
+    expect(dialog.hasAttribute('data-edge')).toBe(false);
+  }
+});
+
+test('its close is the native one, and stays in its tag', async () => {
+  const { t, dialog } = await opened(cases.base);
+  const heard = vi.fn();
+  const above = vi.fn();
+  t.host.addEventListener('close', heard);
+  t.host.parentElement!.addEventListener('close', above);
+  dialog.close();
+  await vi.waitFor(() => expect(heard).toHaveBeenCalledTimes(1));
+  expect(heard.mock.calls[0]![0]).toMatchObject({ type: 'close', bubbles: false });
+  expect(above).not.toHaveBeenCalled();
 });

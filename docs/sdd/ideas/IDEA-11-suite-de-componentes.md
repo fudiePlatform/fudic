@@ -22,7 +22,8 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-submit` | aprobados (10) | aprobado | sí |
 | `fud-reset` | aprobados (6) | aprobado | sí |
 | `fud-link-button` | aprobados (8) | aprobado | sí |
-| `fud-switch`, `fud-text-field`, `fud-dialog` | borradores sin criterios: **se rehacen** | — | no |
+| `fud-dialog` | aprobados (35) | por aprobar | no |
+| `fud-switch`, `fud-text-field` | borradores sin criterios: **se rehacen** | — | no |
 
 SDD-96 (los iconos de la guía) está en `Hecho`.
 
@@ -37,9 +38,9 @@ Ningún paquete baja de cobertura respecto a `main`.
    componente. El formulario de un solo campo lo envía el navegador, y no se toca.
 2. **Hecho el 2026-12-29: los cuatro botones**, aprobados por Pedro y cerrados.
 3. **Rehacer los tres borradores**, hablando antes sus props:
-   - `fud-dialog`: avisa con `emit`/`bus:` y tiene que ser una prop función; solo sale centrado; el foco se
-     iba a la cruz, y la cruz se montaba sobre el título. Falta decidir posiciones y tamaños, contando ya
-     con el panel lateral y el inferior, que son el mismo `<dialog>`.
+   - `fud-dialog`: **rehecho el 2026-12-29**, falta que Pedro apruebe el aspecto. Es también el panel lateral
+     y el inferior: `placement` con nueve posiciones y `edge` para pegarlo a su lado. Avisa con el `close`
+     nativo, lanzado en su etiqueta, porque el del `<dialog>` no sale del shadow root.
    - `fud-text-field`: no admite icono ni botón dentro.
    - `fud-switch`: pasa los tests, pero no tiene criterios ni se han hablado sus props.
 4. Seguir por el mapa de la parte 2.
@@ -175,9 +176,9 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 
 | Componente | Base | Estado o nota |
 |---|---|---|
-| `fud-dialog` | `<dialog>` | borrador, se rehace |
-| Panel lateral | `<dialog>` | puede ser el diálogo con otra posición: decidir |
-| Panel inferior (*bottom sheet*) | `<dialog>`, JS para arrastrar | sube desde abajo en el móvil. Arrastrar nunca es la única forma de cerrarlo |
+| `fud-dialog` | `<dialog>` | hecho, aspecto por aprobar |
+| Panel lateral | `<dialog>` | es `fud-dialog` con `edge` |
+| Panel inferior (*bottom sheet*) | `<dialog>`, JS para arrastrar | es `fud-dialog` con `edge` y `placement="bottom"` |
 | Popover | atributo `popover` | |
 | Tooltip | `popover` y `aria-describedby` | también con foco, y se cierra con Escape |
 | Confirmación | `<dialog>` | el diálogo con sus dos respuestas ya puestas |

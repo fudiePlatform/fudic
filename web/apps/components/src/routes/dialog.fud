@@ -8,10 +8,10 @@
 
 <head>
   <title>Diálogo · Componentes de Fudic</title>
-  <meta name="description" content="El diálogo de Fudic: una pregunta sobre la página, con el foco dentro, Escape para cerrarlo y la respuesta en un evento.">
+  <meta name="description" content="El diálogo de Fudic: una pregunta, un panel lateral o una hoja inferior, en nueve posiciones, con el foco dentro y Escape para cerrarlo.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Diálogo · Componentes de Fudic">
-  <meta property="og:description" content="Una pregunta sobre la página, que espera respuesta.">
+  <meta property="og:description" content="Una pregunta sobre la página, un panel lateral o una hoja que sube desde abajo.">
   <meta property="og:url" content="https://fudic.dev/components/dialog">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -25,9 +25,10 @@
     <details class="toggle"><summary>En esta página</summary></details>
       <ul>
         <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#placement">Dónde se abre</a></li>
+        <li><a href="#answers">Las respuestas</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#props">Props</a></li>
-        <li><a href="#events">Events</a></li>
         <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
         <li><a href="#tokens">Tokens</a></li>
@@ -37,7 +38,7 @@
 
 <h1>Diálogo</h1>
 
-<p class="lede">Una pregunta sobre la página, que espera respuesta.</p>
+<p class="lede">Una pregunta sobre la página, un panel lateral o una hoja que sube desde abajo.</p>
 
 <h2 id="example">Ejemplo</h2>
 
@@ -45,10 +46,25 @@
 
 <ui-code>@render fudDialogCode()</ui-code>
 
+<h2 id="placement">Dónde se abre</h2>
+<ul>
+  <li><code>.placement</code> elige entre nueve posiciones. <code>start</code> es la izquierda, y la derecha en una página que se lee de derecha a izquierda.</li>
+  <li>Con <code>.edge</code> va pegado a su lado: <code>start</code> y <code>end</code> son paneles laterales, y <code>bottom</code>, una hoja inferior. En el centro y en las esquinas no cambia nada.</li>
+  <li>Pulsar fuera cierra el que va pegado a un lado. El que flota espera una respuesta.</li>
+</ul>
+
+<h2 id="answers">Las respuestas</h2>
+<ul>
+  <li>Los botones de <code>slot="actions"</code> son de tu página: escucha su <code>@@click</code>. Al pulsar uno, el diálogo se cierra.</li>
+  <li>Si todavía no debe cerrarse, llama a <code>event.preventDefault()</code>.</li>
+  <li>Al cerrarse, de la forma que sea, <code>&lt;fud-dialog&gt;</code> lanza el evento nativo <code>close</code>.</li>
+</ul>
+
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>
-  <li>Al abrirse, el foco entra en el diálogo y la página de detrás queda inactiva.</li>
+  <li>Al abrirse, el foco va al título, o al elemento con <code>autofocus</code>, y la página de detrás queda inactiva.</li>
   <li>Escape lo cierra, y el foco vuelve al botón que lo abrió.</li>
+  <li>La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.</li>
   <li>Su nombre es su título. El de la cruz se traduce con <code>.closeLabel</code>.</li>
 </ul>
 

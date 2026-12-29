@@ -12,15 +12,15 @@
       "where": "src/routes/dialog.fud",
       "at": 0
     },
-    "ab424c3d": {
-      "source": "El diálogo de Fudic: una pregunta sobre la página, con el foco dentro, Escape para cerrarlo y la respuesta en un evento.",
-      "translation": "El diálogo de Fudic: una pregunta sobre la página, con el foco dentro, Escape para cerrarlo y la respuesta en un evento.",
+    "83d991bb": {
+      "source": "El diálogo de Fudic: una pregunta, un panel lateral o una hoja inferior, en nueve posiciones, con el foco dentro y Escape para cerrarlo.",
+      "translation": "El diálogo de Fudic: una pregunta, un panel lateral o una hoja inferior, en nueve posiciones, con el foco dentro y Escape para cerrarlo.",
       "where": "src/routes/dialog.fud",
       "at": 1
     },
-    "bae66414": {
-      "source": "Una pregunta sobre la página, que espera respuesta.",
-      "translation": "Una pregunta sobre la página, que espera respuesta.",
+    "ffbb3616": {
+      "source": "Una pregunta sobre la página, un panel lateral o una hoja que sube desde abajo.",
+      "translation": "Una pregunta sobre la página, un panel lateral o una hoja que sube desde abajo.",
       "where": "src/routes/dialog.fud",
       "at": 2
     },
@@ -30,65 +30,113 @@
       "where": "src/routes/dialog.fud",
       "at": 3
     },
+    "313c9512": {
+      "source": "Dónde se abre",
+      "translation": "Dónde se abre",
+      "where": "src/routes/dialog.fud",
+      "at": 5
+    },
+    "4e233fe0": {
+      "source": "Las respuestas",
+      "translation": "Las respuestas",
+      "where": "src/routes/dialog.fud",
+      "at": 6
+    },
     "a1937f3b": {
       "source": "Accesibilidad",
       "translation": "Accesibilidad",
       "where": "src/routes/dialog.fud",
-      "at": 5
+      "at": 7
     },
     "6270fd03": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/dialog.fud",
-      "at": 6
-    },
-    "6c5e633a": {
-      "source": "Events",
-      "translation": "Events",
-      "where": "src/routes/dialog.fud",
-      "at": 7
+      "at": 8
     },
     "a29e15a0": {
       "source": "Slots",
       "translation": "Slots",
       "where": "src/routes/dialog.fud",
-      "at": 8
+      "at": 9
     },
     "10da0a89": {
       "source": "Parts",
       "translation": "Parts",
       "where": "src/routes/dialog.fud",
-      "at": 9
+      "at": 10
     },
     "44fc5141": {
       "source": "Tokens",
       "translation": "Tokens",
       "where": "src/routes/dialog.fud",
-      "at": 10
+      "at": 11
     },
     "47b74770": {
       "source": "Diálogo",
       "translation": "Diálogo",
       "where": "src/routes/dialog.fud",
-      "at": 11
-    },
-    "e11df32c": {
-      "source": "Al abrirse, el foco entra en el diálogo y la página de detrás queda inactiva.",
-      "translation": "Al abrirse, el foco entra en el diálogo y la página de detrás queda inactiva.",
-      "where": "src/routes/dialog.fud",
       "at": 12
+    },
+    "66ef1a77": {
+      "source": "<0>.placement</0> elige entre nueve posiciones. <1>start</1> es la izquierda, y la derecha en una página que se lee de derecha a izquierda.",
+      "translation": "<0>.placement</0> elige entre nueve posiciones. <1>start</1> es la izquierda, y la derecha en una página que se lee de derecha a izquierda.",
+      "where": "src/routes/dialog.fud",
+      "at": 13
+    },
+    "6acd553e": {
+      "source": "Con <0>.edge</0> va pegado a su lado: <1>start</1> y <2>end</2> son paneles laterales, y <3>bottom</3>, una hoja inferior. En el centro y en las esquinas no cambia nada.",
+      "translation": "Con <0>.edge</0> va pegado a su lado: <1>start</1> y <2>end</2> son paneles laterales, y <3>bottom</3>, una hoja inferior. En el centro y en las esquinas no cambia nada.",
+      "where": "src/routes/dialog.fud",
+      "at": 14
+    },
+    "d78fffce": {
+      "source": "Pulsar fuera cierra el que va pegado a un lado. El que flota espera una respuesta.",
+      "translation": "Pulsar fuera cierra el que va pegado a un lado. El que flota espera una respuesta.",
+      "where": "src/routes/dialog.fud",
+      "at": 15
+    },
+    "b6523dd0": {
+      "source": "Los botones de <0>slot=\"actions\"</0> son de tu página: escucha su <1>@click</1>. Al pulsar uno, el diálogo se cierra.",
+      "translation": "Los botones de <0>slot=\"actions\"</0> son de tu página: escucha su <1>@click</1>. Al pulsar uno, el diálogo se cierra.",
+      "where": "src/routes/dialog.fud",
+      "at": 16
+    },
+    "6e7e134c": {
+      "source": "Si todavía no debe cerrarse, llama a <0>event.preventDefault()</0>.",
+      "translation": "Si todavía no debe cerrarse, llama a <0>event.preventDefault()</0>.",
+      "where": "src/routes/dialog.fud",
+      "at": 17
+    },
+    "fd248847": {
+      "source": "Al cerrarse, de la forma que sea, <0><fud-dialog></0> lanza el evento nativo <1>close</1>.",
+      "translation": "Al cerrarse, de la forma que sea, <0><fud-dialog></0> lanza el evento nativo <1>close</1>.",
+      "where": "src/routes/dialog.fud",
+      "at": 18
+    },
+    "dd1af1d6": {
+      "source": "Al abrirse, el foco va al título, o al elemento con <0>autofocus</0>, y la página de detrás queda inactiva.",
+      "translation": "Al abrirse, el foco va al título, o al elemento con <0>autofocus</0>, y la página de detrás queda inactiva.",
+      "where": "src/routes/dialog.fud",
+      "at": 19
     },
     "086025c6": {
       "source": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "translation": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "where": "src/routes/dialog.fud",
-      "at": 13
+      "at": 20
+    },
+    "20682eb5": {
+      "source": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
+      "translation": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
+      "where": "src/routes/dialog.fud",
+      "at": 21
     },
     "9b68bb5b": {
       "source": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "translation": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "where": "src/routes/dialog.fud",
-      "at": 14
+      "at": 22
     }
   }
 }

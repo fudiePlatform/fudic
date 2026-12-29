@@ -312,4 +312,15 @@ test.describe('fud-dialog', () => {
     await expect(dialog).toBeHidden();
     await expect(answer(page)).toHaveText('Nothing was deleted.');
   });
+
+  test('the sheet has nothing for axe, and a press outside closes it', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/dialog');
+    await page.getByRole('button', { name: 'Open it there' }).click();
+    const sheet = page.getByRole('dialog', { name: 'Share' });
+    await expect(sheet).toBeVisible();
+    await audit(page);
+    await page.mouse.click(5, 5);
+    await expect(sheet).toBeHidden();
+  });
 });
