@@ -28,7 +28,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-switch` | aprobados (16) | aprobado | sí |
 | `fud-textarea` | aprobados (25) | aprobado | sí |
 | `fud-summary` | aprobados (6) | aprobado | sí |
-| `fud-checkbox` | escritos (23), sin aprobar | sin aprobar | no |
+| `fud-checkbox` | aprobados (23) | aprobado | sí |
 
 **Cerrado es cerrado** (Pedro, 2026-12-29): `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo
 compone o una hoja con la que se dibuja cambia sin que Pedro lo apruebe otra vez y su `.fudlog` lo diga (`fudic_record`).
@@ -79,6 +79,8 @@ conversación entera, así que se trata de que Pedro intervenga dos veces, y no 
 4. La otra IA lo valida. Todo lo que encuentre se arregla junto, y se publica una segunda vez.
 5. Pedro aprueba el aspecto, y se cierra.
 
+- `fud-checkbox`: ninguna publicación y unas nueve correcciones de Pedro; el objetivo eran dos. Casi todas se veían leyendo el código
+  del componente o mirando la página, y los criterios estaban en verde. Antes de enseñarlo se hacen las dos cosas.
 - Si aparece un problema del compilador o del runtime, se le cuenta antes de meterse en él.
 - Cada componente, en una conversación nueva. Lo que se aprenda se escribe aquí.
 - Al cerrar se apunta cuántas veces se publicó y cuántas tuvo que intervenir Pedro. Es lo que dirá si va más rápido.
@@ -220,7 +222,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso. En Angular se llamaba `stepper`; aquí «Pasos» es otra cosa |
 | Select | `<select>` | el nativo antes que uno propio |
 | Combobox | patrón *combobox*, JS | el más difícil: filtrar, teclado y resultados del servidor |
-| `fud-checkbox` | `<input type="checkbox">` | hecho, sin cerrar. Con sus tres estados: a medias (`data-indeterminate`) es la única que se levanta al cargar. Dibujada, no con `accent-color`: así tiene el borde del error y los 44 px |
+| `fud-checkbox` | `<input type="checkbox">` | cerrado. Con sus tres estados: a medias (`data-indeterminate`) es la única que se levanta al cargar. Dibujada, no con `accent-color`: así tiene el borde del error y los 44 px |
 | Radio | `<fieldset>` y `<input type="radio">` | el grupo es el componente |
 | Tarjetas para elegir | `<fieldset>` con radios o casillas | una o varias opciones en cuadrícula, con icono y texto. En la de Angular eran dos componentes, `radio-grid` y `checkbox-grid`: aquí, decidir si uno |
 | Slider | `<input type="range">` | uno o dos extremos: decidir |
@@ -239,6 +241,28 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 
 | `fud-error` | texto en la etiqueta y un `<slot>` | el mensaje de un campo, dentro del campo. Como `app-error` de `examples/basic` |
 | `fud-summary` | lista de enlaces | cerrado |
+
+#### Inventario de lo que falta (2026-12-29, mirado en el código)
+
+Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y vaciar.
+
+| Orden | Componente | Qué hay ya | Qué falta decidir o hacer |
+|---|---|---|---|
+| 1 | Grupo de campos | `<fieldset>` y `<legend>` | lo necesitan radio, tarjetas y varias casillas. Un `disabled` suyo no llega solo a los campos de dentro |
+| 2 | Radio | `bindRadio` | la base (`native-field.ts`) solo conoce un campo por componente, y aquí son varios |
+| 3 | Select | `bindSelect`, y el marco de `field.css` | un `<option>` no pasa por un `<slot>`: las opciones van en una prop |
+| 4 | Número | `bindNumber`, reglas `min` y `max` | − y + con mínimo, máximo y paso |
+| 5 | Fecha y hora | `bindText` sirve | uno solo con `type`, con el selector del navegador |
+| 6 | Ficheros | `bindFile`, reglas `accept` y `max-size`, subidas | lista, quitar y arrastrar |
+| 7 | Slider, un extremo | `bindNumber` | enseñar el valor |
+| 8 | Tarjetas para elegir | radio y casilla | uno solo para una o varias opciones |
+| 9 | Combobox | nada | teclado, filtro y resultados del servidor. Con JavaScript propio |
+| 10 | Selección múltiple | `bindSelectMultiple` | sobre el combobox |
+| 11 | Calendario y rango de fechas | nada | solo si no basta el del navegador |
+
+**No hacen falta como componente**, porque `fud-text-field` ya lo hace: contraseña (la demo de su página), búsqueda
+(`type="search"`), código de un solo uso (`autocomplete="one-time-code"`) y campo con añadidos (`slot="start"` y `"end"`).
+**Solo si se piden:** color, valoración y slider de dos extremos.
 
 Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
 
