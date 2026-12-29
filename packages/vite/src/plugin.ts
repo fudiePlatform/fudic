@@ -1412,8 +1412,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onFudFile);
       // A catalog that appears or goes away (finding 89): the module compiled before it existed did
       // not watch it — a file that is not there cannot be — so every module is compiled again, and
-      // from then on it watches the catalog it now has. A change to one that was there already
-      // goes through the module's own watch (`addWatchFile` in `transform`).
+      // from then on it watches the catalog it now has. A change to one that was there already is
+      // the same: a `.fud` watches its own, but the module of a `.fudapi`, whose texts are in it
+      // too, is generated and watches none.
       const localesDir = `${slash(join(root, LOCALES_DIR))}/`;
       const onCatalogFile = (file: string): void => {
         const path = slash(file);
@@ -1429,6 +1430,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         server.environments.client.hot.send({ type: 'full-reload', path: '*' });
       };
       server.watcher.on('add', onCatalogFile);
+      server.watcher.on('change', onCatalogFile);
       server.watcher.on('unlink', onCatalogFile);
       server.watcher.on('add', onApiFile);
       server.watcher.on('change', onApiFile);

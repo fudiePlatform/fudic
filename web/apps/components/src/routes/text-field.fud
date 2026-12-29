@@ -99,9 +99,9 @@
   <li>Con <code>.required</code> lleva un asterisco. Explica qué significa una sola vez, al principio del formulario, como en el ejemplo.</li>
 </ul>
 
-<div class="live" lang="en" translate="no">
-  <label for="phone">Phone <small>(optional)</small></label>
-  <fud-text-field id="phone" name="phone" .type="tel" .autocomplete="tel" .help="Only if something goes wrong with your order."></fud-text-field>
+<div class="live">
+  <label for="phone">Teléfono <small>(opcional)</small></label>
+  <fud-text-field id="phone" name="phone" .type="tel" .autocomplete="tel" .help=@t("Solo si algo va mal con tu pedido.")></fud-text-field>
 </div>
 
 <ui-code><pre translate="no"><code>&lt;label for="phone"&gt;Phone &lt;small&gt;(optional)&lt;/small&gt;&lt;/label&gt;
@@ -120,7 +120,7 @@
   <li>El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.</li>
 </ul>
 
-<div class="live" lang="en"><demo-password></demo-password></div>
+<div class="live"><demo-password></demo-password></div>
 
 <ui-code><pre translate="no"><code>@@code {
   import { signal } from "@@fudic/core";

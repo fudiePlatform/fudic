@@ -78,9 +78,9 @@
       "where": "src/routes/summary.fud",
       "at": 12
     },
-    "093d510b": {
-      "source": "Envíalo sin rellenar y pulsa un error: te lleva a su campo. Rellénalo con <0>Saturday</0> como día: el servidor dice que no, y como eso no es de un campo, sale sin enlace.",
-      "translation": "Envíalo sin rellenar y pulsa un error: te lleva a su campo. Rellénalo con <0>Saturday</0> como día: el servidor dice que no, y como eso no es de un campo, sale sin enlace.",
+    "7c2a72c9": {
+      "source": "Envíalo sin rellenar y pulsa un error: te lleva a su campo. Rellénalo con <0>sábado</0> como día: el servidor dice que no, y como eso no es de un campo, sale sin enlace.",
+      "translation": "Envíalo sin rellenar y pulsa un error: te lleva a su campo. Rellénalo con <0>sábado</0> como día: el servidor dice que no, y como eso no es de un campo, sale sin enlace.",
       "where": "src/routes/summary.fud",
       "at": 13
     },

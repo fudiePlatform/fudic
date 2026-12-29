@@ -59,6 +59,7 @@ const CONTACT = `<link rel="layout" href="../layouts/_layout.fud">
 
 const CONTACT_API = `form contactForm
   name  str = ""
+    required  "Escribe tu nombre."
 
 post send
   form contactForm
@@ -106,7 +107,7 @@ const FILES = {
   'src/routes/_error.fud': ERROR_PAGE,
 };
 
-const EN = { 'Hola mundo': 'Hello world', 'Error {status}': 'Failure {status}', 'Sumar uno': 'Add one' };
+const EN = { 'Escribe tu nombre.': 'Write your name.', 'Hola mundo': 'Hello world', 'Error {status}': 'Failure {status}', 'Sumar uno': 'Add one' };
 
 const html = (origin: string, path: string, headers: Record<string, string> = {}): Promise<Response> =>
   fetch(`${origin}${path}`, { headers: { accept: 'text/html', ...headers }, redirect: 'manual' });
@@ -301,6 +302,14 @@ describe('dev, prefixFirstLocale', () => {
     const code = await chunk.text();
     expect(code).toContain('Add one');
     expect(code).not.toContain('Sumar uno');
+  });
+
+  it('the text of a `.fudapi` too, once its catalog is saved', async () => {
+    const texts = async (): Promise<string> => (await server.environments.client.transformRequest('fudic:routes/contact?locale=en'))?.code ?? '';
+    expect(await texts()).toContain('Write your name.');
+    const file = join(root, 'src/locales/en/routes/contact.json');
+    writeFileSync(file, readFileSync(file, 'utf8').replace('Write your name.', 'Type your name.'));
+    await vi.waitFor(async () => expect(await texts()).toContain('Type your name.'), { timeout: 10000 });
   });
 
   it('criterion 34: saving a catalog is seen by /en/… without a restart', async () => {

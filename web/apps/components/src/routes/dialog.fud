@@ -44,7 +44,7 @@
 
 <h2 id="example">Ejemplo</h2>
 
-<div class="live" lang="en"><fud-dialog-example></fud-dialog-example></div>
+<div class="live"><fud-dialog-example></fud-dialog-example></div>
 
 <ui-code>@render fudDialogCode()</ui-code>
 

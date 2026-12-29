@@ -103,9 +103,9 @@
   <li>Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <code>&lt;label for="delivery"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-textarea&gt;</code>. El campo no pinta ninguna.</li>
 </ul>
 
-<div class="live" lang="en" translate="no">
-  <label for="delivery">Delivery notes <small>(optional)</small></label>
-  <fud-textarea id="delivery" name="delivery" .rows=@(2) .help="Where to leave it if you are out."></fud-textarea>
+<div class="live">
+  <label for="delivery">Notas para la entrega <small>(opcional)</small></label>
+  <fud-textarea id="delivery" name="delivery" .rows=@(2) .help=@t("Dónde dejarlo si no estás.")></fud-textarea>
 </div>
 
 <ui-code><pre translate="no"><code>&lt;label for="delivery"&gt;Delivery notes &lt;small&gt;(optional)&lt;/small&gt;&lt;/label&gt;

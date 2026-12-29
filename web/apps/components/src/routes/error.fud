@@ -42,7 +42,7 @@
 
 <p>Elige un día que aún no ha llegado y el error desaparece.</p>
 
-<div class="live" lang="en"><fud-error-example></fud-error-example></div>
+<div class="live"><fud-error-example></fud-error-example></div>
 
 <ui-code>@render fudErrorCode()</ui-code>
 

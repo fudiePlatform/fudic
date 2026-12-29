@@ -28,14 +28,14 @@
 <demo-summary>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
     <form control=@visitForm form:=@bookVisit @fudic:result=@visitForm.$reset()>
-      <fud-text-field .label="Name" .autocomplete="name" control=@visitForm.name></fud-text-field>
-      <fud-text-field .label="Email" .type="email" .autocomplete="email" control=@visitForm.email></fud-text-field>
-      <fud-text-field .label="Day" .help="Saturdays fill up soon." control=@visitForm.day></fud-text-field>
+      <fud-text-field .label=@t("Name") .autocomplete="name" control=@visitForm.name></fud-text-field>
+      <fud-text-field .label=@t("Email") .type="email" .autocomplete="email" control=@visitForm.email></fud-text-field>
+      <fud-text-field .label=@t("Day") .help=@t("Saturdays fill up soon.") control=@visitForm.day></fud-text-field>
       <div class="send">
         <fud-submit>Book</fud-submit>
         <p role="status">@(visitForm.$sent() ? "Your visit is booked." : "")</p>
       </div>
-      <fud-summary .label="Check this:" .issues=@visitForm.$issues()></fud-summary>
+      <fud-summary .label=@t("Check this:") .issues=@visitForm.$issues()></fud-summary>
     </form>
   </template>
 </demo-summary>

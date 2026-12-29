@@ -82,10 +82,10 @@
 
 <p>Una etiqueta tuya la colocas tú. Para ponerla al lado y a la misma altura, basta con una fila:</p>
 
-<div class="live" lang="en" translate="no">
+<div class="live">
   <div class="choice">
     <fud-checkbox id="call" name="call"></fud-checkbox>
-    <label for="call">Call me <small>(before you come)</small></label>
+    <label for="call">Llámame <small>(antes de venir)</small></label>
   </div>
 </div>
 

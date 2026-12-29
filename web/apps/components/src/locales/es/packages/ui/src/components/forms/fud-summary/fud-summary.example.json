@@ -2,7 +2,7 @@
   "fud-summary-example": {
     "4596531b": {
       "source": "Sign up",
-      "translation": "Sign up",
+      "translation": "Registrarme",
       "where": "../../../packages/ui/src/components/forms/fud-summary/fud-summary.example.fud",
       "at": 0
     }

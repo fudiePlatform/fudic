@@ -1,16 +1,52 @@
 {
   "demo-switch": {
+    "fb13b038": {
+      "source": "Weekly summary",
+      "translation": "Weekly summary",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 0
+    },
+    "0f215925": {
+      "source": "Every Monday, by email.",
+      "translation": "Every Monday, by email.",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 1
+    },
+    "e2523dce": {
+      "source": "Security alerts",
+      "translation": "Security alerts",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 2
+    },
+    "876ec117": {
+      "source": "Offers from our partners",
+      "translation": "Offers from our partners",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 3
+    },
+    "c20bf711": {
+      "source": "Beta features",
+      "translation": "Beta features",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 4
+    },
+    "c24f3c28": {
+      "source": "Not in your plan.",
+      "translation": "Not in your plan.",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 5
+    },
     "2c016d63": {
       "source": "Save",
       "translation": "Save",
       "where": "src/components/demo-switch/demo-switch.fud",
-      "at": 0
+      "at": 6
     },
     "9aa16cfb": {
       "source": "Your settings are saved.",
       "translation": "Your settings are saved.",
       "where": "src/components/demo-switch/demo-switch.fud",
-      "at": 1
+      "at": 7
     }
   },
   "settingsForm.alerts.needed-by-team": {

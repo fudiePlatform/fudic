@@ -3,11 +3,11 @@
 @code {
   import { signal } from "@fudic/core";
 
-  const message = signal("Choose a date after today.");
+  const message = signal(t("Choose a date after today."));
 
   function check(event: Event) {
     const { value } = event.currentTarget as HTMLInputElement;
-    message.set(value > new Date().toISOString().slice(0, 10) ? "" : "Choose a date after today.");
+    message.set(value > new Date().toISOString().slice(0, 10) ? "" : t("Choose a date after today."));
   }
 }
 

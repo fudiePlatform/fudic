@@ -27,10 +27,10 @@
 <demo-switch>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
     <form control=@settingsForm form:=@saveSettings>
-      <fud-switch .label="Weekly summary" .help="Every Monday, by email." control=@settingsForm.weekly></fud-switch>
-      <fud-switch .label="Security alerts" control=@settingsForm.alerts></fud-switch>
-      <fud-switch .label="Offers from our partners" control=@settingsForm.offers></fud-switch>
-      <fud-switch .label="Beta features" .help="Not in your plan." .disabled=@(true)></fud-switch>
+      <fud-switch .label=@t("Weekly summary") .help=@t("Every Monday, by email.") control=@settingsForm.weekly></fud-switch>
+      <fud-switch .label=@t("Security alerts") control=@settingsForm.alerts></fud-switch>
+      <fud-switch .label=@t("Offers from our partners") control=@settingsForm.offers></fud-switch>
+      <fud-switch .label=@t("Beta features") .help=@t("Not in your plan.") .disabled=@(true)></fud-switch>
       <div class="send">
         <fud-submit>Save</fud-submit>
         <p role="status">@(settingsForm.$sent() ? "Your settings are saved." : "")</p>

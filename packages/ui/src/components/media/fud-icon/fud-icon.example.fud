@@ -21,7 +21,7 @@
       <fud-icon .name="close" .size="md"></fud-icon>
       <fud-icon .name="close" .size="lg"></fud-icon>
       <span class="accent"><fud-icon .name="close"></fud-icon> In the colour of its text</span>
-      <fud-icon .size="lg" .label="In stock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="teal"/></svg></fud-icon>
+      <fud-icon .size="lg" .label=@t("In stock")><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="teal"/></svg></fud-icon>
     </div>
   </template>
 </fud-icon-example>

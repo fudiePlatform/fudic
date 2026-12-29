@@ -24,14 +24,14 @@
       &lt;fud-button .variant=&quot;ghost&quot;&gt;Skip&lt;/fud-button&gt;
       &lt;fud-button .variant=&quot;danger&quot;&gt;Delete&lt;/fud-button&gt;
       &lt;fud-button .disabled=true&gt;Not yet&lt;/fud-button&gt;
-      &lt;fud-button .loading=true .loadingLabel=&quot;Sending&quot;&gt;Send&lt;/fud-button&gt;
+      &lt;fud-button .loading=true .loadingLabel=@@t(&quot;Sending&quot;)&gt;Send&lt;/fud-button&gt;
     &lt;/div&gt;
     &lt;div class=&quot;row&quot;&gt;
       &lt;fud-button .size=&quot;sm&quot;&gt;Small&lt;/fud-button&gt;
       &lt;fud-button .size=&quot;lg&quot;&gt;Large&lt;/fud-button&gt;
       &lt;fud-button .variant=&quot;secondary&quot;&gt;&lt;fud-icon slot=&quot;start&quot; .name=&quot;close&quot;&gt;&lt;/fud-icon&gt;Clear&lt;/fud-button&gt;
-      &lt;fud-button .variant=&quot;ghost&quot; .label=&quot;Close&quot;&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-button&gt;
-      &lt;fud-button .round=true .label=&quot;Dismiss&quot;&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-button&gt;
+      &lt;fud-button .variant=&quot;ghost&quot; .label=@@t(&quot;Close&quot;)&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-button&gt;
+      &lt;fud-button .round=true .label=@@t(&quot;Dismiss&quot;)&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-button&gt;
       &lt;fud-button .variant=&quot;secondary&quot; .round=true&gt;Round&lt;/fud-button&gt;
     &lt;/div&gt;
     &lt;fud-button .block=true&gt;As wide as its place&lt;/fud-button&gt;
@@ -85,7 +85,7 @@
       &lt;fud-link-button .href=&quot;/components/&quot;&gt;Every component&lt;/fud-link-button&gt;
       &lt;fud-link-button .href=&quot;/components/icon&quot; .variant=&quot;secondary&quot;&gt;The icon&lt;/fud-link-button&gt;
       &lt;fud-link-button .href=&quot;/components/spinner&quot; .variant=&quot;ghost&quot;&gt;The spinner&lt;/fud-link-button&gt;
-      &lt;fud-link-button .href=&quot;/components/&quot; .variant=&quot;secondary&quot; .round=true .label=&quot;Close&quot;&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-link-button&gt;
+      &lt;fud-link-button .href=&quot;/components/&quot; .variant=&quot;secondary&quot; .round=true .label=@@t(&quot;Close&quot;)&gt;&lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;&lt;/fud-link-button&gt;
     &lt;/div&gt;
   &lt;/template&gt;
 &lt;/fud-link-button-example&gt;</code></pre>
@@ -125,11 +125,11 @@
 
   function sent(event: Event) {
     event.preventDefault();
-    said.set(&quot;Sent.&quot;);
+    said.set(t(&quot;Sent.&quot;));
   }
 
   function emptied() {
-    said.set(&quot;The form is empty.&quot;);
+    said.set(t(&quot;The form is empty.&quot;));
   }
 }
 
@@ -201,7 +201,7 @@
 
   function sent(event: Event) {
     event.preventDefault();
-    said.set(&quot;Sent.&quot;);
+    said.set(t(&quot;Sent.&quot;));
   }
 }
 
@@ -287,7 +287,7 @@
     &lt;div class=&quot;row&quot;&gt;
       &lt;fud-spinner .size=&quot;sm&quot;&gt;&lt;/fud-spinner&gt;
       &lt;fud-spinner .size=&quot;md&quot;&gt;&lt;/fud-spinner&gt;
-      &lt;fud-spinner .size=&quot;lg&quot; .label=&quot;Loading&quot;&gt;&lt;/fud-spinner&gt;
+      &lt;fud-spinner .size=&quot;lg&quot; .label=@@t(&quot;Loading&quot;)&gt;&lt;/fud-spinner&gt;
       &lt;span class=&quot;accent&quot;&gt;&lt;fud-spinner&gt;&lt;/fud-spinner&gt; Saving…&lt;/span&gt;
     &lt;/div&gt;
   &lt;/template&gt;
@@ -441,11 +441,11 @@
 @@code {
   import { signal } from &quot;@@fudic/core&quot;;
 
-  const message = signal(&quot;Choose a date after today.&quot;);
+  const message = signal(t(&quot;Choose a date after today.&quot;));
 
   function check(event: Event) {
     const { value } = event.currentTarget as HTMLInputElement;
-    message.set(value &gt; new Date().toISOString().slice(0, 10) ? &quot;&quot; : &quot;Choose a date after today.&quot;);
+    message.set(value &gt; new Date().toISOString().slice(0, 10) ? &quot;&quot; : t(&quot;Choose a date after today.&quot;));
   }
 }
 
@@ -515,14 +515,14 @@
 &lt;demo-summary&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@visitForm form:=@@bookVisit @@fudic:result=@@visitForm.$reset()&gt;
-      &lt;fud-text-field .label=&quot;Name&quot; .autocomplete=&quot;name&quot; control=@@visitForm.name&gt;&lt;/fud-text-field&gt;
-      &lt;fud-text-field .label=&quot;Email&quot; .type=&quot;email&quot; .autocomplete=&quot;email&quot; control=@@visitForm.email&gt;&lt;/fud-text-field&gt;
-      &lt;fud-text-field .label=&quot;Day&quot; .help=&quot;Saturdays fill up soon.&quot; control=@@visitForm.day&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field .label=@@t(&quot;Name&quot;) .autocomplete=&quot;name&quot; control=@@visitForm.name&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field .label=@@t(&quot;Email&quot;) .type=&quot;email&quot; .autocomplete=&quot;email&quot; control=@@visitForm.email&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field .label=@@t(&quot;Day&quot;) .help=@@t(&quot;Saturdays fill up soon.&quot;) control=@@visitForm.day&gt;&lt;/fud-text-field&gt;
       &lt;div class=&quot;send&quot;&gt;
         &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
         &lt;p role=&quot;status&quot;&gt;@@(visitForm.$sent() ? &quot;Your visit is booked.&quot; : &quot;&quot;)&lt;/p&gt;
       &lt;/div&gt;
-      &lt;fud-summary .label=&quot;Check this:&quot; .issues=@@visitForm.$issues()&gt;&lt;/fud-summary&gt;
+      &lt;fud-summary .label=@@t(&quot;Check this:&quot;) .issues=@@visitForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
   &lt;/template&gt;
 &lt;/demo-summary&gt;</code></pre>
@@ -577,10 +577,10 @@
 &lt;demo-switch&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@settingsForm form:=@@saveSettings&gt;
-      &lt;fud-switch .label=&quot;Weekly summary&quot; .help=&quot;Every Monday, by email.&quot; control=@@settingsForm.weekly&gt;&lt;/fud-switch&gt;
-      &lt;fud-switch .label=&quot;Security alerts&quot; control=@@settingsForm.alerts&gt;&lt;/fud-switch&gt;
-      &lt;fud-switch .label=&quot;Offers from our partners&quot; control=@@settingsForm.offers&gt;&lt;/fud-switch&gt;
-      &lt;fud-switch .label=&quot;Beta features&quot; .help=&quot;Not in your plan.&quot; .disabled=@@(true)&gt;&lt;/fud-switch&gt;
+      &lt;fud-switch .label=@@t(&quot;Weekly summary&quot;) .help=@@t(&quot;Every Monday, by email.&quot;) control=@@settingsForm.weekly&gt;&lt;/fud-switch&gt;
+      &lt;fud-switch .label=@@t(&quot;Security alerts&quot;) control=@@settingsForm.alerts&gt;&lt;/fud-switch&gt;
+      &lt;fud-switch .label=@@t(&quot;Offers from our partners&quot;) control=@@settingsForm.offers&gt;&lt;/fud-switch&gt;
+      &lt;fud-switch .label=@@t(&quot;Beta features&quot;) .help=@@t(&quot;Not in your plan.&quot;) .disabled=@@(true)&gt;&lt;/fud-switch&gt;
       &lt;div class=&quot;send&quot;&gt;
         &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
         &lt;p role=&quot;status&quot;&gt;@@(settingsForm.$sent() ? &quot;Your settings are saved.&quot; : &quot;&quot;)&lt;/p&gt;
@@ -859,7 +859,7 @@
       &lt;fud-icon .name=&quot;close&quot; .size=&quot;md&quot;&gt;&lt;/fud-icon&gt;
       &lt;fud-icon .name=&quot;close&quot; .size=&quot;lg&quot;&gt;&lt;/fud-icon&gt;
       &lt;span class=&quot;accent&quot;&gt;&lt;fud-icon .name=&quot;close&quot;&gt;&lt;/fud-icon&gt; In the colour of its text&lt;/span&gt;
-      &lt;fud-icon .size=&quot;lg&quot; .label=&quot;In stock&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot; fill=&quot;teal&quot;/&gt;&lt;/svg&gt;&lt;/fud-icon&gt;
+      &lt;fud-icon .size=&quot;lg&quot; .label=@@t(&quot;In stock&quot;)&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot; fill=&quot;teal&quot;/&gt;&lt;/svg&gt;&lt;/fud-icon&gt;
     &lt;/div&gt;
   &lt;/template&gt;
 &lt;/fud-icon-example&gt;</code></pre>
@@ -900,7 +900,7 @@
 
   function answered(event: Event) {
     const { detail } = event as CustomEvent&lt;string&gt;;
-    said.set(detail === &quot;delete&quot; ? &quot;Deleted.&quot; : &quot;Nothing was deleted.&quot;);
+    said.set(detail === &quot;delete&quot; ? t(&quot;Deleted.&quot;) : t(&quot;Nothing was deleted.&quot;));
   }
 
   // What a server would say: ana@@example.com is already in, and the dialog stays open to tell it.
@@ -908,11 +908,11 @@
     event.preventDefault();
     const email = String(new FormData(event.currentTarget as HTMLFormElement).get(&quot;email&quot;));
     if (email === &quot;ana@@example.com&quot;) {
-      problem.set(&quot;Ana is already in the project.&quot;);
+      problem.set(t(&quot;Ana is already in the project.&quot;));
       return;
     }
     problem.set(&quot;&quot;);
-    said.set(`Invited: ${email}`);
+    said.set(t(&quot;Invited: {email}&quot;, { email }));
     inviting.set(false);
   }
 
@@ -991,13 +991,13 @@
 &lt;fud-dialog-example&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p label select input&quot;&gt;
     &lt;div class=&quot;row&quot;&gt;
-      &lt;fud-dialog .title=&quot;Delete the project?&quot; .alert=@@(true) @@close=@@answered&gt;
+      &lt;fud-dialog .title=@@t(&quot;Delete the project?&quot;) .closeLabel=@@t(&quot;Close&quot;) .alert=@@(true) @@close=@@answered&gt;
         &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;danger&quot;&gt;Delete…&lt;/fud-button&gt;
         &lt;p&gt;Its files and its history are deleted too. This cannot be undone.&lt;/p&gt;
         &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
         &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; data-value=&quot;delete&quot;&gt;Delete&lt;/fud-button&gt;
       &lt;/fud-dialog&gt;
-      &lt;fud-dialog .title=&quot;Invite someone&quot; .open=@@inviting&gt;
+      &lt;fud-dialog .title=@@t(&quot;Invite someone&quot;) .closeLabel=@@t(&quot;Close&quot;) .open=@@inviting&gt;
         &lt;fud-button slot=&quot;trigger&quot;&gt;Invite…&lt;/fud-button&gt;
         &lt;form id=&quot;invite&quot; @@submit=@@invite @@reset=@@forget&gt;
           &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;off&quot; required&gt;&lt;/label&gt;
@@ -1028,7 +1028,7 @@
           &lt;option&gt;bottom-end&lt;/option&gt;
         &lt;/select&gt;
       &lt;/div&gt;
-      &lt;fud-dialog .title=&quot;Share&quot; .placement=@@placement() .edge=@@edge()&gt;
+      &lt;fud-dialog .title=@@t(&quot;Share&quot;) .closeLabel=@@t(&quot;Close&quot;) .placement=@@placement() .edge=@@edge()&gt;
         &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;secondary&quot;&gt;Open it there&lt;/fud-button&gt;
         &lt;p&gt;Whoever has the link can see the project.&lt;/p&gt;
         &lt;fud-button slot=&quot;actions&quot;&gt;Copy the link&lt;/fud-button&gt;

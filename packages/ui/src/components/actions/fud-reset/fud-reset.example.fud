@@ -8,11 +8,11 @@
 
   function sent(event: Event) {
     event.preventDefault();
-    said.set("Sent.");
+    said.set(t("Sent."));
   }
 
   function emptied() {
-    said.set("The form is empty.");
+    said.set(t("The form is empty."));
   }
 }
 

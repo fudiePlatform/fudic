@@ -4,7 +4,7 @@
       "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "translation": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "where": "src/routes/text-field.fud",
-      "at": 48
+      "at": 50
     },
     "82603725": {
       "source": "Los textos de la vista se traducen solos. Solo llevan <0><1>t()</1></0> los que van en una prop o en el código.",
@@ -222,95 +222,107 @@
       "where": "src/routes/text-field.fud",
       "at": 35
     },
+    "c8234862": {
+      "source": "Teléfono <0>(opcional)</0>",
+      "translation": "Teléfono <0>(opcional)</0>",
+      "where": "src/routes/text-field.fud",
+      "at": 36
+    },
+    "06f05ac9": {
+      "source": "Solo si algo va mal con tu pedido.",
+      "translation": "Solo si algo va mal con tu pedido.",
+      "where": "src/routes/text-field.fud",
+      "at": 37
+    },
     "c8c0ccca": {
       "source": "El campo no trae el botón de mostrarla: así, los demás campos no cargan con él, y sus palabras las pones tú, en tu idioma.",
       "translation": "El campo no trae el botón de mostrarla: así, los demás campos no cargan con él, y sus palabras las pones tú, en tu idioma.",
       "where": "src/routes/text-field.fud",
-      "at": 36
+      "at": 38
     },
     "1a4ae97b": {
       "source": "Ponlo en <0>slot=\"end\"</0>, y que cambie <1>.type</1>. Lo escrito se queda.",
       "translation": "Ponlo en <0>slot=\"end\"</0>, y que cambie <1>.type</1>. Lo escrito se queda.",
       "where": "src/routes/text-field.fud",
-      "at": 37
+      "at": 39
     },
     "661ec418": {
       "source": "Los iconos <0>eye</0> y <1>eye-off</1> vienen con la guía. Como el botón solo tiene un icono, su <2>.label</2> dice qué hace.",
       "translation": "Los iconos <0>eye</0> y <1>eye-off</1> vienen con la guía. Como el botón solo tiene un icono, su <2>.label</2> dice qué hace.",
       "where": "src/routes/text-field.fud",
-      "at": 38
+      "at": 40
     },
     "45a4d680": {
       "source": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
       "translation": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
       "where": "src/routes/text-field.fud",
-      "at": 39
+      "at": 41
     },
     "5c032ca5": {
       "source": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "translation": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "where": "src/routes/text-field.fud",
-      "at": 40
+      "at": 42
     },
     "453e0197": {
       "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "translation": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "where": "src/routes/text-field.fud",
-      "at": 41
+      "at": 43
     },
     "1a6fce70": {
       "source": "Al enviar un formulario con algo mal, el foco va al primer campo que lo está, lo diga el navegador o tu servidor. Si mientras tanto has ido a otro sitio, te quedas donde estás.",
       "translation": "Al enviar un formulario con algo mal, el foco va al primer campo que lo está, lo diga el navegador o tu servidor. Si mientras tanto has ido a otro sitio, te quedas donde estás.",
       "where": "src/routes/text-field.fud",
-      "at": 42
+      "at": 44
     },
     "757cd514": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "where": "src/routes/text-field.fud",
-      "at": 43
+      "at": 45
     },
     "677034d8": {
       "source": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
       "translation": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
       "where": "src/routes/text-field.fud",
-      "at": 44
+      "at": 46
     },
     "b65c1263": {
       "source": "En el móvil, <0>.type</0> elige el teclado. Cuando no basta, dilo con <1>.inputmode</1>: <2>numeric</2> para un número entero, <3>decimal</3> para un precio con céntimos. <4>.pattern</4> no lo cambia.",
       "translation": "En el móvil, <0>.type</0> elige el teclado. Cuando no basta, dilo con <1>.inputmode</1>: <2>numeric</2> para un número entero, <3>decimal</3> para un precio con céntimos. <4>.pattern</4> no lo cambia.",
       "where": "src/routes/text-field.fud",
-      "at": 45
+      "at": 47
     },
     "754de3d3": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "where": "src/routes/text-field.fud",
-      "at": 46
+      "at": 48
     },
     "58f56d03": {
       "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "translation": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "where": "src/routes/text-field.fud",
-      "at": 47
+      "at": 49
     },
     "6fc3bd01": {
       "source": "<0>Los catálogos</0>: traducir los mensajes del campo.",
       "translation": "<0>Los catálogos</0>: traducir los mensajes del campo.",
       "where": "src/routes/text-field.fud",
-      "at": 49
+      "at": 51
     },
     "60d541e3": {
       "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "translation": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "where": "src/routes/text-field.fud",
-      "at": 50
+      "at": 52
     },
     "99d38df1": {
       "source": "<0>Middlewares y cadena</0>: <1>csrf</1>, para que otra web no llame a tus funciones con la sesión del usuario.",
       "translation": "<0>Middlewares y cadena</0>: <1>csrf</1>, para que otra web no llame a tus funciones con la sesión del usuario.",
       "where": "src/routes/text-field.fud",
-      "at": 51
+      "at": 53
     }
   }
 }

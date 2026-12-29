@@ -1,28 +1,40 @@
 {
   "fud-reset-example": {
-    "ca69d9ca": {
-      "source": "Name",
-      "translation": "Name",
+    "58ebf95e": {
+      "source": "Sent.",
+      "translation": "Enviado.",
       "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
       "at": 0
     },
-    "1601d023": {
-      "source": "Email",
-      "translation": "Email",
+    "7ef59cb5": {
+      "source": "The form is empty.",
+      "translation": "El formulario está vacío.",
       "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
       "at": 1
     },
-    "6e92dea6": {
-      "source": "Send",
-      "translation": "Send",
+    "ca69d9ca": {
+      "source": "Name",
+      "translation": "Nombre",
       "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
       "at": 2
     },
-    "3823ffc4": {
-      "source": "Clear",
-      "translation": "Clear",
+    "1601d023": {
+      "source": "Email",
+      "translation": "Correo",
       "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
       "at": 3
+    },
+    "6e92dea6": {
+      "source": "Send",
+      "translation": "Enviar",
+      "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
+      "at": 4
+    },
+    "3823ffc4": {
+      "source": "Clear",
+      "translation": "Vaciar",
+      "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
+      "at": 5
     }
   }
 }

@@ -1,10 +1,16 @@
 {
   "fud-error-example": {
-    "56101e92": {
-      "source": "Day of the visit",
-      "translation": "Day of the visit",
+    "d2aaf290": {
+      "source": "Choose a date after today.",
+      "translation": "Elige una fecha posterior a hoy.",
       "where": "../../../packages/ui/src/components/forms/fud-error/fud-error.example.fud",
       "at": 0
+    },
+    "56101e92": {
+      "source": "Day of the visit",
+      "translation": "Día de la visita",
+      "where": "../../../packages/ui/src/components/forms/fud-error/fud-error.example.fud",
+      "at": 1
     }
   }
 }

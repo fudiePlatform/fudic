@@ -14,7 +14,7 @@ subscribe.handle((ctx) => {
 });
 
 bookVisit.handle((ctx) => {
-  if (/^sat/iu.test(ctx.form.$value().day)) throw BookVisitFails.full();
+  if (/^(sat|s[aá]b)/iu.test(ctx.form.$value().day)) throw BookVisitFails.full();
 });
 
 sendMessage.handle((ctx) => {

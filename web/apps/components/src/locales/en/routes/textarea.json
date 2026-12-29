@@ -210,65 +210,77 @@
       "where": "src/routes/textarea.fud",
       "at": 34
     },
+    "65fe608c": {
+      "source": "Notas para la entrega <0>(opcional)</0>",
+      "translation": "Delivery notes <0>(optional)</0>",
+      "where": "src/routes/textarea.fud",
+      "at": 35
+    },
+    "d7ffbd00": {
+      "source": "Dónde dejarlo si no estás.",
+      "translation": "Where to leave it if you are out.",
+      "where": "src/routes/textarea.fud",
+      "at": 36
+    },
     "c3eed41f": {
       "source": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "translation": "Pressing the label goes to the field, whether it is inside or outside.",
       "where": "src/routes/textarea.fud",
-      "at": 35
+      "at": 37
     },
     "14a6bcf0": {
       "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "translation": "A screen reader reads the help and, when there is one, the error.",
       "where": "src/routes/textarea.fud",
-      "at": 36
+      "at": 38
     },
     "531dedd6": {
       "source": "Intro hace una línea nueva y no envía el formulario.",
       "translation": "Enter makes a new line and does not send the form.",
       "where": "src/routes/textarea.fud",
-      "at": 37
+      "at": 39
     },
     "2bab0f54": {
       "source": "Al enviar con algo mal, el foco va al primer campo que lo está.",
       "translation": "When it is sent with something wrong, the focus goes to the first field that is.",
       "where": "src/routes/textarea.fud",
-      "at": 38
+      "at": 40
     },
     "65d3f3bf": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "The room of the error is already there: the form does not jump when it comes.",
       "where": "src/routes/textarea.fud",
-      "at": 39
+      "at": 41
     },
     "e9841b01": {
       "source": "Crecer, la etiqueta, la ayuda y el aspecto no usan JavaScript. El campo lo descarga para pertenecer a su formulario, porque un <0><textarea></0> dentro de un shadow root no se envía con el de fuera. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <1>no al cargar la página</1>.",
       "translation": "Growing, the label, the help and the look use no JavaScript. The field downloads it to belong to its form, because a <0><textarea></0> inside a shadow root is not sent with the one outside. Its code runs when somebody touches it or when the form is sent, <1>not when the page loads</1>.",
       "where": "src/routes/textarea.fud",
-      "at": 40
+      "at": 42
     },
     "20e966a8": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
       "where": "src/routes/textarea.fud",
-      "at": 41
+      "at": 43
     },
     "1082a4f9": {
       "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "translation": "<0>Submitting to the server</0>: <1>form:=</1>, and the errors that stay in the form.",
       "where": "src/routes/textarea.fud",
-      "at": 42
+      "at": 44
     },
     "3c820834": {
       "source": "<0>Los catálogos</0>: traducir los mensajes del campo.",
       "translation": "<0>Catalogs</0>: translating the messages of the field.",
       "where": "src/routes/textarea.fud",
-      "at": 43
+      "at": 45
     },
     "74f39075": {
       "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "translation": "<0>Form-associated controls</0>: how a field like this one is made.",
       "where": "src/routes/textarea.fud",
-      "at": 44
+      "at": 46
     }
   }
 }

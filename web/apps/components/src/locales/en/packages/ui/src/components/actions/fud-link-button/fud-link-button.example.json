@@ -17,6 +17,12 @@
       "translation": "The spinner",
       "where": "../../../packages/ui/src/components/actions/fud-link-button/fud-link-button.example.fud",
       "at": 2
+    },
+    "81ff30ad": {
+      "source": "Close",
+      "translation": "Close",
+      "where": "../../../packages/ui/src/components/actions/fud-link-button/fud-link-button.example.fud",
+      "at": 3
     }
   }
 }

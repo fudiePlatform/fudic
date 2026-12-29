@@ -19,7 +19,7 @@
     <div class="row">
       <fud-spinner .size="sm"></fud-spinner>
       <fud-spinner .size="md"></fud-spinner>
-      <fud-spinner .size="lg" .label="Loading"></fud-spinner>
+      <fud-spinner .size="lg" .label=@t("Loading")></fud-spinner>
       <span class="accent"><fud-spinner></fud-spinner> Saving…</span>
     </div>
   </template>

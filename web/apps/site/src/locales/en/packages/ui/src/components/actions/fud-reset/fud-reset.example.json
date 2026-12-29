@@ -1,28 +1,40 @@
 {
   "fud-reset-example": {
+    "58ebf95e": {
+      "source": "Sent.",
+      "translation": "Sent.",
+      "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
+      "at": 0
+    },
+    "7ef59cb5": {
+      "source": "The form is empty.",
+      "translation": "The form is empty.",
+      "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
+      "at": 1
+    },
     "ca69d9ca": {
       "source": "Name",
       "translation": "Name",
       "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
-      "at": 0
+      "at": 2
     },
     "1601d023": {
       "source": "Email",
       "translation": "Email",
       "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
-      "at": 1
+      "at": 3
     },
     "6e92dea6": {
       "source": "Send",
       "translation": "Send",
       "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
-      "at": 2
+      "at": 4
     },
     "3823ffc4": {
       "source": "Clear",
       "translation": "Clear",
       "where": "../../../packages/ui/src/components/actions/fud-reset/fud-reset.example.fud",
-      "at": 3
+      "at": 5
     }
   }
 }

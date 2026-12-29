@@ -1,22 +1,58 @@
 {
   "demo-switch": {
-    "2c016d63": {
-      "source": "Save",
-      "translation": "Save",
+    "fb13b038": {
+      "source": "Weekly summary",
+      "translation": "Resumen semanal",
       "where": "src/components/demo-switch/demo-switch.fud",
       "at": 0
     },
-    "9aa16cfb": {
-      "source": "Your settings are saved.",
-      "translation": "Your settings are saved.",
+    "0f215925": {
+      "source": "Every Monday, by email.",
+      "translation": "Cada lunes, por correo.",
       "where": "src/components/demo-switch/demo-switch.fud",
       "at": 1
+    },
+    "e2523dce": {
+      "source": "Security alerts",
+      "translation": "Avisos de seguridad",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 2
+    },
+    "876ec117": {
+      "source": "Offers from our partners",
+      "translation": "Ofertas de otras empresas",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 3
+    },
+    "c20bf711": {
+      "source": "Beta features",
+      "translation": "Funciones en pruebas",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 4
+    },
+    "c24f3c28": {
+      "source": "Not in your plan.",
+      "translation": "No está en tu plan.",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 5
+    },
+    "2c016d63": {
+      "source": "Save",
+      "translation": "Guardar",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 6
+    },
+    "9aa16cfb": {
+      "source": "Your settings are saved.",
+      "translation": "Tus ajustes están guardados.",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 7
     }
   },
   "settingsForm.alerts.needed-by-team": {
     "93c014c1": {
       "source": "Your team needs them on.",
-      "translation": "Your team needs them on.",
+      "translation": "Tu equipo los necesita activados.",
       "where": "src/components/demo-switch/demo-switch.fudapi",
       "at": 0
     }

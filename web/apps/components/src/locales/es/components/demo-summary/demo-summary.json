@@ -2,29 +2,59 @@
   "bookVisit.full": {
     "c291116a": {
       "source": "We are full that day. Choose another one.",
-      "translation": "We are full that day. Choose another one.",
+      "translation": "Ese día está completo. Elige otro.",
       "where": "src/components/demo-summary/demo-summary.fudapi",
       "at": 4
     }
   },
   "demo-summary": {
-    "67dd9319": {
-      "source": "Book",
-      "translation": "Book",
+    "c023922e": {
+      "source": "Name",
+      "translation": "Nombre",
       "where": "src/components/demo-summary/demo-summary.fud",
       "at": 0
     },
-    "4aef4898": {
-      "source": "Your visit is booked.",
-      "translation": "Your visit is booked.",
+    "348083a0": {
+      "source": "Email",
+      "translation": "Correo",
       "where": "src/components/demo-summary/demo-summary.fud",
       "at": 1
+    },
+    "bbffa794": {
+      "source": "Day",
+      "translation": "Día",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 2
+    },
+    "76b5705a": {
+      "source": "Saturdays fill up soon.",
+      "translation": "Los sábados se llenan pronto.",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 3
+    },
+    "67dd9319": {
+      "source": "Book",
+      "translation": "Reservar",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 4
+    },
+    "4aef4898": {
+      "source": "Your visit is booked.",
+      "translation": "Tu visita está reservada.",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 5
+    },
+    "e37145fa": {
+      "source": "Check this:",
+      "translation": "Revisa esto:",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 6
     }
   },
   "visitForm.day.required": {
     "06e9b809": {
       "source": "Say which day you are coming.",
-      "translation": "Say which day you are coming.",
+      "translation": "Di qué día vienes.",
       "where": "src/components/demo-summary/demo-summary.fudapi",
       "at": 3
     }
@@ -32,7 +62,7 @@
   "visitForm.email.pattern": {
     "e578eda3": {
       "source": "That does not look like an email.",
-      "translation": "That does not look like an email.",
+      "translation": "Eso no parece un correo.",
       "where": "src/components/demo-summary/demo-summary.fudapi",
       "at": 2
     }
@@ -40,7 +70,7 @@
   "visitForm.email.required": {
     "91a5c026": {
       "source": "Write your email.",
-      "translation": "Write your email.",
+      "translation": "Escribe tu correo.",
       "where": "src/components/demo-summary/demo-summary.fudapi",
       "at": 1
     }
@@ -48,7 +78,7 @@
   "visitForm.name.required": {
     "babe6107": {
       "source": "Write your name.",
-      "translation": "Write your name.",
+      "translation": "Escribe tu nombre.",
       "where": "src/components/demo-summary/demo-summary.fudapi",
       "at": 0
     }
