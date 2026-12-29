@@ -256,15 +256,19 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 | 4 | Número | `bindNumber`, reglas `min` y `max` | − y + con mínimo, máximo y paso |
 | 5 | Fecha y hora | `bindText` sirve | componente aparte (Pedro, 2026-12-29): el campo de texto está en `locked` y no se reabre. Uno solo con `type`, `min` y `max`, sobre `field.css` y el selector del navegador |
 | 6 | Ficheros | `bindFile`, reglas `accept` y `max-size`, subidas | lista, quitar y arrastrar |
-| 7 | Slider, un extremo | `bindNumber` | enseñar el valor |
+| 7 | Slider | `bindNumber` | de uno y de dos extremos, con su valor a la vista |
 | 8 | Tarjetas para elegir | radio y casilla | uno solo para una o varias opciones |
-| 9 | Combobox | nada | se hace (Pedro, 2026-12-29). Para buscar en una lista muy larga o en el servidor; el resto es del select. Con JavaScript propio |
-| 10 | Selección múltiple | varias casillas con el mismo `name` | con pocas opciones ya está hecho. Con muchas, va sobre el combobox |
-| 11 | Calendario y rango de fechas | nada | solo si no basta el del navegador |
+| 9 | Combobox | nada | teclado, filtro y resultados del servidor. Con JavaScript propio |
+| 10 | Selección múltiple | `bindSelectMultiple` | sobre el combobox, con etiquetas que se quitan |
+| 11 | Calendario y rango de fechas | nada | propio, con teclado. Con JavaScript propio |
+| 12 | Contraseña | la demo de `fud-text-field` | enseñarla y ocultarla, ya dentro |
+| 13 | Búsqueda | `<search>` y `type="search"` | botón de borrar |
+| 14 | Código de un solo uso | `autocomplete="one-time-code"` | un solo campo que se ve como casillas |
+| 15 | Color | `bindText` sirve | la muestra y su valor escrito |
+| 16 | Valoración | radio | se lee «3 de 5» |
 
-**No hacen falta como componente**, porque `fud-text-field` ya lo hace: contraseña (la demo de su página), búsqueda
-(`type="search"`), código de un solo uso (`autocomplete="one-time-code"`) y campo con añadidos (`slot="start"` y `"end"`).
-**Solo si se piden:** color, valoración y slider de dos extremos.
+**Se hacen todos** (Pedro, 2026-12-29). Fudic sale con una suite completa y muy buena: ninguno espera a «un caso real», ni se quita porque
+otro haga algo parecido. El campo con añadidos ya está: son los huecos `start` y `end` de `fud-text-field`.
 
 Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
 
