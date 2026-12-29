@@ -585,7 +585,7 @@
 <tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>email</code>, <code>given-name</code>, <code>one-time-code</code>… (WCAG 1.3.5).</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>minlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The fewest characters it takes, for the rules of the browser.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>maxlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most characters it lets write.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>counter</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The limit it counts up to: <code>480 / 500</code>, beside the help. Without it there is no counter. It stops nobody: what does is <code>maxlength</code>, or the rule of your form. A screen reader hears it near the end.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>counter</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The limit it counts up to: <code>480 / 500</code>, beside the help. Without it there is no counter. With a control, it comes with the first touch. It stops nobody: what does is <code>maxlength</code>, or the rule of your form. A screen reader hears it near the end.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>pattern</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The regular expression it has to match, for the rules of the browser. Say it in <code>help</code> too.</td></tr>
 </tbody>
 </table></div>
@@ -695,7 +695,7 @@
 <tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>street-address</code>, for example (WCAG 1.3.5).</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>minlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The fewest characters it takes, for the rules of the browser.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>maxlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most characters it lets write.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>counter</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The limit it counts up to: <code>480 / 500</code>, beside the help. Without it there is no counter. It stops nobody: what does is <code>maxlength</code>, or the rule of your form. A screen reader hears it near the end.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>counter</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The limit it counts up to: <code>480 / 500</code>, beside the help. Without it there is no counter. With a control, it comes with the first touch. It stops nobody: what does is <code>maxlength</code>, or the rule of your form. A screen reader hears it near the end.</td></tr>
 </tbody>
 </table></div>
 

@@ -325,6 +325,8 @@ describe('frameworkAttributesOf (criterion 13)', () => {
       ...frameworkAttributesOf(pageElement('<form control="x"></form>', 'form')),
       ...frameworkAttributesOf(pageElement('<p error="x"></p>', 'p')),
       ...frameworkAttributesOf(pageElement('<input>', 'input')),
+      ...frameworkAttributesOf(pageElement('<i data-count="10"></i>', 'i')),
+      ...frameworkAttributesOf(pageElement('<x-send></x-send>', 'x-send')),
     ]);
     for (const attr of written) expect(listed, `@fudic/forms writes ${attr}`).toContain(attr);
   });

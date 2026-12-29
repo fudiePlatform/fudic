@@ -181,11 +181,14 @@ export function followField(
   fields.set(host, field);
   field.addEventListener('input', input);
   field.addEventListener('change', change);
+  // Left as it was, there is no change to hear: an empty one that has to be filled in is told too.
+  field.addEventListener('focusout', say);
   host.addEventListener('invalid', invalid);
   report(host, internals, field, message);
   return () => {
     field.removeEventListener('input', input);
     field.removeEventListener('change', change);
+    field.removeEventListener('focusout', say);
     host.removeEventListener('invalid', invalid);
   };
 }

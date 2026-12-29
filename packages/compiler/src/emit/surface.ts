@@ -61,7 +61,9 @@ const FIELDS = new Set(['input', 'select', 'textarea', 'fieldset']);
  * - any form field, `aria-invalid` and `aria-label` as well: a control-component's relay
  *   labels the input of its own template, which carries no `control` of its own;
  * - an `error` or `summary` marker: its `id`, and a summary's `aria-live` and `tabindex`;
- * - a custom element: `data-fud-adopt` and `data-fud-id`, the adoption and hydration markers;
+ * - the counter of a field (`data-count`): `data-over`, once it is past its limit;
+ * - a custom element: `data-fud-adopt` and `data-fud-id`, the adoption and hydration markers, and
+ *   `form`, on the native button a component that sends its form gives it;
  * - every element: `data-fud-space`, which the whitespace model may write.
  */
 export function frameworkAttributesOf(el: ElementNode, sealed = false): readonly string[] {
@@ -78,7 +80,8 @@ export function frameworkAttributesOf(el: ElementNode, sealed = false): readonly
     out.push('aria-invalid', 'aria-label');
   }
   if (named.has('error') || named.has('summary')) out.push('id', 'aria-live', 'tabindex');
-  if (name.includes('-')) out.push('data-fud-adopt', 'data-fud-id');
+  if (named.has('data-count')) out.push('data-over');
+  if (name.includes('-')) out.push('data-fud-adopt', 'data-fud-id', 'form');
   out.push(SPACE_ATTR);
   return out;
 }

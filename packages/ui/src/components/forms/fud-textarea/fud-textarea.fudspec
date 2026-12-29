@@ -206,3 +206,22 @@ criterion the-counter-is-there-with-the-error-and-nothing-moves
   then
     as-tall fud-textarea
     visible fud-textarea>data
+
+criterion a-word-with-no-spaces-does-not-make-it-wider
+  given
+    viewport 320 568
+    props one
+  when
+    type role:textbox/"Message" "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  then
+    fits fud-textarea
+
+criterion left-empty-it-says-it-before-the-form-is-sent
+  given
+    props required
+  when
+    in-a-plain-form fud-textarea
+    click role:textbox/"Message"
+    click output
+  then
+    described role:textbox/"Message" "Fill in this field."

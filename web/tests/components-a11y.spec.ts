@@ -518,7 +518,7 @@ test.describe('fud-textarea', () => {
     const host = page.locator('demo-textarea fud-textarea').first();
     const count = host.locator('data');
     // Its form knows what it holds, and says it once the field is up.
-    await expect(count).toHaveText('– / 500');
+    await expect(count).toBeEmpty();
     // Told apart from the text of the field: it is not read on every key.
     await expect(count).toHaveAttribute('aria-hidden', 'true');
     const message = page.getByRole('textbox', { name: 'Message' });
@@ -532,6 +532,12 @@ test.describe('fud-textarea', () => {
     await expect(host.getByRole('status')).toHaveText('510 of 500 characters');
     await expect(message).toHaveValue('x'.repeat(510));
     await audit(page);
+  });
+
+  test('a long word breaks, and the page is no wider', async ({ page }) => {
+    await page.goto('/components/textarea');
+    await page.getByRole('textbox', { name: 'Message' }).fill('x'.repeat(400));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 
   test('empty, each form stops with its message and the focus on the field, and nothing for axe', async ({ page }) => {

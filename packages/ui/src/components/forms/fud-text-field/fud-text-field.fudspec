@@ -202,3 +202,13 @@ criterion the-counter-is-there-with-the-error-and-nothing-moves
   then
     as-tall fud-text-field
     visible fud-text-field>data
+
+criterion left-empty-it-says-it-before-the-form-is-sent
+  given
+    props required
+  when
+    in-a-plain-form fud-text-field
+    click role:textbox/"Email"
+    click output
+  then
+    described role:textbox/"Email" "Fill in this field."

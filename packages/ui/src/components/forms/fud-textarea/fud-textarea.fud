@@ -58,8 +58,8 @@
     /** The most characters it lets write. */
     maxlength?: number;
     /**
-     * The limit it counts up to: `480 / 500`, beside the help. Without it there is no counter. It
-     * stops nobody: what does is `maxlength`, or the rule of your form. A screen reader hears it near the end.
+     * The limit it counts up to: `480 / 500`, beside the help. Without it there is no counter. With a control, it
+     * comes with the first touch. It stops nobody: what does is `maxlength`, or the rule of your form. A screen reader hears it near the end.
      */
     counter?: number;
   }>();
@@ -69,9 +69,12 @@
   <style>
     /* The border and the focus are the ones of the box, as in every field. */
     textarea {
+      /* As wide as its box and never as its text: a long word breaks, and the page does not grow. */
       flex: 1;
       box-sizing: content-box;
+      inline-size: 0;
       min-inline-size: 0;
+      overflow-wrap: anywhere;
       min-block-size: calc(var(--rows) * 1lh);
       /* With one line, as high as a text field. */
       padding: calc((2.625rem - 1lh) / 2) 0;
@@ -165,7 +168,7 @@
           error=@ctrl></fud-error>
       </div>
       @if (counter !== undefined) {
-        <data class="count" part="count" aria-hidden="true" data-count=@counter>@(ctrl === undefined ? (value ?? "").length : "–") / @counter</data>
+        <data class="count" part="count" aria-hidden="true" data-count=@counter>@(ctrl === undefined ? `${(value ?? "").length} / ${counter}` : "")</data>
         <span class="status" role="status" data-count-words=@t("%n of %max characters")></span>
       }
     </div>

@@ -186,6 +186,12 @@ describe('its error, where its author writes it', () => {
     expect(seen()).toEqual(['Fill it', 'true']);
   });
 
+  it('is said on leaving it empty, as a field of a form of fudic', () => {
+    const { field, seen } = wrong();
+    field.dispatchEvent(new Event('focusout', { bubbles: true, composed: true }));
+    expect(seen()).toEqual(['Fill it', 'true']);
+  });
+
   it('is said when the form is sent, in place of the bubble, and goes away with the key that puts it right', async () => {
     const { field, edit, seen, send, focus } = wrong();
     expect(send().defaultPrevented).toBe(true);

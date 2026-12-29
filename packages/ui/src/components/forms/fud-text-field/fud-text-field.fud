@@ -61,8 +61,8 @@
     /** The most characters it lets write. */
     maxlength?: number;
     /**
-     * The limit it counts up to: `480 / 500`, beside the help. Without it there is no counter. It
-     * stops nobody: what does is `maxlength`, or the rule of your form. A screen reader hears it near the end.
+     * The limit it counts up to: `480 / 500`, beside the help. Without it there is no counter. With a control, it
+     * comes with the first touch. It stops nobody: what does is `maxlength`, or the rule of your form. A screen reader hears it near the end.
      */
     counter?: number;
     /** The regular expression it has to match, for the rules of the browser. Say it in `help` too. */
@@ -153,7 +153,7 @@
           error=@ctrl></fud-error>
       </div>
       @if (counter !== undefined) {
-        <data class="count" part="count" aria-hidden="true" data-count=@counter>@(ctrl === undefined ? (value ?? "").length : "–") / @counter</data>
+        <data class="count" part="count" aria-hidden="true" data-count=@counter>@(ctrl === undefined ? `${(value ?? "").length} / ${counter}` : "")</data>
         <span class="status" role="status" data-count-words=@t("%n of %max characters")></span>
       }
     </div>
