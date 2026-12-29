@@ -18,7 +18,7 @@ Link the ones a page uses. The build takes those and nothing else:
 |---|---|
 | `actions` | `fud-button`, `fud-submit`, `fud-reset`, `fud-link-button` |
 | `feedback` | `fud-spinner` |
-| `forms` | `fud-text-field`, `fud-switch` |
+| `forms` | `fud-text-field`, `fud-error`, `fud-switch` |
 | `media` | `fud-icon` |
 | `overlays` | `fud-dialog` |
 
@@ -26,7 +26,8 @@ Rest the pointer on a tag in the editor to read its props, slots, events and par
 component alive with them: at [fudic.dev/components](https://fudic.dev/components/), and in your
 project at `/_guide`, which `fudic dev` serves with your own components too.
 
-The ones in `forms` need a form: `fudic add forms`.
+The ones in `forms` need `@fudic/forms`: `fudic add forms`. Give them a field of a form of fudic with
+`control=`, or a `name` and use them in any `<form>`.
 
 **Your style.** Every colour, space and radius is a token of [`@fudic/guide`](https://github.com/fudiePlatform/fudic/tree/main/packages/guide#readme):
 change the token and the components follow, in light and dark. What a token does not reach has a

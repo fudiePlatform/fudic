@@ -1,0 +1,27 @@
+component fud-error
+
+criterion it-shows-its-message
+  given
+    props text
+  then
+    visible fud-error
+    text fud-error "Write your email."
+
+criterion with-no-message-it-takes-no-room
+  given
+    props none
+  then
+    hidden fud-error
+
+criterion it-needs-no-code
+  given
+    props text
+  then
+    needs-no-code fud-error
+
+criterion a-long-word-fits-in-320-pixels
+  given
+    props long
+    viewport 320 568
+  then
+    fits fud-error

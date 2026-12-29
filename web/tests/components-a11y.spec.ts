@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'icon', 'dialog'];
+const PAGES = ['', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -209,7 +209,7 @@ test.describe('fud-text-field', () => {
     const field = page.getByRole('textbox', { name: 'Email' });
     await expect.poll(() => described(field)).toBe('We only write to confirm your account.');
     await expect(field).toHaveAttribute('autocomplete', 'email');
-    await page.locator('fud-text-field').getByText('Email', { exact: true }).click();
+    await page.locator('fud-text-field label').first().click();
     await expect(field).toBeFocused();
   });
 
@@ -227,6 +227,43 @@ test.describe('fud-text-field', () => {
     await field.fill('ana@example.com');
     await expect(field).not.toHaveAttribute('aria-invalid');
     await expect.poll(() => described(field)).toBe('We only write to confirm your account.');
+  });
+});
+
+test.describe('fud-text-field, in a form without fudic', () => {
+  test('empty, it stops the form with its message under it and no bubble, and the focus on the first wrong field', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/text-field');
+    await page.getByRole('button', { name: 'Book' }).click();
+    const name = page.getByRole('textbox', { name: 'Name' });
+    await expect(name).toBeFocused();
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('fud-text-field[name="name"] fud-error').filter({ hasText: /./u })).toBeVisible();
+    await audit(page);
+  });
+
+  test('Enter sends what is written, and what the server says shows in the field', async ({ page }) => {
+    await page.goto('/components/text-field');
+    const name = page.getByRole('textbox', { name: 'Name' });
+    await name.fill('Ana');
+    await name.press('Enter');
+    await expect(page.locator('fud-text-field[name="name"]')).toContainText('Ana has already booked.');
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await name.fill('Eva');
+    await name.press('Enter');
+    await expect(page.locator('fud-text-field-example p[role="status"]')).toHaveText('Booked by Eva, for 20 €');
+    await expect(name).not.toHaveAttribute('aria-invalid');
+  });
+});
+
+test.describe('fud-error', () => {
+  test('its field is described by it, and with no message there is nothing', async ({ page }) => {
+    await page.goto('/components/error');
+    const day = page.getByLabel('Day of the visit');
+    await expect(day).toHaveAccessibleDescription('Choose a date after today.');
+    await day.fill('2999-01-01');
+    await expect(day).toHaveAccessibleDescription('');
+    await expect(page.locator('fud-error')).toBeHidden();
   });
 });
 

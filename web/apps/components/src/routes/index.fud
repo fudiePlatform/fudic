@@ -69,6 +69,7 @@
 <ul>
   <li><a href="/components/switch">Interruptor</a>: un ajuste que está encendido o apagado.</li>
   <li><a href="/components/text-field">Campo de texto</a>: una línea de texto, con su etiqueta, su ayuda y su error.</li>
+  <li><a href="/components/error">Error de un campo</a>: lo que está mal, debajo del campo.</li>
 </ul>
 
 <h2 id="media">Imágenes</h2>

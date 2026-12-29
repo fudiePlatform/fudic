@@ -1,5 +1,11 @@
 {
   "routes/text-field.fud": {
+    "12279329": {
+      "source": "Dale su campo: <0>control=@signup.email</0>. El valor, las reglas y los mensajes salen del formulario.",
+      "translation": "Give it its field: <0>control=@signup.email</0>. The value, the rules and the messages come from the form.",
+      "where": "src/routes/text-field.fud",
+      "at": 15
+    },
     "94fa2bab": {
       "source": "Campo de texto · Componentes de Fudic",
       "translation": "Text field · Fudic components",
@@ -30,59 +36,137 @@
       "where": "src/routes/text-field.fud",
       "at": 4
     },
+    "af51a491": {
+      "source": "Con un formulario de fudic",
+      "translation": "With a form of fudic",
+      "where": "src/routes/text-field.fud",
+      "at": 5
+    },
+    "0aca332b": {
+      "source": "Sin él",
+      "translation": "Without one",
+      "where": "src/routes/text-field.fud",
+      "at": 6
+    },
+    "cd3bffdb": {
+      "source": "La etiqueta",
+      "translation": "The label",
+      "where": "src/routes/text-field.fud",
+      "at": 7
+    },
     "7a3d160d": {
       "source": "Accesibilidad",
       "translation": "Accessibility",
       "where": "src/routes/text-field.fud",
-      "at": 5
+      "at": 8
     },
     "4e2d2f73": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/text-field.fud",
-      "at": 6
+      "at": 9
+    },
+    "77e81a1e": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/text-field.fud",
+      "at": 10
     },
     "4ee53438": {
       "source": "Parts",
       "translation": "Parts",
       "where": "src/routes/text-field.fud",
-      "at": 7
+      "at": 11
     },
     "8066ba45": {
       "source": "Tokens",
       "translation": "Tokens",
       "where": "src/routes/text-field.fud",
-      "at": 8
+      "at": 12
     },
     "0b8e9e12": {
       "source": "Campo de texto",
       "translation": "Text field",
       "where": "src/routes/text-field.fud",
-      "at": 9
+      "at": 13
     },
-    "d07e162b": {
-      "source": "Escribe algo que no sea un correo y sal del campo para ver el error.",
-      "translation": "Type something that is not an email and leave the field to see the error.",
+    "d13261c8": {
+      "source": "El primer formulario es de fudic y el segundo no. Envíalos sin rellenar, o reserva con el nombre de Ana, para ver sus errores.",
+      "translation": "The first form is one of fudic, and the second is not. Send them empty, or book as Ana, to see their errors.",
       "where": "src/routes/text-field.fud",
-      "at": 10
+      "at": 14
     },
-    "63431edf": {
-      "source": "La etiqueta siempre está a la vista, y pulsarla lleva al campo.",
-      "translation": "The label is always visible, and pressing it moves to the field.",
+    "5eeed0ee": {
+      "source": "El error se dice al salir del campo, y desaparece en cuanto está bien.",
+      "translation": "The error is told on leaving the field, and it goes away as soon as it is right.",
       "where": "src/routes/text-field.fud",
-      "at": 11
+      "at": 16
+    },
+    "184f4da9": {
+      "source": "Escribe su <0>name</0> en <1><fud-text-field></1>, como en un <2><input></2>: su valor viaja con el formulario, y <3>reset</3> lo devuelve al inicial.",
+      "translation": "Write its <0>name</0> on <1><fud-text-field></1>, as on an <2><input></2>: its value travels with the form, and <3>reset</3> takes it back to the first one.",
+      "where": "src/routes/text-field.fud",
+      "at": 17
+    },
+    "afdbeabf": {
+      "source": "Con <0>.required</0>, <1>.minlength</1> o <2>.pattern</2>, el navegador no deja enviarlo mal, y su mensaje sale en el mismo sitio.",
+      "translation": "With <0>.required</0>, <1>.minlength</1> or <2>.pattern</2>, the browser does not let it be sent wrong, and its message shows in the same place.",
+      "where": "src/routes/text-field.fud",
+      "at": 18
+    },
+    "28fe445c": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>.",
+      "translation": "What your server says goes in <0>.error</0>.",
+      "where": "src/routes/text-field.fud",
+      "at": 19
+    },
+    "3c098bb0": {
+      "source": "Tu página oye su <0>change</0>, y lee lo escrito en <1>value</1>.",
+      "translation": "Your page hears its <0>change</0>, and reads what is written in <1>value</1>.",
+      "where": "src/routes/text-field.fud",
+      "at": 20
+    },
+    "fa8b246e": {
+      "source": "Con <0>.label</0> la pinta el campo. Es lo normal.",
+      "translation": "With <0>.label</0> the field draws it. It is the usual way.",
+      "where": "src/routes/text-field.fud",
+      "at": 21
+    },
+    "b3e5430f": {
+      "source": "Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <0><label for=\"email\"></0>, y ese <1>id</1> en <2><fud-text-field></2>.",
+      "translation": "If you need it somewhere else, or with more than text, write it yourself: <0><label for=\"email\"></0>, and that <1>id</1> on <2><fud-text-field></2>.",
+      "where": "src/routes/text-field.fud",
+      "at": 22
+    },
+    "5c032ca5": {
+      "source": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
+      "translation": "Pressing the label goes to the field, whether it is inside or outside.",
+      "where": "src/routes/text-field.fud",
+      "at": 23
     },
     "453e0197": {
       "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "translation": "A screen reader reads the help and, when there is one, the error.",
       "where": "src/routes/text-field.fud",
-      "at": 12
+      "at": 24
+    },
+    "c488921f": {
+      "source": "Al enviar un formulario con algo mal, el foco va al primer campo que lo está.",
+      "translation": "When a form is sent with something wrong, the focus goes to the first field that is.",
+      "where": "src/routes/text-field.fud",
+      "at": 25
+    },
+    "757cd514": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "The room of the error is already there: the form does not jump when it comes.",
+      "where": "src/routes/text-field.fud",
+      "at": 26
     },
     "677034d8": {
       "source": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
       "translation": "With <0>.autocomplete</0>, the browser offers to fill it in.",
       "where": "src/routes/text-field.fud",
-      "at": 13
+      "at": 27
     }
   }
 }

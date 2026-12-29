@@ -1,0 +1,16 @@
+{
+  "fud-text-field-example": {
+    "ae49edf2": {
+      "source": "Sign up",
+      "translation": "Sign up",
+      "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.example.fud",
+      "at": 0
+    },
+    "a42f2d92": {
+      "source": "Book",
+      "translation": "Book",
+      "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.example.fud",
+      "at": 1
+    }
+  }
+}

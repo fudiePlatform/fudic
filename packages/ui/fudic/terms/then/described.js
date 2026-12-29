@@ -16,8 +16,9 @@ const read = (element) => {
     const inside = node.localName === 'slot' ? node.assignedNodes({ flatten: true }) : (node.shadowRoot ?? node).childNodes;
     return [...inside].map(flat).join('');
   };
+  // A field of a form gets it as elements, because some come from the tree of the page.
   const ids = (element.getAttribute('aria-describedby') ?? '').split(/\s+/u).filter(Boolean);
-  const found = ids.map((id) => element.getRootNode().getElementById(id)).filter(Boolean);
+  const found = element.ariaDescribedByElements ?? ids.map((id) => element.getRootNode().getElementById(id)).filter(Boolean);
   return found.map(flat).join(' ').replace(/\s+/gu, ' ').trim();
 };
 

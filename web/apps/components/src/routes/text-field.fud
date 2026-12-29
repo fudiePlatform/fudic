@@ -25,8 +25,12 @@
     <details class="toggle"><summary>En esta página</summary></details>
       <ul>
         <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#label">La etiqueta</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
         <li><a href="#tokens">Tokens</a></li>
       </ul>
@@ -39,16 +43,38 @@
 
 <h2 id="example">Ejemplo</h2>
 
-<p>Escribe algo que no sea un correo y sal del campo para ver el error.</p>
+<p>El primer formulario es de fudic y el segundo no. Envíalos sin rellenar, o reserva con el nombre de Ana, para ver sus errores.</p>
 
 <div class="live" lang="en"><fud-text-field-example></fud-text-field-example></div>
 
 <ui-code>@render fudTextFieldCode()</ui-code>
 
+<h2 id="fudic">Con un formulario de fudic</h2>
+<ul>
+  <li>Dale su campo: <code>control=@@signup.email</code>. El valor, las reglas y los mensajes salen del formulario.</li>
+  <li>El error se dice al salir del campo, y desaparece en cuanto está bien.</li>
+</ul>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en <code>&lt;fud-text-field&gt;</code>, como en un <code>&lt;input&gt;</code>: su valor viaja con el formulario, y <code>reset</code> lo devuelve al inicial.</li>
+  <li>Con <code>.required</code>, <code>.minlength</code> o <code>.pattern</code>, el navegador no deja enviarlo mal, y su mensaje sale en el mismo sitio.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>.</li>
+  <li>Tu página oye su <code>change</code>, y lee lo escrito en <code>value</code>.</li>
+</ul>
+
+<h2 id="label">La etiqueta</h2>
+<ul>
+  <li>Con <code>.label</code> la pinta el campo. Es lo normal.</li>
+  <li>Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <code>&lt;label for="email"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-text-field&gt;</code>.</li>
+</ul>
+
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>
-  <li>La etiqueta siempre está a la vista, y pulsarla lleva al campo.</li>
+  <li>Pulsar la etiqueta lleva al campo, esté dentro o fuera.</li>
   <li>El lector de pantalla lee la ayuda y, cuando lo hay, el error.</li>
+  <li>Al enviar un formulario con algo mal, el foco va al primer campo que lo está.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
   <li>Con <code>.autocomplete</code>, el navegador ofrece rellenarlo.</li>
 </ul>
 

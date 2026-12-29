@@ -1,0 +1,60 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/forms/fud-error.example.fud">
+
+<head>
+  <title>Error de un campo · Componentes de Fudic</title>
+  <meta name="description" content="El mensaje de error de un campo en Fudic: debajo del campo, unido a él para el lector de pantalla, y sin JavaScript.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Error de un campo · Componentes de Fudic">
+  <meta property="og:description" content="Lo que está mal en un campo, debajo de él.">
+  <meta property="og:url" content="https://fudic.dev/components/error">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("error")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#use">Cómo se usa</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Error de un campo</h1>
+
+<p class="lede">Lo que está mal en un campo, debajo de él.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<p>Elige un día que aún no ha llegado y el error desaparece.</p>
+
+<div class="live" lang="en"><fud-error-example></fud-error-example></div>
+
+<ui-code>@render fudErrorCode()</ui-code>
+
+<h2 id="use">Cómo se usa</h2>
+<ul>
+  <li>Los campos de la biblioteca ya lo llevan dentro. Úsalo suelto con un campo tuyo.</li>
+  <li>El mensaje es su contenido. Vacío no se ve ni ocupa sitio.</li>
+  <li>Con un formulario de fudic, dale el campo: <code>&lt;fud-error error=@@signup.email&gt;</code>. El mensaje lo pone el formulario.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Dale un <code>id</code> y nómbralo en el <code>aria-describedby</code> del campo: el lector de pantalla lo lee con él. Con <code>error=</code> lo hace fudic.</li>
+  <li>Marca el campo con <code>aria-invalid="true"</code> mientras esté mal.</li>
+</ul>
+
+@render fudErrorContract()

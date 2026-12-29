@@ -1,0 +1,36 @@
+<link rel="component" href="./fud-error.fud">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const message = signal("Choose a date after today.");
+
+  function check(event: Event) {
+    const { value } = event.currentTarget as HTMLInputElement;
+    message.set(value > new Date().toISOString().slice(0, 10) ? "" : "Choose a date after today.");
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    .field {
+      max-inline-size: 20rem;
+    }
+    fud-error {
+      margin-block-start: var(--guide-space-1);
+    }
+  </style>
+</head>
+
+<fud-error-example>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="label input">
+    <div class="field">
+      <label for="day">Day of the visit</label>
+      <input id="day" type="date" aria-describedby="day-error" aria-invalid=@(message() === "" ? undefined : "true") @change=@check>
+      <fud-error id="day-error">@message()</fud-error>
+    </div>
+  </template>
+</fud-error-example>

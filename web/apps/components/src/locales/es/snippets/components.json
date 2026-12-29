@@ -72,29 +72,35 @@
       "where": "src/snippets/components.fud",
       "at": 11
     },
+    "c15893ff": {
+      "source": "Error de un campo",
+      "translation": "Error de un campo",
+      "where": "src/snippets/components.fud",
+      "at": 12
+    },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Imágenes",
       "where": "src/snippets/components.fud",
-      "at": 12
+      "at": 13
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icono",
       "where": "src/snippets/components.fud",
-      "at": 13
+      "at": 14
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Capas",
       "where": "src/snippets/components.fud",
-      "at": 14
+      "at": 15
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Diálogo",
       "where": "src/snippets/components.fud",
-      "at": 15
+      "at": 16
     }
   }
 }

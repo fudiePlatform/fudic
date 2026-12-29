@@ -9,6 +9,7 @@ const COMPONENTS = [
   ['spinner', 'Indicador de espera', 'fud-spinner-example'],
   ['switch', 'Interruptor', 'fud-switch-example'],
   ['text-field', 'Campo de texto', 'fud-text-field-example'],
+  ['error', 'Error de un campo', 'fud-error-example'],
   ['icon', 'Icono', 'fud-icon-example'],
   ['dialog', 'Diálogo', 'fud-dialog-example'],
 ] as const;
@@ -19,7 +20,8 @@ test.each(COMPONENTS)('/%s shows the component alive, its code and its contract'
   expect(page.getByRole('heading', { level: 1 })).toHaveTextContent(title);
   expect(page.query(`.live ${example}`)).toBeInTheDocument();
   expect(page.query('ui-code pre')).toHaveTextContent('@fudic/ui/');
-  expect(page.getByRole('heading', { level: 2, name: 'Props' })).toBeInTheDocument();
+  // Its contract: every one says what it is made with, and one with no props begins with its slots.
+  expect(page.getByRole('heading', { level: 2, name: path === 'error' ? 'Slots' : 'Props' })).toBeInTheDocument();
   expect(page.getByRole('link', { current: 'page' })).toHaveAttribute('href', `/components/es/${path}`);
 });
 

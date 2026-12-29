@@ -1,0 +1,31 @@
+@code {
+  /**
+   * What is wrong with a field, under it. The message is its content, and with none it is not seen.
+   * The fields of the library already have one inside; use it by itself next to a field of yours.
+   *
+   * In a form of fudic, give it the field: `<fud-error error=@signup.email>`. In any other, write the
+   * message, and name it in the field: `<input aria-describedby="email-error">` with
+   * `<fud-error id="email-error">`.
+   */
+}
+
+<head>
+  <style>
+    :where(:host) {
+      display: block;
+      color: var(--guide-danger);
+      font-size: var(--guide-text-sm);
+      line-height: var(--guide-leading-normal);
+      overflow-wrap: anywhere;
+    }
+    :where(:host(:empty)) {
+      display: none;
+    }
+  </style>
+</head>
+
+<fud-error>
+  <template shadowrootmode="open">
+    <slot></slot>
+  </template>
+</fud-error>
