@@ -156,15 +156,15 @@
       "where": "src/routes/text-field.fud",
       "at": 25
     },
-    "45a4d680": {
-      "source": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
-      "translation": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
+    "661ec418": {
+      "source": "Los iconos <0>eye</0> y <1>eye-off</1> vienen con la guía. Como el botón solo tiene un icono, su <2>.label</2> dice qué hace.",
+      "translation": "Los iconos <0>eye</0> y <1>eye-off</1> vienen con la guía. Como el botón solo tiene un icono, su <2>.label</2> dice qué hace.",
       "where": "src/routes/text-field.fud",
       "at": 26
     },
-    "e73ff877": {
-      "source": "La clase <0>hidden</0> esconde esa palabra a la vista y no al lector de pantalla, que dice «Show password».",
-      "translation": "La clase <0>hidden</0> esconde esa palabra a la vista y no al lector de pantalla, que dice «Show password».",
+    "45a4d680": {
+      "source": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
+      "translation": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
       "where": "src/routes/text-field.fud",
       "at": 27
     },

@@ -89,6 +89,7 @@
 <ul>
   <li>El campo no trae el botón de mostrarla: así, los demás campos no cargan con él, y sus palabras las pones tú, en tu idioma.</li>
   <li>Ponlo en <code>slot="end"</code>, y que cambie <code>.type</code>. Lo escrito se queda.</li>
+  <li>Los iconos <code>eye</code> y <code>eye-off</code> vienen con la guía. Como el botón solo tiene un icono, su <code>.label</code> dice qué hace.</li>
   <li>El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.</li>
 </ul>
 
@@ -110,10 +111,15 @@
   .label="Password"
   .type=@@(shown() ? "text" : "password")
   .autocomplete="current-password"&gt;
-  &lt;fud-button slot="end" .variant="ghost" .size="sm" @@click=@@toggle&gt;@@(shown() ? "Hide" : "Show")&lt;span class="hidden"&gt; password&lt;/span&gt;&lt;/fud-button&gt;
+  &lt;fud-button
+    slot="end"
+    .variant="ghost"
+    .size="sm"
+    .label=@@(shown() ? "Hide password" : "Show password")
+    @@click=@@toggle&gt;
+    &lt;fud-icon .name=@@(shown() ? "eye-off" : "eye") .size="md"&gt;&lt;/fud-icon&gt;
+  &lt;/fud-button&gt;
 &lt;/fud-text-field&gt;</code></pre></ui-code>
-
-<p>La clase <code>hidden</code> esconde esa palabra a la vista y no al lector de pantalla, que dice «Show password».</p>
 
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>
