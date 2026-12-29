@@ -27,6 +27,7 @@
         <li><a href="#example">Ejemplo</a></li>
         <li><a href="#placement">Dónde se abre</a></li>
         <li><a href="#answers">Las respuestas</a></li>
+        <li><a href="#form">Con un formulario</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
@@ -55,14 +56,21 @@
 
 <h2 id="answers">Las respuestas</h2>
 <ul>
-  <li>Los botones de <code>slot="actions"</code> son de tu página: escucha su <code>@@click</code>. Al pulsar uno, el diálogo se cierra.</li>
-  <li>Si todavía no debe cerrarse, llama a <code>event.preventDefault()</code>.</li>
-  <li>Al cerrarse, de la forma que sea, <code>&lt;fud-dialog&gt;</code> lanza el evento nativo <code>close</code>.</li>
+  <li>Cada botón de <code>slot="actions"</code> lleva su respuesta: <code>data-value="accept"</code>. Al pulsarlo, el diálogo se cierra.</li>
+  <li>Al cerrarse, <code>&lt;fud-dialog&gt;</code> lanza <code>close</code>, con la respuesta en <code>event.detail</code>. Va vacía si nadie respondió: Escape, la cruz o pulsar fuera.</li>
+  <li>Para que no se cierre todavía, llama a <code>event.preventDefault()</code> en el <code>@@click</code> del botón.</li>
+</ul>
+
+<h2 id="form">Con un formulario</h2>
+<ul>
+  <li>Escribe el <code>&lt;form&gt;</code> dentro, con un <code>id</code>, y nómbralo en el botón que lo envía: <code>&lt;fud-submit slot="actions" .form="invite"&gt;</code>.</li>
+  <li>Al abrirse, el foco va al primer campo.</li>
+  <li>Si falta un dato, sigue abierto y el foco va a ese campo. Al enviarse, también con Intro, se cierra.</li>
 </ul>
 
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>
-  <li>Al abrirse, el foco va al título, o al elemento con <code>autofocus</code>, y la página de detrás queda inactiva.</li>
+  <li>Al abrirse, el foco va al elemento con <code>autofocus</code>, al primer campo del formulario o al título, y la página de detrás queda inactiva.</li>
   <li>Escape lo cierra, y el foco vuelve al botón que lo abrió.</li>
   <li>La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.</li>
   <li>Su nombre es su título. El de la cruz se traduce con <code>.closeLabel</code>.</li>

@@ -247,6 +247,7 @@
 <tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Takes the button out of use, and out of the tab order.</td></tr>
 <tr><th scope="row"><code>loading</code></th><td><code>boolean</code></td><td><code>false</code></td><td>The form is on its way: the spinner takes the place of <code>start</code>, the focus stays, and the form is not sent again.</td></tr>
 <tr><th scope="row"><code>loadingLabel</code></th><td><code>string</code></td><td><code>&quot;Loading&quot;</code></td><td>What a screen reader says while it is loading, in the language of the page.</td></tr>
+<tr><th scope="row"><code>form</code></th><td><code>string</code></td><td></td><td>The <code>id</code> of the form it sends, when it is not inside it: in the actions of a <code>fud-dialog</code>, for example.</td></tr>
 <tr><th scope="row"><code>label</code></th><td><code>string</code></td><td></td><td>The accessible name when it only shows an icon.</td></tr>
 <tr><th scope="row"><code>block</code></th><td><code>boolean</code></td><td><code>false</code></td><td>As wide as the place it is in.</td></tr>
 <tr><th scope="row"><code>round</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Round ends; with an icon alone, a full circle.</td></tr>
@@ -440,6 +441,7 @@
 @snippet fudDialogCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/overlays/fud-dialog.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-button.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
 
 @@code {
   import { signal } from &quot;@@fudic/core&quot;;
@@ -450,12 +452,15 @@
   const placement = signal&lt;Placement&gt;(&quot;bottom&quot;);
   const edge = signal(true);
 
-  function remove() {
-    said.set(&quot;Deleted.&quot;);
+  function answered(event: Event) {
+    const { detail } = event as CustomEvent&lt;string&gt;;
+    said.set(detail === &quot;delete&quot; ? &quot;Deleted.&quot; : &quot;Nothing was deleted.&quot;);
   }
 
-  function closed() {
-    if (said() !== &quot;Deleted.&quot;) said.set(&quot;Nothing was deleted.&quot;);
+  function invite(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement);
+    said.set(`Invited: ${String(sent.get(&quot;email&quot;))}`);
   }
 
   function place(event: Event) {
@@ -476,6 +481,14 @@
       gap: var(--guide-space-4);
       margin-block-start: var(--guide-space-5);
     }
+    form {
+      display: grid;
+      gap: var(--guide-space-4);
+    }
+    form label {
+      display: grid;
+      gap: var(--guide-space-1);
+    }
     select {
       inline-size: auto;
     }
@@ -484,11 +497,20 @@
 
 &lt;fud-dialog-example&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p label select input&quot;&gt;
-    &lt;fud-dialog .title=&quot;Delete the project?&quot; @@close=@@closed&gt;
+    &lt;fud-dialog .title=&quot;Delete the project?&quot; @@close=@@answered&gt;
       &lt;fud-button slot=&quot;trigger&quot; .variant=&quot;danger&quot;&gt;Delete…&lt;/fud-button&gt;
       &lt;p&gt;Its files and its history are deleted too. This cannot be undone.&lt;/p&gt;
-      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot;&gt;Cancel&lt;/fud-button&gt;
-      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; @@click=@@remove&gt;Delete&lt;/fud-button&gt;
+      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
+      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; data-value=&quot;delete&quot;&gt;Delete&lt;/fud-button&gt;
+    &lt;/fud-dialog&gt;
+    &lt;fud-dialog .title=&quot;Invite someone&quot;&gt;
+      &lt;fud-button slot=&quot;trigger&quot;&gt;Invite…&lt;/fud-button&gt;
+      &lt;form id=&quot;invite&quot; @@submit=@@invite&gt;
+        &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;off&quot; required&gt;&lt;/label&gt;
+        &lt;label&gt;Message &lt;input name=&quot;message&quot;&gt;&lt;/label&gt;
+      &lt;/form&gt;
+      &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
+      &lt;fud-submit slot=&quot;actions&quot; .form=&quot;invite&quot; data-value=&quot;accept&quot;&gt;Send&lt;/fud-submit&gt;
     &lt;/fud-dialog&gt;
     &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
 

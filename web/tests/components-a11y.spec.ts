@@ -323,4 +323,21 @@ test.describe('fud-dialog', () => {
     await page.mouse.click(5, 5);
     await expect(sheet).toBeHidden();
   });
+
+  test('a form inside: the focus on its first field, and Enter sends it and closes', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/dialog');
+    await page.getByRole('button', { name: 'Invite…' }).press('Enter');
+    const dialog = page.getByRole('dialog', { name: 'Invite someone' });
+    const email = page.getByRole('textbox', { name: 'Email' });
+    await expect(email).toBeFocused();
+    await audit(page);
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(dialog).toBeVisible();
+    await expect(email).toBeFocused();
+    await email.fill('ana@example.com');
+    await email.press('Enter');
+    await expect(dialog).toBeHidden();
+    await expect(answer(page)).toHaveText('Invited: ana@example.com');
+  });
 });

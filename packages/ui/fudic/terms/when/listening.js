@@ -1,4 +1,5 @@
-// An <output> of the page counts how many times the element says an event: `close 1`, `close 2`…
+// An <output> of the page counts how many times the element says an event, and what it says with it:
+// `close 1: accept`, `close 2: nothing`…
 export const meta = {
   name: 'listening',
   block: 'when',
@@ -14,9 +15,9 @@ const listen = (host, name) => {
   const said = document.createElement('output');
   let times = 0;
   said.textContent = `${name} 0`;
-  host.addEventListener(name, () => {
+  host.addEventListener(name, (event) => {
     times += 1;
-    said.textContent = `${name} ${times}`;
+    said.textContent = `${name} ${times}: ${event.detail || 'nothing'}`;
   });
   document.body.append(said);
 };

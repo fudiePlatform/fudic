@@ -42,101 +42,125 @@
       "where": "src/routes/dialog.fud",
       "at": 6
     },
+    "9f9ee987": {
+      "source": "Con un formulario",
+      "translation": "Con un formulario",
+      "where": "src/routes/dialog.fud",
+      "at": 7
+    },
     "a1937f3b": {
       "source": "Accesibilidad",
       "translation": "Accesibilidad",
       "where": "src/routes/dialog.fud",
-      "at": 7
+      "at": 8
     },
     "6270fd03": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/dialog.fud",
-      "at": 8
+      "at": 9
     },
     "a29e15a0": {
       "source": "Slots",
       "translation": "Slots",
       "where": "src/routes/dialog.fud",
-      "at": 9
+      "at": 10
     },
     "10da0a89": {
       "source": "Parts",
       "translation": "Parts",
       "where": "src/routes/dialog.fud",
-      "at": 10
+      "at": 11
     },
     "44fc5141": {
       "source": "Tokens",
       "translation": "Tokens",
       "where": "src/routes/dialog.fud",
-      "at": 11
+      "at": 12
     },
     "47b74770": {
       "source": "Diálogo",
       "translation": "Diálogo",
       "where": "src/routes/dialog.fud",
-      "at": 12
+      "at": 13
     },
     "66ef1a77": {
       "source": "<0>.placement</0> elige entre nueve posiciones. <1>start</1> es la izquierda, y la derecha en una página que se lee de derecha a izquierda.",
       "translation": "<0>.placement</0> elige entre nueve posiciones. <1>start</1> es la izquierda, y la derecha en una página que se lee de derecha a izquierda.",
       "where": "src/routes/dialog.fud",
-      "at": 13
+      "at": 14
     },
     "6acd553e": {
       "source": "Con <0>.edge</0> va pegado a su lado: <1>start</1> y <2>end</2> son paneles laterales, y <3>bottom</3>, una hoja inferior. En el centro y en las esquinas no cambia nada.",
       "translation": "Con <0>.edge</0> va pegado a su lado: <1>start</1> y <2>end</2> son paneles laterales, y <3>bottom</3>, una hoja inferior. En el centro y en las esquinas no cambia nada.",
       "where": "src/routes/dialog.fud",
-      "at": 14
+      "at": 15
     },
     "d78fffce": {
       "source": "Pulsar fuera cierra el que va pegado a un lado. El que flota espera una respuesta.",
       "translation": "Pulsar fuera cierra el que va pegado a un lado. El que flota espera una respuesta.",
       "where": "src/routes/dialog.fud",
-      "at": 15
-    },
-    "b6523dd0": {
-      "source": "Los botones de <0>slot=\"actions\"</0> son de tu página: escucha su <1>@click</1>. Al pulsar uno, el diálogo se cierra.",
-      "translation": "Los botones de <0>slot=\"actions\"</0> son de tu página: escucha su <1>@click</1>. Al pulsar uno, el diálogo se cierra.",
-      "where": "src/routes/dialog.fud",
       "at": 16
     },
-    "6e7e134c": {
-      "source": "Si todavía no debe cerrarse, llama a <0>event.preventDefault()</0>.",
-      "translation": "Si todavía no debe cerrarse, llama a <0>event.preventDefault()</0>.",
+    "b46c5cbc": {
+      "source": "Cada botón de <0>slot=\"actions\"</0> lleva su respuesta: <1>data-value=\"accept\"</1>. Al pulsarlo, el diálogo se cierra.",
+      "translation": "Cada botón de <0>slot=\"actions\"</0> lleva su respuesta: <1>data-value=\"accept\"</1>. Al pulsarlo, el diálogo se cierra.",
       "where": "src/routes/dialog.fud",
       "at": 17
     },
-    "fd248847": {
-      "source": "Al cerrarse, de la forma que sea, <0><fud-dialog></0> lanza el evento nativo <1>close</1>.",
-      "translation": "Al cerrarse, de la forma que sea, <0><fud-dialog></0> lanza el evento nativo <1>close</1>.",
+    "c9b5e68d": {
+      "source": "Al cerrarse, <0><fud-dialog></0> lanza <1>close</1>, con la respuesta en <2>event.detail</2>. Va vacía si nadie respondió: Escape, la cruz o pulsar fuera.",
+      "translation": "Al cerrarse, <0><fud-dialog></0> lanza <1>close</1>, con la respuesta en <2>event.detail</2>. Va vacía si nadie respondió: Escape, la cruz o pulsar fuera.",
       "where": "src/routes/dialog.fud",
       "at": 18
     },
-    "dd1af1d6": {
-      "source": "Al abrirse, el foco va al título, o al elemento con <0>autofocus</0>, y la página de detrás queda inactiva.",
-      "translation": "Al abrirse, el foco va al título, o al elemento con <0>autofocus</0>, y la página de detrás queda inactiva.",
+    "888cde68": {
+      "source": "Para que no se cierre todavía, llama a <0>event.preventDefault()</0> en el <1>@click</1> del botón.",
+      "translation": "Para que no se cierre todavía, llama a <0>event.preventDefault()</0> en el <1>@click</1> del botón.",
       "where": "src/routes/dialog.fud",
       "at": 19
+    },
+    "dc08fa24": {
+      "source": "Escribe el <0><form></0> dentro, con un <1>id</1>, y nómbralo en el botón que lo envía: <2><fud-submit slot=\"actions\" .form=\"invite\"></2>.",
+      "translation": "Escribe el <0><form></0> dentro, con un <1>id</1>, y nómbralo en el botón que lo envía: <2><fud-submit slot=\"actions\" .form=\"invite\"></2>.",
+      "where": "src/routes/dialog.fud",
+      "at": 20
+    },
+    "498dc677": {
+      "source": "Al abrirse, el foco va al primer campo.",
+      "translation": "Al abrirse, el foco va al primer campo.",
+      "where": "src/routes/dialog.fud",
+      "at": 21
+    },
+    "f7b566fe": {
+      "source": "Si falta un dato, sigue abierto y el foco va a ese campo. Al enviarse, también con Intro, se cierra.",
+      "translation": "Si falta un dato, sigue abierto y el foco va a ese campo. Al enviarse, también con Intro, se cierra.",
+      "where": "src/routes/dialog.fud",
+      "at": 22
+    },
+    "620d7384": {
+      "source": "Al abrirse, el foco va al elemento con <0>autofocus</0>, al primer campo del formulario o al título, y la página de detrás queda inactiva.",
+      "translation": "Al abrirse, el foco va al elemento con <0>autofocus</0>, al primer campo del formulario o al título, y la página de detrás queda inactiva.",
+      "where": "src/routes/dialog.fud",
+      "at": 23
     },
     "086025c6": {
       "source": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "translation": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "where": "src/routes/dialog.fud",
-      "at": 20
+      "at": 24
     },
     "20682eb5": {
       "source": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
       "translation": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
       "where": "src/routes/dialog.fud",
-      "at": 21
+      "at": 25
     },
     "9b68bb5b": {
       "source": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "translation": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "where": "src/routes/dialog.fud",
-      "at": 22
+      "at": 26
     }
   }
 }

@@ -1,5 +1,6 @@
 <link rel="component" href="./fud-dialog.fud">
 <link rel="component" href="../../actions/fud-button/fud-button.fud">
+<link rel="component" href="../../actions/fud-submit/fud-submit.fud">
 
 @code {
   import { signal } from "@fudic/core";
@@ -10,12 +11,15 @@
   const placement = signal<Placement>("bottom");
   const edge = signal(true);
 
-  function remove() {
-    said.set("Deleted.");
+  function answered(event: Event) {
+    const { detail } = event as CustomEvent<string>;
+    said.set(detail === "delete" ? "Deleted." : "Nothing was deleted.");
   }
 
-  function closed() {
-    if (said() !== "Deleted.") said.set("Nothing was deleted.");
+  function invite(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement);
+    said.set(`Invited: ${String(sent.get("email"))}`);
   }
 
   function place(event: Event) {
@@ -36,6 +40,14 @@
       gap: var(--guide-space-4);
       margin-block-start: var(--guide-space-5);
     }
+    form {
+      display: grid;
+      gap: var(--guide-space-4);
+    }
+    form label {
+      display: grid;
+      gap: var(--guide-space-1);
+    }
     select {
       inline-size: auto;
     }
@@ -44,11 +56,20 @@
 
 <fud-dialog-example>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p label select input">
-    <fud-dialog .title="Delete the project?" @close=@closed>
+    <fud-dialog .title="Delete the project?" @close=@answered>
       <fud-button slot="trigger" .variant="danger">Delete…</fud-button>
       <p>Its files and its history are deleted too. This cannot be undone.</p>
-      <fud-button slot="actions" .variant="secondary">Cancel</fud-button>
-      <fud-button slot="actions" .variant="danger" @click=@remove>Delete</fud-button>
+      <fud-button slot="actions" .variant="secondary" data-value="cancel">Cancel</fud-button>
+      <fud-button slot="actions" .variant="danger" data-value="delete">Delete</fud-button>
+    </fud-dialog>
+    <fud-dialog .title="Invite someone">
+      <fud-button slot="trigger">Invite…</fud-button>
+      <form id="invite" @submit=@invite>
+        <label>Email <input name="email" type="email" autocomplete="off" required></label>
+        <label>Message <input name="message"></label>
+      </form>
+      <fud-button slot="actions" .variant="secondary" data-value="cancel">Cancel</fud-button>
+      <fud-submit slot="actions" .form="invite" data-value="accept">Send</fud-submit>
     </fud-dialog>
     <p role="status">@said()</p>
 

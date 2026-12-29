@@ -6,11 +6,16 @@
    * The browser keeps the focus inside, closes it with Escape, makes the page behind inert and gives
    * the focus back to the button that opened it.
    *
-   * Put the button that opens it in `slot="trigger"`, and the ones that answer in `slot="actions"`.
-   * They are the page's own: listen to their `click`. Pressing one closes the dialog, unless the page
-   * calls `preventDefault()`. When it closes, however it was, its tag says the native `close`.
+   * Put the button that opens it in `slot="trigger"`, and the ones that answer in `slot="actions"`,
+   * each with its answer: `data-value="accept"`. Pressing one closes the dialog, unless the page calls
+   * `preventDefault()` on its `click`. Then the tag fires `close`, with the answer in `event.detail`;
+   * it is empty when nobody answered: Escape, the cross or a press outside.
    *
-   * On opening the focus goes to the title, or to the element with `autofocus`.
+   * With a `<form>` inside, name it in the button that sends it: `<fud-submit slot="actions" .form="share">`.
+   * The dialog closes when the form is sent, and a form that is not valid is not.
+   *
+   * On opening the focus goes to the element with `autofocus`, or to the first field of the form, or
+   * to the title.
    */
   const { title, placement = "center", size = "md", edge = false, closeLabel = "Close" } = props<{
     /** What the dialog is about: its visible title and its accessible name. */
@@ -34,12 +39,28 @@
 
   const hostOf = (el: Element) => (el.getRootNode() as ShadowRoot).host;
 
+  // What takes the focus in a form and is not a field of it.
+  const PRESSED = "a, button, summary, fud-button, fud-link-button, fud-submit, fud-reset";
+
+  /** The focus, on the first field that takes it: a hidden or a disabled one does not. */
+  function focusField(form: HTMLFormElement | null) {
+    for (const el of form?.querySelectorAll<HTMLElement>(`:not(${PRESSED})`) ?? []) {
+      el.focus();
+      if (el.matches(":focus")) return true;
+    }
+    return false;
+  }
+
   function open() {
     if (dialog === null || heading === null || body === null || dialog.open) return;
+    dialog.returnValue = "";
     dialog.showModal();
     // The browser looks for `autofocus` among what is written inside the dialog, and what comes
     // through a slot is written in the page.
-    (hostOf(dialog).querySelector<HTMLElement>("[autofocus]") ?? heading).focus();
+    const host = hostOf(dialog);
+    const wanted = host.querySelector<HTMLElement>("[autofocus]");
+    if (wanted !== null) wanted.focus();
+    else if (!focusField(host.querySelector("form"))) heading.focus();
     // A text longer than its room has to be read with the keyboard too.
     if (body.scrollHeight > body.clientHeight) body.tabIndex = 0;
     else body.removeAttribute("tabindex");
@@ -49,18 +70,31 @@
     dialog?.close();
   }
 
+  const answerOf = (el: Element | null) => el?.closest<HTMLElement>("[data-value]")?.dataset["value"] ?? "";
+
+  /** Whether pressing it sends a form: then what closes the dialog is the form, once it is valid. */
+  const sends = (el: Element) => el.localName === "fud-submit" || (el instanceof HTMLButtonElement && el.type === "submit" && el.form !== null);
+
   function answer(event: Event) {
-    const pressed = event.composedPath().find((el): el is Element => el instanceof Element && el.matches("button, a[href]"));
-    if (pressed === undefined || pressed.getAttribute("aria-disabled") === "true") return;
+    const path = event.composedPath().filter((el) => el instanceof Element);
+    const button = path.find((el) => el.matches("button, a[href]"));
+    if (button === undefined || button.getAttribute("aria-disabled") === "true" || path.some(sends)) return;
+    const value = answerOf(event.target as Element);
     // After everybody has heard the press: the page may listen further up, and cancel it there.
     setTimeout(() => {
-      if (!event.defaultPrevented) dismiss();
+      if (!event.defaultPrevented) dialog?.close(value);
     });
   }
 
-  function closed(event: Event) {
+  function sent(event: SubmitEvent) {
+    const value = answerOf(event.submitter);
+    // After the page has read the form.
+    setTimeout(() => dialog?.close(value));
+  }
+
+  function closed() {
     // The native one stays in the shadow root, so the tag says it to the page.
-    hostOf(event.currentTarget as Element).dispatchEvent(new Event("close"));
+    if (dialog !== null) hostOf(dialog).dispatchEvent(new CustomEvent("close", { detail: dialog.returnValue }));
   }
 
   // A press outside is one that starts and ends there: selecting a text and letting go outside is not.
@@ -238,6 +272,10 @@
       line-height: var(--guide-leading-tight);
       overflow-wrap: anywhere;
     }
+    /* It has the focus to be read, and it is not something to press. */
+    :where(.title):focus-visible {
+      outline: none;
+    }
     :where(.close) {
       flex: none;
       margin-inline-end: calc(-1 * var(--guide-space-3));
@@ -320,7 +358,7 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </fud-button>
       </header>
-      <div ref="@body" class="body" part="body"><slot></slot></div>
+      <div ref="@body" class="body" part="body"><slot @submit=@sent></slot></div>
       <footer part="actions"><slot name="actions" @click=@answer></slot></footer>
     </dialog>
   </template>

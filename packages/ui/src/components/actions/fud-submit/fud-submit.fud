@@ -5,7 +5,7 @@
    * The button that sends the form it is in: the form is validated first, and Enter in a field
    * presses it too. It looks like a `fud-button`. While it is `loading` the form is not sent again.
    */
-  const { variant = "primary", size = "md", disabled = false, loading = false, loadingLabel = "Loading", label, block = false, round = false } = props<{
+  const { variant = "primary", size = "md", disabled = false, loading = false, loadingLabel = "Loading", form, label, block = false, round = false } = props<{
     /** How much it stands out: one "primary" per view, "danger" for what cannot be undone. */
     variant?: "primary" | "secondary" | "ghost" | "danger";
     /** "sm" is drawn 32 pixels high, "md" 44 and "lg" 52. A finger has 44 by 44 in all of them. */
@@ -16,6 +16,8 @@
     loading?: boolean;
     /** What a screen reader says while it is loading, in the language of the page. */
     loadingLabel?: string;
+    /** The `id` of the form it sends, when it is not inside it: in the actions of a `fud-dialog`, for example. */
+    form?: string;
     /** The accessible name when it only shows an icon. */
     label?: string;
     /** As wide as the place it is in. */
@@ -39,6 +41,7 @@
     button.type = "submit";
     button.hidden = true;
     button.slot = "native";
+    if (form !== undefined) button.setAttribute("form", form);
     button.addEventListener("click", guard);
     host.append(button);
     native = button;

@@ -27,3 +27,8 @@ test.each(['disabled', 'loading'] as const)('%s, the native button does nothing'
   native(t.host)!.dispatchEvent(press);
   expect(press.defaultPrevented).toBe(true);
 });
+
+test('it sends the form it names, wherever it is', async () => {
+  const t = await mount(FudSubmit, { via: 'client', props: { ...cases.text, form: 'share' } });
+  expect(native(t.host)!.getAttribute('form')).toBe('share');
+});

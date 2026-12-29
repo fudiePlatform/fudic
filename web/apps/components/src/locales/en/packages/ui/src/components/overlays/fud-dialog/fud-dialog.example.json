@@ -24,35 +24,59 @@
       "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
       "at": 3
     },
+    "3aba08db": {
+      "source": "Invite…",
+      "translation": "Invite…",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 4
+    },
+    "bf03e27e": {
+      "source": "Email",
+      "translation": "Email",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 5
+    },
+    "de3286d9": {
+      "source": "Message",
+      "translation": "Message",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 6
+    },
+    "fd8b72fd": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 7
+    },
     "1b17e762": {
       "source": "Placement",
       "translation": "Placement",
       "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
-      "at": 4
+      "at": 8
     },
     "af96cc88": {
       "source": "Edge",
       "translation": "Edge",
       "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
-      "at": 5
+      "at": 9
     },
     "b9fab625": {
       "source": "Open it there",
       "translation": "Open it there",
       "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
-      "at": 6
+      "at": 10
     },
     "eb840ed2": {
       "source": "Whoever has the link can see the project.",
       "translation": "Whoever has the link can see the project.",
       "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
-      "at": 7
+      "at": 11
     },
     "aa63afd9": {
       "source": "Copy the link",
       "translation": "Copy the link",
       "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
-      "at": 8
+      "at": 12
     }
   }
 }

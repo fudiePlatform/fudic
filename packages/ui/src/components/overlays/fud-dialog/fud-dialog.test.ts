@@ -24,7 +24,7 @@ test('a corner and the center have no edge to go against', async () => {
   }
 });
 
-test('its close is the native one, and stays in its tag', async () => {
+test('its close stays in its tag, as the native one does, with no answer when nobody gave one', async () => {
   const { t, dialog } = await opened(cases.base);
   const heard = vi.fn();
   const above = vi.fn();
@@ -32,6 +32,6 @@ test('its close is the native one, and stays in its tag', async () => {
   t.host.parentElement!.addEventListener('close', above);
   dialog.close();
   await vi.waitFor(() => expect(heard).toHaveBeenCalledTimes(1));
-  expect(heard.mock.calls[0]![0]).toMatchObject({ type: 'close', bubbles: false });
+  expect(heard.mock.calls[0]![0]).toMatchObject({ type: 'close', bubbles: false, detail: '' });
   expect(above).not.toHaveBeenCalled();
 });

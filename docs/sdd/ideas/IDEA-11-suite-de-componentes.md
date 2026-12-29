@@ -19,10 +19,10 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-icon` | aprobados (12) | aprobado | sí |
 | `fud-spinner` | aprobados (9) | aprobado | sí |
 | `fud-button` | aprobados (17) | aprobado | sí |
-| `fud-submit` | aprobados (10) | aprobado | sí |
+| `fud-submit` | aprobados (10) | por reaprobar: tiene la prop `form` | sí |
 | `fud-reset` | aprobados (6) | aprobado | sí |
 | `fud-link-button` | aprobados (8) | aprobado | sí |
-| `fud-dialog` | aprobados (35) | por aprobar | no |
+| `fud-dialog` | por reaprobar: 41, con la respuesta y el formulario | por aprobar | no |
 | `fud-switch`, `fud-text-field` | borradores sin criterios: **se rehacen** | — | no |
 
 SDD-96 (los iconos de la guía) está en `Hecho`.
