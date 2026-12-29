@@ -94,6 +94,8 @@ export function build<S extends Schema>(
   let epoch = 0;
   /** The value epoch (`valueEpoch()`) the summary on record belongs to. */
   let publishedAt = 0;
+  /** The value epoch of what a server said of the whole form. */
+  let refusedAt = -1;
   /** The outermost form: what its own rules receive as `root` when the validity runs them. */
   let root: AnyForm;
   /** The validity of the nearest form above that chose one. */
@@ -125,6 +127,13 @@ export function build<S extends Schema>(
   const record = (e: Errors | null, at: number): void => {
     publishedAt = at;
     summary.set(e);
+  };
+
+  /** The same, said from outside: a field left does not take it away while the values are these. */
+  const refuse = (e: Errors | null): void => {
+    const at = valueEpoch();
+    refusedAt = e === null ? -1 : at;
+    record(e, at);
   };
 
   const read = (): Value<S> => {
@@ -198,22 +207,25 @@ export function build<S extends Schema>(
    * EVERY rule of the summary runs (BUG-42 §4.6). What the synchronous ones found is on record
    * at once, so a submit decides on it; the whole union follows when some rule answers later.
    */
-  const summarise = (ctx: ValidateCtx, mine: number, at: number): Promise<void> | undefined => {
+  const summarise = (ctx: ValidateCtx, mine: number, at: number, alone = false): Promise<void> | undefined => {
+    const answer = (found: Errors | null): void => {
+      if (found !== null || !alone || refusedAt !== at) record(found, at);
+    };
     const { now, later } = allFailures(settle.watch(rules, at), untrack(read), ctx.root, ctx.ctx);
     if (later === undefined) {
-      record(now, at);
+      answer(now);
       return undefined;
     }
     if (now !== null) record(now, at);
     return later.then((all) => {
-      if (mine === epoch) record(all, at);
+      if (mine === epoch) answer(all);
     });
   };
 
   /** The own rules alone, after a control below validated on its own: see `adopt`'s `above`. */
   let above: () => void;
   const resummarise = (): void => {
-    void summarise({ root, server: false }, (epoch += 1), valueEpoch());
+    void summarise({ root, server: false }, (epoch += 1), valueEpoch(), true);
     above();
   };
 
@@ -304,9 +316,7 @@ export function build<S extends Schema>(
       });
     },
     // A group's own error is its summary: the map of `$errors()` is about fields.
-    publish: (e) => {
-      record(e, valueEpoch());
-    },
+    publish: refuse,
     child: nodeOf,
     collect,
     clean,
@@ -422,9 +432,7 @@ export function build<S extends Schema>(
         // page down by naming a field that is not here.
         resolve(path)?.publish(e);
       }
-      if (sum !== undefined) {
-        record(sum, valueEpoch());
-      }
+      if (sum !== undefined) refuse(sum);
     },
 
     $catches: (status: number): boolean => (options.catches ?? DEFAULT_CATCHES).includes(status),
