@@ -25,11 +25,12 @@
     <details class="toggle"><summary>En esta página</summary></details>
       <ul>
         <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#page">En tu página</a></li>
+        <li><a href="#form">En un formulario</a></li>
+        <li><a href="#label">La etiqueta</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#props">Props</a></li>
-        <li><a href="#events">Events</a></li>
         <li><a href="#parts">Parts</a></li>
-        <li><a href="#tokens">Tokens</a></li>
       </ul>
   </ui-toc>
 }
@@ -40,15 +41,39 @@
 
 <h2 id="example">Ejemplo</h2>
 
+<p>Los tres primeros se aplican al momento. Apaga «Security alerts» para ver qué pasa cuando el servidor dice que no. El último va en un formulario de fudic.</p>
+
 <div class="live" lang="en"><fud-switch-example></fud-switch-example></div>
 
 <ui-code>@render fudSwitchCode()</ui-code>
 
+<h2 id="page">En tu página</h2>
+<ul>
+  <li>Se usa como un <code>&lt;input type="checkbox"&gt;</code>: escucha su <code>change</code>, y lee <code>checked</code>.</li>
+  <li>Para guardar cada cambio, dale una señal en <code>.checked</code>. Si el servidor dice que no, devuelve la señal a como estaba, y el interruptor la sigue.</li>
+  <li>El motivo va en <code>.error</code>, y se queda hasta que lo quites. Vacíalo cada vez que vayas a guardar.</li>
+</ul>
+
+<h2 id="form">En un formulario</h2>
+<ul>
+  <li>En uno de fudic, dale su campo: <code>control=@@settings.offers</code>.</li>
+  <li>En cualquier otro, escribe su <code>name</code> en <code>&lt;fud-switch&gt;</code>. Encendido envía <code>on</code>, o lo que digas en <code>.value</code>. Apagado no envía nada, como una casilla.</li>
+  <li>No tiene <code>.required</code>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.</li>
+</ul>
+
+<h2 id="label">La etiqueta</h2>
+<ul>
+  <li>Con <code>.label</code> la pinta el interruptor. Di lo que se enciende, y no cambies el texto con el estado.</li>
+  <li>Si la necesitas en otro sitio, escríbela tú: <code>&lt;label for="news"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-switch&gt;</code>.</li>
+</ul>
+
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>
   <li>El lector de pantalla lo anuncia como interruptor, con su etiqueta y su estado.</li>
+  <li>También lee la ayuda y, cuando lo hay, el error.</li>
   <li>Cambia con la barra espaciadora, y también al pulsar su etiqueta.</li>
   <li>El estado no depende solo del color: la bola cambia de lado.</li>
+  <li>Un dedo tiene 44 × 44 píxeles para pulsarlo, aunque se dibuje más bajo.</li>
 </ul>
 
 @render fudSwitchContract()

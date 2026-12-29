@@ -5,3 +5,6 @@ form signupExample
   email  str = ""
     required             "Write your email."
     pattern email        "That does not look like an email."
+
+form settingsExample
+  offers  bool = true

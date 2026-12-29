@@ -1,5 +1,5 @@
 // An <output> of the page counts how many times the element says an event, and what it says with it:
-// `close 1: accept`, `close 2: nothing`…
+// `close 1: accept`, `close 2: nothing`… With no word of its own, a box says how it is: `change 1: on`.
 export const meta = {
   name: 'listening',
   block: 'when',
@@ -17,7 +17,7 @@ const listen = (host, name) => {
   said.textContent = `${name} 0`;
   host.addEventListener(name, (event) => {
     times += 1;
-    said.textContent = `${name} ${times}: ${event.detail || 'nothing'}`;
+    said.textContent = `${name} ${times}: ${event.detail || (host.checked === undefined ? 'nothing' : host.checked ? 'on' : 'off')}`;
   });
   document.body.append(said);
 };

@@ -352,22 +352,78 @@
 
 @snippet fudSwitchCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-switch.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;../../../examples/signup.fudapi&quot;&gt;
 
 @@code {
   import { signal } from &quot;@@fudic/core&quot;;
 
-  const state = signal(&quot;off&quot;);
+  // On their own, they take effect at once: the page saves each change.
+  const summary = signal(false);
+  const alerts = signal(true);
+  const refused = signal(&quot;&quot;);
+  const said = signal(&quot;&quot;);
 
-  function heard(on: boolean) {
-    state.set(on ? &quot;on&quot; : &quot;off&quot;);
+  const isOn = (event: Event) =&gt; (event.currentTarget as HTMLInputElement).checked;
+
+  function saveSummary(event: Event) {
+    summary.set(isOn(event));
+    said.set(`Weekly summary: ${summary() ? &quot;on&quot; : &quot;off&quot;}`);
+  }
+
+  // The server may say no: the signal goes back, and the switch with it.
+  async function saveAlerts(event: Event) {
+    alerts.set(isOn(event));
+    refused.set(&quot;&quot;);
+    await new Promise((answer) =&gt; setTimeout(answer, 400));
+    if (alerts()) return;
+    alerts.set(true);
+    refused.set(&quot;Your team needs them on.&quot;);
+  }
+
+  // In a form of fudic, it is one more field.
+  const signed = signal(&quot;&quot;);
+
+  function save(event: Event) {
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    signed.set(`Saved, with offers ${settingsExample.offers() ? &quot;on&quot; : &quot;off&quot;}`);
   }
 }
 
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    .said {
+      margin: 0;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
 &lt;fud-switch-example&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;fud-switch .label=&quot;Email notifications&quot; bus:switched=@@heard&gt;&lt;/fud-switch&gt;
-    &lt;fud-switch .label=&quot;Not in your plan&quot; .disabled=true&gt;&lt;/fud-switch&gt;
-    &lt;p&gt;Notifications are @@state().&lt;/p&gt;
+    &lt;fud-switch .label=&quot;Weekly summary&quot; .help=&quot;Every Monday, by email.&quot; .checked=@@summary() @@change=@@saveSummary&gt;&lt;/fud-switch&gt;
+    &lt;fud-switch .label=&quot;Security alerts&quot; .checked=@@alerts() .error=@@refused() @@change=@@saveAlerts&gt;&lt;/fud-switch&gt;
+    &lt;fud-switch .label=&quot;Beta features&quot; .help=&quot;Not in your plan.&quot; .disabled=@@(true)&gt;&lt;/fud-switch&gt;
+    &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+
+    &lt;form control=@@settingsExample @@submit=@@save @@input=@@(() =&gt; signed.set(&quot;&quot;))&gt;
+      &lt;fud-switch .label=&quot;Offers from our partners&quot; control=@@settingsExample.offers&gt;&lt;/fud-switch&gt;
+      &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
+      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@signed()&lt;/p&gt;
+    &lt;/form&gt;
   &lt;/template&gt;
 &lt;/fud-switch-example&gt;</code></pre>
 }
@@ -378,25 +434,21 @@
 <div class="contract-table"><table role="table" aria-label="Props">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell">Required</td><td role="cell">What it switches. It does not change with the state: the state is announced apart.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>checked</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Whether it starts on.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Takes it out of use.</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="events">Events</h2>
-<div class="contract-table"><table role="table" aria-label="Events">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Detail</th><th role="columnheader" scope="col">When, and what it carries</th></tr></thead>
-<tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row"><code>switched</code></th><td role="cell"><code>boolean</code></td><td role="cell">The new state: <code>true</code> when it is on.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic: <code>control=@@settings.news</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it switches, and it does not change with the state. Without it, write yours outside: <code>&lt;label for=&quot;news&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>checked</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Whether it starts on, and what a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it sends when it is on, under its <code>name</code>: <code>on</code>, if you do not say it. Off, it sends nothing.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the label, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It stays until your page takes it away.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="parts">Parts</h2>
-<ul><li><code>label</code></li><li><code>switch</code></li></ul>
+<ul><li><code>switch</code></li><li><code>label</code></li><li><code>help</code></li><li><code>error</code></li></ul>
 
 <h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-space-3</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-on-accent</code></li></ul>
+<ul><li><code>--guide-space-3</code></li><li><code>--guide-muted</code></li><li><code>--guide-space-2</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-danger</code></li></ul>
   </div>
 }
 

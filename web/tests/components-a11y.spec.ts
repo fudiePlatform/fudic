@@ -187,26 +187,44 @@ test.describe('fud-link-button', () => {
 });
 
 test.describe('fud-switch', () => {
-  test('Space changes it, its name stays, and its new state is told', async ({ page }) => {
+  test('Space changes it, its name stays, and the page is told', async ({ page }) => {
     await page.goto('/components/switch');
-    const control = page.getByRole('switch', { name: 'Email notifications' });
+    const control = page.getByRole('switch', { name: 'Weekly summary' });
     await expect(control).not.toBeChecked();
     await tabTo(page, control);
     expect(await outlined(control)).toBe(true);
     await page.keyboard.press('Space');
     await expect(control).toBeChecked();
-    await expect(page.getByText('Notifications are on.')).toBeVisible();
+    await expect(page.getByText('Weekly summary: on')).toBeVisible();
     await page.keyboard.press('Space');
     await expect(control).not.toBeChecked();
-    await expect(page.getByText('Notifications are off.')).toBeVisible();
+    await expect(page.getByText('Weekly summary: off')).toBeVisible();
   });
 
-  test('pressing its label changes it, and on it still passes axe', async ({ page }) => {
+  test('it goes back when the server says no, with the reason, as many times as it is asked', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/components/switch');
-    await page.locator('fud-switch').first().getByText('Email notifications').click();
-    await expect(page.getByRole('switch', { name: 'Email notifications' })).toBeChecked();
+    const alerts = page.getByRole('switch', { name: 'Security alerts' });
+    const why = page.locator('fud-switch-example').getByText('Your team needs them on.');
+    for (let time = 0; time < 2; time += 1) {
+      await alerts.click();
+      await expect(alerts).not.toBeChecked();
+      await expect(why).toBeHidden();
+      await expect(alerts).toBeChecked();
+      await expect(why).toBeVisible();
+      await expect(alerts).toHaveAttribute('aria-invalid', 'true');
+    }
     await audit(page);
+  });
+
+  test('pressing its label changes it, also in a form of fudic, which sends it', async ({ page }) => {
+    await page.goto('/components/switch');
+    const offers = page.getByRole('switch', { name: 'Offers from our partners' });
+    await expect(offers).toBeChecked();
+    await page.locator('fud-switch-example').getByText('Offers from our partners').click();
+    await expect(offers).not.toBeChecked();
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Saved, with offers off')).toBeVisible();
   });
 });
 

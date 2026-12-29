@@ -1,51 +1,78 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
 @code {
   /**
    * A setting that is on or off, and takes effect at once. For a choice that is sent later with a
-   * form, a checkbox says it better. It announces `switched` with its new state.
+   * form, or one that has to be accepted, a checkbox says it better.
+   *
+   * It is used as an `<input type="checkbox">`: the page listens to its `change`, and reads `checked`.
+   * To take it back when the server says no, give `.checked` a signal: it follows the signal.
+   *
+   * With the forms of fudic, give it its field: `control=@settings.news`. In any other form, write its
+   * `name` on the tag.
    */
-  import { signal } from "@fudic/core";
-  import { emit } from "@fudic/dom";
+  import type { Control } from "@fudic/forms";
 
-  const { label, checked = false, disabled = false } = props<{
-    /** What it switches. It does not change with the state: the state is announced apart. */
-    label: string;
-    /** Whether it starts on. */
+  const { ctrl, label, checked = false, value, help, error, disabled = false } = props<{
+    /** The field of a form of fudic: `control=@settings.news`. */
+    ctrl?: Control<unknown>;
+    /** What it switches, and it does not change with the state. Without it, write yours outside: `<label for="news">`, with that `id` on the tag. */
+    label?: string;
+    /** Whether it starts on, and what a reset goes back to. With a control, the form says it. */
     checked?: boolean;
-    /** Takes it out of use. */
+    /** What it sends when it is on, under its `name`: `on`, if you do not say it. Off, it sends nothing. */
+    value?: string;
+    /** A hint under the label, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It stays until your page takes it away. */
+    error?: string;
+    /** Out of use: nobody changes it, and it is not sent. */
     disabled?: boolean;
   }>();
-
-  const on = signal(checked);
-
-  function change(value: boolean) {
-    on.set(value);
-    /** The new state: `true` when it is on. */
-    emit("switched", value);
-  }
 }
 
 <head>
   <style>
-    :host {
-      display: block;
-    }
-    label {
-      display: inline-flex;
-      align-items: center;
+    .row {
+      display: flex;
+      align-items: start;
       gap: var(--guide-space-3);
+    }
+    .text {
+      min-inline-size: 0;
+    }
+    /* As high as a finger, and its text in the middle, beside the switch. */
+    label {
+      display: flex;
+      align-items: center;
       min-block-size: 2.75rem;
+      margin: 0;
+      overflow-wrap: anywhere;
       cursor: pointer;
     }
+    .row:has(:disabled) label {
+      color: var(--guide-muted);
+      cursor: not-allowed;
+    }
+    /* What goes under the label, close to its text. */
+    .help {
+      margin-block-start: calc(-1 * var(--guide-space-2));
+    }
+    .help:empty + fud-error {
+      margin-block-start: calc(-1 * var(--guide-space-2));
+    }
     input {
+      position: relative;
       appearance: none;
       flex: none;
       inline-size: 2.75rem;
       block-size: 1.5rem;
+      margin-block: 0.625rem;
       padding: 0.1875rem;
       background: var(--guide-surface);
       border: 1px solid var(--guide-line);
       border-radius: var(--guide-radius-full);
-      cursor: inherit;
+      cursor: pointer;
     }
     input::before {
       content: "";
@@ -54,7 +81,13 @@
       block-size: 1rem;
       background: var(--guide-line);
       border-radius: var(--guide-radius-full);
-      transition: translate var(--guide-duration-fast) var(--guide-easing);
+      transition: transform var(--guide-duration-fast) var(--guide-easing);
+    }
+    /* A finger has 44 by 44 pixels, though it is drawn less high. */
+    input::after {
+      content: "";
+      position: absolute;
+      inset: -0.6875rem -1px;
     }
     input:checked {
       background: var(--guide-accent);
@@ -62,10 +95,16 @@
     }
     input:checked::before {
       background: var(--guide-on-accent);
-      translate: 1.25rem;
+      transform: translateX(1.25rem);
     }
-    :host(:dir(rtl)) input:checked::before {
-      translate: -1.25rem;
+    input:checked:dir(rtl)::before {
+      transform: translateX(-1.25rem);
+    }
+    input[aria-invalid="true"] {
+      border-color: var(--guide-danger);
+    }
+    input:disabled {
+      cursor: not-allowed;
     }
     /* Forced colours drop the backgrounds: the thumb and its side still say the state. */
     @media (forced-colors: active) {
@@ -73,21 +112,40 @@
       input:checked::before {
         background: ButtonText;
       }
+      input:disabled::before {
+        background: GrayText;
+      }
     }
   </style>
 </head>
 
 <fud-switch>
-  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="label input">
-    <label part="label">
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field">
+    <div class="row">
       <input
+        id="field"
         type="checkbox"
         role="switch"
         part="switch"
-        checked=@on()
+        checked=@checked
+        value=@value
         disabled=@disabled
-        @change=@change($value)>
-      <span>@label</span>
-    </label>
+        aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+        aria-describedby="help said"
+        control=@ctrl>
+      <div class="text">
+        @if (label !== undefined) {
+          <label for="field" part="label">@label</label>
+        }
+        <span id="help" class="help" part="help">@help</span>
+        <fud-error id="said" part="error">@error</fud-error>
+        <fud-error id="wrong" part="error" error=@ctrl></fud-error>
+      </div>
+    </div>
   </template>
 </fud-switch>

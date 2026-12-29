@@ -1,11 +1,8 @@
 {
   "fud-switch-example": {
-    "74e29755": {
-      "source": "Notifications are {state}.",
-      "translation": "Notifications are {state}.",
-      "holes": {
-        "state": "state()"
-      },
+    "32a0e595": {
+      "source": "Save",
+      "translation": "Save",
       "where": "../../../packages/ui/src/components/forms/fud-switch/fud-switch.example.fud",
       "at": 0
     }

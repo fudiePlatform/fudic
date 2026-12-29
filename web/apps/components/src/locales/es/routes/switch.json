@@ -1,5 +1,11 @@
 {
   "routes/switch.fud": {
+    "42950804": {
+      "source": "No tiene <0>.required</0>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.",
+      "translation": "No tiene <0>.required</0>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.",
+      "where": "src/routes/switch.fud",
+      "at": 18
+    },
     "dafee56d": {
       "source": "Interruptor · Componentes de Fudic",
       "translation": "Interruptor · Componentes de Fudic",
@@ -30,59 +36,125 @@
       "where": "src/routes/switch.fud",
       "at": 4
     },
+    "0910521d": {
+      "source": "En tu página",
+      "translation": "En tu página",
+      "where": "src/routes/switch.fud",
+      "at": 5
+    },
+    "76cb5c32": {
+      "source": "En un formulario",
+      "translation": "En un formulario",
+      "where": "src/routes/switch.fud",
+      "at": 6
+    },
+    "4ac384ee": {
+      "source": "La etiqueta",
+      "translation": "La etiqueta",
+      "where": "src/routes/switch.fud",
+      "at": 7
+    },
     "ea982e97": {
       "source": "Accesibilidad",
       "translation": "Accesibilidad",
       "where": "src/routes/switch.fud",
-      "at": 5
+      "at": 8
     },
     "ee9e88bd": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/switch.fud",
-      "at": 6
-    },
-    "9f868b9d": {
-      "source": "Events",
-      "translation": "Events",
-      "where": "src/routes/switch.fud",
-      "at": 7
+      "at": 9
     },
     "0ac9d2ff": {
       "source": "Parts",
       "translation": "Parts",
       "where": "src/routes/switch.fud",
-      "at": 8
-    },
-    "62e7caa0": {
-      "source": "Tokens",
-      "translation": "Tokens",
-      "where": "src/routes/switch.fud",
-      "at": 9
+      "at": 10
     },
     "6ab1ef4e": {
       "source": "Interruptor",
       "translation": "Interruptor",
       "where": "src/routes/switch.fud",
-      "at": 10
+      "at": 11
+    },
+    "4b09eb79": {
+      "source": "Los tres primeros se aplican al momento. Apaga «Security alerts» para ver qué pasa cuando el servidor dice que no. El último va en un formulario de fudic.",
+      "translation": "Los tres primeros se aplican al momento. Apaga «Security alerts» para ver qué pasa cuando el servidor dice que no. El último va en un formulario de fudic.",
+      "where": "src/routes/switch.fud",
+      "at": 12
+    },
+    "b452383d": {
+      "source": "Se usa como un <0><input type=\"checkbox\"></0>: escucha su <1>change</1>, y lee <2>checked</2>.",
+      "translation": "Se usa como un <0><input type=\"checkbox\"></0>: escucha su <1>change</1>, y lee <2>checked</2>.",
+      "where": "src/routes/switch.fud",
+      "at": 13
+    },
+    "311057af": {
+      "source": "Para guardar cada cambio, dale una señal en <0>.checked</0>. Si el servidor dice que no, devuelve la señal a como estaba, y el interruptor la sigue.",
+      "translation": "Para guardar cada cambio, dale una señal en <0>.checked</0>. Si el servidor dice que no, devuelve la señal a como estaba, y el interruptor la sigue.",
+      "where": "src/routes/switch.fud",
+      "at": 14
+    },
+    "6adfa6e3": {
+      "source": "El motivo va en <0>.error</0>, y se queda hasta que lo quites. Vacíalo cada vez que vayas a guardar.",
+      "translation": "El motivo va en <0>.error</0>, y se queda hasta que lo quites. Vacíalo cada vez que vayas a guardar.",
+      "where": "src/routes/switch.fud",
+      "at": 15
+    },
+    "9c4999a7": {
+      "source": "En uno de fudic, dale su campo: <0>control=@settings.offers</0>.",
+      "translation": "En uno de fudic, dale su campo: <0>control=@settings.offers</0>.",
+      "where": "src/routes/switch.fud",
+      "at": 16
+    },
+    "6f693ab2": {
+      "source": "En cualquier otro, escribe su <0>name</0> en <1><fud-switch></1>. Encendido envía <2>on</2>, o lo que digas en <3>.value</3>. Apagado no envía nada, como una casilla.",
+      "translation": "En cualquier otro, escribe su <0>name</0> en <1><fud-switch></1>. Encendido envía <2>on</2>, o lo que digas en <3>.value</3>. Apagado no envía nada, como una casilla.",
+      "where": "src/routes/switch.fud",
+      "at": 17
+    },
+    "e2510f0a": {
+      "source": "Con <0>.label</0> la pinta el interruptor. Di lo que se enciende, y no cambies el texto con el estado.",
+      "translation": "Con <0>.label</0> la pinta el interruptor. Di lo que se enciende, y no cambies el texto con el estado.",
+      "where": "src/routes/switch.fud",
+      "at": 19
+    },
+    "d6182fc8": {
+      "source": "Si la necesitas en otro sitio, escríbela tú: <0><label for=\"news\"></0>, y ese <1>id</1> en <2><fud-switch></2>.",
+      "translation": "Si la necesitas en otro sitio, escríbela tú: <0><label for=\"news\"></0>, y ese <1>id</1> en <2><fud-switch></2>.",
+      "where": "src/routes/switch.fud",
+      "at": 20
     },
     "6be514d8": {
       "source": "El lector de pantalla lo anuncia como interruptor, con su etiqueta y su estado.",
       "translation": "El lector de pantalla lo anuncia como interruptor, con su etiqueta y su estado.",
       "where": "src/routes/switch.fud",
-      "at": 11
+      "at": 21
+    },
+    "4543cf42": {
+      "source": "También lee la ayuda y, cuando lo hay, el error.",
+      "translation": "También lee la ayuda y, cuando lo hay, el error.",
+      "where": "src/routes/switch.fud",
+      "at": 22
     },
     "8be0329c": {
       "source": "Cambia con la barra espaciadora, y también al pulsar su etiqueta.",
       "translation": "Cambia con la barra espaciadora, y también al pulsar su etiqueta.",
       "where": "src/routes/switch.fud",
-      "at": 12
+      "at": 23
     },
     "1034ff57": {
       "source": "El estado no depende solo del color: la bola cambia de lado.",
       "translation": "El estado no depende solo del color: la bola cambia de lado.",
       "where": "src/routes/switch.fud",
-      "at": 13
+      "at": 24
+    },
+    "7806f5b1": {
+      "source": "Un dedo tiene 44 × 44 píxeles para pulsarlo, aunque se dibuje más bajo.",
+      "translation": "Un dedo tiene 44 × 44 píxeles para pulsarlo, aunque se dibuje más bajo.",
+      "where": "src/routes/switch.fud",
+      "at": 25
     }
   }
 }
