@@ -445,6 +445,11 @@
     fud-submit {
       justify-self: start;
     }
+    .legend {
+      margin: 0;
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
     .said {
       margin: 0;
     }
@@ -457,6 +462,7 @@
 &lt;fud-text-field-example&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@signupExample @@submit=@@signedUp&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field
         .label=&quot;Email&quot;
         .type=&quot;email&quot;
@@ -468,8 +474,9 @@
     &lt;/form&gt;
 
     &lt;form @@submit=@@book&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field name=&quot;name&quot; .label=&quot;Name&quot; .autocomplete=&quot;name&quot; .error=@@taken() .required=@@(true)&gt;&lt;/fud-text-field&gt;
-      &lt;fud-text-field name=&quot;price&quot; .label=&quot;Price&quot; .value=&quot;20&quot; .pattern=&quot;[0-9]+&quot; .help=&quot;A whole number.&quot;&gt;&lt;span slot=&quot;end&quot;&gt;€&lt;/span&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field name=&quot;price&quot; .label=&quot;Price&quot; .value=&quot;20&quot; .inputmode=&quot;numeric&quot; .pattern=&quot;[0-9]+&quot; .help=&quot;A whole number.&quot;&gt;&lt;span slot=&quot;end&quot;&gt;€&lt;/span&gt;&lt;/fud-text-field&gt;
       &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
     &lt;/form&gt;
     &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
@@ -486,10 +493,11 @@
 <tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic: <code>control=@@signup.email</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;email&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>type</code></th><td role="cell"><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;password&quot; | &quot;search&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;text&quot;</code></span></td><td role="cell">What it holds: it chooses the keyboard on a phone.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>inputmode</code></th><td role="cell"><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;search&quot; | &quot;decimal&quot; | &quot;numeric&quot;</code></td><td role="cell"></td><td role="cell">The keyboard a phone shows, when <code>type</code> does not say it: <code>numeric</code> for a whole number, <code>decimal</code> for a price with cents.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a mark.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody writes in it, and it is not sent.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>readonly</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It is read and sent, and nobody writes in it.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>email</code>, <code>given-name</code>, <code>one-time-code</code>… (WCAG 1.3.5).</td></tr>

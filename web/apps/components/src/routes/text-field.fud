@@ -6,6 +6,7 @@
 <link rel="component" href="@web/ui/ui-toc.fud">
 <link rel="component" href="@fudic/ui/forms/fud-text-field.example.fud">
 <link rel="component" href="@fudic/ui/forms/fud-text-field.fud">
+<link rel="component" href="../components/demo-password/demo-password.fud">
 
 <head>
   <title>Campo de texto · Componentes de Fudic</title>
@@ -29,6 +30,7 @@
         <li><a href="#fudic">Con un formulario de fudic</a></li>
         <li><a href="#native">Sin él</a></li>
         <li><a href="#label">La etiqueta</a></li>
+        <li><a href="#password">Una contraseña</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
@@ -67,6 +69,7 @@
 <ul>
   <li>Con <code>.label</code> la pinta el campo. Es lo normal.</li>
   <li>Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <code>&lt;label for="phone"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-text-field&gt;</code>.</li>
+  <li>Con <code>.required</code> lleva un asterisco. Explica qué significa una sola vez, al principio del formulario, como en el ejemplo.</li>
 </ul>
 
 <div class="live" lang="en" translate="no">
@@ -82,6 +85,36 @@
   .autocomplete="tel"
   .help="Only if something goes wrong with your order."&gt;&lt;/fud-text-field&gt;</code></pre></ui-code>
 
+<h2 id="password">Una contraseña</h2>
+<ul>
+  <li>El campo no trae el botón de mostrarla: así, los demás campos no cargan con él, y sus palabras las pones tú, en tu idioma.</li>
+  <li>Ponlo en <code>slot="end"</code>, y que cambie <code>.type</code>. Lo escrito se queda.</li>
+  <li>El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.</li>
+</ul>
+
+<div class="live" lang="en"><demo-password></demo-password></div>
+
+<ui-code><pre translate="no"><code>@@code {
+  import { signal } from "@@fudic/core";
+
+  const shown = signal(false);
+
+  function toggle() {
+    shown.set(!shown());
+  }
+}
+
+&lt;fud-text-field
+  name="password"
+  spellcheck="false"
+  .label="Password"
+  .type=@@(shown() ? "text" : "password")
+  .autocomplete="current-password"&gt;
+  &lt;fud-button slot="end" .variant="ghost" .size="sm" @@click=@@toggle&gt;@@(shown() ? "Hide" : "Show")&lt;span class="hidden"&gt; password&lt;/span&gt;&lt;/fud-button&gt;
+&lt;/fud-text-field&gt;</code></pre></ui-code>
+
+<p>La clase <code>hidden</code> esconde esa palabra a la vista y no al lector de pantalla, que dice «Show password».</p>
+
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>
   <li>Pulsar la etiqueta lleva al campo, esté dentro o fuera.</li>
@@ -89,6 +122,7 @@
   <li>Al enviar un formulario con algo mal, el foco va al primer campo que lo está.</li>
   <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
   <li>Con <code>.autocomplete</code>, el navegador ofrece rellenarlo.</li>
+  <li>En el móvil, <code>.type</code> elige el teclado. Cuando no basta, dilo con <code>.inputmode</code>: <code>numeric</code> para un número entero, <code>decimal</code> para un precio con céntimos. <code>.pattern</code> no lo cambia.</li>
 </ul>
 
 @render fudTextFieldContract()

@@ -11,6 +11,7 @@ export default {
   disabled: { label, value: 'ana@example.com', required: true, disabled: true },
   readonly: { label, value: 'ana@example.com', readonly: true },
   rules: { label: 'Code', minlength: 4, maxlength: 6, pattern: '[0-9]+', help: 'From 4 to 6 digits.' },
+  digits: { label: 'Price', inputmode: 'numeric', help: 'A whole number.' },
   slots: { label: 'Price', $content: '<b slot="start">€</b><button slot="end" type="button">Clear</button>' },
   bare: { type: 'email' },
   long: { label: 'The address we write to when something of your account changes', help: 'We never share it with anybody, and you can change it whenever you want.' },

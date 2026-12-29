@@ -4,7 +4,7 @@
       "source": "Dale su campo: <0>control=@signup.email</0>. El valor, las reglas y los mensajes salen del formulario.",
       "translation": "Dale su campo: <0>control=@signup.email</0>. El valor, las reglas y los mensajes salen del formulario.",
       "where": "src/routes/text-field.fud",
-      "at": 14
+      "at": 15
     },
     "94fa2bab": {
       "source": "Campo de texto · Componentes de Fudic",
@@ -54,113 +54,155 @@
       "where": "src/routes/text-field.fud",
       "at": 7
     },
+    "3d10812f": {
+      "source": "Una contraseña",
+      "translation": "Una contraseña",
+      "where": "src/routes/text-field.fud",
+      "at": 8
+    },
     "7a3d160d": {
       "source": "Accesibilidad",
       "translation": "Accesibilidad",
       "where": "src/routes/text-field.fud",
-      "at": 8
+      "at": 9
     },
     "4e2d2f73": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/text-field.fud",
-      "at": 9
+      "at": 10
     },
     "77e81a1e": {
       "source": "Slots",
       "translation": "Slots",
       "where": "src/routes/text-field.fud",
-      "at": 10
+      "at": 11
     },
     "4ee53438": {
       "source": "Parts",
       "translation": "Parts",
       "where": "src/routes/text-field.fud",
-      "at": 11
+      "at": 12
     },
     "0b8e9e12": {
       "source": "Campo de texto",
       "translation": "Campo de texto",
       "where": "src/routes/text-field.fud",
-      "at": 12
+      "at": 13
     },
     "d13261c8": {
       "source": "El primer formulario es de fudic y el segundo no. Envíalos sin rellenar, o reserva con el nombre de Ana, para ver sus errores.",
       "translation": "El primer formulario es de fudic y el segundo no. Envíalos sin rellenar, o reserva con el nombre de Ana, para ver sus errores.",
       "where": "src/routes/text-field.fud",
-      "at": 13
+      "at": 14
     },
     "5eeed0ee": {
       "source": "El error se dice al salir del campo, y desaparece en cuanto está bien.",
       "translation": "El error se dice al salir del campo, y desaparece en cuanto está bien.",
       "where": "src/routes/text-field.fud",
-      "at": 15
+      "at": 16
     },
     "184f4da9": {
       "source": "Escribe su <0>name</0> en <1><fud-text-field></1>, como en un <2><input></2>: su valor viaja con el formulario, y <3>reset</3> lo devuelve al inicial.",
       "translation": "Escribe su <0>name</0> en <1><fud-text-field></1>, como en un <2><input></2>: su valor viaja con el formulario, y <3>reset</3> lo devuelve al inicial.",
       "where": "src/routes/text-field.fud",
-      "at": 16
+      "at": 17
     },
     "afdbeabf": {
       "source": "Con <0>.required</0>, <1>.minlength</1> o <2>.pattern</2>, el navegador no deja enviarlo mal, y su mensaje sale en el mismo sitio.",
       "translation": "Con <0>.required</0>, <1>.minlength</1> o <2>.pattern</2>, el navegador no deja enviarlo mal, y su mensaje sale en el mismo sitio.",
       "where": "src/routes/text-field.fud",
-      "at": 17
+      "at": 18
     },
     "28fe445c": {
       "source": "Lo que diga tu servidor va en <0>.error</0>.",
       "translation": "Lo que diga tu servidor va en <0>.error</0>.",
       "where": "src/routes/text-field.fud",
-      "at": 18
+      "at": 19
     },
     "3c098bb0": {
       "source": "Tu página oye su <0>change</0>, y lee lo escrito en <1>value</1>.",
       "translation": "Tu página oye su <0>change</0>, y lee lo escrito en <1>value</1>.",
       "where": "src/routes/text-field.fud",
-      "at": 19
+      "at": 20
     },
     "fa8b246e": {
       "source": "Con <0>.label</0> la pinta el campo. Es lo normal.",
       "translation": "Con <0>.label</0> la pinta el campo. Es lo normal.",
       "where": "src/routes/text-field.fud",
-      "at": 20
+      "at": 21
     },
     "dd866107": {
       "source": "Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <0><label for=\"phone\"></0>, y ese <1>id</1> en <2><fud-text-field></2>.",
       "translation": "Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <0><label for=\"phone\"></0>, y ese <1>id</1> en <2><fud-text-field></2>.",
       "where": "src/routes/text-field.fud",
-      "at": 21
+      "at": 22
+    },
+    "731307fa": {
+      "source": "Con <0>.required</0> lleva un asterisco. Explica qué significa una sola vez, al principio del formulario, como en el ejemplo.",
+      "translation": "Con <0>.required</0> lleva un asterisco. Explica qué significa una sola vez, al principio del formulario, como en el ejemplo.",
+      "where": "src/routes/text-field.fud",
+      "at": 23
+    },
+    "c8c0ccca": {
+      "source": "El campo no trae el botón de mostrarla: así, los demás campos no cargan con él, y sus palabras las pones tú, en tu idioma.",
+      "translation": "El campo no trae el botón de mostrarla: así, los demás campos no cargan con él, y sus palabras las pones tú, en tu idioma.",
+      "where": "src/routes/text-field.fud",
+      "at": 24
+    },
+    "1a4ae97b": {
+      "source": "Ponlo en <0>slot=\"end\"</0>, y que cambie <1>.type</1>. Lo escrito se queda.",
+      "translation": "Ponlo en <0>slot=\"end\"</0>, y que cambie <1>.type</1>. Lo escrito se queda.",
+      "where": "src/routes/text-field.fud",
+      "at": 25
+    },
+    "45a4d680": {
+      "source": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
+      "translation": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
+      "where": "src/routes/text-field.fud",
+      "at": 26
+    },
+    "e73ff877": {
+      "source": "La clase <0>hidden</0> esconde esa palabra a la vista y no al lector de pantalla, que dice «Show password».",
+      "translation": "La clase <0>hidden</0> esconde esa palabra a la vista y no al lector de pantalla, que dice «Show password».",
+      "where": "src/routes/text-field.fud",
+      "at": 27
     },
     "5c032ca5": {
       "source": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "translation": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "where": "src/routes/text-field.fud",
-      "at": 22
+      "at": 28
     },
     "453e0197": {
       "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "translation": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "where": "src/routes/text-field.fud",
-      "at": 23
+      "at": 29
     },
     "c488921f": {
       "source": "Al enviar un formulario con algo mal, el foco va al primer campo que lo está.",
       "translation": "Al enviar un formulario con algo mal, el foco va al primer campo que lo está.",
       "where": "src/routes/text-field.fud",
-      "at": 24
+      "at": 30
     },
     "757cd514": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "where": "src/routes/text-field.fud",
-      "at": 25
+      "at": 31
     },
     "677034d8": {
       "source": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
       "translation": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
       "where": "src/routes/text-field.fud",
-      "at": 26
+      "at": 32
+    },
+    "b65c1263": {
+      "source": "En el móvil, <0>.type</0> elige el teclado. Cuando no basta, dilo con <1>.inputmode</1>: <2>numeric</2> para un número entero, <3>decimal</3> para un precio con céntimos. <4>.pattern</4> no lo cambia.",
+      "translation": "En el móvil, <0>.type</0> elige el teclado. Cuando no basta, dilo con <1>.inputmode</1>: <2>numeric</2> para un número entero, <3>decimal</3> para un precio con céntimos. <4>.pattern</4> no lo cambia.",
+      "where": "src/routes/text-field.fud",
+      "at": 33
     }
   }
 }

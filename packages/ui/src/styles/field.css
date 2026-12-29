@@ -56,6 +56,11 @@
   outline: none;
 }
 
+/* Edge alone draws an eye in a password: beside the button of the page, there would be two. */
+:where(.box input)::-ms-reveal {
+  display: none;
+}
+
 ::slotted(:where([slot="start"], [slot="end"])) {
   flex: none;
 }

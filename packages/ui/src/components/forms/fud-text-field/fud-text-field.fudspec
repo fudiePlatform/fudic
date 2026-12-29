@@ -134,6 +134,12 @@ criterion the-rules-of-the-browser-stop-the-form
     text output "not sent"
     attribute role:textbox/"Code" aria-invalid "true"
 
+criterion a-phone-shows-the-keyboard-it-is-told
+  given
+    props digits
+  then
+    attribute role:textbox/"Price" inputmode "numeric"
+
 criterion an-icon-and-a-button-fit-inside
   given
     props slots

@@ -292,6 +292,33 @@ test('what is written in fud-text-field before its code comes stays, and so it d
   await expect(name).toHaveValue('Ana');
 });
 
+test('the eye that Edge draws in a password is not there', async ({ page }) => {
+  test.skip(test.info().project.name !== 'edge', 'only Edge draws it');
+  await page.goto('/components/text-field');
+  // Its style cannot be read, so this asks for the rule: a browser drops the one it does not take.
+  const rules = await page
+    .locator('demo-password fud-text-field')
+    .evaluate((el) => el.shadowRoot!.adoptedStyleSheets.flatMap((sheet) => [...sheet.cssRules].map((rule) => rule.cssText)));
+  expect(rules.filter((rule) => rule.includes('::-ms-reveal') && rule.includes('display: none'))).toHaveLength(1);
+});
+
+test('a password is shown and hidden with the keyboard, and what is written stays', async ({ page }) => {
+  await page.goto('/components/text-field');
+  const field = page.locator('demo-password input');
+  await field.fill('secret');
+  await field.press('Tab');
+  await expect(page.getByRole('button', { name: 'Show password' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(field).toHaveAttribute('type', 'text');
+  const hide = page.getByRole('button', { name: 'Hide password' });
+  await expect(hide).toBeFocused();
+  await expect(field).toHaveValue('secret');
+  await audit(page);
+  await hide.press('Enter');
+  await expect(field).toHaveAttribute('type', 'password');
+  await expect(field).toHaveValue('secret');
+});
+
 test.describe('fud-text-field, with its label outside', () => {
   test('the label names it and takes the focus into it', async ({ page }) => {
     await page.goto('/components/text-field');

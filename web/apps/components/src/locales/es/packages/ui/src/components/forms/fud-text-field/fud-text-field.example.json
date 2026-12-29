@@ -1,16 +1,22 @@
 {
   "fud-text-field-example": {
+    "4e6b53df": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.example.fud",
+      "at": 0
+    },
     "ae49edf2": {
       "source": "Sign up",
       "translation": "Sign up",
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.example.fud",
-      "at": 0
+      "at": 1
     },
     "a42f2d92": {
       "source": "Book",
       "translation": "Book",
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.example.fud",
-      "at": 1
+      "at": 2
     }
   }
 }

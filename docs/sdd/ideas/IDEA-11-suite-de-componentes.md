@@ -43,7 +43,9 @@ Ningún paquete baja de cobertura respecto a `main`.
      con la respuesta (`data-value`) en `event.detail`; admite un formulario, y `open` es una señal para
      abrirlo y cerrarlo desde la página. Al cerrarse limpia su formulario, y con `alert` es un `alertdialog`
      que lee también su texto.
-   - `fud-text-field` y `fud-error`: **hechos, a falta de que Pedro apruebe criterios y aspecto**. La hoja común
+   - `fud-text-field` y `fud-error`: **hechos, a falta de que Pedro apruebe criterios y aspecto**. Con `inputmode`
+     para el teclado del móvil. El botón de mostrar la contraseña no va dentro: es un ejemplo en la página, con `slot="end"`.
+     El asterisco lo explica el formulario, no el campo. La hoja común
      `field` (`src/styles/field.css`) es la de todos los campos.
    - `fud-switch`: pasa los tests, pero no tiene criterios ni se han hablado sus props.
 4. Seguir por el mapa de la parte 2.

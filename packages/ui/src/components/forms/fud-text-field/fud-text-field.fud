@@ -16,6 +16,7 @@
     ctrl,
     label,
     type = "text",
+    inputmode,
     value,
     help,
     error,
@@ -33,13 +34,15 @@
     label?: string;
     /** What it holds: it chooses the keyboard on a phone. */
     type?: "text" | "email" | "tel" | "url" | "password" | "search";
+    /** The keyboard a phone shows, when `type` does not say it: `numeric` for a whole number, `decimal` for a price with cents. */
+    inputmode?: "text" | "decimal" | "numeric" | "tel" | "email" | "url" | "search";
     /** What it starts with, and what a reset goes back to. With a control, the form says it. */
     value?: string;
     /** A hint under the field, read after its name. */
     help?: string;
     /** What your page has found wrong with it, when there is no control: what the server answered, for example. */
     error?: string;
-    /** It has to be filled in. The label gets a mark. */
+    /** It has to be filled in. The label gets a `*`: say what it means once, at the top of the form. */
     required?: boolean;
     /** Out of use: nobody writes in it, and it is not sent. */
     disabled?: boolean;
@@ -77,6 +80,7 @@
         id="field"
         part="input"
         type=@type
+        inputmode=@inputmode
         value=@value
         required=@required
         disabled=@disabled
