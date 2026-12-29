@@ -592,29 +592,34 @@ test.describe('fud-checkbox', () => {
     await expect(page.locator('demo-checkbox').getByText('Kept: monday, wednesday.')).toBeVisible();
   });
 
-  test('what has to be accepted stops the form, and its link does not accept it', async ({ page }) => {
+  test('what has to be accepted stops the form until it is', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/components/checkbox');
     await page.waitForLoadState('networkidle');
-    const terms = page.locator('demo-checkbox fud-checkbox').first().getByRole('checkbox');
+    const terms = page.getByRole('checkbox', { name: 'I accept the terms' });
     await page.getByRole('button', { name: 'Send' }).click();
     await expect(terms).toBeFocused();
     await expect(terms).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('demo-checkbox fud-checkbox').first()).toContainText('Accept the terms to go on.');
     await audit(page);
-    await page.locator('demo-checkbox').getByRole('link', { name: 'terms', exact: true }).click();
-    await expect(terms).not.toBeChecked();
-    // Its label is the page's: pressing its text checks the box in every browser.
-    const label = page.locator('demo-checkbox label[for="terms"]');
-    await label.click({ position: { x: 6, y: 20 } });
-    await expect(terms).toBeChecked();
-    await label.click({ position: { x: 6, y: 20 } });
     await tabTo(page, terms);
     await page.keyboard.press('Space');
     await expect(page.locator('demo-checkbox fud-checkbox').first()).not.toContainText('Accept the terms to go on.');
     await page.getByRole('button', { name: 'Send' }).click();
     await expect(page.locator('demo-checkbox').getByText('Your order is on its way.')).toBeVisible();
   });
+});
+
+test('a label of the page is the only one of its field, and pressing it reaches it', async ({ page }) => {
+  for (const [path, id] of [['text-field', 'phone'], ['textarea', 'delivery'], ['switch', 'news'], ['checkbox', 'call']]) {
+    await page.goto(`/components/${path}`);
+    await page.waitForLoadState('networkidle');
+    const field = page.locator(`#${id}`).locator('input, textarea');
+    await expect(page.locator(`#${id}`).locator('label')).toHaveCount(0);
+    await page.locator(`label[for="${id}"]`).click();
+    await expect(field).toBeFocused();
+    if (path === 'switch' || path === 'checkbox') await expect(field).toBeChecked();
+  }
 });
 
 test('a rule of the page reaches the button inside the one that sends and the one that resets', async ({ page }) => {

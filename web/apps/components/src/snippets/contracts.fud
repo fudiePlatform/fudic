@@ -381,12 +381,11 @@
 &lt;/head&gt;
 
 &lt;demo-checkbox&gt;
-  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p a label&quot;&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p a&quot;&gt;
     &lt;form control=@@orderForm form:=@@placeOrder&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-checkbox id=&quot;terms&quot; .required=@@(true) control=@@orderForm.terms&gt;
-        &lt;label for=&quot;terms&quot;&gt;I accept the &lt;a href=&quot;#fudic&quot;&gt;terms&lt;/a&gt; &lt;span aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
-      &lt;/fud-checkbox&gt;
+      &lt;p&gt;Read the &lt;a href=&quot;#fudic&quot;&gt;terms&lt;/a&gt; before you order.&lt;/p&gt;
+      &lt;fud-checkbox .label=@@t(&quot;I accept the terms&quot;) .required=@@(true) control=@@orderForm.terms&gt;&lt;/fud-checkbox&gt;
       &lt;fud-checkbox .label=@@t(&quot;Gift wrap&quot;) .help=@@t(&quot;With a card, if you write one.&quot;) control=@@orderForm.gift&gt;&lt;/fud-checkbox&gt;
       &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@(orderForm.$sent() ? &quot;Your order is on its way.&quot; : &quot;&quot;)&lt;/p&gt;
@@ -428,14 +427,11 @@
 </tbody>
 </table></div>
 
-<h2 id="slots">Slots</h2>
-<ul><li>The content between its tags</li></ul>
-
 <h2 id="parts">Parts</h2>
 <ul><li><code>checkbox</code></li><li><code>label</code></li><li><code>help</code></li><li><code>error</code></li></ul>
 
 <h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-space-3</code></li><li><code>--guide-muted</code></li><li><code>--guide-space-2</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-sm</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-danger</code></li></ul>
+<ul><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-sm</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-danger</code></li></ul>
   </div>
 }
 
@@ -615,7 +611,7 @@
 <ul><li><code>switch</code></li><li><code>label</code></li><li><code>help</code></li><li><code>error</code></li></ul>
 
 <h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-space-3</code></li><li><code>--guide-muted</code></li><li><code>--guide-space-2</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-danger</code></li></ul>
+<ul><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-danger</code></li></ul>
   </div>
 }
 

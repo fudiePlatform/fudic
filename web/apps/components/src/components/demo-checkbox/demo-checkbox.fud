@@ -71,12 +71,11 @@
 </head>
 
 <demo-checkbox>
-  <template shadowrootmode="open" shadowrootadoptedstylesheets="p a label">
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p a">
     <form control=@orderForm form:=@placeOrder>
       <p class="legend">Fields with * are required.</p>
-      <fud-checkbox id="terms" .required=@(true) control=@orderForm.terms>
-        <label for="terms">I accept the <a href="#fudic">terms</a> <span aria-hidden="true">*</span></label>
-      </fud-checkbox>
+      <p>Read the <a href="#fudic">terms</a> before you order.</p>
+      <fud-checkbox .label=@t("I accept the terms") .required=@(true) control=@orderForm.terms></fud-checkbox>
       <fud-checkbox .label=@t("Gift wrap") .help=@t("With a card, if you write one.") control=@orderForm.gift></fud-checkbox>
       <fud-submit>Send</fud-submit>
       <p role="status">@(orderForm.$sent() ? "Your order is on its way." : "")</p>

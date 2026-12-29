@@ -12,9 +12,6 @@
    *
    * With the forms of fudic, give it its field: `control=@signup.terms`. In any other form, write its
    * `name` on the tag. Several with the same `name` send the `value` of each one that is on.
-   *
-   * For a text with a link, write the label yourself, inside the tag or anywhere else in the page:
-   * `<fud-checkbox id="ok"><label for="ok">I accept the <a href="/terms">terms</a></label></fud-checkbox>`.
    */
   import type { Control } from "@fudic/forms";
 
@@ -42,34 +39,6 @@
 
 <head>
   <style>
-    .row {
-      display: flex;
-      align-items: start;
-      gap: var(--guide-space-3);
-    }
-    .text {
-      min-inline-size: 0;
-    }
-    /* As high as a finger, and its text in the middle, beside the box. */
-    label,
-    ::slotted(label) {
-      display: block;
-      box-sizing: border-box;
-      min-block-size: 2.75rem;
-      margin: 0;
-      padding-block: calc((2.75rem - 1lh) / 2);
-      overflow-wrap: anywhere;
-      cursor: pointer;
-    }
-    .row:has(:disabled) label,
-    .row:has(:disabled) ::slotted(label) {
-      color: var(--guide-muted);
-      cursor: not-allowed;
-    }
-    /* What goes under the label, close to its text. */
-    .room {
-      margin-block-start: calc(-1 * var(--guide-space-2));
-    }
     input {
       position: relative;
       appearance: none;
@@ -105,7 +74,8 @@
       position: absolute;
       inset: -0.8125rem;
     }
-    input:is(:checked, [data-indeterminate]) {
+    input:checked,
+    input[data-indeterminate] {
       background: var(--guide-accent);
       border-color: var(--guide-accent);
     }
@@ -148,7 +118,7 @@
     shadowrootdelegatesfocus
     formassociated
     shadowrootreferencetarget="field"
-    shadowrootadoptedstylesheets="label input field">
+    shadowrootadoptedstylesheets="label input field choice">
     <div class="row">
       <input
         id="field"
@@ -170,8 +140,6 @@
               <span class="required" aria-hidden="true">*</span>
             }
           </label>
-        } else {
-          <slot></slot>
         }
         <div class="room">
           <span id="help" class="help" part="help">@help</span>

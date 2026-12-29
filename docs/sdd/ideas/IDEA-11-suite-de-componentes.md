@@ -28,7 +28,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-switch` | aprobados (16) | aprobado | sí |
 | `fud-textarea` | aprobados (25) | aprobado | sí |
 | `fud-summary` | aprobados (6) | aprobado | sí |
-| `fud-checkbox` | escritos (25), sin aprobar | sin aprobar | no |
+| `fud-checkbox` | escritos (23), sin aprobar | sin aprobar | no |
 
 **Cerrado es cerrado** (Pedro, 2026-12-29): `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo
 compone o una hoja con la que se dibuja cambia sin que Pedro lo apruebe otra vez y su `.fudlog` lo diga (`fudic_record`).

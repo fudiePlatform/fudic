@@ -1,0 +1,36 @@
+/* A field that is pressed and not written in, a checkbox or a switch: the control, and beside it its
+   label with its help and its error under it. It goes after `field`. How the control is drawn is its own.
+
+   As in the guide, every selector goes inside :where(): it weighs nothing, and any rule of whoever uses
+   the library wins over it. */
+
+:where(.row) {
+  display: flex;
+  align-items: start;
+  gap: var(--guide-space-3);
+}
+
+:where(.text) {
+  min-inline-size: 0;
+}
+
+/* As high as a finger, and its text in the middle, beside the control. */
+:where(label) {
+  display: block;
+  box-sizing: border-box;
+  min-block-size: 2.75rem;
+  margin: 0;
+  padding-block: calc((2.75rem - 1lh) / 2);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+:where(.row:has(:disabled) label) {
+  color: var(--guide-muted);
+  cursor: not-allowed;
+}
+
+/* What goes under the label, close to its text. */
+:where(.room) {
+  margin-block-start: calc(-1 * var(--guide-space-2));
+}

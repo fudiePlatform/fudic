@@ -3,5 +3,5 @@
   "prefix": "fud",
   "baseline": "widely",
   "api": "src/examples",
-  "styles": { "press": "src/styles/press.css", "field": "src/styles/field.css" }
+  "styles": { "press": "src/styles/press.css", "field": "src/styles/field.css", "choice": "src/styles/choice.css" }
 }

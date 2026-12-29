@@ -33,31 +33,6 @@
 
 <head>
   <style>
-    .row {
-      display: flex;
-      align-items: start;
-      gap: var(--guide-space-3);
-    }
-    .text {
-      min-inline-size: 0;
-    }
-    /* As high as a finger, and its text in the middle, beside the switch. */
-    label {
-      display: flex;
-      align-items: center;
-      min-block-size: 2.75rem;
-      margin: 0;
-      overflow-wrap: anywhere;
-      cursor: pointer;
-    }
-    .row:has(:disabled) label {
-      color: var(--guide-muted);
-      cursor: not-allowed;
-    }
-    /* What goes under the label, close to its text. */
-    .room {
-      margin-block-start: calc(-1 * var(--guide-space-2));
-    }
     input {
       position: relative;
       appearance: none;
@@ -122,7 +97,7 @@
     shadowrootdelegatesfocus
     formassociated
     shadowrootreferencetarget="field"
-    shadowrootadoptedstylesheets="label input field">
+    shadowrootadoptedstylesheets="label input field choice">
     <div class="row">
       <input
         id="field"

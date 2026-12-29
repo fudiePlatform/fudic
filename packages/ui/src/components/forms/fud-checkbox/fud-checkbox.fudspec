@@ -174,24 +174,6 @@ criterion left-off-when-it-is-required-it-says-it-before-the-form-is-sent
     text output "not sent"
     described role:checkbox/"Weekly summary" "Check this box to go on."
 
-criterion a-link-in-its-text-is-followed-and-does-not-check-it
-  given
-    props link
-  when
-    known-as fud-checkbox "ok"
-    click role:link/"terms"
-  then
-    unchecked role:checkbox/"I accept the terms"
-
-criterion pressing-a-label-written-inside-checks-it
-  given
-    props link
-  when
-    known-as fud-checkbox "ok"
-    click-at-the-start label
-  then
-    checked role:checkbox/"I accept the terms"
-
 criterion several-with-one-name-send-each-one-that-is-on
   given
     props value

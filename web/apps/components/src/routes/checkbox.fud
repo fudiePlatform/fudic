@@ -27,13 +27,12 @@
       <ul>
         <li><a href="#example">Ejemplo</a></li>
         <li><a href="#some">Marcada, desmarcada o a medias</a></li>
-        <li><a href="#label">El texto</a></li>
+        <li><a href="#label">La etiqueta</a></li>
         <li><a href="#fudic">Con un formulario de fudic</a></li>
         <li><a href="#native">Sin él</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#code">JavaScript</a></li>
         <li><a href="#props">Props</a></li>
-        <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
         <li><a href="#tokens">Tokens</a></li>
         <li><a href="#docs">En la documentación</a></li>
@@ -64,42 +63,20 @@
   <li>No la uses para «sin contestar». Quien la ve no sabe qué falta.</li>
 </ul>
 
-<h2 id="label">El texto</h2>
+<h2 id="label">La etiqueta</h2>
 <ul>
-  <li>Con <code>.label</code> lo pinta la casilla.</li>
-  <li>Si lleva un enlace, escribe tú el <code>&lt;label&gt;</code>. El enlace se abre y no marca la casilla, y el resto del texto sí la marca:</li>
+  <li>Con <code>.label</code> la pinta la casilla. Es lo normal.</li>
+  <li>Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <code>&lt;label for="call"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-checkbox&gt;</code>. La casilla no pinta ninguna.</li>
+  <li>Si hay que leer algo antes de aceptar, pon el enlace antes de la casilla, como en el ejemplo: así nadie la marca al querer abrirlo.</li>
+  <li>Dila en positivo: «Quiero el resumen», y no «No quiero el resumen». Marcar para decir que no confunde.</li>
 </ul>
-
-<ui-code><pre translate="no"><code>&lt;fud-checkbox id="terms" .required=@@(true)&gt;
-  &lt;label for="terms"&gt;I accept the &lt;a href="/terms"&gt;terms&lt;/a&gt; *&lt;/label&gt;
-&lt;/fud-checkbox&gt;</code></pre></ui-code>
-
-<ul>
-  <li>Dentro, tu <code>&lt;label&gt;</code> sale al lado de la casilla. También puede ir en otro sitio de la página: lo que los une es el <code>for</code> con el <code>id</code>.</li>
-  <li>Sin <code>.label</code>, la casilla no pinta ninguna etiqueta. El asterisco de lo obligatorio lo escribes tú en la tuya.</li>
-  <li>Dilo en positivo: «Quiero el resumen», y no «No quiero el resumen». Marcar para decir que no confunde.</li>
-</ul>
-
-<p>Las tres formas, una al lado de otra: la etiqueta de la casilla, la tuya dentro y la tuya fuera.</p>
 
 <div class="live" lang="en" translate="no">
-  <fud-checkbox name="gift" .label="Gift wrap"></fud-checkbox>
-  
-  <fud-checkbox id="rules" name="rules">
-    <label for="rules">I have read the <a href="#label">rules</a></label>
-  </fud-checkbox>
-  
-  <label for="call">Call me before you come</label>
+  <label for="call">Call me <small>(before you come)</small></label>
   <fud-checkbox id="call" name="call"></fud-checkbox>
 </div>
 
-<ui-code><pre translate="no"><code>&lt;fud-checkbox name="gift" .label="Gift wrap"&gt;&lt;/fud-checkbox&gt;
-
-&lt;fud-checkbox id="rules" name="rules"&gt;
-  &lt;label for="rules"&gt;I have read the &lt;a href="#label"&gt;rules&lt;/a&gt;&lt;/label&gt;
-&lt;/fud-checkbox&gt;
-
-&lt;label for="call"&gt;Call me before you come&lt;/label&gt;
+<ui-code><pre translate="no"><code>&lt;label for="call"&gt;Call me &lt;small&gt;(before you come)&lt;/small&gt;&lt;/label&gt;
 &lt;fud-checkbox id="call" name="call"&gt;&lt;/fud-checkbox&gt;</code></pre></ui-code>
 
 <h2 id="fudic">Con un formulario de fudic</h2>
