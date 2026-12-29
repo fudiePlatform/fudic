@@ -4,8 +4,9 @@
  */
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
-import { FUD1401, FUD1402, type FileDiagnostic } from '@fudic/diagnostics';
+import { basename, dirname, join, relative } from 'node:path';
+import { isLocked } from '@fudic/history';
+import { FUD1401, FUD1402, FUD1414, type FileDiagnostic } from '@fudic/diagnostics';
 import { locate } from './locate.js';
 import type { Git } from './project.js';
 
@@ -113,6 +114,12 @@ function count(text: string, part: string): number {
   return n;
 }
 
+/** Whether a file is of a locked piece: its view, what is beside it with its name, and its history. */
+function locked(path: string): boolean {
+  const history = join(dirname(path), `${basename(path).split('.')[0]!}.fudlog`);
+  return existsSync(history) && isLocked(readFileSync(history, 'utf8'));
+}
+
 /**
  * Write a whole file, or apply edits to one: every edit or none. Answers the absolute path
  * written, for the check that follows.
@@ -121,6 +128,7 @@ export function writeFile(root: string, input: WriteInput): { readonly path: str
   const located = locate(root, input.path);
   if ('error' in located) return located;
   const shown = posix(relative(root, located.path));
+  if (locked(located.path)) return { error: FUD1414({ file: shown }) };
   let text: string;
   if ('content' in input) {
     text = input.content;

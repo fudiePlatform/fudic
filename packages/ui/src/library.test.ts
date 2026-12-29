@@ -135,11 +135,11 @@ describe.each(components)('$tag', ({ file }) => {
   });
 
   // Closed is closed: a change in it, in what it is made of or in how it is drawn is red here until
-  // Pedro approves it again and its history says so (`fudic_record`). One that was never closed is
+  // Pedro reopens it, and his lock is on it again (`fudic_record`). One that was never closed is
   // still being made.
   test.runIf(closed(file))('is as it was approved', async () => {
-    const { approval, look, tests, spec, done } = await unitState(file, { ...nodeIo(ROOT), lookHash: async (path) => lookHashOf(path, ROOT, ROOT) });
-    expect({ approval, look, tests: tests.state, spec: spec.state, done }).toEqual({ approval: 'valid', look: 'valid', tests: 'pass', spec: 'pass', done: true });
+    const { approval, look, tests, spec, done, locked } = await unitState(file, { ...nodeIo(ROOT), lookHash: async (path) => lookHashOf(path, ROOT, ROOT) });
+    expect({ approval, look, tests: tests.state, spec: spec.state, done, locked }).toEqual({ approval: 'valid', look: 'valid', tests: 'pass', spec: 'pass', done: true, locked: 'valid' });
   });
 
   test('has its tests and its example beside it', () => {

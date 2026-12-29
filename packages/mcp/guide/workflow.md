@@ -175,6 +175,7 @@ Other events of `fudic_record`, each only when the user says so in the conversat
 | `accepted` | The user says the client accepted the piece; `text` is what they said |
 | `reopened` | The user asks to change the contract of a piece that is `done`; `text` says why |
 | `look` | The user approved how the component looks, after `fudic_look` showed it to them |
+| `locked` | The user closes a finished piece. From then on writing in it answers `FUD1414`, and only `reopened`, when they ask for it, opens it |
 
 ## Write, check, fix
 

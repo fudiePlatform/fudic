@@ -173,10 +173,24 @@ describe('fudic_record (criterion 20)', { timeout: 60_000 }, () => {
     const state = await unitState(join(root, 'src/routes/shop.fud'), nodeIo(root));
     expect(state.lines.map((l) => l.event)).toContainEqual({ kind: 'connected', functions: ['routes/shop.load'] });
 
+    // Locked by its person: nobody writes in it until it is reopened.
+    const shop = 'src/routes/shop.fud';
+    expect((await call(client, 'fudic_record', { piece: shop, event: 'locked' })).body).toMatchObject({ recorded: ['locked'] });
+    const before = readFileSync(join(root, shop), 'utf8');
+    expect(codes(await call(client, 'fudic_record', { piece: shop, event: 'done' }))).toEqual(['FUD1414']);
+    for (const path of [shop, 'src/routes/shop.fudlog']) expect(codes(await call(client, 'fudic_write', { path, content: 'x' }))).toEqual(['FUD1414']);
+    expect(readFileSync(join(root, shop), 'utf8')).toBe(before);
+    expect((await unitState(join(root, shop), nodeIo(root))).locked).toBe('valid');
+
     // Reopened and done again: the functions already named are not named twice.
     await call(client, 'fudic_record', { piece: 'src/routes/shop.fud', event: 'reopened', text: 'A filter' });
     const second = await call(client, 'fudic_record', { piece: 'src/routes/shop.fud', event: 'done' });
     expect(second.body).toMatchObject({ recorded: ['documented', 'done'] });
+  });
+
+  it('locked: a piece with a phase left, or that is no piece, is not', async () => {
+    expect(codes(await call(client, 'fudic_record', { piece: BADGE, event: 'locked' }))).toEqual(['FUD1407']);
+    expect(codes(await call(client, 'fudic_record', { piece: 'src/layouts/_layout.fud', event: 'locked' }))).toEqual(['FUD1401']);
   });
 
   it('a .fud that is not a piece — a layout — has no phases: FUD1401', async () => {

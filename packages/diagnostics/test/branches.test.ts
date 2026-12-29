@@ -228,6 +228,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD1405({ name: 'acme-buton' }), 'nothing in the project is called acme-buton'],
   [c.FUD1405({ name: 'acme-buton', closest: 'acme-button' }), 'nothing in the project is called acme-buton; did you mean acme-button?'],
   [c.FUD1406(), 'cloudflared is not installed: there is no public URL, the server goes on locally'],
+  [c.FUD1414({ file: F }), 'src/a.fud is locked: only the user can reopen it'],
   [c.FUD1407({ file: F, phase: 'red' }), 'src/a.fud is not done: its red phase is not finished'],
   [c.FUD1420({ file: F, piece: 'acme-button', reason: 'boom' }), 'acme-button threw while rendering: boom'],
   [c.FUD1421({ tag: 'acme-button', name: 'big', cases: ['primary', 'disabled'] }), 'the fixture of acme-button has no case "big"; its cases are: primary, disabled'],

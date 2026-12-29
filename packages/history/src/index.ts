@@ -4,7 +4,7 @@ export { formatLine, person } from './format.js';
 export { parseHistory } from './parse.js';
 export type { HistoryIo } from './io.js';
 export { git, nodeIo } from './io.js';
-export { appendix, historyLine, historyOf, record } from './record.js';
+export { isLocked, appendix, historyLine, historyOf, record } from './record.js';
 export { approvalHash, hashFiles } from './hash.js';
 export { InputGraph, TEST_EXTENSION, inputsHash } from './inputs.js';
 export type { RunState, UnitState } from './state.js';

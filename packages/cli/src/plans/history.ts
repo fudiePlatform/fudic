@@ -7,7 +7,7 @@
 import { userInfo } from 'node:os';
 import { CONFIG_FILE } from '@fudic/config';
 import { ROUTES_DIR } from '@fudic/conventions';
-import { FUD1221, FUD1222 } from '@fudic/diagnostics';
+import { FUD1221, FUD1222, FUD1414 } from '@fudic/diagnostics';
 import {
   appendix,
   approvalHash,
@@ -145,6 +145,7 @@ export async function planApprove(
   if (!io.exists(spec)) return refused([FUD1222({ file: relativeTo(absolute(opts.cwd, '.'), piece.unit) })]);
 
   const history = historyIo(piece.root, io, deps);
+  if ((await unitState(piece.unit, history)).locked !== 'none') return refused([FUD1414({ file: relativeTo(absolute(opts.cwd, '.'), piece.unit) })]);
   const event: HistoryEvent = {
     kind: 'approved',
     by: await personOf(piece.root, deps),
@@ -199,6 +200,7 @@ export function describeState(name: string, state: UnitState): string {
     `spec ${runText(state.spec)}`,
     ...(state.look === 'none' ? [] : [`look (${state.look})`]),
     ...(state.done ? ['done'] : []),
+    ...(state.locked === 'none' ? [] : [`locked (${state.locked})`]),
     ...(state.accepted === undefined ? [] : [`accepted ${state.accepted.tag}`]),
   ];
   return `${name}  ${parts.join(' · ')}`;

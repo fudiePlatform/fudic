@@ -30,6 +30,7 @@ const fieldsOf = (event: HistoryEvent): readonly string[] => {
     case 'documented':
       return [`${event.documented}/${event.props}`];
     case 'look':
+    case 'locked':
       return [`by ${person(event.by)}`, `hash ${event.hash}`];
     case 'done':
       return [];

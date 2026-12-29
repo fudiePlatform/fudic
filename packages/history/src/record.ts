@@ -1,6 +1,7 @@
 import { HISTORY_EXTENSION } from '@fudic/conventions';
 import { formatLine } from './format.js';
 import { type HistoryIo, nodeIo } from './io.js';
+import { parseHistory } from './parse.js';
 import { pathOf } from './unit.js';
 import { type HistoryEvent, NO_COMMIT } from './types.js';
 
@@ -24,9 +25,17 @@ export async function historyLine(event: HistoryEvent, io: HistoryIo): Promise<s
 export const appendix = (before: string | undefined, line: string): string =>
   `${before !== undefined && before !== '' && !before.endsWith('\n') ? '\n' : ''}${line}\n`;
 
-/** Appends one line to the unit's .fudlog, creating it when it does not exist. */
+/** Whether a history ends locked: the last of `locked` and `reopened` is `locked`. */
+export const isLocked = (text: string): boolean =>
+  parseHistory(text, '').value.findLast(({ event }) => event.kind === 'locked' || event.kind === 'reopened')?.event.kind === 'locked';
+
+/**
+ * Appends one line to the unit's .fudlog, creating it when it does not exist. A locked piece takes
+ * none but the one that reopens it: running its tests again adds nothing to what was closed.
+ */
 export async function record(unit: string, event: HistoryEvent, io: HistoryIo = nodeIo()): Promise<void> {
   const path = historyOf(pathOf(unit, io));
   const before = io.fs.readFile(path);
+  if (before !== undefined && event.kind !== 'reopened' && isLocked(before)) return;
   await io.append(path, appendix(before, await historyLine(event, io)));
 }

@@ -129,6 +129,7 @@ const READERS: Readonly<Record<HistoryKind, Reader>> = {
   look: (f) => ({ kind: 'look', by: f.by(), hash: f.hash() }),
   reopened: (f) => ({ kind: 'reopened', by: f.by(), text: f.text() }),
   done: () => ({ kind: 'done' }),
+  locked: (f) => ({ kind: 'locked', by: f.by(), hash: f.hash() }),
   accepted: (f) => {
     const by = f.by();
     const text = f.text();

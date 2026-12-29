@@ -30,7 +30,9 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-summary` | aprobados (6) | aprobado | sí |
 | `fud-checkbox` | aprobados (23) | aprobado | sí |
 
-**Cerrado es cerrado** (Pedro, 2026-12-29): `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo
+**Cerrado es `locked`** (Pedro, 2026-12-29: «los quiero todos en lock, no en done»). El `.fudlog` de un componente cerrado acaba en `locked by Pedro-Hurtado`.
+Mientras esté así no se toca ni se vuelve a aprobar: `fudic_record` y `fudic_write` contestan `FUD1414`. Solo lo abre `reopened`, y solo si Pedro lo
+pide. `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo
 compone o una hoja con la que se dibuja cambia sin que Pedro lo apruebe otra vez y su `.fudlog` lo diga (`fudic_record`).
 
 SDD-96 (los iconos de la guía) está en `Hecho`.

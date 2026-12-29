@@ -59,6 +59,14 @@ describe('fudic approve (criterion 12)', () => {
     expect(fs.at(`${BUTTON}.fudlog`)).toBe(`2026-10-22T10:02Z d4e5f6a approved    by Pedro-Hurtado  spec 2 hash ${hash}\n`);
   });
 
+  it('refuses a locked piece, which history shows as locked: FUD1414', async () => {
+    const fs = button({ [`${BUTTON}.fudlog`]: '2026-10-21T09:00Z 0a9b8c7 locked      by pedro  hash ffffffffffff\n' });
+    const plan = await planApprove(`${BUTTON}.fud`, base, fs, historyDeps());
+    expect(plan.errors.map((error) => error.code)).toEqual(['FUD1414']);
+    expect(plan.changes).toEqual([]);
+    expect((await cli(['history', 'src/components/acme-button'], fs)).out).toContain('locked (expired)');
+  });
+
   it('only adds: a second approval keeps the first line as it was', async () => {
     const before = '2026-10-21T09:00Z 0a9b8c7 started     by agent  "A button"';
     const fs = button({ [`${BUTTON}.fudlog`]: before });

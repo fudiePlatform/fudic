@@ -176,6 +176,7 @@ Otros eventos de `fudic_record`, cada uno solo cuando el usuario lo diga en la c
 | `accepted` | El usuario dice que el cliente aceptó la pieza; `text` es lo que dijo |
 | `reopened` | El usuario pide cambiar el contrato de una pieza que está `done`; `text` dice por qué |
 | `look` | El usuario aprobó cómo se ve el componente, después de que `fudic_look` se lo enseñara |
+| `locked` | El usuario cierra una pieza terminada. Desde entonces escribir en ella responde `FUD1414`, y solo la abre `reopened`, cuando él lo pide |
 
 ## Escribir, comprobar, corregir
 
