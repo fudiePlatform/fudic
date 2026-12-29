@@ -24,9 +24,9 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-link-button` | aprobados (8) | aprobado | sí |
 | `fud-dialog` | aprobados (47) | aprobado | sí |
 | `fud-error` | aprobados (4) | aprobado | sí |
-| `fud-text-field` | 23: los 3 del contador, por aprobar | el contador, por aprobar | sí, reabierto |
+| `fud-text-field` | aprobados (24) | aprobado, con contador opcional | sí |
 | `fud-switch` | aprobados (16) | aprobado | sí |
-| `fud-textarea` | 23, por aprobar | por aprobar | no |
+| `fud-textarea` | aprobados (25) | aprobado | sí |
 | `fud-summary` | aprobados (6) | aprobado | sí |
 
 **Cerrado es cerrado** (Pedro, 2026-12-29): `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo
@@ -197,7 +197,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 |---|---|---|
 | `fud-text-field` | `<input>` | hecho |
 | `fud-switch` | `<input type="checkbox" role="switch">` | cerrado |
-| `fud-textarea` | `<textarea>` | hecho, por aprobar. Crece con el texto sin código (`field-sizing`) |
+| `fud-textarea` | `<textarea>` | cerrado. Crece con el texto sin código (`field-sizing`) |
 | Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso. En Angular se llamaba `stepper`; aquí «Pasos» es otra cosa |
 | Select | `<select>` | el nativo antes que uno propio |
 | Combobox | patrón *combobox*, JS | el más difícil: filtrar, teclado y resultados del servidor |

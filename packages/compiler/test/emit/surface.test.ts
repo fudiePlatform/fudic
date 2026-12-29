@@ -285,6 +285,7 @@ describe('frameworkAttributesOf (criterion 13)', () => {
     expect(frameworkAttributesOf(pageElement('<x-a></x-a>', 'x-a'))).toEqual([
       'data-fud-adopt',
       'data-fud-id',
+      'form',
       'data-fud-space',
     ]);
   });
