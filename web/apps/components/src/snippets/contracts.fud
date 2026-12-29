@@ -353,41 +353,34 @@
 @snippet fudSwitchCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-switch.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
-&lt;link rel=&quot;server&quot; href=&quot;../../../examples/signup.fudapi&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-switch.fudapi&quot;&gt;
 
 @@code {
-  import { signal } from &quot;@@fudic/core&quot;;
+  import { signal, task } from &quot;@@fudic/core&quot;;
 
-  // On their own, they take effect at once: the page saves each change.
+  // On their own, they take effect at once: each change is saved as it is made.
   const summary = signal(false);
   const alerts = signal(true);
-  const refused = signal(&quot;&quot;);
-  const said = signal(&quot;&quot;);
+  const saving = task(saveSetting);
 
-  const isOn = (event: Event) =&gt; (event.currentTarget as HTMLInputElement).checked;
-
-  function saveSummary(event: Event) {
-    summary.set(isOn(event));
-    said.set(`Weekly summary: ${summary() ? &quot;on&quot; : &quot;off&quot;}`);
+  async function setSummary(on: boolean) {
+    summary.set(on);
+    const saved = await saving.run({ name: &quot;summary&quot;, on });
+    if (!saved.ok) summary.set(!on);
   }
 
-  // The server may say no: the signal goes back, and the switch with it.
-  async function saveAlerts(event: Event) {
-    alerts.set(isOn(event));
-    refused.set(&quot;&quot;);
-    await new Promise((answer) =&gt; setTimeout(answer, 400));
-    if (alerts()) return;
-    alerts.set(true);
-    refused.set(&quot;Your team needs them on.&quot;);
+  // The server says no to this one: the signal goes back, and the switch with it.
+  async function setAlerts(on: boolean) {
+    alerts.set(on);
+    const saved = await saving.run({ name: &quot;alerts&quot;, on });
+    if (!saved.ok) alerts.set(!on);
   }
 
   // In a form of fudic, it is one more field.
-  const signed = signal(&quot;&quot;);
+  const said = signal(&quot;&quot;);
 
-  function save(event: Event) {
-    if (event.defaultPrevented) return;
-    event.preventDefault();
-    signed.set(`Saved, with offers ${settingsExample.offers() ? &quot;on&quot; : &quot;off&quot;}`);
+  function saved() {
+    said.set(`Saved, with offers ${settingsForm.offers() ? &quot;on&quot; : &quot;off&quot;}`);
   }
 }
 
@@ -409,23 +402,35 @@
     .said {
       margin: 0;
     }
+    fud-switch + .said:not(:empty) {
+      margin-block-start: var(--guide-space-3);
+    }
+    .summary {
+      color: var(--guide-danger);
+    }
+    .summary ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
   &lt;/style&gt;
 &lt;/head&gt;
 
-&lt;fud-switch-example&gt;
+&lt;demo-switch&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;fud-switch .label=&quot;Weekly summary&quot; .help=&quot;Every Monday, by email.&quot; .checked=@@summary() @@change=@@saveSummary&gt;&lt;/fud-switch&gt;
-    &lt;fud-switch .label=&quot;Security alerts&quot; .checked=@@alerts() .error=@@refused() @@change=@@saveAlerts&gt;&lt;/fud-switch&gt;
+    &lt;fud-switch .label=&quot;Weekly summary&quot; .help=&quot;Every Monday, by email.&quot; .checked=@@summary() @@change=@@setSummary($value)&gt;&lt;/fud-switch&gt;
+    &lt;fud-switch .label=&quot;Security alerts&quot; .checked=@@alerts() @@change=@@setAlerts($value)&gt;&lt;/fud-switch&gt;
     &lt;fud-switch .label=&quot;Beta features&quot; .help=&quot;Not in your plan.&quot; .disabled=@@(true)&gt;&lt;/fud-switch&gt;
-    &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+    &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@saving.message()&lt;/p&gt;
 
-    &lt;form control=@@settingsExample @@submit=@@save @@input=@@(() =&gt; signed.set(&quot;&quot;))&gt;
-      &lt;fud-switch .label=&quot;Offers from our partners&quot; control=@@settingsExample.offers&gt;&lt;/fud-switch&gt;
+    &lt;form control=@@settingsForm form:=@@saveSettings @@fudic:result=@@saved&gt;
+      &lt;fud-switch .label=&quot;Offers from our partners&quot; control=@@settingsForm.offers&gt;&lt;/fud-switch&gt;
+      &lt;div class=&quot;summary&quot; summary=@@settingsForm&gt;&lt;/div&gt;
       &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
-      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@signed()&lt;/p&gt;
+      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
     &lt;/form&gt;
   &lt;/template&gt;
-&lt;/fud-switch-example&gt;</code></pre>
+&lt;/demo-switch&gt;</code></pre>
 }
 
 @snippet fudSwitchContract() {
@@ -434,7 +439,7 @@
 <div class="contract-table"><table role="table" aria-label="Props">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic: <code>control=@@settings.news</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic. It is written <code>control=@@settings.news</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it switches, and it does not change with the state. Without it, write yours outside: <code>&lt;label for=&quot;news&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>checked</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Whether it starts on, and what a reset goes back to. With a control, the form says it.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it sends when it is on, under its <code>name</code>: <code>on</code>, if you do not say it. Off, it sends nothing.</td></tr>
@@ -455,20 +460,24 @@
 @snippet fudTextFieldCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-text-field.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
-&lt;link rel=&quot;server&quot; href=&quot;../../../examples/signup.fudapi&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-text-field.fudapi&quot;&gt;
 
 @@code {
   import { signal } from &quot;@@fudic/core&quot;;
 
-  const signedUp = signal(&quot;&quot;);
+  const answer = signal(&quot;&quot;);
   const booked = signal(&quot;&quot;);
   const taken = signal(&quot;&quot;);
 
-  // With the forms of fudic: its rules, its words and its value come from the form.
-  function signUp(event: Event) {
-    if (event.defaultPrevented) return;
-    event.preventDefault();
-    signedUp.set(`Signed up: ${signupExample.email()}`);
+  // With the forms of fudic: its rules, its words and its value come from the form, which is sent
+  // when it is valid, and says how it went.
+  function welcome(email: string) {
+    answer.set(`Signed up: ${email}`);
+    signupForm.$reset();
+  }
+
+  function failed(error: Error) {
+    answer.set(`It could not be sent: ${error.message}`);
   }
 
   // Without them: a form like any other. What the server says goes in `.error`.
@@ -506,12 +515,20 @@
     .said {
       margin: 0;
     }
+    .summary {
+      color: var(--guide-danger);
+    }
+    .summary ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
   &lt;/style&gt;
 &lt;/head&gt;
 
-&lt;fud-text-field-example&gt;
+&lt;demo-text-field&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form control=@@signupExample @@submit=@@signUp @@input=@@(() =&gt; signedUp.set(&quot;&quot;))&gt;
+    &lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@welcome @@fudic:error=@@failed&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field
         .label=&quot;Email&quot;
@@ -519,9 +536,10 @@
         .autocomplete=&quot;email&quot;
         .help=&quot;We only write to confirm your account.&quot;
         .required=@@(true)
-        control=@@signupExample.email&gt;&lt;/fud-text-field&gt;
+        control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
+      &lt;div class=&quot;summary&quot; summary=@@signupForm&gt;&lt;/div&gt;
       &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
-      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@signedUp()&lt;/p&gt;
+      &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(signupForm.$errors() === null ? answer() : &quot;&quot;)&lt;/p&gt;
     &lt;/form&gt;
 
     &lt;form @@submit=@@book @@input=@@(() =&gt; booked.set(&quot;&quot;))&gt;
@@ -532,7 +550,7 @@
       &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@booked()&lt;/p&gt;
     &lt;/form&gt;
   &lt;/template&gt;
-&lt;/fud-text-field-example&gt;</code></pre>
+&lt;/demo-text-field&gt;</code></pre>
 }
 
 @snippet fudTextFieldContract() {
@@ -541,7 +559,7 @@
 <div class="contract-table"><table role="table" aria-label="Props">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic: <code>control=@@signup.email</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic. It is written <code>control=@@signup.email</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;email&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>type</code></th><td role="cell"><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;password&quot; | &quot;search&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;text&quot;</code></span></td><td role="cell">What it holds: it chooses the keyboard on a phone.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>inputmode</code></th><td role="cell"><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;search&quot; | &quot;decimal&quot; | &quot;numeric&quot;</code></td><td role="cell"></td><td role="cell">The keyboard a phone shows, when <code>type</code> does not say it: <code>numeric</code> for a whole number, <code>decimal</code> for a price with cents.</td></tr>
@@ -794,4 +812,27 @@
 <h2 id="tokens">Tokens</h2>
 <ul><li><code>--guide-space-4</code></li><li><code>--width</code></li><li><code>--gap</code></li><li><code>--height</code></li><li><code>--guide-space-5</code></li><li><code>--guide-space-2</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-text-xl</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-leading-tight</code></li><li><code>--guide-space-3</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-duration</code></li><li><code>--guide-easing</code></li><li><code>--guide-duration-fast</code></li></ul>
   </div>
+}
+
+@snippet signupForm() {
+  <pre translate="no"><code>form signupForm
+  validate-on blur input
+
+  email  str = &quot;&quot;
+    required             &quot;Write your email.&quot;
+    pattern email        &quot;That does not look like an email.&quot;
+
+# Signs up, and answers with the email it has kept.
+post subscribe
+  form signupForm
+  fails taken 409 &quot;That email already has an account.&quot;
+  -&gt; str</code></pre>
+}
+
+@snippet settingsForm() {
+  <pre translate="no"><code>form settingsForm
+  offers  bool = true
+
+put saveSettings
+  form settingsForm</code></pre>
 }

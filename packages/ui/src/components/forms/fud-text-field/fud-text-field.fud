@@ -31,7 +31,7 @@
     maxlength,
     pattern,
   } = props<{
-    /** The field of a form of fudic: `control=@signup.email`. */
+    /** The field of a form of fudic. It is written `control=@signup.email`, as on an `<input>`. */
     ctrl?: Control<unknown>;
     /** What the field asks for. Without it, write yours outside: `<label for="email">`, with that `id` on the tag. */
     label?: string;

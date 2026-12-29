@@ -1,0 +1,46 @@
+{
+  "demo-text-field": {
+    "60d3ea54": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 0
+    },
+    "c1bdc7d7": {
+      "source": "Sign up",
+      "translation": "Sign up",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 1
+    },
+    "1f999667": {
+      "source": "Book",
+      "translation": "Book",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 2
+    }
+  },
+  "signupForm.email.pattern": {
+    "f6dec4fc": {
+      "source": "That does not look like an email.",
+      "translation": "That does not look like an email.",
+      "where": "src/components/demo-text-field/demo-text-field.fudapi",
+      "at": 1
+    }
+  },
+  "signupForm.email.required": {
+    "a5c78d37": {
+      "source": "Write your email.",
+      "translation": "Write your email.",
+      "where": "src/components/demo-text-field/demo-text-field.fudapi",
+      "at": 0
+    }
+  },
+  "subscribe.taken": {
+    "4ee40bd8": {
+      "source": "That email already has an account.",
+      "translation": "That email already has an account.",
+      "where": "src/components/demo-text-field/demo-text-field.fudapi",
+      "at": 2
+    }
+  }
+}

@@ -47,7 +47,7 @@ import type { Attribute, ElementNode, HtmlContent } from '../html/index.js';
 import type { ControlNode, ForeachNode, ForNode, WhileNode } from '../control/index.js';
 import { walk } from './walk.js';
 import { planValues, VALUE_ARGUMENT, type Served, type ValueSite } from './value-argument.js';
-import type { ValueReader } from '../binding/control.js';
+import type { ComponentValue, ValueReader } from '../binding/control.js';
 
 /** The event prefix, as the attribute writes it. */
 const EVENT_PREFIX = '@';
@@ -249,6 +249,7 @@ export function planDelegation(
   source: string,
   roots: readonly HtmlContent[],
   js: DelegationJs,
+  componentValue?: ComponentValue,
 ): DelegationPlan {
   const collected = collect(source, roots, js);
   // With no marker no name is a row, so nothing can be read and nothing paired.
@@ -260,7 +261,7 @@ export function planDelegation(
   const unserving = collected.named
     .filter((n) => !paired.readers.has(n.attr))
     .map((n) => FUD1466({ span: n.at, text: n.text }));
-  const { values, diagnostics } = planValues(collected.valueSites, (attr) => paired.served.get(attr));
+  const { values, diagnostics } = planValues(collected.valueSites, (attr) => paired.served.get(attr), componentValue);
   const all = [...paired.plan.diagnostics, ...unserving, ...diagnostics];
   return { ...paired.plan, diagnostics: all, values };
 }
@@ -319,10 +320,16 @@ export interface HandlerFacts {
  * same plan the emit writes — so `$value` is offered exactly where it compiles, and the marks a
  * hover counts are the ones the listener reads.
  */
-export function handlerAt(source: string, roots: readonly HtmlContent[], js: DelegationJs, attribute: Span): HandlerFacts {
+export function handlerAt(
+  source: string,
+  roots: readonly HtmlContent[],
+  js: DelegationJs,
+  attribute: Span,
+  componentValue?: ComponentValue,
+): HandlerFacts {
   const collected = collect(source, roots, js, attribute.start);
   const served = collected.markers.length === 0 ? new Map<Attribute, Served>() : pair(collected, js.scope).served;
-  const { values } = planValues(collected.valueSites, (attr) => served.get(attr));
+  const { values } = planValues(collected.valueSites, (attr) => served.get(attr), componentValue);
   const value = [...values].find(([attr]) => attr.span.start === attribute.start)?.[1];
   const own = [...served].find(([attr]) => attr.span.start === attribute.start)?.[1];
   return {

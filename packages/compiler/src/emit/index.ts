@@ -101,6 +101,7 @@ export type { ControlPlan, ControlSite, MarkerSite } from './controls.js';
 
 // The contract questions only a resolved graph can answer, and the three diagnostics that
 // need them (BUG-23 §4.4).
+export { componentValue } from './component-value.js';
 export { graphRegistry, contractDiagnostics, propChannelDiagnostics, declaredPropsOf } from './registry.js';
 export { duplicateProviders, injectionDiagnostics, unregisteredInjections } from './di-diagnostics.js';
 

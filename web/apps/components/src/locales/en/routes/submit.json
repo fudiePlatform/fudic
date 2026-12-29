@@ -54,41 +54,65 @@
       "where": "src/routes/submit.fud",
       "at": 8
     },
+    "74a149e4": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/submit.fud",
+      "at": 9
+    },
     "d9b5bedd": {
       "source": "Botón de enviar",
       "translation": "Submit button",
       "where": "src/routes/submit.fud",
-      "at": 9
+      "at": 10
     },
     "581a19ce": {
       "source": "Envía el formulario en el que está, y se ve igual que un <0>botón</0>.",
       "translation": "It sends the form it is in, and it looks the same as a <0>button</0>.",
       "where": "src/routes/submit.fud",
-      "at": 10
+      "at": 11
     },
     "df51697c": {
       "source": "Antes de enviar, el navegador valida el formulario.",
       "translation": "Before sending it, the browser validates the form.",
       "where": "src/routes/submit.fud",
-      "at": 11
+      "at": 12
     },
     "d9e8a12a": {
       "source": "Intro en un campo también lo envía, como con un botón nativo.",
       "translation": "Enter in a field sends it too, as with a native button.",
       "where": "src/routes/submit.fud",
-      "at": 12
+      "at": 13
     },
     "ec880ba6": {
       "source": "Con <0>.loading</0> el formulario no se envía otra vez, ni pulsando ni con Intro. El foco no se mueve, y un lector de pantalla oye <1>.loadingLabel</1>.",
       "translation": "With <0>.loading</0> the form is not sent again, neither pressed nor with Enter. The focus does not move, and a screen reader hears <1>.loadingLabel</1>.",
       "where": "src/routes/submit.fud",
-      "at": 13
+      "at": 14
     },
     "bc64800c": {
       "source": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan.",
       "translation": "It needs JavaScript, because a button inside a shadow root belongs to no form outside it. Only the pages that use it download it.",
       "where": "src/routes/submit.fud",
-      "at": 14
+      "at": 15
+    },
+    "36832b7f": {
+      "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
+      "translation": "<0>Submitting to the server</0>: <1>form:=</1>, and the errors that stay in the form.",
+      "where": "src/routes/submit.fud",
+      "at": 16
+    },
+    "11ac6d37": {
+      "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
+      "translation": "<0>Result and error</0>: <1>fudic:result</1> and <2>fudic:error</2>.",
+      "where": "src/routes/submit.fud",
+      "at": 17
+    },
+    "3b4d023c": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
+      "where": "src/routes/submit.fud",
+      "at": 18
     }
   }
 }

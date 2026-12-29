@@ -1442,6 +1442,10 @@ argumentos de un handler sigue siendo un `$` reservado (`FUD0666`). *Por qué: `
 HTMLInputElement).checked` en cada handler, y un `ref` no se admite en un bucle ni da el valor; la
 forma de `$event` se explica y se lee igual (Pedro, 2026-11-07).*
 
+*Enmendada el 2026-12-29 (Pedro): `$value` traspasa el host. En el tag de un componente que es un control
+(`formassociated`), es el valor del campo que su autor nombra en `shadowrootreferencetarget`, con su
+tipo; un `type` que es una prop se lee de su tipo. Cualquier otro componente sigue siendo `FUD1462`.*
+
 *Enmendada por la 182: en un `<input type="file">`, `$value` es `File | null`, y con `multiple`,
 `readonly File[]`.*
 

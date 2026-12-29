@@ -42,41 +42,59 @@
       "where": "src/routes/spinner.fud",
       "at": 6
     },
+    "7c734ad6": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/spinner.fud",
+      "at": 7
+    },
     "3c938bbc": {
       "source": "Indicador de espera",
       "translation": "Spinner",
       "where": "src/routes/spinner.fud",
-      "at": 7
+      "at": 8
     },
     "c009802d": {
       "source": "Algo está en camino, y no se sabe cuánto tarda. Toma el color y el tamaño del texto que tiene al lado.",
       "translation": "Something is on its way, and nobody knows how long it takes. It has the colour and the size of the text beside it.",
       "where": "src/routes/spinner.fud",
-      "at": 8
+      "at": 9
     },
     "6ddd084c": {
       "source": "Sin <0>.label</0> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.",
       "translation": "Without <0>.label</0> it is decoration, and screen readers skip it. That is right beside a text that already says it.",
       "where": "src/routes/spinner.fud",
-      "at": 9
+      "at": 10
     },
     "b9de9b53": {
       "source": "Si va solo, necesita <0>.label</0> con lo que se espera. Se anuncia como una barra de progreso sin porcentaje.",
       "translation": "On its own it needs <0>.label</0>, with what is on its way. It is announced as a progress bar with no percentage.",
       "where": "src/routes/spinner.fud",
-      "at": 10
+      "at": 11
     },
     "09c08597": {
       "source": "Para quien pide menos movimiento en su sistema no gira: se atenúa y vuelve.",
       "translation": "For anyone who asks their system for less motion it does not turn: it fades in and out.",
       "where": "src/routes/spinner.fud",
-      "at": 11
+      "at": 12
     },
     "e1b87154": {
       "source": "Solo cambian <0>transform</0> y <1>opacity</1>, así que la página no trabaja en cada fotograma.",
       "translation": "Only <0>transform</0> and <1>opacity</1> change, so the page does no work on each frame.",
       "where": "src/routes/spinner.fud",
-      "at": 12
+      "at": 13
+    },
+    "cc29df4f": {
+      "source": "<0>task</0>: una llamada con su espera, su mensaje y cómo deshacerla.",
+      "translation": "<0>task</0>: a call with its wait, its message and how to undo it.",
+      "where": "src/routes/spinner.fud",
+      "at": 14
+    },
+    "cb0a6f8d": {
+      "source": "<0>La guía de estilos</0>: los tokens con los que se dibuja, y cómo hacerlos tuyos.",
+      "translation": "<0>The style guide</0>: the tokens it is drawn with, and how to make them yours.",
+      "where": "src/routes/spinner.fud",
+      "at": 15
     }
   }
 }

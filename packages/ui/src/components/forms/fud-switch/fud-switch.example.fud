@@ -1,75 +1,14 @@
 <link rel="component" href="./fud-switch.fud">
-<link rel="component" href="../../actions/fud-submit/fud-submit.fud">
 <link rel="server" href="../../../examples/signup.fudapi">
 
-@code {
-  import { signal } from "@fudic/core";
-
-  // On their own, they take effect at once: the page saves each change.
-  const summary = signal(false);
-  const alerts = signal(true);
-  const refused = signal("");
-  const said = signal("");
-
-  const isOn = (event: Event) => (event.currentTarget as HTMLInputElement).checked;
-
-  function saveSummary(event: Event) {
-    summary.set(isOn(event));
-    said.set(`Weekly summary: ${summary() ? "on" : "off"}`);
-  }
-
-  // The server may say no: the signal goes back, and the switch with it.
-  async function saveAlerts(event: Event) {
-    alerts.set(isOn(event));
-    refused.set("");
-    await new Promise((answer) => setTimeout(answer, 400));
-    if (alerts()) return;
-    alerts.set(true);
-    refused.set("Your team needs them on.");
-  }
-
-  // In a form of fudic, it is one more field.
-  const signed = signal("");
-
-  function save(event: Event) {
-    if (event.defaultPrevented) return;
-    event.preventDefault();
-    signed.set(`Saved, with offers ${settingsExample.offers() ? "on" : "off"}`);
-  }
-}
-
-<head>
-  <style>
-    :host {
-      display: block;
-    }
-    form {
-      display: grid;
-      gap: var(--guide-space-3);
-      margin-block-start: var(--guide-space-5);
-      padding-block-start: var(--guide-space-5);
-      border-block-start: 1px solid var(--guide-rule);
-    }
-    fud-submit {
-      justify-self: start;
-    }
-    .said {
-      margin: 0;
-    }
-  </style>
-</head>
-
 <fud-switch-example>
-  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <fud-switch .label="Weekly summary" .help="Every Monday, by email." .checked=@summary() @change=@saveSummary></fud-switch>
-    <fud-switch .label="Security alerts" .checked=@alerts() .error=@refused() @change=@saveAlerts></fud-switch>
+  <template shadowrootmode="open">
+    <fud-switch .label="Weekly summary" .help="Every Monday, by email."></fud-switch>
+    <fud-switch .label="Security alerts" .checked=@(true)></fud-switch>
+    <fud-switch .label="Public profile" .checked=@(true) .error="Add a photo first."></fud-switch>
     <fud-switch .label="Beta features" .help="Not in your plan." .disabled=@(true)></fud-switch>
-    <p class="said" role="status">@said()</p>
-
-    <form control=@settingsExample @submit=@save @input=@(() => signed.set(""))>
+    <form control=@settingsExample>
       <fud-switch .label="Offers from our partners" control=@settingsExample.offers></fud-switch>
-      <fud-submit>Save</fud-submit>
-      <p class="said" role="status">@signed()</p>
     </form>
   </template>
 </fud-switch-example>

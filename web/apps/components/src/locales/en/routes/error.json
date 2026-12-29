@@ -4,7 +4,7 @@
       "source": "Elige un día que aún no ha llegado y el error desaparece.",
       "translation": "Choose a day that has not come yet, and the error goes away.",
       "where": "src/routes/error.fud",
-      "at": 9
+      "at": 10
     },
     "3830de03": {
       "source": "Error de un campo · Componentes de Fudic",
@@ -54,41 +54,65 @@
       "where": "src/routes/error.fud",
       "at": 7
     },
+    "bae0defa": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/error.fud",
+      "at": 8
+    },
     "b1d987c0": {
       "source": "Error de un campo",
       "translation": "Error of a field",
       "where": "src/routes/error.fud",
-      "at": 8
+      "at": 9
     },
     "c36c1924": {
       "source": "Los campos de la biblioteca ya lo llevan dentro. Úsalo suelto con un campo tuyo.",
       "translation": "The fields of the library already have it inside. Use it by itself with a field of yours.",
       "where": "src/routes/error.fud",
-      "at": 10
+      "at": 11
     },
     "eccfc119": {
       "source": "El mensaje es su contenido. Vacío no se ve ni ocupa sitio.",
       "translation": "The message is its content. With none, it is not seen and takes no room.",
       "where": "src/routes/error.fud",
-      "at": 11
+      "at": 12
     },
     "bf584d14": {
       "source": "Con un formulario de fudic, dale el campo: <0><fud-error error=@signup.email></0>. El mensaje lo pone el formulario.",
       "translation": "In a form of fudic, give it the field: <0><fud-error error=@signup.email></0>. The form writes the message.",
       "where": "src/routes/error.fud",
-      "at": 12
+      "at": 13
     },
     "977d48cf": {
       "source": "Dale un <0>id</0> y nómbralo en el <1>aria-describedby</1> del campo: el lector de pantalla lo lee con él. Con <2>error=</2> lo hace fudic.",
       "translation": "Give it an <0>id</0> and name it in the <1>aria-describedby</1> of the field: a screen reader reads it with the field. With <2>error=</2> fudic does it.",
       "where": "src/routes/error.fud",
-      "at": 13
+      "at": 14
     },
     "68bd97f5": {
       "source": "Marca el campo con <0>aria-invalid=\"true\"</0> mientras esté mal.",
       "translation": "Mark the field with <0>aria-invalid=\"true\"</0> while it is wrong.",
       "where": "src/routes/error.fud",
-      "at": 14
+      "at": 15
+    },
+    "be8af4dc": {
+      "source": "<0>Enlazar la vista</0>: <1>control</1>, <2>error</2> y <3>summary</3>.",
+      "translation": "<0>Binding the view</0>: <1>control</1>, <2>error</2> and <3>summary</3>.",
+      "where": "src/routes/error.fud",
+      "at": 16
+    },
+    "42e997e6": {
+      "source": "<0>Validación y validez</0>: cuándo se dice un error, y cuándo se quita.",
+      "translation": "<0>Validation and validity</0>: when an error is said, and when it goes away.",
+      "where": "src/routes/error.fud",
+      "at": 17
+    },
+    "cdfc9548": {
+      "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
+      "translation": "<0>Form-associated controls</0>: how a field like this one is made.",
+      "where": "src/routes/error.fud",
+      "at": 18
     }
   }
 }

@@ -33,6 +33,7 @@
         <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
         <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
 }
@@ -81,3 +82,10 @@
 </ul>
 
 @render fudDialogContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+  <li><a href="/docs/reactivity">Signals</a>: lo que abre y cierra el diálogo desde la página.</li>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+</ul>

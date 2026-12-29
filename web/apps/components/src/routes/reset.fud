@@ -29,6 +29,7 @@
         <li><a href="#code">JavaScript</a></li>
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
+        <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
 }
@@ -53,3 +54,9 @@
 <p>Su código no frena la carga: se pide cuando el botón entra en pantalla.</p>
 
 @render fudResetContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/forms/binding">Enlazar la vista</a>: <code>control</code>, <code>error</code> y <code>summary</code>.</li>
+</ul>

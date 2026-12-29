@@ -65,6 +65,12 @@
 
 <p>Así no hace falta escribir <code>(event.target as HTMLInputElement).checked</code>.</p>
 
+<p>Un componente que es un <a href="/docs/forms/form-associated">control</a> da el de su campo: el que nombra en <code>shadowrootreferencetarget</code>.</p>
+
+<ui-code>
+<pre translate="no"><code>&lt;fud-switch @@change=@@setActive($value)&gt;&lt;/fud-switch&gt;   @@* boolean *@@</code></pre>
+</ui-code>
+
 <h2 id="delegation">Eventos en una lista</h2>
 
 <p>Un <code>@@click</code> dentro de un <code>@@foreach</code> pone un listener por fila. Es mejor <strong>delegar</strong>: un solo listener en la lista, y una marca en cada fila. Fudic te avisa si no lo haces (<a href="/docs/reference/diagnostics/FUD1380"><code>FUD1380</code></a>).</p>

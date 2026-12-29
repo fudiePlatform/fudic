@@ -60,41 +60,59 @@
       "where": "src/routes/link-button.fud",
       "at": 9
     },
+    "80fe3c6f": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/link-button.fud",
+      "at": 10
+    },
     "86f0bbd2": {
       "source": "Enlace con aspecto de botón",
       "translation": "Link button",
       "where": "src/routes/link-button.fud",
-      "at": 10
+      "at": 11
     },
     "ee73a06e": {
       "source": "Lleva a otra página, y se ve igual que un <0>botón</0>.",
       "translation": "It goes to another page, and it looks the same as a <0>button</0>.",
       "where": "src/routes/link-button.fud",
-      "at": 11
+      "at": 12
     },
     "24c8f974": {
       "source": "Un enlace lleva a otra página, y un botón hace algo en esta. Un lector de pantalla los anuncia distinto, así que elige por lo que hace y no por cómo se ve.",
       "translation": "A link goes to another page, and a button does something on this one. A screen reader announces them differently, so choose by what it does and not by how it looks.",
       "where": "src/routes/link-button.fud",
-      "at": 12
+      "at": 13
     },
     "92a50358": {
       "source": "Es un <0><a></0>: se abre en otra pestaña, se copia y se guarda como cualquier enlace.",
       "translation": "It is an <0><a></0>: it opens in another tab, is copied and is saved like any link.",
       "where": "src/routes/link-button.fud",
-      "at": 13
+      "at": 14
     },
     "3e6ce7c4": {
       "source": "El dedo tiene 44 × 44 píxeles en todos los tamaños.",
       "translation": "A finger has 44 × 44 pixels in every size.",
       "where": "src/routes/link-button.fud",
-      "at": 14
+      "at": 15
     },
     "5f9aced2": {
       "source": "Es solo HTML y CSS: no descarga JavaScript.",
       "translation": "It is only HTML and CSS: it downloads no JavaScript.",
       "where": "src/routes/link-button.fud",
-      "at": 15
+      "at": 16
+    },
+    "6cfade01": {
+      "source": "<0>Rutas por carpetas</0>: a dónde llevan los enlaces.",
+      "translation": "<0>Folder-based routes</0>: where the links go.",
+      "where": "src/routes/link-button.fud",
+      "at": 17
+    },
+    "d0fae3e2": {
+      "source": "<0>La guía de estilos</0>: los tokens con los que se dibuja, y cómo hacerlos tuyos.",
+      "translation": "<0>The style guide</0>: the tokens it is drawn with, and how to make them yours.",
+      "where": "src/routes/link-button.fud",
+      "at": 18
     }
   }
 }

@@ -29,6 +29,7 @@
         <li><a href="#code">JavaScript</a></li>
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
+        <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
 }
@@ -54,3 +55,10 @@
 <p>Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan.</p>
 
 @render fudSubmitContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+</ul>

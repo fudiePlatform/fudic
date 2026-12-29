@@ -5,7 +5,9 @@
  * Like `$event` it belongs to the compiler, and it only exists in the arguments of an event
  * binding's call. Without delegation the control is the element that carries the `@event`; with
  * it, the elements marked `delegate:<row>` that serve that handler — never the event's `target`,
- * which could be a child of theirs. Each one gives its value through the same readers `control=`
+ * which could be a child of theirs. The tag of a component with a field of its own
+ * (`formassociated`, and its field named in `shadowrootreferencetarget`) is one more control: it is
+ * read as the field, through the host. Each one gives its value through the same readers `control=`
  * binds with (`valueOf`), so the type is static, and a handler served by marks of two types has
  * no single one (`FUD1464`).
  *
@@ -15,7 +17,7 @@
  */
 
 import { FUD1462, FUD1463, FUD1464 } from '@fudic/diagnostics';
-import { valueOf, type ValueReader } from '../binding/control.js';
+import { valueOf, type ComponentValue, type ValueReader } from '../binding/control.js';
 import type { Attribute, ElementNode } from '../html/index.js';
 import type { Diagnostic, Span } from '../types/index.js';
 
@@ -53,7 +55,11 @@ export interface ValuePlan {
 const tagOf = (el: ElementNode): string => `<${el.name}>`;
 
 /** The reader of each site, from its own element or, delegated, from the marks that serve it. */
-export function planValues(sites: readonly ValueSite[], servedBy: (attr: Attribute) => Served | undefined): ValuePlan {
+export function planValues(
+  sites: readonly ValueSite[],
+  servedBy: (attr: Attribute) => Served | undefined,
+  componentValue?: ComponentValue,
+): ValuePlan {
   const values = new Map<Attribute, ValueReader>();
   const diagnostics: Diagnostic[] = [];
   for (const site of sites) {
@@ -63,7 +69,7 @@ export function planValues(sites: readonly ValueSite[], servedBy: (attr: Attribu
     }
     const served = servedBy(site.attr);
     const elements = served?.elements ?? [site.element];
-    const found = elements.map((el) => ({ el, value: valueOf(el) }));
+    const found = elements.map((el) => ({ el, value: componentValue?.(el.name) ?? valueOf(el) }));
     const none = found.find((f) => f.value.kind === 'none');
     if (none !== undefined) {
       diagnostics.push(FUD1462({ span: site.at, where: tagOf(none.el) }));

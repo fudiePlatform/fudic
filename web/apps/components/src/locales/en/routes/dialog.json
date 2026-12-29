@@ -78,113 +78,137 @@
       "where": "src/routes/dialog.fud",
       "at": 12
     },
+    "366b3aaa": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/dialog.fud",
+      "at": 13
+    },
     "47b74770": {
       "source": "Diálogo",
       "translation": "Dialog",
       "where": "src/routes/dialog.fud",
-      "at": 13
+      "at": 14
     },
     "66ef1a77": {
       "source": "<0>.placement</0> elige entre nueve posiciones. <1>start</1> es la izquierda, y la derecha en una página que se lee de derecha a izquierda.",
       "translation": "<0>.placement</0> picks one of nine places. <1>start</1> is the left, and the right in a page read from right to left.",
       "where": "src/routes/dialog.fud",
-      "at": 14
+      "at": 15
     },
     "6acd553e": {
       "source": "Con <0>.edge</0> va pegado a su lado: <1>start</1> y <2>end</2> son paneles laterales, y <3>bottom</3>, una hoja inferior. En el centro y en las esquinas no cambia nada.",
       "translation": "With <0>.edge</0> it is against its side: <1>start</1> and <2>end</2> are side panels, and <3>bottom</3> is a bottom sheet. In the center and the corners it changes nothing.",
       "where": "src/routes/dialog.fud",
-      "at": 15
+      "at": 16
     },
     "d78fffce": {
       "source": "Pulsar fuera cierra el que va pegado a un lado. El que flota espera una respuesta.",
       "translation": "Pressing outside closes the one against a side. The one that floats waits for an answer.",
       "where": "src/routes/dialog.fud",
-      "at": 16
+      "at": 17
     },
     "b46c5cbc": {
       "source": "Cada botón de <0>slot=\"actions\"</0> lleva su respuesta: <1>data-value=\"accept\"</1>. Al pulsarlo, el diálogo se cierra.",
       "translation": "Each button in <0>slot=\"actions\"</0> carries its answer: <1>data-value=\"accept\"</1>. Pressing it closes the dialog.",
       "where": "src/routes/dialog.fud",
-      "at": 17
+      "at": 18
     },
     "c9b5e68d": {
       "source": "Al cerrarse, <0><fud-dialog></0> lanza <1>close</1>, con la respuesta en <2>event.detail</2>. Va vacía si nadie respondió: Escape, la cruz o pulsar fuera.",
       "translation": "When it closes, <0><fud-dialog></0> fires <1>close</1>, with the answer in <2>event.detail</2>. It is empty when nobody answered: Escape, the cross or a press outside.",
       "where": "src/routes/dialog.fud",
-      "at": 18
+      "at": 19
     },
     "888cde68": {
       "source": "Para que no se cierre todavía, llama a <0>event.preventDefault()</0> en el <1>@click</1> del botón.",
       "translation": "To keep it open for now, call <0>event.preventDefault()</0> in the <1>@click</1> of the button.",
       "where": "src/routes/dialog.fud",
-      "at": 19
+      "at": 20
     },
     "dc08fa24": {
       "source": "Escribe el <0><form></0> dentro, con un <1>id</1>, y nómbralo en el botón que lo envía: <2><fud-submit slot=\"actions\" .form=\"invite\"></2>.",
       "translation": "Write the <0><form></0> inside, with an <1>id</1>, and name it in the button that sends it: <2><fud-submit slot=\"actions\" .form=\"invite\"></2>.",
       "where": "src/routes/dialog.fud",
-      "at": 20
+      "at": 21
     },
     "498dc677": {
       "source": "Al abrirse, el foco va al primer campo.",
       "translation": "When it opens, the focus goes to the first field.",
       "where": "src/routes/dialog.fud",
-      "at": 21
+      "at": 22
     },
     "f7b566fe": {
       "source": "Si falta un dato, sigue abierto y el foco va a ese campo. Al enviarse, también con Intro, se cierra.",
       "translation": "If something is missing, it stays open and the focus goes to that field. Once sent, with Enter too, it closes.",
       "where": "src/routes/dialog.fud",
-      "at": 22
+      "at": 23
     },
     "8a370fdc": {
       "source": "Al cerrarse, el formulario se limpia. Si le has añadido un mensaje tuyo, bórralo en su <0>@reset</0>.",
       "translation": "Closed, its form is cleared. If you have added a message of your own, clear it in its <0>@reset</0>.",
       "where": "src/routes/dialog.fud",
-      "at": 23
+      "at": 24
     },
     "1cbc4ac4": {
       "source": "Para esperar al servidor, dale una señal: <0>.open=@inviting</0>. Entonces sigue abierto al enviarse, y lo cierra tu página con <1>inviting.set(false)</1>. En el ejemplo, prueba con ana@example.com.",
       "translation": "To wait for the server, give it a signal: <0>.open=@inviting</0>. Then it stays open when sent, and your page closes it with <1>inviting.set(false)</1>. In the example, try ana@example.com.",
       "where": "src/routes/dialog.fud",
-      "at": 24
+      "at": 25
     },
     "06a5c682": {
       "source": "Con esa misma señal también lo abres sin su botón: <0>inviting.set(true)</0>.",
       "translation": "With that same signal you open it without its button too: <0>inviting.set(true)</0>.",
       "where": "src/routes/dialog.fud",
-      "at": 25
+      "at": 26
     },
     "620d7384": {
       "source": "Al abrirse, el foco va al elemento con <0>autofocus</0>, al primer campo del formulario o al título, y la página de detrás queda inactiva.",
       "translation": "When it opens, the focus goes to the element with <0>autofocus</0>, to the first field of the form or to the title, and the page behind is inert.",
       "where": "src/routes/dialog.fud",
-      "at": 26
+      "at": 27
     },
     "22d2aec3": {
       "source": "Antes de algo que no tiene vuelta atrás, como borrar, ponle <0>.alert</0>: el lector de pantalla lo anuncia como una alerta y lee también su texto. Para lo demás, déjalo sin él.",
       "translation": "Before something that cannot be undone, like deleting, give it <0>.alert</0>: a screen reader announces it as an alert, and reads its text too. For anything else, leave it out.",
       "where": "src/routes/dialog.fud",
-      "at": 27
+      "at": 28
     },
     "086025c6": {
       "source": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "translation": "Escape closes it, and the focus goes back to the button that opened it.",
       "where": "src/routes/dialog.fud",
-      "at": 28
+      "at": 29
     },
     "20682eb5": {
       "source": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
       "translation": "The bottom sheet is dragged to close it; Escape, the cross and pressing outside close it too.",
       "where": "src/routes/dialog.fud",
-      "at": 29
+      "at": 30
     },
     "9b68bb5b": {
       "source": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "translation": "Its name is its title. Translate the name of the cross with <0>.closeLabel</0>.",
       "where": "src/routes/dialog.fud",
-      "at": 30
+      "at": 31
+    },
+    "c92c26c2": {
+      "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "translation": "<0>Events</0>: listening from the view, and <1>$value</1>.",
+      "where": "src/routes/dialog.fud",
+      "at": 32
+    },
+    "ce1f35b9": {
+      "source": "<0>Signals</0>: lo que abre y cierra el diálogo desde la página.",
+      "translation": "<0>Signals</0>: what opens and closes the dialog from the page.",
+      "where": "src/routes/dialog.fud",
+      "at": 33
+    },
+    "b2112038": {
+      "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
+      "translation": "<0>Submitting to the server</0>: <1>form:=</1>, and the errors that stay in the form.",
+      "where": "src/routes/dialog.fud",
+      "at": 34
     }
   }
 }

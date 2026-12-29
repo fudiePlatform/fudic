@@ -187,7 +187,11 @@ test.describe('fud-link-button', () => {
 });
 
 test.describe('fud-switch', () => {
-  test('Space changes it, its name stays, and the page is told', async ({ page }) => {
+  test('Space changes it, its name stays, and each change is saved', async ({ page }) => {
+    const saved: number[] = [];
+    page.on('response', (response) => {
+      if (response.url().includes('saveSetting')) saved.push(response.status());
+    });
     await page.goto('/components/switch');
     const control = page.getByRole('switch', { name: 'Weekly summary' });
     await expect(control).not.toBeChecked();
@@ -195,33 +199,32 @@ test.describe('fud-switch', () => {
     expect(await outlined(control)).toBe(true);
     await page.keyboard.press('Space');
     await expect(control).toBeChecked();
-    await expect(page.getByText('Weekly summary: on')).toBeVisible();
     await page.keyboard.press('Space');
     await expect(control).not.toBeChecked();
-    await expect(page.getByText('Weekly summary: off')).toBeVisible();
+    await expect.poll(() => saved).toEqual([204, 204]);
+    await expect(control).not.toBeChecked();
   });
 
-  test('it goes back when the server says no, with the reason, as many times as it is asked', async ({ page }) => {
+  test('it goes back when the server says no, and the page says why, until the next one that is saved', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/components/switch');
     const alerts = page.getByRole('switch', { name: 'Security alerts' });
-    const why = page.locator('fud-switch-example').getByText('Your team needs them on.');
-    for (let time = 0; time < 2; time += 1) {
-      await alerts.click();
-      await expect(alerts).not.toBeChecked();
-      await expect(why).toBeHidden();
-      await expect(alerts).toBeChecked();
-      await expect(why).toBeVisible();
-      await expect(alerts).toHaveAttribute('aria-invalid', 'true');
-    }
+    const why = page.locator('demo-switch').getByText('Your team needs the security alerts on.');
+    await alerts.click();
+    await expect(why).toBeVisible();
+    await expect(alerts).toBeChecked();
+    // It is as it has to be: nothing is wrong with it.
+    await expect(alerts).not.toHaveAttribute('aria-invalid');
     await audit(page);
+    await page.getByRole('switch', { name: 'Weekly summary' }).click();
+    await expect(why).toHaveCount(0);
   });
 
   test('pressing its label changes it, also in a form of fudic, which sends it', async ({ page }) => {
     await page.goto('/components/switch');
     const offers = page.getByRole('switch', { name: 'Offers from our partners' });
     await expect(offers).toBeChecked();
-    await page.locator('fud-switch-example').getByText('Offers from our partners').click();
+    await page.locator('demo-switch').getByText('Offers from our partners').click();
     await expect(offers).not.toBeChecked();
     await page.getByRole('button', { name: 'Save' }).click();
     await expect(page.getByText('Saved, with offers off')).toBeVisible();
@@ -290,7 +293,7 @@ test.describe('fud-text-field, in a form without fudic', () => {
     await expect(name).toHaveAttribute('aria-invalid', 'true');
     await name.fill('Eva');
     await name.press('Enter');
-    await expect(page.locator('fud-text-field-example form').nth(1).locator('p[role="status"]')).toHaveText('Booked by Eva, for 20 €');
+    await expect(page.locator('demo-text-field form').nth(1).locator('p[role="status"]')).toHaveText('Booked by Eva, for 20 €');
     await expect(name).not.toHaveAttribute('aria-invalid');
   });
 });
@@ -344,6 +347,21 @@ test.describe('fud-text-field, with what the server says', () => {
     await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
   });
 
+  test('what the server says of no field shows in the summary, and goes away once it is right', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/text-field');
+    await page.waitForLoadState('networkidle');
+    const form = page.locator('demo-text-field form').nth(0);
+    await page.getByRole('textbox', { name: 'Email' }).fill('taken@example.com');
+    await page.getByRole('button', { name: 'Sign up' }).click();
+    await expect(form.locator('.summary')).toHaveText('That email already has an account.');
+    await audit(page);
+    await page.getByRole('textbox', { name: 'Email' }).fill('ana@example.com');
+    await page.getByRole('button', { name: 'Sign up' }).click();
+    await expect(form).toContainText('Signed up: ana@example.com');
+    await expect(form.locator('.summary')).toHaveText('');
+  });
+
   test('what each form answers stays under it', async ({ page }) => {
     await page.goto('/components/text-field');
     await page.waitForLoadState('networkidle');
@@ -351,14 +369,14 @@ test.describe('fud-text-field, with what the server says', () => {
     await page.getByRole('button', { name: 'Sign up' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill('Luis');
     await page.getByRole('button', { name: 'Book' }).click();
-    await expect(page.locator('fud-text-field-example form').nth(0)).toContainText('Signed up: ana@example.com');
-    await expect(page.locator('fud-text-field-example form').nth(1)).toContainText('Booked by Luis, for 20 €');
+    await expect(page.locator('demo-text-field form').nth(0)).toContainText('Signed up: ana@example.com');
+    await expect(page.locator('demo-text-field form').nth(1)).toContainText('Booked by Luis, for 20 €');
     // It is of what was sent: with something else written, it is not there beside an error.
     await page.getByRole('textbox', { name: 'Name' }).fill('');
     await page.getByRole('button', { name: 'Book' }).click();
-    await expect(page.locator('fud-text-field-example form').nth(1)).toContainText('Fill in this field.');
-    await expect(page.locator('fud-text-field-example form').nth(1)).not.toContainText('Booked by');
-    await expect(page.locator('fud-text-field-example form').nth(0)).toContainText('Signed up: ana@example.com');
+    await expect(page.locator('demo-text-field form').nth(1)).toContainText('Fill in this field.');
+    await expect(page.locator('demo-text-field form').nth(1)).not.toContainText('Booked by');
+    await expect(page.locator('demo-text-field form').nth(0)).toContainText('Signed up: ana@example.com');
   });
 });
 

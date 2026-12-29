@@ -85,14 +85,19 @@ export function emitClientVirtual(
   // Paired once for the whole file, by the very function the compiler's own emit pairs with:
   // an editor that types `$day` from a different reading than the build compiles is BUG-23
   // §2.8 again. Its diagnostics are not read here — the semantic pass is their channel.
-  const delegation = planDelegation(source, content, {
+  const delegation = planDelegation(
+    source,
+    content,
+    {
     headerAst: (loop) => rootOf(template.ast?.(loop.header.inner)),
     valueAst: (expr) => rootOf(template.ast?.(expr.expr)),
     // The read spans are the compiler emit's business, not the projection's: this side reads
     // the NAMES and the loop header, never an offset inside the batch's buffer.
     spanOf: (node) => span(node.start, node.end),
     scope: doc.code === undefined ? new Set() : codeNames(source, doc.code),
-  });
+    },
+    registry.fieldValue,
+  );
 
   const ctx = hostContext(
     {

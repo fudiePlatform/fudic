@@ -4,7 +4,7 @@
 <link rel="snippet" href="../snippets/contracts.fud">
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
-<link rel="component" href="@fudic/ui/forms/fud-switch.example.fud">
+<link rel="component" href="../components/demo-switch/demo-switch.fud">
 
 <head>
   <title>Interruptor · Componentes de Fudic</title>
@@ -31,6 +31,7 @@
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#props">Props</a></li>
         <li><a href="#parts">Parts</a></li>
+        <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
 }
@@ -43,21 +44,33 @@
 
 <p>Los tres primeros se aplican al momento. Apaga «Security alerts» para ver qué pasa cuando el servidor dice que no. El último va en un formulario de fudic.</p>
 
-<div class="live" lang="en"><fud-switch-example></fud-switch-example></div>
+<div class="live" lang="en"><demo-switch></demo-switch></div>
 
 <ui-code>@render fudSwitchCode()</ui-code>
 
 <h2 id="page">En tu página</h2>
 <ul>
-  <li>Se usa como un <code>&lt;input type="checkbox"&gt;</code>: escucha su <code>change</code>, y lee <code>checked</code>.</li>
-  <li>Para guardar cada cambio, dale una señal en <code>.checked</code>. Si el servidor dice que no, devuelve la señal a como estaba, y el interruptor la sigue.</li>
-  <li>El motivo va en <code>.error</code>, y se queda hasta que lo quites. Vacíalo cada vez que vayas a guardar.</li>
+  <li>Se usa como un <code>&lt;input type="checkbox"&gt;</code>: escucha su <code>change</code>, y <a href="/docs/template-syntax/events#value"><code>$value</code></a> dice si está encendido: <code>@@change=@@save($value)</code>.</li>
+  <li>Para guardar cada cambio, dale una señal en <code>.checked</code> y llama al servidor con una <a href="/docs/server/task">tarea</a>. Si dice que no, devuelve la señal a como estaba, y el interruptor la sigue.</li>
+  <li>Cuando vuelve a su sitio ya no está mal: el motivo va en un texto de la página, con <code>role="status"</code>. <code>.error</code> es para lo que sigue mal, y se queda hasta que lo quites.</li>
 </ul>
 
 <h2 id="form">En un formulario</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con su valor inicial y con la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-switch/demo-switch.fudapi">@render settingsForm()</ui-code>
+
+<p>En la página solo se nombra. El interruptor no necesita código:</p>
+
+<ui-code><pre translate="no"><code>&lt;form control=@@settingsForm form:=@@saveSettings @@fudic:result=@@saved&gt;
+  &lt;fud-switch .label="Offers from our partners" control=@@settingsForm.offers&gt;&lt;/fud-switch&gt;
+  &lt;div summary=@@settingsForm&gt;&lt;/div&gt;
+  &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
+&lt;/form&gt;</code></pre></ui-code>
+
 <ul>
-  <li>En uno de fudic, dale su campo: <code>control=@@settings.offers</code>.</li>
-  <li>En cualquier otro, escribe su <code>name</code> en <code>&lt;fud-switch&gt;</code>. Encendido envía <code>on</code>, o lo que digas en <code>.value</code>. Apagado no envía nada, como una casilla.</li>
+  <li>Lo que el servidor rechace sale en el <a href="/docs/forms/binding#summary"><code>summary</code></a>.</li>
+  <li>En un formulario que no es de fudic, escribe su <code>name</code> en <code>&lt;fud-switch&gt;</code>. Encendido envía <code>on</code>, o lo que digas en <code>.value</code>. Apagado no envía nada, como una casilla.</li>
   <li>No tiene <code>.required</code>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.</li>
 </ul>
 
@@ -77,3 +90,12 @@
 </ul>
 
 @render fudSwitchContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+  <li><a href="/docs/server/task">task</a>: una llamada con su espera, su mensaje y cómo deshacerla.</li>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+  <li><a href="/docs/forms/form-associated">Controles form-associated</a>: cómo se hace un campo como este.</li>
+</ul>

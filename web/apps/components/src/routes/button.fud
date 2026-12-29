@@ -30,6 +30,7 @@
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
+        <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
 }
@@ -56,3 +57,10 @@
 <p>Para enviarlo está el <a href="/components/submit">botón de enviar</a>, y para vaciarlo, el <a href="/components/reset">botón de vaciar</a>. Tienen las mismas props y los mismos slots, y se ven igual.</p>
 
 @render fudButtonContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+  <li><a href="/docs/styles/icons">Los iconos</a>: usar los de la guía y añadir los tuyos.</li>
+  <li><a href="/docs/styles/guide">La guía de estilos</a>: los tokens con los que se dibuja, y cómo hacerlos tuyos.</li>
+</ul>

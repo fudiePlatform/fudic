@@ -51,7 +51,7 @@ Ningún paquete baja de cobertura respecto a `main`.
      y salen en el idioma de la página; el `.error` de la página se quita al editar, y nunca hay dos errores a la vez. La hoja común
      `field` (`src/styles/field.css`) es la de todos los campos.
    - `fud-switch`: **rehecho el 2026-12-29, a falta de que Pedro apruebe criterios y aspecto**. Sin bus: se usa como una
-     casilla, con `change` y `checked`. Para volver atrás si el servidor dice que no, una señal en `.checked`, como en
+     casilla, con `change` y `$value`, que ahora traspasa el host de un componente de formulario. Para volver atrás si el servidor dice que no, una señal en `.checked`, como en
      `examples/basic`. Sin `required` ni `readonly`, y sin reservar el sitio del error.
 4. Seguir por el mapa de la parte 2.
 
@@ -68,6 +68,11 @@ El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delant
 
 ### Reglas que ya han costado una corrección
 
+- **No reinventar lo que fudic ya da.** Un formulario de fudic se envía con `form:=`, contesta con `@fudic:result` y
+  `@fudic:error`, y lo que no es de un campo va en `summary=`. Una llamada suelta es `task`. Nada de `@submit` con
+  `preventDefault`, ni esperas fingidas. Las demos que envían son de la web (`web/apps/components/src/components/demo-*`),
+  con su `.fudapi`; los `.example.fud` de la librería no llaman a ningún servidor.
+- Cada página de componente enlaza con lo suyo de la documentación, y enseña el `.fudapi` de su formulario.
 - Avisar a quien usa el componente es el evento nativo o una prop función. El bus, no.
 - **Sin JavaScript siempre que se pueda.** `fud-button`, `fud-icon`, `fud-spinner` y `fud-link-button`
   descargan cero, y sus criterios lo comprueban. `formassociated` despierta el componente al cargar: solo

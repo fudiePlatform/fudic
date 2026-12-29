@@ -110,6 +110,17 @@ describe('what its form receives', () => {
     expect(host('<select id="f" multiple><option>A</option></select>').said().value).toBeNull();
   });
 
+  it('and gives its files and its options as a native one', () => {
+    const list = host('<select id="f" multiple><option selected>A</option><option>B</option></select>').el;
+    expect([...(list.selectedOptions as Iterable<HTMLOptionElement>)].map((o) => o.value)).toEqual(['A']);
+    expect(list.files).toBeNull();
+    const files = host('<input id="f" type="file">');
+    expect(files.el.files).toBe(files.field.files);
+    expect([...(files.el.selectedOptions as Iterable<HTMLOptionElement>)]).toEqual([]);
+    const early = document.createElement(list.localName) as Host;
+    expect([early.files, [...(early.selectedOptions as Iterable<HTMLOptionElement>)]]).toEqual([null, []]);
+  });
+
   it('its files', () => {
     const { field, said, edit } = host('<input id="f" type="file">');
     expect(said().value).toBeNull();

@@ -54,41 +54,59 @@
       "where": "src/routes/icon.fud",
       "at": 8
     },
+    "1d87018b": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/icon.fud",
+      "at": 9
+    },
     "0e188a54": {
       "source": "Icono",
       "translation": "Icon",
       "where": "src/routes/icon.fud",
-      "at": 9
+      "at": 10
     },
     "98d159f4": {
       "source": "Un <0>icono de tu guía de estilos</0>, por su nombre. También vale un <1><svg></1> escrito dentro.",
       "translation": "An <0>icon of your style guide</0>, by its name. An <1><svg></1> written inside works too.",
       "where": "src/routes/icon.fud",
-      "at": 10
+      "at": 11
     },
     "236fbc42": {
       "source": "Un icono de colores propios los conserva. El que usa <0>currentColor</0> toma el del texto.",
       "translation": "An icon with colours of its own keeps them. One that uses <0>currentColor</0> takes the text's.",
       "where": "src/routes/icon.fud",
-      "at": 11
+      "at": 12
     },
     "4f1f13c9": {
       "source": "Sin <0>.label</0> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.",
       "translation": "Without <0>.label</0> it is decoration, and screen readers skip it. That is right beside a text that already says it.",
       "where": "src/routes/icon.fud",
-      "at": 12
+      "at": 13
     },
     "cff87bf9": {
       "source": "Un icono que va solo necesita <0>.label</0> con lo que significa.",
       "translation": "An icon on its own needs a <0>.label</0> with what it means.",
       "where": "src/routes/icon.fud",
-      "at": 13
+      "at": 14
     },
     "c3187ed6": {
       "source": "Se ve también en el modo de alto contraste.",
       "translation": "It is seen in high contrast mode too.",
       "where": "src/routes/icon.fud",
-      "at": 14
+      "at": 15
+    },
+    "7d47cd02": {
+      "source": "<0>Los iconos</0>: usar los de la guía y añadir los tuyos.",
+      "translation": "<0>Icons</0>: using the ones of the guide and adding yours.",
+      "where": "src/routes/icon.fud",
+      "at": 16
+    },
+    "c0a2fbc7": {
+      "source": "<0>La guía de estilos</0>: los tokens con los que se dibuja, y cómo hacerlos tuyos.",
+      "translation": "<0>The style guide</0>: the tokens it is drawn with, and how to make them yours.",
+      "where": "src/routes/icon.fud",
+      "at": 17
     }
   }
 }

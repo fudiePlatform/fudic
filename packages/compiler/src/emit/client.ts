@@ -30,6 +30,7 @@ import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, typ
 import { arrivesUndefined, localOf, missingProps, propDefaults, restAssignments, restGroups } from './rest.js';
 import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
+import { graphValue } from './component-value.js';
 import { messageOfField, planControls, type ControlPlan } from './controls.js';
 import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
 import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
@@ -281,6 +282,7 @@ function buildComponentClientModule(
     comp.source,
     comp.doc.template!.children,
     templateDelegationJs(template, codeScope(comp.source, comp.doc.code)),
+    graphValue(graph),
   );
   emitDiagnostics.push(...delegation.diagnostics);
   const hookup = hookupContext(

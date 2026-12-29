@@ -4,7 +4,7 @@
 <link rel="snippet" href="../snippets/contracts.fud">
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
-<link rel="component" href="@fudic/ui/forms/fud-text-field.example.fud">
+<link rel="component" href="../components/demo-text-field/demo-text-field.fud">
 <link rel="component" href="@fudic/ui/forms/fud-text-field.fud">
 <link rel="component" href="../components/demo-password/demo-password.fud">
 
@@ -35,6 +35,7 @@
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
+        <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
 }
@@ -45,16 +46,29 @@
 
 <h2 id="example">Ejemplo</h2>
 
-<p>El primer formulario es de fudic y el segundo no. Envíalos sin rellenar, o reserva con el nombre de Ana, para ver sus errores.</p>
+<p>El primer formulario es de fudic y el segundo no. Envíalos sin rellenar para ver sus errores. Los del servidor salen al registrarte con <code>taken@@example.com</code>, o al reservar con el nombre de Ana.</p>
 
-<div class="live" lang="en"><fud-text-field-example></fud-text-field-example></div>
+<div class="live" lang="en"><demo-text-field></demo-text-field></div>
 
 <ui-code>@render fudTextFieldCode()</ui-code>
 
 <h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con su valor, sus reglas y sus mensajes, y con la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-text-field/demo-text-field.fudapi">@render signupForm()</ui-code>
+
+<p>En la página solo se nombra. El campo no necesita nada más:</p>
+
+<ui-code><pre translate="no"><code>&lt;form control=@@signupForm form:=@@subscribe @@fudic:result=@@welcome @@fudic:error=@@failed&gt;
+  &lt;fud-text-field .label="Email" .type="email" control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
+  &lt;div summary=@@signupForm&gt;&lt;/div&gt;
+  &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
+&lt;/form&gt;</code></pre></ui-code>
+
 <ul>
-  <li>Dale su campo: <code>control=@@signup.email</code>. El valor, las reglas y los mensajes salen del formulario.</li>
   <li>El error se dice al salir del campo, y desaparece en cuanto está bien.</li>
+  <li>Si es válido, <a href="/docs/forms/submitting"><code>form:=</code></a> lo envía. Lo que contesta el servidor llega a <a href="/docs/forms/events"><code>fudic:result</code> o a <code>fudic:error</code></a>.</li>
+  <li>Lo que rechaza y no es de un campo, como un correo que ya tiene cuenta, sale en el <a href="/docs/forms/binding#summary"><code>summary</code></a>.</li>
 </ul>
 
 <h2 id="native">Sin él</h2>
@@ -64,7 +78,7 @@
   <li>Ese mensaje lo escribe el campo en el idioma de la página, no en el del navegador. Está con los demás textos de tu app: <a href="/docs/i18n/catalogs">tradúcelo o cámbialo</a> ahí.</li>
   <li>Lo que diga tu servidor va en <code>.error</code>. Se quita en cuanto se edita el campo, y nunca salen dos errores a la vez.</li>
   <li>Al enviar, el campo dice lo que haya en <code>.error</code>: vacíalo cuando el servidor conteste que sí.</li>
-  <li>Tu página oye su <code>change</code>, y lee lo escrito en <code>value</code>.</li>
+  <li>Tu página oye su <code>change</code>, y <a href="/docs/template-syntax/events#value"><code>$value</code></a> es lo escrito: <code>@@change=@@save($value)</code>.</li>
 </ul>
 
 <h2 id="label">La etiqueta</h2>
@@ -134,3 +148,12 @@
 </ul>
 
 @render fudTextFieldContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
+  <li><a href="/docs/i18n/catalogs">Los catálogos</a>: traducir los mensajes del campo.</li>
+  <li><a href="/docs/forms/form-associated">Controles form-associated</a>: cómo se hace un campo como este.</li>
+</ul>

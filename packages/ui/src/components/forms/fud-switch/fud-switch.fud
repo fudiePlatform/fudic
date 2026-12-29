@@ -5,8 +5,8 @@
    * A setting that is on or off, and takes effect at once. For a choice that is sent later with a
    * form, or one that has to be accepted, a checkbox says it better.
    *
-   * It is used as an `<input type="checkbox">`: the page listens to its `change`, and reads `checked`.
-   * To take it back when the server says no, give `.checked` a signal: it follows the signal.
+   * It is used as an `<input type="checkbox">`: the page listens to its `change`, and
+   * `$value` says whether it is on: `@change=@save($value)`. To take it back when the server says no, give `.checked` a signal: it follows the signal.
    *
    * With the forms of fudic, give it its field: `control=@settings.news`. In any other form, write its
    * `name` on the tag.
@@ -14,7 +14,7 @@
   import type { Control } from "@fudic/forms";
 
   const { ctrl, label, checked = false, value, help, error, disabled = false } = props<{
-    /** The field of a form of fudic: `control=@settings.news`. */
+    /** The field of a form of fudic. It is written `control=@settings.news`, as on an `<input>`. */
     ctrl?: Control<unknown>;
     /** What it switches, and it does not change with the state. Without it, write yours outside: `<label for="news">`, with that `id` on the tag. */
     label?: string;

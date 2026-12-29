@@ -71,6 +71,8 @@ export {
   FORM_ASSOCIATED_ATTR,
   CONTROL_PROP,
   valueOf,
+  valueOfTypes,
+  type ComponentValue,
   type ValueOf,
   type ValueReader,
 } from './control.js';

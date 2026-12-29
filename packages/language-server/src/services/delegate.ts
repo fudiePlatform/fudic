@@ -61,7 +61,7 @@ export function delegateEvents(document: CachedDocument, at: DelegateValueContex
  * (SDD-80 §4.8): the compiler's own plan, so `$value` is offered exactly where it compiles.
  */
 export function handlerFacts(document: CachedDocument, attribute: Span): HandlerFacts {
-  return handlerAt(document.source, documentRoots(document.document), delegationJs(document), attribute);
+  return handlerAt(document.source, documentRoots(document.document), delegationJs(document), attribute, document.registry.fieldValue);
 }
 
 /**

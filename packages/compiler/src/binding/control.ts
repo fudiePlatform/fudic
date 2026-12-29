@@ -164,6 +164,12 @@ function inputBind(type: string | null | undefined): ControlTarget {
   return { kind: 'value', bind: 'bindText' };
 }
 
+/** The words of a type that is a list of string literals, `"text" | "email"`; `null` for any other. */
+function literalTypes(declared: string | undefined): readonly string[] | null {
+  if (declared === undefined || !/^\s*\|?\s*(?:"[\w-]*"|'[\w-]*')(?:\s*\|\s*(?:"[\w-]*"|'[\w-]*'))*\s*$/u.test(declared)) return null;
+  return declared.match(/[\w-]+/gu);
+}
+
 /**
  * The target of an `<input>` whose `type` is a prop, read off the TYPE of the prop: a list of
  * literals that all bind the same way has one binding, and the component does not download the
@@ -171,8 +177,7 @@ function inputBind(type: string | null | undefined): ControlTarget {
  * the choice stays for the browser.
  */
 export function targetOfTypes(declared: string | undefined): ControlTarget | null {
-  if (declared === undefined || !/^\s*\|?\s*(?:"[\w-]*"|'[\w-]*')(?:\s*\|\s*(?:"[\w-]*"|'[\w-]*'))*\s*$/u.test(declared)) return null;
-  const targets = declared.match(/[\w-]+/gu)?.map((type) => inputBind(type)) ?? [];
+  const targets = (literalTypes(declared) ?? []).map((type) => inputBind(type));
   const [first] = targets;
   if (first?.kind !== 'value') return null;
   return targets.every((one) => one.kind === 'value' && one.bind === first.bind) ? first : null;
@@ -246,6 +251,21 @@ const INPUT_VALUES: ReadonlyMap<string, ValueReader> = new Map([
  */
 const ONE_FILE = reader('File | null', 'file chosen, null when none', (el) => `(${el}.files?.[0] ?? null)`);
 const FILES = reader('readonly File[]', 'files chosen', (el) => `Array.from(${el}.files ?? [])`);
+
+/** The value of a component tag, by tag: `undefined` when it is not one with a field of its own. */
+export type ComponentValue = (tag: string) => ValueOf | undefined;
+
+/**
+ * The value of an `<input>` whose `type` is a prop, read off the TYPE of the prop as
+ * `targetOfTypes` does: a list of literals that all read the same has one value, and any other
+ * type is only known at runtime.
+ */
+export function valueOfTypes(declared: string | undefined): ValueOf {
+  const types = literalTypes(declared);
+  const found = (types ?? []).map((type) => (NO_VALUE_TYPES.has(type) || type === 'file' ? undefined : (INPUT_VALUES.get(type) ?? TEXT)));
+  const [first] = found;
+  return first !== undefined && found.every((one) => one?.type === first.type) ? first : { kind: 'dynamic' };
+}
 
 /** What `$value` is on `el`: the element that fires the event, or the marked one that serves it. */
 export function valueOf(el: ElementNode): ValueOf {

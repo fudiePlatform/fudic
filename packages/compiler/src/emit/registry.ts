@@ -21,6 +21,7 @@ import { componentOf } from './resolve.js';
 import { codeOf, codeOfDocument, type ExtractedCode } from './oxc-code.js';
 import type { ComponentDocument, StructuredDocument } from '../document/index.js';
 import { hydratableTags } from './level.js';
+import { graphValue } from './component-value.js';
 
 /**
  * What the child declares of each prop, read off its `props<T>()`.
@@ -93,6 +94,7 @@ export function graphRegistry(graph: ComponentGraph): ComponentRegistry {
       const comp = componentOf(graph, tag);
       return comp === undefined ? undefined : declaredProps(comp);
     },
+    fieldValue: graphValue(graph),
     // Both are facts about the GRAPH and not about a file, which is exactly why they cannot
     // be answered anywhere else: whether a tag hydrates depends on what its ancestors hand it
     // (`level.ts`), and whether it writes a prop is read off its own `@client`.

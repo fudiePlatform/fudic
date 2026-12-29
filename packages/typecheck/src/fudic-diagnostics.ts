@@ -41,8 +41,8 @@ import type { ProjectedFud } from './project.js';
 import { reservedDollarDiagnostics } from './reserved-dollar.js';
 
 /**
- * What the semantic pass may ask about another component: whether the tag is declared, and
- * nothing else.
+ * What the semantic pass may ask about another component: whether the tag is declared, and what
+ * `$value` reads off it.
  *
  * `propsOf` is deliberately absent. The contract of a child — its props, required or not, and
  * its slots — is TypeScript's to check over the projection, with more to say than a fudic rule:
@@ -51,7 +51,8 @@ import { reservedDollarDiagnostics } from './reserved-dollar.js';
  * per fact — the rule BUG-23 spent a month learning.
  */
 function registryOf(document: ProjectedFud): ComponentRegistry {
-  return { has: (tag) => document.registry.component(tag) !== undefined };
+  const { registry } = document;
+  return { has: (tag) => registry.component(tag) !== undefined, fieldValue: registry.fieldValue };
 }
 
 /**

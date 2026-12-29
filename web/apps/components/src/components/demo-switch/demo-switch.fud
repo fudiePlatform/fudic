@@ -1,0 +1,80 @@
+<link rel="component" href="@fudic/ui/forms/fud-switch.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-switch.fudapi">
+
+@code {
+  import { signal, task } from "@fudic/core";
+
+  // On their own, they take effect at once: each change is saved as it is made.
+  const summary = signal(false);
+  const alerts = signal(true);
+  const saving = task(saveSetting);
+
+  async function setSummary(on: boolean) {
+    summary.set(on);
+    const saved = await saving.run({ name: "summary", on });
+    if (!saved.ok) summary.set(!on);
+  }
+
+  // The server says no to this one: the signal goes back, and the switch with it.
+  async function setAlerts(on: boolean) {
+    alerts.set(on);
+    const saved = await saving.run({ name: "alerts", on });
+    if (!saved.ok) alerts.set(!on);
+  }
+
+  // In a form of fudic, it is one more field.
+  const said = signal("");
+
+  function saved() {
+    said.set(`Saved, with offers ${settingsForm.offers() ? "on" : "off"}`);
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    .said {
+      margin: 0;
+    }
+    fud-switch + .said:not(:empty) {
+      margin-block-start: var(--guide-space-3);
+    }
+    .summary {
+      color: var(--guide-danger);
+    }
+    .summary ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  </style>
+</head>
+
+<demo-switch>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <fud-switch .label="Weekly summary" .help="Every Monday, by email." .checked=@summary() @change=@setSummary($value)></fud-switch>
+    <fud-switch .label="Security alerts" .checked=@alerts() @change=@setAlerts($value)></fud-switch>
+    <fud-switch .label="Beta features" .help="Not in your plan." .disabled=@(true)></fud-switch>
+    <p class="said" role="status">@saving.message()</p>
+
+    <form control=@settingsForm form:=@saveSettings @fudic:result=@saved>
+      <fud-switch .label="Offers from our partners" control=@settingsForm.offers></fud-switch>
+      <div class="summary" summary=@settingsForm></div>
+      <fud-submit>Save</fud-submit>
+      <p class="said" role="status">@said()</p>
+    </form>
+  </template>
+</demo-switch>

@@ -42,41 +42,59 @@
       "where": "src/routes/spinner.fud",
       "at": 6
     },
+    "7c734ad6": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/spinner.fud",
+      "at": 7
+    },
     "3c938bbc": {
       "source": "Indicador de espera",
       "translation": "Indicador de espera",
       "where": "src/routes/spinner.fud",
-      "at": 7
+      "at": 8
     },
     "c009802d": {
       "source": "Algo está en camino, y no se sabe cuánto tarda. Toma el color y el tamaño del texto que tiene al lado.",
       "translation": "Algo está en camino, y no se sabe cuánto tarda. Toma el color y el tamaño del texto que tiene al lado.",
       "where": "src/routes/spinner.fud",
-      "at": 8
+      "at": 9
     },
     "6ddd084c": {
       "source": "Sin <0>.label</0> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.",
       "translation": "Sin <0>.label</0> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.",
       "where": "src/routes/spinner.fud",
-      "at": 9
+      "at": 10
     },
     "b9de9b53": {
       "source": "Si va solo, necesita <0>.label</0> con lo que se espera. Se anuncia como una barra de progreso sin porcentaje.",
       "translation": "Si va solo, necesita <0>.label</0> con lo que se espera. Se anuncia como una barra de progreso sin porcentaje.",
       "where": "src/routes/spinner.fud",
-      "at": 10
+      "at": 11
     },
     "09c08597": {
       "source": "Para quien pide menos movimiento en su sistema no gira: se atenúa y vuelve.",
       "translation": "Para quien pide menos movimiento en su sistema no gira: se atenúa y vuelve.",
       "where": "src/routes/spinner.fud",
-      "at": 11
+      "at": 12
     },
     "e1b87154": {
       "source": "Solo cambian <0>transform</0> y <1>opacity</1>, así que la página no trabaja en cada fotograma.",
       "translation": "Solo cambian <0>transform</0> y <1>opacity</1>, así que la página no trabaja en cada fotograma.",
       "where": "src/routes/spinner.fud",
-      "at": 12
+      "at": 13
+    },
+    "cc29df4f": {
+      "source": "<0>task</0>: una llamada con su espera, su mensaje y cómo deshacerla.",
+      "translation": "<0>task</0>: una llamada con su espera, su mensaje y cómo deshacerla.",
+      "where": "src/routes/spinner.fud",
+      "at": 14
+    },
+    "cb0a6f8d": {
+      "source": "<0>La guía de estilos</0>: los tokens con los que se dibuja, y cómo hacerlos tuyos.",
+      "translation": "<0>La guía de estilos</0>: los tokens con los que se dibuja, y cómo hacerlos tuyos.",
+      "where": "src/routes/spinner.fud",
+      "at": 15
     }
   }
 }

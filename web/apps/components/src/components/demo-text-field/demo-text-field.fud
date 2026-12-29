@@ -1,0 +1,93 @@
+<link rel="component" href="@fudic/ui/forms/fud-text-field.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-text-field.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const answer = signal("");
+  const booked = signal("");
+  const taken = signal("");
+
+  // With the forms of fudic: its rules, its words and its value come from the form, which is sent
+  // when it is valid, and says how it went.
+  function welcome(email: string) {
+    answer.set(`Signed up: ${email}`);
+    signupForm.$reset();
+  }
+
+  function failed(error: Error) {
+    answer.set(`It could not be sent: ${error.message}`);
+  }
+
+  // Without them: a form like any other. What the server says goes in `.error`.
+  function book(event: Event) {
+    event.preventDefault();
+    const { name, price } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
+    taken.set(name === "Ana" ? "Ana has already booked." : "");
+    booked.set(name === "Ana" ? "" : `Booked by ${name}, for ${price} €`);
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    .legend {
+      margin: 0;
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+    .said {
+      margin: 0;
+    }
+    .summary {
+      color: var(--guide-danger);
+    }
+    .summary ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  </style>
+</head>
+
+<demo-text-field>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@signupForm form:=@subscribe @fudic:result=@welcome @fudic:error=@failed>
+      <p class="legend">Fields with * are required.</p>
+      <fud-text-field
+        .label="Email"
+        .type="email"
+        .autocomplete="email"
+        .help="We only write to confirm your account."
+        .required=@(true)
+        control=@signupForm.email></fud-text-field>
+      <div class="summary" summary=@signupForm></div>
+      <fud-submit>Sign up</fud-submit>
+      <p class="said" role="status">@(signupForm.$errors() === null ? answer() : "")</p>
+    </form>
+
+    <form @submit=@book @input=@(() => booked.set(""))>
+      <p class="legend">Fields with * are required.</p>
+      <fud-text-field name="name" .label="Name" .autocomplete="name" .error=@taken() .required=@(true)></fud-text-field>
+      <fud-text-field name="price" .label="Price" .value="20" .inputmode="numeric" .pattern="[0-9]+" .help="A whole number."><span slot="end">€</span></fud-text-field>
+      <fud-submit>Book</fud-submit>
+      <p class="said" role="status">@booked()</p>
+    </form>
+  </template>
+</demo-text-field>

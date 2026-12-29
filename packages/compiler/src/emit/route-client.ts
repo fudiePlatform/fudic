@@ -29,6 +29,7 @@ import { AssetLinker } from './assets.js';
 import { codeOf, type ExtractedCode } from './oxc-code.js';
 import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
+import { graphValue } from './component-value.js';
 import { planControls } from './controls.js';
 import { NO_BOXES, rootContext } from './display.js';
 import { childEmits, childTargets, entryCellSlots, entryReactiveScope, type CellSlot } from './state.js';
@@ -221,6 +222,7 @@ function buildRouteClientModule(
     source,
     roots,
     templateDelegationJs(code.template, codeScope(source, graph.entry.code)),
+    graphValue(graph),
   );
   emitDiagnostics.push(...delegation.diagnostics);
   const hookup = hookupContext(

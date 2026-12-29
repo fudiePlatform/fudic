@@ -27,6 +27,7 @@
         <li><a href="#example">Ejemplo</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#props">Props</a></li>
+        <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
 }
@@ -50,3 +51,9 @@
 </ul>
 
 @render fudSpinnerContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/server/task">task</a>: una llamada con su espera, su mensaje y cómo deshacerla.</li>
+  <li><a href="/docs/styles/guide">La guía de estilos</a>: los tokens con los que se dibuja, y cómo hacerlos tuyos.</li>
+</ul>

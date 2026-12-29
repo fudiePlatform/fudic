@@ -1,10 +1,12 @@
 // The website as any file server serves it (SDD-92 criterion 5): each app's dist under its base,
 // the runtime of every app at /_fudic/, and nothing but a Content-Type. No CSP header, no fudic:
-// what keeps a page safe is the policy in its own <meta>.
+// what keeps a page safe is the policy in its own <meta>. The one thing that is not a file is a call
+// to a function of an app: the build leaves them ready to mount, and they are answered from there.
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { Readable } from 'node:stream';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const APPS = fileURLToPath(new URL('../apps/', import.meta.url));
 /** Longest base first. */
@@ -52,8 +54,25 @@ function fileOf(pathname) {
   return mount === undefined ? undefined : fileIn(mount.dist, pathname.slice(mount.base.length));
 }
 
+/** The answer of a function, from the `functions.mjs` its app was built with; `undefined` for any other URL. */
+async function called(request) {
+  const mount = MOUNTS.find(({ base }) => request.url.startsWith(`${base}_fudic/fn/`));
+  const built = mount && join(mount.dist, '..', '.fudic', 'edge', 'functions.mjs');
+  if (built === undefined || !existsSync(built)) return undefined;
+  const { handle } = await import(pathToFileURL(built).href);
+  const { method, headers } = request;
+  const body = method === 'GET' ? {} : { body: Readable.toWeb(request), duplex: 'half' };
+  // `null` for a function the app does not have.
+  return (await handle(new Request(`http://${headers.host}${request.url}`, { method, headers, ...body }))) ?? undefined;
+}
+
 const port = Number(process.env.PORT ?? 4390);
-createServer((request, response) => {
+createServer(async (request, response) => {
+  const answer = await called(request);
+  if (answer !== undefined) {
+    response.writeHead(answer.status, Object.fromEntries(answer.headers.entries())).end(Buffer.from(await answer.arrayBuffer()));
+    return;
+  }
   const file = fileOf(new URL(request.url ?? '/', 'http://x').pathname);
   if (file === undefined) {
     response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not Found');

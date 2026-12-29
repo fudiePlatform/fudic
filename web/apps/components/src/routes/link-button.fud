@@ -30,6 +30,7 @@
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
+        <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
 }
@@ -55,3 +56,9 @@
 <p>Es solo HTML y CSS: no descarga JavaScript.</p>
 
 @render fudLinkButtonContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/routing">Rutas por carpetas</a>: a dónde llevan los enlaces.</li>
+  <li><a href="/docs/styles/guide">La guía de estilos</a>: los tokens con los que se dibuja, y cómo hacerlos tuyos.</li>
+</ul>

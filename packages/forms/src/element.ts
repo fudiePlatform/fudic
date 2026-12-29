@@ -151,6 +151,16 @@ export abstract class FudicControlElement extends FudicElement {
     return (this.field() as Partial<HTMLInputElement> | null)?.checked === true;
   }
 
+  /** The files chosen in it, as a native one gives them; `null` when it is not of files. */
+  get files(): FileList | null {
+    return (this.field() as Partial<HTMLInputElement> | null)?.files ?? null;
+  }
+
+  /** The options chosen in a list, as a native one gives them; none when it is not a list. */
+  get selectedOptions(): Iterable<HTMLOptionElement> & ArrayLike<HTMLOptionElement> {
+    return (this.field() as Partial<HTMLSelectElement> | null)?.selectedOptions ?? [];
+  }
+
   /** The browser calls it when a `<fieldset>` around it, or its own attribute, disables it. */
   formDisabledCallback(disabled: boolean): void {
     const field = this.field();

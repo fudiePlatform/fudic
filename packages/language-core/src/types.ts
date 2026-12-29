@@ -5,7 +5,7 @@
  * shapes without depending on each other.
  */
 
-import type { Span } from '@fudic/compiler';
+import type { ComponentValue, Span } from '@fudic/compiler';
 
 /**
  * A synthetic file handed to a language service, plus the mapping back to the `.fud`.
@@ -111,6 +111,8 @@ export interface FileRegistry {
    * host that cannot read them: the file then gets nothing from its links.
    */
   servers?(): readonly ServerImport[];
+  /** What `$value` reads off a component tag, when it is a control with a field of its own. */
+  readonly fieldValue?: ComponentValue;
 }
 
 /** One linked `.fudapi`, as the projection needs it (SDD-60 §3.14). */

@@ -1,0 +1,18 @@
+{
+  "demo-switch": {
+    "2c016d63": {
+      "source": "Save",
+      "translation": "Save",
+      "where": "src/components/demo-switch/demo-switch.fud",
+      "at": 0
+    }
+  },
+  "saveSetting.needed": {
+    "c29088e4": {
+      "source": "Your team needs the security alerts on.",
+      "translation": "Your team needs the security alerts on.",
+      "where": "src/components/demo-switch/demo-switch.fudapi",
+      "at": 0
+    }
+  }
+}

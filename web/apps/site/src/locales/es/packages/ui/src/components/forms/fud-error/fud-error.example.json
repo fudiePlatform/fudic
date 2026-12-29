@@ -1,0 +1,10 @@
+{
+  "fud-error-example": {
+    "56101e92": {
+      "source": "Day of the visit",
+      "translation": "Day of the visit",
+      "where": "../../../packages/ui/src/components/forms/fud-error/fud-error.example.fud",
+      "at": 0
+    }
+  }
+}

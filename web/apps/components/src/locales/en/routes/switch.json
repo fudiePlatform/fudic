@@ -4,7 +4,13 @@
       "source": "No tiene <0>.required</0>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.",
       "translation": "It has no <0>.required</0>: off is as good an answer as on. For something that has to be accepted, use a checkbox.",
       "where": "src/routes/switch.fud",
-      "at": 18
+      "at": 21
+    },
+    "66204589": {
+      "source": "Lo que el servidor rechace sale en el <0><1>summary</1></0>.",
+      "translation": "What the server refuses shows in the <0><1>summary</1></0>.",
+      "where": "src/routes/switch.fud",
+      "at": 19
     },
     "dafee56d": {
       "source": "Interruptor · Componentes de Fudic",
@@ -72,89 +78,131 @@
       "where": "src/routes/switch.fud",
       "at": 10
     },
+    "a30ca53c": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/switch.fud",
+      "at": 11
+    },
     "6ab1ef4e": {
       "source": "Interruptor",
       "translation": "Switch",
       "where": "src/routes/switch.fud",
-      "at": 11
+      "at": 12
     },
     "4b09eb79": {
       "source": "Los tres primeros se aplican al momento. Apaga «Security alerts» para ver qué pasa cuando el servidor dice que no. El último va en un formulario de fudic.",
       "translation": "The first three take effect at once. Turn “Security alerts” off to see what happens when the server says no. The last one is in a form of fudic.",
       "where": "src/routes/switch.fud",
-      "at": 12
-    },
-    "b452383d": {
-      "source": "Se usa como un <0><input type=\"checkbox\"></0>: escucha su <1>change</1>, y lee <2>checked</2>.",
-      "translation": "It is used as an <0><input type=\"checkbox\"></0>: listen to its <1>change</1>, and read <2>checked</2>.",
-      "where": "src/routes/switch.fud",
       "at": 13
     },
-    "311057af": {
-      "source": "Para guardar cada cambio, dale una señal en <0>.checked</0>. Si el servidor dice que no, devuelve la señal a como estaba, y el interruptor la sigue.",
-      "translation": "To save each change, give it a signal in <0>.checked</0>. If the server says no, put the signal back as it was, and the switch follows it.",
+    "f9324be9": {
+      "source": "Se usa como un <0><input type=\"checkbox\"></0>: escucha su <1>change</1>, y <2><3>$value</3></2> dice si está encendido: <4>@change=@save($value)</4>.",
+      "translation": "It is used as an <0><input type=\"checkbox\"></0>: listen to its <1>change</1>, and <2><3>$value</3></2> says whether it is on: <4>@change=@save($value)</4>.",
       "where": "src/routes/switch.fud",
       "at": 14
     },
-    "6adfa6e3": {
-      "source": "El motivo va en <0>.error</0>, y se queda hasta que lo quites. Vacíalo cada vez que vayas a guardar.",
-      "translation": "The reason goes in <0>.error</0>, and it stays until you take it away. Empty it each time you are about to save.",
+    "261fe66c": {
+      "source": "Para guardar cada cambio, dale una señal en <0>.checked</0> y llama al servidor con una <1>tarea</1>. Si dice que no, devuelve la señal a como estaba, y el interruptor la sigue.",
+      "translation": "To save each change, give it a signal in <0>.checked</0> and call the server with a <1>task</1>. If it says no, put the signal back as it was, and the switch follows it.",
       "where": "src/routes/switch.fud",
       "at": 15
     },
-    "9c4999a7": {
-      "source": "En uno de fudic, dale su campo: <0>control=@settings.offers</0>.",
-      "translation": "In one of fudic, give it its field: <0>control=@settings.offers</0>.",
+    "bdd911ac": {
+      "source": "Cuando vuelve a su sitio ya no está mal: el motivo va en un texto de la página, con <0>role=\"status\"</0>. <1>.error</1> es para lo que sigue mal, y se queda hasta que lo quites.",
+      "translation": "Once it is back in place nothing is wrong with it: the reason goes in a text of the page, with <0>role=\"status\"</0>. <1>.error</1> is for what is still wrong, and it stays until you take it away.",
       "where": "src/routes/switch.fud",
       "at": 16
     },
-    "6f693ab2": {
-      "source": "En cualquier otro, escribe su <0>name</0> en <1><fud-switch></1>. Encendido envía <2>on</2>, o lo que digas en <3>.value</3>. Apagado no envía nada, como una casilla.",
-      "translation": "In any other, write its <0>name</0> on <1><fud-switch></1>. On, it sends <2>on</2>, or what you say in <3>.value</3>. Off, it sends nothing, as a checkbox.",
+    "5cbc1289": {
+      "source": "El formulario se <0>declara una vez</0>, con su valor inicial y con la función que lo recibe:",
+      "translation": "The form is <0>declared once</0>, with its first value and with the function that receives it:",
       "where": "src/routes/switch.fud",
       "at": 17
+    },
+    "a20fd787": {
+      "source": "En la página solo se nombra. El interruptor no necesita código:",
+      "translation": "The page only names it. The switch needs no code:",
+      "where": "src/routes/switch.fud",
+      "at": 18
+    },
+    "981ac0ec": {
+      "source": "En un formulario que no es de fudic, escribe su <0>name</0> en <1><fud-switch></1>. Encendido envía <2>on</2>, o lo que digas en <3>.value</3>. Apagado no envía nada, como una casilla.",
+      "translation": "In a form that is not of fudic, write its <0>name</0> on <1><fud-switch></1>. On, it sends <2>on</2>, or what you say in <3>.value</3>. Off, it sends nothing, as a checkbox.",
+      "where": "src/routes/switch.fud",
+      "at": 20
     },
     "e2510f0a": {
       "source": "Con <0>.label</0> la pinta el interruptor. Di lo que se enciende, y no cambies el texto con el estado.",
       "translation": "With <0>.label</0> the switch draws it. Say what is turned on, and do not change the text with the state.",
       "where": "src/routes/switch.fud",
-      "at": 19
+      "at": 22
     },
     "d6182fc8": {
       "source": "Si la necesitas en otro sitio, escríbela tú: <0><label for=\"news\"></0>, y ese <1>id</1> en <2><fud-switch></2>.",
       "translation": "If you need it somewhere else, write it yourself: <0><label for=\"news\"></0>, and that <1>id</1> on <2><fud-switch></2>.",
       "where": "src/routes/switch.fud",
-      "at": 20
+      "at": 23
     },
     "6be514d8": {
       "source": "El lector de pantalla lo anuncia como interruptor, con su etiqueta y su estado.",
       "translation": "A screen reader announces it as a switch, with its label and its state.",
       "where": "src/routes/switch.fud",
-      "at": 21
+      "at": 24
     },
     "4543cf42": {
       "source": "También lee la ayuda y, cuando lo hay, el error.",
       "translation": "It also reads the help and, when there is one, the error.",
       "where": "src/routes/switch.fud",
-      "at": 22
+      "at": 25
     },
     "8be0329c": {
       "source": "Cambia con la barra espaciadora, y también al pulsar su etiqueta.",
       "translation": "It changes with the space bar, and also when its label is pressed.",
       "where": "src/routes/switch.fud",
-      "at": 23
+      "at": 26
     },
     "1034ff57": {
       "source": "El estado no depende solo del color: la bola cambia de lado.",
       "translation": "Its state does not rely on colour alone: the thumb changes sides.",
       "where": "src/routes/switch.fud",
-      "at": 24
+      "at": 27
     },
     "7806f5b1": {
       "source": "Un dedo tiene 44 × 44 píxeles para pulsarlo, aunque se dibuje más bajo.",
       "translation": "A finger has 44 × 44 pixels to press it, though it is drawn less high.",
       "where": "src/routes/switch.fud",
-      "at": 25
+      "at": 28
+    },
+    "ba4a8e57": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
+      "where": "src/routes/switch.fud",
+      "at": 29
+    },
+    "ba42716f": {
+      "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
+      "translation": "<0>Submitting to the server</0>: <1>form:=</1>, and the errors that stay in the form.",
+      "where": "src/routes/switch.fud",
+      "at": 30
+    },
+    "05f5ea57": {
+      "source": "<0>task</0>: una llamada con su espera, su mensaje y cómo deshacerla.",
+      "translation": "<0>task</0>: a call with its wait, its message and how to undo it.",
+      "where": "src/routes/switch.fud",
+      "at": 31
+    },
+    "ad83db9b": {
+      "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "translation": "<0>Events</0>: listening from the view, and <1>$value</1>.",
+      "where": "src/routes/switch.fud",
+      "at": 32
+    },
+    "240fe418": {
+      "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
+      "translation": "<0>Form-associated controls</0>: how a field like this one is made.",
+      "where": "src/routes/switch.fud",
+      "at": 33
     }
   }
 }
