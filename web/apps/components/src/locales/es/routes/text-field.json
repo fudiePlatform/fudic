@@ -4,7 +4,7 @@
       "source": "Dale su campo: <0>control=@signup.email</0>. El valor, las reglas y los mensajes salen del formulario.",
       "translation": "Dale su campo: <0>control=@signup.email</0>. El valor, las reglas y los mensajes salen del formulario.",
       "where": "src/routes/text-field.fud",
-      "at": 15
+      "at": 14
     },
     "94fa2bab": {
       "source": "Campo de texto · Componentes de Fudic",
@@ -78,95 +78,89 @@
       "where": "src/routes/text-field.fud",
       "at": 11
     },
-    "8066ba45": {
-      "source": "Tokens",
-      "translation": "Tokens",
-      "where": "src/routes/text-field.fud",
-      "at": 12
-    },
     "0b8e9e12": {
       "source": "Campo de texto",
       "translation": "Campo de texto",
       "where": "src/routes/text-field.fud",
-      "at": 13
+      "at": 12
     },
     "d13261c8": {
       "source": "El primer formulario es de fudic y el segundo no. Envíalos sin rellenar, o reserva con el nombre de Ana, para ver sus errores.",
       "translation": "El primer formulario es de fudic y el segundo no. Envíalos sin rellenar, o reserva con el nombre de Ana, para ver sus errores.",
       "where": "src/routes/text-field.fud",
-      "at": 14
+      "at": 13
     },
     "5eeed0ee": {
       "source": "El error se dice al salir del campo, y desaparece en cuanto está bien.",
       "translation": "El error se dice al salir del campo, y desaparece en cuanto está bien.",
       "where": "src/routes/text-field.fud",
-      "at": 16
+      "at": 15
     },
     "184f4da9": {
       "source": "Escribe su <0>name</0> en <1><fud-text-field></1>, como en un <2><input></2>: su valor viaja con el formulario, y <3>reset</3> lo devuelve al inicial.",
       "translation": "Escribe su <0>name</0> en <1><fud-text-field></1>, como en un <2><input></2>: su valor viaja con el formulario, y <3>reset</3> lo devuelve al inicial.",
       "where": "src/routes/text-field.fud",
-      "at": 17
+      "at": 16
     },
     "afdbeabf": {
       "source": "Con <0>.required</0>, <1>.minlength</1> o <2>.pattern</2>, el navegador no deja enviarlo mal, y su mensaje sale en el mismo sitio.",
       "translation": "Con <0>.required</0>, <1>.minlength</1> o <2>.pattern</2>, el navegador no deja enviarlo mal, y su mensaje sale en el mismo sitio.",
       "where": "src/routes/text-field.fud",
-      "at": 18
+      "at": 17
     },
     "28fe445c": {
       "source": "Lo que diga tu servidor va en <0>.error</0>.",
       "translation": "Lo que diga tu servidor va en <0>.error</0>.",
       "where": "src/routes/text-field.fud",
-      "at": 19
+      "at": 18
     },
     "3c098bb0": {
       "source": "Tu página oye su <0>change</0>, y lee lo escrito en <1>value</1>.",
       "translation": "Tu página oye su <0>change</0>, y lee lo escrito en <1>value</1>.",
       "where": "src/routes/text-field.fud",
-      "at": 20
+      "at": 19
     },
     "fa8b246e": {
       "source": "Con <0>.label</0> la pinta el campo. Es lo normal.",
       "translation": "Con <0>.label</0> la pinta el campo. Es lo normal.",
       "where": "src/routes/text-field.fud",
-      "at": 21
+      "at": 20
     },
     "b3e5430f": {
       "source": "Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <0><label for=\"email\"></0>, y ese <1>id</1> en <2><fud-text-field></2>.",
       "translation": "Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <0><label for=\"email\"></0>, y ese <1>id</1> en <2><fud-text-field></2>.",
       "where": "src/routes/text-field.fud",
-      "at": 22
+      "at": 21
     },
     "5c032ca5": {
       "source": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "translation": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "where": "src/routes/text-field.fud",
-      "at": 23
+      "at": 22
     },
     "453e0197": {
       "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "translation": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "where": "src/routes/text-field.fud",
-      "at": 24
+      "at": 23
     },
     "c488921f": {
       "source": "Al enviar un formulario con algo mal, el foco va al primer campo que lo está.",
       "translation": "Al enviar un formulario con algo mal, el foco va al primer campo que lo está.",
       "where": "src/routes/text-field.fud",
-      "at": 25
+      "at": 24
     },
     "757cd514": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "where": "src/routes/text-field.fud",
-      "at": 26
+      "at": 25
     },
     "677034d8": {
       "source": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
       "translation": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
       "where": "src/routes/text-field.fud",
-      "at": 27
+      "at": 26
     }
   }
 }
