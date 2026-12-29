@@ -3,7 +3,7 @@
  *
  * A component can only give a form its submit button once its code runs. Until then the browser
  * finds none: with several text fields it does nothing with the Enter, and nobody would repeat it.
- * So the Enter waits for what comes up at load, and presses the button that came with it.
+ * So the Enter waits for what its form still needs, and presses the button that came with it.
  *
  * A form with one text field, or with a button already, is sent by the browser itself: it is left
  * alone, or it would be sent twice.
@@ -19,8 +19,8 @@ const fieldsOf = (form: HTMLFormElement): readonly HTMLInputElement[] =>
 const buttonOf = (form: HTMLFormElement): HTMLElement | null =>
   fieldsOf(form).find((el) => el.type === 'submit') ?? form.querySelector<HTMLElement>('input[type=image]');
 
-/** `eager` is what is still coming up at load, or `null` when nothing is. */
-export function createEnter(eager: () => Promise<void> | null): (event: Event) => void {
+/** `ready` brings up what a form still needs, or answers `null` when it needs nothing. */
+export function createEnter(ready: (form: HTMLFormElement) => Promise<void> | null): (event: Event) => void {
   /** The last Enter of each form that waits: pressed three times, the form is sent once. */
   const waiting = new Map<HTMLFormElement, Event>();
 
@@ -31,7 +31,7 @@ export function createEnter(eager: () => Promise<void> | null): (event: Event) =
     const { form } = field;
     if (field.localName !== 'input' || form === null || buttonOf(form) !== null) return;
     if (fieldsOf(form).filter((el) => TEXT_LIKE.test(el.type)).length < 2) return;
-    const pending = eager();
+    const pending = ready(form);
     if (pending === null) return;
     const first = !waiting.has(form);
     waiting.set(form, event);

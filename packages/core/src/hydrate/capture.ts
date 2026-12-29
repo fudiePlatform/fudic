@@ -50,6 +50,11 @@ export interface CaptureConfig {
    * `@event` on an element that is, or holds, one of them. Absent, no host does.
    */
   readonly listensAround?: (host: Element) => boolean;
+  /**
+   * Whether a host is a control-component: what it edits is handed to it by whoever holds it, so
+   * every host around it that is not up yet goes first. Absent, no host is.
+   */
+  readonly isControl?: (host: Element) => boolean;
 }
 
 /**
@@ -63,11 +68,14 @@ export interface CaptureConfig {
  * «Not up yet» includes an owner whose path 2 is IN FLIGHT: the hover that raised it is followed
  * by the click, and that click has to wait in the owner's queue. Sent to the nearest host
  * instead, it was replayed when the child came up, before its owner, and was heard by nobody.
+ *
+ * Under a control-component every host around it counts: raised alone it would have no control.
  */
 function targeted(
   path: readonly EventTarget[],
   notUp: (id: number) => boolean,
   listensAround: (host: Element) => boolean,
+  isControl: (host: Element) => boolean,
 ): { host: Element; target: EventTarget } | null {
   const target = path[0];
   if (target === undefined) {
@@ -78,16 +86,16 @@ function targeted(
   for (const node of path) {
     if (!(node instanceof Element) || !node.hasAttribute(ID_ATTR)) continue;
     if (nearest === null) nearest = node;
-    else if (notUp(idOf(node)) && listensAround(node)) around = node;
+    else if (notUp(idOf(node)) && (listensAround(node) || isControl(nearest))) around = node;
   }
   const host = around ?? nearest;
   return host === null ? null : { host, target };
 }
 
-const NOBODY_AROUND = (): boolean => false;
+const NOBODY = (): boolean => false;
 
 export function createCapturer(config: CaptureConfig): (event: Event) => void {
-  const { state, registry, onCold, onShared, withhold, replayer, listensAround = NOBODY_AROUND } = config;
+  const { state, registry, onCold, onShared, withhold, replayer, listensAround = NOBODY, isControl = NOBODY } = config;
   /**
    * The gestures that landed on an instance while its path 2 is in flight, in arrival order.
    *
@@ -139,7 +147,7 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
   };
 
   return (event: Event): void => {
-    const hit = targeted(event.composedPath(), notUp, listensAround);
+    const hit = targeted(event.composedPath(), notUp, listensAround, isControl);
     if (hit === null) {
       behind(event);
       return;

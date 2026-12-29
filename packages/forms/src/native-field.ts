@@ -7,6 +7,7 @@
 
 import type { Cleanup } from '@fudic/core';
 import type { NativeField } from './field.js';
+import type { PageError } from './page-error.js';
 
 const isTicked = (field: NativeField): boolean => /^(checkbox|radio)$/u.test(field.type);
 
@@ -28,40 +29,58 @@ function sentBy(field: NativeField, name: string | null): File | string | FormDa
   return entries;
 }
 
-/** Says what is wrong with a field, from its `validity`. With `''`, the browser says it. */
-export type Wording = (field: NativeField) => string;
+/** What the browser may find wrong with a field, by the name `validity` gives it. */
+const FLAWS = ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooShort', 'tooLong', 'rangeUnderflow', 'rangeOverflow', 'stepMismatch', 'badInput'] as const;
 
-/** What is wrong with the field, or `''`. A disabled one is not validated, whatever its `validity` says. */
-function wrongWith(field: NativeField, wording: Wording | null): string {
+/**
+ * What is wrong with the field, or `''`. A disabled one is not validated, whatever its `validity` says.
+ *
+ * The words are the ones its author wrote on the message, one attribute per flaw
+ * (`data-value-missing="Fill in this field."`): they are in the language of the page, and the server
+ * has painted them. For a flaw with none, the browser says it in its own language.
+ */
+function wrongWith(field: NativeField, message: HTMLElement | null): string {
   if (field.disabled || field.validity.valid) return '';
-  return wording?.(field) || field.validationMessage;
+  const flaw = FLAWS.find((name) => field.validity[name]);
+  return (flaw === undefined ? undefined : message?.dataset[flaw]) || field.validationMessage;
 }
 
 /** Tells the form what the field holds now, and whether it is valid. */
-export function report(host: HTMLElement, internals: ElementInternals, field: NativeField, wording: Wording | null): void {
+export function report(host: HTMLElement, internals: ElementInternals, field: NativeField, message: HTMLElement | null): void {
   internals.setFormValue(sentBy(field, host.getAttribute('name')));
   if (field.disabled || field.validity.valid) internals.setValidity({});
-  else internals.setValidity(field.validity, wrongWith(field, wording), field);
+  else internals.setValidity(field.validity, wrongWith(field, message), field);
 }
 
 /** The form whose button is being pressed: what the browser checks now, it checks to send it. */
 let sending: HTMLFormElement | null = null;
 let listening = false;
 
-/** Notes every press of a button that sends a form, wherever the button is. Once for the page. */
+/** Notes every press of a button that sends a form, wherever it is, and every send repeated. Once for the page. */
 function listenToSends(): void {
   if (listening) return;
   listening = true;
+  const note = (form: HTMLFormElement | null): void => {
+    sending = form;
+    // The browser checks the form right after, before the next task.
+    setTimeout(() => {
+      sending = null;
+    });
+  };
+  // The runtime held the send until every field was up, and sends it again (`@fudic/core`).
+  document.addEventListener(
+    'fud:send',
+    (event) => {
+      note(event.target as HTMLFormElement);
+    },
+    true,
+  );
   document.addEventListener(
     'click',
     (event) => {
       const button = event.composedPath().find((el) => /^(submit|image)$/u.test(String((el as Partial<HTMLButtonElement>).type)));
       if (button === undefined) return;
-      sending = (button as HTMLButtonElement).form;
-      // The browser checks the form right after the click, before the next task.
-      setTimeout(() => {
-        sending = null;
-      });
+      note((button as HTMLButtonElement).form);
     },
     true,
   );
@@ -133,17 +152,21 @@ export function followField(
   internals: ElementInternals,
   field: NativeField,
   message: HTMLElement | null,
-  wording: () => Wording | null,
+  page: PageError,
 ): Cleanup {
   const say = (): void => {
-    tell(field, message, wrongWith(field, wording()));
+    const wrong = wrongWith(field, message);
+    // Two errors at once would be one too many.
+    if (wrong !== '') page.answer(field);
+    tell(field, message, wrong);
   };
   const input = (): void => {
-    report(host, internals, field, wording());
+    report(host, internals, field, message);
+    page.answer(field);
     if (message !== null && message.textContent !== '') say();
   };
   const change = (): void => {
-    report(host, internals, field, wording());
+    report(host, internals, field, message);
     say();
   };
   const invalid = (event: Event): void => {
@@ -159,7 +182,7 @@ export function followField(
   field.addEventListener('input', input);
   field.addEventListener('change', change);
   host.addEventListener('invalid', invalid);
-  report(host, internals, field, wording());
+  report(host, internals, field, message);
   return () => {
     field.removeEventListener('input', input);
     field.removeEventListener('change', change);

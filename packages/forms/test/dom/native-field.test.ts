@@ -196,6 +196,15 @@ describe('its error, where its author writes it', () => {
     expect(seen()).toEqual(['', null]);
   });
 
+  it('is said too when the runtime repeats a send it had held', () => {
+    const { el, seen } = wrong();
+    form!.dispatchEvent(new Event('fud:send', { bubbles: true }));
+    const invalid = new Event('invalid', { cancelable: true });
+    el.dispatchEvent(invalid);
+    expect(invalid.defaultPrevented).toBe(true);
+    expect(seen()).toEqual(['Fill it', 'true']);
+  });
+
   it('leaves the focus to a wrong field that comes before, and not to one that is right or out of use', async () => {
     const first = wrong('<input required>');
     Object.defineProperty(document.querySelector('form input'), 'validity', { value: { valid: false } });
@@ -477,9 +486,8 @@ describe('what the page says once the form is sent', () => {
 });
 
 describe('its own words', () => {
-  it('replace the ones of the browser, and an empty one leaves them', () => {
-    const { el, field, said } = host('<input id="f">');
-    el.wording = (own) => (own.validity.valueMissing ? 'Fill it in.' : '');
+  it('replace the ones of the browser, and where there are none the browser says it', () => {
+    const { field, said } = host('<input id="f"><p id="m" data-value-missing="Fill it in."></p>');
     expect(said().valid).toBe(true);
     const wrong = (flags: Partial<ValidityState>) => {
       Object.defineProperty(field, 'validity', { value: { valid: false, ...flags }, configurable: true });
@@ -489,14 +497,82 @@ describe('its own words', () => {
     };
     expect(wrong({ valueMissing: true })).toBe('Fill it in.');
     expect(wrong({ badInput: true })).toBe('The browser.');
+    // What the code of the page says with `setCustomValidity` is no flaw of the browser's.
+    expect(wrong({ customError: true })).toBe('The browser.');
+  });
+});
+
+describe('what the page says is wrong with it', () => {
+  const TAKEN = 'Ana has already booked.';
+  /** A field whose view says `error` of it, as one of `@fudic/ui` does. */
+  function told(error: string, more = '') {
+    const page = host(`<input id="f" ${more} aria-invalid="true"><p id="m"></p><p data-page-error>${error}</p>`);
+    const place = page.el.shadowRoot!.querySelector('[data-page-error]')!;
+    const text = place.firstChild!;
+    return {
+      ...page,
+      place,
+      /** The view writes in the text it painted, wherever it is, and marks the field. */
+      says: (next: string) => {
+        page.update((field) => {
+          text.textContent = next;
+          if (next === '') field.removeAttribute('aria-invalid');
+          else field.setAttribute('aria-invalid', 'true');
+        });
+      },
+    };
+  }
+
+  it('is said until the field is edited, and another one is said too', () => {
+    const { field, place, edit, says } = told(TAKEN);
+    expect(place.textContent).toBe(TAKEN);
+    edit(() => (field.value = 'E'));
+    expect(place.childNodes).toHaveLength(0);
+    expect(field.hasAttribute('aria-invalid')).toBe(false);
+    edit(() => (field.value = 'Ev'));
+    says('There is no room.');
+    expect(place.textContent).toBe('There is no room.');
+    expect(field.getAttribute('aria-invalid')).toBe('true');
   });
 
-  it('wait for a field that is not there yet, and are not for one with a control', () => {
-    const early = document.createElement(host('<input id="f">').el.localName) as Host;
-    early.wording = () => 'x';
-    expect(told.get(early)!.message).toBeUndefined();
-    const owned = host('<input id="f">', [formOf({ email: control('') }).email]);
-    owned.el.wording = () => 'x';
-    expect(owned.said().valid).toBe(true);
+  it('the same one is said again once the page has taken it away', () => {
+    const { field, place, edit, says } = told(TAKEN);
+    edit(() => (field.value = 'E'));
+    says('');
+    expect(field.hasAttribute('aria-invalid')).toBe(false);
+    says(TAKEN);
+    expect(place.textContent).toBe(TAKEN);
+  });
+
+  it('something else of the field that changes does not bring it back', () => {
+    const { field, place, edit, update } = told(TAKEN);
+    edit(() => (field.value = 'E'));
+    update(() => {});
+    expect(place.textContent).toBe('');
+  });
+
+  it('counts again when the form is sent, and not after a reset', () => {
+    form = document.createElement('form');
+    const { el, field, place, edit } = told(TAKEN);
+    el.formAssociatedCallback(form);
+    form.dispatchEvent(new Event('submit'));
+    expect(place.textContent).toBe(TAKEN);
+    edit(() => (field.value = 'E'));
+    form.dispatchEvent(new Event('submit'));
+    expect(place.textContent).toBe(TAKEN);
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    el.formResetCallback();
+    expect(place.textContent).toBe('');
+    form = null;
+  });
+
+  it('gives way to what the browser finds', () => {
+    const { field, place, el } = told(TAKEN);
+    Object.defineProperty(field, 'validity', { value: { valid: false, valueMissing: true }, configurable: true });
+    Object.defineProperty(field, 'validationMessage', { value: 'Fill it in.', configurable: true });
+    field.dispatchEvent(new Event('change'));
+    expect(place.textContent).toBe('');
+    expect(el.shadowRoot!.querySelector('#m')!.textContent).toBe('Fill it in.');
+    expect(field.getAttribute('aria-invalid')).toBe('true');
   });
 });

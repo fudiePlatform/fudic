@@ -15,8 +15,8 @@ import {
   report,
   resetField,
   tell,
-  type Wording,
 } from './native-field.js';
+import { pageError, type PageError } from './page-error.js';
 
 export abstract class FudicFieldElement extends FudicControlElement {
   /** The id of the element with the `error=` of its field, copied by the emit; `null` without one. */
@@ -28,16 +28,11 @@ export abstract class FudicFieldElement extends FudicControlElement {
     return id === null ? null : this.shadowRoot!.getElementById(id);
   }
 
-  #wording: Wording | null = null;
+  #said: PageError | null = null;
 
-  /**
-   * How the component says what is wrong with its field, in the language of the page. Without it, the
-   * browser says it in its own. A control words its errors itself.
-   */
-  set wording(wording: Wording) {
-    this.#wording = wording;
-    const field = this.field();
-    if (field !== null && this.control === null) report(this, this.internals, field, wording);
+  /** What the page says is wrong with it, where its author marked it with `data-page-error`. */
+  get #page(): PageError {
+    return (this.#said ??= pageError(this.shadowRoot!.querySelector('[data-page-error]')));
   }
 
   /** The form it belongs to, as a native field says it. */
@@ -48,7 +43,10 @@ export abstract class FudicFieldElement extends FudicControlElement {
   #form: HTMLFormElement | null = null;
 
   readonly #sent = (): void => {
-    if (this.control === null) noteSent(this.#form!);
+    const field = this.field();
+    if (field === null || this.control !== null) return;
+    this.#page.sent(field);
+    noteSent(this.#form!);
   };
 
   /** The browser calls it when the element gets a form, changes it or loses it. */
@@ -59,13 +57,14 @@ export abstract class FudicFieldElement extends FudicControlElement {
   }
 
   protected override followField(field: NativeField): Cleanup {
-    return followField(this, this.internals, field, this.#message(), () => this.#wording);
+    return followField(this, this.internals, field, this.#message(), this.#page);
   }
 
   protected override moved(): void {
     const field = this.field();
     if (field === null) return;
-    report(this, this.internals, field, this.#wording);
+    report(this, this.internals, field, this.#message());
+    this.#page.look(field);
     if (field.disabled) tell(field, this.#message(), '');
     lookForWrong();
   }
@@ -75,7 +74,8 @@ export abstract class FudicFieldElement extends FudicControlElement {
     const field = this.field();
     if (field === null || this.control !== null) return;
     resetField(field);
-    report(this, this.internals, field, this.#wording);
+    report(this, this.internals, field, this.#message());
+    this.#page.answer(field);
     tell(field, this.#message(), '');
   }
 }

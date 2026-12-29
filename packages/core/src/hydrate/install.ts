@@ -192,19 +192,23 @@ export function installHydration(options: HydrationOptions): Hydration {
   for (const type of CAPTURED_TYPES) {
     options.root.addEventListener(type, capture, true);
   }
-  // A form sent before what comes up at load is up would leave a control out of its data: the
-  // send waits for it, and goes again once it is. Only the document's own forms reach here; one
+  // A form sent with a control that is not up would leave it out of its data, and unchecked: the
+  // send brings them up, waits for them, and goes again. Only the document's own forms reach here; one
   // inside a component is raised by the gesture that sends it.
   options.root.addEventListener(
     'submit',
     (event) => {
       // Before the runtime is up nothing is: the send waits for it, and for what it raises.
-      const pending = started === null ? boot().then((s) => s.eager()) : started.eager();
+      const form = event.target as HTMLFormElement;
+      const pending = started === null ? boot().then((s) => s.formReady(form)) : started.formReady(form);
       if (pending === null) return;
       event.preventDefault();
-      const form = event.target as HTMLFormElement;
+      // The page's own listeners would take it for sent, and hear it again when it is.
+      event.stopImmediatePropagation();
       const submitter = (event as SubmitEvent).submitter;
       void pending.then(() => {
+        // The user is sending it, though no press comes with it: its fields say what is wrong.
+        form.dispatchEvent(new Event('fud:send', { bubbles: true }));
         form.requestSubmit(submitter ?? undefined);
       });
     },
