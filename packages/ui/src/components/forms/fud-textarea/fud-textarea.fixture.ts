@@ -14,7 +14,7 @@ export default {
   rules: { label, minlength: 10, maxlength: 200, help: 'From 10 to 200 characters.' },
   one: { label, rows: 1 },
   six: { label, rows: 6 },
-  counted: { label, value: 'Four', help: 'Up to 10.', counter: 10 },
+  counted: { label, help: 'Up to 10.', counter: 10 },
   bare: {},
   long: { label: 'What happened, where it happened and who was there when it did', help: 'Write as much as you need: the box grows with the text, and nobody but us is going to read it.' },
 } satisfies Fixtures<$Props>;

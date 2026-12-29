@@ -4,13 +4,13 @@
       "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "translation": "<0>Result and error</0>: <1>fudic:result</1> and <2>fudic:error</2>.",
       "where": "src/routes/text-field.fud",
-      "at": 47
+      "at": 48
     },
     "82603725": {
       "source": "Los textos de la vista se traducen solos. Solo llevan <0><1>t()</1></0> los que van en una prop o en el código.",
       "translation": "The texts of the view are translated by themselves. Only the ones in a prop or in the code take <0><1>t()</1></0>.",
       "where": "src/routes/text-field.fud",
-      "at": 17
+      "at": 18
     },
     "94fa2bab": {
       "source": "Campo de texto · Componentes de Fudic",
@@ -96,215 +96,221 @@
       "where": "src/routes/text-field.fud",
       "at": 13
     },
+    "8066ba45": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/text-field.fud",
+      "at": 14
+    },
     "2ccdf7d0": {
       "source": "En la documentación",
       "translation": "In the documentation",
       "where": "src/routes/text-field.fud",
-      "at": 14
+      "at": 15
     },
     "0b8e9e12": {
       "source": "Campo de texto",
       "translation": "Text field",
       "where": "src/routes/text-field.fud",
-      "at": 15
+      "at": 16
     },
     "27d659c2": {
       "source": "El primer formulario es de fudic y el segundo no. Envíalos sin rellenar para ver sus errores. Los del servidor salen al registrarte con <0>taken@example.com</0>, o al reservar con el nombre de Ana.",
       "translation": "The first form is of fudic and the second is not. Send them empty to see their errors. The ones of the server come when you sign up with <0>taken@example.com</0>, or when you book with the name of Ana.",
       "where": "src/routes/text-field.fud",
-      "at": 16
+      "at": 17
     },
     "a74e8cf5": {
       "source": "El formulario se <0>declara una vez</0>, con su valor, sus reglas y sus mensajes, y con la función que lo recibe:",
       "translation": "The form is <0>declared once</0>, with its value, its rules and its messages, and with the function that receives it:",
       "where": "src/routes/text-field.fud",
-      "at": 18
+      "at": 19
     },
     "6a84c95f": {
       "source": "En la página solo se nombra. El campo no necesita nada más:",
       "translation": "The page only names it. The field needs nothing else:",
       "where": "src/routes/text-field.fud",
-      "at": 19
+      "at": 20
     },
     "5eeed0ee": {
       "source": "El error se dice al salir del campo, y desaparece en cuanto está bien.",
       "translation": "The error is told on leaving the field, and it goes away as soon as it is right.",
       "where": "src/routes/text-field.fud",
-      "at": 20
+      "at": 21
     },
     "6e89e0b2": {
       "source": "Si es válido, <0><1>form:=</1></0> lo envía. Lo que contesta el servidor llega a <2><3>fudic:result</3></2>. Un fallo que no esperas, como un 403 o un 500, lleva a tu página de error; para quedarte en la página, recógelo con <4>fudic:error</4>.",
       "translation": "If it is valid, <0><1>form:=</1></0> sends it. What the server answers comes to <2><3>fudic:result</3></2>. A failure you do not expect, like a 403 or a 500, takes the user to your error page; to stay in the page, take it with <4>fudic:error</4>.",
       "where": "src/routes/text-field.fud",
-      "at": 21
+      "at": 22
     },
     "25d31185": {
       "source": "Lo que rechaza y no es de un campo, como un correo que ya tiene cuenta, sale en <0><1>fud-summary</1></0>, que lista también el error de cada campo, con un enlace a él.",
       "translation": "What it refuses and is of no field, like an email that already has an account, shows in <0><1>fud-summary</1></0>, which also lists the error of each field, with a link to it.",
       "where": "src/routes/text-field.fud",
-      "at": 22
+      "at": 23
     },
     "a2ae2591": {
       "source": "Escribe su <0>name</0> en <1><fud-text-field></1>, como en un <2><input></2>: su valor viaja con el formulario, y <3>reset</3> lo devuelve al inicial. <4>name</4> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.",
       "translation": "Write its <0>name</0> on <1><fud-text-field></1>, as on an <2><input></2>: its value goes with the form, and <3>reset</3> takes it back to the first one. <4>name</4> is not in the table of props because it is an HTML attribute: it goes on the tag, with no dot.",
       "where": "src/routes/text-field.fud",
-      "at": 23
+      "at": 24
     },
     "71bf5abb": {
       "source": "Con <0>.required</0>, <1>.minlength</1> o <2>.pattern</2>, el navegador no deja enviarlo mal, y el mensaje sale en el mismo sitio.",
       "translation": "With <0>.required</0>, <1>.minlength</1> or <2>.pattern</2>, the browser does not let it be sent wrong, and the message shows in the same place.",
       "where": "src/routes/text-field.fud",
-      "at": 24
+      "at": 25
     },
     "4b23ae6c": {
       "source": "Ese mensaje lo escribe el campo en el idioma de la página, no en el del navegador. Está con los demás textos de tu app: <0>tradúcelo o cámbialo</0> ahí.",
       "translation": "The field writes that message in the language of the page, not in the one of the browser. It is with the other texts of your app: <0>translate it or change it</0> there.",
       "where": "src/routes/text-field.fud",
-      "at": 25
+      "at": 26
     },
     "4cfc28c6": {
       "source": "Lo que diga tu servidor va en <0>.error</0>. Se quita en cuanto se edita el campo, y nunca salen dos errores a la vez.",
       "translation": "What your server says goes in <0>.error</0>. It goes away as soon as the field is edited, and there are never two errors at once.",
       "where": "src/routes/text-field.fud",
-      "at": 26
+      "at": 27
     },
     "68f34fd7": {
       "source": "Al enviar, el campo dice lo que haya en <0>.error</0>: vacíalo cuando el servidor conteste que sí.",
       "translation": "When the form is sent, the field says what is in <0>.error</0>: empty it once the server has said yes.",
       "where": "src/routes/text-field.fud",
-      "at": 27
+      "at": 28
     },
     "b43094a8": {
       "source": "Tu página oye su <0>change</0>, y <1><2>$value</2></1> es lo escrito: <3>@change=@save($value)</3>.",
       "translation": "Your page hears its <0>change</0>, and <1><2>$value</2></1> is what is written: <3>@change=@save($value)</3>.",
       "where": "src/routes/text-field.fud",
-      "at": 28
+      "at": 29
     },
     "80220b0e": {
       "source": "<0>.maxlength</0> no deja escribir más. Di el límite en <1>.help</1>, para que se sepa antes de empezar.",
       "translation": "<0>.maxlength</0> does not let anybody write more. Say the limit in <1>.help</1>, so it is known before starting.",
       "where": "src/routes/text-field.fud",
-      "at": 29
+      "at": 30
     },
     "38d38787": {
       "source": "El contador es opcional. <0>.counter=@(500)</0> enseña cuánto llevas: <1>480 / 500</1>. Sale al lado de la ayuda y sigue ahí con el error, que es cuando más falta hace.",
       "translation": "The counter is optional. <0>.counter=@(500)</0> shows how much is used: <1>480 / 500</1>. It is beside the help, and still there with the error, which is when it is needed most.",
       "where": "src/routes/text-field.fud",
-      "at": 30
+      "at": 31
     },
     "7139ee37": {
       "source": "El contador no corta: solo informa. Un lector de pantalla no lo oye en cada tecla, porque no dejaría escribir. Lo dice cuando paras, y solo cerca del límite.",
       "translation": "The counter does not cut: it only tells. A screen reader does not hear it on every key, because nobody could write. It says it when you stop, and only near the limit.",
       "where": "src/routes/text-field.fud",
-      "at": 31
+      "at": 32
     },
     "fa8b246e": {
       "source": "Con <0>.label</0> la pinta el campo. Es lo normal.",
       "translation": "With <0>.label</0> the field draws it. It is the usual way.",
       "where": "src/routes/text-field.fud",
-      "at": 32
+      "at": 33
     },
     "dd866107": {
       "source": "Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <0><label for=\"phone\"></0>, y ese <1>id</1> en <2><fud-text-field></2>.",
       "translation": "If you need it somewhere else, or with more than text, write it yourself: <0><label for=\"phone\"></0>, and that <1>id</1> on <2><fud-text-field></2>.",
       "where": "src/routes/text-field.fud",
-      "at": 33
+      "at": 34
     },
     "731307fa": {
       "source": "Con <0>.required</0> lleva un asterisco. Explica qué significa una sola vez, al principio del formulario, como en el ejemplo.",
       "translation": "With <0>.required</0> it has an asterisk. Explain what it means once, at the top of the form, as in the example.",
       "where": "src/routes/text-field.fud",
-      "at": 34
+      "at": 35
     },
     "c8c0ccca": {
       "source": "El campo no trae el botón de mostrarla: así, los demás campos no cargan con él, y sus palabras las pones tú, en tu idioma.",
       "translation": "The field does not bring the button that shows it: the other fields do not carry it, and its words are yours, in your language.",
       "where": "src/routes/text-field.fud",
-      "at": 35
+      "at": 36
     },
     "1a4ae97b": {
       "source": "Ponlo en <0>slot=\"end\"</0>, y que cambie <1>.type</1>. Lo escrito se queda.",
       "translation": "Put it in <0>slot=\"end\"</0>, and have it change <1>.type</1>. What is written stays.",
       "where": "src/routes/text-field.fud",
-      "at": 36
+      "at": 37
     },
     "661ec418": {
       "source": "Los iconos <0>eye</0> y <1>eye-off</1> vienen con la guía. Como el botón solo tiene un icono, su <2>.label</2> dice qué hace.",
       "translation": "The icons <0>eye</0> and <1>eye-off</1> come with the guide. As the button has only an icon, its <2>.label</2> says what it does.",
       "where": "src/routes/text-field.fud",
-      "at": 37
+      "at": 38
     },
     "45a4d680": {
       "source": "El ojo que dibuja Edge no sale: el campo es igual en todos los navegadores, y no hay dos botones.",
       "translation": "The eye that Edge draws does not show: the field is the same in every browser, and there are no two buttons.",
       "where": "src/routes/text-field.fud",
-      "at": 38
+      "at": 39
     },
     "5c032ca5": {
       "source": "Pulsar la etiqueta lleva al campo, esté dentro o fuera.",
       "translation": "Pressing the label goes to the field, whether it is inside or outside.",
       "where": "src/routes/text-field.fud",
-      "at": 39
+      "at": 40
     },
     "453e0197": {
       "source": "El lector de pantalla lee la ayuda y, cuando lo hay, el error.",
       "translation": "A screen reader reads the help and, when there is one, the error.",
       "where": "src/routes/text-field.fud",
-      "at": 40
+      "at": 41
     },
     "1a6fce70": {
       "source": "Al enviar un formulario con algo mal, el foco va al primer campo que lo está, lo diga el navegador o tu servidor. Si mientras tanto has ido a otro sitio, te quedas donde estás.",
       "translation": "When a form is sent with something wrong, the focus goes to the first field that is, whether the browser or your server says it. If you have gone somewhere else meanwhile, you stay there.",
       "where": "src/routes/text-field.fud",
-      "at": 41
+      "at": 42
     },
     "757cd514": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "The room of the error is already there: the form does not jump when it comes.",
       "where": "src/routes/text-field.fud",
-      "at": 42
+      "at": 43
     },
     "677034d8": {
       "source": "Con <0>.autocomplete</0>, el navegador ofrece rellenarlo.",
       "translation": "With <0>.autocomplete</0>, the browser offers to fill it in.",
       "where": "src/routes/text-field.fud",
-      "at": 43
+      "at": 44
     },
     "b65c1263": {
       "source": "En el móvil, <0>.type</0> elige el teclado. Cuando no basta, dilo con <1>.inputmode</1>: <2>numeric</2> para un número entero, <3>decimal</3> para un precio con céntimos. <4>.pattern</4> no lo cambia.",
       "translation": "On a phone, <0>.type</0> chooses the keyboard. When that is not enough, say it with <1>.inputmode</1>: <2>numeric</2> for a whole number, <3>decimal</3> for a price with cents. <4>.pattern</4> does not change it.",
       "where": "src/routes/text-field.fud",
-      "at": 44
+      "at": 45
     },
     "754de3d3": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
       "where": "src/routes/text-field.fud",
-      "at": 45
+      "at": 46
     },
     "58f56d03": {
       "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "translation": "<0>Submitting to the server</0>: <1>form:=</1>, and the errors that stay in the form.",
       "where": "src/routes/text-field.fud",
-      "at": 46
+      "at": 47
     },
     "6fc3bd01": {
       "source": "<0>Los catálogos</0>: traducir los mensajes del campo.",
       "translation": "<0>Catalogs</0>: translating the messages of the field.",
       "where": "src/routes/text-field.fud",
-      "at": 48
+      "at": 49
     },
     "60d541e3": {
       "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "translation": "<0>Form-associated controls</0>: how a field like this one is made.",
       "where": "src/routes/text-field.fud",
-      "at": 49
+      "at": 50
     },
     "99d38df1": {
       "source": "<0>Middlewares y cadena</0>: <1>csrf</1>, para que otra web no llame a tus funciones con la sesión del usuario.",
       "translation": "<0>Middlewares and chains</0>: <1>csrf</1>, so another website does not call your functions with the session of the user.",
       "where": "src/routes/text-field.fud",
-      "at": 50
+      "at": 51
     }
   }
 }

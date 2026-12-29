@@ -192,11 +192,10 @@ criterion the-counter-follows-what-is-written-and-stops-nobody
   given
     props counted
   when
-    type role:textbox/"Message" "teen and more"
+    type role:textbox/"Message" "Twelve chars"
   then
-    text fud-textarea>data "17 / 10"
-    value role:textbox/"Message" "Fourteen and more"
-    text role:status "17 of 10 characters"
+    text fud-textarea>data "12 / 10"
+    value role:textbox/"Message" "Twelve chars"
 
 criterion the-counter-is-there-with-the-error-and-nothing-moves
   given

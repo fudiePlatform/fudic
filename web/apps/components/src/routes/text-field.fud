@@ -36,6 +36,7 @@
         <li><a href="#props">Props</a></li>
         <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
         <li><a href="#docs">En la documentación</a></li>
       </ul>
   </ui-toc>
