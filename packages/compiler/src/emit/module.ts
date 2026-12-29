@@ -46,7 +46,7 @@ import type { LocaleCompile } from '../i18n/localize.js';
 import { codeOf, diHelpers } from './oxc-code.js';
 import { propDefaults, restGroups } from './rest.js';
 import { cellSlots, childTargets, reactiveScope } from './state.js';
-import { bridgeIds, formAssociatedTags, hydratableTags, shadowOptions } from './level.js';
+import { bridgeIds, formAssociatedTags, hydratableTags, inducedTags, shadowOptions } from './level.js';
 import { planControls } from './controls.js';
 import { apiFields, apiImports } from './api-links.js';
 import {
@@ -471,6 +471,7 @@ function buildComponentModule(
     signals: reactiveScope(comp),
     declared: childTargets(graph),
     hydratable,
+    asks: inducedTags(graph),
     ...(owns ? { ioc: '$own' } : {}),
     controls,
     formAssociated: associated,

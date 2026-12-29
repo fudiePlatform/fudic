@@ -33,6 +33,7 @@ import { planDelegation } from '../semantic/delegation.js';
 import { planControls } from './controls.js';
 import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
 import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
+import { mayStayTags } from './page-level.js';
 import { rootContext } from './display.js';
 import { cellSlots, childEmits, childTargets, reactiveScope, type CellSlot } from './state.js';
 import { projectAdoptOf } from './project-styles.js';
@@ -254,6 +255,7 @@ function buildComponentClientModule(
     moving: movingNames(comp),
     // And what moves through a store or a form it binds, from the same function as well.
     through: memberSources(codeOf(comp), comp.source, templateOf(comp)),
+    mayStay: mayStayTags(graph, comp),
     // And the same set the server branch writes `data-fud-adopt` from (BUG-31 §T4): the two
     // create the same host, so they have to answer this identically.
     styled: styledTags(graph),

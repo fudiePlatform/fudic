@@ -227,6 +227,11 @@ export interface MarkupOptions {
    */
   readonly hydratable: ReadonlySet<string>;
   /**
+   * The tags of `hydratable` that hydrate only when somebody moves them: which ones do is the page's
+   * to say, and this markup is in many. Absent in the route's own, which knows its page.
+   */
+  readonly asks?: ReadonlySet<string>;
+  /**
    * The container a child host is handed as its fourth argument (SDD-38 §4.3).
    *
    * `$ioc` — the default — is what this component received and forwards intact. A component
@@ -348,6 +353,7 @@ export class MarkupEmitter {
   readonly #signals: ReadonlySet<string>;
   readonly #declared: (tag: string) => PropTarget | undefined;
   readonly #hydratable: ReadonlySet<string>;
+  readonly #asks: ReadonlySet<string> | undefined;
   readonly #ioc: string;
   readonly #controls: ControlPlan;
   readonly #formAssociated: ReadonlySet<string>;
@@ -390,6 +396,7 @@ export class MarkupEmitter {
     this.#signals = options.signals ?? new Set();
     this.#declared = options.declared ?? (() => undefined);
     this.#hydratable = options.hydratable;
+    this.#asks = options.asks;
     this.#ioc = options.ioc ?? '$ioc';
     this.#controls = options.controls ?? EMPTY_CONTROLS;
     this.#formAssociated = options.formAssociated;
@@ -706,7 +713,10 @@ export class MarkupEmitter {
     this.#startTags = true;
     this.#w.line(`const ${h} = startTag(${JSON.stringify(el.name)});`);
     if (this.#stamp !== undefined) this.#w.line(`${h}.set('${SOURCE_ATTRIBUTE}', ${JSON.stringify(this.#stamp(el))});`);
-    if (this.#hydratable.has(el.name)) this.#w.line(`${h}.set('data-fud-id', String($w.claim()));`);
+    if (this.#hydratable.has(el.name)) {
+      const ask = this.#asks?.has(el.name) === true ? `if ($w.comesUp(${JSON.stringify(el.name)})) ` : '';
+      this.#w.line(`${ask}${h}.set('data-fud-id', String($w.claim()));`);
+    }
     // The parser consumes the template's `shadowrootadoptedstylesheets`; the host carries the
     // specifiers as `data-fud-adopt` so the style polyfill can read them (SDD-18 D-6) — only
     // when there IS something to adopt (BUG-31 §T4, SDD-42 §4.4). With `css: "link"` the same

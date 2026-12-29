@@ -633,3 +633,12 @@ export function memberSources(
   });
   return out;
 }
+
+/**
+ * The tags of the graph that hydrate for what somebody hands them, and not for what they are: the
+ * ones a page can do without (`page-level.ts`).
+ */
+export function inducedTags(graph: ComponentGraph): ReadonlySet<string> {
+  const own = new Set(allComponents(graph).flatMap((comp) => (isIntrinsicallyHydratable(comp) ? [comp.tag] : [])));
+  return new Set([...hydratableTags(graph)].filter((tag) => !own.has(tag)));
+}

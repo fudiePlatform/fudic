@@ -54,6 +54,13 @@ export interface HtmlWriter {
   endSelect(): void;
   /** `</option>`, writing first an option held by `start`. */
   endOption(): void;
+  /**
+   * The components of this page that stay as they are painted, though another page may move them.
+   * Said once, before the body: without it, every one that could come up does.
+   */
+  keep(tags: readonly string[]): void;
+  /** Whether an instance of `tag` comes up in this page, and so has to be claimed. */
+  comesUp(tag: string): boolean;
   /** The next `data-fud-id`, with its slice reserved. */
   claim(): number;
   /**
@@ -211,6 +218,7 @@ class Writer implements HtmlWriter {
   readonly #hwm: number;
   readonly #slices = new HydrationSlices();
   #chunks: Chunks;
+  #kept: ReadonlySet<string> = new Set();
   #select: string | undefined;
   #sprite = '';
   #held: HeldOption | undefined;
@@ -291,6 +299,12 @@ class Writer implements HtmlWriter {
     this.#chunks.piece(END_SELECT);
   }
 
+  keep(tags: readonly string[]): void {
+    this.#kept = new Set(tags);
+  }
+  comesUp(tag: string): boolean {
+    return !this.#kept.has(tag);
+  }
   claim(): number {
     return this.#slices.claim();
   }

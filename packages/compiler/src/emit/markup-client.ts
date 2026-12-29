@@ -352,6 +352,11 @@ export interface ClientScope {
    */
   readonly through: ReadonlySet<string>;
   /**
+   * The children a page may leave as they are painted (`page-level.ts`). One that was has no `u`, and
+   * needs none: what it would be handed is what it shows.
+   */
+  readonly mayStay: ReadonlySet<string>;
+  /**
    * The tags that carry a shared stylesheet (BUG-31 §T4). The client branch creates the
    * same host the server serialized, so it writes `data-fud-adopt` under exactly the same
    * condition — a marker on one side and not the other is a tree `h` would not recognise.
@@ -1762,16 +1767,17 @@ export class ClientMarkupEmitter {
     const from = this.#scope.creator === undefined ? '' : `, ${this.#scope.creator}`;
     this.#create.mappedLine(here(el.openSpan.start), `$live(${v}, [${initial}]${from});`);
 
+    const call = this.#scope.mayStay.has(el.name) ? '.u?.' : '.u';
     // A value that moves only with the ROW is renewed when the row moved, and then only — the
     // update pass below already covers it when something else of the host moves too. No
     // hookup call for it: `c` composed it into `$live` and `h` adopted what the server painted.
     if (bound.some((s) => s.row === true) && !bound.some((s) => s.changes)) {
       this.#rowMoves = true;
-      this.#bodies.update.line(`if ($moved) ${v}.u([, , ${initial}]);`);
+      this.#bodies.update.line(`if ($moved) ${v}${call}([, , ${initial}]);`);
     }
 
     if (!bound.some((s) => s.signal !== undefined || s.changes || s.ref === true)) return;
-    this.#hook.line(`${v}.u([, , ${initial}]);`);
+    this.#hook.line(`${v}${call}([, , ${initial}]);`);
 
     // What has no signal to subscribe to is renewed by the UPDATE PASS: the same handover,
     // recomposed from bindings that were just reassigned. Dense like the handover it repeats
@@ -1781,7 +1787,7 @@ export class ClientMarkupEmitter {
     // This is what makes drilling work to any depth. The pass reaches one level, that level
     // reassigns its props and runs its own update, which reaches the next: the chain advances
     // by one hop per level, in order, and no level needs to know how far the signal is.
-    if (bound.some((s) => s.changes)) this.#bodies.update.line(`${v}.u([, , ${initial}]);`);
+    if (bound.some((s) => s.changes)) this.#bodies.update.line(`${v}${call}([, , ${initial}]);`);
     // A value read through a store or a form has no name to subscribe to, and no prop of this
     // component moves it: the pass that hands it over again has to hear the read itself, as a
     // value write that reads it does (`watchImports`).

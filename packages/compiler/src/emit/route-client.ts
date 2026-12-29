@@ -33,6 +33,7 @@ import { planControls } from './controls.js';
 import { NO_BOXES, rootContext } from './display.js';
 import { childEmits, childTargets, entryCellSlots, entryReactiveScope, type CellSlot } from './state.js';
 import { entryHalf, entryMoving, formAssociatedTags, isReactiveRoute, memberSources, refreshesData, viewLocals } from './level.js';
+import { mayStayTags } from './page-level.js';
 import {
   authorCode,
   cellNameAt,
@@ -211,6 +212,7 @@ function buildRouteClientModule(
     signals: entryReactiveScope(half),
     moving: entryMoving(code, refreshes),
     through: memberSources(code, source, roots, apiForms(graph)),
+    mayStay: mayStayTags(graph, 'entry'),
     styled: styledTags(graph),
     projectAdopt: projectAdoptOf(options.projectStyles, options.styleChains),
     ...stampOption(options, graph.entryPath, graph.entryMap),

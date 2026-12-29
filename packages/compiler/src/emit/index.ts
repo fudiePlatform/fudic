@@ -72,6 +72,7 @@ export {
   isReactiveRoute,
   routeHydration,
 } from './level.js';
+export { pageHydratableTags, stillTags } from './page-level.js';
 // Whether a page has anything to hydrate, and therefore whether it gets a runtime tag at all.
 // Exported because SDD-45 §4.4 makes the BUILD ask it too — a page that does not hydrate has
 // no coordinator, so the file has to not be emitted as well as not be linked. Two predicates

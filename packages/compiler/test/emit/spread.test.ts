@@ -177,7 +177,7 @@ describe('the emitted text — a spread whose object moves', () => {
   const client = emitComponentClientModuleMapped(graph, graph.components.get('x-par')!).code;
 
   it('renews the whole payload in the update pass, as a moving .prop would (81)', () => {
-    expect(client).toMatch(/\$n0\.u\(\[, , \(item\)\.id, \(item\)\.nombre, \(item\)\.precio, \(item\)\.etiqueta\]\)/u);
+    expect(client).toMatch(/\$n0\.u\?\.\(\[, , \(item\)\.id, \(item\)\.nombre, \(item\)\.precio, \(item\)\.etiqueta\]\)/u);
     expect(client).not.toContain('$moved');
   });
 });

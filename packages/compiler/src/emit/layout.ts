@@ -27,7 +27,8 @@ import { CodeWriter } from './writer.js';
 import { inParts, MarkupEmitter, renderName } from './markup.js';
 import { stampOption } from './source-locations.js';
 import { AssetLinker } from './assets.js';
-import { bridgeIds, entryHalf, formAssociatedTags, hydratableTags, shadowOptions } from './level.js';
+import { bridgeIds, entryHalf, formAssociatedTags, hydratableTags, inducedTags, shadowOptions } from './level.js';
+import { pageHydratableTags, stillTags } from './page-level.js';
 import { childTargets, entryCellSlots } from './state.js';
 import { hasDependencyInjection } from './di.js';
 import { needsRuntime, routeBlocksOf, writeBodyOpen, writeMapConstants, writeHydrationBlocks } from './maps.js';
@@ -157,6 +158,7 @@ function buildLayoutModule(
     anchors: true,
     snippets: { regions: snippetRegions(doc), table: snippets },
     hydratable: hydratableTags(graph),
+    asks: inducedTags(graph),
     formAssociated: formAssociatedTags(graph),
     bridges: bridgeIds(graph),
     shadowOptions: shadowOptions(graph),
@@ -360,7 +362,7 @@ function buildRouteModule(
     : renderProjectStyles(sheets === null ? options.projectStyles : sheets.projectStyles, linker);
   const projectAdopt = projectAdoptOf(options.projectStyles, options.styleChains);
 
-  const hydratable = hydratableTags(graph);
+  const hydratable = pageHydratableTags(graph);
   const formAssociated = formAssociatedTags(graph);
   const bridges = bridgeIds(graph);
   const shadow = shadowOptions(graph);
@@ -662,6 +664,9 @@ function buildRouteModule(
   // parts starts them, before the layout writes a byte of its own.
   w.line(`open($w, $body) {`);
   w.indent();
+  // Before anything of the page paints: the components that could come up and here never will.
+  const still = stillTags(graph);
+  if (still.length > 0) w.line(`$w.keep(${JSON.stringify(still)});`);
   writeBodyOpen(w, maps, '$body', parted ? PARTS : undefined, hasDi ? '$root' : undefined, blocks);
   w.dedent();
   w.line('},');
