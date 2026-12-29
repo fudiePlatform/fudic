@@ -46,39 +46,34 @@ customElements.define("app-lifecycle", class extends FudicElement {
         let $n1;
         const $r = [];
         const $d = []; // teardowns
-        const $a = () => {};
-        const $s = () => {};
-        const $mv = ($ref, $n) => { const $at = $ref === null ? $dom.lastChild($parent) === $n : $dom.nextSibling($n) === $ref; if (!$r.includes($n)) return $at ? $n : $ref; if ($at) return $n; if ($ref === null) $dom.append($parent, $n); else $dom.before($ref, $n); return $n; };
+        const $go = ($c, $new) => {
+          $n1 = $c; $c = $dom.nextElementSibling($c);
+          $r.push($n1);
+          if ($new) {
+            $live($n1, [(row.label)], $shadow);
+          }
+          return $c;
+        };
+        const $te = ($e) => {
+          $e = $n1;
+          return $e;
+        };
         return {
           key: row.id,
           c: () => {
             const $f = $T0();
-            let $c = $dom.firstElementChild($f);
-            $n1 = $c; $c = $dom.nextElementSibling($c);
-            $r.push($n1);
-            $live($n1, [(row.label)], $shadow);
-            $a();
+            $go($dom.firstElementChild($f), true);
           },
-          h: ($c) => {
-            $n1 = $c; $c = $dom.nextElementSibling($c);
-            $r.push($n1);
-            return $c;
-          },
-          t: ($e) => {
-            $e = $n1;
-            return $e;
-          },
+          h: $go,
+          t: $te,
           m: ($ref = $anchor) => {
             $anchor = $ref;
-            for (const $n of [$n1]) $mv($anchor, $n);
+            $dom.mount($parent, $r, $anchor, [$n1]);
           },
-          s: $s,
-          u: (...$p) => { const $moved = [row].some(($x, $i) => $x !== $p[$i]); [row] = $p; $a(); if ($moved) $n1.u([, , (row.label)]); },
-          move: ($ref) => {
-            $ref = $mv($ref, $n1);
-            return $ref;
-          },
-          r: () => { $d.forEach(($f) => $f()); for (const $n of $r) $dom.remove($n); },
+          s: () => {},
+          u: (...$p) => { const $moved = [row].some(($x, $i) => $x !== $p[$i]); [row] = $p; if ($moved) $n1.u([, , (row.label)]); },
+          move: ($ref) => $dom.move($parent, $r, $ref, [$n1]),
+          r: () => $dom.drop($r, $d, []),
         };
       };
       const $u0 = () => {
@@ -101,29 +96,42 @@ customElements.define("app-lifecycle", class extends FudicElement {
         box = $n0;
         $d.push(() => { box = null; });
       };
-      const $a = () => {
+      const $a = ($h) => {
         let $v;
         $v = (variant);
-        if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; if ($v === true) $dom.setAttr($host, "variant", ''); else if ($v !== false && $v != null) $dom.setAttr($host, "variant", String($v)); else $dom.removeAttr($host, "variant"); }
+        if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; if (!$h) { if ($v === true) $dom.setAttr($host, "variant", ''); else if ($v !== false && $v != null) $dom.setAttr($host, "variant", String($v)); else $dom.removeAttr($host, "variant"); } }
+      };
+      const $ad = ($c0, $new) => {
+        if ($new) {
+          $dom.setAttr($host, "role", "group");
+        }
+        $n0 = $c0;
+        {
+          let $c1 = $dom.firstElementChild($n0);
+          for (const row of rows) {
+            const $i = $b0($n0, null, row);
+            if ($new) {
+              $i.c();
+            } else {
+              $c1 = $i.h($c1);
+            }
+            $i.s();
+            $k0.push($i);
+          }
+          if ($new) {
+            for (const $i of $k0) $i.m(null);
+          } else {
+            $n2 = null;
+            for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n2 = $k0[$j].t($n2);
+          }
+        }
       };
 
       return {
         c: () => {
           $hk.run("beforeCreate", $hh);
           $dom.append($shadow, $T1());
-          let $c0 = $dom.firstElementChild($shadow);
-          $dom.setAttr($host, "role", "group");
-          $n0 = $c0;
-          {
-            let $c1 = $dom.firstElementChild($n0);
-            for (const row of rows) {
-              const $i = $b0($n0, null, row);
-              $i.c();
-              $i.s();
-              $k0.push($i);
-            }
-            for (const $i of $k0) $i.m(null);
-          }
+          $ad($dom.firstElementChild($shadow), true);
           $a();
           $s();
           $hk.run("afterCreate", $hh);
@@ -131,21 +139,9 @@ customElements.define("app-lifecycle", class extends FudicElement {
         h: () => {
           $hk.run("beforeHydrate", $hh);
           $painted(() => {
-            let $c0 = $dom.firstElementChild($shadow);
-            $n0 = $c0;
-            {
-              let $c1 = $dom.firstElementChild($n0);
-              for (const row of rows) {
-                const $i = $b0($n0, null, row);
-                $c1 = $i.h($c1);
-                $i.s();
-                $k0.push($i);
-              }
-              $n2 = null;
-              for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n2 = $k0[$j].t($n2);
-            }
+            $ad($dom.firstElementChild($shadow));
           });
-          $w[0] = (variant);
+          $a(true);
           $s();
           $hk.run("afterHydrate", $hh);
         },

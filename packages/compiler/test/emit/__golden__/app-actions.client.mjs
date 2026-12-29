@@ -50,75 +50,53 @@ customElements.define("app-actions", class extends FudicElement {
           $n11 && $d.push($dom.event($n11, "click", ($event) => delRowReversed(row.id, $event)));
           $n12 && $d.push($dom.event($n12, "click", del));
         };
-        const $mv = ($ref, $n) => { const $at = $ref === null ? $dom.lastChild($parent) === $n : $dom.nextSibling($n) === $ref; if (!$r.includes($n)) return $at ? $n : $ref; if ($at) return $n; if ($ref === null) $dom.append($parent, $n); else $dom.before($ref, $n); return $n; };
+        let $in = $parent;
+        const $go = ($c) => {
+          $n3 = $c; $c = $dom.nextElementSibling($c);
+          $r.push($n3);
+          {
+            let $c1 = $dom.firstElementChild($n3);
+            $n6 = $c1; $c1 = $dom.nextElementSibling($c1);
+            $n13 = $dom.lastChild($n6);
+            $n13 = $dom.textAt($n6, $n13, null);
+            $n7 = $c1; $c1 = $dom.nextElementSibling($c1);
+            $n8 = $c1; $c1 = $dom.nextElementSibling($c1);
+            $n9 = $c1; $c1 = $dom.nextElementSibling($c1);
+            $n10 = $c1; $c1 = $dom.nextElementSibling($c1);
+            $n11 = $c1; $c1 = $dom.nextElementSibling($c1);
+            $n12 = $c1;
+          }
+          return $c;
+        };
+        const $te = ($e) => {
+          $n5 = $e === null ? $dom.lastChild($in) : $dom.previousSibling($e);
+          $r.push($n5);
+          $n4 = $dom.previousSibling($n5);
+          $r.push($n4);
+          $n2 = $dom.previousSibling($n3);
+          $r.push($n2);
+          $e = $n2;
+          return $e;
+        };
         return {
           key: row.id,
           c: () => {
             const $f = $T0();
-            let $c = $dom.firstElementChild($f);
-            $n3 = $c; $c = $dom.nextElementSibling($c);
-            $r.push($n3);
-            {
-              let $c1 = $dom.firstElementChild($n3);
-              $n6 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n13 = $dom.lastChild($n6);
-              $n13 = $dom.textAt($n6, $n13, null);
-              $n7 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n8 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n9 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n10 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n11 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n12 = $c1;
-            }
-            $n5 = $dom.lastChild($f);
-            $r.push($n5);
-            $n4 = $dom.previousSibling($n5);
-            $r.push($n4);
-            $n2 = $dom.previousSibling($n3);
-            $r.push($n2);
+            $in = $f;
+            $go($dom.firstElementChild($f));
+            $te(null);
             $a();
           },
-          h: ($c) => {
-            $n3 = $c; $c = $dom.nextElementSibling($c);
-            $r.push($n3);
-            {
-              let $c1 = $dom.firstElementChild($n3);
-              $n6 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n13 = $dom.lastChild($n6);
-              $n13 = $dom.textAt($n6, $n13, null);
-              $n7 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n8 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n9 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n10 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n11 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n12 = $c1;
-            }
-            return $c;
-          },
-          t: ($e) => {
-            $n5 = $e === null ? $dom.lastChild($parent) : $dom.previousSibling($e);
-            $r.push($n5);
-            $n4 = $dom.previousSibling($n5);
-            $r.push($n4);
-            $n2 = $dom.previousSibling($n3);
-            $r.push($n2);
-            $e = $n2;
-            return $e;
-          },
+          h: $go,
+          t: $te,
           m: ($ref = $anchor) => {
             $anchor = $ref;
-            for (const $n of [$n2, $n3, $n4, $n5]) $mv($anchor, $n);
+            $dom.mount($parent, $r, $anchor, [$n2, $n3, $n4, $n5]);
           },
           s: $s,
           u: (...$p) => { [row] = $p; $a(); },
-          move: ($ref) => {
-            $ref = $mv($ref, $n5);
-            $ref = $mv($ref, $n4);
-            $ref = $mv($ref, $n3);
-            $ref = $mv($ref, $n2);
-            return $ref;
-          },
-          r: () => { $d.forEach(($f) => $f()); for (const $n of $r) $dom.remove($n); },
+          move: ($ref) => $dom.move($parent, $r, $ref, [$n2, $n3, $n4, $n5]),
+          r: () => $dom.drop($r, $d, []),
         };
       };
       const $u0 = () => {
@@ -141,42 +119,40 @@ customElements.define("app-actions", class extends FudicElement {
         $d.push($dom.bus($host, "cleared", ($event) => onCleared.call($host, $event)));
       };
       const $a = () => {};
+      const $ad = ($c0, $new) => {
+        $n0 = $c0;
+        {
+          let $c1 = $dom.firstElementChild($n0);
+          for (const row of rows) {
+            const $i = $b0($n0, null, row);
+            if ($new) {
+              $i.c();
+            } else {
+              $c1 = $i.h($c1);
+            }
+            $i.s();
+            $k0.push($i);
+          }
+          $n1 = $dom.lastChild($n0);
+          if ($new) {
+            for (const $i of $k0) $i.m($n1);
+          } else {
+            $n14 = $n1;
+            for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n14 = $k0[$j].t($n14);
+          }
+        }
+      };
 
       return {
         c: () => {
           $dom.append($shadow, $T1());
-          let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0;
-          {
-            let $c1 = $dom.firstElementChild($n0);
-            for (const row of rows) {
-              const $i = $b0($n0, null, row);
-              $i.c();
-              $i.s();
-              $k0.push($i);
-            }
-            $n1 = $dom.lastChild($n0);
-            for (const $i of $k0) $i.m($n1);
-          }
+          $ad($dom.firstElementChild($shadow), true);
           $a();
           $s();
         },
         h: () => {
           $painted(() => {
-            let $c0 = $dom.firstElementChild($shadow);
-            $n0 = $c0;
-            {
-              let $c1 = $dom.firstElementChild($n0);
-              for (const row of rows) {
-                const $i = $b0($n0, null, row);
-                $c1 = $i.h($c1);
-                $i.s();
-                $k0.push($i);
-              }
-              $n1 = $dom.lastChild($n0);
-              $n14 = $n1;
-              for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n14 = $k0[$j].t($n14);
-            }
+            $ad($dom.firstElementChild($shadow));
           });
           $s();
         },

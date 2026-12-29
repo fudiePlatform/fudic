@@ -22,7 +22,7 @@ import type { AwaitNode, ControlConstruct } from '../control/index.js';
 import { keyExpression } from '../control/index.js';
 import type { Span } from '../types/index.js';
 import { loopHeaderNames } from '../oxc/index.js';
-import { CodeWriter, here } from './writer.js';
+import { CodeWriter, here, type MappedPart, type MergedPaths } from './writer.js';
 import type { AssetLinker } from './assets.js';
 import {
   awaitBranches,
@@ -83,8 +83,10 @@ export function newBodies(): ClientBodies {
     create: new CodeWriter(),
     adopt: new CodeWriter(),
     texts: new CodeWriter(),
+    made: new CodeWriter(),
     mount: new CodeWriter(),
     apply: new CodeWriter(),
+    recording: new CodeWriter(),
     hook: new CodeWriter(),
     update: new CodeWriter(),
     decls: new CodeWriter(),
@@ -289,24 +291,15 @@ export class BlockEmitter implements BlockSink {
     if (em.writes > 0) w.line('const $w = []; // last applied, per value write');
     if (em.writes > 0 && em.inPlace) w.line('const $x = []; // values, evaluated in place');
     w.appendWriter(bodies.decls);
-    writeClosure(w, '$a', bodies.apply, 'let $v;');
-    writeClosure(w, '$s', bodies.hook);
+    // Neither is written when it would be empty: a body of static markup has no value to apply.
+    if (!bodies.apply.empty) writeClosure(w, '$a', bodies.apply, 'let $v;');
+    if (!bodies.hook.empty) writeClosure(w, '$s', bodies.hook);
+    const applies = !bodies.apply.empty;
+    const pass = blockPass(applies, em.inPlace, updateCalls(bodies.update));
     // The pass `u` runs, with the parameters as they stand: what a watched read calls.
-    if (watches) w.line(`const $rp = () => { ${renderPass(em.inPlace, updateCalls(bodies.update))} };`);
-    // The one place a root of this block reaches the tree, whichever way it got there. A node
-    // already where it goes is left alone (SDD-68 §4.8): a reconciliation that keeps every row
-    // in its order moves nothing, and moving the ancestor of the focused element blurs it.
-    //
-    // And a node the block does not own is not moved at all: a blank run adopted after
-    // hydrating as a REFERENCE to what it merged with (`#shared` in the markup emitter) is the
-    // level's, the same node for every row — dragging it beside each row in turn shuffles the
-    // whole level on the first pass. But one already in place is where the next root has to
-    // end: it becomes the reference, or the root before it — physically beside it — would
-    // look out of place and be moved, every row but the last on the first pass after
-    // hydrating a level that keeps its blank runs.
-    w.line(
-      'const $mv = ($ref, $n) => { const $at = $ref === null ? $dom.lastChild($parent) === $n : $dom.nextSibling($n) === $ref; if (!$r.includes($n)) return $at ? $n : $ref; if ($at) return $n; if ($ref === null) $dom.append($parent, $n); else $dom.before($ref, $n); return $n; };',
-    );
+    if (watches) w.line(`const $rp = () => { ${pass} };`);
+    // The walk and the texts of the body, written once when both paths can share them.
+    const paths = writeBlockPaths(w, bodies, em.fragment);
     w.line('return {');
     w.indent();
     // The block of an `@empty` has no row to be: no key, and the mark the reconciliation finds it by.
@@ -317,18 +310,15 @@ export class BlockEmitter implements BlockSink {
     w.line('c: () => {');
     w.indent();
     if (em.fragment) w.mappedLine(here(node.span.start), `const $f = ${template!}();`);
-    w.appendWriter(bodies.create).mappedLine(here(node.span.start), '$a();').dedent();
+    paths.create(here(node.span.start));
+    if (applies) w.mappedLine(here(node.span.start), '$a();');
+    w.dedent();
     w.line('},');
     // `h` never calls `$a()`: the server already painted those values, and rewriting them
     // inside the gesture INP measures is work that changes nothing (§4.5, BUG-12 §4.3).
-    w.line('h: ($c) => {');
-    w.indent().appendWriter(bodies.adopt).line('return $c;').dedent();
-    w.line('},');
-    // The texts at the root of the body, found once the level it sits in is adopted: backwards
-    // from the node that follows the block there, which is only known then (`marker.ts`).
-    w.line('t: ($e) => {');
-    w.indent().appendWriter(bodies.texts).line('return $e;').dedent();
-    w.line('},');
+    // The texts at the root of the body are `t`'s, found once the level it sits in is adopted:
+    // backwards from the node that follows the block there, which is only known then (`marker.ts`).
+    paths.adopt();
     // `m` can be handed the anchor again, because a block whose level is mounted LATER
     // cannot have read it while `c` ran: the variable of the node it inserts before is
     // assigned further down the same walk, and is still `undefined` at that point. The
@@ -338,29 +328,24 @@ export class BlockEmitter implements BlockSink {
     w.indent()
       .line('$anchor = $ref;')
       // In source order: `$r` holds the same nodes, but the texts join it as they are found.
-      .line(`for (const $n of [${rootNodes(em.rootItems)}]) $mv($anchor, $n);`)
+      .line(`$dom.mount($parent, $r, $anchor, [${rootNodes(em.rootItems)}]);`)
       .appendWriter(bodies.mount)
       .dedent();
     w.line('},');
-    w.line('s: $s,');
+    w.line(bodies.hook.empty ? 's: () => {},' : 's: $s,');
     // `$moved` before the reassignment, and only when a child reads it: whether any parameter
     // really changed, by identity — the owner calls `u` on every pass, row moved or not.
     const params = block.params.join(', ');
     const moved = em.rowMoves ? `const $moved = [${params}].some(($x, $i) => $x !== $p[$i]); ` : '';
     w.line(
       block.params.length === 0
-        ? `u: () => { ${renderPass(em.inPlace, updateCalls(bodies.update))} },`
-        : `u: (...$p) => { ${moved}[${params}] = $p; ${renderPass(em.inPlace, updateCalls(bodies.update))} },`,
+        ? `u: () => { ${pass} },`
+        : `u: (...$p) => { ${moved}[${params}] = $p; ${pass} },`,
     );
     // Back to front, each root before the one that follows it: what every step needs as a
     // reference is where the piece it just placed BEGINS, which is what `move` returns.
-    w.line('move: ($ref) => {');
-    w.indent();
-    for (const line of moveBody(em.rootItems)) w.line(line);
-    w.line('return $ref;');
-    w.dedent();
-    w.line('},');
-    w.line(`r: () => { $d.forEach(($f) => $f()); ${releaseCalls(bodies.registries)}for (const $n of $r) $dom.remove($n); },`);
+    w.line(`move: ($ref) => $dom.move($parent, $r, $ref, [${em.rootItems.map((item) => (item.kind === 'node' ? item.name : item.registry)).join(', ')}]),`);
+    w.line(`r: () => $dom.drop($r, $d, [${bodies.registries.join(', ')}]),`);
     w.dedent();
     w.line('};');
     w.dedent();
@@ -518,7 +503,7 @@ export class BlockEmitter implements BlockSink {
     create.mappedLine(here(node.span.start), '{').indent();
     create.mappedLine(here(node.span.start), `const $q = ${pick}();`);
     create.mappedLine(here(node.span.start), `const $i = ${make}($q, null);`);
-    create.mappedLine(here(node.span.start), `if ($i !== null) { $i.c(); $i.s(); ${registry}.push($i); }`);
+    this.#bornBranch(create, node, '$i.c();', registry);
     create.mappedLine(here(node.span.start), `$x${id} = $q;`);
     create.dedent().mappedLine(here(node.span.start), '}');
     at.mount.mappedLine(here(node.span.start), `for (const $i of ${registry}) $i.m(${anchorOf(at)});`);
@@ -527,7 +512,7 @@ export class BlockEmitter implements BlockSink {
     adopt.line('{').indent();
     adopt.line(`const $q = ${pick}();`);
     adopt.line(`const $i = ${make}($q, null);`);
-    adopt.line(`if ($i !== null) { ${this.#adoptStep(at)} $i.s(); ${registry}.push($i); }`);
+    this.#bornBranch(adopt, node, this.#adoptStep(at), registry);
     adopt.line(`$x${id} = $q;`);
     adopt.dedent().line('}');
 
@@ -553,6 +538,14 @@ export class BlockEmitter implements BlockSink {
     w.line(`if ($i !== null) { $i.c(); $i.m();${place} $i.s(); ${registry}.push($i); }`);
     w.dedent();
     w.line('};');
+  }
+
+  /** The branch that is live, brought to life: the one step that differs between creating and adopting is alone in its line. */
+  #bornBranch(out: CodeWriter, node: ControlConstruct, step: string, registry: string): void {
+    const at = here(node.span.start);
+    out.mappedLine(at, 'if ($i !== null) {').indent();
+    out.mappedLine(at, step).mappedLine(at, '$i.s();').mappedLine(at, `${registry}.push($i);`);
+    out.dedent().mappedLine(at, '}');
   }
 
   /**
@@ -670,18 +663,60 @@ function rootNodes(items: readonly RootItem[]): string {
   return items.flatMap((item) => (item.kind === 'node' ? [item.name] : [])).join(', ');
 }
 
-/** The reverse walk `move` unrolls: every root of the block, last one first. */
-function moveBody(items: readonly RootItem[]): readonly string[] {
-  const out: string[] = [];
-  for (let i = items.length - 1; i >= 0; i -= 1) {
-    const item = items[i]!;
-    out.push(
-      item.kind === 'node'
-        ? `$ref = $mv($ref, ${item.name});`
-        : `for (let $j = ${item.registry}.length - 1; $j >= 0; $j -= 1) $ref = ${item.registry}[$j].move($ref);`,
-    );
-  }
-  return out;
+/** One pass over a block: its values and its constructs, in the order `renderPass` puts them. */
+function blockPass(applies: boolean, inPlace: boolean, reconcile: string): string {
+  return applies ? renderPass(inPlace, reconcile) : reconcile.trim();
+}
+
+/** How the two ways a block comes to life find its nodes: written by `c`, and by `h` and `t`. */
+interface BlockPaths {
+  create(at: MappedPart): void;
+  adopt(): void;
+}
+
+/**
+ * The walk of a body (`h`) and its texts (`t`). `c` clones the template and then does what both do,
+ * over the clone, so each is one function of the block that `c` calls — unless the two cannot be
+ * told apart line by line, and then `c` keeps a walk of its own.
+ */
+function writeBlockPaths(w: CodeWriter, bodies: ClientBodies, fragment: boolean): BlockPaths {
+  const walk = fragment ? bodies.create.mergedWith(bodies.adopt, '$new') : null;
+  const texts = fragment ? bodies.made.mergedWith(bodies.texts, '$new') : null;
+  // A body with no text and no comment at its root finds nothing: it only says where it begins.
+  const finds = bodies.made.toString().includes('$dom.');
+  if (fragment && (finds || bodies.texts.toString().includes('$in'))) w.line('let $in = $parent;');
+  const shared = (name: string, cursor: string, merged: MergedPaths): void => {
+    w.line(`const ${name} = (${cursor}${merged.split ? ', $new' : ''}) => {`);
+    w.indent().appendWriter(merged.writer).line(`return ${cursor};`).dedent();
+    w.line('};');
+  };
+  if (walk !== null) shared('$go', '$c', walk);
+  if (texts !== null) shared('$te', '$e', texts);
+  const own = (name: string, cursor: string, body: CodeWriter): void => {
+    w.line(`${name}: (${cursor}) => {`);
+    w.indent().appendWriter(body).line(`return ${cursor};`).dedent();
+    w.line('},');
+  };
+  return {
+    create: (at) => {
+      if (!fragment) {
+        w.appendWriter(bodies.create);
+        return;
+      }
+      if (finds) w.mappedLine(at, '$in = $f;');
+      if (walk !== null) w.mappedLine(at, `$go($dom.firstElementChild($f)${walk.split ? ', true' : ''});`);
+      else w.mappedLine(at, 'let $c = $dom.firstElementChild($f);').appendWriter(bodies.create);
+      if (!finds) return;
+      if (texts !== null) w.mappedLine(at, `$te(null${texts.split ? ', true' : ''});`);
+      else w.mappedLine(at, 'let $e = null;').appendWriter(bodies.made);
+    },
+    adopt: () => {
+      if (walk !== null) w.line('h: $go,');
+      else own('h', '$c', bodies.adopt);
+      if (texts !== null) w.line('t: $te,');
+      else own('t', '$e', bodies.texts);
+    },
+  };
 }
 
 /** One private closure of a block. An empty body is `() => {}` and not three lines. */

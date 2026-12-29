@@ -64,8 +64,8 @@ describe('emitComponentClientModule — the module shape (§6.8)', () => {
   it('returns exactly {c, h, u, r}: $s and $a are closures (§6.11, BUG-12 §3.3)', () => {
     // No `$m`: the clone goes into the shadow root whole, and each block mounts itself.
     expect(src).not.toContain('const $m =');
-    expect(src).toContain('const $s = () => {};');
-    expect(src).toContain('const $a = () => {');
+    expect(src).toContain('const $s = () => {');
+    expect(src).toContain('const $a = ($h) => {');
     expect(src).toMatch(/return \{\n\s+c: \(\) => \{/u);
     expect(src).toContain('h: () => {');
     expect(src).toContain('u: ($p) => {');
@@ -103,7 +103,8 @@ describe('emitComponentClientModule — the module shape (§6.8)', () => {
   });
 
   it('adopts with an ELEMENT cursor, never by counting nodes (§4.9)', () => {
-    expect(src).toContain('let $c0 = $dom.firstElementChild($shadow);');
+    expect(src).toContain('const $ad = ($c0, $new) => {');
+    expect(src).toContain('$ad($dom.firstElementChild($shadow), true);');
     // The step past <article> is gone: nothing after it reads the cursor. Past <header> a branch does.
     expect(src).toContain('$n0 = $c0;\n');
     expect(src).toContain('$n1 = $c1; $c1 = $dom.nextElementSibling($c1);');
@@ -121,9 +122,9 @@ describe('emitComponentClientModule — the module shape (§6.8)', () => {
     // gets none — nobody rewrites a space — unless a construct sits in front of it, and
     // then the run is the anchor an update inserts before (SDD-30 §3.4). The run in front of the
     // `@if` stays in the template, kept apart by a comment from the text the block opens with.
-    expect(controller(src)).toContain('$n5 = $dom.lastChild($n4);');
+    expect(src).toContain('$n5 = $dom.lastChild($n4);');
     expect(src).toContain('<header><h2></h2></header> <!----> <app-button');
-    expect(controller(src)).toContain('$n2 = $dom.previousSibling($n3);'); // the run right after the first @if
+    expect(src).toContain('$n2 = $dom.previousSibling($n3);'); // the run right after the first @if
   });
 
   it('names every root of a BLOCK, whitespace included', () => {
@@ -131,11 +132,11 @@ describe('emitComponentClientModule — the module shape (§6.8)', () => {
     // `r()` would leave behind — which is exactly the second defect of SDD-30 §1.
     const block = src.slice(src.indexOf('const $b0 ='), src.indexOf('const $q0 ='));
     // On `c` the run in front of the body's element is the block's own, found in its clone.
-    const create = block.slice(block.indexOf('c: () => {'), block.indexOf('h: ($c) => {'));
-    expect(create).toContain('$n6 = $dom.previousSibling($n7);\n            $r.push($n6);');
+    expect(block).toMatch(/\$in = \$f;\s+\$go\(\$dom\.firstElementChild\(\$f\)\);\s+\$te\(null\);/u);
+    expect(block).toMatch(/\$n6 = \$dom\.previousSibling\(\$n7\);\s+\$r\.push\(\$n6\);/u);
     // `m` places them in source order, the comment that closes the body included.
-    expect(block).toContain('for (const $n of [$n6, $n7, $n8, $n9]) $mv($anchor, $n);');
-    expect(block).toContain('for (const $n of $r) $dom.remove($n);');
+    expect(block).toContain('$dom.mount($parent, $r, $anchor, [$n6, $n7, $n8, $n9]);');
+    expect(block).toContain('r: () => $dom.drop($r, $d, []),');
   });
 
   it('creates a child host without opening its shadow, and raises it with its props', () => {
@@ -231,8 +232,10 @@ describe('emitComponentClientModule — one adoption for both paths', () => {
     expect(src.match(/firstElementChild\(\$shadow\)/gu)).toHaveLength(2); // the two calls, no walk
     expect(src).toContain('const $ad = ($c0) => {');
     expect(src).toMatch(/c: \(\) => \{\s+\$dom\.append\(\$shadow, \$T0\(\)\);\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);\s+\$a\(\);\s+\$s\(\);/u);
-    // `h` records what each value reads after the shared walk, outside it (finding 174).
-    expect(src).toMatch(/h: \(\) => \{\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);\s+\$w\[0\] = \(t\);\s+\$w\[1\] = \(t\);\s+\$s\(\);/u);
+    // `h` records what each value reads after the shared walk (finding 174), with the pass that
+    // writes them: told not to write, and with no expression said a second time.
+    expect(src).toMatch(/h: \(\) => \{\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);\s+\$a\(true\);\s+\$s\(\);/u);
+    expect(src.match(/\$v = \(t\);/gu)).toHaveLength(2);
   });
 
   it('only walks down to the elements something reads', () => {
@@ -245,14 +248,15 @@ describe('emitComponentClientModule — one adoption for both paths', () => {
     expect(src).not.toMatch(/let \$n\d+, \$n\d+, \$n/u);
   });
 
-  it('keeps two walks when a block is created on one path and adopted on the other', () => {
+  it('a block created on one path and adopted on the other splits only that step of the walk', () => {
     const src = inlineChunk(
       'x-apart',
       '@code {\n  const { on } = props<{ on: boolean }>();\n}\n' +
         '<x-apart>\n  <template shadowrootmode="open"><b>a</b>@if (on) { <i>b</i> }</template>\n</x-apart>\n',
     );
-    expect(src).not.toContain('$ad');
-    expect(src.match(/firstElementChild\(\$shadow\)/gu)).toHaveLength(2);
+    expect(src.match(/firstElementChild\(\$shadow\)/gu)).toHaveLength(2); // the two calls, no walk
+    expect(src.match(/const \$q = \$q0\(\);\s+const \$i = \$f0\(\$q, null\);/gu)).toHaveLength(1);
+    expect(src).toMatch(/if \(\$new\) \{\s+\$i\.c\(\);\s+\} else \{\s+\$c0 = \$i\.h\(\$c0\);\s+\}\s+\$i\.s\(\);/u);
   });
 });
 
@@ -334,10 +338,10 @@ describe('emitComponentClientModule — shapes the fixtures do not cover', () =>
         '</template>\n</x-plainloop>\n',
     );
     // A hydrated row still has to be a row: without an instance nothing could retire it,
-    // reorder it, or hand it a value again. The loop is now in the parent's THREE bodies —
-    // create, adopt and reconcile — and the block is what differs between them.
-    expect(src.match(/for \(const item of items\) \{/gu)).toHaveLength(3);
-    expect(controller(src)).toContain('$i.h(null);');
+    // reorder it, or hand it a value again. The loop is in the walk that create and adopt share,
+    // and in the reconciliation; how a row is born is what differs between the first two.
+    expect(src.match(/for \(const item of items\) \{/gu)).toHaveLength(2);
+    expect(src).toMatch(/if \(\$new\) \{\s+\$i\.c\(\);\s+\} else \{\s+\$i\.h\(null\);\s+\}/u);
   });
 
   it('emits nothing for a node with no client markup, and keeps the walk aligned', () => {
@@ -407,7 +411,7 @@ describe('emitComponentClientModule — finding an interpolated run', () => {
 
   it('asks at runtime when a construct is behind it, because it may render nothing', () => {
     const src = runChunk('x-tern', '<b>@name @if (on) { <i></i> }</b>');
-    const hydrate = src.slice(src.lastIndexOf('h: () => {'));
+    const hydrate = src.slice(src.indexOf('const $ad = '));
     expect(hydrate).toMatch(/(\$n\d+) = \1 === null \? \$dom\.lastChild\(\$n0\) : \$dom\.previousSibling\(\1\);/u);
   });
 
@@ -440,11 +444,13 @@ describe('emitComponentClientModule — u, the update channel (BUG-12)', () => {
     own.slice(own.indexOf(from), own.indexOf(to));
 
   it('routes every value write through $a(), the single place a value reaches a node (§6.3)', () => {
-    expect(src).toContain('const $a = () => {');
+    expect(src).toContain('const $a = ($h) => {');
     expect(src).toContain('$dom.setText($n5, $v);');
     expect(src).toContain(`$dom.toggleClass($n0, "highlight", $v);`);
     // The create body adopts the node and nothing else: the value is `$a`'s.
-    expect(between('c: () => {', 'h: () => {')).toContain('$n5 = $dom.textAt($n4, $n5, null);');
+    const walk = src.slice(src.indexOf('const $ad = '), src.lastIndexOf('return {'));
+    expect(walk).toContain('$n5 = $dom.textAt($n4, $n5, null);');
+    expect(walk).not.toContain('setText');
     expect(between('c: () => {', 'h: () => {')).not.toContain('setText');
   });
 
@@ -461,8 +467,9 @@ describe('emitComponentClientModule — u, the update channel (BUG-12)', () => {
 
   it('orders create as clone → adopt → $a() → $s() (SDD-85 §4.2)', () => {
     const create = between('c: () => {', 'h: () => {');
-    expect(create.indexOf('$T3()')).toBeLessThan(create.indexOf('$n0 = $c0;'));
-    expect(create.indexOf('$n0 = $c0;')).toBeLessThan(create.indexOf('$a();'));
+    expect(create.indexOf('$T3()')).toBeLessThan(create.indexOf('$ad('));
+    expect(create.indexOf('$ad(')).toBeGreaterThan(-1);
+    expect(create.indexOf('$ad(')).toBeLessThan(create.indexOf('$a();'));
     expect(create.indexOf('$a();')).toBeLessThan(create.indexOf('$s();'));
   });
 
@@ -610,7 +617,7 @@ describe('emitComponentClientModule — a child host that receives a value (BUG-
       '@code {\n  const { label, value = 0 } = props<{ label: string; value?: number }>();\n}\n' +
         '<x-child>\n  <template shadowrootmode="open"><span>@label @value</span></template>\n</x-child>\n',
     );
-    const hook = src.slice(src.indexOf('const $s = () => {'), src.indexOf('return {'));
+    const hook = src.slice(src.indexOf('const $s = () => {'), src.indexOf('const $a = '));
     expect(hook).toContain('$n0.u([, , "Hola", count()]);'); // §6.4 — the handover is dense
     expect(hook).toContain('$d.push($sub(count, ($v) => { const $p = []; $p[3] = $v; $n0.u($p); }));');
     // §6.5 — the constant appears in the handover and in no subscription at all.

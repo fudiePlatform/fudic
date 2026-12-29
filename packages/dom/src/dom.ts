@@ -87,6 +87,20 @@ export interface Dom<N> {
   append(parent: N, child: N): void;
   /** `anchor.before(node)`: in the browser fires `connectedCallback`; in SSR it fixes tree order. */
   before(anchor: N, node: N): void;
+  /**
+   * The roots of a block in front of `ref`, or at the end of `parent` with none, in their order: a
+   * node goes where it goes, a list is the blocks nested there. Back to front, each before the one
+   * that follows it, and the answer is where the block begins.
+   *
+   * One already in its place is left alone: moving the ancestor of the focused element blurs it. And
+   * one that is not among the block's `own` is not moved at all, only stepped over when it stands
+   * right there: it is the level's, the same node for every row.
+   */
+  move(parent: N, own: readonly N[], ref: N | null, roots: readonly (N | readonly MovedBlock<N>[])[]): N | null;
+  /** The nodes of a block just made, one after another in front of `ref`. */
+  mount(parent: N, own: readonly N[], ref: N | null, nodes: readonly N[]): void;
+  /** What a block leaves behind: its teardowns run, its nested blocks go, and then its nodes. */
+  drop(own: readonly N[], teardowns: readonly (() => void)[], nested: readonly (readonly { r(): void }[])[]): void;
   remove(node: N): void;
   /**
    * Browser: `host.attachShadow({mode:'open'})`. SSR: opens `<template shadowrootmode="open">`.
@@ -142,6 +156,11 @@ export interface Dom<N> {
  * fine-grained reactive mutation (`setText`/`setProp`) and traversal for
  * hydration. Only the browser implements it.
  */
+/** A block nested in another: what moving its parent asks of it. */
+export interface MovedBlock<N> {
+  move(ref: N | null): N | null;
+}
+
 export interface DomClient<N> extends Dom<N> {
   /** Retouch the data of an existing text/comment node (the fine-grained `update()`). */
   setText(node: N, data: string): void;

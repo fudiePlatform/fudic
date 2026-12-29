@@ -147,7 +147,7 @@ describe('the emitted text', () => {
 
   it('the row renews its child only when a parameter really changed', () => {
     expect(client).toContain(
-      'u: (...$p) => { const $moved = [p].some(($x, $i) => $x !== $p[$i]); [p] = $p; $a(); if ($moved) $n2.u([, , (p).id, (p).nombre, (p).precio, "oferta"]); },',
+      'u: (...$p) => { const $moved = [p].some(($x, $i) => $x !== $p[$i]); [p] = $p; if ($moved) $n2.u([, , (p).id, (p).nombre, (p).precio, "oferta"]); },',
     );
   });
 

@@ -19,10 +19,10 @@ export default ($props) => {
       $d.push($sub(n, $u));
       if ($written(n)) { for (const $i of [0]) delete $w[$i]; $u(); }
     };
-    const $a = () => {
+    const $a = ($h) => {
       let $v;
       $v = String((n()) ?? '');
-      if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; $dom.setText($n2, $v); }
+      if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; if (!$h) { $dom.setText($n2, $v); } }
     };
     const $u = () => { $a(); };
 
@@ -39,7 +39,7 @@ export default ($props) => {
           $n2 = $dom.lastChild($n1);
           $n2 = $dom.textAt($n1, $n2, null);
         }
-        $w[0] = String((n()) ?? '');
+        $a(true);
         $s();
       },
       u: () => { $u(); },

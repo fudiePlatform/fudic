@@ -120,7 +120,7 @@ describe('the emitted text', () => {
   it('writes the node of a block in the block´s own hookup', () => {
     const block = code.slice(code.indexOf('const $b0'), code.indexOf('const $q0'));
     expect(block).toMatch(/const \$s = \(\) => \{\n\s*aviso = \$n\d+;\n\s*\$d\.push\(\(\) => \{ aviso = null; \}\);/u);
-    expect(block).toContain('r: () => { $d.forEach(($f) => $f());');
+    expect(block).toContain('r: () => $dom.drop($r, $d, []),');
   });
 
   it('does not pass a ref target to the block by value — a read the body makes is still a parameter', () => {

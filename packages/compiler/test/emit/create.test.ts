@@ -176,10 +176,11 @@ describe('criterion 23 — the lines of `c` and every template point at the `.fu
   it('every line of the new `c` points at what it adopts, creates or mounts', () => {
     const c = out.code.indexOf('c: () => {', out.code.lastIndexOf('return {'));
     expect(sourceOf('$dom.append($shadow, $T1());', c)).toBe(source.indexOf('<template shadowrootmode'));
-    expect(sourceOf('$n0 = $c0;', c)).toBe(source.indexOf('<section>'));
-    expect(sourceOf('$n1 = $c1;', c)).toBe(source.indexOf('<h2>'));
-    expect(sourceOf('const $q = $q0();', c)).toBe(source.indexOf('@if (on)'));
-    expect(sourceOf('for (const $i of $k0) $i.m(', c)).toBe(source.indexOf('@if (on)'));
+    // The walk is the one `h` shares, and points at the view from there.
+    expect(sourceOf('$n0 = $c0;')).toBe(source.indexOf('<section>'));
+    expect(sourceOf('$n1 = $c1;')).toBe(source.indexOf('<h2>'));
+    expect(sourceOf('const $q = $q0();', out.code.indexOf('const $ad = '))).toBe(source.indexOf('@if (on)'));
+    expect(sourceOf('for (const $i of $k0) $i.m(')).toBe(source.indexOf('@if (on)'));
     // And the `c` of the block, whose clone is its fragment.
     expect(sourceOf('const $f = $T0();')).toBe(source.indexOf('@if (on)'));
   });

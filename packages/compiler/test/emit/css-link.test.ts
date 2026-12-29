@@ -238,8 +238,8 @@ describe('the client chunk (criterion 10)', () => {
 
   it('the adopt path finds the root’s first element past the `<link>`s that open it', () => {
     // `x-p` wears one file, the project's: one step.
-    expect(client('x-p', host().options)).toContain('= $dom.nextElementSibling($dom.firstElementChild($shadow));');
-    expect(client('x-p', host(false).options)).toContain('= $dom.firstElementChild($shadow);');
+    expect(client('x-p', host().options)).toContain('$ad($dom.nextElementSibling($dom.firstElementChild($shadow)));');
+    expect(client('x-p', host(false).options)).toContain('$ad($dom.firstElementChild($shadow));');
   });
 
   it('the `<link>`s in front do not split the walk: each path hands `$ad` where it starts', () => {

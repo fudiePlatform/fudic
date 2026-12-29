@@ -95,7 +95,7 @@ describe('a name an @{ } declares, seen by the blocks after it', () => {
     const src = emitComponentClientModule(g, g.components.get('x-is-code')!);
     expect(src.match(/let x;/gu)).toHaveLength(1);
     expect(src).not.toContain('let x =');
-    expect(src.match(/ x = name \+ "!"; /gu)).toHaveLength(3); // `c`, `h` and `u`
+    expect(src.match(/ x = name \+ "!"; /gu)).toHaveLength(2); // the walk `c` and `h` share, and `u`
   });
 });
 

@@ -70,7 +70,7 @@ describe('an interpolated attribute on the identity tag', () => {
 
   it('rides `$a()` on the client, so it follows the signal', () => {
     const { client } = emit('data-open="@(open())"', CLIENT_CODE);
-    const apply = client.slice(client.indexOf('const $a = () => {'), client.indexOf('return {'));
+    const apply = client.slice(client.indexOf('const $a = ($h) => {'), client.lastIndexOf('return {'));
     expect(apply).toContain('$host');
     expect(apply).toContain('data-open');
   });

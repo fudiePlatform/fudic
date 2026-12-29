@@ -64,10 +64,10 @@ describe('the emitted text', () => {
   });
 
   it('h seeds the guard with the objects the server painted from, in a block too', () => {
-    const h = client.slice(client.lastIndexOf('h: () => {'));
-    expect(h).toMatch(/\$w\[\d+\] = \[\(resto\)\];/u);
-    // Right behind the adoption of the row's element, and only on `h`: `c` has painted nothing.
-    expect(client).toMatch(/h: \(\$c\) => \{\n(?:.*\n){2}\s*\$w\[0\] = \[\(x\)\];/u);
+    // Only on `h`: `c` has painted nothing.
+    expect(client).toMatch(/if \(!\$new\) \{\s+\$w\[\d+\] = \[\(resto\)\];/u);
+    // Right behind the adoption of the row's element.
+    expect(client).toMatch(/\$r\.push\(\$n\d+\);\s+if \(!\$new\) \{\s+\$w\[0\] = \[\(x\)\];/u);
     expect(client.match(/\$w\[0\] = \[\(x\)\];/gu)).toHaveLength(1);
   });
 

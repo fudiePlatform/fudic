@@ -10,12 +10,12 @@ customElements.define("app-badge", class extends FudicElement {
     let [$dom, $shadow, tone] = $props; tone ??= ('neutral');
 
     const $s = () => {};
-    const $a = () => {
+    const $a = ($h) => {
       let $v;
       $v = !!((tone === 'success'));
-      if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; $dom.toggleClass($n0, "success", $v); }
+      if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; if (!$h) { $dom.toggleClass($n0, "success", $v); } }
       $v = !!((tone === 'warning'));
-      if ($v !== $w[1] || !(1 in $w)) { $w[1] = $v; $dom.toggleClass($n0, "warning", $v); }
+      if ($v !== $w[1] || !(1 in $w)) { $w[1] = $v; if (!$h) { $dom.toggleClass($n0, "warning", $v); } }
     };
     const $ad = ($c0) => {
       $n0 = $c0;
@@ -30,8 +30,7 @@ customElements.define("app-badge", class extends FudicElement {
       },
       h: () => {
         $ad($dom.firstElementChild($shadow));
-        $w[0] = !!((tone === 'success'));
-        $w[1] = !!((tone === 'warning'));
+        $a(true);
         $s();
       },
       u: ($p) => { if (2 in $p) tone = $p[2] ?? ('neutral'); $a(); },

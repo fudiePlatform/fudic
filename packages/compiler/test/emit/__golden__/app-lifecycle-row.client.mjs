@@ -25,10 +25,10 @@ customElements.define("app-lifecycle-row", class extends FudicElement {
   });
 
       const $s = () => {};
-      const $a = () => {
+      const $a = ($h) => {
         let $v;
         $v = String((label) ?? '');
-        if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; $dom.setText($n1, $v); }
+        if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; if (!$h) { $dom.setText($n1, $v); } }
       };
       const $ad = ($c0) => {
         $n0 = $c0;
@@ -46,7 +46,7 @@ customElements.define("app-lifecycle-row", class extends FudicElement {
         },
         h: () => {
           $ad($dom.firstElementChild($shadow));
-          $w[0] = String((label) ?? '');
+          $a(true);
           $s();
           $hk.run("afterHydrate", $hh);
         },

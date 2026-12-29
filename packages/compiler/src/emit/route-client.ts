@@ -348,7 +348,8 @@ function buildRouteClientModule(
   w.line('');
   w.appendWriter(bodies.decls);
   writeClosure(w, '$s', bodies.hook);
-  writeClosure(w, '$a', bodies.apply, 'let $v;');
+  const records = em.recorded.length > 0;
+  writeClosure(w, '$a', records ? bodies.recording : bodies.apply, 'let $v;', records ? '$h' : '');
   if (renews) w.line(`const $u = () => { ${renderPass(em.inPlace, reconcile)} };`);
   w.line('');
   w.line('return {');
@@ -358,8 +359,8 @@ function buildRouteClientModule(
   w.line('h: () => {');
   w.indent();
   runHooks(w, used, 'beforeHydrate');
-  writeAdopt(w, bodies);
-  w.appendWriter(em.recordings);
+  writeAdopt(w, bodies, () => w.appendWriter(bodies.adopt));
+  if (records) w.line('$a(true);');
   w.line('$s();');
   runHooks(w, used, 'afterHydrate');
   w.dedent();

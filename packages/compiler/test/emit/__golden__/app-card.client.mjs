@@ -24,53 +24,40 @@ customElements.define("app-card", class extends FudicElement {
         let $n6, $n7, $n8, $n9;
         const $r = [];
         const $d = []; // teardowns
-        const $a = () => {};
-        const $s = () => {};
-        const $mv = ($ref, $n) => { const $at = $ref === null ? $dom.lastChild($parent) === $n : $dom.nextSibling($n) === $ref; if (!$r.includes($n)) return $at ? $n : $ref; if ($at) return $n; if ($ref === null) $dom.append($parent, $n); else $dom.before($ref, $n); return $n; };
+        let $in = $parent;
+        const $go = ($c) => {
+          $n7 = $c; $c = $dom.nextElementSibling($c);
+          $r.push($n7);
+          return $c;
+        };
+        const $te = ($e) => {
+          $n9 = $e === null ? $dom.lastChild($in) : $dom.previousSibling($e);
+          $r.push($n9);
+          $n8 = $dom.previousSibling($n9);
+          $r.push($n8);
+          $n6 = $dom.previousSibling($n7);
+          $r.push($n6);
+          $e = $n6;
+          return $e;
+        };
         return {
           key: undefined,
           c: () => {
             const $f = $T0();
-            let $c = $dom.firstElementChild($f);
-            $n7 = $c; $c = $dom.nextElementSibling($c);
-            $r.push($n7);
-            $n9 = $dom.lastChild($f);
-            $r.push($n9);
-            $n8 = $dom.previousSibling($n9);
-            $r.push($n8);
-            $n6 = $dom.previousSibling($n7);
-            $r.push($n6);
-            $a();
+            $in = $f;
+            $go($dom.firstElementChild($f));
+            $te(null);
           },
-          h: ($c) => {
-            $n7 = $c; $c = $dom.nextElementSibling($c);
-            $r.push($n7);
-            return $c;
-          },
-          t: ($e) => {
-            $n9 = $e === null ? $dom.lastChild($parent) : $dom.previousSibling($e);
-            $r.push($n9);
-            $n8 = $dom.previousSibling($n9);
-            $r.push($n8);
-            $n6 = $dom.previousSibling($n7);
-            $r.push($n6);
-            $e = $n6;
-            return $e;
-          },
+          h: $go,
+          t: $te,
           m: ($ref = $anchor) => {
             $anchor = $ref;
-            for (const $n of [$n6, $n7, $n8, $n9]) $mv($anchor, $n);
+            $dom.mount($parent, $r, $anchor, [$n6, $n7, $n8, $n9]);
           },
-          s: $s,
-          u: () => { $a(); },
-          move: ($ref) => {
-            $ref = $mv($ref, $n9);
-            $ref = $mv($ref, $n8);
-            $ref = $mv($ref, $n7);
-            $ref = $mv($ref, $n6);
-            return $ref;
-          },
-          r: () => { $d.forEach(($f) => $f()); for (const $n of $r) $dom.remove($n); },
+          s: () => {},
+          u: () => {  },
+          move: ($ref) => $dom.move($parent, $r, $ref, [$n6, $n7, $n8, $n9]),
+          r: () => $dom.drop($r, $d, []),
         };
       };
       const $q0 = () => (expanded() ? 0 : -1);
@@ -91,86 +78,72 @@ customElements.define("app-card", class extends FudicElement {
         let $n12, $n13;
         const $r = [];
         const $d = []; // teardowns
-        const $a = () => {};
-        const $s = () => {};
-        const $mv = ($ref, $n) => { const $at = $ref === null ? $dom.lastChild($parent) === $n : $dom.nextSibling($n) === $ref; if (!$r.includes($n)) return $at ? $n : $ref; if ($at) return $n; if ($ref === null) $dom.append($parent, $n); else $dom.before($ref, $n); return $n; };
+        let $in = $parent;
+        const $go = ($c) => {
+          return $c;
+        };
+        const $te = ($e) => {
+          $n13 = $e === null ? $dom.lastChild($in) : $dom.previousSibling($e);
+          $r.push($n13);
+          $n12 = $dom.previousSibling($n13);
+          $r.push($n12);
+          $e = $n12;
+          return $e;
+        };
         return {
           key: undefined,
           c: () => {
             const $f = $T1();
-            let $c = $dom.firstElementChild($f);
-            $n13 = $dom.lastChild($f);
-            $r.push($n13);
-            $n12 = $dom.previousSibling($n13);
-            $r.push($n12);
-            $a();
+            $in = $f;
+            $go($dom.firstElementChild($f));
+            $te(null);
           },
-          h: ($c) => {
-            return $c;
-          },
-          t: ($e) => {
-            $n13 = $e === null ? $dom.lastChild($parent) : $dom.previousSibling($e);
-            $r.push($n13);
-            $n12 = $dom.previousSibling($n13);
-            $r.push($n12);
-            $e = $n12;
-            return $e;
-          },
+          h: $go,
+          t: $te,
           m: ($ref = $anchor) => {
             $anchor = $ref;
-            for (const $n of [$n12, $n13]) $mv($anchor, $n);
+            $dom.mount($parent, $r, $anchor, [$n12, $n13]);
           },
-          s: $s,
-          u: () => { $a(); },
-          move: ($ref) => {
-            $ref = $mv($ref, $n13);
-            $ref = $mv($ref, $n12);
-            return $ref;
-          },
-          r: () => { $d.forEach(($f) => $f()); for (const $n of $r) $dom.remove($n); },
+          s: () => {},
+          u: () => {  },
+          move: ($ref) => $dom.move($parent, $r, $ref, [$n12, $n13]),
+          r: () => $dom.drop($r, $d, []),
         };
       };
       const $b2 = ($parent, $anchor) => {
         let $n14, $n15;
         const $r = [];
         const $d = []; // teardowns
-        const $a = () => {};
-        const $s = () => {};
-        const $mv = ($ref, $n) => { const $at = $ref === null ? $dom.lastChild($parent) === $n : $dom.nextSibling($n) === $ref; if (!$r.includes($n)) return $at ? $n : $ref; if ($at) return $n; if ($ref === null) $dom.append($parent, $n); else $dom.before($ref, $n); return $n; };
+        let $in = $parent;
+        const $go = ($c) => {
+          return $c;
+        };
+        const $te = ($e) => {
+          $n15 = $e === null ? $dom.lastChild($in) : $dom.previousSibling($e);
+          $r.push($n15);
+          $n14 = $dom.previousSibling($n15);
+          $r.push($n14);
+          $e = $n14;
+          return $e;
+        };
         return {
           key: undefined,
           c: () => {
             const $f = $T2();
-            let $c = $dom.firstElementChild($f);
-            $n15 = $dom.lastChild($f);
-            $r.push($n15);
-            $n14 = $dom.previousSibling($n15);
-            $r.push($n14);
-            $a();
+            $in = $f;
+            $go($dom.firstElementChild($f));
+            $te(null);
           },
-          h: ($c) => {
-            return $c;
-          },
-          t: ($e) => {
-            $n15 = $e === null ? $dom.lastChild($parent) : $dom.previousSibling($e);
-            $r.push($n15);
-            $n14 = $dom.previousSibling($n15);
-            $r.push($n14);
-            $e = $n14;
-            return $e;
-          },
+          h: $go,
+          t: $te,
           m: ($ref = $anchor) => {
             $anchor = $ref;
-            for (const $n of [$n14, $n15]) $mv($anchor, $n);
+            $dom.mount($parent, $r, $anchor, [$n14, $n15]);
           },
-          s: $s,
-          u: () => { $a(); },
-          move: ($ref) => {
-            $ref = $mv($ref, $n15);
-            $ref = $mv($ref, $n14);
-            return $ref;
-          },
-          r: () => { $d.forEach(($f) => $f()); for (const $n of $r) $dom.remove($n); },
+          s: () => {},
+          u: () => {  },
+          move: ($ref) => $dom.move($parent, $r, $ref, [$n14, $n15]),
+          r: () => $dom.drop($r, $d, []),
         };
       };
       const $q1 = () => (expanded() ? 0 : 1);
@@ -190,87 +163,86 @@ customElements.define("app-card", class extends FudicElement {
         $d.push($sub(expanded, $u));
         if ($written(expanded)) { for (const $i of [0, 1]) delete $w[$i]; $u(); }
       };
-      const $a = () => {
+      const $a = ($h) => {
         let $v;
         $v = !!((variant === 'highlight'));
-        if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; $dom.toggleClass($n0, "highlight", $v); }
+        if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; if (!$h) { $dom.toggleClass($n0, "highlight", $v); } }
         $v = String((title) ?? '');
-        if ($v !== $w[1] || !(1 in $w)) { $w[1] = $v; $dom.setText($n5, $v); }
+        if ($v !== $w[1] || !(1 in $w)) { $w[1] = $v; if (!$h) { $dom.setText($n5, $v); } }
       };
       const $u = () => { $a(); $u0(); $u1(); };
+      const $ad = ($c0, $new) => {
+        $n0 = $c0;
+        {
+          let $c1 = $dom.firstElementChild($n0);
+          $n1 = $c1; $c1 = $dom.nextElementSibling($c1);
+          {
+            let $c2 = $dom.firstElementChild($n1);
+            $n4 = $c2;
+            $n5 = $dom.lastChild($n4);
+            $n5 = $dom.textAt($n4, $n5, null);
+          }
+          {
+            const $q = $q0();
+            const $i = $f0($q, null);
+            if ($i !== null) {
+              if ($new) {
+                $i.c();
+              } else {
+                $c1 = $i.h($c1);
+              }
+              $i.s();
+              $k0.push($i);
+            }
+            $x0 = $q;
+          }
+          $n3 = $c1;
+          if ($new) {
+            $live($n3, ["ghost"], $shadow);
+          }
+          {
+            const $q = $q1();
+            const $i = $f1($q, null);
+            if ($i !== null) {
+              if ($new) {
+                $i.c();
+              } else {
+                $i.h(null);
+              }
+              $i.s();
+              $k1.push($i);
+            }
+            $x1 = $q;
+          }
+          $n11 = $dom.lastChild($n3);
+          if ($new) {
+            for (const $i of $k1) $i.m($n11);
+          } else {
+            $n16 = $n11;
+            for (let $j = $k1.length - 1; $j >= 0; $j -= 1) $n16 = $k1[$j].t($n16);
+          }
+          $n2 = $dom.previousSibling($n3);
+          if ($new) {
+            for (const $i of $k0) $i.m($n2);
+          } else {
+            $n17 = $n2;
+            for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n17 = $k0[$j].t($n17);
+          }
+        }
+      };
 
       return {
         c: () => {
           $dom.append($shadow, $T3());
-          let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0;
-          {
-            let $c1 = $dom.firstElementChild($n0);
-            $n1 = $c1; $c1 = $dom.nextElementSibling($c1);
-            {
-              let $c2 = $dom.firstElementChild($n1);
-              $n4 = $c2;
-              $n5 = $dom.lastChild($n4);
-              $n5 = $dom.textAt($n4, $n5, null);
-            }
-            {
-              const $q = $q0();
-              const $i = $f0($q, null);
-              if ($i !== null) { $i.c(); $i.s(); $k0.push($i); }
-              $x0 = $q;
-            }
-            $n3 = $c1;
-            $live($n3, ["ghost"], $shadow);
-            {
-              const $q = $q1();
-              const $i = $f1($q, null);
-              if ($i !== null) { $i.c(); $i.s(); $k1.push($i); }
-              $x1 = $q;
-            }
-            $n11 = $dom.lastChild($n3);
-            for (const $i of $k1) $i.m($n11);
-            $n2 = $dom.previousSibling($n3);
-            for (const $i of $k0) $i.m($n2);
-          }
+          $ad($dom.firstElementChild($shadow), true);
           $a();
           $s();
         },
         h: () => {
           $painted(() => {
-            let $c0 = $dom.firstElementChild($shadow);
-            $n0 = $c0;
-            {
-              let $c1 = $dom.firstElementChild($n0);
-              $n1 = $c1; $c1 = $dom.nextElementSibling($c1);
-              {
-                let $c2 = $dom.firstElementChild($n1);
-                $n4 = $c2;
-                $n5 = $dom.lastChild($n4);
-                $n5 = $dom.textAt($n4, $n5, null);
-              }
-              {
-                const $q = $q0();
-                const $i = $f0($q, null);
-                if ($i !== null) { $c1 = $i.h($c1); $i.s(); $k0.push($i); }
-                $x0 = $q;
-              }
-              $n3 = $c1;
-              {
-                const $q = $q1();
-                const $i = $f1($q, null);
-                if ($i !== null) { $i.h(null); $i.s(); $k1.push($i); }
-                $x1 = $q;
-              }
-              $n11 = $dom.lastChild($n3);
-              $n16 = $n11;
-              for (let $j = $k1.length - 1; $j >= 0; $j -= 1) $n16 = $k1[$j].t($n16);
-              $n2 = $dom.previousSibling($n3);
-              $n17 = $n2;
-              for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n17 = $k0[$j].t($n17);
-            }
+            $ad($dom.firstElementChild($shadow));
           });
-          $w[0] = !!((variant === 'highlight'));
-          $w[1] = String((title) ?? '');
+          $a(true);
           $s();
         },
         u: ($p) => { if (2 in $p) title = $p[2]; if (3 in $p) variant = $p[3] ?? ('default'); $u(); },

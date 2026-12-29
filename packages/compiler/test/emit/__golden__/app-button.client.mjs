@@ -18,14 +18,14 @@ customElements.define("app-button", class extends FudicElement {
       const $s = () => {
         $n0 && $d.push($dom.event($n0, "click", onClick));
       };
-      const $a = () => {
+      const $a = ($h) => {
         let $v;
         $v = (disabled);
-        if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; if ($v === true) $dom.setAttr($n0, "disabled", ''); else if ($v !== false && $v != null) $dom.setAttr($n0, "disabled", String($v)); else $dom.removeAttr($n0, "disabled"); }
+        if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; if (!$h) { if ($v === true) $dom.setAttr($n0, "disabled", ''); else if ($v !== false && $v != null) $dom.setAttr($n0, "disabled", String($v)); else $dom.removeAttr($n0, "disabled"); } }
         $v = !!((variant === 'primary'));
-        if ($v !== $w[1] || !(1 in $w)) { $w[1] = $v; $dom.toggleClass($n0, "primary", $v); }
+        if ($v !== $w[1] || !(1 in $w)) { $w[1] = $v; if (!$h) { $dom.toggleClass($n0, "primary", $v); } }
         $v = !!((variant === 'ghost'));
-        if ($v !== $w[2] || !(2 in $w)) { $w[2] = $v; $dom.toggleClass($n0, "ghost", $v); }
+        if ($v !== $w[2] || !(2 in $w)) { $w[2] = $v; if (!$h) { $dom.toggleClass($n0, "ghost", $v); } }
       };
       const $ad = ($c0) => {
         $n0 = $c0;
@@ -40,9 +40,7 @@ customElements.define("app-button", class extends FudicElement {
         },
         h: () => {
           $ad($dom.firstElementChild($shadow));
-          $w[0] = (disabled);
-          $w[1] = !!((variant === 'primary'));
-          $w[2] = !!((variant === 'ghost'));
+          $a(true);
           $s();
         },
         u: ($p) => { if (2 in $p) variant = $p[2] ?? ('primary'); if (3 in $p) disabled = $p[3] ?? (false); $a(); },

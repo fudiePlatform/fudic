@@ -8,7 +8,7 @@
  */
 
 import { NS, type Ns } from './ns.js';
-import { type DomClient, type LiveProperty } from './dom.js';
+import { type DomClient, type LiveProperty, type MovedBlock } from './dom.js';
 import { guardUrl, iconUrl } from './url.js';
 import { htmlOf } from './html.js';
 import { trustedHtmlOf } from './trusted.js';
@@ -34,6 +34,16 @@ function applyClass(el: Element, diff: ClassDiff): void {
 
 /** The sprite of the page as it is now, off the preload its `<head>` has; `''` when it has none. */
 const pageSprite = (): string => document.querySelector('link[data-fud-icons]')?.getAttribute('href') ?? '';
+
+/** One root of a block in front of `ref`, and the reference for the root before it (`DomClient.move`). */
+function place(parent: Node, own: readonly Node[], ref: Node | null, node: Node): Node | null {
+  const there = ref === null ? parent.lastChild === node : node.nextSibling === ref;
+  if (!own.includes(node)) return there ? node : ref;
+  if (there) return node;
+  if (ref === null) parent.appendChild(node);
+  else (ref as ChildNode).before(node);
+  return node;
+}
 
 export const browserDom: DomClient<Node> = {
   element(tag: string, ns: Ns = 'html'): Node {
@@ -101,6 +111,22 @@ export const browserDom: DomClient<Node> = {
   },
   before(anchor: Node, node: Node): void {
     (anchor as ChildNode).before(node);
+  },
+  move(parent: Node, own: readonly Node[], ref: Node | null, roots: readonly (Node | readonly MovedBlock<Node>[])[]): Node | null {
+    let at = ref;
+    for (const root of roots.toReversed()) {
+      if (Array.isArray(root)) for (const block of (root as readonly MovedBlock<Node>[]).toReversed()) at = block.move(at);
+      else at = place(parent, own, at, root as Node);
+    }
+    return at;
+  },
+  mount(parent: Node, own: readonly Node[], ref: Node | null, nodes: readonly Node[]): void {
+    for (const node of nodes) place(parent, own, ref, node);
+  },
+  drop(own: readonly Node[], teardowns: readonly (() => void)[], nested: readonly (readonly { r(): void }[])[]): void {
+    for (const off of teardowns) off();
+    for (const blocks of nested) for (const block of blocks) block.r();
+    for (const node of own) (node as ChildNode).remove();
   },
   remove(node: Node): void {
     (node as ChildNode).remove();

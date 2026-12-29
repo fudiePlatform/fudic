@@ -562,7 +562,8 @@ function buildComponentClientModule(
   // `$a` — the only place a value reaches a node. `c` calls it after adopting its clone and `u`
   // after reassigning, so create and update converge here and cannot drift apart; that the
   // invariant holds is checkable by looking at the chunk.
-  writeClosure(w, '$a', bodies.apply, 'let $v;');
+  const records = em.recorded.length > 0;
+  writeClosure(w, '$a', records ? bodies.recording : bodies.apply, 'let $v;', records ? '$h' : '');
   // `$u` — one rendering pass: the values, then the reconciliation of every construct. It
   // is extracted only when something subscribes to it, because it is the SAME body `u` runs
   // and a component with no signal of its own would pay a closure to say so.
@@ -573,16 +574,18 @@ function buildComponentClientModule(
   // the cursor. Then `c` and `h` differ only in the clone and the values, and repeating the
   // walk in each would only be bytes.
   const from = em.start;
-  const shared = bodies.registries.length === 0 && !bodies.create.empty && bodies.create.toString() === bodies.adopt.toString();
+  const merged = bodies.create.empty ? null : bodies.create.mergedWith(bodies.adopt, '$new');
+  const shared = merged !== null;
   // Its lines are the shadow root's descent: a walk nobody needs goes, with its calls.
   if (shared) {
-    w.descentLine(em.top, 'open', `const $ad = (${from?.cursor ?? ''}) => {`).indent().appendWriter(bodies.create);
+    w.descentLine(em.top, 'open', `const $ad = (${[...(from === null ? [] : [from.cursor]), ...(merged.split ? ['$new'] : [])].join(', ')}) => {`).indent().appendWriter(merged.writer);
     w.dedent().descentLine(em.top, 'close', '};');
   } else {
     // Walked in `c` and `h` themselves, among lines that are not the walk's.
     em.top.holdsMore();
   }
-  const adopted = (at: 'created' | 'painted'): string => `$ad(${from?.[at] ?? ''});`;
+  const adopted = (at: 'created' | 'painted'): string =>
+    `$ad(${[...(from === null ? [] : [from[at]]), ...(merged?.split === true && at === 'created' ? ['true'] : [])].join(', ')});`;
   const opening = (at: 'created' | 'painted'): string | undefined => (from === null ? undefined : `let ${from.cursor} = ${from[at]};`);
   w.line('');
   w.line('return {');
@@ -614,10 +617,16 @@ function buildComponentClientModule(
   w.indent();
   // The server's DOM, nothing adopted yet; then adopted and hooked up.
   runHooks(w, used, 'beforeHydrate');
-  if (shared) w.descentLine(em.top, 'call', adopted('painted'));
-  else writeAdopt(w, bodies, opening('painted'));
+  if (shared) writeAdopt(w, bodies, () => w.descentLine(em.top, 'call', adopted('painted')));
+  else {
+    writeAdopt(w, bodies, () => {
+      const head = opening('painted');
+      if (head !== undefined) w.line(head);
+      w.appendWriter(bodies.adopt);
+    });
+  }
   // What each value reads in the browser, so the first update writes only what it moves.
-  w.appendWriter(em.recordings);
+  if (records) w.line('$a(true);');
   w.line('$s();');
   runHooks(w, used, 'afterHydrate');
   w.dedent();
@@ -764,13 +773,12 @@ export function ownedTeardown(owns: boolean): string {
  */
 export function writeAdopt(
   w: CodeWriter,
-  bodies: { readonly adopt: CodeWriter; readonly registries: readonly string[] },
-  head?: string,
+  bodies: { readonly registries: readonly string[] },
+  walk: () => void,
 ): void {
   const wrapped = bodies.registries.length > 0;
   if (wrapped) w.line('$painted(() => {').indent();
-  if (head !== undefined) w.line(head);
-  w.appendWriter(bodies.adopt);
+  walk();
   if (!wrapped) return;
   w.dedent();
   w.line('});');
@@ -849,12 +857,12 @@ export function lines(body: CodeWriter): string {
  * block: a component that hooks up nothing, or has no value to apply, should not pay three
  * lines of chunk to say so.
  */
-export function writeClosure(w: CodeWriter, name: string, body: CodeWriter, head?: string): void {
+export function writeClosure(w: CodeWriter, name: string, body: CodeWriter, head?: string, params = ''): void {
   if (body.empty) {
     w.line(`const ${name} = () => {};`);
     return;
   }
-  w.line(`const ${name} = () => {`);
+  w.line(`const ${name} = (${params}) => {`);
   w.indent();
   if (head !== undefined) w.line(head);
   w.appendWriter(body);

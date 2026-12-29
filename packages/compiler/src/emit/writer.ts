@@ -183,6 +183,47 @@ const visible = (l: Line): boolean => {
   return l.unlessEmpty !== true || l.segments.some((s) => s.list !== undefined && listText(s.list) !== '');
 };
 
+/** Two paths written as one, and whether any line belongs to only one of them. */
+export interface MergedPaths {
+  readonly writer: CodeWriter;
+  readonly split: boolean;
+}
+
+/** The longest run of lines two lists have in common, in order, as index pairs. */
+function commonLines(a: readonly string[], b: readonly string[]): readonly (readonly [number, number])[] {
+  const longest = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i -= 1) {
+    for (let j = b.length - 1; j >= 0; j -= 1) {
+      longest[i]![j] = a[i] === b[j] ? longest[i + 1]![j + 1]! + 1 : Math.max(longest[i + 1]![j]!, longest[i]![j + 1]!);
+    }
+  }
+  const out: [number, number][] = [];
+  let [i, j] = [0, 0];
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) out.push([i++, j++]);
+    else if (longest[i + 1]![j]! >= longest[i]![j + 1]!) i += 1;
+    else j += 1;
+  }
+  return out;
+}
+
+/** Strings, templates and regular expressions out of the way of a count of braces. */
+const QUOTED = /'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/gu;
+
+/** Whether these lines can go inside an `if`: they close what they open, and declare for nobody else. */
+function standsAlone(lines: readonly Line[]): boolean {
+  let depth = 0;
+  for (const l of lines) {
+    const text = l.segments.map((s) => (s.of === undefined && s.list === undefined ? s.text : '')).join('');
+    if (depth === 0 && /^\s*(?:let|const|var|function|class)\b/u.test(text)) return false;
+    for (const brace of text.replace(QUOTED, '').match(/[{}]/gu) ?? []) {
+      depth += brace === '{' ? 1 : -1;
+      if (depth < 0) return false;
+    }
+  }
+  return depth === 0;
+}
+
 const wholeName = (name: string): RegExp => new RegExp(`(?<![\\w$])${name.replaceAll('$', '\\$')}(?![\\w$])`, 'u');
 
 export class CodeWriter {
@@ -290,6 +331,52 @@ export class CodeWriter {
       this.#lines.push({ ...l, indent: l.segments.length === 0 ? 0 : this.#depth + l.indent });
     }
     return this;
+  }
+
+  /**
+   * Two bodies that walk the same tree, as one: the lines they share once, in their order, and the
+   * ones only one of them has behind `flag`, which is true for `self`. Each path still runs exactly
+   * its own lines, one after another, so nothing about either changes but where it is written.
+   *
+   * `null` when that cannot be said of the text: a run of lines that opens a brace it does not close,
+   * or declares a name for the lines after it, cannot go inside an `if`.
+   */
+  mergedWith(other: CodeWriter, flag: string): MergedPaths | null {
+    const ids = new Map<object, number>();
+    const id = (o: object): number => ids.get(o) ?? (ids.set(o, ids.size), ids.size - 1);
+    const keyOf = (l: Line): string =>
+      JSON.stringify([
+        l.into === undefined ? '' : `${id(l.into.adopted)} ${l.into.role}`,
+        // An anchor to the source with no text of its own is no difference between two lines.
+        l.segments.flatMap((s) => (s.of !== undefined ? [id(s.of.of), s.of.cursor] : s.list !== undefined ? [id(s.list)] : s.text === '' ? [] : [s.text])),
+      ]);
+    const [mine, theirs] = [this.#lines, other.#lines];
+    const pairs = commonLines(mine.map(keyOf), theirs.map(keyOf));
+    const writer = new CodeWriter();
+    const put = (lines: readonly Line[], deeper: number): void => {
+      for (const l of lines) writer.#lines.push({ ...l, indent: l.indent + deeper });
+    };
+    let split = false;
+    let [i, j] = [0, 0];
+    for (const [a, b] of [...pairs, [mine.length, theirs.length] as const]) {
+      const [here, there] = [mine.slice(i, a), theirs.slice(j, b)];
+      if (here.length + there.length > 0) {
+        if (!standsAlone(here) || !standsAlone(there)) return null;
+        split = true;
+        const depth = (here[0] ?? there[0])!.indent;
+        const brace = (text: string): number => writer.#lines.push({ indent: depth, segments: [{ text }] });
+        brace(here.length > 0 ? `if (${flag}) {` : `if (!${flag}) {`);
+        put(here.length > 0 ? here : there, 1);
+        if (here.length > 0 && there.length > 0) {
+          brace('} else {');
+          put(there, 1);
+        }
+        brace('}');
+      }
+      if (a < mine.length) put([mine[a]!], 0);
+      [i, j] = [a + 1, b + 1];
+    }
+    return { writer, split };
   }
 
   /** Whether nothing has been written yet — an empty body is emitted as `() => {}`. */

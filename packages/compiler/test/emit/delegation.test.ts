@@ -41,9 +41,11 @@ describe('delegation — the emit (§6.12, invariant 3)', () => {
     expect(client).toContain('$n0 && $d.push($dom.event($n0, "click"');
   });
 
-  it('registers the row in both branches: created and adopted alike', () => {
-    // Two markers per row — the cell and the button — and both in `c` and in `h`.
-    expect(count(client, '$t0.set(')).toBe(4);
+  it('registers the row however it came: created and adopted share the walk', () => {
+    // Two markers per row — the cell and the button — in the one walk `c` and `h` run.
+    expect(count(client, '$t0.set(')).toBe(2);
+    expect(client).toContain('h: $go,');
+    expect(client).toContain('$go($dom.firstElementChild($f)');
   });
 
   it('registers a GETTER and never the value, so `u` needs no wiring at all', () => {
@@ -63,7 +65,7 @@ describe('delegation — the emit (§6.12, invariant 3)', () => {
   it('takes back nothing when a row leaves: there is no removeEventListener to write', () => {
     expect(client).not.toContain('removeEventListener');
     // `r()` of the row is teardowns plus node removal, and the table is not in it.
-    expect(client).toContain('r: () => { $d.forEach(($f) => $f()); for (const $n of $r) $dom.remove($n); }');
+    expect(client).toContain('r: () => $dom.drop($r, $d, []),');
   });
 });
 
