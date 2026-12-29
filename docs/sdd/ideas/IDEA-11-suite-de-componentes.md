@@ -121,7 +121,6 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
   común, así que su página ya no los enseña.
 - WAVE marca como sospechoso un enlace cuyo texto es solo «Button» o «Link». Por eso el menú en inglés dice
   «Buttons». Pasará igual con otros.
-- `packages/guide/input.css` anima `border-color`, que da el aviso de Lighthouse sobre animaciones.
 
 ### Trampas del entorno
 
@@ -358,8 +357,7 @@ componente. Sirve para ver **qué** hace falta y qué falló, no para traer cód
 Tres fallos que allí ya se pagaron, en `docs/` de ese repositorio:
 
 - **Animar `background-color`, `border-color` o `box-shadow` da el aviso de Lighthouse** y empeora el INP. Lo
-  arreglaron con un `::before` que solo anima `opacity`. Aquí queda uno igual: `packages/guide/input.css`
-  anima `border-color`. **Está por arreglar.**
+  arreglaron con un `::before` que solo anima `opacity`.
 - **El foco no se anima:** aparece al instante.
 - **El hueco del error y de la ayuda se reserva**, para que el formulario no salte cuando salen.
 

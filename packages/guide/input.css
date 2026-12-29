@@ -10,7 +10,6 @@
   background: var(--guide-surface);
   border: 1px solid var(--guide-line);
   border-radius: var(--guide-radius-md);
-  transition: border-color var(--guide-duration-fast) var(--guide-easing);
 }
 
 :where(input):focus-visible {
