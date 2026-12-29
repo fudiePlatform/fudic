@@ -137,6 +137,32 @@ describe('a gesture on a control', () => {
   });
 });
 
+describe('what comes up on load, pressed while it is on its way', () => {
+  const press = (el: Element): boolean =>
+    el.shadowRoot!.appendChild(document.createElement('b')).dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, cancelable: true }));
+
+  it('hears every press once it is up, in their order, and once each', async () => {
+    let arrive!: () => void;
+    page({ controls: ['x-field'], tree: { 'x-owner': ['x-field'] }, state: [[0, 0, 0], []] });
+    const owner = host('x-owner', 0, app);
+    const field = host('x-field', 1, owner.shadowRoot!);
+    field.setAttribute('aria-label', 'All the days');
+    const up = run({ 'x-owner': new Promise((resolve) => (arrive = resolve)) });
+    await settle();
+    // The field is up, and who has to hear it is not.
+    expect(up).toEqual(['x-field']);
+    press(field);
+    press(field);
+    await settle();
+    expect(up).toEqual(['x-field']);
+    arrive();
+    await settle();
+    expect(up).toEqual(['x-field', 'x-owner', 'x-field clicked', 'x-owner clicked', 'x-field clicked', 'x-owner clicked']);
+    press(field);
+    expect(up.slice(6)).toEqual(['x-field clicked', 'x-owner clicked']);
+  });
+});
+
 describe('a form that is sent', () => {
   it('waits for its controls, and the page hears it once', async () => {
     page({ controls: ['x-field'], state: [[0, 0, 0, 0], []] });

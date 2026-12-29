@@ -46,6 +46,11 @@ export interface CaptureConfig {
   /** Path 3 — nothing to do but say so. */
   readonly onShared: (host: Element, id: number) => void;
   /**
+   * A host on its way up that no gesture asked for: the page raised it on load. Settled once it is up.
+   * A gesture on it waits as any other: its listeners are not there yet. Absent, none is.
+   */
+  readonly coming?: (id: number) => Promise<void> | undefined;
+  /**
    * Whether a host listens AROUND its child hosts (`fud-around`, SDD-85 decision 43): an
    * `@event` on an element that is, or holds, one of them. Absent, no host does.
    */
@@ -93,9 +98,10 @@ function targeted(
 }
 
 const NOBODY = (): boolean => false;
+const NOTHING_COMING = (): undefined => undefined;
 
 export function createCapturer(config: CaptureConfig): (event: Event) => void {
-  const { state, registry, onCold, onShared, withhold, replayer, listensAround = NOBODY, isControl = NOBODY } = config;
+  const { state, registry, onCold, onShared, withhold, replayer, listensAround = NOBODY, isControl = NOBODY, coming = NOTHING_COMING } = config;
   /**
    * The gestures that landed on an instance while its path 2 is in flight, in arrival order.
    *
@@ -105,7 +111,7 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
    */
   const pending = new Map<number, (() => void)[]>();
   /** Not hydrated, or hydrating: what a gesture still has to wait for. */
-  const notUp = (id: number): boolean => !state.hydrated.has(id) || pending.has(id);
+  const notUp = (id: number): boolean => !state.hydrated.has(id) || pending.has(id) || coming(id) !== undefined;
 
   /** Hold a gesture, and hand back its turn: repeated, and for an Escape, what the browser does. */
   const hold = (event: Event, target: EventTarget): (() => void) => {
@@ -131,6 +137,17 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
     queue.push(() => {
       target.removeEventListener('change', late, true);
     });
+  };
+  /** The first gesture that waits for a host, and the turn of it and of the ones behind it. */
+  const waitFor = (id: number, event: Event, target: EventTarget): (() => void) => {
+    const waiting = [hold(event, target)];
+    holdChange(event, target, waiting);
+    pending.set(id, waiting);
+    return () => {
+      // Out of the queue BEFORE replaying, so each replay re-enters as path 1.
+      pending.delete(id);
+      for (const replay of waiting) replay();
+    };
   };
   /**
    * An Escape this capturer does not hold, with gestures still waiting: the focus is not always in
@@ -160,6 +177,12 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
       holdChange(event, hit.target, queue);
       return;
     }
+    const flying = coming(id);
+    if (flying !== undefined) {
+      const turn = waitFor(id, event, hit.target);
+      void flying.then(turn, turn);
+      return;
+    }
     if (state.hydrated.has(id)) {
       behind(event);
       return; // PATH 1
@@ -176,13 +199,6 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
 
     // PATH 2. The half-done gesture must not take effect: it is replayed in full once
     // everything the user's handler presupposes alive is alive.
-    const waiting = [hold(event, hit.target)];
-    holdChange(event, hit.target, waiting);
-    pending.set(id, waiting);
-    onCold(hit.host, id, () => {
-      // Out of the queue BEFORE replaying, so each replay re-enters as path 1.
-      pending.delete(id);
-      for (const replay of waiting) replay();
-    });
+    onCold(hit.host, id, waitFor(id, event, hit.target));
   };
 }

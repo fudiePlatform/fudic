@@ -343,6 +343,7 @@ export function startHydration(
     onCold: (host, id, replay) => {
       void raise(host, id, replay);
     },
+    coming: (id) => coming.get(id),
     onShared: (host, id) => {
       // Nothing was downloaded and nothing waited: the instance was ready before the click.
       report(id, host.localName, '0.0', 'shared-chunk');
