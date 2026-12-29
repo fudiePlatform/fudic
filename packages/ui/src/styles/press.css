@@ -1,16 +1,19 @@
 /* How everything that is pressed looks: fud-button and the ones made of it, and fud-link-button, which
-   is an <a>. What it does is each one's own; the look is written here and nowhere else. */
+   is an <a>. What it does is each one's own; the look is written here and nowhere else.
 
-:host {
+   As in the guide, every selector goes inside :where(): it weighs nothing, and any rule of whoever uses
+   the library wins over it. Between two of these the last one wins, so the order matters. */
+
+:where(:host) {
   position: relative;
   display: inline-block;
 }
 
-:host([data-block]) {
+:where(:host([data-block])) {
   display: block;
 }
 
-.press {
+:where(.press) {
   position: relative;
   box-sizing: border-box;
   display: inline-flex;
@@ -28,60 +31,66 @@
   border-radius: var(--guide-radius-md);
 }
 
-.press:hover {
-  color: var(--guide-on-accent);
-  text-decoration: none;
+:where(.press:hover) {
   filter: brightness(1.08);
 }
 
-.press.secondary {
+:where(.press.secondary) {
   color: var(--guide-ink);
   background: var(--guide-surface);
   border-color: var(--guide-line);
 }
 
-.press.ghost {
+:where(.press.ghost) {
   color: var(--guide-accent);
   background: transparent;
 }
 
-.press.danger {
+:where(.press.danger) {
   color: var(--guide-on-danger);
   background: var(--guide-danger);
 }
 
-.press.sm {
+:where(.press.sm) {
   min-block-size: 2rem;
   padding: var(--guide-space-1) var(--guide-space-3);
   font-size: var(--guide-text-sm);
 }
 
-.press.lg {
+:where(.press.lg) {
   min-block-size: 3.25rem;
   padding: var(--guide-space-3) var(--guide-space-5);
   font-size: var(--guide-text-lg);
 }
 
-.press.icon {
+:where(.press.icon) {
   inline-size: 2.75rem;
   padding: 0;
 }
 
-.press.icon.sm {
+:where(.press.icon.sm) {
   inline-size: 2rem;
 }
 
-.press.icon.lg {
+:where(.press.icon.lg) {
   inline-size: 3.25rem;
 }
 
-.press.round {
+:where(.press.round) {
+  border-radius: var(--guide-radius-full);
+}
+
+/* The guide rounds a focused <a> its own way: what is pressed keeps its corners. */
+:where(.press):focus-visible {
+  border-radius: var(--guide-radius-md);
+}
+
+:where(.press.round):focus-visible {
   border-radius: var(--guide-radius-full);
 }
 
 /* A finger needs 44 by 44 pixels: the small one is drawn smaller, and a round one has no corners. */
-.press.sm::after,
-.press.round::after {
+:where(.press.sm, .press.round)::after {
   content: "";
   position: absolute;
   inset-block-start: 50%;
@@ -91,10 +100,10 @@
   transform: translate(-50%, -50%);
 }
 
-:dir(rtl).press::after {
+:where(.press:dir(rtl))::after {
   transform: translate(50%, -50%);
 }
 
-.press.block {
+:where(.press.block) {
   inline-size: 100%;
 }

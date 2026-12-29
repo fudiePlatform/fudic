@@ -67,6 +67,7 @@
     }
   },
   "devDependencies": {
+    "@fudic/compiler": "workspace:*",
     "@fudic/core": "workspace:*",
     "@fudic/dom": "workspace:*",
     "@fudic/forms": "workspace:*",

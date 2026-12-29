@@ -1241,6 +1241,9 @@ importers:
         specifier: workspace:*
         version: link:../guide
     devDependencies:
+      '@fudic/compiler':
+        specifier: workspace:*
+        version: link:../compiler
       '@fudic/core':
         specifier: workspace:*
         version: link:../core

@@ -67,6 +67,9 @@ El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delant
 - `loading` no es `disabled`: conserva el foco.
 - Nada dibujado dos veces. El aspecto de lo que se pulsa está en `packages/ui/src/styles/press.css`, que se
   adopta por nombre: `press`.
+- **Las hojas de `packages/ui/src/styles` pesan cero, como la guía:** todo lo que se selecciona va dentro de
+  `:where()`, `:host` incluido. Fuera solo quedan un estado (`:hover`) o un pseudoelemento. Lo comprueba
+  `library.test.ts` en cada hoja que haya. Entre dos reglas gana la última, así que el orden importa.
 - La cobertura no baja en ningún paquete, y el código nuevo nace al 100 %.
 - En la máquina de Pedro no se corren suites ni Playwright. En local, el fichero que se toca; el resto, en
   GitHub con el push.
