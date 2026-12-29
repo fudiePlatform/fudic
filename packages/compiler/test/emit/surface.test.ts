@@ -186,6 +186,13 @@ describe('shadowSurface (criterion 11)', () => {
     expect(literal.parts).toEqual(new Set(['a', 'b']));
   });
 
+  it('`parts`: what a component hands on from the one inside it, by the name it gives it', () => {
+    const handed = (value: string) =>
+      shadowSurface(graphOf('/c.fud', { '/c.fud': component('x-c', `<p exportparts="${value}">x</p>`) }), 'x-c').parts;
+    expect(handed('button: close, label,')).toEqual(new Set(['close', 'label']));
+    expect(handed('@data.p')).toBe('any');
+  });
+
   it('a tag that is not in the graph has an empty surface', () => {
     const none = shadowSurface(graph, 'x-none');
     expect(none.tags.size).toBe(0);

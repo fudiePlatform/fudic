@@ -418,7 +418,7 @@
   "examples/basic/src/routes/entrar.fud": {
     "kind": "route",
     "reactive": true,
-    "hydration": "eager",
+    "hydration": "gesture",
     "hydrates": []
   },
   "examples/basic/src/routes/espera.fud": {
@@ -686,7 +686,7 @@
   "examples/i18n/src/routes/index.fud": {
     "kind": "route",
     "reactive": true,
-    "hydration": "eager",
+    "hydration": "gesture",
     "hydrates": [
       "app-cart"
     ]
@@ -730,7 +730,7 @@
   "examples/workspace/apps/admin/src/routes/fallos.fud": {
     "kind": "route",
     "reactive": true,
-    "hydration": "eager",
+    "hydration": "gesture",
     "hydrates": []
   },
   "examples/workspace/apps/admin/src/routes/index.fud": {

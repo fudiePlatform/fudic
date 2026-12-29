@@ -497,6 +497,12 @@ describe('the contract, piece by piece (SDD-63)', () => {
     ).toMatchObject({ parts: ['label'], partsDynamic: true });
   });
 
+  it('reads the parts it hands on from a component inside it, by the name it gives them', () => {
+    const inside = (attribute: string) => contract(componentWith('  const a = "b";', `<b part="title"></b><x-button ${attribute}></x-button>`));
+    expect(inside('exportparts="button: close, icon"')).toMatchObject({ parts: ['title', 'close', 'icon'], partsDynamic: false });
+    expect(inside('exportparts=@(a)')).toMatchObject({ parts: ['title'], partsDynamic: true });
+  });
+
   describe('§6.5 — the tokens its `<style>` reads', () => {
     const withStyle = (css: string): string =>
       `@code {\n  const a = 1;\n}\n<head>\n  <style>${css}</style>\n</head>\n` +

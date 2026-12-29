@@ -123,18 +123,20 @@ describe('§6.9 — the marker delegates focus', () => {
   });
 });
 
-describe('§6.9 — the marker joins `eager`, and nothing else does', () => {
+describe('the marker joins `fud-controls`, and never `fud-eager`', () => {
   it('the page map lists the marked tag and only it', () => {
     const page = emitRouteModule(marked);
-    expect(page).toContain('const FUD_EAGER = ["app-input"];');
-    expect(page).toContain("$w.raw(jsonScript('fud-eager', FUD_EAGER));");
+    expect(page).toContain('const FUD_CONTROLS = ["app-input"];');
+    expect(page).toContain("$w.raw(jsonScript('fud-controls', FUD_CONTROLS));");
+    // Nobody has touched it yet: it is not downloaded.
+    expect(page).not.toContain('fud-eager');
     // The plain component of the same page hydrates too — and by gesture, not by this list.
     expect(page).not.toContain('app-plain"]');
   });
 
   it('a page with no control-component publishes no list at all', () => {
     const page = emitRouteModule(plain);
-    expect(page).not.toContain('FUD_EAGER');
-    expect(page).not.toContain('fud-eager');
+    expect(page).not.toContain('FUD_CONTROLS');
+    expect(page).not.toContain('fud-controls');
   });
 });

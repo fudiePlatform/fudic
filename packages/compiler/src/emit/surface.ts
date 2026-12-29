@@ -225,6 +225,17 @@ function allRuns(graph: DocumentGraph): readonly (readonly HtmlContent[])[] {
   ];
 }
 
+/**
+ * The names `exportparts` gives to the parts of the component it is written on: `button: close`
+ * hands `button` on as `close`, and a name alone keeps it.
+ */
+export function exportedParts(value: string): readonly string[] {
+  return value.split(',').flatMap((pair) => {
+    const name = pair.slice(pair.indexOf(':') + 1).trim();
+    return name === '' ? [] : [name];
+  });
+}
+
 /** The `part`s the page's components expose, or `'any'` when one is an expression. */
 function partsOf(graph: DocumentGraph): ReadonlySet<string> | 'any' {
   const parts = new Set<string>();
@@ -232,10 +243,10 @@ function partsOf(graph: DocumentGraph): ReadonlySet<string> | 'any' {
   for (const comp of allComponents(graph)) {
     walkElements(comp.doc.template?.children ?? [], (el) => {
       for (const attr of el.attributes) {
-        if (attr.name !== 'part') continue;
+        if (attr.name !== 'part' && attr.name !== 'exportparts') continue;
         const value = literalValue(attr);
         if (value === null) open = true;
-        else for (const w of words(value)) parts.add(w);
+        else for (const w of attr.name === 'part' ? words(value) : exportedParts(value)) parts.add(w);
       }
     });
   }
