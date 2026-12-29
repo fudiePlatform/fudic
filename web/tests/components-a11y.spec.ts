@@ -335,6 +335,12 @@ test.describe('fud-text-field, with what the server says', () => {
     await page.getByRole('button', { name: 'Book' }).click();
     await expect(page.locator('fud-text-field-example form').nth(0)).toContainText('Signed up: ana@example.com');
     await expect(page.locator('fud-text-field-example form').nth(1)).toContainText('Booked by Luis, for 20 €');
+    // It is of what was sent: with something else written, it is not there beside an error.
+    await page.getByRole('textbox', { name: 'Name' }).fill('');
+    await page.getByRole('button', { name: 'Book' }).click();
+    await expect(page.locator('fud-text-field-example form').nth(1)).toContainText('Fill in this field.');
+    await expect(page.locator('fud-text-field-example form').nth(1)).not.toContainText('Booked by');
+    await expect(page.locator('fud-text-field-example form').nth(0)).toContainText('Signed up: ana@example.com');
   });
 });
 

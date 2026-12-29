@@ -459,7 +459,7 @@
 
 &lt;fud-text-field-example&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form control=@@signupExample @@submit=@@signUp&gt;
+    &lt;form control=@@signupExample @@submit=@@signUp @@input=@@(() =&gt; signedUp.set(&quot;&quot;))&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field
         .label=&quot;Email&quot;
@@ -472,7 +472,7 @@
       &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@signedUp()&lt;/p&gt;
     &lt;/form&gt;
 
-    &lt;form @@submit=@@book&gt;
+    &lt;form @@submit=@@book @@input=@@(() =&gt; booked.set(&quot;&quot;))&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field name=&quot;name&quot; .label=&quot;Name&quot; .autocomplete=&quot;name&quot; .error=@@taken() .required=@@(true)&gt;&lt;/fud-text-field&gt;
       &lt;fud-text-field name=&quot;price&quot; .label=&quot;Price&quot; .value=&quot;20&quot; .inputmode=&quot;numeric&quot; .pattern=&quot;[0-9]+&quot; .help=&quot;A whole number.&quot;&gt;&lt;span slot=&quot;end&quot;&gt;€&lt;/span&gt;&lt;/fud-text-field&gt;

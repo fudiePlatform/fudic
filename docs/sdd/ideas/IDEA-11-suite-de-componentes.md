@@ -23,7 +23,9 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-reset` | aprobados (6) | aprobado | sí |
 | `fud-link-button` | aprobados (8) | aprobado | sí |
 | `fud-dialog` | aprobados (47) | aprobado | sí |
-| `fud-switch`, `fud-text-field` | borradores sin criterios: **se rehacen** | — | no |
+| `fud-error` | aprobados (4) | aprobado | sí |
+| `fud-text-field` | aprobados (20) | aprobado | sí |
+| `fud-switch` | borrador sin criterios: **se rehace** | — | no |
 
 SDD-96 (los iconos de la guía) está en `Hecho`.
 
@@ -43,7 +45,7 @@ Ningún paquete baja de cobertura respecto a `main`.
      con la respuesta (`data-value`) en `event.detail`; admite un formulario, y `open` es una señal para
      abrirlo y cerrarlo desde la página. Al cerrarse limpia su formulario, y con `alert` es un `alertdialog`
      que lee también su texto.
-   - `fud-text-field` y `fud-error`: **hechos, a falta de que Pedro apruebe criterios y aspecto**. Con `inputmode`
+   - `fud-text-field` y `fud-error`: **hechos y cerrados el 2026-12-29**. Con `inputmode`
      para el teclado del móvil. El botón de mostrar la contraseña no va dentro: es un ejemplo en la página, con `slot="end"`.
      El asterisco lo explica el formulario, no el campo. Sin control, los mensajes son del componente (`wording`, con `t()`)
      y salen en el idioma de la página; el `.error` de la página se quita al editar, y nunca hay dos errores a la vez. La hoja común
@@ -155,7 +157,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 
 | Componente | Base | Estado o nota |
 |---|---|---|
-| `fud-text-field` | `<input>` | borrador, se rehace |
+| `fud-text-field` | `<input>` | hecho |
 | `fud-switch` | `<input type="checkbox" role="switch">` | borrador, se rehace |
 | Área de texto | `<textarea>` | crece con el texto; comparte etiqueta, ayuda y error con el campo |
 | Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso. En Angular se llamaba `stepper`; aquí «Pasos» es otra cosa |
