@@ -41,8 +41,14 @@ for (const scheme of ['light', 'dark'] as const) {
   for (const path of PAGES) {
     test(`axe finds nothing on /components/${path}, ${scheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      const missing: string[] = [];
+      page.on('response', (response) => {
+        if (response.status() >= 400) missing.push(`${response.status()} ${response.url()}`);
+      });
       await page.goto(`/components/${path}`);
       await audit(page);
+      // Nor does the page ask for anything that is not there.
+      expect(missing).toEqual([]);
     });
   }
 }

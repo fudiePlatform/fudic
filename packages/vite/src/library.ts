@@ -346,6 +346,20 @@ async function renderPass(
   return run(lib, ctx, input, plugin, 'cjs', 'r/c/[name]-[hash].js');
 }
 
+/**
+ * Vite wraps every dynamic `import()` in a helper that preloads what the module imports, at the
+ * address it has under `base`. A library is published somewhere else, under a name taken from its
+ * own content, so each of those was a 404 before the import, which is relative, went right. In its
+ * place, the import alone.
+ */
+function plainImports(): Plugin {
+  return {
+    name: 'fudic:plain-imports',
+    enforce: 'pre',
+    load: (id) => (id.endsWith('vite/preload-helper.js') ? 'export const __vitePreload = (load) => load();' : null),
+  };
+}
+
 /** One nested build of a library, written nowhere: its output is published by the app's. */
 async function run(
   lib: LibrarySource,
@@ -364,9 +378,10 @@ async function run(
     publicDir: false,
     resolve: { alias: ctx.alias as never },
     // Ours first: it sees an import before the language does, and resolves through it.
-    plugins: [snippetPlugin(), plugin, localePlugin(ctx.locale)],
+    plugins: [plainImports(), snippetPlugin(), plugin, localePlugin(ctx.locale)],
     build: {
       write: false,
+      modulePreload: false,
       emptyOutDir: false,
       minify: ctx.nested.minify,
       ...nestedTarget(ctx.nested),
