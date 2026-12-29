@@ -44,7 +44,7 @@ import { compactStyleCss } from './css-compact.js';
 import type { PageIconMap } from './icons.js';
 import type { LocaleCompile } from '../i18n/localize.js';
 import { codeOf, diHelpers } from './oxc-code.js';
-import { propDefaults, restGroups } from './rest.js';
+import { localOf, propDefaults, restGroups } from './rest.js';
 import { cellSlots, childTargets, reactiveScope } from './state.js';
 import { bridgeIds, formAssociatedTags, hydratableTags, inducedTags, shadowOptions } from './level.js';
 import { planControls } from './controls.js';
@@ -458,6 +458,7 @@ function buildComponentModule(
     isFormAssociated: (t) => associated.has(t),
     field: apiFields(graph),
     template: comp.doc.template!,
+    typeOf: (name) => props.find((p) => localOf(p) === name)?.type,
   });
   const em = new MarkupEmitter({
     source: comp.source,
@@ -507,8 +508,7 @@ function buildComponentModule(
   // What the `.fudapi` it links give the view, from their server variant (SDD-60 §3.14).
   const linked = apiImports(graph);
   for (const line of linked) w.line(line);
-  // The one function that decides a summary's list on both ends (BUG-42 §4.6).
-  if (em.summaries) w.line("import { summaryEntriesOf } from '@fudic/forms';");
+  if (em.forms.size > 0) w.line(`import { ${[...em.forms].join(', ')} } from '@fudic/forms';`);
   for (const tag of em.used) w.line(`import { render as ${renderName(tag)} } from ${specifier(tag)};`);
   for (const line of snippets.imports()) w.line(line);
   // The neutral zone's imports, hoisted — decision 33.c, which until SDD-34 was true of

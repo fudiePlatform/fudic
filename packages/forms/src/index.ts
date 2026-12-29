@@ -29,6 +29,9 @@ export {
   type SummaryEntry,
 } from './summary-markup.js';
 
+// And the value a field is painted with before any script runs.
+export { declaredOf } from './declared.js';
+
 export { DEFAULT_CATCHES } from './catches.js';
 
 export type {

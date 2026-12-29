@@ -210,6 +210,7 @@ function build<T>(
 
   const internals: NodeInternals = {
     kind: 'control',
+    declared: initial,
     clone: () => build(initial, validators, options),
     read: () => value(),
     // `$set` is a LOAD: the value comes from the other end, so it becomes the new

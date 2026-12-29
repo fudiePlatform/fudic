@@ -48,7 +48,7 @@ export interface HtmlWriter {
   endShadow(): void;
   /** The content of a `<textarea>` with a live value. */
   textarea(value: unknown): void;
-  /** The live value of the `<select>` whose start tag was just written. */
+  /** The live value of the `<select>` whose start tag was just written: a list, for one with several. */
   select(value: unknown): void;
   /** `</select>`, and the value is forgotten. */
   endSelect(): void;
@@ -219,7 +219,7 @@ class Writer implements HtmlWriter {
   readonly #slices = new HydrationSlices();
   #chunks: Chunks;
   #kept: ReadonlySet<string> = new Set();
-  #select: string | undefined;
+  #select: readonly string[] | undefined;
   #sprite = '';
   #held: HeldOption | undefined;
 
@@ -292,7 +292,7 @@ class Writer implements HtmlWriter {
     this.text(textareaText(value));
   }
   select(value: unknown): void {
-    this.#select = liveText(value) ?? '';
+    this.#select = (Array.isArray(value) ? value : [value]).map((one) => liveText(one) ?? '');
   }
   endSelect(): void {
     this.#select = undefined;

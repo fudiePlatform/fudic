@@ -1,0 +1,91 @@
+/**
+ * The server paints a bound field with the value its form declares: the page is right before any
+ * script runs, and the browser, which reads the form next, finds nothing to change.
+ */
+
+import { describe, expect, it } from 'vitest';
+import { control, form } from '@fudic/forms/contract';
+import { emitComponentModule, resolveComponents } from '../../src/emit/index.js';
+import { componentHtml, evalModule, type ServerRender } from './_render.js';
+import { memoryIo } from './_support.js';
+
+function paint(markup: string, ctrl: unknown, more: Record<string, unknown> = {}): string {
+  const io = memoryIo({
+    '/page.fud': '<link rel="component" href="./x-f.fud">\n<html><head></head><body><x-f></x-f></body></html>\n',
+    '/x-f.fud': `@code {\n  const { ctrl, value, type } = props<{ ctrl?: Control<unknown>; value?: unknown; type?: string }>();\n}\n<x-f><template shadowrootmode="open">${markup}</template></x-f>\n`,
+  });
+  const graph = resolveComponents('/page.fud', io);
+  const js = emitComponentModule(graph, graph.components.get('x-f')!);
+  const render = evalModule(js, ['render'])['render'] as ServerRender;
+  return componentHtml(render, 'x-f', { ctrl, ...more });
+}
+
+const of = (value: unknown): unknown => form({ it: control(value) }).it;
+
+describe('a bound field, as the server paints it', () => {
+  it('says its value in an attribute, and nothing when it is empty', () => {
+    expect(paint('<input control=@ctrl>', of('Ana "A"'))).toContain('<input value="Ana &quot;A&quot;">');
+    expect(paint('<input type="number" control=@ctrl>', of(0))).toContain('<input type="number" value="0">');
+    expect(paint('<input control=@ctrl>', of(''))).toContain('<input>');
+    expect(paint('<input control=@ctrl>', undefined)).toContain('<input>');
+  });
+
+  it('is checked when it is on', () => {
+    expect(paint('<input type="checkbox" control=@ctrl>', of(true))).toContain('<input type="checkbox" checked="">');
+    expect(paint('<input type="checkbox" control=@ctrl>', of(false))).toContain('<input type="checkbox">');
+  });
+
+  it('marks the radio with its value, written or computed', () => {
+    const html = paint('<input type="radio" value="a" control=@ctrl><input type="radio" value=@value control=@ctrl>', of('b'), { value: 'b' });
+    expect(html).toContain('<input type="radio" value="a"><input type="radio" value="b" checked="">');
+    expect(paint('<input type="radio" control=@ctrl>', of('on'))).toContain('checked=""');
+  });
+
+  it('chooses the options of a list, one or several', () => {
+    const options = '<option value="a">A</option><option>b</option><option value="c">C</option>';
+    expect(paint(`<select control=@ctrl>${options}</select>`, of('b'))).toContain('<option value="a">A</option><option selected="">b</option>');
+    const several = paint(`<select multiple control=@ctrl>${options}</select>`, of(['a', 'c']));
+    expect(several.match(/selected=""/gu)).toHaveLength(2);
+    expect(several).toContain('<option>b</option>');
+  });
+
+  it('is the text of a textarea, unless its author wrote one', () => {
+    expect(paint('<textarea control=@ctrl></textarea>', of('a < b'))).toContain('<textarea>a &lt; b</textarea>');
+    expect(paint('<textarea control=@ctrl>mine</textarea>', of('x'))).toContain('<textarea>mine</textarea>');
+  });
+
+  it('wins over the value its author gives for when there is no control', () => {
+    const input = '<input value=@value control=@ctrl>';
+    expect(paint(input, of('form'), { value: 'own' })).toContain('<input value="form">');
+    expect(paint(input, of(''), { value: 'own' })).toContain('<input>');
+    expect(paint(input, undefined, { value: 'own' })).toContain('<input value="own">');
+    const select = '<select value=@value control=@ctrl><option>own</option><option>form</option></select>';
+    expect(paint(select, of('form'), { value: 'own' })).toContain('<option selected="">form</option>');
+    expect(paint(select, undefined, { value: 'own' })).toContain('<option selected="">own</option>');
+    const area = '<textarea value=@value control=@ctrl></textarea>';
+    expect(paint(area, of('form'), { value: 'own' })).toContain('<textarea>form</textarea>');
+    expect(paint(area, undefined, { value: 'own' })).toContain('<textarea>own</textarea>');
+  });
+
+  it('leaves alone the option its author marked when there is no control', () => {
+    const select = '<select control=@ctrl><option>a</option><option selected>b</option></select>';
+    expect(paint(select, undefined)).toContain('<option>a</option><option selected="">b</option>');
+  });
+
+  it('never writes a password, nor what only the browser can tell', () => {
+    expect(paint('<input type="PASSWORD" control=@ctrl>', of('secret'))).not.toContain('secret');
+    expect(paint('<input type="file" control=@ctrl>', of(null))).toContain('<input type="file">');
+    expect(paint('<input type=@type control=@ctrl>', of('x'), { type: 'text' })).toContain('<input type="text">');
+  });
+
+  it('asks for the type when it is a prop whose words are known', () => {
+    const io = memoryIo({
+      '/page.fud': '<link rel="component" href="./x-f.fud">\n<html><head></head><body><x-f></x-f></body></html>\n',
+      '/x-f.fud': '@code {\n  const { ctrl, type } = props<{ ctrl?: Control<unknown>; type?: "text" | "password" }>();\n}\n<x-f><template shadowrootmode="open"><input type=@type control=@ctrl></template></x-f>\n',
+    });
+    const graph = resolveComponents('/page.fud', io);
+    const render = evalModule(emitComponentModule(graph, graph.components.get('x-f')!), ['render'])['render'] as ServerRender;
+    expect(componentHtml(render, 'x-f', { ctrl: of('x'), type: 'text' })).toContain('<input type="text" value="x">');
+    expect(componentHtml(render, 'x-f', { ctrl: of('x'), type: 'password' })).toContain('<input type="password">');
+  });
+});

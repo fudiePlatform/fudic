@@ -394,8 +394,8 @@ describe('§6.8 — the message lives in the author’s marker (BUG-41 §4.3)', 
     expect(server).toContain('" aria-invalid=\\"true\\""');
     expect(server).toContain("const $e = (f.title.touched() ? f.title.message() : '');");
     expect(server).toContain('if ($e) $w.text($e);');
-    // The text is the model's own: nothing to import for it.
-    expect(server).not.toContain('@fudic/forms');
+    // The text is the model's own: nothing to import for it, only for the value of the field.
+    expect(server.match(/.*'@fudic\/forms'.*/gu)).toEqual(["import { declaredOf } from '@fudic/forms';"]);
   });
 
   it('the client writes NEITHER: they follow the errors, so the effect owns them', () => {

@@ -28,6 +28,7 @@ import { type AssetLinker } from './assets.js';
 import {
   attrWrites,
   componentPropsExpr,
+  crossingExpr,
   hasHostAttrs,
   inlineSink,
   isLiveProp,
@@ -359,7 +360,7 @@ export class MarkupEmitter {
   readonly #formAssociated: ReadonlySet<string>;
   readonly #bridges: ReadonlyMap<string, string>;
   readonly #shadowOptions: ReadonlyMap<string, ShadowOptions>;
-  #summaries = false;
+  readonly #forms = new Set<string>();
   readonly #styled: ReadonlySet<string>;
   readonly #projectAdopt: ProjectAdopt;
   readonly #sheets: ((tag: string) => string) | undefined;
@@ -416,11 +417,12 @@ export class MarkupEmitter {
   }
 
   /**
-   * Whether the walk painted a summary: the module then imports `summaryEntriesOf` from
-   * `@fudic/forms`, the one function that decides the list on both ends (BUG-42 §4.6).
+   * What the walk calls of `@fudic/forms`, for the module to import: `summaryEntriesOf`, the one
+   * function that decides a summary's list on both ends (BUG-42 §4.6), and `declaredOf`, the value
+   * a bound field starts with.
    */
-  get summaries(): boolean {
-    return this.#summaries;
+  get forms(): ReadonlySet<string> {
+    return this.#forms;
   }
 
   /** The child component tags rendered so far, in first-use order (for ES imports). */
@@ -757,14 +759,17 @@ export class MarkupEmitter {
     const host: HostContext = { isComponent: false, signals: this.#signals };
     const writes = this.#liveSelect && lower === 'option' ? null : attrWrites(this.#source, el, this.#linker, host);
     const all = writes === null ? null : [...(this.#stamp === undefined ? [] : [stampWrite(this.#stamp(el))]), ...writes];
-    const names = all === null ? [] : [...all.map((w) => w.name), ...extras.map((w) => w.name), ...(runs ? ['nonce'] : []), ...(slot === undefined ? [] : ['slot'])];
+    const field = this.#fieldValue(el);
+    if (field !== null) this.#forms.add('declaredOf');
+    const names = all === null || field?.name === null ? [] : [...all.map((w) => w.name), ...(field === null ? [] : [field.name]), ...extras.map((w) => w.name), ...(runs ? ['nonce'] : []), ...(slot === undefined ? [] : ['slot'])];
     let select: string | undefined;
     let textarea: string | undefined;
-    if (all !== null && new Set(names).size === names.length) {
+    if (all !== null && field?.name !== null && new Set(names).size === names.length) {
       this.#w.html(`<${tag}`);
       for (const write of all) this.#attr(tag, write);
       if (runs) this.#w.line(`if (io.nonce) { ${this.#s(' nonce="')}; $w.attr(io.nonce); ${this.#s('"')}; }`);
       for (const write of extras) this.#extra(write);
+      if (field !== null) this.#attr(tag, { kind: 'value', name: field.name, expr: field.expr, url: false, aria: false });
       if (slot !== undefined) this.#w.html(` slot="${escapeAttr(slot)}"`);
       this.#w.html('>');
     } else {
@@ -782,11 +787,18 @@ export class MarkupEmitter {
       }
       const keep = select ?? textarea;
       this.#tagAttrs(el, t, false, keep === undefined ? TAG_CALL : tagCall((_, args) => `${keep} = ${args[1]!}`));
+      // The control's value goes over the author's, which is the one of a field without a control.
+      if (field !== null && field.name !== null) this.#w.line(`if ((${field.node}) != null) ${t}.live('${field.name}', ${field.expr});`);
       if (runs) this.#w.line(`if (io.nonce) ${t}.set('nonce', io.nonce);`);
       this.#setAll(t, extras);
       if (slot !== undefined) this.#w.line(`${t}.set('slot', ${JSON.stringify(slot)});`);
       this.#w.line(`$w.start(${t});`);
       if (select !== undefined) this.#w.line(`$w.select(${select});`);
+      if (field?.name === null && lower === 'select') {
+        this.#w.line(`if ((${field.node}) != null) $w.select(${field.expr});`);
+        select ??= '';
+      }
+      if (field?.name === null && lower === 'textarea') textarea = `(${field.node}) != null ? ${field.expr} : ${textarea ?? 'undefined'}`;
       if (textarea !== undefined) this.#w.line(`$w.textarea(${textarea});`);
     }
     if (VOID_ELEMENTS.has(lower)) return;
@@ -803,6 +815,39 @@ export class MarkupEmitter {
     if (select !== undefined) this.#w.line('$w.endSelect();');
     else if (this.#liveSelect && lower === 'option') this.#w.line('$w.endOption();');
     else this.#w.html(`</${tag}>`);
+  }
+
+  /**
+   * What the server writes in a bound field, so it is seen as it is before any script runs: the
+   * value its form declares. An `<input>` says it in an attribute; a `<select>` in its options and a
+   * `<textarea>` in its text, and for those `name` is `null`.
+   *
+   * Nothing for a file, for a type only known at runtime, for a `<textarea>` with a text of its
+   * author, nor for a password, which does not travel in the page.
+   */
+  #fieldValue(el: ElementNode): { readonly node: string; readonly name: string | null; readonly expr: string } | null {
+    const site = this.#controls.sites.get(el);
+    if (site === undefined || site.target.kind !== 'value') return null;
+    const bind = site.target.bind;
+    if (bind === 'bindFile' || bind === 'bindByType') return null;
+    const lower = el.name.toLowerCase();
+    if (lower === 'textarea' && el.children.length > 0) return null;
+    const { node } = site;
+    const declared = `declaredOf(${node})`;
+    if (lower !== 'input') return { node, name: null, expr: declared };
+    if (bind === 'bindCheckbox') return { node, name: 'checked', expr: `${declared} === true` };
+    // A radio with no value of its own sends `on`, as the browser reads it.
+    if (bind === 'bindRadio') return { node, name: 'checked', expr: `${declared} === ${this.#attrValue(el, 'value') ?? "'on'"}` };
+    const type = this.#attrValue(el, 'type') ?? '"text"';
+    // Written as text it is known here; as an expression, when it is painted.
+    if (!type.startsWith('"')) return { node, name: 'value', expr: `${type} === 'password' ? undefined : ${declared}` };
+    return type.toLowerCase() === '"password"' ? null : { node, name: 'value', expr: declared };
+  }
+
+  /** The value of an attribute of the author, as an expression of the render; absent, `undefined`. */
+  #attrValue(el: ElementNode, name: string): string | undefined {
+    const attr = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === name);
+    return attr === undefined ? undefined : crossingExpr(this.#source, attr, attr.value, this.#signals);
   }
 
   /** Whether the element binds a live property: an interpolated `value` of a control. */
@@ -923,7 +968,7 @@ export class MarkupEmitter {
    * once for both ends. Nothing to say: no child at all, so `:empty` holds.
    */
   #summaryList(marker: MarkerSite): void {
-    this.#summaries = true;
+    this.#forms.add('summaryEntriesOf');
     const links = marker.links === null ? 'null' : JSON.stringify(marker.links);
     this.#w.line(`const $l = summaryEntriesOf(${marker.node}, ${JSON.stringify(marker.id)}, ${links});`);
     this.#w.line(`if ($l.length > 0) {`);

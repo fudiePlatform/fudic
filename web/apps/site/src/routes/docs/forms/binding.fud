@@ -63,6 +63,8 @@
 
 <p>Enlaza en los dos sentidos: lo que escribe el usuario llega al campo, y lo que cambia el código llega al elemento. El valor que guarda depende del elemento. Un <code>&lt;input&gt;</code> de texto guarda texto, y uno <code>number</code> guarda un número o <code>null</code>. Un <code>checkbox</code> guarda un <code>bool</code>. Unos <code>radio</code> o un <code>&lt;select&gt;</code> guardan el <code>value</code> elegido, y un <code>&lt;input&gt;</code> <code>file</code> guarda el fichero (<a href="/docs/forms/files">Ficheros</a>).</p>
 
+<p>El campo ya llega del servidor con el valor que declara el formulario, antes de que cargue el JavaScript. Una contraseña no se escribe nunca en la página.</p>
+
 <p>Puesto en el tag de un componente, <code>control</code> le pasa el campo, y el componente lo enlaza por dentro (<a href="/docs/forms/form-associated">Controles form-associated</a>).</p>
 
 <h2 id="error"><code>error</code></h2>

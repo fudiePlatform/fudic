@@ -3,6 +3,7 @@
  * real `@fudic/ssr`, and a component module evaluated with its `@fudic/ssr` bindings handed in.
  */
 
+import * as forms from '@fudic/forms';
 import * as ssr from '@fudic/ssr';
 import {
   htmlWriter,
@@ -122,7 +123,7 @@ export interface ComponentExports {
 
 /**
  * Evaluate an emitted module with its imports stripped and their bindings handed in, so what
- * runs is the module itself, unmodified: `@fudic/ssr` is the real one, a component's `render`,
+ * runs is the module itself, unmodified: `@fudic/ssr` and `@fudic/forms` are the real ones, a component's `render`,
  * `tag` and `css` come from `components` by its tag (a bare render has no css), and any other
  * name from `bindings`, by the name the module uses.
  */
@@ -132,7 +133,7 @@ export function evalModule(
   components: ReadonlyMap<string, ServerRender | ComponentExports> = new Map(),
   bindings: Readonly<Record<string, unknown>> = {},
 ): Record<string, unknown> {
-  const lib = ssr as unknown as Record<string, unknown>;
+  const libs: Readonly<Record<string, Record<string, unknown>>> = { '@fudic/ssr': { ...ssr }, '@fudic/forms': { ...forms } };
   const names: string[] = [];
   const values: unknown[] = [];
   for (const [, list, from] of source.matchAll(IMPORT)) {
@@ -141,11 +142,11 @@ export function evalModule(
     for (const entry of list!.split(',').map((n) => n.trim()).filter((n) => n !== '')) {
       const [imported, local = imported] = entry.split(/\s+as\s+/u) as [string, string?];
       names.push(local);
-      if (from === '@fudic/ssr') values.push(lib[imported]);
+      if (local in bindings) values.push(bindings[local]);
+      else if (libs[from!] !== undefined) values.push(libs[from!]![imported]);
       else if (component !== undefined && imported === 'render') values.push(typeof component === 'function' ? component : component.render);
       else if (component !== undefined && imported === 'tag') values.push(tag);
       else if (component !== undefined && imported === 'css') values.push(typeof component === 'function' ? '' : component.css);
-      else if (local in bindings) values.push(bindings[local]);
       else throw new Error(`evalModule: no binding for ${local} from ${from}`);
     }
   }
