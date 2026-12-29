@@ -1,0 +1,126 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-checkbox/demo-checkbox.fud">
+
+<head>
+  <title>Casilla · Componentes de Fudic</title>
+  <meta name="description" content="La casilla de Fudic: aceptar algo o elegir una de varias cosas, con sus tres estados, su etiqueta, su ayuda y su error.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Casilla · Componentes de Fudic">
+  <meta property="og:description" content="Algo que se acepta, o una de varias cosas que se eligen.">
+  <meta property="og:url" content="https://fudic.dev/components/checkbox">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("checkbox")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#some">Marcada, desmarcada o a medias</a></li>
+        <li><a href="#label">El texto</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Casilla</h1>
+
+<p class="lede">Algo que se acepta, o una de varias cosas que se eligen.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<p>El primer formulario es de fudic y el segundo no. Envía el primero sin aceptar para ver su error. En el segundo, marca y desmarca días, y mira cómo cambia la casilla de todos.</p>
+
+<div class="live"><demo-checkbox></demo-checkbox></div>
+
+<ui-code>@render fudCheckboxCode()</ui-code>
+
+<h2 id="some">Marcada, desmarcada o a medias</h2>
+<p>Una casilla que representa a varias tiene un tercer estado: solo algunas están marcadas. Se dice con <code>.indeterminate</code>:</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-checkbox .label="All the days" .checked=@@all() .indeterminate=@@some()&gt;&lt;/fud-checkbox&gt;</code></pre></ui-code>
+
+<ul>
+  <li>Nadie puede ponerla a medias al pulsarla. Lo dice tu página, y al pulsarla queda marcada, o desmarcada si ya lo estaba.</li>
+  <li>Solo se ve y se oye. Lo que se envía es <code>.checked</code>, como en un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox#indeterminate_state_checkboxes" target="_blank" rel="noopener"><code>&lt;input&gt;</code></a>: a medias y sin marcar no envía nada.</li>
+  <li>No la uses para «sin contestar». Quien la ve no sabe qué falta.</li>
+</ul>
+
+<h2 id="label">El texto</h2>
+<ul>
+  <li>Con <code>.label</code> lo pinta la casilla.</li>
+  <li>Si lleva un enlace, escríbelo dentro de la etiqueta. El enlace se abre y no marca la casilla, y el resto del texto sí la marca:</li>
+</ul>
+
+<ui-code><pre translate="no"><code>&lt;fud-checkbox .required=@@(true)&gt;I accept the &lt;a href="/terms"&gt;terms&lt;/a&gt;&lt;/fud-checkbox&gt;</code></pre></ui-code>
+
+<ul>
+  <li>Si lo necesitas en otro sitio, escribe tu <code>&lt;label for="terms"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-checkbox&gt;</code>.</li>
+  <li>Dilo en positivo: «Quiero el resumen», y no «No quiero el resumen». Marcar para decir que no confunde.</li>
+</ul>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-checkbox/demo-checkbox.fudapi">@render orderForm()</ui-code>
+
+<p>La regla <code>required</code> no sirve aquí: una casilla sin marcar ya tiene un valor, <code>false</code>. Para lo que hay que aceptar, <a href="/docs/server/rules#own">escribe la tuya</a>:</p>
+
+<ui-code .path="src/components/demo-checkbox/accepted.fudapi"><pre translate="no"><code># A box that has to be on.
+rule accepted
+  on field bool
+  runs both
+  fails accepted</code></pre></ui-code>
+
+<ui-code .path="src/browser/rules.ts"><pre translate="no"><code>accepted.check((on) =&gt; on);</code></pre></ui-code>
+
+<p>En la página, la casilla solo necesita su <code>control</code>. <code>.required</code> pinta el asterisco y lo anuncia el lector de pantalla.</p>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en <code>&lt;fud-checkbox&gt;</code>. Marcada envía <code>on</code>, o lo que digas en <code>.value</code>. Desmarcada no envía nada. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.</li>
+  <li>Varias con el mismo <code>name</code> envían el <code>.value</code> de cada una que esté marcada. Ponlas en un <code>&lt;fieldset&gt;</code> con su <code>&lt;legend&gt;</code>, que dice de qué son.</li>
+  <li>Con <code>.required</code>, el formulario no se envía hasta marcarla. El mensaje sale debajo y en el idioma de la página.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto alguien cambia la casilla.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>El lector de pantalla la anuncia como casilla, con su texto y su estado: marcada, desmarcada o a medias.</li>
+  <li>También lee la ayuda y, cuando lo hay, el error.</li>
+  <li>Cambia con la barra espaciadora, y también al pulsar su texto.</li>
+  <li>El estado no depende solo del color: marcada lleva una marca, y a medias, una raya.</li>
+  <li>Un dedo tiene 44 × 44 píxeles para pulsarla, aunque se dibuje más pequeña.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>El texto, el aspecto y los tres estados se pintan en el servidor. Su código se ejecuta cuando alguien la toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+<p>La que está a medias sí despierta al cargar, ella sola. HTML no tiene un atributo para ese estado, y sin su código un lector de pantalla la oiría desmarcada.</p>
+
+@render fudCheckboxContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+  <li><a href="/docs/forms/form-associated">Controles form-associated</a>: cómo se hace un campo como este.</li>
+</ul>

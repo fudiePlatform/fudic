@@ -659,3 +659,30 @@ describe('how much of its limit is used', () => {
     expect(parts(el).shown.textContent).toBe('0 / 10');
   });
 });
+
+describe('a checkbox neither on nor off', () => {
+  const painted = (): ReturnType<typeof host> => host('<input id="f" type="checkbox" data-indeterminate>');
+
+  it('says it once it is up, and follows its mark', () => {
+    const { el, field } = painted();
+    expect(field.indeterminate).toBe(true);
+    field.removeAttribute('data-indeterminate');
+    el.u([]);
+    expect(field.indeterminate).toBe(false);
+    field.setAttribute('data-indeterminate', '');
+    el.u([]);
+    expect(field.indeterminate).toBe(true);
+  });
+
+  it('is what the user says once they press it, though the page paints it again', () => {
+    const { el, field, edit } = painted();
+    edit(() => {
+      field.indeterminate = false;
+      field.checked = true;
+    }, 'change');
+    expect(field.hasAttribute('data-indeterminate')).toBe(false);
+    el.u([]);
+    expect(field.indeterminate).toBe(false);
+    expect(field.checked).toBe(true);
+  });
+});

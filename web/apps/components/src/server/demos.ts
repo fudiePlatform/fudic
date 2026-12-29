@@ -1,5 +1,6 @@
 /** What the demos send, answered. Nothing is kept. */
 
+import { placeOrder } from 'fudic:components/demo-checkbox/demo-checkbox';
 import { saveSettings } from 'fudic:components/demo-switch/demo-switch';
 import { bookVisit, BookVisitFails } from 'fudic:components/demo-summary/demo-summary';
 import { neededByTeam } from 'fudic:components/demo-switch/needed-by-team';
@@ -24,3 +25,5 @@ sendMessage.handle((ctx) => {
 neededByTeam.check((on) => on);
 
 saveSettings.handle(() => {});
+
+placeOrder.handle(() => {});

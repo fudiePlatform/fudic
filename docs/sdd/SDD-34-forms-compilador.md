@@ -353,7 +353,7 @@ la nada. A partir de aquí:
 > **Cambio (Pedro, 2026-12-29): lo de `eager` de esta sección ya no vale.** Un tag marcado va en `fud-controls` y se
 > levanta con un gesto, como todos, y al enviar su formulario: el runtime retiene el envío, levanta los que falten y lo
 > repite. Lo mismo una ruta con `control`. Suben al cargar solo los que recibirían tarde un nombre, una descripción o un
-> `<fieldset>` de fuera (`toldFromOutside`, `packages/core/src/hydrate/start.ts`). Lo de levantar antes al **dueño** sigue igual.
+> `<fieldset>` de fuera (`cannotWait`, `packages/core/src/hydrate/start.ts`). También la casilla a medias, marcada con `data-indeterminate`: HTML no tiene atributo para ese estado, y sin su código un lector de pantalla la oye desmarcada. Lo de levantar antes al **dueño** sigue igual.
 
 > **Nota (BUG-42, decisión 132).** `formassociated` es un marcador de fudic, no del estándar, y
 > fudic lo quiere **proponer**. El puente, `shadowrootreferencetarget`, es estándar y lo escribe

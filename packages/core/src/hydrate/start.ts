@@ -94,12 +94,14 @@ function outermostOwner(instance: Element): Element {
 }
 
 /**
- * Whether a control-component cannot wait for a gesture: something outside it names it, describes it
+ * Whether a control-component cannot wait for a gesture: it holds a checkbox neither on nor off, which
+ * no HTML says (`data-indeterminate`, `@fudic/forms`), or something outside it names it, describes it
  * or turns it off, and none of that reaches the field inside until the component is up. Somebody who
  * goes through the page with a screen reader, touching nothing, would hear a field with no name, or
  * one in use that is not. A label of its own is in its shadow root, and needs nothing.
  */
-function toldFromOutside(host: Element): boolean {
+function cannotWait(host: Element): boolean {
+  if (host.shadowRoot?.querySelector('[data-indeterminate]')) return true;
   if (['aria-label', 'aria-labelledby', 'aria-describedby'].some((name) => host.hasAttribute(name))) return true;
   if (host.closest('label, fieldset') !== null) return true;
   const labels = (host.getRootNode() as ParentNode).querySelectorAll('label');
@@ -355,7 +357,7 @@ export function startHydration(
 
   // **The one hydration nobody asked for.** Every other instance in this framework comes up because
   // the user touched it. These run something on load, or are a control that something outside names
-  // (`toldFromOutside`), and an accessible name does not wait for a gesture.
+  // (`cannotWait`), and an accessible name does not wait for a gesture.
   //
   // It goes through the SAME path a gesture takes, with nothing to replay.
   //
@@ -432,7 +434,7 @@ export function startHydration(
       }
     }
     for (const tag of maps.controls) {
-      for (const instance of instancesOf(tag, doc)) if (toldFromOutside(instance)) withOwner(eagerHosts, instance);
+      for (const instance of instancesOf(tag, doc)) if (cannotWait(instance)) withOwner(eagerHosts, instance);
     }
     raiseHosts(eagerHosts);
   };

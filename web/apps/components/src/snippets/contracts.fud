@@ -307,6 +307,136 @@
   </div>
 }
 
+@snippet fudCheckboxCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-checkbox.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-checkbox.fudapi&quot;&gt;
+
+@@code {
+  import { computed, signal } from &quot;@@fudic/core&quot;;
+
+  const monday = signal(true);
+  const tuesday = signal(false);
+  const wednesday = signal(false);
+  const kept = signal(&quot;&quot;);
+  const all = computed(() =&gt; monday() &amp;&amp; tuesday() &amp;&amp; wednesday());
+  const some = computed(() =&gt; !all() &amp;&amp; (monday() || tuesday() || wednesday()));
+
+  function pickAll(on: boolean) {
+    for (const day of [monday, tuesday, wednesday]) day.set(on);
+  }
+
+  // Without the forms of fudic, a form like any other: each day that is on travels as &quot;days&quot;.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).getAll(&quot;days&quot;);
+    kept.set(t(&quot;Kept: {days}.&quot;, { days: sent.join(&quot;, &quot;) || &quot;-&quot; }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      padding: 0;
+      font-weight: bold;
+    }
+    .days {
+      padding-inline-start: var(--guide-space-5);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-checkbox&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p a&quot;&gt;
+    &lt;form control=@@orderForm form:=@@placeOrder&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-checkbox .required=@@(true) control=@@orderForm.terms&gt;I accept the &lt;a href=&quot;#fudic&quot;&gt;terms&lt;/a&gt;&lt;/fud-checkbox&gt;
+      &lt;fud-checkbox .label=@@t(&quot;Gift wrap&quot;) .help=@@t(&quot;With a card, if you write one.&quot;) control=@@orderForm.gift&gt;&lt;/fud-checkbox&gt;
+      &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@(orderForm.$sent() ? &quot;Your order is on its way.&quot; : &quot;&quot;)&lt;/p&gt;
+      &lt;fud-summary .issues=@@orderForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Days we can call you&lt;/legend&gt;
+        &lt;fud-checkbox .label=@@t(&quot;All the days&quot;) .checked=@@all() .indeterminate=@@some() @@change=@@pickAll($value)&gt;&lt;/fud-checkbox&gt;
+        &lt;div class=&quot;days&quot;&gt;
+          &lt;fud-checkbox name=&quot;days&quot; .value=&quot;monday&quot; .label=@@t(&quot;Monday&quot;) .checked=@@monday() @@change=@@monday.set($value)&gt;&lt;/fud-checkbox&gt;
+          &lt;fud-checkbox name=&quot;days&quot; .value=&quot;tuesday&quot; .label=@@t(&quot;Tuesday&quot;) .checked=@@tuesday() @@change=@@tuesday.set($value)&gt;&lt;/fud-checkbox&gt;
+          &lt;fud-checkbox name=&quot;days&quot; .value=&quot;wednesday&quot; .label=@@t(&quot;Wednesday&quot;) .checked=@@wednesday() @@change=@@wednesday.set($value)&gt;&lt;/fud-checkbox&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-checkbox&gt;</code></pre>
+}
+
+@snippet fudCheckboxContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic. It is written <code>control=@@signup.terms</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it asks. Without it, write the text inside the tag, or outside: <code>&lt;label for=&quot;terms&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>checked</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Whether it starts on, and what a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>indeterminate</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Neither on nor off: it stands for several, and only some are on. It is only seen and heard: what is sent is <code>checked</code>. It goes away when the user presses it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it sends when it is on, under its <code>name</code>: <code>on</code>, if you do not say it. Off, it sends nothing.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the label, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user changes the checkbox.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be on for its form to be sent. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li>The content between its tags</li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>checkbox</code></li><li><code>label</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-3</code></li><li><code>--guide-muted</code></li><li><code>--guide-space-2</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-sm</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-danger</code></li></ul>
+  </div>
+}
+
 @snippet fudErrorCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-error.fud&quot;&gt;
 
@@ -992,4 +1122,15 @@ post bookVisit
 post sendMessage
   form contactForm
   fails closed 409 &quot;We are closed today. Write to us tomorrow.&quot;</code></pre>
+}
+
+@snippet orderForm() {
+  <pre translate="no"><code>form orderForm
+  terms  bool = false
+    accepted  &quot;Accept the terms to go on.&quot;
+  gift   bool = false
+
+# Receives the order.
+post placeOrder
+  form orderForm</code></pre>
 }

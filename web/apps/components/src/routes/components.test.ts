@@ -7,6 +7,7 @@ const COMPONENTS = [
   ['reset', 'Botón de vaciar', 'fud-reset-example'],
   ['link-button', 'Enlace con aspecto de botón', 'fud-link-button-example'],
   ['spinner', 'Indicador de espera', 'fud-spinner-example'],
+  ['checkbox', 'Casilla', 'demo-checkbox'],
   ['switch', 'Interruptor', 'demo-switch'],
   ['text-field', 'Campo de texto', 'demo-text-field'],
   ['textarea', 'Área de texto', 'demo-textarea'],

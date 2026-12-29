@@ -1,0 +1,11 @@
+<link rel="component" href="./fud-checkbox.fud">
+
+<fud-checkbox-example>
+  <template shadowrootmode="open">
+    <fud-checkbox .label="All the days" .indeterminate=@(true)></fud-checkbox>
+    <fud-checkbox .label="Weekly summary" .help="Every Monday, by email." .checked=@(true)></fud-checkbox>
+    <fud-checkbox .required=@(true)>I accept the <a href="#terms">terms</a></fud-checkbox>
+    <fud-checkbox .label="Send it today" .error="It is too late for today."></fud-checkbox>
+    <fud-checkbox .label="Gift wrap" .help="Not for this product." .disabled=@(true)></fud-checkbox>
+  </template>
+</fud-checkbox-example>

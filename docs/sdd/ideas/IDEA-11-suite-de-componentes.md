@@ -28,6 +28,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-switch` | aprobados (16) | aprobado | sí |
 | `fud-textarea` | aprobados (25) | aprobado | sí |
 | `fud-summary` | aprobados (6) | aprobado | sí |
+| `fud-checkbox` | escritos (25), sin aprobar | sin aprobar | no |
 
 **Cerrado es cerrado** (Pedro, 2026-12-29): `packages/ui/src/library.test.ts` falla si un componente, algo de lo que lo
 compone o una hoja con la que se dibuja cambia sin que Pedro lo apruebe otra vez y su `.fudlog` lo diga (`fudic_record`).
@@ -145,6 +146,9 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
 
 ### Cabos sueltos, sin arreglar
 
+- **`fudic dev` con dos idiomas:** al abrir una página en el segundo idioma, las funciones del servidor de esa página contestan 404
+  («has no implementation in src/server») hasta reiniciar o tocar un fichero de `src/server`. Visto el 2026-12-29 en `checkbox` y `textarea`.
+  El manejador carga la raíz de un solo idioma (`packages/vite/src/plugin.ts`, `rootId`). Falta encontrar la causa exacta.
 - **Publicar gasta el límite diario de Cloudflare KV.** `fudic deploy` guarda en KV una copia de los ficheros con hash, para las
   páginas que ya estaban abiertas (`packages/cloudflare/src/connector/kept-files.ts`). Hace una escritura por fichero, y el plan
   gratuito da 1.000 al día. El 2026-12-29 siete publicaciones guardaron 1.359 ficheros, y Cloudflare bloqueó las escrituras
@@ -216,7 +220,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso. En Angular se llamaba `stepper`; aquí «Pasos» es otra cosa |
 | Select | `<select>` | el nativo antes que uno propio |
 | Combobox | patrón *combobox*, JS | el más difícil: filtrar, teclado y resultados del servidor |
-| Checkbox | `<input type="checkbox">` | también el estado intermedio |
+| `fud-checkbox` | `<input type="checkbox">` | hecho, sin cerrar. Con sus tres estados: a medias (`data-indeterminate`) es la única que se levanta al cargar. Dibujada, no con `accent-color`: así tiene el borde del error y los 44 px |
 | Radio | `<fieldset>` y `<input type="radio">` | el grupo es el componente |
 | Tarjetas para elegir | `<fieldset>` con radios o casillas | una o varias opciones en cuadrícula, con icono y texto. En la de Angular eran dos componentes, `radio-grid` y `checkbox-grid`: aquí, decidir si uno |
 | Slider | `<input type="range">` | uno o dos extremos: decidir |

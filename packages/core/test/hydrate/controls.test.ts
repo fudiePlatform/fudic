@@ -1,6 +1,7 @@
 /**
  * A control-component comes up when it is touched, and when its form is sent: not on load. What
- * cannot wait is a name, a description or a `<fieldset>` that reaches it from outside.
+ * cannot wait is a name, a description or a `<fieldset>` that reaches it from outside, and a checkbox
+ * neither on nor off.
  */
 
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -108,6 +109,11 @@ describe('on load', () => {
       const set = document.createElement('fieldset');
       app.append(set);
       set.append(el);
+    }],
+    ['a checkbox neither on nor off', (el: Element) => {
+      const box = document.createElement('input');
+      box.setAttribute('data-indeterminate', '');
+      el.shadowRoot!.append(box);
     }],
   ])('one with %s comes up: that does not reach the field until it is', async (_name, tell) => {
     page({ controls: ['x-field'], state: [[0, 0], []] });

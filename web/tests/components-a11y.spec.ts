@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'design', 'textarea', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
+const PAGES = ['', 'design', 'textarea', 'checkbox', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -510,7 +510,7 @@ test.describe('fud-textarea', () => {
     expect(await message.evaluate((el) => el.offsetHeight)).toBeGreaterThan(empty);
     // All of it is seen: there is nothing to scroll inside.
     expect(await message.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
-    await expect(page.getByText('Your message is on its way.')).toHaveCount(0);
+    await expect(page.locator('demo-textarea').getByText('Your message is on its way.')).toHaveCount(0);
   });
 
   test('the counter follows what is written, says it near the end, and stops nobody', async ({ page }) => {
@@ -571,8 +571,44 @@ test.describe('fud-textarea', () => {
     await expect(page.locator('demo-textarea fud-summary')).toContainText('We are closed today.');
     await message.fill('The door is broken.');
     await send.click();
-    await expect(page.getByText('Your message is on its way.')).toBeVisible();
+    await expect(page.locator('demo-textarea').getByText('Your message is on its way.')).toBeVisible();
     await expect(message).toHaveValue('');
+  });
+});
+
+test.describe('fud-checkbox', () => {
+  const days = (page: Page) => page.getByRole('group', { name: 'Days we can call you' });
+
+  test('the one that stands for several is neither on nor off, with nobody touching it, and moves them', async ({ page }) => {
+    await page.goto('/components/checkbox');
+    const all = days(page).getByRole('checkbox', { name: 'All the days' });
+    await expect.poll(() => all.evaluate((el: HTMLInputElement) => el.indeterminate)).toBe(true);
+    await days(page).getByText('All the days').click();
+    for (const box of await days(page).getByRole('checkbox').all()) await expect(box).toBeChecked();
+    expect(await all.evaluate((el: HTMLInputElement) => el.indeterminate)).toBe(false);
+    await days(page).getByRole('checkbox', { name: 'Tuesday' }).uncheck();
+    await expect.poll(() => all.evaluate((el: HTMLInputElement) => el.indeterminate)).toBe(true);
+    await page.getByRole('button', { name: 'Keep' }).click();
+    await expect(page.locator('demo-checkbox').getByText('Kept: monday, wednesday.')).toBeVisible();
+  });
+
+  test('what has to be accepted stops the form, and its link does not accept it', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/components/checkbox');
+    await page.waitForLoadState('networkidle');
+    const terms = page.getByRole('checkbox', { name: 'I accept the terms' });
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(terms).toBeFocused();
+    await expect(terms).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('demo-checkbox fud-checkbox').first()).toContainText('Accept the terms to go on.');
+    await audit(page);
+    await page.locator('demo-checkbox').getByRole('link', { name: 'terms', exact: true }).click();
+    await expect(terms).not.toBeChecked();
+    await tabTo(page, terms);
+    await page.keyboard.press('Space');
+    await expect(page.locator('demo-checkbox fud-checkbox').first()).not.toContainText('Accept the terms to go on.');
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.locator('demo-checkbox').getByText('Your order is on its way.')).toBeVisible();
   });
 });
 

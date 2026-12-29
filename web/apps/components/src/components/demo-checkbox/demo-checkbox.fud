@@ -1,0 +1,98 @@
+<link rel="component" href="@fudic/ui/forms/fud-checkbox.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-checkbox.fudapi">
+
+@code {
+  import { computed, signal } from "@fudic/core";
+
+  const monday = signal(true);
+  const tuesday = signal(false);
+  const wednesday = signal(false);
+  const kept = signal("");
+  const all = computed(() => monday() && tuesday() && wednesday());
+  const some = computed(() => !all() && (monday() || tuesday() || wednesday()));
+
+  function pickAll(on: boolean) {
+    for (const day of [monday, tuesday, wednesday]) day.set(on);
+  }
+
+  // Without the forms of fudic, a form like any other: each day that is on travels as "days".
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).getAll("days");
+    kept.set(t("Kept: {days}.", { days: sent.join(", ") || "-" }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      padding: 0;
+      font-weight: bold;
+    }
+    .days {
+      padding-inline-start: var(--guide-space-5);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  </style>
+</head>
+
+<demo-checkbox>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p a">
+    <form control=@orderForm form:=@placeOrder>
+      <p class="legend">Fields with * are required.</p>
+      <fud-checkbox .required=@(true) control=@orderForm.terms>I accept the <a href="#fudic">terms</a></fud-checkbox>
+      <fud-checkbox .label=@t("Gift wrap") .help=@t("With a card, if you write one.") control=@orderForm.gift></fud-checkbox>
+      <fud-submit>Send</fud-submit>
+      <p role="status">@(orderForm.$sent() ? "Your order is on its way." : "")</p>
+      <fud-summary .issues=@orderForm.$issues()></fud-summary>
+    </form>
+
+    <form @submit=@keep>
+      <fieldset>
+        <legend>Days we can call you</legend>
+        <fud-checkbox .label=@t("All the days") .checked=@all() .indeterminate=@some() @change=@pickAll($value)></fud-checkbox>
+        <div class="days">
+          <fud-checkbox name="days" .value="monday" .label=@t("Monday") .checked=@monday() @change=@monday.set($value)></fud-checkbox>
+          <fud-checkbox name="days" .value="tuesday" .label=@t("Tuesday") .checked=@tuesday() @change=@tuesday.set($value)></fud-checkbox>
+          <fud-checkbox name="days" .value="wednesday" .label=@t("Wednesday") .checked=@wednesday() @change=@wednesday.set($value)></fud-checkbox>
+        </div>
+      </fieldset>
+      <fud-submit>Keep</fud-submit>
+      <p role="status">@kept()</p>
+    </form>
+  </template>
+</demo-checkbox>

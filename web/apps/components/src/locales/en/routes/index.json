@@ -120,47 +120,53 @@
       "where": "src/routes/index.fud",
       "at": 19
     },
+    "628f2012": {
+      "source": "<0>Casilla</0>: algo que se acepta, o una de varias cosas que se eligen.",
+      "translation": "<0>Checkbox</0>: something to accept, or one of several things to choose.",
+      "where": "src/routes/index.fud",
+      "at": 20
+    },
     "388e8097": {
       "source": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
       "translation": "<0>Switch</0>: a setting that is on or off.",
       "where": "src/routes/index.fud",
-      "at": 20
+      "at": 21
     },
     "5c95a630": {
       "source": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
       "translation": "<0>Text field</0>: a line of text, with its label, its help and its error.",
       "where": "src/routes/index.fud",
-      "at": 21
+      "at": 22
     },
     "0e41b605": {
       "source": "<0>Área de texto</0>: varias líneas, en una caja que crece con lo escrito.",
       "translation": "<0>Text area</0>: several lines, in a box that grows with what is written.",
       "where": "src/routes/index.fud",
-      "at": 22
+      "at": 23
     },
     "a3be20ca": {
       "source": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",
       "translation": "<0>Error of a field</0>: what is wrong, under the field.",
       "where": "src/routes/index.fud",
-      "at": 23
+      "at": 24
     },
     "217e1fa2": {
       "source": "<0>Resumen de errores</0>: todo lo que está mal en un formulario, con un enlace a cada campo.",
       "translation": "<0>Error summary</0>: everything wrong with a form, with a link to each field.",
       "where": "src/routes/index.fud",
-      "at": 24
+      "at": 25
     },
     "26f7e728": {
       "source": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "translation": "<0>Icon</0>: an icon of your style guide, by its name.",
       "where": "src/routes/index.fud",
-      "at": 25
+      "at": 26
     },
     "a06d9252": {
       "source": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "translation": "<0>Dialog</0>: a question over the page that waits for an answer.",
       "where": "src/routes/index.fud",
-      "at": 26
+      "at": 27
     }
   }
 }

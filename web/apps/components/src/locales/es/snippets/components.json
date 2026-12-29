@@ -66,59 +66,65 @@
       "where": "src/snippets/components.fud",
       "at": 10
     },
+    "3c55d363": {
+      "source": "Casilla",
+      "translation": "Casilla",
+      "where": "src/snippets/components.fud",
+      "at": 11
+    },
     "03c7e709": {
       "source": "Interruptor",
       "translation": "Interruptor",
       "where": "src/snippets/components.fud",
-      "at": 11
+      "at": 12
     },
     "f23999c3": {
       "source": "Campo de texto",
       "translation": "Campo de texto",
       "where": "src/snippets/components.fud",
-      "at": 12
+      "at": 13
     },
     "69cb926b": {
       "source": "Área de texto",
       "translation": "Área de texto",
       "where": "src/snippets/components.fud",
-      "at": 13
+      "at": 14
     },
     "c15893ff": {
       "source": "Error de un campo",
       "translation": "Error de un campo",
       "where": "src/snippets/components.fud",
-      "at": 14
+      "at": 15
     },
     "b71d1aeb": {
       "source": "Resumen de errores",
       "translation": "Resumen de errores",
       "where": "src/snippets/components.fud",
-      "at": 15
+      "at": 16
     },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Imágenes",
       "where": "src/snippets/components.fud",
-      "at": 16
+      "at": 17
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icono",
       "where": "src/snippets/components.fud",
-      "at": 17
+      "at": 18
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Capas",
       "where": "src/snippets/components.fud",
-      "at": 18
+      "at": 19
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Diálogo",
       "where": "src/snippets/components.fud",
-      "at": 19
+      "at": 20
     }
   }
 }

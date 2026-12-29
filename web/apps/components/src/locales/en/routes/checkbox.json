@@ -1,0 +1,274 @@
+{
+  "routes/checkbox.fud": {
+    "edb4ba9d": {
+      "source": "Casilla · Componentes de Fudic",
+      "translation": "Checkbox · Fudic components",
+      "where": "src/routes/checkbox.fud",
+      "at": 0
+    },
+    "9d2611ef": {
+      "source": "La casilla de Fudic: aceptar algo o elegir una de varias cosas, con sus tres estados, su etiqueta, su ayuda y su error.",
+      "translation": "Fudic's checkbox: accept something or choose one of several, with its three states, its label, its help and its error.",
+      "where": "src/routes/checkbox.fud",
+      "at": 1
+    },
+    "cb1ec655": {
+      "source": "Algo que se acepta, o una de varias cosas que se eligen.",
+      "translation": "Something to accept, or one of several things to choose.",
+      "where": "src/routes/checkbox.fud",
+      "at": 2
+    },
+    "2d2a0d91": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/checkbox.fud",
+      "at": 3
+    },
+    "ed0eab71": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/checkbox.fud",
+      "at": 4
+    },
+    "d62c305a": {
+      "source": "Marcada, desmarcada o a medias",
+      "translation": "On, off or neither",
+      "where": "src/routes/checkbox.fud",
+      "at": 5
+    },
+    "cd1468cb": {
+      "source": "El texto",
+      "translation": "The text",
+      "where": "src/routes/checkbox.fud",
+      "at": 6
+    },
+    "fe1108d4": {
+      "source": "Con un formulario de fudic",
+      "translation": "With a form of fudic",
+      "where": "src/routes/checkbox.fud",
+      "at": 7
+    },
+    "7601292c": {
+      "source": "Sin él",
+      "translation": "Without one",
+      "where": "src/routes/checkbox.fud",
+      "at": 8
+    },
+    "cacc835e": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/checkbox.fud",
+      "at": 9
+    },
+    "9c38ed2f": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/checkbox.fud",
+      "at": 10
+    },
+    "af127a0a": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/checkbox.fud",
+      "at": 11
+    },
+    "f3319769": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/checkbox.fud",
+      "at": 12
+    },
+    "8995f089": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/checkbox.fud",
+      "at": 13
+    },
+    "3d44ae68": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/checkbox.fud",
+      "at": 14
+    },
+    "94bdb886": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/checkbox.fud",
+      "at": 15
+    },
+    "a38bbc05": {
+      "source": "Casilla",
+      "translation": "Checkbox",
+      "where": "src/routes/checkbox.fud",
+      "at": 16
+    },
+    "ecdf4732": {
+      "source": "El primer formulario es de fudic y el segundo no. Envía el primero sin aceptar para ver su error. En el segundo, marca y desmarca días, y mira cómo cambia la casilla de todos.",
+      "translation": "The first form is one of fudic and the second is not. Send the first without accepting to see its error. In the second, check and uncheck days, and see how the box for all of them changes.",
+      "where": "src/routes/checkbox.fud",
+      "at": 17
+    },
+    "156166ba": {
+      "source": "Una casilla que representa a varias tiene un tercer estado: solo algunas están marcadas. Se dice con <0>.indeterminate</0>:",
+      "translation": "A checkbox that stands for several has a third state: only some of them are on. It is said with <0>.indeterminate</0>:",
+      "where": "src/routes/checkbox.fud",
+      "at": 18
+    },
+    "364767b4": {
+      "source": "Nadie puede ponerla a medias al pulsarla. Lo dice tu página, y al pulsarla queda marcada, o desmarcada si ya lo estaba.",
+      "translation": "Nobody can bring it to that state by pressing it. Your page says it, and pressing it leaves it on, or off if it was on.",
+      "where": "src/routes/checkbox.fud",
+      "at": 19
+    },
+    "1f7d8edd": {
+      "source": "Solo se ve y se oye. Lo que se envía es <0>.checked</0>, como en un <1><2><input></2></1>: a medias y sin marcar no envía nada.",
+      "translation": "It is only seen and heard. What is sent is <0>.checked</0>, as in an <1><2><input></2></1>: in that state and not checked, it sends nothing.",
+      "where": "src/routes/checkbox.fud",
+      "at": 20
+    },
+    "9c8d2be6": {
+      "source": "No la uses para «sin contestar». Quien la ve no sabe qué falta.",
+      "translation": "Do not use it for “not answered yet”. Whoever sees it cannot tell what is missing.",
+      "where": "src/routes/checkbox.fud",
+      "at": 21
+    },
+    "35bfd394": {
+      "source": "Con <0>.label</0> lo pinta la casilla.",
+      "translation": "With <0>.label</0>, the checkbox paints it.",
+      "where": "src/routes/checkbox.fud",
+      "at": 22
+    },
+    "b10be77b": {
+      "source": "Si lleva un enlace, escríbelo dentro de la etiqueta. El enlace se abre y no marca la casilla, y el resto del texto sí la marca:",
+      "translation": "If it has a link, write it inside the tag. The link opens and does not check the box, and the rest of the text does check it:",
+      "where": "src/routes/checkbox.fud",
+      "at": 23
+    },
+    "7d0ba11f": {
+      "source": "Si lo necesitas en otro sitio, escribe tu <0><label for=\"terms\"></0>, y ese <1>id</1> en <2><fud-checkbox></2>.",
+      "translation": "If you need it somewhere else, write your own <0><label for=\"terms\"></0>, with that <1>id</1> on <2><fud-checkbox></2>.",
+      "where": "src/routes/checkbox.fud",
+      "at": 24
+    },
+    "a9d400cc": {
+      "source": "Dilo en positivo: «Quiero el resumen», y no «No quiero el resumen». Marcar para decir que no confunde.",
+      "translation": "Say it in the positive: “I want the summary”, and not “I do not want the summary”. Checking a box to say no is confusing.",
+      "where": "src/routes/checkbox.fud",
+      "at": 25
+    },
+    "1ad15c5c": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "The form is <0>declared once</0>, with its rules and the function that receives it:",
+      "where": "src/routes/checkbox.fud",
+      "at": 26
+    },
+    "eb9a7de4": {
+      "source": "La regla <0>required</0> no sirve aquí: una casilla sin marcar ya tiene un valor, <1>false</1>. Para lo que hay que aceptar, <2>escribe la tuya</2>:",
+      "translation": "The <0>required</0> rule is no use here: a box that is off already has a value, <1>false</1>. For what has to be accepted, <2>write your own</2>:",
+      "where": "src/routes/checkbox.fud",
+      "at": 27
+    },
+    "6542e6ac": {
+      "source": "En la página, la casilla solo necesita su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
+      "translation": "On the page, the checkbox only needs its <0>control</0>. <1>.required</1> paints the asterisk, and a screen reader says it.",
+      "where": "src/routes/checkbox.fud",
+      "at": 28
+    },
+    "58a8fcef": {
+      "source": "Escribe su <0>name</0> en <1><fud-checkbox></1>. Marcada envía <2>on</2>, o lo que digas en <3>.value</3>. Desmarcada no envía nada. <4>name</4> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.",
+      "translation": "Write its <0>name</0> on <1><fud-checkbox></1>. When it is on it sends <2>on</2>, or what you say in <3>.value</3>. When it is off it sends nothing. <4>name</4> is not in the table of props because it is an HTML attribute: it goes on the tag, with no dot.",
+      "where": "src/routes/checkbox.fud",
+      "at": 29
+    },
+    "5d28f177": {
+      "source": "Varias con el mismo <0>name</0> envían el <1>.value</1> de cada una que esté marcada. Ponlas en un <2><fieldset></2> con su <3><legend></3>, que dice de qué son.",
+      "translation": "Several with the same <0>name</0> send the <1>.value</1> of each one that is on. Put them in a <2><fieldset></2> with its <3><legend></3>, which says what they are about.",
+      "where": "src/routes/checkbox.fud",
+      "at": 30
+    },
+    "40456f5c": {
+      "source": "Con <0>.required</0>, el formulario no se envía hasta marcarla. El mensaje sale debajo y en el idioma de la página.",
+      "translation": "With <0>.required</0>, the form is not sent until it is on. The message shows under it, in the language of the page.",
+      "where": "src/routes/checkbox.fud",
+      "at": 31
+    },
+    "60b07ccc": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien cambia la casilla.",
+      "translation": "What your server says goes in <0>.error</0>, and it goes away as soon as somebody changes the checkbox.",
+      "where": "src/routes/checkbox.fud",
+      "at": 32
+    },
+    "75b7bb69": {
+      "source": "El lector de pantalla la anuncia como casilla, con su texto y su estado: marcada, desmarcada o a medias.",
+      "translation": "A screen reader says it is a checkbox, with its text and its state: on, off or neither.",
+      "where": "src/routes/checkbox.fud",
+      "at": 33
+    },
+    "69d64f8e": {
+      "source": "También lee la ayuda y, cuando lo hay, el error.",
+      "translation": "It also reads the help and, when there is one, the error.",
+      "where": "src/routes/checkbox.fud",
+      "at": 34
+    },
+    "c48b7a29": {
+      "source": "Cambia con la barra espaciadora, y también al pulsar su texto.",
+      "translation": "It changes with the space bar, and also by pressing its text.",
+      "where": "src/routes/checkbox.fud",
+      "at": 35
+    },
+    "5fbc43c8": {
+      "source": "El estado no depende solo del color: marcada lleva una marca, y a medias, una raya.",
+      "translation": "Its state does not depend on colour alone: on, it has a tick, and in between, a line.",
+      "where": "src/routes/checkbox.fud",
+      "at": 36
+    },
+    "3ed66472": {
+      "source": "Un dedo tiene 44 × 44 píxeles para pulsarla, aunque se dibuje más pequeña.",
+      "translation": "A finger has 44 × 44 pixels to press it, though it is drawn smaller.",
+      "where": "src/routes/checkbox.fud",
+      "at": 37
+    },
+    "e59a7c63": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "The room for the error is kept: the form does not jump when it shows.",
+      "where": "src/routes/checkbox.fud",
+      "at": 38
+    },
+    "8f606935": {
+      "source": "El texto, el aspecto y los tres estados se pintan en el servidor. Su código se ejecuta cuando alguien la toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "The text, the look and the three states are painted on the server. Its code runs when somebody touches it or when the form is sent, <0>not when the page loads</0>.",
+      "where": "src/routes/checkbox.fud",
+      "at": 39
+    },
+    "4913b62a": {
+      "source": "La que está a medias sí despierta al cargar, ella sola. HTML no tiene un atributo para ese estado, y sin su código un lector de pantalla la oiría desmarcada.",
+      "translation": "One that is neither on nor off does wake up on load, and only that one. HTML has no attribute for that state, and without its code a screen reader would say it is off.",
+      "where": "src/routes/checkbox.fud",
+      "at": 40
+    },
+    "4929c456": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
+      "where": "src/routes/checkbox.fud",
+      "at": 41
+    },
+    "ca4bd576": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Rules</0>: the ones that come ready, and your own.",
+      "where": "src/routes/checkbox.fud",
+      "at": 42
+    },
+    "29556f25": {
+      "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "translation": "<0>Events</0>: listening from the view, and <1>$value</1>.",
+      "where": "src/routes/checkbox.fud",
+      "at": 43
+    },
+    "6b0055b8": {
+      "source": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
+      "translation": "<0>Form-associated controls</0>: how a field like this one is made.",
+      "where": "src/routes/checkbox.fud",
+      "at": 44
+    }
+  }
+}

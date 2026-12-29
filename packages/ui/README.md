@@ -18,7 +18,7 @@ Link the ones a page uses. The build takes those and nothing else:
 |---|---|
 | `actions` | `fud-button`, `fud-submit`, `fud-reset`, `fud-link-button` |
 | `feedback` | `fud-spinner` |
-| `forms` | `fud-text-field`, `fud-textarea`, `fud-error`, `fud-switch`, `fud-summary` |
+| `forms` | `fud-text-field`, `fud-textarea`, `fud-checkbox`, `fud-error`, `fud-switch`, `fud-summary` |
 | `media` | `fud-icon` |
 | `overlays` | `fud-dialog` |
 

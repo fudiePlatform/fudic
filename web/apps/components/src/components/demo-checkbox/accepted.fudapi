@@ -1,0 +1,5 @@
+# A box that has to be on.
+rule accepted
+  on field bool
+  runs both
+  fails accepted

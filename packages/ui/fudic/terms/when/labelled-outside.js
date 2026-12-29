@@ -15,7 +15,10 @@ const write = (host, text) => {
   label.htmlFor = 'labelled';
   label.textContent = text;
   host.id = 'labelled';
-  host.before(label);
+  // In a paragraph, so a criterion can tell it from the label of the element: `p>label`.
+  const around = document.createElement('p');
+  around.append(label);
+  host.before(around);
 };
 
 /** @type {import('@fudic/terms').Term['run']} */

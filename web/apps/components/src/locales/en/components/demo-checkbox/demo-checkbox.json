@@ -1,0 +1,93 @@
+{
+  "demo-checkbox": {
+    "43718079": {
+      "source": "Wednesday",
+      "translation": "Wednesday",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 11
+    },
+    "89cbb127": {
+      "source": "Kept: {days}.",
+      "translation": "Kept: {days}.",
+      "holes": {
+        "days": "sent.join(\", \") || \"-\""
+      },
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 0
+    },
+    "3cd78005": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 1
+    },
+    "43c51632": {
+      "source": "I accept the <0>terms</0>",
+      "translation": "I accept the <0>terms</0>",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 2
+    },
+    "947e750f": {
+      "source": "Gift wrap",
+      "translation": "Gift wrap",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 3
+    },
+    "f1002508": {
+      "source": "With a card, if you write one.",
+      "translation": "With a card, if you write one.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 4
+    },
+    "2688c83a": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 5
+    },
+    "ed473d1a": {
+      "source": "Your order is on its way.",
+      "translation": "Your order is on its way.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 6
+    },
+    "9ca23544": {
+      "source": "Days we can call you",
+      "translation": "Days we can call you",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 7
+    },
+    "8aa1e4e6": {
+      "source": "All the days",
+      "translation": "All the days",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 8
+    },
+    "e3017b71": {
+      "source": "Monday",
+      "translation": "Monday",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 9
+    },
+    "0372606c": {
+      "source": "Tuesday",
+      "translation": "Tuesday",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 10
+    },
+    "603ea483": {
+      "source": "Keep",
+      "translation": "Keep",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 12
+    }
+  },
+  "orderForm.terms.accepted": {
+    "ffaa3b66": {
+      "source": "Accept the terms to go on.",
+      "translation": "Accept the terms to go on.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fudapi",
+      "at": 0
+    }
+  }
+}

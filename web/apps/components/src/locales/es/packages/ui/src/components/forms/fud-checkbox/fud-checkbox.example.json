@@ -1,0 +1,10 @@
+{
+  "fud-checkbox-example": {
+    "0eae830a": {
+      "source": "I accept the <0>terms</0>",
+      "translation": "Acepto las <0>condiciones</0>",
+      "where": "../../../packages/ui/src/components/forms/fud-checkbox/fud-checkbox.example.fud",
+      "at": 0
+    }
+  }
+}

@@ -57,6 +57,7 @@
   <li><strong>Si están dentro</strong>, con <code>.label</code> y <code>.help</code>, ya están en el HTML. El lector los lee sin JavaScript, y el campo puede esperar.</li>
   <li><strong>Si están fuera</strong>, en tu <code>&lt;label for&gt;</code> o en un atributo <code>aria-*</code>, hay navegadores que no los unen al campo hasta que su código se ejecuta. Ese campo despierta al cargar la página.</li>
   <li><strong>Si está en un <code>&lt;fieldset&gt;</code></strong>, también. Al desactivar el grupo, el campo tiene que sonar desactivado.</li>
+  <li><strong>Si es una <a href="/components/checkbox#some">casilla a medias</a></strong>, también. HTML no tiene forma de decirlo, y hasta entonces sonaría desmarcada.</li>
 </ul>
 <p>No tienes que elegir nada: Fudic lo mira en cada campo.</p>
 <p>Al enviar tampoco se pierde nada. Los campos que nadie ha tocado despiertan antes, se validan y viajan con los demás. Lo cuenta entero <a href="/docs/forms/form-associated#cost">Cuándo se descarga un campo</a>.</p>
@@ -86,7 +87,7 @@ fud-textarea::part(box) &#123;
 <ul>
   <li><code>label</code>, <code>help</code> y <code>error</code> son la etiqueta, la ayuda y el error de cualquier campo.</li>
   <li><code>box</code> es el marco de un campo en el que se escribe, e <code>input</code> es donde se escribe. Están separados porque dentro del marco cabe también un icono o un botón.</li>
-  <li><code>switch</code> es el interruptor, que no tiene marco.</li>
+  <li><code>switch</code> es el interruptor y <code>checkbox</code> es la casilla, que no tienen marco.</li>
   <li><code>count</code> es el contador de un campo de texto, si lo pides.</li>
   <li><code>button</code> es el botón, también en el de enviar y en el de vaciar.</li>
   <li><code>close</code> es la cruz de un diálogo. No se llama <code>button</code> para que no la cambies sin querer al cambiar tus botones.</li>

@@ -8,6 +8,7 @@
 import { effect, type Cleanup } from '@fudic/core';
 import { counter } from './count.js';
 import { FudicControlElement } from './element.js';
+import { mixed } from './mixed.js';
 import type { NativeField } from './field.js';
 import {
   followField,
@@ -38,6 +39,7 @@ export abstract class FudicFieldElement extends FudicControlElement {
 
   #count: ((length: number) => void) | null = null;
   #counting: Cleanup | null = null;
+  #mixed: (() => void) | null = null;
 
   override h(props: readonly unknown[]): void {
     super.h(props);
@@ -66,11 +68,15 @@ export abstract class FudicFieldElement extends FudicControlElement {
     this.#counting = null;
   }
 
-  /** Counts what is written, where its author asks for it: from the control, or from the field. */
+  /**
+   * What its author asks for with a mark: a checkbox neither on nor off, and what is written, counted
+   * from the control or from the field.
+   */
   #follow(): void {
     this.#count ??= counter(this.shadowRoot!);
     const count = this.#count;
     const field = this.field();
+    if (field?.type === 'checkbox') (this.#mixed ??= mixed(field))();
     if (count === null || field === null) return;
     const { control } = this;
     if (control === null) {
