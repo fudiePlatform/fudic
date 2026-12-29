@@ -340,7 +340,7 @@ test.describe('fud-dialog', () => {
     // The server says no: it stays open, and tells it.
     await email.fill('ana@example.com');
     await email.press('Enter');
-    await expect(dialog.getByRole('alert')).toHaveText('Ana is already in the project.');
+    await expect(page.getByRole('alert')).toHaveText('Ana is already in the project.');
     await audit(page);
     await email.fill('bob@example.com');
     await email.press('Enter');
