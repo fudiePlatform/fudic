@@ -31,6 +31,10 @@
     inviting.set(false);
   }
 
+  function forget() {
+    problem.set("");
+  }
+
   function place(event: Event) {
     placement.set((event.currentTarget as HTMLSelectElement).value as Placement);
   }
@@ -77,7 +81,7 @@
     </fud-dialog>
     <fud-dialog .title="Invite someone" .open=@inviting>
       <fud-button slot="trigger">Invite…</fud-button>
-      <form id="invite" @submit=@invite>
+      <form id="invite" @submit=@invite @reset=@forget>
         <label>Email <input name="email" type="email" autocomplete="off" required></label>
         <label>Message <input name="message"></label>
         <p class="problem" role="alert">@problem()</p>

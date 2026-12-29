@@ -68,3 +68,39 @@ test('with a signal, sending the form leaves it open until the page closes it, a
   await vi.waitFor(() => expect(heard).toHaveBeenCalledTimes(1));
   expect(heard.mock.calls[0]![0]).toMatchObject({ detail: 'accept' });
 });
+
+/** A form in the dialog, sent as a browser sends one. */
+const sending = (t: Awaited<ReturnType<typeof opened>>['t'], stop?: (form: HTMLFormElement, event: Event) => void) => {
+  const form = document.createElement('form');
+  form.innerHTML = '<input name="email">';
+  t.host.append(form);
+  const field = form.querySelector('input')!;
+  field.value = 'ana@example.com';
+  const event = Object.assign(new Event('submit', { cancelable: true }), { submitter: null });
+  Object.defineProperty(event, 'target', { value: form });
+  stop?.(form, event);
+  t.query('.body slot')!.dispatchEvent(event);
+  return field;
+};
+
+test('what sends the form can still read it once closed: it is emptied on opening again', async () => {
+  const { t, dialog } = await opened(cases.base);
+  const field = sending(t);
+  expect(dialog.open).toBe(false);
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  expect(field.value).toBe('ana@example.com');
+  await t.click(t.query('slot[name="trigger"]')!);
+  expect(field.value).toBe('');
+});
+
+test('a form stopped by a rule of the page stays open, and one the page sends by itself closes', async () => {
+  const { t, dialog } = await opened(cases.base);
+  sending(t, (form, event) => {
+    form.querySelector('input')!.setAttribute('aria-invalid', 'true');
+    event.preventDefault();
+  });
+  expect(dialog.open).toBe(true);
+  t.host.querySelector('form')!.remove();
+  sending(t, (_form, event) => event.preventDefault());
+  expect(dialog.open).toBe(false);
+});

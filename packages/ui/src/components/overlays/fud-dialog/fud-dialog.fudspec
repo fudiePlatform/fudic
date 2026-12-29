@@ -94,6 +94,30 @@ criterion enter-in-a-field-sends-the-form-too
     hidden dialog
     text output "close 1: accept"
 
+criterion closed-without-sending-its-form-opens-clean
+  given
+    props form
+  when
+    click role:button/"Open"
+    type role:textbox/"Email" "ana@example.com"
+    press role:textbox/"Email" "Escape"
+    click role:button/"Open"
+  then
+    visible role:dialog/"Share"
+    value role:textbox/"Email" ""
+
+criterion sent-its-form-opens-clean-too
+  given
+    props form
+  when
+    click role:button/"Open"
+    type role:textbox/"Email" "ana@example.com"
+    click role:button/"Send"
+    click role:button/"Open"
+  then
+    visible role:dialog/"Share"
+    value role:textbox/"Email" ""
+
 criterion the-focus-goes-to-what-asks-for-it
   given
     props autofocus

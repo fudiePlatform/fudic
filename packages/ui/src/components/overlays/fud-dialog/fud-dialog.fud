@@ -17,12 +17,22 @@
    * To open and close it from the page, give it a signal in `open`. Then sending the form leaves it
    * open, and the page closes it once the server has said yes.
    *
+   * Closed, its form is reset: it opens clean the next time. A message of the page goes away in the
+   * `@reset` of the form.
+   *
    * On opening the focus goes to the element with `autofocus`, or to the first field of the form, or
    * to the title.
    */
   import { subscribe, type Signal } from "@fudic/core";
 
-  const { title, open, placement = "center", size = "md", edge = false, closeLabel = "Close" } = props<{
+  const {
+    title,
+    open,
+    placement = "center",
+    size = "md",
+    edge = false,
+    closeLabel = "Close",
+  } = props<{
     /** What the dialog is about: its visible title and its accessible name. */
     title: string;
     /**
@@ -31,7 +41,16 @@
      */
     open?: Signal<boolean>;
     /** Where it opens. "start" is the left, and the right in a page written from right to left. */
-    placement?: "top-start" | "top" | "top-end" | "start" | "center" | "end" | "bottom-start" | "bottom" | "bottom-end";
+    placement?:
+      | "top-start"
+      | "top"
+      | "top-end"
+      | "start"
+      | "center"
+      | "end"
+      | "bottom-start"
+      | "bottom"
+      | "bottom-end";
     /** How wide it is; against the top or the bottom edge, how high it can get. */
     size?: "sm" | "md" | "lg" | "full";
     /**
@@ -64,15 +83,24 @@
   /** The answer of a form that was sent and waits for the page to close. */
   let given = "";
 
+  /** Sent as it closed: what sends it may still be reading it, so it is emptied on opening. */
+  let leaving = false;
+
+  function empty(host: Element) {
+    leaving = false;
+    for (const form of host.querySelectorAll("form")) form.reset();
+  }
+
   function show() {
     if (dialog === null || heading === null || body === null || dialog.open) return;
+    const host = hostOf(dialog);
+    if (leaving) empty(host);
     given = "";
     dialog.returnValue = "";
     dialog.showModal();
     open?.set(true);
     // The browser looks for `autofocus` among what is written inside the dialog, and what comes
     // through a slot is written in the page.
-    const host = hostOf(dialog);
     const wanted = host.querySelector<HTMLElement>("[autofocus]");
     if (wanted !== null) wanted.focus();
     else if (!focusField(host.querySelector("form"))) heading.focus();
@@ -82,25 +110,31 @@
   }
 
   // Not an `effect`: with one, every dialog would download its code with the page, opened or not.
-  const stop = open && subscribe(open, (wanted) => {
-    if (wanted) show();
-    else if (dialog?.open) dialog.close(given);
-  });
+  const stop =
+    open &&
+    subscribe(open, (wanted) => {
+      if (wanted) show();
+      else if (dialog?.open) dialog.close(given);
+    });
   onDispose(() => stop?.());
 
   function dismiss() {
     dialog?.close();
   }
 
-  const answerOf = (el: Element | null) => el?.closest<HTMLElement>("[data-value]")?.dataset["value"] ?? "";
+  const answerOf = (el: Element | null) =>
+    el?.closest<HTMLElement>("[data-value]")?.dataset["value"] ?? "";
 
   /** Whether pressing it sends a form: then what closes the dialog is the form, once it is valid. */
-  const sends = (el: Element) => el.localName === "fud-submit" || (el instanceof HTMLButtonElement && el.type === "submit" && el.form !== null);
+  const sends = (el: Element) =>
+    el.localName === "fud-submit" ||
+    (el instanceof HTMLButtonElement && el.type === "submit" && el.form !== null);
 
   function answer(event: Event) {
     const path = event.composedPath().filter((el) => el instanceof Element);
     const button = path.find((el) => el.matches("button, a[href]"));
-    if (button === undefined || button.getAttribute("aria-disabled") === "true" || path.some(sends)) return;
+    if (button === undefined || button.getAttribute("aria-disabled") === "true" || path.some(sends))
+      return;
     const value = answerOf(event.target as Element);
     // After everybody has heard the press: the page may listen further up, and cancel it there.
     setTimeout(() => {
@@ -108,16 +142,31 @@
     });
   }
 
+  /** Stopped by a rule that is not of the browser, as those of `@fudic/forms`. */
+  const refused = (event: SubmitEvent) =>
+    event.defaultPrevented &&
+    Array.from((event.target as HTMLFormElement).elements).some(
+      (el) =>
+        el.getAttribute("aria-invalid") === "true" ||
+        (el as HTMLInputElement).validity?.valid === false,
+    );
+
   function sent(event: SubmitEvent) {
+    if (refused(event)) return;
     given = answerOf(event.submitter);
     // The page hears the form after this, and reads it the same: closing takes nothing out of it.
-    if (!open) dialog?.close(given);
+    if (open) return;
+    leaving = true;
+    dialog?.close(given);
   }
 
   function closed() {
     open?.set(false);
     // The native one stays in the shadow root, so the tag says it to the page.
-    if (dialog !== null) hostOf(dialog).dispatchEvent(new CustomEvent("close", { detail: dialog.returnValue }));
+    if (dialog === null) return;
+    const host = hostOf(dialog);
+    host.dispatchEvent(new CustomEvent("close", { detail: dialog.returnValue }));
+    if (!leaving) empty(host);
   }
 
   // A press outside is one that starts and ends there: selecting a text and letting go outside is not.
@@ -126,7 +175,12 @@
   function isOutside(event: MouseEvent) {
     if (event.target !== event.currentTarget) return false;
     const box = (event.currentTarget as Element).getBoundingClientRect();
-    return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+    return (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    );
   }
 
   function pressed(event: PointerEvent) {
@@ -134,7 +188,13 @@
   }
 
   function released(event: MouseEvent) {
-    if (event.currentTarget instanceof Element && event.currentTarget.hasAttribute("data-edge") && outside && isOutside(event)) dismiss();
+    if (
+      event.currentTarget instanceof Element &&
+      event.currentTarget.hasAttribute("data-edge") &&
+      outside &&
+      isOutside(event)
+    )
+      dismiss();
   }
 
   // The sheet follows the finger from its header, and never above its place.
@@ -142,7 +202,8 @@
   let moved = 0;
 
   function grab(event: PointerEvent) {
-    if (!edge || placement !== "bottom" || (event.target as Element).closest("fud-button") !== null) return;
+    if (!edge || placement !== "bottom" || (event.target as Element).closest("fud-button") !== null)
+      return;
     from = event.clientY;
     moved = 0;
     (event.currentTarget as Element).setPointerCapture(event.pointerId);
@@ -367,23 +428,43 @@
   <template shadowrootmode="open" shadowrootadoptedstylesheets="dialog p svg">
     <slot name="trigger" @click=@show></slot>
     <dialog
-      ref="@dialog"
+      ref=@dialog
       part="dialog"
       aria-labelledby="title"
       data-placement=@placement
       data-size=@size
-      data-edge=@(edge && (placement === "top" || placement === "bottom" || placement === "start" || placement === "end") ? "" : undefined)
+      data-edge=@(edge && (placement === 'top' || placement === 'bottom' || placement === 'start' || placement === 'end') ? '' : undefined)
       @close=@closed
       @pointerdown=@pressed
       @click=@released>
       <header @pointerdown=@grab @pointermove=@drag @pointerup=@drop @pointercancel=@drop>
         @* The page behind is inert, so the levels of its headings do not reach here. *@
-        <p ref="@heading" id="title" class="title" part="title" role="heading" aria-level="2" tabindex="-1">@title</p>
-        <fud-button class="close" .variant="ghost" .round=@(true) .label=@closeLabel @click=@dismiss>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <p
+          ref=@heading
+          id="title"
+          class="title"
+          part="title"
+          role="heading"
+          aria-level="2"
+          tabindex="-1">@title</p>
+        <fud-button
+          class="close"
+          .variant="ghost"
+          .round=@(true)
+          .label=@closeLabel
+          @click=@dismiss>
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </fud-button>
       </header>
-      <div ref="@body" class="body" part="body"><slot @submit=@sent></slot></div>
+      <div ref=@body class="body" part="body"><slot @submit=@sent></slot></div>
       <footer part="actions"><slot name="actions" @click=@answer></slot></footer>
     </dialog>
   </template>

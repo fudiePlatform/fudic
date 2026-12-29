@@ -472,6 +472,10 @@
     inviting.set(false);
   }
 
+  function forget() {
+    problem.set(&quot;&quot;);
+  }
+
   function place(event: Event) {
     placement.set((event.currentTarget as HTMLSelectElement).value as Placement);
   }
@@ -518,7 +522,7 @@
     &lt;/fud-dialog&gt;
     &lt;fud-dialog .title=&quot;Invite someone&quot; .open=@@inviting&gt;
       &lt;fud-button slot=&quot;trigger&quot;&gt;Invite…&lt;/fud-button&gt;
-      &lt;form id=&quot;invite&quot; @@submit=@@invite&gt;
+      &lt;form id=&quot;invite&quot; @@submit=@@invite @@reset=@@forget&gt;
         &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;off&quot; required&gt;&lt;/label&gt;
         &lt;label&gt;Message &lt;input name=&quot;message&quot;&gt;&lt;/label&gt;
         &lt;p class=&quot;problem&quot; role=&quot;alert&quot;&gt;@@problem()&lt;/p&gt;

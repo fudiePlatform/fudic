@@ -66,6 +66,7 @@
   <li>Escribe el <code>&lt;form&gt;</code> dentro, con un <code>id</code>, y nómbralo en el botón que lo envía: <code>&lt;fud-submit slot="actions" .form="invite"&gt;</code>.</li>
   <li>Al abrirse, el foco va al primer campo.</li>
   <li>Si falta un dato, sigue abierto y el foco va a ese campo. Al enviarse, también con Intro, se cierra.</li>
+  <li>Al cerrarse, el formulario se limpia. Si le has añadido un mensaje tuyo, bórralo en su <code>@@reset</code>.</li>
   <li>Para esperar al servidor, dale una señal: <code>.open=@@inviting</code>. Entonces sigue abierto al enviarse, y lo cierra tu página con <code>inviting.set(false)</code>. En el ejemplo, prueba con ana@@example.com.</li>
   <li>Con esa misma señal también lo abres sin su botón: <code>inviting.set(true)</code>.</li>
 </ul>
