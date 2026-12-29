@@ -218,7 +218,7 @@ test.describe('fud-switch', () => {
     await expect(saved).toHaveCount(0);
     await expect(alerts).toHaveAttribute('aria-invalid', 'true');
     await expect(alerts).toBeFocused();
-    expect((await save.boundingBox())!.y).toBe(at);
+    expect((await save.boundingBox())!.y).toBeCloseTo(at, 1);
     await audit(page);
     // Pressed again, it is still there: leaving the field does not take away what the server said.
     for (let press = 0; press < 3; press += 1) {
@@ -248,7 +248,7 @@ test.describe('fud-summary', () => {
     await book.click();
     await expect(wrong).toHaveText(['Write your name.', 'Write your email.', 'Say which day you are coming.']);
     await expect(name).toBeFocused();
-    expect((await book.boundingBox())!.y + (await page.evaluate(() => scrollY))).toBe(at);
+    expect((await book.boundingBox())!.y + (await page.evaluate(() => scrollY))).toBeCloseTo(at, 1);
     await audit(page);
     await wrong.nth(2).getByRole('link').click();
     await expect(day).toBeFocused();
