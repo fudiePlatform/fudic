@@ -1,6 +1,6 @@
 /**
  * `fudic deploy` of a group (SDD-92 §4.8, §4.9; SDD-94 §3.4): the uploads bucket when an app
- * receives files, the secret when the Worker has none, and `wrangler deploy` of what was prepared.
+ * receives files, the files other versions may be asked for, the secret when the Worker has none, and `wrangler deploy` of what was prepared.
  * With `env`, the same for the Worker of that environment of the Wrangler file, `<group>-<env>`.
  * The session is Wrangler's (`wrangler login`, or `CLOUDFLARE_API_TOKEN`).
  */
@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { shownPath, type DeployIo, type DeployOptions, type DeployResult, type Prepared } from '@fudic/deploy';
 import { FUD1619, FUD1631 } from '@fudic/diagnostics';
 import { wranglerFileOf } from '../wrangler-file.js';
+import { keepFiles, withFiles } from './kept-files.js';
 import { randomSecret } from './preview.js';
 import { bucketOf, environmentsOf, workerOf } from './wrangler-config.js';
 import { runWrangler, wranglerBin, wranglerError } from './wrangler.js';
@@ -78,6 +79,14 @@ export async function publishUnit(prepared: Prepared, io: DeployIo, options: Dep
       if (created.code !== 0) return failed(wranglerError(created));
       io.log(`  created R2 bucket ${bucket}`);
     }
+  }
+
+  // Before the version that needs them: the Worker that answers now can give them already.
+  const files = await keepFiles(io, bin, dir, worker);
+  if (files !== undefined) {
+    const config = join(dir, 'wrangler.json');
+    const bound = withFiles(JSON.parse(readFileSync(config, 'utf8')) as Readonly<Record<string, unknown>>, files, env);
+    writeFileSync(config, `${JSON.stringify(bound, null, 2)}\n`);
   }
 
   // A secret that exists is never touched: changing it would sign out every open session.

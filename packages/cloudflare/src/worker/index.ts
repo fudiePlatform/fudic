@@ -10,8 +10,10 @@
 
 import { createServer, type FudicServer, type ServerApp, type ServerOptions } from '@fudic/server';
 import { r2Spool, type R2BucketLike } from './r2-spool.js';
+import { keptFile, type KvNamespaceLike } from './kept-files.js';
 import { workerWarning } from './warning.js';
 
+export type { KvNamespaceLike } from './kept-files.js';
 export { r2Spool, PART_SIZE, type R2BucketLike } from './r2-spool.js';
 export { workerWarning } from './warning.js';
 
@@ -24,6 +26,7 @@ export interface AssetsLike {
 export interface WorkerEnv {
   readonly ASSETS?: AssetsLike;
   readonly FUDIC_UPLOADS?: R2BucketLike;
+  readonly FUDIC_FILES?: KvNamespaceLike;
   readonly [binding: string]: unknown;
 }
 
@@ -115,6 +118,8 @@ export function createWorker(apps: readonly AppModule[], env: WorkerEnv): FudicW
   return {
     ready: Promise.all(mounted.map((m) => loadAll(m.app))).then(() => undefined),
     async fetch(request) {
+      const kept = env.FUDIC_FILES === undefined ? null : await keptFile(env.FUDIC_FILES, request);
+      if (kept !== null) return kept;
       const target = appFor(new URL(request.url).pathname);
       if (target !== undefined) {
         const answered = (await target.server.fetch(request)) ?? (await target.server.notFound(request));

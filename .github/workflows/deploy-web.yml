@@ -49,6 +49,7 @@ jobs:
           done
           curl -fsS https://fudic.dev/sitemap.xml | grep -oP '(?<=<loc>)[^<]+' > "$RUNNER_TEMP/urls"
           test -s "$RUNNER_TEMP/urls"
-          xargs -P 8 -n 1 curl -sS --retry 3 -o /dev/null -w '%{http_code} %{url}\n' < "$RUNNER_TEMP/urls" > "$RUNNER_TEMP/answers"
+          # A new page is a 404 too while a server still has the version before.
+          xargs -P 8 -n 1 curl -fsS --retry 10 --retry-delay 6 --retry-all-errors -o /dev/null -w '%{http_code} %{url}\n' < "$RUNNER_TEMP/urls" > "$RUNNER_TEMP/answers" || true
           wc -l < "$RUNNER_TEMP/answers"
           ! grep -v '^200 ' "$RUNNER_TEMP/answers"

@@ -21,7 +21,7 @@ function onDisk(path: string, text: string): void {
 }
 
 /** A prepared group of one app, in a project with Wrangler. */
-function prepared(uploads: boolean, wranglerJson = ''): Prepared {
+function prepared(uploads: boolean, wranglerJson = '{}'): Prepared {
   const root = mkdtempSync(join(tmpdir(), 'fudic-cf-publish-'));
   onDisk(join(root, 'node_modules', 'wrangler', 'package.json'), '{}');
   const dir = join(root, '.fudic', 'cloudflare', 'tienda');
@@ -43,6 +43,8 @@ function wrangler(answers: Readonly<Record<string, CommandResult>>) {
     log: (line: string) => void logged.push(line),
     run: async (_node: string, args: readonly string[], options: { readonly stream?: boolean } = {}) => {
       const words = args.slice(1);
+      // The files it keeps for other versions have their own tests (kept-files.test.ts).
+      if (words[0] === 'kv') return words[2] === 'list' && words[1] === 'namespace' ? ok('[{"id":"ns","title":"tienda-files"},{"id":"ns-staging","title":"tienda-staging-files"}]') : ok('[]');
       const at = words.indexOf('--secrets-file');
       if (at >= 0) secrets.push(readFileSync(words[at + 1]!, 'utf8'));
       asked.push(`${words.filter((w) => !w.includes('secrets.json') && !w.endsWith('wrangler.json')).join(' ')}${options.stream === true ? ' (streamed)' : ''}`);
@@ -109,6 +111,26 @@ describe('publishUnit', () => {
       for (const text of secrets) expect(text).toContain('FUDIC_SECRET');
     }
     expect(existsSync(join(tmpdir(), 'fudic-secret-'))).toBe(false);
+  });
+
+  it('publishes with the files of the version bound, in its environment when there is one', async () => {
+    const read = (group: Prepared): Record<string, unknown> => JSON.parse(readFileSync(join(group.dir, 'wrangler.json'), 'utf8')) as Record<string, unknown>;
+    const top = prepared(false);
+    await publishUnit(top, wrangler({ deploy: DEPLOYED }).io, { dryRun: false });
+    expect(read(top)['kv_namespaces']).toEqual([{ binding: 'FUDIC_FILES', id: 'ns' }]);
+    const staging = prepared(false, JSON.stringify({ name: 'tienda', env: { staging: {} } }));
+    await publishUnit(staging, wrangler({ deploy: DEPLOYED }).io, { dryRun: false, env: 'staging' });
+    expect(read(staging)).toEqual({ name: 'tienda', env: { staging: { kv_namespaces: [{ binding: 'FUDIC_FILES', id: 'ns-staging' }] } } });
+  });
+
+  it('publishes without them when Cloudflare does not let it keep them', async () => {
+    const { io, logged } = wrangler({ deploy: DEPLOYED });
+    const group = prepared(false);
+    const run: DeployIo['run'] = async (node, args, options) => (args[1] === 'kv' ? { code: 1, stdout: '', stderr: '✘ [ERROR] Authentication error [code: 10000]' } : io.run(node, args, options));
+    const result = await publishUnit(group, { ...io, run }, { dryRun: false });
+    expect(result.urls).toEqual(['https://tienda.example.workers.dev']);
+    expect(logged).toEqual(expect.arrayContaining([expect.stringContaining('Authentication error [code: 10000]')]));
+    expect(readFileSync(join(group.dir, 'wrangler.json'), 'utf8')).toBe('{}');
   });
 
   it('urlsOf: every https URL once', () => {

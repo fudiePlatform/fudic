@@ -25,6 +25,7 @@ export default defineConfig({
               compatibilityDate: '2026-12-01',
               compatibilityFlags: ['nodejs_compat'],
               r2Buckets: ['FUDIC_UPLOADS'],
+              kvNamespaces: ['FUDIC_FILES'],
             },
           }),
         ],
