@@ -110,8 +110,8 @@
 
   function sent(event: SubmitEvent) {
     given = answerOf(event.submitter);
-    // After the page has read the form.
-    if (!open) setTimeout(() => dialog?.close(given));
+    // The page hears the form after this, and reads it the same: closing takes nothing out of it.
+    if (!open) dialog?.close(given);
   }
 
   function closed() {
