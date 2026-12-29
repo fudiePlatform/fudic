@@ -254,12 +254,12 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 | 2 | Radio | `bindRadio` | la base (`native-field.ts`) solo conoce un campo por componente, y aquí son varios |
 | 3 | Select | `bindSelect`, y el marco de `field.css` | un `<option>` no pasa por un `<slot>`: las opciones van en una prop |
 | 4 | Número | `bindNumber`, reglas `min` y `max` | − y + con mínimo, máximo y paso |
-| 5 | Fecha y hora | `bindText` sirve | uno solo con `type`, con el selector del navegador |
+| 5 | Fecha y hora | `bindText` sirve | componente aparte (Pedro, 2026-12-29): el campo de texto está en `locked` y no se reabre. Uno solo con `type`, `min` y `max`, sobre `field.css` y el selector del navegador |
 | 6 | Ficheros | `bindFile`, reglas `accept` y `max-size`, subidas | lista, quitar y arrastrar |
 | 7 | Slider, un extremo | `bindNumber` | enseñar el valor |
 | 8 | Tarjetas para elegir | radio y casilla | uno solo para una o varias opciones |
-| 9 | Combobox | nada | teclado, filtro y resultados del servidor. Con JavaScript propio |
-| 10 | Selección múltiple | `bindSelectMultiple` | sobre el combobox |
+| 9 | Combobox | nada | solo si aparece un caso que el select no cubra: buscar en una lista muy larga o en el servidor. Con JavaScript propio |
+| 10 | Selección múltiple | varias casillas con el mismo `name` | con pocas opciones ya está hecho. Con muchas, va sobre el combobox |
 | 11 | Calendario y rango de fechas | nada | solo si no basta el del navegador |
 
 **No hacen falta como componente**, porque `fud-text-field` ya lo hace: contraseña (la demo de su página), búsqueda
