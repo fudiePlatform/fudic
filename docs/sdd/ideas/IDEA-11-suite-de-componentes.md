@@ -67,14 +67,20 @@ Ningún paquete baja de cobertura respecto a `main`.
 
 ### Cómo se trabaja un componente
 
-1. Se proponen las props a Pedro, en corto, y se espera su sí. Uno a uno.
-2. Se escriben el `.fudspec` y el `.fixture.ts`, y él aprueba los criterios.
-3. Rojo, vista, y verde. Todo con su historial (`.fudlog`).
-4. `.example.fud`, página en `web/apps/components`, menú, portada, traducciones y su bloque en
-   `web/tests/components-a11y.spec.ts`.
-5. Él aprueba el aspecto, y se cierra.
+A prueba desde `fud-checkbox` (Pedro, 2026-12-29: «es un calvario»). `fud-textarea` costó seis publicaciones y una
+conversación entera, así que se trata de que Pedro intervenga dos veces, y no diez.
 
-El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delante. Fue para esos tres.
+1. **Un solo mensaje antes de escribir nada**, y corto: props, criterios, y las dudas de ciclo de vida o de CSS externo. Lo que
+   ya está decidido en *Uniformidad* no se pregunta: se aplica. Pedro lo aprueba o lo corrige de una vez.
+2. Se hace entero sin volver a preguntar: `.fudspec` y `.fixture.ts`, rojo, vista, verde, `.example.fud`, página en
+   `web/apps/components`, menú, portada, traducciones, su bloque en `web/tests/components-a11y.spec.ts` y su historial.
+3. **Se publica una vez**, con sus criterios y las pruebas de su página en verde, y se comprueba en fudic.dev.
+4. La otra IA lo valida. Todo lo que encuentre se arregla junto, y se publica una segunda vez.
+5. Pedro aprueba el aspecto, y se cierra.
+
+- Si aparece un problema del compilador o del runtime, se le cuenta antes de meterse en él.
+- Cada componente, en una conversación nueva. Lo que se aprenda se escribe aquí.
+- Al cerrar se apunta cuántas veces se publicó y cuántas tuvo que intervenir Pedro. Es lo que dirá si va más rápido.
 
 ### Uniformidad
 
@@ -139,6 +145,15 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
 
 ### Cabos sueltos, sin arreglar
 
+- **Publicar gasta el límite diario de Cloudflare KV.** `fudic deploy` guarda en KV una copia de los ficheros con hash, para las
+  páginas que ya estaban abiertas (`packages/cloudflare/src/connector/kept-files.ts`). Hace una escritura por fichero, y el plan
+  gratuito da 1.000 al día. El 2026-12-29 siete publicaciones guardaron 1.359 ficheros, y Cloudflare bloqueó las escrituras
+  hasta las 00:00 UTC. Al tocar una pieza común cambian de nombre casi todos, unos 300: caben tres publicaciones así al día.
+  - Pasado el límite se publica igual, pero sin esa copia. No se cobra nada.
+  - Le pasará a cualquiera que use `fudic deploy` con el plan gratuito.
+  - Propuesta, sin aprobar: guardar los ficheros de cada versión en un solo paquete, con unas pocas escrituras por publicación.
+    Antes de darlo por bueno se miden las escrituras reales en Cloudflare.
+  - Tampoco se ha comprobado en vivo que la copia evite los 404 durante una publicación.
 - `fudic approve <tag>` y `fudic g showcase` no encuentran un componente que está en una carpeta de
   categoría. `approve` funciona con la ruta del `.fud`.
 - La ficha de un componente solo lista los tokens de su propio `<style>`. Los botones los usan desde la hoja
