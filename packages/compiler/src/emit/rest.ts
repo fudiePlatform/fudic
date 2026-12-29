@@ -53,3 +53,20 @@ export function restAssignments(props: readonly Prop[], declare: boolean): strin
 export function propDefaults(props: readonly Prop[]): string {
   return props.flatMap((p) => (p.def === undefined ? [] : [`${p.name} ??= (${p.def});`])).join(' ');
 }
+
+/** A type written with nothing but what is known to have no `null`: no name of the author's, which may hide one. */
+const WITHOUT_NULL = /^(?:"[^"]*"|'[^']*'|Signal<[^<>]*>|string|number|bigint|boolean|undefined|true|false|-?\d[\d.]*|[\s|()[\]])+$/u;
+
+/**
+ * Whether a prop nobody gave has to be `undefined` and would not be: the payload of a page is JSON,
+ * where it is `null`. The view takes the two as the same (SDD-61 §4.4), and a function of `@code` is
+ * plain TypeScript that believes the type. One whose type may have a `null` keeps what came.
+ */
+export function arrivesUndefined(prop: Prop): boolean {
+  return prop.optional && prop.def === undefined && prop.type !== undefined && WITHOUT_NULL.test(prop.type);
+}
+
+/** `label ??= undefined;` for each of them, the keys a rest gathers included. */
+export function missingProps(props: readonly Prop[]): string {
+  return props.flatMap((p) => (arrivesUndefined(p) ? [`${localOf(p)} ??= undefined;`] : [])).join(' ');
+}

@@ -15,6 +15,8 @@ const PAGES = ['', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switc
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
+  // The components that come up with the page are up: a wide block of code takes the focus then.
+  await page.waitForLoadState('networkidle');
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
 }
@@ -335,9 +337,14 @@ test.describe('fud-dialog', () => {
     await page.getByRole('button', { name: 'Send' }).click();
     await expect(dialog).toBeVisible();
     await expect(email).toBeFocused();
+    // The server says no: it stays open, and tells it.
     await email.fill('ana@example.com');
     await email.press('Enter');
+    await expect(dialog.getByRole('alert')).toHaveText('Ana is already in the project.');
+    await audit(page);
+    await email.fill('bob@example.com');
+    await email.press('Enter');
     await expect(dialog).toBeHidden();
-    await expect(answer(page)).toHaveText('Invited: ana@example.com');
+    await expect(answer(page)).toHaveText('Invited: bob@example.com');
   });
 });

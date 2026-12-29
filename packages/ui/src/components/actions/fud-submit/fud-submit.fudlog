@@ -12,3 +12,8 @@
 2026-12-29T07:54Z 0553ebe documented  8/8
 2026-12-29T07:54Z 0553ebe done
 2026-12-29T08:10Z ba319e2 look        by Pedro-Hurtado  hash 4f3f09eab822
+2026-12-29T08:56Z 5eb0f87 tests       pass 5/5  hash 8eabc1ff3e9e  tests 39922d0175b0
+2026-12-29T08:57Z 5eb0f87 spec_run    fail 7/10  hash 8eabc1ff3e9e  pressed-it-sends-the-form-once enter-in-a-field-sends-the-form with-the-keyboard-it-is-pressed-as-any-button
+2026-12-29T08:57Z 5eb0f87 look        by Pedro-Hurtado  hash 91a982c57da8
+2026-12-29T09:02Z 5eb0f87 tests       pass 5/5  hash 8eabc1ff3e9e  tests 39922d0175b0
+2026-12-29T09:03Z 5eb0f87 spec_run    pass 10/10  hash 8eabc1ff3e9e

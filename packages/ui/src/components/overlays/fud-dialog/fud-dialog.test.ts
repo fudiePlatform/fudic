@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest';
+import { signal } from '@fudic/core';
 import { mount } from '@fudic/testing';
 import cases from './fud-dialog.fixture';
 import * as FudDialog from './fud-dialog.fud';
@@ -34,4 +35,36 @@ test('its close stays in its tag, as the native one does, with no answer when no
   await vi.waitFor(() => expect(heard).toHaveBeenCalledTimes(1));
   expect(heard.mock.calls[0]![0]).toMatchObject({ type: 'close', bubbles: false, detail: '' });
   expect(above).not.toHaveBeenCalled();
+});
+
+test('the page opens and closes it with its signal, and is told when it is closed another way', async () => {
+  const open = signal(false);
+  const t = await mount(FudDialog, { via: 'client', props: { ...cases.base, open } });
+  const dialog = t.query('dialog') as HTMLDialogElement;
+  open.set(true);
+  expect(dialog.open).toBe(true);
+  open.set(false);
+  expect(dialog.open).toBe(false);
+  await t.click(t.query('slot[name="trigger"]')!);
+  expect(open()).toBe(true);
+  dialog.close();
+  await vi.waitFor(() => expect(open()).toBe(false));
+});
+
+test('with a signal, sending the form leaves it open until the page closes it, and then it says the answer', async () => {
+  const open = signal(false);
+  const t = await mount(FudDialog, { via: 'client', props: { ...cases.base, open } });
+  const dialog = t.query('dialog') as HTMLDialogElement;
+  const heard = vi.fn();
+  t.host.addEventListener('close', heard);
+  open.set(true);
+  const submitter = document.createElement('button');
+  submitter.dataset['value'] = 'accept';
+  const send = Object.assign(new Event('submit'), { submitter });
+  t.query('.body slot')!.dispatchEvent(send);
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  expect(dialog.open).toBe(true);
+  open.set(false);
+  await vi.waitFor(() => expect(heard).toHaveBeenCalledTimes(1));
+  expect(heard.mock.calls[0]![0]).toMatchObject({ detail: 'accept' });
 });

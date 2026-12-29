@@ -305,6 +305,29 @@ criterion on-the-end-edge-it-is-a-panel-as-high-as-the-window
   then
     touches role:dialog/"Delete the project?" "top right bottom"
 
+# The page has to be seen at its side: it says where one is, and pressing it closes the panel.
+criterion on-a-phone-a-panel-leaves-some-of-the-page-in-sight
+  given
+    viewport 360 640
+    props edge-start
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "top bottom left"
+  when
+    press-at 330 320
+  then
+    hidden dialog
+
+criterion on-a-phone-the-other-panel-does-too
+  given
+    viewport 360 640
+    props edge-end
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "top right bottom"
+
 criterion on-the-top-edge-it-is-as-wide-as-the-window
   given
     viewport 1000 800

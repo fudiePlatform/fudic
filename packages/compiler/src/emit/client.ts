@@ -27,7 +27,7 @@ import { Templates, writeTemplates } from './template-html.js';
 import { snippetRegions } from '../expand/index.js';
 import { AssetLinker } from './assets.js';
 import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, type Prop } from './oxc-code.js';
-import { localOf, propDefaults, restAssignments, restGroups } from './rest.js';
+import { arrivesUndefined, localOf, missingProps, propDefaults, restAssignments, restGroups } from './rest.js';
 import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
 import { planControls } from './controls.js';
@@ -76,7 +76,7 @@ function declaration(
   const ioc = injects ? [iocName(props, cells)] : [];
   // And the rest object, assembled from the locals its keys just arrived in.
   // Its defaults first, absent being `null` too (SDD-61 §4.4): a key a rest gathers has none.
-  const after = [propDefaults(props), restAssignments(props, true)].filter((part) => part !== '');
+  const after = [propDefaults(props), missingProps(props), restAssignments(props, true)].filter((part) => part !== '');
   return `let [$dom, $shadow${[...names, ...slots, ...ioc].map((n) => `, ${n}`).join('')}] = $props;${after.map((part) => ` ${part}`).join('')}`;
 }
 
@@ -142,7 +142,7 @@ function updateGuards(props: readonly Prop[]): string {
   const guards = props
     .map((p, i) => {
       const cell = `$p[${i + 2}]`;
-      const value = p.def !== undefined ? `${cell} ?? (${p.def})` : cell;
+      const value = p.def !== undefined ? `${cell} ?? (${p.def})` : arrivesUndefined(p) ? `${cell} ?? undefined` : cell;
       return `if (${i + 2} in $p) ${localOf(p)} = ${value};`;
     })
     .join(' ');
@@ -367,7 +367,7 @@ function buildComponentClientModule(
     ...signals.flatMap((s) => (s.kind === 'signal' ? [s.name] : [])),
     // A gathered key is subscribed through the hidden local it arrived in: the template reads
     // it as `resto.v()`, which is the same signal object.
-    ...props.flatMap((p) => (p.channel === 'signal' ? [localOf(p)] : [])),
+    ...props.flatMap((p) => (p.channel === 'signal' && !mayBeMissing(p) ? [localOf(p)] : [])),
   ];
   // And the names that come from ANOTHER module — a store. The same argument as above ends
   // in a different instruction: a declaration this file can read is subscribed outright, and
@@ -378,6 +378,8 @@ function buildComponentClientModule(
   //
   // Framework imports are already out (`clientImports`), so what is left is the author's own
   // modules — where a store is the whole reason to have one.
+  // A signal prop nobody has to give is asked the same way: without it there is nothing to follow.
+  const asked = [...imported, ...props.flatMap((p) => (p.channel === 'signal' && mayBeMissing(p) ? [localOf(p)] : []))];
   // Nothing to renew: a component with signals but no value write and no construct has no
   // rendering that a `set` could change.
   // A `control` whose node crossed as a prop is bound from `$cb` and not from `$s`, because
@@ -389,24 +391,24 @@ function buildComponentClientModule(
   const rebinds = !hookup.rebind.empty;
   if (rebinds) bodies.hook.line('$cb();');
   const renews =
-    (reactive.length > 0 || watched.length > 0 || tasks.length > 0) && (em.writes > 0 || !bodies.update.empty);
+    (reactive.length > 0 || asked.length > 0 || watched.length > 0 || tasks.length > 0) && (em.writes > 0 || !bodies.update.empty);
   const reconcile = bodies.update.empty ? '' : ` ${lines(bodies.update)}`;
   if (renews) {
     // `||=`: a block of the walk may already have subscribed what it reads through an import.
     usage.subscribes ||= reactive.length > 0;
-    usage.guarded = imported.length > 0;
+    usage.guarded = asked.length > 0;
     // Into `$s`, which is where create and hydrate converge — and `$sub` does NOT deliver on
     // subscribe (SDD-31 §4.8), so `h` stays as paint-free as it is today: no text node is
     // rewritten inside the gesture INP measures just for hooking up.
     for (const name of reactive) bodies.hook.line(`$d.push($sub(${name}, $u));`);
-    for (const name of imported) bodies.hook.line(`$d.push($subIf(${name}, $u));`);
+    for (const name of asked) bodies.hook.line(`$d.push($subIf(${name}, $u));`);
     // And what is read THROUGH an imported name — `userForm.$valid()` (BUG-42 §4.3).
     if (em.watchImports(watched, bodies.hook)) usage.subscribes = true;
     watchTasks(tasks, bodies.hook, usage);
     // A write that came before these subscriptions — an `effect` that ran with the factory, or
     // another component writing a store — reached nobody, and the markup still says what the
     // server painted: one repaint.
-    repaintIfWritten(bodies.hook, reactive, imported, em.recorded);
+    repaintIfWritten(bodies.hook, reactive, asked, em.recorded);
   }
 
   const owns = ownsCode(neutral, client.body);
@@ -426,7 +428,7 @@ function buildComponentClientModule(
     ...(usage.subscribes ? ['subscribe as $sub'] : []),
     ...(usage.guarded ? ['subscribeIf as $subIf'] : []),
     ...(renews && reactive.length > 0 ? ['written as $written'] : []),
-    ...(renews && imported.length > 0 ? ['writtenIf as $writtenIf'] : []),
+    ...(renews && asked.length > 0 ? ['writtenIf as $writtenIf'] : []),
     ...(bodies.registries.length > 0 ? ['painted as $painted'] : []),
     // Only a file that creates a component host pays for it: a template with no child
     // component of its own never names `live`, and never downloads that branch.
@@ -792,6 +794,9 @@ export function repaintIfWritten(
   const forget = recorded.length === 0 ? '' : `for (const $i of [${recorded.join(', ')}]) delete $w[$i]; `;
   hook.line(`if (${asked.join(' || ')}) { ${forget}$u(); }`);
 }
+
+/** Whether a prop can arrive with nothing in it: written with `?`, and with no default. */
+const mayBeMissing = (p: Prop): boolean => p.optional && p.def === undefined;
 
 /** The hooks a `@code` registers, by kind: what decides which moments the controller runs. */
 export function hooksUsed(hooks: readonly HookUse[]): ReadonlySet<HookKind> {

@@ -86,14 +86,15 @@ describe('the client text', () => {
   it('takes each gathered key into a $o_ local and assembles the rest on declaration', () => {
     expect(client).toContain(
       'let [$dom, $shadow, label, $o_placeholder, $o_required, $o_maxlength] = $props; ' +
+        '$o_placeholder ??= undefined; $o_required ??= undefined; $o_maxlength ??= undefined; ' +
         'let resto = { "placeholder": $o_placeholder, "required": $o_required, "maxlength": $o_maxlength };',
     );
   });
 
   it('rebuilds the rest after the guards, before the view re-applies', () => {
     expect(client).toContain(
-      'u: ($p) => { if (2 in $p) label = $p[2]; if (3 in $p) $o_placeholder = $p[3]; if (4 in $p) $o_required = $p[4]; ' +
-        'if (5 in $p) $o_maxlength = $p[5]; resto = { "placeholder": $o_placeholder, "required": $o_required, "maxlength": $o_maxlength }; $a(); },',
+      'u: ($p) => { if (2 in $p) label = $p[2]; if (3 in $p) $o_placeholder = $p[3] ?? undefined; if (4 in $p) $o_required = $p[4] ?? undefined; ' +
+        'if (5 in $p) $o_maxlength = $p[5] ?? undefined; resto = { "placeholder": $o_placeholder, "required": $o_required, "maxlength": $o_maxlength }; $a(); },',
     );
   });
 });

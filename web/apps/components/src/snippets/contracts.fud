@@ -449,6 +449,8 @@
   type Placement = &quot;top-start&quot; | &quot;top&quot; | &quot;top-end&quot; | &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;bottom-start&quot; | &quot;bottom&quot; | &quot;bottom-end&quot;;
 
   const said = signal(&quot;&quot;);
+  const inviting = signal(false);
+  const problem = signal(&quot;&quot;);
   const placement = signal&lt;Placement&gt;(&quot;bottom&quot;);
   const edge = signal(true);
 
@@ -457,10 +459,17 @@
     said.set(detail === &quot;delete&quot; ? &quot;Deleted.&quot; : &quot;Nothing was deleted.&quot;);
   }
 
+  // What a server would say: ana@@example.com is already in, and the dialog stays open to tell it.
   function invite(event: Event) {
     event.preventDefault();
-    const sent = new FormData(event.currentTarget as HTMLFormElement);
-    said.set(`Invited: ${String(sent.get(&quot;email&quot;))}`);
+    const email = String(new FormData(event.currentTarget as HTMLFormElement).get(&quot;email&quot;));
+    if (email === &quot;ana@@example.com&quot;) {
+      problem.set(&quot;Ana is already in the project.&quot;);
+      return;
+    }
+    problem.set(&quot;&quot;);
+    said.set(`Invited: ${email}`);
+    inviting.set(false);
   }
 
   function place(event: Event) {
@@ -489,6 +498,10 @@
       display: grid;
       gap: var(--guide-space-1);
     }
+    .problem {
+      margin: 0;
+      color: var(--guide-danger);
+    }
     select {
       inline-size: auto;
     }
@@ -503,11 +516,12 @@
       &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
       &lt;fud-button slot=&quot;actions&quot; .variant=&quot;danger&quot; data-value=&quot;delete&quot;&gt;Delete&lt;/fud-button&gt;
     &lt;/fud-dialog&gt;
-    &lt;fud-dialog .title=&quot;Invite someone&quot;&gt;
+    &lt;fud-dialog .title=&quot;Invite someone&quot; .open=@@inviting&gt;
       &lt;fud-button slot=&quot;trigger&quot;&gt;Invite…&lt;/fud-button&gt;
       &lt;form id=&quot;invite&quot; @@submit=@@invite&gt;
         &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;off&quot; required&gt;&lt;/label&gt;
         &lt;label&gt;Message &lt;input name=&quot;message&quot;&gt;&lt;/label&gt;
+        &lt;p class=&quot;problem&quot; role=&quot;alert&quot;&gt;@@problem()&lt;/p&gt;
       &lt;/form&gt;
       &lt;fud-button slot=&quot;actions&quot; .variant=&quot;secondary&quot; data-value=&quot;cancel&quot;&gt;Cancel&lt;/fud-button&gt;
       &lt;fud-submit slot=&quot;actions&quot; .form=&quot;invite&quot; data-value=&quot;accept&quot;&gt;Send&lt;/fud-submit&gt;
@@ -545,6 +559,7 @@
 <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is for</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>title</code></th><td><code>string</code></td><td>Required</td><td>What the dialog is about: its visible title and its accessible name.</td></tr>
+<tr><th scope="row"><code>open</code></th><td><code>Signal&lt;boolean&gt;</code></td><td></td><td>Whether it is open, as a signal of the page that starts at <code>false</code>. The page writes it to open or to close, and reads it: it follows the dialog, whoever opens or closes it.</td></tr>
 <tr><th scope="row"><code>placement</code></th><td><code>&quot;top-start&quot; | &quot;top&quot; | &quot;top-end&quot; | &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;bottom-start&quot; | &quot;bottom&quot; | &quot;bottom-end&quot;</code></td><td><code>&quot;center&quot;</code></td><td>Where it opens. &quot;start&quot; is the left, and the right in a page written from right to left.</td></tr>
 <tr><th scope="row"><code>size</code></th><td><code>&quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | &quot;full&quot;</code></td><td><code>&quot;md&quot;</code></td><td>How wide it is; against the top or the bottom edge, how high it can get.</td></tr>
 <tr><th scope="row"><code>edge</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Against its side of the window and as long as it: a side panel, or a bottom sheet. Pressing outside closes it, and the bottom one is dragged down too. The center and the corners have none.</td></tr>

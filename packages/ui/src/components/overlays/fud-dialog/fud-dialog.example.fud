@@ -8,6 +8,8 @@
   type Placement = "top-start" | "top" | "top-end" | "start" | "center" | "end" | "bottom-start" | "bottom" | "bottom-end";
 
   const said = signal("");
+  const inviting = signal(false);
+  const problem = signal("");
   const placement = signal<Placement>("bottom");
   const edge = signal(true);
 
@@ -16,10 +18,17 @@
     said.set(detail === "delete" ? "Deleted." : "Nothing was deleted.");
   }
 
+  // What a server would say: ana@example.com is already in, and the dialog stays open to tell it.
   function invite(event: Event) {
     event.preventDefault();
-    const sent = new FormData(event.currentTarget as HTMLFormElement);
-    said.set(`Invited: ${String(sent.get("email"))}`);
+    const email = String(new FormData(event.currentTarget as HTMLFormElement).get("email"));
+    if (email === "ana@example.com") {
+      problem.set("Ana is already in the project.");
+      return;
+    }
+    problem.set("");
+    said.set(`Invited: ${email}`);
+    inviting.set(false);
   }
 
   function place(event: Event) {
@@ -48,6 +57,10 @@
       display: grid;
       gap: var(--guide-space-1);
     }
+    .problem {
+      margin: 0;
+      color: var(--guide-danger);
+    }
     select {
       inline-size: auto;
     }
@@ -62,11 +75,12 @@
       <fud-button slot="actions" .variant="secondary" data-value="cancel">Cancel</fud-button>
       <fud-button slot="actions" .variant="danger" data-value="delete">Delete</fud-button>
     </fud-dialog>
-    <fud-dialog .title="Invite someone">
+    <fud-dialog .title="Invite someone" .open=@inviting>
       <fud-button slot="trigger">Invite…</fud-button>
       <form id="invite" @submit=@invite>
         <label>Email <input name="email" type="email" autocomplete="off" required></label>
         <label>Message <input name="message"></label>
+        <p class="problem" role="alert">@problem()</p>
       </form>
       <fud-button slot="actions" .variant="secondary" data-value="cancel">Cancel</fud-button>
       <fud-submit slot="actions" .form="invite" data-value="accept">Send</fud-submit>

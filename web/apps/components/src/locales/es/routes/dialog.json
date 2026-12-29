@@ -138,29 +138,41 @@
       "where": "src/routes/dialog.fud",
       "at": 22
     },
+    "1cbc4ac4": {
+      "source": "Para esperar al servidor, dale una señal: <0>.open=@inviting</0>. Entonces sigue abierto al enviarse, y lo cierra tu página con <1>inviting.set(false)</1>. En el ejemplo, prueba con ana@example.com.",
+      "translation": "Para esperar al servidor, dale una señal: <0>.open=@inviting</0>. Entonces sigue abierto al enviarse, y lo cierra tu página con <1>inviting.set(false)</1>. En el ejemplo, prueba con ana@example.com.",
+      "where": "src/routes/dialog.fud",
+      "at": 23
+    },
+    "06a5c682": {
+      "source": "Con esa misma señal también lo abres sin su botón: <0>inviting.set(true)</0>.",
+      "translation": "Con esa misma señal también lo abres sin su botón: <0>inviting.set(true)</0>.",
+      "where": "src/routes/dialog.fud",
+      "at": 24
+    },
     "620d7384": {
       "source": "Al abrirse, el foco va al elemento con <0>autofocus</0>, al primer campo del formulario o al título, y la página de detrás queda inactiva.",
       "translation": "Al abrirse, el foco va al elemento con <0>autofocus</0>, al primer campo del formulario o al título, y la página de detrás queda inactiva.",
       "where": "src/routes/dialog.fud",
-      "at": 23
+      "at": 25
     },
     "086025c6": {
       "source": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "translation": "Escape lo cierra, y el foco vuelve al botón que lo abrió.",
       "where": "src/routes/dialog.fud",
-      "at": 24
+      "at": 26
     },
     "20682eb5": {
       "source": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
       "translation": "La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.",
       "where": "src/routes/dialog.fud",
-      "at": 25
+      "at": 27
     },
     "9b68bb5b": {
       "source": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "translation": "Su nombre es su título. El de la cruz se traduce con <0>.closeLabel</0>.",
       "where": "src/routes/dialog.fud",
-      "at": 26
+      "at": 28
     }
   }
 }

@@ -19,10 +19,10 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-icon` | aprobados (12) | aprobado | sí |
 | `fud-spinner` | aprobados (9) | aprobado | sí |
 | `fud-button` | aprobados (17) | aprobado | sí |
-| `fud-submit` | aprobados (10) | por reaprobar: tiene la prop `form` | sí |
+| `fud-submit` | aprobados (10) | aprobado, con la prop `form` | sí |
 | `fud-reset` | aprobados (6) | aprobado | sí |
 | `fud-link-button` | aprobados (8) | aprobado | sí |
-| `fud-dialog` | por reaprobar: 41, con la respuesta y el formulario | por aprobar | no |
+| `fud-dialog` | aprobados (43) | aprobado | sí |
 | `fud-switch`, `fud-text-field` | borradores sin criterios: **se rehacen** | — | no |
 
 SDD-96 (los iconos de la guía) está en `Hecho`.
@@ -38,9 +38,10 @@ Ningún paquete baja de cobertura respecto a `main`.
    componente. El formulario de un solo campo lo envía el navegador, y no se toca.
 2. **Hecho el 2026-12-29: los cuatro botones**, aprobados por Pedro y cerrados.
 3. **Rehacer los tres borradores**, hablando antes sus props:
-   - `fud-dialog`: **rehecho el 2026-12-29**, falta que Pedro apruebe el aspecto. Es también el panel lateral
-     y el inferior: `placement` con nueve posiciones y `edge` para pegarlo a su lado. Avisa con el `close`
-     nativo, lanzado en su etiqueta, porque el del `<dialog>` no sale del shadow root.
+   - `fud-dialog`: **hecho y cerrado el 2026-12-29**. Es también el panel lateral y el inferior:
+     `placement` con nueve posiciones y `edge` para pegarlo a su lado. Avisa con `close` en su etiqueta,
+     con la respuesta (`data-value`) en `event.detail`; admite un formulario, y `open` es una señal para
+     abrirlo y cerrarlo desde la página.
    - `fud-text-field`: no admite icono ni botón dentro.
    - `fud-switch`: pasa los tests, pero no tiene criterios ni se han hablado sus props.
 4. Seguir por el mapa de la parte 2.
@@ -176,7 +177,7 @@ Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí
 
 | Componente | Base | Estado o nota |
 |---|---|---|
-| `fud-dialog` | `<dialog>` | hecho, aspecto por aprobar |
+| `fud-dialog` | `<dialog>` | cerrado |
 | Panel lateral | `<dialog>` | es `fud-dialog` con `edge` |
 | Panel inferior (*bottom sheet*) | `<dialog>`, JS para arrastrar | es `fud-dialog` con `edge` y `placement="bottom"` |
 | Popover | atributo `popover` | |
