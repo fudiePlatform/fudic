@@ -1,0 +1,70 @@
+{
+  "fud-radio-example": {
+    "7b30c717": {
+      "source": "At home",
+      "translation": "At home",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 0
+    },
+    "1f34e213": {
+      "source": "In two days.",
+      "translation": "In two days.",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 1
+    },
+    "a6f3ac25": {
+      "source": "At the shop",
+      "translation": "At the shop",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 2
+    },
+    "ab92c903": {
+      "source": "From tomorrow.",
+      "translation": "From tomorrow.",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 3
+    },
+    "19c27796": {
+      "source": "Today",
+      "translation": "Today",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 4
+    },
+    "94f621d8": {
+      "source": "It is too late for today.",
+      "translation": "It is too late for today.",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 5
+    },
+    "8ff84881": {
+      "source": "Yes",
+      "translation": "Yes",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 6
+    },
+    "756951be": {
+      "source": "No",
+      "translation": "No",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 7
+    },
+    "38c2802a": {
+      "source": "Shipping",
+      "translation": "Shipping",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 8
+    },
+    "4814dd1b": {
+      "source": "You can change it until we send it.",
+      "translation": "You can change it until we send it.",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 9
+    },
+    "84f2f06b": {
+      "source": "Do you want a receipt?",
+      "translation": "Do you want a receipt?",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.example.fud",
+      "at": 10
+    }
+  }
+}

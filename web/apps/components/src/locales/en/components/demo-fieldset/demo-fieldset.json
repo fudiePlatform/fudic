@@ -1,0 +1,73 @@
+{
+  "demo-fieldset": {
+    "f3d5d10f": {
+      "source": "Choose one day at least.",
+      "translation": "Choose one day at least.",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 0
+    },
+    "ab72ef35": {
+      "source": "Kept: {value}.",
+      "translation": "Kept: {value}.",
+      "holes": {
+        "value": "sent.join(\", \")"
+      },
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 1
+    },
+    "c9914479": {
+      "source": "Address",
+      "translation": "Address",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 2
+    },
+    "eaef653f": {
+      "source": "Where we take it.",
+      "translation": "Where we take it.",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 3
+    },
+    "c37df6a2": {
+      "source": "Street",
+      "translation": "Street",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 4
+    },
+    "e63876b1": {
+      "source": "City",
+      "translation": "City",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 5
+    },
+    "92e7f5bb": {
+      "source": "Days you are in",
+      "translation": "Days you are in",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 6
+    },
+    "b719e373": {
+      "source": "Monday",
+      "translation": "Monday",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 7
+    },
+    "4aca5289": {
+      "source": "Tuesday",
+      "translation": "Tuesday",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 8
+    },
+    "21ad55ae": {
+      "source": "Wednesday",
+      "translation": "Wednesday",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 9
+    },
+    "f3630cad": {
+      "source": "Keep",
+      "translation": "Keep",
+      "where": "src/components/demo-fieldset/demo-fieldset.fud",
+      "at": 10
+    }
+  }
+}

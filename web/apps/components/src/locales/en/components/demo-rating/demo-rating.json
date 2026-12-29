@@ -1,0 +1,75 @@
+{
+  "demo-rating": {
+    "d51253ab": {
+      "source": "Kept: {value}.",
+      "translation": "Kept: {value}.",
+      "holes": {
+        "value": "String(sent || \"-\")"
+      },
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 0
+    },
+    "30c021d3": {
+      "source": "What others say",
+      "translation": "What others say",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 1
+    },
+    "60b6ae6a": {
+      "source": "4.3 of 5, in 212 opinions",
+      "translation": "4.3 of 5, in 212 opinions",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 2
+    },
+    "d10b63e2": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 3
+    },
+    "8a45e285": {
+      "source": "The food",
+      "translation": "The food",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 4
+    },
+    "657d3fd6": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 5
+    },
+    "e6d553b6": {
+      "source": "Thank you for your opinion.",
+      "translation": "Thank you for your opinion.",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 6
+    },
+    "6d07db14": {
+      "source": "The service",
+      "translation": "The service",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 7
+    },
+    "604ad6db": {
+      "source": "Press the cross to give none.",
+      "translation": "Press the cross to give none.",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 8
+    },
+    "9d20c828": {
+      "source": "Keep",
+      "translation": "Keep",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 9
+    }
+  },
+  "reviewForm.food.required": {
+    "3a62bd12": {
+      "source": "Give the food a mark.",
+      "translation": "Give the food a mark.",
+      "where": "src/components/demo-rating/demo-rating.fudapi",
+      "at": 0
+    }
+  }
+}

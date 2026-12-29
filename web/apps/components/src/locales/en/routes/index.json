@@ -126,47 +126,77 @@
       "where": "src/routes/index.fud",
       "at": 20
     },
+    "e1a624ed": {
+      "source": "<0>Radio</0>: elegir una de pocas cosas, con todas a la vista.",
+      "translation": "<0>Radio</0>: choosing one of a few things, with all of them in sight.",
+      "where": "src/routes/index.fud",
+      "at": 21
+    },
+    "cee22af1": {
+      "source": "<0>Tarjetas para elegir</0>: comparar unas pocas opciones y quedarse con una.",
+      "translation": "<0>Cards to choose from</0>: comparing a few options and keeping one.",
+      "where": "src/routes/index.fud",
+      "at": 22
+    },
+    "1db274bb": {
+      "source": "<0>Control segmentado</0>: elegir una de pocas palabras, en botones pegados.",
+      "translation": "<0>Segmented control</0>: choosing one of a few words, in buttons side by side.",
+      "where": "src/routes/index.fud",
+      "at": 23
+    },
+    "6213cd15": {
+      "source": "<0>Valoración</0>: las estrellas, para dar una nota o para enseñarla.",
+      "translation": "<0>Rating</0>: the stars, to give a mark or to show one.",
+      "where": "src/routes/index.fud",
+      "at": 24
+    },
+    "2c8aa9d4": {
+      "source": "<0>Grupo de campos</0>: un título, una ayuda y un error para varios campos.",
+      "translation": "<0>Group of fields</0>: a title, a hint and an error for several fields.",
+      "where": "src/routes/index.fud",
+      "at": 25
+    },
     "388e8097": {
       "source": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
       "translation": "<0>Switch</0>: a setting that is on or off.",
       "where": "src/routes/index.fud",
-      "at": 21
+      "at": 26
     },
     "5c95a630": {
       "source": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
       "translation": "<0>Text field</0>: a line of text, with its label, its help and its error.",
       "where": "src/routes/index.fud",
-      "at": 22
+      "at": 27
     },
     "0e41b605": {
       "source": "<0>Área de texto</0>: varias líneas, en una caja que crece con lo escrito.",
       "translation": "<0>Text area</0>: several lines, in a box that grows with what is written.",
       "where": "src/routes/index.fud",
-      "at": 23
+      "at": 28
     },
     "a3be20ca": {
       "source": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",
       "translation": "<0>Error of a field</0>: what is wrong, under the field.",
       "where": "src/routes/index.fud",
-      "at": 24
+      "at": 29
     },
     "217e1fa2": {
       "source": "<0>Resumen de errores</0>: todo lo que está mal en un formulario, con un enlace a cada campo.",
       "translation": "<0>Error summary</0>: everything wrong with a form, with a link to each field.",
       "where": "src/routes/index.fud",
-      "at": 25
+      "at": 30
     },
     "26f7e728": {
       "source": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "translation": "<0>Icon</0>: an icon of your style guide, by its name.",
       "where": "src/routes/index.fud",
-      "at": 26
+      "at": 31
     },
     "a06d9252": {
       "source": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "translation": "<0>Dialog</0>: a question over the page that waits for an answer.",
       "where": "src/routes/index.fud",
-      "at": 27
+      "at": 32
     }
   }
 }

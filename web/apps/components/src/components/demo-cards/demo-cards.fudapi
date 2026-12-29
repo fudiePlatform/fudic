@@ -1,0 +1,7 @@
+form planForm
+  plan  str = ""
+    required  "Choose a plan."
+
+# Receives the plan.
+post choosePlan
+  form planForm

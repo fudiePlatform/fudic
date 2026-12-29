@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'design', 'textarea', 'checkbox', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
+const PAGES = ['', 'design', 'textarea', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -608,6 +608,66 @@ test.describe('fud-checkbox', () => {
     await page.getByRole('button', { name: 'Send' }).click();
     await expect(page.locator('demo-checkbox').getByText('Your order is on its way.')).toBeVisible();
   });
+});
+
+// What the browser gives a group of radios of its own, given by a component that holds them.
+for (const [path, first, words, thanks] of [
+  ['radio', /^At home/, 'Choose how you want to get it.', 'Your order is on its way.'],
+  ['cards', /^Basic/, 'Choose a plan.', 'Your plan is on.'],
+  ['rating', '1 of 5', 'Give the food a mark.', 'Thank you for your opinion.'],
+] as const) {
+  test(`fud-${path} stops its form until one is chosen, with the keyboard alone`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/components/${path}`);
+    await page.waitForLoadState('networkidle');
+    const form = page.locator('.live form').first();
+    const group = form.getByRole('radiogroup');
+    const one = group.getByRole('radio', { name: first });
+    await form.getByRole('button', { name: 'Send' }).click();
+    await expect(one).toBeFocused();
+    await expect(group).toHaveAttribute('aria-invalid', 'true');
+    await expect(group).toContainText(words);
+    await audit(page);
+    await page.keyboard.press('Space');
+    await expect(one).toBeChecked();
+    await expect(group).not.toContainText(words);
+    await page.keyboard.press('ArrowDown');
+    await expect(one).not.toBeChecked();
+    await form.getByRole('button', { name: 'Send' }).click();
+    await expect(form.getByText(thanks)).toBeVisible();
+  });
+}
+
+test('fud-segmented changes the page, and in a form it sends the one chosen', async ({ page }) => {
+  await page.goto('/components/segmented');
+  const live = page.locator('.live');
+  await live.getByRole('radio', { name: 'Month' }).click();
+  await expect(live.getByText('Your appointments of this month.')).toBeVisible();
+  await live.getByRole('radio', { name: 'L', exact: true }).click();
+  await live.getByRole('button', { name: 'Keep' }).click();
+  await expect(live.getByText('Kept: l.')).toBeVisible();
+});
+
+test('fud-rating only to show is an image, and the mark can be taken back', async ({ page }) => {
+  await page.goto('/components/rating');
+  const live = page.locator('.live');
+  await expect(live.getByRole('img', { name: '4.3 of 5' })).toBeVisible();
+  const form = live.locator('form').last();
+  await form.getByRole('radio', { name: 'No rating' }).click();
+  await form.getByRole('button', { name: 'Keep' }).click();
+  await expect(form.getByText('Kept: -.')).toBeVisible();
+});
+
+test('fud-fieldset names its fields, and says what is wrong with all of them', async ({ page }) => {
+  await page.goto('/components/fieldset');
+  const days = page.getByRole('group', { name: 'Days you are in' });
+  const form = page.locator('.live form');
+  await form.getByRole('button', { name: 'Keep' }).click();
+  await expect(days.getByText('Choose one day at least.')).toBeVisible();
+  // Its fields are the page's, and the group shows them: they are looked for where they are written.
+  await form.getByRole('checkbox', { name: 'Monday' }).click();
+  await form.getByRole('button', { name: 'Keep' }).click();
+  await expect(form.getByText('Kept: monday.')).toBeVisible();
 });
 
 test('a label of the page is the only one of its field, and pressing it reaches it', async ({ page }) => {

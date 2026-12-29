@@ -70,6 +70,11 @@
 <h2 id="forms">Formularios</h2>
 <ul>
   <li><a href="/components/checkbox">Casilla</a>: algo que se acepta, o una de varias cosas que se eligen.</li>
+  <li><a href="/components/radio">Radio</a>: elegir una de pocas cosas, con todas a la vista.</li>
+  <li><a href="/components/cards">Tarjetas para elegir</a>: comparar unas pocas opciones y quedarse con una.</li>
+  <li><a href="/components/segmented">Control segmentado</a>: elegir una de pocas palabras, en botones pegados.</li>
+  <li><a href="/components/rating">Valoración</a>: las estrellas, para dar una nota o para enseñarla.</li>
+  <li><a href="/components/fieldset">Grupo de campos</a>: un título, una ayuda y un error para varios campos.</li>
   <li><a href="/components/switch">Interruptor</a>: un ajuste que está encendido o apagado.</li>
   <li><a href="/components/text-field">Campo de texto</a>: una línea de texto, con su etiqueta, su ayuda y su error.</li>
   <li><a href="/components/textarea">Área de texto</a>: varias líneas, en una caja que crece con lo escrito.</li>

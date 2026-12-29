@@ -1,0 +1,34 @@
+{
+  "fud-rating-example": {
+    "52804874": {
+      "source": "What others say",
+      "translation": "Lo que dicen los demás",
+      "where": "../../../packages/ui/src/components/forms/fud-rating/fud-rating.example.fud",
+      "at": 3
+    },
+    "2b012dce": {
+      "source": "The food",
+      "translation": "La comida",
+      "where": "../../../packages/ui/src/components/forms/fud-rating/fud-rating.example.fud",
+      "at": 0
+    },
+    "ad713f35": {
+      "source": "The service",
+      "translation": "El servicio",
+      "where": "../../../packages/ui/src/components/forms/fud-rating/fud-rating.example.fud",
+      "at": 1
+    },
+    "9963586b": {
+      "source": "Think of who served your table.",
+      "translation": "Piensa en quien atendió tu mesa.",
+      "where": "../../../packages/ui/src/components/forms/fud-rating/fud-rating.example.fud",
+      "at": 2
+    },
+    "0559f4ac": {
+      "source": "212 opinions",
+      "translation": "212 opiniones",
+      "where": "../../../packages/ui/src/components/forms/fud-rating/fud-rating.example.fud",
+      "at": 4
+    }
+  }
+}

@@ -1,6 +1,9 @@
 /** What the demos send, answered. Nothing is kept. */
 
+import { choosePlan } from 'fudic:components/demo-cards/demo-cards';
 import { placeOrder } from 'fudic:components/demo-checkbox/demo-checkbox';
+import { chooseShipping } from 'fudic:components/demo-radio/demo-radio';
+import { sendReview } from 'fudic:components/demo-rating/demo-rating';
 import { saveSettings } from 'fudic:components/demo-switch/demo-switch';
 import { bookVisit, BookVisitFails } from 'fudic:components/demo-summary/demo-summary';
 import { neededByTeam } from 'fudic:components/demo-switch/needed-by-team';
@@ -27,3 +30,9 @@ neededByTeam.check((on) => on);
 saveSettings.handle(() => {});
 
 placeOrder.handle(() => {});
+
+chooseShipping.handle(() => {});
+
+choosePlan.handle(() => {});
+
+sendReview.handle(() => {});

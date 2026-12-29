@@ -1,0 +1,26 @@
+{
+  "fud-rating": {
+    "0f67ba18": {
+      "source": "{n} of {max}",
+      "translation": "{n} de {max}",
+      "holes": {
+        "max": "max",
+        "n": "value ?? 0"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-rating/fud-rating.fud",
+      "at": 0
+    },
+    "04b379d6": {
+      "source": "No rating",
+      "translation": "Sin nota",
+      "where": "../../../packages/ui/src/components/forms/fud-rating/fud-rating.fud",
+      "at": 1
+    },
+    "b534f397": {
+      "source": "Give it a mark to go on.",
+      "translation": "Ponle nota para continuar.",
+      "where": "../../../packages/ui/src/components/forms/fud-rating/fud-rating.fud",
+      "at": 2
+    }
+  }
+}

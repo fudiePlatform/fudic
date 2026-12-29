@@ -43,7 +43,7 @@ ${contractMarkup(contract)}
 });
 
 // The `.fudapi` of each demo: its form, its rules and the function that receives it.
-for (const [name, demo] of [['signupForm', 'demo-text-field'], ['settingsForm', 'demo-switch'], ['visitForm', 'demo-summary'], ['contactForm', 'demo-textarea'], ['orderForm', 'demo-checkbox']]) {
+for (const [name, demo] of [['signupForm', 'demo-text-field'], ['settingsForm', 'demo-switch'], ['visitForm', 'demo-summary'], ['contactForm', 'demo-textarea'], ['orderForm', 'demo-checkbox'], ['shippingForm', 'demo-radio'], ['planForm', 'demo-cards'], ['reviewForm', 'demo-rating']]) {
   const api = readFileSync(`${app}src/components/${demo}/${demo}.fudapi`, 'utf8').replaceAll('\r\n', '\n').trim();
   snippets.push(`@snippet ${name}() {\n  <pre translate="no"><code>${fudText(api)}</code></pre>\n}`);
 }

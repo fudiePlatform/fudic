@@ -1,0 +1,110 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-cards/demo-cards.fud">
+
+<head>
+  <title>Tarjetas para elegir · Componentes de Fudic</title>
+  <meta name="description" content="Las tarjetas para elegir de Fudic: comparar unas pocas opciones y quedarse con una, pulsando la tarjeta entera.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tarjetas para elegir · Componentes de Fudic">
+  <meta property="og:description" content="Comparar unas pocas opciones y quedarse con una.">
+  <meta property="og:url" content="https://fudic.dev/components/cards">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("cards")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlas</a></li>
+        <li><a href="#options">Las opciones</a></li>
+        <li><a href="#columns">Cuántas por fila</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Tarjetas para elegir</h1>
+
+<p class="lede">Comparar unas pocas opciones y quedarse con una.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>El primer formulario es de fudic y el segundo no. Envía el primero sin elegir para ver su error.</p>
+
+<div class="live"><demo-cards></demo-cards></div>
+
+<ui-code>@render fudCardsCode()</ui-code>
+
+<h2 id="when">Cuándo usarlas</h2>
+<ul>
+  <li>Cuando hay que comparar: un plan, una forma de pago. Si basta con una palabra, usa <a href="/components/radio">un radio</a>.</li>
+  <li>Entre dos y seis. Con más, nadie las compara.</li>
+  <li>Cuenta lo mismo y en el mismo orden en todas: así se comparan de un vistazo.</li>
+</ul>
+
+<h2 id="options">Las opciones</h2>
+<p>Van en una lista. Cada una lleva su <code>value</code>, que es lo que se envía, y su <code>label</code>, que es lo que se lee. Puede llevar <code>detail</code>, lo que más pesa al decidir, <code>help</code> y <code>disabled</code>.</p>
+
+<ui-code><pre translate="no"><code>const plans: Option[] = [
+  &#123; value: "basic", label: "Basic", detail: "5 € a month", help: "For one person." &#125;,
+  &#123; value: "pro", label: "Pro", detail: "15 € a month", help: "For a team of up to ten." &#125;,
+];</code></pre></ui-code>
+
+<p>Si tu web tiene varios idiomas, los textos van con <code>t()</code>, como en el ejemplo.</p>
+
+<p>El título va en <code>.label</code>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <code>aria-labelledby</code> en la etiqueta del componente.</p>
+
+<h2 id="columns">Cuántas por fila</h2>
+<p>Sin decir nada, las que quepan. Con <code>.columns</code> pones el máximo, de una a cuatro. En una pantalla estrecha pasan solas a menos.</p>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-cards/demo-cards.fudapi">@render planForm()</ui-code>
+
+<p>En la página, las tarjetas solo necesitan su <code>control</code>. <code>.required</code> pinta el asterisco y lo anuncia el lector de pantalla.</p>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en la etiqueta del componente. Envía el <code>value</code> de la opción elegida, y nada si no hay ninguna. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va sin punto.</li>
+  <li>Con <code>.required</code>, el formulario no se envía hasta elegir. El mensaje sale debajo y en el idioma de la página.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto alguien elige.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».</li>
+  <li>De cada tarjeta se lee todo: su título, lo que destaca y su explicación. Por eso conviene que sea corta.</li>
+  <li>El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.</li>
+  <li>Se pulsa la tarjeta entera.</li>
+  <li>La elegida lleva un punto y un borde más grueso: no se distingue solo por el color.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor, con la opción elegida ya marcada. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudCardsContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+</ul>

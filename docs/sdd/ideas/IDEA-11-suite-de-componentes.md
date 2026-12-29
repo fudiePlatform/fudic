@@ -29,6 +29,11 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-textarea` | aprobados (25) | aprobado | sí |
 | `fud-summary` | aprobados (6) | aprobado | sí |
 | `fud-checkbox` | aprobados (23) | aprobado | sí |
+| `fud-radio` | escritos (20), sin aprobar | sin aprobar | no |
+| `fud-cards` | escritos (19), sin aprobar | sin aprobar | no |
+| `fud-segmented` | escritos (20), sin aprobar | sin aprobar | no |
+| `fud-rating` | escritos (16), sin aprobar | sin aprobar | no |
+| `fud-fieldset` | escritos (6), sin aprobar | sin aprobar | no |
 
 **Cerrado es `locked`** (Pedro, 2026-12-29: «los quiero todos en lock, no en done»). El `.fudlog` de un componente cerrado acaba en `locked by Pedro-Hurtado`.
 Mientras esté así no se toca ni se vuelve a aprobar: `fudic_record` y `fudic_write` contestan `FUD1414`. Solo lo abre `reopened`, y solo si Pedro lo
@@ -86,6 +91,14 @@ conversación entera, así que se trata de que Pedro intervenga dos veces, y no 
 - Si aparece un problema del compilador o del runtime, se le cuenta antes de meterse en él.
 - Cada componente, en una conversación nueva. Lo que se aprenda se escribe aquí.
 - Al cerrar se apunta cuántas veces se publicó y cuántas tuvo que intervenir Pedro. Es lo que dirá si va más rápido.
+
+**Por familias** (Pedro, 2026-12-29), para no ir de uno en uno. La primera, «elegir»: `fud-radio`, `fud-cards`, `fud-segmented`, `fud-rating` y
+`fud-fieldset`. «Cada componente es independiente»: no comparten hoja ni código entre ellos.
+
+- Un grupo de radios es un `<fieldset role="radiogroup" id="field" control=@ctrl>` con los radios en un `@foreach`. Las opciones, en una prop.
+- La valoración son radios, y no un `range`: así tiene `required`, se puede quitar y se rellena solo con CSS. Su campo es un `str`.
+- `disabled` de `fud-fieldset` no existe: sin JavaScript no llega a los campos.
+- `control=@ctrl` dentro de un `@if`, en un componente que se usa sin control, falla al despertar («control is not a function»). Se evita dejándolo fuera del `@if`. Sin arreglar.
 
 ### Uniformidad
 

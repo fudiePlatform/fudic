@@ -1,0 +1,75 @@
+{
+  "demo-rating": {
+    "d51253ab": {
+      "source": "Kept: {value}.",
+      "translation": "Guardado: {value}.",
+      "holes": {
+        "value": "String(sent || \"-\")"
+      },
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 0
+    },
+    "30c021d3": {
+      "source": "What others say",
+      "translation": "Lo que dicen los demás",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 1
+    },
+    "60b6ae6a": {
+      "source": "4.3 of 5, in 212 opinions",
+      "translation": "4,3 de 5, en 212 opiniones",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 2
+    },
+    "d10b63e2": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 3
+    },
+    "8a45e285": {
+      "source": "The food",
+      "translation": "La comida",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 4
+    },
+    "657d3fd6": {
+      "source": "Send",
+      "translation": "Enviar",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 5
+    },
+    "e6d553b6": {
+      "source": "Thank you for your opinion.",
+      "translation": "Gracias por tu opinión.",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 6
+    },
+    "6d07db14": {
+      "source": "The service",
+      "translation": "El servicio",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 7
+    },
+    "604ad6db": {
+      "source": "Press the cross to give none.",
+      "translation": "Pulsa la cruz para no dar ninguna.",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 8
+    },
+    "9d20c828": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-rating/demo-rating.fud",
+      "at": 9
+    }
+  },
+  "reviewForm.food.required": {
+    "3a62bd12": {
+      "source": "Give the food a mark.",
+      "translation": "Ponle nota a la comida.",
+      "where": "src/components/demo-rating/demo-rating.fudapi",
+      "at": 0
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "routes/cards.fud": {
+    "44923160": {
+      "source": "Tarjetas para elegir",
+      "translation": "Tarjetas para elegir",
+      "where": "src/routes/cards.fud",
+      "at": 16
+    },
+    "5faa3f52": {
+      "source": "Tarjetas para elegir · Componentes de Fudic",
+      "translation": "Tarjetas para elegir · Componentes de Fudic",
+      "where": "src/routes/cards.fud",
+      "at": 0
+    },
+    "a84a4c47": {
+      "source": "Las tarjetas para elegir de Fudic: comparar unas pocas opciones y quedarse con una, pulsando la tarjeta entera.",
+      "translation": "Las tarjetas para elegir de Fudic: comparar unas pocas opciones y quedarse con una, pulsando la tarjeta entera.",
+      "where": "src/routes/cards.fud",
+      "at": 1
+    },
+    "a58fa2dd": {
+      "source": "Comparar unas pocas opciones y quedarse con una.",
+      "translation": "Comparar unas pocas opciones y quedarse con una.",
+      "where": "src/routes/cards.fud",
+      "at": 2
+    },
+    "1dfb0a6b": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/cards.fud",
+      "at": 3
+    },
+    "eec3cb05": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/cards.fud",
+      "at": 4
+    },
+    "7e5539ba": {
+      "source": "Cuándo usarlas",
+      "translation": "Cuándo usarlas",
+      "where": "src/routes/cards.fud",
+      "at": 5
+    },
+    "5a266d32": {
+      "source": "Las opciones",
+      "translation": "Las opciones",
+      "where": "src/routes/cards.fud",
+      "at": 6
+    },
+    "cd09b337": {
+      "source": "Cuántas por fila",
+      "translation": "Cuántas por fila",
+      "where": "src/routes/cards.fud",
+      "at": 7
+    },
+    "a6c75b04": {
+      "source": "Con un formulario de fudic",
+      "translation": "Con un formulario de fudic",
+      "where": "src/routes/cards.fud",
+      "at": 8
+    },
+    "110f182d": {
+      "source": "Sin él",
+      "translation": "Sin él",
+      "where": "src/routes/cards.fud",
+      "at": 9
+    },
+    "8f1c2604": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/cards.fud",
+      "at": 10
+    },
+    "56de116c": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/cards.fud",
+      "at": 11
+    },
+    "db51863f": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/cards.fud",
+      "at": 12
+    },
+    "f58e39ba": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/cards.fud",
+      "at": 13
+    },
+    "c0e8492a": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/cards.fud",
+      "at": 14
+    },
+    "f7dab04c": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/cards.fud",
+      "at": 15
+    },
+    "eda5150d": {
+      "source": "El primer formulario es de fudic y el segundo no. Envía el primero sin elegir para ver su error.",
+      "translation": "El primer formulario es de fudic y el segundo no. Envía el primero sin elegir para ver su error.",
+      "where": "src/routes/cards.fud",
+      "at": 17
+    },
+    "28bbb7e7": {
+      "source": "Cuando hay que comparar: un plan, una forma de pago. Si basta con una palabra, usa <0>un radio</0>.",
+      "translation": "Cuando hay que comparar: un plan, una forma de pago. Si basta con una palabra, usa <0>un radio</0>.",
+      "where": "src/routes/cards.fud",
+      "at": 18
+    },
+    "74ab5101": {
+      "source": "Entre dos y seis. Con más, nadie las compara.",
+      "translation": "Entre dos y seis. Con más, nadie las compara.",
+      "where": "src/routes/cards.fud",
+      "at": 19
+    },
+    "7321f1c7": {
+      "source": "Cuenta lo mismo y en el mismo orden en todas: así se comparan de un vistazo.",
+      "translation": "Cuenta lo mismo y en el mismo orden en todas: así se comparan de un vistazo.",
+      "where": "src/routes/cards.fud",
+      "at": 20
+    },
+    "34feb649": {
+      "source": "Van en una lista. Cada una lleva su <0>value</0>, que es lo que se envía, y su <1>label</1>, que es lo que se lee. Puede llevar <2>detail</2>, lo que más pesa al decidir, <3>help</3> y <4>disabled</4>.",
+      "translation": "Van en una lista. Cada una lleva su <0>value</0>, que es lo que se envía, y su <1>label</1>, que es lo que se lee. Puede llevar <2>detail</2>, lo que más pesa al decidir, <3>help</3> y <4>disabled</4>.",
+      "where": "src/routes/cards.fud",
+      "at": 21
+    },
+    "a09ecd45": {
+      "source": "Si tu web tiene varios idiomas, los textos van con <0>t()</0>, como en el ejemplo.",
+      "translation": "Si tu web tiene varios idiomas, los textos van con <0>t()</0>, como en el ejemplo.",
+      "where": "src/routes/cards.fud",
+      "at": 22
+    },
+    "c89f342d": {
+      "source": "El título va en <0>.label</0>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <1>aria-labelledby</1> en la etiqueta del componente.",
+      "translation": "El título va en <0>.label</0>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <1>aria-labelledby</1> en la etiqueta del componente.",
+      "where": "src/routes/cards.fud",
+      "at": 23
+    },
+    "9d755111": {
+      "source": "Sin decir nada, las que quepan. Con <0>.columns</0> pones el máximo, de una a cuatro. En una pantalla estrecha pasan solas a menos.",
+      "translation": "Sin decir nada, las que quepan. Con <0>.columns</0> pones el máximo, de una a cuatro. En una pantalla estrecha pasan solas a menos.",
+      "where": "src/routes/cards.fud",
+      "at": 24
+    },
+    "767a22f9": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "where": "src/routes/cards.fud",
+      "at": 25
+    },
+    "110df7c9": {
+      "source": "En la página, las tarjetas solo necesitan su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
+      "translation": "En la página, las tarjetas solo necesitan su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
+      "where": "src/routes/cards.fud",
+      "at": 26
+    },
+    "967088db": {
+      "source": "Escribe su <0>name</0> en la etiqueta del componente. Envía el <1>value</1> de la opción elegida, y nada si no hay ninguna. <2>name</2> no está en la tabla de props porque es un atributo de HTML: va sin punto.",
+      "translation": "Escribe su <0>name</0> en la etiqueta del componente. Envía el <1>value</1> de la opción elegida, y nada si no hay ninguna. <2>name</2> no está en la tabla de props porque es un atributo de HTML: va sin punto.",
+      "where": "src/routes/cards.fud",
+      "at": 27
+    },
+    "cc01c43f": {
+      "source": "Con <0>.required</0>, el formulario no se envía hasta elegir. El mensaje sale debajo y en el idioma de la página.",
+      "translation": "Con <0>.required</0>, el formulario no se envía hasta elegir. El mensaje sale debajo y en el idioma de la página.",
+      "where": "src/routes/cards.fud",
+      "at": 28
+    },
+    "f031dabf": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien elige.",
+      "translation": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien elige.",
+      "where": "src/routes/cards.fud",
+      "at": 29
+    },
+    "014b6c52": {
+      "source": "El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».",
+      "translation": "El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».",
+      "where": "src/routes/cards.fud",
+      "at": 30
+    },
+    "3d01e514": {
+      "source": "De cada tarjeta se lee todo: su título, lo que destaca y su explicación. Por eso conviene que sea corta.",
+      "translation": "De cada tarjeta se lee todo: su título, lo que destaca y su explicación. Por eso conviene que sea corta.",
+      "where": "src/routes/cards.fud",
+      "at": 31
+    },
+    "dea687f7": {
+      "source": "El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.",
+      "translation": "El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.",
+      "where": "src/routes/cards.fud",
+      "at": 32
+    },
+    "94f8b2e4": {
+      "source": "Se pulsa la tarjeta entera.",
+      "translation": "Se pulsa la tarjeta entera.",
+      "where": "src/routes/cards.fud",
+      "at": 33
+    },
+    "5668dc43": {
+      "source": "La elegida lleva un punto y un borde más grueso: no se distingue solo por el color.",
+      "translation": "La elegida lleva un punto y un borde más grueso: no se distingue solo por el color.",
+      "where": "src/routes/cards.fud",
+      "at": 34
+    },
+    "ed79324a": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "where": "src/routes/cards.fud",
+      "at": 35
+    },
+    "32cf236a": {
+      "source": "Se pinta entero en el servidor, con la opción elegida ya marcada. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "Se pinta entero en el servidor, con la opción elegida ya marcada. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "where": "src/routes/cards.fud",
+      "at": 36
+    },
+    "42679ead": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/cards.fud",
+      "at": 37
+    },
+    "df414c46": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "where": "src/routes/cards.fud",
+      "at": 38
+    },
+    "c85454a7": {
+      "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "translation": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "where": "src/routes/cards.fud",
+      "at": 39
+    }
+  }
+}

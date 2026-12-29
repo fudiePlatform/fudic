@@ -1,0 +1,178 @@
+{
+  "routes/fieldset.fud": {
+    "14895a98": {
+      "source": "Grupo de campos · Componentes de Fudic",
+      "translation": "Grupo de campos · Componentes de Fudic",
+      "where": "src/routes/fieldset.fud",
+      "at": 0
+    },
+    "48349e31": {
+      "source": "El grupo de campos de Fudic: un título, una ayuda y un error para varios campos que van juntos.",
+      "translation": "El grupo de campos de Fudic: un título, una ayuda y un error para varios campos que van juntos.",
+      "where": "src/routes/fieldset.fud",
+      "at": 1
+    },
+    "ce4786ef": {
+      "source": "Un título, una ayuda y un error para varios campos que van juntos.",
+      "translation": "Un título, una ayuda y un error para varios campos que van juntos.",
+      "where": "src/routes/fieldset.fud",
+      "at": 2
+    },
+    "f13bad55": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/fieldset.fud",
+      "at": 3
+    },
+    "57838a3a": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/fieldset.fud",
+      "at": 4
+    },
+    "2d2de412": {
+      "source": "Cuándo usarlo",
+      "translation": "Cuándo usarlo",
+      "where": "src/routes/fieldset.fud",
+      "at": 5
+    },
+    "e1758480": {
+      "source": "Los campos",
+      "translation": "Los campos",
+      "where": "src/routes/fieldset.fud",
+      "at": 6
+    },
+    "3b55c887": {
+      "source": "El error",
+      "translation": "El error",
+      "where": "src/routes/fieldset.fud",
+      "at": 7
+    },
+    "6c598b6c": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/fieldset.fud",
+      "at": 8
+    },
+    "65fdfe6f": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/fieldset.fud",
+      "at": 9
+    },
+    "0719a3a2": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/fieldset.fud",
+      "at": 10
+    },
+    "ea3804f1": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/fieldset.fud",
+      "at": 11
+    },
+    "c0ebb063": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/fieldset.fud",
+      "at": 12
+    },
+    "40c4f627": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/fieldset.fud",
+      "at": 13
+    },
+    "b8e8ce64": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/fieldset.fud",
+      "at": 14
+    },
+    "9c61e035": {
+      "source": "Grupo de campos",
+      "translation": "Grupo de campos",
+      "where": "src/routes/fieldset.fud",
+      "at": 15
+    },
+    "baee4dcb": {
+      "source": "Guárdalo sin elegir ningún día para ver su error.",
+      "translation": "Guárdalo sin elegir ningún día para ver su error.",
+      "where": "src/routes/fieldset.fud",
+      "at": 16
+    },
+    "c4fd2483": {
+      "source": "Cuando varios campos contestan a una sola cosa: una dirección, los días que puedes venir.",
+      "translation": "Cuando varios campos contestan a una sola cosa: una dirección, los días que puedes venir.",
+      "where": "src/routes/fieldset.fud",
+      "at": 17
+    },
+    "e78a39e9": {
+      "source": "Con varias <0>casillas</0>, siempre. Sin él, quien no ve la página oye «Lunes» y no sabe de qué.",
+      "translation": "Con varias <0>casillas</0>, siempre. Sin él, quien no ve la página oye «Lunes» y no sabe de qué.",
+      "where": "src/routes/fieldset.fud",
+      "at": 18
+    },
+    "c7c8d9f2": {
+      "source": "<0>El radio</0>, <1>las tarjetas</1> y <2>el control segmentado</2> no lo necesitan: ya son un grupo.",
+      "translation": "<0>El radio</0>, <1>las tarjetas</1> y <2>el control segmentado</2> no lo necesitan: ya son un grupo.",
+      "where": "src/routes/fieldset.fud",
+      "at": 19
+    },
+    "7a442ba7": {
+      "source": "Van entre sus etiquetas. Cada uno conserva la suya, su error y su sitio en el formulario:",
+      "translation": "Van entre sus etiquetas. Cada uno conserva la suya, su error y su sitio en el formulario:",
+      "where": "src/routes/fieldset.fud",
+      "at": 20
+    },
+    "eec81d11": {
+      "source": "No los apaga todos a la vez: el <0>disabled</0> va en cada campo.",
+      "translation": "No los apaga todos a la vez: el <0>disabled</0> va en cada campo.",
+      "where": "src/routes/fieldset.fud",
+      "at": 21
+    },
+    "5dd33596": {
+      "source": "En <0>.error</0> va lo que está mal en el conjunto: «Elige un día al menos». Lo que está mal en un campo va en ese campo. Lo pones y lo quitas tú.",
+      "translation": "En <0>.error</0> va lo que está mal en el conjunto: «Elige un día al menos». Lo que está mal en un campo va en ese campo. Lo pones y lo quitas tú.",
+      "where": "src/routes/fieldset.fud",
+      "at": 22
+    },
+    "1fd88cff": {
+      "source": "El lector de pantalla dice el título al entrar en el grupo, antes del nombre del campo. También lee la ayuda y el error.",
+      "translation": "El lector de pantalla dice el título al entrar en el grupo, antes del nombre del campo. También lee la ayuda y el error.",
+      "where": "src/routes/fieldset.fud",
+      "at": 23
+    },
+    "a9e4366f": {
+      "source": "El error se anuncia cuando aparece.",
+      "translation": "El error se anuncia cuando aparece.",
+      "where": "src/routes/fieldset.fud",
+      "at": 24
+    },
+    "4d274a7d": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "where": "src/routes/fieldset.fud",
+      "at": 25
+    },
+    "85eeccb4": {
+      "source": "Es HTML y CSS: no descarga nada. Si tu página cambia su <0>.error</0>, entonces sí se descarga su código.",
+      "translation": "Es HTML y CSS: no descarga nada. Si tu página cambia su <0>.error</0>, entonces sí se descarga su código.",
+      "where": "src/routes/fieldset.fud",
+      "at": 26
+    },
+    "eb2d6b1e": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/fieldset.fud",
+      "at": 27
+    },
+    "dd90d324": {
+      "source": "<0>Componentes</0>: lo que va entre las etiquetas de un componente.",
+      "translation": "<0>Componentes</0>: lo que va entre las etiquetas de un componente.",
+      "where": "src/routes/fieldset.fud",
+      "at": 28
+    }
+  }
+}

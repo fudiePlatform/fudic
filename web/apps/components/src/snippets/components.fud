@@ -23,6 +23,11 @@
       <p class="nav-category">Formularios</p>
       <ul>
         <li><a href="/components/checkbox" aria-current=@(current === "checkbox" ? "page" : null)>Casilla</a></li>
+        <li><a href="/components/radio" aria-current=@(current === "radio" ? "page" : null)>Radio</a></li>
+        <li><a href="/components/cards" aria-current=@(current === "cards" ? "page" : null)>Tarjetas para elegir</a></li>
+        <li><a href="/components/segmented" aria-current=@(current === "segmented" ? "page" : null)>Control segmentado</a></li>
+        <li><a href="/components/rating" aria-current=@(current === "rating" ? "page" : null)>Valoración</a></li>
+        <li><a href="/components/fieldset" aria-current=@(current === "fieldset" ? "page" : null)>Grupo de campos</a></li>
         <li><a href="/components/switch" aria-current=@(current === "switch" ? "page" : null)>Interruptor</a></li>
         <li><a href="/components/text-field" aria-current=@(current === "text-field" ? "page" : null)>Campo de texto</a></li>
         <li><a href="/components/textarea" aria-current=@(current === "textarea" ? "page" : null)>Área de texto</a></li>

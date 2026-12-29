@@ -1,0 +1,84 @@
+<link rel="component" href="@fudic/ui/forms/fud-radio.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-radio.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const shipping: Option[] = [
+    { value: "home", label: t("At home"), help: t("In two days.") },
+    { value: "shop", label: t("At the shop"), help: t("From tomorrow.") },
+    { value: "today", label: t("Today"), help: t("It is too late for today."), disabled: true },
+  ];
+  const answers: Option[] = [
+    { value: "yes", label: t("Yes") },
+    { value: "no", label: t("No") },
+  ];
+  const kept = signal("");
+
+  // Without the forms of fudic, a form like any other: what is chosen travels under its name.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get("receipt");
+    kept.set(t("Kept: {value}.", { value: String(sent ?? "-") }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    /* What goes before it is another example. */
+    * + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  </style>
+</head>
+
+<demo-radio>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@shippingForm form:=@chooseShipping>
+      <p class="legend">Fields with * are required.</p>
+      <fud-radio .label=@t("Shipping") .options=@shipping .required=@(true) .help=@t("You can change it until we send it.") control=@shippingForm.shipping></fud-radio>
+      <fud-submit>Send</fud-submit>
+      <p role="status">@(shippingForm.$sent() ? "Your order is on its way." : "")</p>
+      <fud-summary .issues=@shippingForm.$issues()></fud-summary>
+    </form>
+
+    <form @submit=@keep>
+      <fud-radio name="receipt" .label=@t("Do you want a receipt?") .options=@answers .value="no" .inline=@(true)></fud-radio>
+      <fud-submit>Keep</fud-submit>
+      <p role="status">@kept()</p>
+    </form>
+  </template>
+</demo-radio>

@@ -1,0 +1,232 @@
+{
+  "routes/radio.fud": {
+    "24810946": {
+      "source": "Radio · Componentes de Fudic",
+      "translation": "Radio · Componentes de Fudic",
+      "where": "src/routes/radio.fud",
+      "at": 0
+    },
+    "32163238": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/radio.fud",
+      "at": 12
+    },
+    "d24836b4": {
+      "source": "El radio de Fudic: elegir una de pocas cosas, todas a la vista, con su título, su ayuda y su error.",
+      "translation": "El radio de Fudic: elegir una de pocas cosas, todas a la vista, con su título, su ayuda y su error.",
+      "where": "src/routes/radio.fud",
+      "at": 1
+    },
+    "7b3c52c3": {
+      "source": "Elegir una de pocas cosas, con todas a la vista.",
+      "translation": "Elegir una de pocas cosas, con todas a la vista.",
+      "where": "src/routes/radio.fud",
+      "at": 2
+    },
+    "70dbe05d": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/radio.fud",
+      "at": 3
+    },
+    "2a7187ae": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/radio.fud",
+      "at": 4
+    },
+    "d8998bbf": {
+      "source": "Cuándo usarlo",
+      "translation": "Cuándo usarlo",
+      "where": "src/routes/radio.fud",
+      "at": 5
+    },
+    "dbfc8dc5": {
+      "source": "Las opciones",
+      "translation": "Las opciones",
+      "where": "src/routes/radio.fud",
+      "at": 6
+    },
+    "feeb9d18": {
+      "source": "Con un formulario de fudic",
+      "translation": "Con un formulario de fudic",
+      "where": "src/routes/radio.fud",
+      "at": 7
+    },
+    "18e88ee1": {
+      "source": "Sin él",
+      "translation": "Sin él",
+      "where": "src/routes/radio.fud",
+      "at": 8
+    },
+    "9b25155b": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/radio.fud",
+      "at": 9
+    },
+    "08695622": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/radio.fud",
+      "at": 10
+    },
+    "27a208fe": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/radio.fud",
+      "at": 11
+    },
+    "04bcf1ba": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/radio.fud",
+      "at": 13
+    },
+    "823a2c97": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/radio.fud",
+      "at": 14
+    },
+    "5bd41208": {
+      "source": "Radio",
+      "translation": "Radio",
+      "where": "src/routes/radio.fud",
+      "at": 15
+    },
+    "71b7acfa": {
+      "source": "El primer formulario es de fudic y el segundo no. Envía el primero sin elegir para ver su error.",
+      "translation": "El primer formulario es de fudic y el segundo no. Envía el primero sin elegir para ver su error.",
+      "where": "src/routes/radio.fud",
+      "at": 16
+    },
+    "4b6b6b04": {
+      "source": "Para elegir una, entre dos y unas siete. Con más, una lista que se abre ocupa menos.",
+      "translation": "Para elegir una, entre dos y unas siete. Con más, una lista que se abre ocupa menos.",
+      "where": "src/routes/radio.fud",
+      "at": 17
+    },
+    "a196108a": {
+      "source": "Si hay que comparar lo que trae cada una, usa <0>tarjetas para elegir</0>. Si son dos o tres palabras cortas, <1>un control segmentado</1>.",
+      "translation": "Si hay que comparar lo que trae cada una, usa <0>tarjetas para elegir</0>. Si son dos o tres palabras cortas, <1>un control segmentado</1>.",
+      "where": "src/routes/radio.fud",
+      "at": 18
+    },
+    "bb4ec2b2": {
+      "source": "Para aceptar una sola cosa, o para elegir varias, usa <0>casillas</0>.",
+      "translation": "Para aceptar una sola cosa, o para elegir varias, usa <0>casillas</0>.",
+      "where": "src/routes/radio.fud",
+      "at": 19
+    },
+    "43b0cd09": {
+      "source": "Si nadie va a acertar por ti, no marques ninguna de entrada. Así sabes que quien contesta ha elegido.",
+      "translation": "Si nadie va a acertar por ti, no marques ninguna de entrada. Así sabes que quien contesta ha elegido.",
+      "where": "src/routes/radio.fud",
+      "at": 20
+    },
+    "9d4587cf": {
+      "source": "Van en una lista. Cada una lleva su <0>value</0>, que es lo que se envía, y su <1>label</1>, que es lo que se lee. Puede llevar <2>help</2>, que sale debajo, y <3>disabled</3>.",
+      "translation": "Van en una lista. Cada una lleva su <0>value</0>, que es lo que se envía, y su <1>label</1>, que es lo que se lee. Puede llevar <2>help</2>, que sale debajo, y <3>disabled</3>.",
+      "where": "src/routes/radio.fud",
+      "at": 21
+    },
+    "6edff635": {
+      "source": "Si tu web tiene varios idiomas, los textos van con <0>t()</0>, como en el ejemplo.",
+      "translation": "Si tu web tiene varios idiomas, los textos van con <0>t()</0>, como en el ejemplo.",
+      "where": "src/routes/radio.fud",
+      "at": 22
+    },
+    "4a931db8": {
+      "source": "El título va en <0>.label</0>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <1>aria-labelledby</1> en la etiqueta del componente.",
+      "translation": "El título va en <0>.label</0>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <1>aria-labelledby</1> en la etiqueta del componente.",
+      "where": "src/routes/radio.fud",
+      "at": 23
+    },
+    "6f631715": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "where": "src/routes/radio.fud",
+      "at": 24
+    },
+    "8f7b7a81": {
+      "source": "En la página, el radio solo necesita su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
+      "translation": "En la página, el radio solo necesita su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
+      "where": "src/routes/radio.fud",
+      "at": 25
+    },
+    "195ec866": {
+      "source": "Escribe su <0>name</0> en la etiqueta del componente. Envía el <1>value</1> de la opción elegida, y nada si no hay ninguna. <2>name</2> no está en la tabla de props porque es un atributo de HTML: va sin punto.",
+      "translation": "Escribe su <0>name</0> en la etiqueta del componente. Envía el <1>value</1> de la opción elegida, y nada si no hay ninguna. <2>name</2> no está en la tabla de props porque es un atributo de HTML: va sin punto.",
+      "where": "src/routes/radio.fud",
+      "at": 26
+    },
+    "078cd8a3": {
+      "source": "Con <0>.required</0>, el formulario no se envía hasta elegir. El mensaje sale debajo y en el idioma de la página.",
+      "translation": "Con <0>.required</0>, el formulario no se envía hasta elegir. El mensaje sale debajo y en el idioma de la página.",
+      "where": "src/routes/radio.fud",
+      "at": 27
+    },
+    "e708cc6b": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien elige.",
+      "translation": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien elige.",
+      "where": "src/routes/radio.fud",
+      "at": 28
+    },
+    "1388808d": {
+      "source": "El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».",
+      "translation": "El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».",
+      "where": "src/routes/radio.fud",
+      "at": 29
+    },
+    "e8909211": {
+      "source": "El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.",
+      "translation": "El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.",
+      "where": "src/routes/radio.fud",
+      "at": 30
+    },
+    "5556f60a": {
+      "source": "Cada opción tiene al menos 44 píxeles de alto para el dedo, y se pulsa entera.",
+      "translation": "Cada opción tiene al menos 44 píxeles de alto para el dedo, y se pulsa entera.",
+      "where": "src/routes/radio.fud",
+      "at": 31
+    },
+    "7e6879dd": {
+      "source": "La elegida lleva un punto: no se distingue solo por el color.",
+      "translation": "La elegida lleva un punto: no se distingue solo por el color.",
+      "where": "src/routes/radio.fud",
+      "at": 32
+    },
+    "bcfaa699": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "where": "src/routes/radio.fud",
+      "at": 33
+    },
+    "caf44d45": {
+      "source": "Se pinta entero en el servidor, con la opción elegida ya marcada. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "Se pinta entero en el servidor, con la opción elegida ya marcada. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "where": "src/routes/radio.fud",
+      "at": 34
+    },
+    "63beeffa": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/radio.fud",
+      "at": 35
+    },
+    "ce4f4278": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "where": "src/routes/radio.fud",
+      "at": 36
+    },
+    "ba978e4f": {
+      "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "translation": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "where": "src/routes/radio.fud",
+      "at": 37
+    }
+  }
+}

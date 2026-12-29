@@ -307,6 +307,119 @@
   </div>
 }
 
+@snippet fudCardsCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-cards.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-cards.fudapi&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const plans: Option[] = [
+    { value: &quot;basic&quot;, label: t(&quot;Basic&quot;), detail: t(&quot;5 € a month&quot;), help: t(&quot;For one person.&quot;) },
+    { value: &quot;pro&quot;, label: t(&quot;Pro&quot;), detail: t(&quot;15 € a month&quot;), help: t(&quot;For a team of up to ten.&quot;) },
+    { value: &quot;company&quot;, label: t(&quot;Company&quot;), detail: t(&quot;Ask us&quot;), help: t(&quot;As many as you are.&quot;) },
+  ];
+  const payments: Option[] = [
+    { value: &quot;card&quot;, label: t(&quot;Card&quot;), help: t(&quot;You pay now.&quot;) },
+    { value: &quot;transfer&quot;, label: t(&quot;Bank transfer&quot;), help: t(&quot;It takes two days to arrive.&quot;) },
+  ];
+  const kept = signal(&quot;&quot;);
+
+  // Without the forms of fudic, a form like any other: what is chosen travels under its name.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get(&quot;payment&quot;);
+    kept.set(t(&quot;Kept: {value}.&quot;, { value: String(sent ?? &quot;-&quot;) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    /* What goes before it is another example. */
+    * + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-cards&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@planForm form:=@@choosePlan&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-cards .label=@@t(&quot;Plan&quot;) .options=@@plans .required=@@(true) .help=@@t(&quot;You can change it whenever you want.&quot;) control=@@planForm.plan&gt;&lt;/fud-cards&gt;
+      &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@(planForm.$sent() ? &quot;Your plan is on.&quot; : &quot;&quot;)&lt;/p&gt;
+      &lt;fud-summary .issues=@@planForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-cards name=&quot;payment&quot; .label=@@t(&quot;How do you want to pay?&quot;) .options=@@payments .value=&quot;card&quot; .columns=2&gt;&lt;/fud-cards&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-cards&gt;</code></pre>
+}
+
+@snippet fudCardsContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>string</code>. It is written <code>control=@@order.shipping</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is asked. Without it, name the group on the tag, with <code>aria-label</code> or <code>aria-labelledby</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>options</code></th><td role="cell"><code>readonly CardOption[]</code></td><td role="cell">Required</td><td role="cell">The cards, in their order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>columns</code></th><td role="cell"><code>1 | 2 | 3 | 4</code></td><td role="cell"></td><td role="cell">The most cards in a row. Fewer where they do not fit. Without it, as many as fit.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint for the whole group, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One has to be chosen for its form to be sent. Its title gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use, whole: nobody changes it, and it is not sent. For one option alone, its own <code>disabled</code>.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>group</code></li><li><code>label</code></li><li><code>card</code></li><li><code>radio</code></li><li><code>title</code></li><li><code>detail</code></li><li><code>hint</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-2</code></li><li><code>--guide-weight-bold</code></li><li><code>--least</code></li><li><code>--guide-space-3</code></li><li><code>--guide-space-4</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-accent</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-danger</code></li><li><code>--guide-raised</code></li></ul>
+  </div>
+}
+
 @snippet fudCheckboxCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-checkbox.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
@@ -481,6 +594,429 @@
 
 <h2 id="tokens">Tokens</h2>
 <ul><li><code>--guide-danger</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li></ul>
+  </div>
+}
+
+@snippet fudFieldsetCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-fieldset.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-text-field.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-checkbox.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const wrong = signal(&quot;&quot;);
+  const kept = signal(&quot;&quot;);
+
+  // One day at least: it is of all of them, and of none of them alone.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).getAll(&quot;days&quot;);
+    wrong.set(sent.length === 0 ? t(&quot;Choose one day at least.&quot;) : &quot;&quot;);
+    kept.set(sent.length === 0 ? &quot;&quot; : t(&quot;Kept: {value}.&quot;, { value: sent.join(&quot;, &quot;) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    /* What goes before it is another example. */
+    * + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-fieldset&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-fieldset .label=@@t(&quot;Address&quot;) .help=@@t(&quot;Where we take it.&quot;)&gt;
+        &lt;fud-text-field name=&quot;street&quot; .label=@@t(&quot;Street&quot;) .autocomplete=&quot;address-line1&quot;&gt;&lt;/fud-text-field&gt;
+        &lt;fud-text-field name=&quot;city&quot; .label=@@t(&quot;City&quot;) .autocomplete=&quot;address-level2&quot;&gt;&lt;/fud-text-field&gt;
+      &lt;/fud-fieldset&gt;
+      &lt;fud-fieldset .label=@@t(&quot;Days you are in&quot;) .error=@@wrong()&gt;
+        &lt;fud-checkbox name=&quot;days&quot; .value=&quot;monday&quot; .label=@@t(&quot;Monday&quot;)&gt;&lt;/fud-checkbox&gt;
+        &lt;fud-checkbox name=&quot;days&quot; .value=&quot;tuesday&quot; .label=@@t(&quot;Tuesday&quot;)&gt;&lt;/fud-checkbox&gt;
+        &lt;fud-checkbox name=&quot;days&quot; .value=&quot;wednesday&quot; .label=@@t(&quot;Wednesday&quot;)&gt;&lt;/fud-checkbox&gt;
+      &lt;/fud-fieldset&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-fieldset&gt;</code></pre>
+}
+
+@snippet fudFieldsetContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell">Required</td><td role="cell">What the fields are about.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint for all of them, read with the title.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is wrong with them together: &quot;Choose one day at least&quot;. What is wrong with one goes in that one.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li>The content between its tags</li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>group</code></li><li><code>label</code></li><li><code>help</code></li><li><code>fields</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-weight-bold</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-space-2</code></li><li><code>--guide-space-1</code></li></ul>
+  </div>
+}
+
+@snippet fudRadioCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-radio.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-radio.fudapi&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const shipping: Option[] = [
+    { value: &quot;home&quot;, label: t(&quot;At home&quot;), help: t(&quot;In two days.&quot;) },
+    { value: &quot;shop&quot;, label: t(&quot;At the shop&quot;), help: t(&quot;From tomorrow.&quot;) },
+    { value: &quot;today&quot;, label: t(&quot;Today&quot;), help: t(&quot;It is too late for today.&quot;), disabled: true },
+  ];
+  const answers: Option[] = [
+    { value: &quot;yes&quot;, label: t(&quot;Yes&quot;) },
+    { value: &quot;no&quot;, label: t(&quot;No&quot;) },
+  ];
+  const kept = signal(&quot;&quot;);
+
+  // Without the forms of fudic, a form like any other: what is chosen travels under its name.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get(&quot;receipt&quot;);
+    kept.set(t(&quot;Kept: {value}.&quot;, { value: String(sent ?? &quot;-&quot;) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    /* What goes before it is another example. */
+    * + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-radio&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@shippingForm form:=@@chooseShipping&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-radio .label=@@t(&quot;Shipping&quot;) .options=@@shipping .required=@@(true) .help=@@t(&quot;You can change it until we send it.&quot;) control=@@shippingForm.shipping&gt;&lt;/fud-radio&gt;
+      &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@(shippingForm.$sent() ? &quot;Your order is on its way.&quot; : &quot;&quot;)&lt;/p&gt;
+      &lt;fud-summary .issues=@@shippingForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-radio name=&quot;receipt&quot; .label=@@t(&quot;Do you want a receipt?&quot;) .options=@@answers .value=&quot;no&quot; .inline=@@(true)&gt;&lt;/fud-radio&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-radio&gt;</code></pre>
+}
+
+@snippet fudRadioContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>string</code>. It is written <code>control=@@order.shipping</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is asked. Without it, name the group on the tag, with <code>aria-label</code> or <code>aria-labelledby</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>options</code></th><td role="cell"><code>readonly RadioOption[]</code></td><td role="cell">Required</td><td role="cell">What there is to choose, in its order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>inline</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One beside another, and not one under another. Only for two or three of a word or two.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint for the whole group, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One has to be chosen for its form to be sent. Its title gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use, whole: nobody changes it, and it is not sent. For one option alone, its own <code>disabled</code>.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>group</code></li><li><code>label</code></li><li><code>option</code></li><li><code>radio</code></li><li><code>hint</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-2</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-space-5</code></li><li><code>--guide-space-3</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-danger</code></li></ul>
+  </div>
+}
+
+@snippet fudRatingCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-rating.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-rating.fudapi&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const kept = signal(&quot;&quot;);
+
+  // Without the forms of fudic, a form like any other: what is chosen travels under its name.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get(&quot;service&quot;);
+    kept.set(t(&quot;Kept: {value}.&quot;, { value: String(sent || &quot;-&quot;) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    /* What goes before it is another example. */
+    * + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-rating&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;fud-rating .label=@@t(&quot;What others say&quot;) .value=4.3 .readonly=@@(true) .help=@@t(&quot;4.3 of 5, in 212 opinions&quot;)&gt;&lt;/fud-rating&gt;
+
+    &lt;form control=@@reviewForm form:=@@sendReview&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-rating .label=@@t(&quot;The food&quot;) .required=@@(true) control=@@reviewForm.food&gt;&lt;/fud-rating&gt;
+      &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@(reviewForm.$sent() ? &quot;Thank you for your opinion.&quot; : &quot;&quot;)&lt;/p&gt;
+      &lt;fud-summary .issues=@@reviewForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-rating name=&quot;service&quot; .label=@@t(&quot;The service&quot;) .value=3 .help=@@t(&quot;Press the cross to give none.&quot;)&gt;&lt;/fud-rating&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-rating&gt;</code></pre>
+}
+
+@snippet fudRatingContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>string</code>. It is written <code>control=@@review.stars</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is being marked. Without it, name the group on the tag, with <code>aria-label</code> or <code>aria-labelledby</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The mark it starts with, and the one a reset goes back to. Without it, none. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>5</code></span></td><td role="cell">How many stars there are.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>readonly</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It only shows a mark, and nobody changes it nor is it sent. It can be 4.3: it is heard as it is, and drawn to the nearest half.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to have a mark for its form to be sent. Without it, there is a way to take the mark back. Its title gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>stars</code></li><li><code>help</code></li><li><code>group</code></li><li><code>star</code></li><li><code>none</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-2</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-accent</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-muted</code></li><li><code>--guide-danger</code></li></ul>
+  </div>
+}
+
+@snippet fudSegmentedCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-segmented.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const views: Option[] = [
+    { value: &quot;day&quot;, label: t(&quot;Day&quot;) },
+    { value: &quot;week&quot;, label: t(&quot;Week&quot;) },
+    { value: &quot;month&quot;, label: t(&quot;Month&quot;) },
+  ];
+  const sizes: Option[] = [
+    { value: &quot;s&quot;, label: &quot;S&quot; },
+    { value: &quot;m&quot;, label: &quot;M&quot; },
+    { value: &quot;l&quot;, label: &quot;L&quot; },
+    { value: &quot;xl&quot;, label: &quot;XL&quot;, disabled: true },
+  ];
+  const view = signal(&quot;week&quot;);
+  const kept = signal(&quot;&quot;);
+
+  // Without the forms of fudic, a form like any other: what is chosen travels under its name.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get(&quot;size&quot;);
+    kept.set(t(&quot;Kept: {value}.&quot;, { value: String(sent ?? &quot;-&quot;) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    /* What goes before it is another example. */
+    * + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-segmented&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;fud-segmented .label=@@t(&quot;View&quot;) .options=@@views .value=@@view() @@change=@@view.set($value)&gt;&lt;/fud-segmented&gt;
+    &lt;p role=&quot;status&quot;&gt;
+      @@if (view() === &quot;day&quot;) {
+        Your appointments of today.
+      } else if (view() === &quot;week&quot;) {
+        Your appointments of this week.
+      } else {
+        Your appointments of this month.
+      }
+    &lt;/p&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-segmented name=&quot;size&quot; .label=@@t(&quot;Size&quot;) .options=@@sizes .required=@@(true) .full=@@(true)&gt;&lt;/fud-segmented&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-segmented&gt;</code></pre>
+}
+
+@snippet fudSegmentedContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>string</code>. It is written <code>control=@@order.shipping</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is asked. Without it, name the group on the tag, with <code>aria-label</code> or <code>aria-labelledby</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>options</code></th><td role="cell"><code>readonly SegmentOption[]</code></td><td role="cell">Required</td><td role="cell">What there is to choose, in its order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>full</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">As wide as there is, and all of them the same.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint for the whole group, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One has to be chosen for its form to be sent. Its title gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use, whole: nobody changes it, and it is not sent. For one option alone, its own <code>disabled</code>.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>group</code></li><li><code>label</code></li><li><code>box</code></li><li><code>segment</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-2</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-space-4</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-accent</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-danger</code></li><li><code>--guide-muted</code></li><li><code>--guide-raised</code></li></ul>
   </div>
 }
 
@@ -1131,4 +1667,34 @@ post sendMessage
 # Receives the order.
 post placeOrder
   form orderForm</code></pre>
+}
+
+@snippet shippingForm() {
+  <pre translate="no"><code>form shippingForm
+  shipping  str = &quot;&quot;
+    required  &quot;Choose how you want to get it.&quot;
+
+# Receives how the order is sent.
+post chooseShipping
+  form shippingForm</code></pre>
+}
+
+@snippet planForm() {
+  <pre translate="no"><code>form planForm
+  plan  str = &quot;&quot;
+    required  &quot;Choose a plan.&quot;
+
+# Receives the plan.
+post choosePlan
+  form planForm</code></pre>
+}
+
+@snippet reviewForm() {
+  <pre translate="no"><code>form reviewForm
+  food  str = &quot;&quot;
+    required  &quot;Give the food a mark.&quot;
+
+# Receives the opinion.
+post sendReview
+  form reviewForm</code></pre>
 }

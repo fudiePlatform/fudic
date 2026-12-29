@@ -1,0 +1,7 @@
+form reviewForm
+  food  str = ""
+    required  "Give the food a mark."
+
+# Receives the opinion.
+post sendReview
+  form reviewForm

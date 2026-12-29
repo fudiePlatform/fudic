@@ -1,0 +1,10 @@
+{
+  "fud-segmented": {
+    "09f02cae": {
+      "source": "Choose one to go on.",
+      "translation": "Elige una opción para continuar.",
+      "where": "../../../packages/ui/src/components/forms/fud-segmented/fud-segmented.fud",
+      "at": 0
+    }
+  }
+}

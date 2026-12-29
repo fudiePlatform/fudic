@@ -1,0 +1,89 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-fieldset/demo-fieldset.fud">
+
+<head>
+  <title>Grupo de campos · Componentes de Fudic</title>
+  <meta name="description" content="El grupo de campos de Fudic: un título, una ayuda y un error para varios campos que van juntos.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Grupo de campos · Componentes de Fudic">
+  <meta property="og:description" content="Un título, una ayuda y un error para varios campos que van juntos.">
+  <meta property="og:url" content="https://fudic.dev/components/fieldset">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("fieldset")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlo</a></li>
+        <li><a href="#fields">Los campos</a></li>
+        <li><a href="#error">El error</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Grupo de campos</h1>
+
+<p class="lede">Un título, una ayuda y un error para varios campos que van juntos.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>Guárdalo sin elegir ningún día para ver su error.</p>
+
+<div class="live"><demo-fieldset></demo-fieldset></div>
+
+<ui-code>@render fudFieldsetCode()</ui-code>
+
+<h2 id="when">Cuándo usarlo</h2>
+<ul>
+  <li>Cuando varios campos contestan a una sola cosa: una dirección, los días que puedes venir.</li>
+  <li>Con varias <a href="/components/checkbox">casillas</a>, siempre. Sin él, quien no ve la página oye «Lunes» y no sabe de qué.</li>
+  <li><a href="/components/radio">El radio</a>, <a href="/components/cards">las tarjetas</a> y <a href="/components/segmented">el control segmentado</a> no lo necesitan: ya son un grupo.</li>
+</ul>
+
+<h2 id="fields">Los campos</h2>
+<p>Van entre sus etiquetas. Cada uno conserva la suya, su error y su sitio en el formulario:</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-fieldset .label="Address" .help="Where we take it."&gt;
+  &lt;fud-text-field name="street" .label="Street"&gt;&lt;/fud-text-field&gt;
+  &lt;fud-text-field name="city" .label="City"&gt;&lt;/fud-text-field&gt;
+&lt;/fud-fieldset&gt;</code></pre></ui-code>
+
+<p>No los apaga todos a la vez: el <code>disabled</code> va en cada campo.</p>
+
+<h2 id="error">El error</h2>
+<p>En <code>.error</code> va lo que está mal en el conjunto: «Elige un día al menos». Lo que está mal en un campo va en ese campo. Lo pones y lo quitas tú.</p>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>El lector de pantalla dice el título al entrar en el grupo, antes del nombre del campo. También lee la ayuda y el error.</li>
+  <li>El error se anuncia cuando aparece.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Es HTML y CSS: no descarga nada. Si tu página cambia su <code>.error</code>, entonces sí se descarga su código.</p>
+
+@render fudFieldsetContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/template-syntax/components">Componentes</a>: lo que va entre las etiquetas de un componente.</li>
+</ul>

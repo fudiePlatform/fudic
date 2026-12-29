@@ -1,0 +1,84 @@
+<link rel="component" href="@fudic/ui/forms/fud-cards.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-cards.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const plans: Option[] = [
+    { value: "basic", label: t("Basic"), detail: t("5 € a month"), help: t("For one person.") },
+    { value: "pro", label: t("Pro"), detail: t("15 € a month"), help: t("For a team of up to ten.") },
+    { value: "company", label: t("Company"), detail: t("Ask us"), help: t("As many as you are.") },
+  ];
+  const payments: Option[] = [
+    { value: "card", label: t("Card"), help: t("You pay now.") },
+    { value: "transfer", label: t("Bank transfer"), help: t("It takes two days to arrive.") },
+  ];
+  const kept = signal("");
+
+  // Without the forms of fudic, a form like any other: what is chosen travels under its name.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get("payment");
+    kept.set(t("Kept: {value}.", { value: String(sent ?? "-") }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    /* What goes before it is another example. */
+    * + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  </style>
+</head>
+
+<demo-cards>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@planForm form:=@choosePlan>
+      <p class="legend">Fields with * are required.</p>
+      <fud-cards .label=@t("Plan") .options=@plans .required=@(true) .help=@t("You can change it whenever you want.") control=@planForm.plan></fud-cards>
+      <fud-submit>Send</fud-submit>
+      <p role="status">@(planForm.$sent() ? "Your plan is on." : "")</p>
+      <fud-summary .issues=@planForm.$issues()></fud-summary>
+    </form>
+
+    <form @submit=@keep>
+      <fud-cards name="payment" .label=@t("How do you want to pay?") .options=@payments .value="card" .columns=2></fud-cards>
+      <fud-submit>Keep</fud-submit>
+      <p role="status">@kept()</p>
+    </form>
+  </template>
+</demo-cards>

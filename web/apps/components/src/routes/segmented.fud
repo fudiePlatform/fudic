@@ -1,0 +1,107 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-segmented/demo-segmented.fud">
+
+<head>
+  <title>Control segmentado · Componentes de Fudic</title>
+  <meta name="description" content="El control segmentado de Fudic: elegir una de dos a cinco palabras, en botones pegados.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Control segmentado · Componentes de Fudic">
+  <meta property="og:description" content="Elegir una de pocas palabras, en botones pegados.">
+  <meta property="og:url" content="https://fudic.dev/components/segmented">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("segmented")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlo</a></li>
+        <li><a href="#options">Las opciones</a></li>
+        <li><a href="#change">Cambiar la página</a></li>
+        <li><a href="#form">En un formulario</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Control segmentado</h1>
+
+<p class="lede">Elegir una de pocas palabras, en botones pegados.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>El primero cambia lo que enseña la página. El segundo está en un formulario: envíalo sin elegir para ver su error.</p>
+
+<div class="live"><demo-segmented></demo-segmented></div>
+
+<ui-code>@render fudSegmentedCode()</ui-code>
+
+<h2 id="when">Cuándo usarlo</h2>
+<ul>
+  <li>Para cambiar cómo se ve algo: día, semana o mes. También para algo tan corto como una talla.</li>
+  <li>De dos a cinco opciones de una palabra. Si son más largas o necesitan explicación, usa <a href="/components/radio">un radio</a>.</li>
+  <li>No es una navegación. Para ir a otra página, usa enlaces.</li>
+</ul>
+
+<h2 id="options">Las opciones</h2>
+<p>Van en una lista. Cada una lleva su <code>value</code>, que es lo que se envía, y su <code>label</code>, que es lo que se lee. Puede llevar <code>disabled</code>.</p>
+
+<ui-code><pre translate="no"><code>const views: Option[] = [
+  &#123; value: "day", label: "Day" &#125;,
+  &#123; value: "week", label: "Week" &#125;,
+  &#123; value: "month", label: "Month" &#125;,
+];</code></pre></ui-code>
+
+<p>Si tu web tiene varios idiomas, los textos van con <code>t()</code>, como en el ejemplo.</p>
+
+<p>El título va en <code>.label</code>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <code>aria-labelledby</code> en la etiqueta del componente.</p>
+
+<h2 id="change">Cambiar la página</h2>
+<p>Escucha su <code>change</code>. <code>$value</code> es el <code>value</code> de la opción elegida:</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-segmented .label="View" .options=@@views .value=@@view() @@change=@@view.set($value)&gt;&lt;/fud-segmented&gt;</code></pre></ui-code>
+
+<p>Con <code>.full</code> ocupa todo el ancho, y todas las opciones miden lo mismo.</p>
+
+<h2 id="form">En un formulario</h2>
+<ul>
+  <li>En un <a href="/docs/forms">formulario de fudic</a>, dale su <code>control</code>: <code>control=@@order.size</code>. El campo es un <code>str</code>.</li>
+  <li>En cualquier otro, escribe su <code>name</code> en la etiqueta del componente. Envía el <code>value</code> de la opción elegida, y nada si no hay ninguna. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va sin punto.</li>
+  <li>Con <code>.required</code>, el formulario no se envía hasta elegir. El mensaje sale debajo y en el idioma de la página.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto alguien elige.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».</li>
+  <li>El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.</li>
+  <li>Cada opción tiene al menos 44 píxeles de alto para el dedo, y se pulsa entera.</li>
+  <li>La elegida tiene otro fondo y otro color de letra, con contraste suficiente. Si alguien fuerza sus colores, lleva además un borde.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor, con la opción elegida ya marcada. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudSegmentedContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+</ul>
