@@ -98,4 +98,5 @@
   <li><a href="/docs/server/task">task</a>: una llamada con su espera, su mensaje y cómo deshacerla.</li>
   <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
   <li><a href="/docs/forms/form-associated">Controles form-associated</a>: cómo se hace un campo como este.</li>
+  <li><a href="/docs/server/middlewares#csrf">Middlewares y cadena</a>: <code>csrf</code>, para que otra web no llame a tus funciones con la sesión del usuario.</li>
 </ul>

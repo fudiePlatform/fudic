@@ -156,4 +156,5 @@
   <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
   <li><a href="/docs/i18n/catalogs">Los catálogos</a>: traducir los mensajes del campo.</li>
   <li><a href="/docs/forms/form-associated">Controles form-associated</a>: cómo se hace un campo como este.</li>
+  <li><a href="/docs/server/middlewares#csrf">Middlewares y cadena</a>: <code>csrf</code>, para que otra web no llame a tus funciones con la sesión del usuario.</li>
 </ul>

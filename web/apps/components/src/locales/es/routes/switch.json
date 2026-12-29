@@ -203,6 +203,12 @@
       "translation": "<0>Controles form-associated</0>: cómo se hace un campo como este.",
       "where": "src/routes/switch.fud",
       "at": 33
+    },
+    "ec92d2aa": {
+      "source": "<0>Middlewares y cadena</0>: <1>csrf</1>, para que otra web no llame a tus funciones con la sesión del usuario.",
+      "translation": "<0>Middlewares y cadena</0>: <1>csrf</1>, para que otra web no llame a tus funciones con la sesión del usuario.",
+      "where": "src/routes/switch.fud",
+      "at": 34
     }
   }
 }

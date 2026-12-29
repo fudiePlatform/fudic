@@ -72,6 +72,7 @@ El 2026-12-28 Pedro dejó hacer `submit`, `reset` y `link-button` sin él delant
   `@fudic:error`, y lo que no es de un campo va en `summary=`. Una llamada suelta es `task`. Nada de `@submit` con
   `preventDefault`, ni esperas fingidas. Las demos que envían son de la web (`web/apps/components/src/components/demo-*`),
   con su `.fudapi`; los `.example.fud` de la librería no llaman a ningún servidor.
+  Sus funciones pasan por `use csrf` (`src/http.fudapi`).
 - Cada página de componente enlaza con lo suyo de la documentación, y enseña el `.fudapi` de su formulario.
 - Avisar a quien usa el componente es el evento nativo o una prop función. El bus, no.
 - **Sin JavaScript siempre que se pueda.** `fud-button`, `fud-icon`, `fud-spinner` y `fud-link-button`

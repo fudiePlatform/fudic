@@ -231,6 +231,20 @@ test.describe('fud-switch', () => {
   });
 });
 
+test('the functions of the demos refuse a call that comes from another site', async ({ page, request }) => {
+  await page.goto('/components/switch');
+  const sending = page.waitForRequest((sent) => sent.url().endsWith('/saveSetting'));
+  await page.getByRole('switch', { name: 'Weekly summary' }).click();
+  const sent = await sending;
+  // The call of the page, made again: as it was, without what only a page of the site can put, and from another site.
+  const { 'x-fudic-csrf': mark, ...headers } = sent.headers();
+  const again = async (extra: Record<string, string>): Promise<number> =>
+    (await request.put(sent.url(), { headers: { ...headers, ...extra }, data: sent.postDataBuffer()! })).status();
+  expect(await again({ 'x-fudic-csrf': mark! })).toBe(204);
+  expect(await again({})).toBe(403);
+  expect(await again({ 'x-fudic-csrf': mark!, 'sec-fetch-site': 'cross-site' })).toBe(403);
+});
+
 test.describe('fud-text-field', () => {
   /**
    * What the browser takes as the description of `field`. It is given as elements, because the

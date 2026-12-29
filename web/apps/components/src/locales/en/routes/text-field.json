@@ -269,6 +269,12 @@
       "translation": "<0>Form-associated controls</0>: how a field like this one is made.",
       "where": "src/routes/text-field.fud",
       "at": 44
+    },
+    "99d38df1": {
+      "source": "<0>Middlewares y cadena</0>: <1>csrf</1>, para que otra web no llame a tus funciones con la sesión del usuario.",
+      "translation": "<0>Middlewares and chains</0>: <1>csrf</1>, so another website does not call your functions with the session of the user.",
+      "where": "src/routes/text-field.fud",
+      "at": 45
     }
   }
 }
