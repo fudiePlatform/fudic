@@ -22,7 +22,7 @@
       "source": "It is too short. The minimum is {n}.",
       "translation": "It is too short. The minimum is {n}.",
       "holes": {
-        "n": "minlength ?? 0"
+        "n": "minlength"
       },
       "where": "../../../packages/ui/src/components/forms/fud-text-field/fud-text-field.fud",
       "at": 3

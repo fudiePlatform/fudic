@@ -4,13 +4,13 @@
       "source": "<0>Sale un solo error a la vez.</0> Dos mensajes juntos obligan a adivinar cuál va primero.",
       "translation": "<0>Sale un solo error a la vez.</0> Dos mensajes juntos obligan a adivinar cuál va primero.",
       "where": "src/routes/design.fud",
-      "at": 34
+      "at": 40
     },
     "92172427": {
       "source": "<0>close</0> es la cruz de un diálogo. No se llama <1>button</1> para que no la cambies sin querer al cambiar tus botones.",
       "translation": "<0>close</0> es la cruz de un diálogo. No se llama <1>button</1> para que no la cambies sin querer al cambiar tus botones.",
       "where": "src/routes/design.fud",
-      "at": 30
+      "at": 36
     },
     "8e7a79f0": {
       "source": "Cómo son, y por qué · Componentes de Fudic",
@@ -48,227 +48,263 @@
       "where": "src/routes/design.fud",
       "at": 5
     },
+    "a7b40537": {
+      "source": "Ningún campo espera a costa de la accesibilidad",
+      "translation": "Ningún campo espera a costa de la accesibilidad",
+      "where": "src/routes/design.fud",
+      "at": 6
+    },
     "a519507d": {
       "source": "Tu estilo",
       "translation": "Tu estilo",
       "where": "src/routes/design.fud",
-      "at": 6
+      "at": 7
     },
     "8269a6c8": {
       "source": "Las partes",
       "translation": "Las partes",
       "where": "src/routes/design.fud",
-      "at": 7
+      "at": 8
     },
     "99091ef4": {
       "source": "Los campos",
       "translation": "Los campos",
       "where": "src/routes/design.fud",
-      "at": 8
+      "at": 9
     },
     "dce65ce4": {
       "source": "Con y sin formularios de fudic",
       "translation": "Con y sin formularios de fudic",
       "where": "src/routes/design.fud",
-      "at": 9
+      "at": 10
     },
     "c8c7af13": {
       "source": "En la documentación",
       "translation": "En la documentación",
       "where": "src/routes/design.fud",
-      "at": 10
+      "at": 11
     },
     "8e75ed7f": {
       "source": "Cómo son, y por qué",
       "translation": "Cómo son, y por qué",
       "where": "src/routes/design.fud",
-      "at": 11
+      "at": 12
     },
     "d5ea83c5": {
       "source": "Todos los componentes siguen las mismas reglas. Cuando conoces uno, sabes usar los demás.",
       "translation": "Todos los componentes siguen las mismas reglas. Cuando conoces uno, sabes usar los demás.",
       "where": "src/routes/design.fud",
-      "at": 12
+      "at": 13
     },
     "fcf12abd": {
       "source": "Dentro de cada componente está el elemento estándar que ya conoces: <0><button></0>, <1><input></1>, <2><textarea></2>, <3><dialog></3>. El teclado, el foco y lo que oye un lector de pantalla los pone el navegador, y por eso funcionan igual que en cualquier otra página.",
       "translation": "Dentro de cada componente está el elemento estándar que ya conoces: <0><button></0>, <1><input></1>, <2><textarea></2>, <3><dialog></3>. El teclado, el foco y lo que oye un lector de pantalla los pone el navegador, y por eso funcionan igual que en cualquier otra página.",
       "where": "src/routes/design.fud",
-      "at": 13
+      "at": 14
     },
     "ee622a38": {
       "source": "Lo que se puede hacer con HTML y CSS se hace así, para que la página cargue antes y funcione desde el primer momento.",
       "translation": "Lo que se puede hacer con HTML y CSS se hace así, para que la página cargue antes y funcione desde el primer momento.",
       "where": "src/routes/design.fud",
-      "at": 14
+      "at": 15
     },
     "c43f02ba": {
       "source": "El botón, el enlace, el icono y el indicador de espera no descargan nada.",
       "translation": "El botón, el enlace, el icono y el indicador de espera no descargan nada.",
       "where": "src/routes/design.fud",
-      "at": 15
+      "at": 16
     },
     "002310ba": {
       "source": "Los campos y los botones de enviar y de vaciar sí. Están dentro de un shadow root, y desde ahí el navegador no los une al formulario de fuera.",
       "translation": "Los campos y los botones de enviar y de vaciar sí. Están dentro de un shadow root, y desde ahí el navegador no los une al formulario de fuera.",
       "where": "src/routes/design.fud",
-      "at": 16
+      "at": 17
     },
     "725d89bf": {
       "source": "El código de un campo se descarga cuando entra en pantalla y se ejecuta al tocarlo, como el de cualquier componente. Su etiqueta, su ayuda y su error ya están en el HTML.",
       "translation": "El código de un campo se descarga cuando entra en pantalla y se ejecuta al tocarlo, como el de cualquier componente. Su etiqueta, su ayuda y su error ya están en el HTML.",
       "where": "src/routes/design.fud",
-      "at": 17
+      "at": 18
     },
     "6172f9bb": {
       "source": "El código de un componente solo lo descargan las páginas que lo usan.",
       "translation": "El código de un componente solo lo descargan las páginas que lo usan.",
       "where": "src/routes/design.fud",
-      "at": 18
-    },
-    "60e89b41": {
-      "source": "<0>Ningún campo espera a costa de la accesibilidad.</0> Si su etiqueta o su descripción están fuera, o está en un <1><fieldset></1>, despierta al cargar la página, para que un lector de pantalla lo lea bien sin tocar nada.",
-      "translation": "<0>Ningún campo espera a costa de la accesibilidad.</0> Si su etiqueta o su descripción están fuera, o está en un <1><fieldset></1>, despierta al cargar la página, para que un lector de pantalla lo lea bien sin tocar nada.",
-      "where": "src/routes/design.fud",
       "at": 19
     },
-    "1e5596e6": {
-      "source": "Al enviar tampoco se pierde nada: los campos que nadie ha tocado despiertan antes, se validan y viajan con los demás. <0>Cuándo se descarga un campo</0> lo cuenta entero.",
-      "translation": "Al enviar tampoco se pierde nada: los campos que nadie ha tocado despiertan antes, se validan y viajan con los demás. <0>Cuándo se descarga un campo</0> lo cuenta entero.",
+    "876d252e": {
+      "source": "Descargar el código más tarde hace la página más rápida, pero mal hecho deja fuera a alguien. Quien usa un lector de pantalla recorre la página sin tocar nada, y un campo que espera a que lo toquen puede sonar sin nombre.",
+      "translation": "Descargar el código más tarde hace la página más rápida, pero mal hecho deja fuera a alguien. Quien usa un lector de pantalla recorre la página sin tocar nada, y un campo que espera a que lo toquen puede sonar sin nombre.",
       "where": "src/routes/design.fud",
       "at": 20
+    },
+    "1eff49a8": {
+      "source": "Por eso lo que decide es de dónde vienen el nombre y la descripción del campo:",
+      "translation": "Por eso lo que decide es de dónde vienen el nombre y la descripción del campo:",
+      "where": "src/routes/design.fud",
+      "at": 21
+    },
+    "cd302aa6": {
+      "source": "<0>Si están dentro</0>, con <1>.label</1> y <2>.help</2>, ya están en el HTML. El lector los lee sin JavaScript, y el campo puede esperar.",
+      "translation": "<0>Si están dentro</0>, con <1>.label</1> y <2>.help</2>, ya están en el HTML. El lector los lee sin JavaScript, y el campo puede esperar.",
+      "where": "src/routes/design.fud",
+      "at": 22
+    },
+    "4566c682": {
+      "source": "<0>Si están fuera</0>, en tu <1><label for></1> o en un atributo <2>aria-*</2>, hay navegadores que no los unen al campo hasta que su código se ejecuta. Ese campo despierta al cargar la página.",
+      "translation": "<0>Si están fuera</0>, en tu <1><label for></1> o en un atributo <2>aria-*</2>, hay navegadores que no los unen al campo hasta que su código se ejecuta. Ese campo despierta al cargar la página.",
+      "where": "src/routes/design.fud",
+      "at": 23
+    },
+    "5daa354c": {
+      "source": "<0>Si está en un <1><fieldset></1></0>, también. Al desactivar el grupo, el campo tiene que sonar desactivado.",
+      "translation": "<0>Si está en un <1><fieldset></1></0>, también. Al desactivar el grupo, el campo tiene que sonar desactivado.",
+      "where": "src/routes/design.fud",
+      "at": 24
+    },
+    "862c4194": {
+      "source": "No tienes que elegir nada: Fudic lo mira en cada campo.",
+      "translation": "No tienes que elegir nada: Fudic lo mira en cada campo.",
+      "where": "src/routes/design.fud",
+      "at": 25
+    },
+    "3adeef54": {
+      "source": "Al enviar tampoco se pierde nada. Los campos que nadie ha tocado despiertan antes, se validan y viajan con los demás. Lo cuenta entero <0>Cuándo se descarga un campo</0>.",
+      "translation": "Al enviar tampoco se pierde nada. Los campos que nadie ha tocado despiertan antes, se validan y viajan con los demás. Lo cuenta entero <0>Cuándo se descarga un campo</0>.",
+      "where": "src/routes/design.fud",
+      "at": 26
     },
     "5b3c3b7b": {
       "source": "Hay dos formas de cambiar su aspecto. Empieza por la primera:",
       "translation": "Hay dos formas de cambiar su aspecto. Empieza por la primera:",
       "where": "src/routes/design.fud",
-      "at": 21
+      "at": 27
     },
     "5d48f351": {
       "source": "<0>Los tokens de tu guía</0> cambian todos los componentes a la vez: el color, el espacio, las esquinas. Así un botón y un campo siempre van a juego, en claro y en oscuro.",
       "translation": "<0>Los tokens de tu guía</0> cambian todos los componentes a la vez: el color, el espacio, las esquinas. Así un botón y un campo siempre van a juego, en claro y en oscuro.",
       "where": "src/routes/design.fud",
-      "at": 22
+      "at": 28
     },
     "fe22e34a": {
       "source": "<0>Las partes</0> cambian algo concreto de un componente, con <1><2>::part()</2></1>, desde el CSS de tu página.",
       "translation": "<0>Las partes</0> cambian algo concreto de un componente, con <1><2>::part()</2></1>, desde el CSS de tu página.",
       "where": "src/routes/design.fud",
-      "at": 23
+      "at": 29
     },
     "db24b3c6": {
       "source": "Tu regla gana siempre a la del componente, sin <0>!important</0>.",
       "translation": "Tu regla gana siempre a la del componente, sin <0>!important</0>.",
       "where": "src/routes/design.fud",
-      "at": 24
+      "at": 30
     },
     "abb55ce9": {
       "source": "Lo mismo se llama igual en todos los componentes, para que una regla te valga en varios:",
       "translation": "Lo mismo se llama igual en todos los componentes, para que una regla te valga en varios:",
       "where": "src/routes/design.fud",
-      "at": 25
+      "at": 31
     },
     "4efd9236": {
       "source": "<0>label</0>, <1>help</1> y <2>error</2> son la etiqueta, la ayuda y el error de cualquier campo.",
       "translation": "<0>label</0>, <1>help</1> y <2>error</2> son la etiqueta, la ayuda y el error de cualquier campo.",
       "where": "src/routes/design.fud",
-      "at": 26
+      "at": 32
     },
     "9b4839fb": {
       "source": "<0>box</0> es el marco de un campo en el que se escribe, e <1>input</1> es donde se escribe. Están separados porque dentro del marco cabe también un icono o un botón.",
       "translation": "<0>box</0> es el marco de un campo en el que se escribe, e <1>input</1> es donde se escribe. Están separados porque dentro del marco cabe también un icono o un botón.",
       "where": "src/routes/design.fud",
-      "at": 27
+      "at": 33
     },
     "778c9175": {
       "source": "<0>switch</0> es el interruptor, que no tiene marco.",
       "translation": "<0>switch</0> es el interruptor, que no tiene marco.",
       "where": "src/routes/design.fud",
-      "at": 28
+      "at": 34
     },
     "fe374635": {
       "source": "<0>button</0> es el botón, también en el de enviar y en el de vaciar.",
       "translation": "<0>button</0> es el botón, también en el de enviar y en el de vaciar.",
       "where": "src/routes/design.fud",
-      "at": 29
+      "at": 35
     },
     "b3459234": {
       "source": "La ficha de cada componente las lista todas, y tu editor también, al dejar el puntero sobre la etiqueta.",
       "translation": "La ficha de cada componente las lista todas, y tu editor también, al dejar el puntero sobre la etiqueta.",
       "where": "src/routes/design.fud",
-      "at": 31
+      "at": 37
     },
     "a2b53b32": {
       "source": "<0>La ayuda y el error comparten sitio</0>, y ese sitio está siempre reservado. Cuando sale un error nada se mueve, y nadie pulsa lo que no quería.",
       "translation": "<0>La ayuda y el error comparten sitio</0>, y ese sitio está siempre reservado. Cuando sale un error nada se mueve, y nadie pulsa lo que no quería.",
       "where": "src/routes/design.fud",
-      "at": 32
+      "at": 38
     },
     "5137bc64": {
       "source": "<0>El error de tu página, el de <1>.error</1>, se quita al editar el campo.</0> Hablaba de un valor que ya no está. Si el servidor vuelve a decir lo mismo, se muestra otra vez.",
       "translation": "<0>El error de tu página, el de <1>.error</1>, se quita al editar el campo.</0> Hablaba de un valor que ya no está. Si el servidor vuelve a decir lo mismo, se muestra otra vez.",
       "where": "src/routes/design.fud",
-      "at": 33
+      "at": 39
     },
     "6b1f815d": {
       "source": "<0>Los mensajes están en el idioma de la página.</0> Los del navegador salen en el suyo, que puede ser otro.",
       "translation": "<0>Los mensajes están en el idioma de la página.</0> Los del navegador salen en el suyo, que puede ser otro.",
       "where": "src/routes/design.fud",
-      "at": 35
+      "at": 41
     },
     "e3470bec": {
       "source": "<0>La etiqueta va dentro o fuera.</0> Con <1>.label</1> la pinta el campo, y no se puede olvidar unirlos. Si la necesitas en otro sitio, escribe tu <2><label for></2>.",
       "translation": "<0>La etiqueta va dentro o fuera.</0> Con <1>.label</1> la pinta el campo, y no se puede olvidar unirlos. Si la necesitas en otro sitio, escribe tu <2><label for></2>.",
       "where": "src/routes/design.fud",
-      "at": 36
+      "at": 42
     },
     "4060113b": {
       "source": "<0>Un error no se dice solo con color.</0> Siempre lleva su texto, porque hay quien no distingue el rojo.",
       "translation": "<0>Un error no se dice solo con color.</0> Siempre lleva su texto, porque hay quien no distingue el rojo.",
       "where": "src/routes/design.fud",
-      "at": 37
+      "at": 43
     },
     "3b383530": {
       "source": "Los mismos campos valen para las dos cosas:",
       "translation": "Los mismos campos valen para las dos cosas:",
       "where": "src/routes/design.fud",
-      "at": 38
+      "at": 44
     },
     "4226119d": {
       "source": "<0>Con <1>control</1></0>, las reglas y los mensajes son los de <2>tu formulario</2>, y son los mismos en el navegador y en el servidor.",
       "translation": "<0>Con <1>control</1></0>, las reglas y los mensajes son los de <2>tu formulario</2>, y son los mismos en el navegador y en el servidor.",
       "where": "src/routes/design.fud",
-      "at": 39
+      "at": 45
     },
     "0599dada": {
       "source": "<0>Sin él</0>, escribe su <1>name</1>. El campo se envía, se valida y se vacía como uno del navegador, en cualquier <2><form></2>.",
       "translation": "<0>Sin él</0>, escribe su <1>name</1>. El campo se envía, se valida y se vacía como uno del navegador, en cualquier <2><form></2>.",
       "where": "src/routes/design.fud",
-      "at": 40
+      "at": 46
     },
     "666cd375": {
       "source": "En los dos casos instala <0>@fudic/forms</0> con <1>fudic add forms</1>: de ahí sale lo que une un campo a su formulario.",
       "translation": "En los dos casos instala <0>@fudic/forms</0> con <1>fudic add forms</1>: de ahí sale lo que une un campo a su formulario.",
       "where": "src/routes/design.fud",
-      "at": 41
+      "at": 47
     },
     "bb0dc5fd": {
       "source": "<0>Estilos</0>: el shadow DOM, y las formas de llegar dentro.",
       "translation": "<0>Estilos</0>: el shadow DOM, y las formas de llegar dentro.",
       "where": "src/routes/design.fud",
-      "at": 42
+      "at": 48
     },
     "44bf05e8": {
       "source": "<0>El formulario</0>: declararlo una vez, con sus reglas y sus textos.",
       "translation": "<0>El formulario</0>: declararlo una vez, con sus reglas y sus textos.",
       "where": "src/routes/design.fud",
-      "at": 43
+      "at": 49
     },
     "5298e104": {
       "source": "<0>Controles form-associated</0>: hacer un campo tuyo como estos.",
       "translation": "<0>Controles form-associated</0>: hacer un campo tuyo como estos.",
       "where": "src/routes/design.fud",
-      "at": 44
+      "at": 50
     }
   }
 }

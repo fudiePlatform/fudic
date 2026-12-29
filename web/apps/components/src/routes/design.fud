@@ -2,7 +2,6 @@
 <link rel="snippet" href="@web/ui/snippets/site.fud">
 <link rel="snippet" href="../snippets/components.fud">
 <link rel="component" href="@web/ui/ui-code.fud">
-<link rel="component" href="@web/ui/ui-note.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
 
 <head>
@@ -25,6 +24,7 @@
       <ul>
         <li><a href="#native">El elemento del navegador</a></li>
         <li><a href="#code">El JavaScript justo</a></li>
+        <li><a href="#waiting">Ningún campo espera a costa de la accesibilidad</a></li>
         <li><a href="#style">Tu estilo</a></li>
         <li><a href="#parts">Las partes</a></li>
         <li><a href="#fields">Los campos</a></li>
@@ -50,10 +50,16 @@
   <li>El código de un componente solo lo descargan las páginas que lo usan.</li>
 </ul>
 
-<ui-note .kind="important">
-  <p><strong>Ningún campo espera a costa de la accesibilidad.</strong> Si su etiqueta o su descripción están fuera, o está en un <code>&lt;fieldset&gt;</code>, despierta al cargar la página, para que un lector de pantalla lo lea bien sin tocar nada.</p>
-  <p>Al enviar tampoco se pierde nada: los campos que nadie ha tocado despiertan antes, se validan y viajan con los demás. <a href="/docs/forms/form-associated#cost">Cuándo se descarga un campo</a> lo cuenta entero.</p>
-</ui-note>
+<h2 id="waiting">Ningún campo espera a costa de la accesibilidad</h2>
+<p>Descargar el código más tarde hace la página más rápida, pero mal hecho deja fuera a alguien. Quien usa un lector de pantalla recorre la página sin tocar nada, y un campo que espera a que lo toquen puede sonar sin nombre.</p>
+<p>Por eso lo que decide es de dónde vienen el nombre y la descripción del campo:</p>
+<ul>
+  <li><strong>Si están dentro</strong>, con <code>.label</code> y <code>.help</code>, ya están en el HTML. El lector los lee sin JavaScript, y el campo puede esperar.</li>
+  <li><strong>Si están fuera</strong>, en tu <code>&lt;label for&gt;</code> o en un atributo <code>aria-*</code>, hay navegadores que no los unen al campo hasta que su código se ejecuta. Ese campo despierta al cargar la página.</li>
+  <li><strong>Si está en un <code>&lt;fieldset&gt;</code></strong>, también. Al desactivar el grupo, el campo tiene que sonar desactivado.</li>
+</ul>
+<p>No tienes que elegir nada: Fudic lo mira en cada campo.</p>
+<p>Al enviar tampoco se pierde nada. Los campos que nadie ha tocado despiertan antes, se validan y viajan con los demás. Lo cuenta entero <a href="/docs/forms/form-associated#cost">Cuándo se descarga un campo</a>.</p>
 
 <h2 id="style">Tu estilo</h2>
 <p>Hay dos formas de cambiar su aspecto. Empieza por la primera:</p>

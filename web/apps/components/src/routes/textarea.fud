@@ -101,7 +101,7 @@
 </ul>
 
 <h2 id="code">JavaScript</h2>
-<p>Crecer, la etiqueta, la ayuda y el aspecto no usan JavaScript. El campo lo descarga para pertenecer a su formulario, porque un <code>&lt;textarea&gt;</code> dentro de un shadow root no se envía con el de fuera. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#code">no al cargar la página</a>.</p>
+<p>Crecer, la etiqueta, la ayuda y el aspecto no usan JavaScript. El campo lo descarga para pertenecer a su formulario, porque un <code>&lt;textarea&gt;</code> dentro de un shadow root no se envía con el de fuera. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
 
 @render fudTextareaContract()
 

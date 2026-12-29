@@ -10,7 +10,7 @@
       "source": "It is too short. The minimum is {n}.",
       "translation": "Es demasiado corto. El mínimo es {n}.",
       "holes": {
-        "n": "minlength ?? 0"
+        "n": "minlength"
       },
       "where": "../../../packages/ui/src/components/forms/fud-textarea/fud-textarea.fud",
       "at": 1
