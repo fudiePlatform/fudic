@@ -123,6 +123,10 @@ const EXCEPTIONS = {
       why: 'SDD-80: the server half of a `runs remote` rule — the registry its route looks rules up in, and the runner `@fudic/http` installs for the middlewares around a check. Only `@fudic/http` on the server calls them; the browser half is `forms/remote`. `askRemoteRulesHere` is the switch `@fudic/testing` turns on in Node, where browser and server are one process.',
     },
     {
+      match: /^@fudic\/forms:src\/declared\.ts:declaredOf$/,
+      why: 'The value a render writes in a bound field. Only what paints calls it: the server, and the Service Worker, whose build carries it inside its own chunks. In the page the field is painted by its binder.',
+    },
+    {
       match: /^@fudic\/dom:src\/(url\.ts:(isTrustedUrl|safeUrl|guardUrl|iconUrl|INERT_URL)|html\.ts:(isTrustedHtml|htmlOf)|attrs\.ts:|classes\.ts:|escape\.ts:|styles\.ts:)/,
       why: 'The adapter\'s own helpers: `dom/browser` and the renderer call them inside themselves (`styles` is the text a `style:` writes, finding 6), and the emit reaches the guard as `io.guardUrl`, never by name. The escape is the serializer\'s and the compiler\'s, which writes templates with it at build time. What an author imports — `trustedUrl`, `trustedHtml` — is published from `dom/browser`.',
     },
