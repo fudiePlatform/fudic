@@ -248,6 +248,10 @@ it('one whose author named no field is left alone too', () => {
       }
     } as unknown as CustomElementConstructor,
   );
+  // Nor is one whose content has not come yet.
+  const early = document.createElement(host('<input id="f">').el.localName) as Host;
+  early.formDisabledCallback(true);
+  expect(early.value).toBe('');
   const el = document.createElement('x-unnamed') as Host;
   document.body.append(el);
   el.c([]);
