@@ -168,6 +168,18 @@ describe('§6.7 — the switch is spent at compile time', () => {
     expect(client).toMatch(/bindRadio\(\[\$n\d+, \$n\d+, \$n\d+\]/u);
   });
 
+  it('binds a `role="radiogroup"` once, whole, with its radios in a loop', () => {
+    const { client, server } = emit(
+      '<fieldset role="radiogroup" control="@f.tone">@foreach (const v of ["a", "b"]) key (v) { <input type="radio" name="tone" value=@v> }<input type="checkbox"></fieldset><p error="@f.tone"></p>',
+    );
+    expect(client).toMatch(/bindRadioGroup\(\$n\d+, f\.tone, \$n\d+\)/u);
+    expect(client).not.toContain('bindRadio(');
+    expect(server).toContain('declaredOf(f.tone) === (v)');
+    expect(literals(server).filter((a) => a === 'aria-describedby=fud-e-f-tone')).toHaveLength(1);
+    // What is wrong is said on the group, and not on each radio.
+    expect(server.match(/aria-invalid/gu)).toHaveLength(1);
+  });
+
   it('a `<form>` binds state and a `<fieldset>` binds a group', () => {
     const { client } = emit('<form control="@f"><fieldset control="@f.seo"></fieldset></form>');
     expect(client).toContain("import { bindForm, bindGroup } from '@fudic/forms/dom';");

@@ -20,8 +20,12 @@ const told = new WeakMap<HTMLElement, Told>();
 HTMLElement.prototype.attachInternals = function attachInternals(this: HTMLElement): ElementInternals {
   const state: Told = { value: undefined, valid: true, message: undefined };
   told.set(this, state);
+  const host = this;
   return {
-    labels: [],
+    // A browser with the bridge has no list when it goes to a group: no label can name one.
+    get labels() {
+      return host.shadowRoot!.querySelector('fieldset') ? null : [];
+    },
     form,
     setFormValue: (value: unknown) => {
       state.value = value;

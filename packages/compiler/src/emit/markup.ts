@@ -829,7 +829,7 @@ export class MarkupEmitter {
     const site = this.#controls.sites.get(el);
     if (site === undefined || site.target.kind !== 'value') return null;
     const bind = site.target.bind;
-    if (bind === 'bindFile' || bind === 'bindByType') return null;
+    if (bind === 'bindFile' || bind === 'bindByType' || bind === 'bindRadioGroup') return null;
     const lower = el.name.toLowerCase();
     if (lower === 'textarea' && el.children.length > 0) return null;
     const { node } = site;
@@ -930,7 +930,7 @@ export class MarkupEmitter {
       if (site.describedBy !== '') writes.push({ name: 'aria-describedby', value: site.describedBy });
       if (site.noValidate) writes.push({ name: 'novalidate', value: '' });
       if (site.accept !== undefined) writes.push({ name: 'accept', value: site.accept });
-      if (site.target.kind === 'value') {
+      if (site.target.kind === 'value' && site.inGroup !== true) {
         writes.push({ name: 'aria-invalid', value: 'true', when: `${askOf(site.node)}touched() && ${site.node}.errors()` });
       }
     }

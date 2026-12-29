@@ -9,12 +9,13 @@
  * the browser entry point asks for a DOM, and it asks for it here.
  */
 
-import { beforeEach, describe, expect, it } from 'vitest';
-import { control } from '../../src/contract/index.js';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { ValidateOn, control, form, required } from '../../src/contract/index.js';
 import {
   bindCheckbox,
   bindNumber,
   bindRadio,
+  bindRadioGroup,
   bindSelect,
   bindSelectMultiple,
   bindText,
@@ -260,6 +261,70 @@ describe('every shape marks `touched` on blur (§6.11)', () => {
       blur(el);
       expect(c.touched()).toBe(true);
     }
+  });
+});
+
+describe('bindRadioGroup', () => {
+  const group = (html: string, value = '') => {
+    const host = mount(`<div role="radiogroup">${html}</div><span id="e1"></span>`);
+    const el = host.querySelector('div')!;
+    const c = form({ c: control(value, [required]) }).c;
+    return { el, c, slot: host.querySelector<HTMLElement>('#e1')!, radios: () => [...el.querySelectorAll('input')] };
+  };
+  const RADIO = (v: string, more = ''): string => `<input type="radio" name="r" value="${v}" ${more}>`;
+
+  it('reads the one chosen, and paints the one of the model', () => {
+    const { el, c, slot, radios } = group(RADIO('a') + RADIO('b') + RADIO('c'), 'c');
+    const off = bindRadioGroup(el, c, slot);
+    expect(radios().map((r) => r.checked)).toEqual([false, false, true]);
+    radios()[1]!.checked = true;
+    radios()[1]!.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(c()).toBe('b');
+    c.set('a');
+    expect(radios().map((r) => r.checked)).toEqual([true, false, false]);
+    off();
+  });
+
+  it('keeps the one chosen before it came, and reads none as no value', () => {
+    const chosen = group(RADIO('a', 'checked') + RADIO('b'), 'a');
+    chosen.radios()[1]!.checked = true;
+    bindRadioGroup(chosen.el, chosen.c, null)();
+    expect(chosen.c()).toBe('b');
+    const none = group(RADIO('a', 'checked'), 'a');
+    none.radios()[0]!.checked = false;
+    bindRadioGroup(none.el, none.c, null)();
+    expect(none.c()).toBe('');
+  });
+
+  it('is left when the focus goes out of it, and not from one radio to another', async () => {
+    const { el, c, slot, radios } = group(RADIO('a') + RADIO('b'));
+    const off = bindRadioGroup(el, c, slot);
+    const leave = (relatedTarget: Element | null) => radios()[0]!.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget }));
+    leave(radios()[1]!);
+    expect(c.touched()).toBe(false);
+    leave(null);
+    expect(c.touched()).toBe(true);
+    await vi.waitFor(() => expect(el.getAttribute('aria-invalid')).toBe('true'));
+    expect(slot.textContent).not.toBe('');
+    off();
+  });
+
+  it('says nothing on leaving it when it is not then that it is checked', () => {
+    const { el, slot, radios } = group(RADIO('a'));
+    const late = form({ c: control('', [required], { validateOn: ValidateOn.Submit }) }).c;
+    const off = bindRadioGroup(el, late, slot);
+    radios()[0]!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    expect(late.touched()).toBe(true);
+    expect(el.hasAttribute('aria-invalid')).toBe(false);
+    off();
+  });
+
+  it('paints the radios that come later, until it is let go', async () => {
+    const { el, c, slot, radios } = group('', 'b');
+    const off = bindRadioGroup(el, c, slot);
+    el.innerHTML = RADIO('a') + RADIO('b');
+    await vi.waitFor(() => expect(radios()[1]!.checked).toBe(true));
+    off();
   });
 });
 

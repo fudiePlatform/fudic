@@ -1,0 +1,24 @@
+<link rel="component" href="./fud-cards.fud">
+
+@code {
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const plans: Option[] = [
+    { value: "basic", label: t("Basic"), detail: t("5 € a month"), help: t("For one person.") },
+    { value: "pro", label: t("Pro"), detail: t("15 € a month"), help: t("For a team of up to ten.") },
+    { value: "company", label: t("Company"), detail: t("Ask us"), help: t("As many as you are.") },
+  ];
+}
+
+<fud-cards-example>
+  <template shadowrootmode="open">
+    <fud-cards .label=@t("Plan") .options=@plans .value="pro" .help=@t("You can change it whenever you want.")></fud-cards>
+    <fud-cards .label=@t("Plan") .options=@plans .columns=1 .required=@(true)></fud-cards>
+  </template>
+</fud-cards-example>

@@ -41,6 +41,14 @@ describe('a bound field, as the server paints it', () => {
     expect(paint('<input type="radio" control=@ctrl>', of('on'))).toContain('checked=""');
   });
 
+  it('marks the radio of a group, in a loop too, and leaves the rest to its author', () => {
+    const group = '<fieldset role="radiogroup" control=@ctrl>@foreach (const v of ["a", "b"]) key (v) { <input type="radio" value=@v checked=@(v === value)> }</fieldset>';
+    const chosen = (html: string): string[] => [...html.matchAll(/value="(\w)" checked=""/gu)].map(([, v]) => v!);
+    expect(chosen(paint(group, of('b'), { value: 'a' }))).toEqual(['b']);
+    expect(chosen(paint(group, undefined, { value: 'a' }))).toEqual(['a']);
+    expect(chosen(paint(group, of('')))).toEqual([]);
+  });
+
   it('chooses the options of a list, one or several', () => {
     const options = '<option value="a">A</option><option>b</option><option value="c">C</option>';
     expect(paint(`<select control=@ctrl>${options}</select>`, of('b'))).toContain('<option value="a">A</option><option selected="">b</option>');

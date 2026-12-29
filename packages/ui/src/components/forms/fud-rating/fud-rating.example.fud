@@ -1,0 +1,9 @@
+<link rel="component" href="./fud-rating.fud">
+
+<fud-rating-example>
+  <template shadowrootmode="open">
+    <fud-rating .label=@t("The food") .value=4></fud-rating>
+    <fud-rating .label=@t("The service") .required=@(true) .help=@t("Think of who served your table.")></fud-rating>
+    <fud-rating .label=@t("What others say") .value=4.3 .readonly=@(true) .help=@t("212 opinions")></fud-rating>
+  </template>
+</fud-rating-example>

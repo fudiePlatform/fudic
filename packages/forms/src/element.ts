@@ -246,8 +246,10 @@ export abstract class FudicControlElement extends FudicElement {
     const id = this.#fieldId();
     const field = id === null ? null : (this.shadowRoot?.getElementById(id) ?? null);
     if (field === null) return;
-    // `labels` is typed as a list of nodes, and every node in it is a `<label>`.
-    relay(this, field, [...this.internals.labels] as Element[]);
+    // Typed as a list of nodes, and every node in it is a `<label>`. There is no list where the bridge
+    // goes to something no label can name, as a group.
+    const labels = this.internals.labels as Iterable<Node> | null;
+    relay(this, field, [...(labels ?? [])] as Element[]);
   }
 
   /**

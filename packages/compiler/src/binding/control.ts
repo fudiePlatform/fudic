@@ -76,6 +76,8 @@ export type BindFunction =
   | 'bindNumber'
   | 'bindCheckbox'
   | 'bindRadio'
+  /** An element with `role="radiogroup"`: the one value of the radios in it. */
+  | 'bindRadioGroup'
   | 'bindSelect'
   | 'bindSelectMultiple'
   /** `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7). */
@@ -141,6 +143,12 @@ function literalValue(attr: Attribute): string | null {
     texts.push(decodeEntities((part as AttributeText).value));
   }
   return texts.join('');
+}
+
+/** Whether the element says it is a group of radios, one value and not a group of fields. */
+function isRadioGroup(el: ElementNode): boolean {
+  const role = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'role');
+  return role !== undefined && literalValue(role) === 'radiogroup';
 }
 
 /** Whether the element carries a bare `multiple` — `<select multiple>` binds an array. */
@@ -211,6 +219,7 @@ export function controlTarget(el: ElementNode, isComponent: boolean): ControlTar
     case 'select':
       return { kind: 'value', bind: hasMultiple(el) ? 'bindSelectMultiple' : 'bindSelect' };
     default:
+      if (isRadioGroup(el)) return { kind: 'value', bind: 'bindRadioGroup' };
       // A `<fieldset>`, a `<div>`, a `<section>` — whatever the author chose. What the binding
       // adds is grouping of errors; where it lands is layout (§4.1).
       return { kind: 'group' };

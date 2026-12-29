@@ -178,16 +178,6 @@ describe('bindRadio', () => {
     off();
   });
 
-  it('1. bound one by one, as a loop does, the one the user left does not empty it', () => {
-    const { radios } = group('b');
-    radios[0]!.checked = true;
-    const c = control('b');
-    const offs = radios.map((radio) => bindRadio([radio], c, null));
-    expect(c()).toBe('a');
-    expect(radios.map((r) => r.checked)).toEqual([true, false, false]);
-    for (const off of offs) off();
-  });
-
   it('1. and a group the user emptied reads as no value', () => {
     // Not reachable by a click, but by a reset of the form or a script before hydration.
     const { radios, slot } = group('b');

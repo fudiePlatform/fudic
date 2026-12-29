@@ -267,7 +267,7 @@ class ServerCut {
     const target = callee.type === 'Identifier' ? unit.declarations.get(nameOf(callee)) : undefined;
     if (target === undefined || target.kind !== 'import') return 'no';
     const kind = this.#pipeKind(unit, target);
-    return kind === 'pipe' && !children(call, 'arguments').every(isDataLiteral) ? 'no' : kind;
+    return kind === 'pipe' && !children(call, 'arguments').every((arg) => isDataLiteral(arg)) ? 'no' : kind;
   }
 
   /** An import the cut reads (§3.9): a `.fudapi`, fudic's catalogue, or a module of the project. */
@@ -413,7 +413,7 @@ class ServerCut {
         this.#arguments(unit, children(arg, 'arguments'), use);
         continue;
       }
-      if (!isDataLiteral(arg)) values.push(arg);
+      if (!isDataLiteral(arg, textOf(unit.view))) values.push(arg);
     }
     this.#expressions(unit, use, values);
   }
@@ -471,7 +471,7 @@ class ServerCut {
    */
   #value(unit: Unit, declarator: OxcNode, init: OxcNode, use: RelatedLocation): void {
     const value = inner(init);
-    if (isDataLiteral(value)) return;
+    if (isDataLiteral(value, textOf(unit.view))) return;
     if (value.type === 'NewExpression' || (value.type === 'CallExpression' && !isReadCall(value))) {
       this.#unportable(unit, declarator, use);
       return;
@@ -491,8 +491,13 @@ function inner(node: OxcNode): OxcNode {
   return current;
 }
 
-/** A literal of data (§3.9): an object or array literal whose leaves are literals of §3.2. */
-function isDataLiteral(node: OxcNode): boolean {
+const NO_TEXT = (): boolean => false;
+
+/** `t("…")` with literals: a text of the page, that a list of data may hold as any other. */
+const textOf = (view: ViewScope) => (call: OxcNode): boolean => catalogueCall(view, call) === 't' && children(call, 'arguments').every((arg) => isDataLiteral(arg));
+
+/** A literal of data (§3.9): an object or array literal whose leaves are literals of §3.2, or a `text`. */
+function isDataLiteral(node: OxcNode, text: (call: OxcNode) => boolean = NO_TEXT): boolean {
   const value = inner(node);
   switch (value.type) {
     case 'Literal':
@@ -500,7 +505,7 @@ function isDataLiteral(node: OxcNode): boolean {
     case 'UnaryExpression':
       return field(value, 'operator') === '-' && child(value, 'argument')!.type === 'Literal' && typeof field(child(value, 'argument')!, 'value') === 'number';
     case 'ArrayExpression':
-      return (value['elements'] as readonly unknown[]).every((element) => isNode(element) && element.type !== 'SpreadElement' && isDataLiteral(element));
+      return (value['elements'] as readonly unknown[]).every((element) => isNode(element) && element.type !== 'SpreadElement' && isDataLiteral(element, text));
     case 'ObjectExpression':
       return children(value, 'properties').every(
         (property) =>
@@ -509,8 +514,10 @@ function isDataLiteral(node: OxcNode): boolean {
           field(property, 'computed') !== true &&
           field(property, 'method') !== true &&
           field(property, 'shorthand') !== true &&
-          isDataLiteral(child(property, 'value')!),
+          isDataLiteral(child(property, 'value')!, text),
       );
+    case 'CallExpression':
+      return text(value);
     default:
       return false;
   }

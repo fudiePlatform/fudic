@@ -1,0 +1,25 @@
+<link rel="component" href="./fud-segmented.fud">
+
+@code {
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const views: Option[] = [
+    { value: "day", label: t("Day") },
+    { value: "week", label: t("Week") },
+    { value: "month", label: t("Month") },
+  ];
+}
+
+<fud-segmented-example>
+  <template shadowrootmode="open">
+    <fud-segmented .label=@t("View") .options=@views .value="week"></fud-segmented>
+    <fud-segmented .label=@t("View") .options=@views .value="day" .full=@(true)></fud-segmented>
+    <fud-segmented .label=@t("View") .options=@views .value="day" .disabled=@(true)></fud-segmented>
+  </template>
+</fud-segmented-example>

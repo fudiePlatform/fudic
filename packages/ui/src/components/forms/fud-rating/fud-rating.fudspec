@@ -1,0 +1,145 @@
+component fud-rating
+
+criterion each-star-says-which-it-is-of-how-many
+  given
+    props base
+  then
+    visible role:radiogroup/"The food"
+    checked role:radio/"3 of 5"
+    described role:radiogroup/"The food" "From one to five."
+
+criterion pressing-a-star-gives-that-mark
+  given
+    props plain
+  when
+    click role:radio/"4 of 5"
+  then
+    checked role:radio/"4 of 5"
+    unchecked role:radio/"3 of 5"
+
+criterion the-arrows-change-the-mark
+  given
+    props base
+  when
+    focus role:radio/"3 of 5"
+    press role:radio/"3 of 5" "ArrowRight"
+  then
+    focused role:radio/"4 of 5"
+    checked role:radio/"4 of 5"
+
+criterion it-sends-its-mark
+  given
+    props base
+  when
+    in-a-plain-form fud-rating
+    click role:radio/"5 of 5"
+    click role:button/"Send"
+  then
+    text output "field=5"
+
+criterion the-mark-can-be-taken-back
+  given
+    props base
+  when
+    in-a-plain-form fud-rating
+    click role:radio/"No rating"
+    click role:button/"Send"
+  then
+    unchecked role:radio/"3 of 5"
+    text output "field="
+
+criterion required-it-cannot-be-taken-back
+  given
+    props required
+  then
+    count role:radio/"No rating" 0
+
+criterion required-with-no-mark-it-stops-the-form
+  given
+    props required
+  when
+    in-a-plain-form fud-rating
+    measured fud-rating
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:radio/"1 of 5"
+    attribute role:radiogroup/"The food" aria-invalid "true"
+    described role:radiogroup/"The food" "Give it a mark to go on."
+    as-tall fud-rating
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props base
+  when
+    in-a-plain-form fud-rating
+    click role:radio/"1 of 5"
+    click role:button/"Reset"
+  then
+    checked role:radio/"3 of 5"
+
+criterion the-page-hears-each-change-once
+  given
+    props plain
+  when
+    listening fud-rating "change"
+    click role:radio/"2 of 5"
+    click role:radio/"4 of 5"
+  then
+    text output "change 2: on"
+
+criterion what-the-page-says-goes-away-when-the-mark-changes
+  given
+    props error
+  when
+    click role:radio/"2 of 5"
+  then
+    described role:radiogroup/"The food" ""
+
+criterion what-the-page-says-describes-it
+  given
+    props error
+  then
+    attribute role:radiogroup/"The food" aria-invalid "true"
+    described role:radiogroup/"The food" "You have already given yours."
+
+criterion disabled-it-is-not-sent
+  given
+    props disabled
+  when
+    in-a-plain-form fud-rating
+    click role:button/"Send"
+  then
+    disabled role:radio/"3 of 5"
+    text output "nothing"
+
+criterion only-to-show-it-is-an-image-with-its-mark
+  given
+    props shown
+  then
+    visible role:img/"4.3 of 5"
+    count role:radio 0
+
+criterion only-to-show-it-is-not-sent
+  given
+    props shown
+  when
+    in-a-plain-form fud-rating
+    click role:button/"Send"
+  then
+    text output "nothing"
+
+criterion a-finger-has-44-by-44-pixels-in-each-star
+  given
+    props plain
+  then
+    min-width role:radio/"1 of 5" 44
+    min-height role:radio/"1 of 5" 44
+    min-width role:radio/"5 of 5" 44
+
+criterion ten-stars-fit-in-320-pixels
+  given
+    viewport 320 568
+    props ten
+  then
+    fits fud-rating

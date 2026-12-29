@@ -1,0 +1,248 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
+@code {
+  /**
+   * One of a few things that have to be compared: a plan, a way to send it. Each one is a card, with
+   * its title and what it is about, and all of it is pressed. When a word is enough, `fud-radio`.
+   *
+   * It is used as one field: the page listens to its `change`, and `$value` is the `value` of the
+   * option chosen: `@change=@choose($value)`.
+   *
+   * With the forms of fudic, give it its field: `control=@order.shipping`. In any other form, write its
+   * `name` on the tag.
+   */
+  import type { Control } from "@fudic/forms";
+
+  /** One of the cards. */
+  interface CardOption {
+    /** What is sent when it is chosen. */
+    value: string;
+    /** Its title. */
+    label: string;
+    /** What stands out in it: "15 € a month", for example. */
+    detail?: string;
+    /** What it is about, under the rest. */
+    help?: string;
+    /** Nobody can choose it. */
+    disabled?: boolean;
+  }
+
+  const { ctrl, label, options, value, columns, help, error, required = false, disabled = false } = props<{
+    /** The field of a form of fudic, a `string`. It is written `control=@order.shipping`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What is asked. Without it, name the group on the tag, with `aria-label` or `aria-labelledby`. */
+    label?: string;
+    /** The cards, in their order. */
+    options: readonly CardOption[];
+    /** The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it. */
+    value?: string;
+    /** The most cards in a row. Fewer where they do not fit. Without it, as many as fit. */
+    columns?: 1 | 2 | 3 | 4;
+    /** A hint for the whole group, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses. */
+    error?: string;
+    /** One has to be chosen for its form to be sent. Its title gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use, whole: nobody changes it, and it is not sent. For one option alone, its own `disabled`. */
+    disabled?: boolean;
+  }>();
+}
+
+<head>
+  <style>
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      padding: 0;
+      margin-block-end: var(--guide-space-2);
+      font-weight: var(--guide-weight-bold);
+      overflow-wrap: anywhere;
+    }
+    /* No narrower than what a card needs, and no more in a row than what is asked. */
+    .options {
+      --least: 11rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--least)), 1fr));
+      gap: var(--guide-space-3);
+    }
+    [data-columns="1"] {
+      --least: 100%;
+    }
+    [data-columns="2"] {
+      --least: max(11rem, (100% - var(--guide-space-3)) / 2);
+    }
+    [data-columns="3"] {
+      --least: max(11rem, (100% - 2 * var(--guide-space-3)) / 3);
+    }
+    [data-columns="4"] {
+      --least: max(11rem, (100% - 3 * var(--guide-space-3)) / 4);
+    }
+    .option {
+      position: relative;
+      display: flex;
+      align-items: start;
+      gap: var(--guide-space-3);
+      box-sizing: border-box;
+      min-block-size: 2.75rem;
+      margin: 0;
+      padding: var(--guide-space-4);
+      font-weight: inherit;
+      background: var(--guide-surface);
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-md);
+      cursor: pointer;
+    }
+    /* Two pixels of border and not one, without moving what is inside. */
+    .option:has(:checked) {
+      border-color: var(--guide-accent);
+      outline: 1px solid var(--guide-accent);
+    }
+    .option:has(:focus-visible) {
+      outline: var(--guide-focus-width) solid var(--guide-focus);
+      outline-offset: 1px;
+    }
+    input {
+      position: relative;
+      appearance: none;
+      flex: none;
+      box-sizing: border-box;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      margin: 0;
+      padding: 0;
+      background: var(--guide-surface);
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-full);
+      cursor: pointer;
+      margin-block-start: calc((1lh - 1.25rem) / 2);
+      outline: none;
+    }
+    input:focus-visible {
+      outline: none;
+    }
+    input::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      background: var(--guide-on-accent);
+      border-radius: var(--guide-radius-full);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: transform var(--guide-duration-fast) var(--guide-easing);
+    }
+    input:checked {
+      background: var(--guide-accent);
+      border-color: var(--guide-accent);
+    }
+    input:checked::before {
+      opacity: 1;
+      transform: none;
+    }
+    .text {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    .title,
+    .detail,
+    .hint {
+      display: block;
+    }
+    .title {
+      font-weight: var(--guide-weight-bold);
+    }
+    .hint {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+      line-height: var(--guide-leading-normal);
+    }
+    fieldset[aria-invalid="true"] .option,
+    .option:has([aria-invalid="true"]) {
+      border-color: var(--guide-danger);
+    }
+    .option:has(:disabled) {
+      color: var(--guide-muted);
+      background: var(--guide-raised);
+      cursor: not-allowed;
+    }
+    input:disabled {
+      cursor: not-allowed;
+    }
+    /* Forced colours drop the backgrounds: the dot and the border are still there. */
+    @media (forced-colors: active) {
+      input::before {
+        background: ButtonText;
+      }
+      input:disabled::before {
+        background: GrayText;
+      }
+      .option:has(:checked) {
+        outline-color: Highlight;
+      }
+    }
+  </style>
+</head>
+
+<fud-cards>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field">
+    <fieldset
+      id="field"
+      role="radiogroup"
+      part="group"
+      disabled=@disabled
+      aria-required=@(required ? "true" : undefined)
+      aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+      aria-describedby="help said"
+      control=@ctrl>
+      @if (label !== undefined) {
+        <legend part="label">
+          @label
+          @if (required) {
+            <span class="required" aria-hidden="true">*</span>
+          }
+        </legend>
+      }
+      <div class="options" data-columns=@columns>
+        @foreach (const option of options) key (option.value) {
+          <label class="option" part="card">
+            <input
+              type="radio"
+              name="option"
+              part="radio"
+              value=@option.value
+              checked=@(option.value === value)
+              required=@required
+              disabled=@option.disabled>
+            <span class="text">
+              <span class="title" part="title">@option.label</span>
+              @if (option.detail !== undefined) {
+                <span class="detail" part="detail">@option.detail</span>
+              }
+              @if (option.help !== undefined) {
+                <span class="hint" part="hint">@option.help</span>
+              }
+            </span>
+          </label>
+        }
+      </div>
+      <div class="room">
+        <span id="help" class="help" part="help">@help</span>
+        @* Two, and never both seen: the page writes the first, and the form or the browser the second. *@
+        <fud-error id="said" part="error" data-page-error>@error</fud-error>
+        <fud-error id="wrong" part="error" data-value-missing=@t("Choose one to go on.") error=@ctrl></fud-error>
+      </div>
+    </fieldset>
+  </template>
+</fud-cards>

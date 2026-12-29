@@ -17,6 +17,8 @@
  *
  * - **A radio group is N elements and one node** (decision 110). One `bindRadio` call carries
  *   the list, and every radio of the group points at the same marker.
+ * - **`control` on a `role="radiogroup"` is the one of its radios**, in a loop or not: the group is
+ *   bound, and each radio is painted by the server as the one chosen or not.
  * - **Every id the compiler writes has to be the same on both branches.** When the author wrote
  *   none it is derived from the node's own path, not from a counter — a counter would depend on
  *   the two walks visiting in exactly the same order.
@@ -51,6 +53,8 @@ export interface ControlSite {
   readonly target: ControlTarget;
   /** The form node, sliced from the source: `f.seo.canonical`. */
   readonly node: string;
+  /** A radio of a bound `role="radiogroup"`: what is wrong is said on the group, not on it. */
+  readonly inGroup?: true;
   /** The author's marker for this node in the same block, or `null` when they wrote none. */
   readonly marker: ElementNode | null;
   /**
@@ -324,6 +328,14 @@ export function planControls(
       ...(send !== undefined ? { send } : {}),
       ...(fields !== undefined ? { fields } : {}),
       ...(accept !== undefined ? { accept } : {}),
+    });
+  }
+  for (const { el, target, node } of found) {
+    if (target.kind !== 'value' || target.bind !== 'bindRadioGroup') continue;
+    walkElements(el.children, (radio) => {
+      if (!isRadio(radio) || sites.has(radio)) return;
+      const bind = { kind: 'value', bind: 'bindRadio' } as const;
+      sites.set(radio, { target: bind, node, marker: null, describedBy: '', noValidate: false, bind: null, group: [], inGroup: true });
     });
   }
   return { sites, markers, ids, field: bridge?.id ?? null };
