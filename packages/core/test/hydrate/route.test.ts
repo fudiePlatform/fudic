@@ -8,7 +8,7 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { browserDom } from '@fudic/dom';
-import { installHydration } from '../../src/hydrate/install.js';
+import { installHydration } from './_install.js';
 import { HYDRATED_EVENT, type HydratedDetail } from '../../src/hydrate/start.js';
 import { startWarmObserver } from '../../src/hydrate/warm/observer.js';
 import { signal } from '../../src/signal.js';

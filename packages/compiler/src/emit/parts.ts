@@ -40,8 +40,9 @@ import { POLYFILL_NEEDS } from './polyfill.js';
 export const HEAD_NEEDS = {
   // The registration hands the browser the worker's URL through the `fudic` policy (SDD-84 §4.6).
   boot: [{ loads: 'script', piece: 'the Service Worker registration' }, ...TRUSTED_TYPES_NEEDS],
-  runtime: [{ loads: 'script', piece: 'the runtime and its preloads' }, ...TRUSTED_TYPES_NEEDS],
-  inlineRuntime: [{ loads: 'inline-script', piece: 'the inline runtime' }],
+  // Both with the listener that keeps the gestures until the runtime arrives, written in the page.
+  runtime: [{ loads: 'script', piece: 'the runtime and its preloads' }, { loads: 'inline-script', piece: 'the listener of the gestures' }, ...TRUSTED_TYPES_NEEDS],
+  inlineRuntime: [{ loads: 'inline-script', piece: 'the inline runtime' }, { loads: 'inline-script', piece: 'the listener of the gestures' }],
   styleModules: [{ loads: 'inline-style', piece: 'the style modules' }],
   headStyle: [{ loads: 'inline-style', piece: 'a <style> of the head' }],
   embeddedSheet: [{ loads: 'inline-style', piece: 'an embedded stylesheet' }],
