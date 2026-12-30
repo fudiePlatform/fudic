@@ -130,6 +130,8 @@ Salió de `fud-rating`, que dibujaba sus estrellas con tres `<path>` sueltos cad
 - Un botón es `fud-button`; una espera, `fud-spinner`; un error, `fud-error`; una capa, `fud-dialog`. Lo que falte en una pieza hecha se le pregunta a
   Pedro, porque está en `locked`: ni se copia ni se hace otra parecida.
 - Componer es usar el componente entero. No es compartir hojas de estilo ni trozos entre componentes: cada uno sigue siendo independiente.
+- **Lo que decide la página no se mete dentro** (Pedro, 2026-12-30: «eso es acoplarnos a un spinner»). Un spinner dentro obliga a pasarle sus props: se deja un
+  hueco con nombre, y la página pone el que quiera.
 - **Un solo `fud-error` por componente:** `<fud-error error=@ctrl>@error</fud-error>`. Con control habla el formulario; sin él, la página o el navegador.
 
 ### Uniformidad
@@ -315,8 +317,8 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 **Se hacen todos** (Pedro, 2026-12-29). Fudic sale con una suite completa y muy buena: ninguno espera a «un caso real», ni se quita porque
 otro haga algo parecido. El campo con añadidos ya está: son los huecos `start` y `end` de `fud-text-field`.
 
-**Búsqueda y código de un solo uso, acordados** (Pedro, 2026-12-30). `fud-search` está hecho y cerrado, sin ninguna corrección de Pedro:
-un mensaje con las props y tres propuestas, y su visto bueno en la web. `fud-code`, sin empezar.
+**Búsqueda y código de un solo uso, acordados** (Pedro, 2026-12-30). `fud-search` está hecho y cerrado, con una
+corrección de Pedro: el spinner no va dentro, lo pone la página en `slot="start"`. `fud-code`, sin empezar.
 
 - **Eventos, no funciones por prop.** Salen en la etiqueta del componente, como el `close` de `fud-dialog`, y el valor llega limpio con `$value`:
   `@search=@find($value)`, `@complete=@check($value)`.
