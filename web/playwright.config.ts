@@ -18,8 +18,8 @@ export default defineConfig({
     { name: 'chrome', use: { browserName: 'chromium', channel: 'chrome' } },
     { name: 'edge', use: { browserName: 'chromium', channel: 'msedge' } },
     { name: 'firefox', use: { browserName: 'firefox' } },
-    // Safari's engine, for what only a browser can say of the icons of the guide.
-    { name: 'webkit', testMatch: /icon-.*\.spec\.ts/u, use: { browserName: 'webkit' } },
+    // Safari's engine: the components, and what only a browser can say of the icons of the guide.
+    { name: 'webkit', testMatch: /(?:icon-.*|components-a11y)\.spec\.ts/u, use: { browserName: 'webkit' } },
   ],
   webServer: {
     command: 'node tests/files-server.mjs',
