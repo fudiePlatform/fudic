@@ -1,0 +1,100 @@
+<link rel="component" href="@fudic/ui/forms/fud-select.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-select.fudapi">
+
+@code {
+  import type { Address } from "fudic:components/demo-select/demo-select";
+  import { signal } from "@fudic/core";
+
+  interface Option {
+    value: string;
+    label: string;
+    disabled?: boolean;
+  }
+  interface Group {
+    label: string;
+    options: Option[];
+  }
+
+  const countries: Option[] = [
+    { value: "es", label: t("Spain") },
+    { value: "pt", label: t("Portugal") },
+    { value: "fr", label: t("France") },
+  ];
+  const times: Group[] = [
+    { label: t("In the morning"), options: [{ value: "9", label: "9:00" }, { value: "11", label: t("11:00, full"), disabled: true }] },
+    { label: t("In the afternoon"), options: [{ value: "16", label: "16:00" }, { value: "18", label: "18:00" }] },
+  ];
+  const languages: Option[] = [
+    { value: "es", label: "Español" },
+    { value: "en", label: "English" },
+    { value: "pt", label: "Português" },
+  ];
+
+  const saved = signal("");
+  const kept = signal("");
+
+  // What the server answers is what it has received.
+  function done({ country, time }: Address) {
+    saved.set(t("Saved: {country}, at {time}.", { country, time: `${time}:00` }));
+  }
+
+  // Without the forms of fudic, a form like any other.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get("language");
+    kept.set(t("Kept: {value}.", { value: String(sent || "-") }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  </style>
+</head>
+
+<demo-select>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@addressForm form:=@saveAddress @fudic:result=@done>
+      <p class="legend">Fields with * are required.</p>
+      <fud-select .label=@t("Country") .options=@countries .placeholder=@t("Choose a country") .autocomplete="country" .help=@t("Where we send it.") .required=@(true) control=@addressForm.country></fud-select>
+      <fud-select .label=@t("Time") .groups=@times control=@addressForm.time></fud-select>
+      <fud-submit>Save</fud-submit>
+      <p role="status">@saved()</p>
+      <fud-summary .issues=@addressForm.$issues()></fud-summary>
+    </form>
+
+    <form @submit=@keep>
+      <fud-select name="language" .label=@t("Language") .options=@languages .value="en" .autocomplete="language"></fud-select>
+      <fud-submit>Keep</fud-submit>
+      <p role="status">@kept()</p>
+    </form>
+  </template>
+</demo-select>

@@ -1,0 +1,102 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-color/demo-color.fud">
+
+<head>
+  <title>Color · Componentes de Fudic</title>
+  <meta name="description" content="El campo de color de Fudic: se elige en la paleta del navegador o se escribe su código.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Color · Componentes de Fudic">
+  <meta property="og:description" content="Un color, de la paleta o escrito con su código.">
+  <meta property="og:url" content="https://fudic.dev/components/color">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("color")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlo</a></li>
+        <li><a href="#code-of-a-colour">El código</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Color</h1>
+
+<p class="lede">Un color, de la paleta o escrito con su código.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>El primer formulario es de fudic y el segundo no. Escribe «rojo» para ver su error. El servidor contesta con el color que ha recibido.</p>
+
+<div class="live"><demo-color></demo-color></div>
+
+<ui-code>@render fudColorCode()</ui-code>
+
+<h2 id="when">Cuándo usarlo</h2>
+<ul>
+  <li>Cuando vale cualquier color: el de una marca, el de un calendario.</li>
+  <li>Para elegir entre unos pocos, usa <a href="/components/radio">un radio</a> con sus nombres. No todo el mundo distingue los colores.</li>
+</ul>
+
+<h2 id="code-of-a-colour">El código</h2>
+<ul>
+  <li>Se puede pegar de cualquier forma: <code>A9472A</code>, <code>#A94</code> o <code>#a9472a</code>. Al salir queda como lo escribe el navegador, <code>#a9472a</code>.</li>
+  <li>La paleta y el código dicen siempre lo mismo.</li>
+  <li>Puede estar vacío. El del navegador no: es negro hasta que se toca.</li>
+  <li>Firefox para Android no tiene paleta. Ahí se escribe el código.</li>
+</ul>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-color/demo-color.fudapi">@render brandForm()</ui-code>
+
+<p>Su campo es un <code>str</code>. La regla <code>pattern</code> comprueba el código aquí y en el servidor. Está en su fichero, para usarla en todos tus formularios:</p>
+
+<ui-code .path="src/rules/colours.fudapi"><pre translate="no"><code>pattern colour  [#][0-9a-f]&#123;6&#125;</code></pre></ui-code>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en la etiqueta del componente, sin punto. Envía el código, y nada escrito si está vacío.</li>
+  <li>Lo que no es un color no se envía, y el error dice cómo se escribe.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto se cambia.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Quien no ve el color lee su código, y puede escribirlo.</li>
+  <li>La paleta tiene su nombre, «Paleta: Color de los botones», y se abre con el teclado.</li>
+  <li>El campo no comprueba si el color se lee bien sobre otro. Compruébalo tú, y di lo que pasa en <code>.error</code>.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudColorContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
+</ul>

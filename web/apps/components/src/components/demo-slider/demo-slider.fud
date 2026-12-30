@@ -1,0 +1,74 @@
+<link rel="component" href="@fudic/ui/forms/fud-slider.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-slider.fudapi">
+
+@code {
+  import type { Filter } from "fudic:components/demo-slider/demo-slider";
+  import { signal } from "@fudic/core";
+
+  const saved = signal("");
+  const kept = signal("");
+
+  // What the server answers is what it has received.
+  function done({ distance, from, to }: Filter) {
+    saved.set(t("Rooms up to {distance} km, from {from} to {to} €.", { distance, from, to }));
+  }
+
+  // Without the forms of fudic, a form like any other.
+  function keep(event: Event) {
+    event.preventDefault();
+    const [from, to] = new FormData(event.currentTarget as HTMLFormElement).getAll("hours");
+    kept.set(t("Kept: from {from} to {to}.", { from: String(from), to: String(to) }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  </style>
+</head>
+
+<demo-slider>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@filterForm form:=@filterRooms @fudic:result=@done>
+      <fud-slider .label=@t("Distance") .max=@(50) .unit="km" .help=@t("From the beach, up to 50 km.") control=@filterForm.distance></fud-slider>
+      <fud-slider .label=@t("Price") .range=@(true) .max=@(200) .step=@(5) .value=@(20) .end=@(80) .unit="€" .help=@t("Each night, up to 200 €.") control=@filterForm.price></fud-slider>
+      <fud-submit>Search</fud-submit>
+      <p role="status">@saved()</p>
+      <fud-summary .issues=@filterForm.$issues()></fud-summary>
+    </form>
+
+    <form @submit=@keep>
+      <fud-slider name="hours" .label=@t("Arrival") .range=@(true) .min=@(8) .max=@(22) .value=@(10) .end=@(14) .unit="h"></fud-slider>
+      <fud-submit>Keep</fud-submit>
+      <p role="status">@kept()</p>
+    </form>
+  </template>
+</demo-slider>

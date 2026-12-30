@@ -1,0 +1,94 @@
+{
+  "brandForm.accent.pattern": {
+    "fbf8c018": {
+      "source": "Write its code, as #a9472a.",
+      "translation": "Escribe su código, como #a9472a.",
+      "where": "src/components/demo-color/demo-color.fudapi",
+      "at": 1
+    }
+  },
+  "brandForm.accent.required": {
+    "24ad7704": {
+      "source": "Choose a colour.",
+      "translation": "Elige un color.",
+      "where": "src/components/demo-color/demo-color.fudapi",
+      "at": 0
+    }
+  },
+  "brandForm.page.pattern": {
+    "fa75f93a": {
+      "source": "Write its code, as #a9472a.",
+      "translation": "Escribe su código, como #a9472a.",
+      "where": "src/components/demo-color/demo-color.fudapi",
+      "at": 2
+    }
+  },
+  "demo-color": {
+    "6f49c2cd": {
+      "source": "Saved: {accent}.",
+      "translation": "Guardado: {accent}.",
+      "holes": {
+        "accent": "accent"
+      },
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 0
+    },
+    "99283ec6": {
+      "source": "Kept: {value}.",
+      "translation": "Guardado: {value}.",
+      "holes": {
+        "value": "String(sent || \"-\")"
+      },
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 1
+    },
+    "c5041732": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 2
+    },
+    "2805c9f2": {
+      "source": "Colour of the buttons",
+      "translation": "Color de los botones",
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 3
+    },
+    "fdf2d9c3": {
+      "source": "Choose it, or write its code.",
+      "translation": "Elígelo, o escribe su código.",
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 4
+    },
+    "6654b60d": {
+      "source": "Colour of the page",
+      "translation": "Color de la página",
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 5
+    },
+    "564a99f2": {
+      "source": "Empty, it is white.",
+      "translation": "Vacío, es blanco.",
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 6
+    },
+    "d95e8643": {
+      "source": "Save",
+      "translation": "Guardar",
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 7
+    },
+    "c52c2e1a": {
+      "source": "Colour of the text",
+      "translation": "Color del texto",
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 8
+    },
+    "251d5644": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-color/demo-color.fud",
+      "at": 9
+    }
+  }
+}

@@ -1,0 +1,15 @@
+form addressForm
+  validate-on blur input
+
+  country  str
+    required  "Choose where we send it."
+  time     str = "16"
+
+type Address
+  country  str
+  time     str
+
+# Receives the address, and answers with it.
+post saveAddress
+  form addressForm
+  -> Address

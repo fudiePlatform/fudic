@@ -1,0 +1,115 @@
+{
+  "addressForm.country.required": {
+    "1195cc6d": {
+      "source": "Choose where we send it.",
+      "translation": "Choose where we send it.",
+      "where": "src/components/demo-select/demo-select.fudapi",
+      "at": 0
+    }
+  },
+  "demo-select": {
+    "47ac69b6": {
+      "source": "Spain",
+      "translation": "Spain",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 0
+    },
+    "0909d279": {
+      "source": "Portugal",
+      "translation": "Portugal",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 1
+    },
+    "330c91b1": {
+      "source": "France",
+      "translation": "France",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 2
+    },
+    "e2a10d4f": {
+      "source": "In the morning",
+      "translation": "In the morning",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 3
+    },
+    "f78b241f": {
+      "source": "11:00, full",
+      "translation": "11:00, full",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 4
+    },
+    "0a08e40b": {
+      "source": "In the afternoon",
+      "translation": "In the afternoon",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 5
+    },
+    "5290be7f": {
+      "source": "Saved: {country}, at {time}.",
+      "translation": "Saved: {country}, at {time}.",
+      "holes": {
+        "country": "country",
+        "time": "`${time}:00`"
+      },
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 6
+    },
+    "64aadc4f": {
+      "source": "Kept: {value}.",
+      "translation": "Kept: {value}.",
+      "holes": {
+        "value": "String(sent || \"-\")"
+      },
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 7
+    },
+    "533e26a3": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 8
+    },
+    "e38c0bd9": {
+      "source": "Country",
+      "translation": "Country",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 9
+    },
+    "e8b83133": {
+      "source": "Choose a country",
+      "translation": "Choose a country",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 10
+    },
+    "3fa9b197": {
+      "source": "Where we send it.",
+      "translation": "Where we send it.",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 11
+    },
+    "ff33b7ec": {
+      "source": "Time",
+      "translation": "Time",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 12
+    },
+    "fed796a7": {
+      "source": "Save",
+      "translation": "Save",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 13
+    },
+    "5840dccd": {
+      "source": "Language",
+      "translation": "Language",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 14
+    },
+    "3f00c29d": {
+      "source": "Keep",
+      "translation": "Keep",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 15
+    }
+  }
+}

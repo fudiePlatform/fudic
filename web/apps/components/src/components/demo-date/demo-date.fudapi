@@ -1,0 +1,18 @@
+form bookingForm
+  validate-on blur input
+
+  day    date
+    required  "Choose the day you want us to come."
+  hour   str = ""
+    required  "Choose an hour."
+  call   date?
+  month  date?
+
+type Booked
+  day    date
+  hour   str
+
+# Receives the dates, and answers with the day it has received.
+post bookDay
+  form bookingForm
+  -> Booked

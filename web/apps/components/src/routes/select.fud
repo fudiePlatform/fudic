@@ -1,0 +1,108 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-select/demo-select.fud">
+
+<head>
+  <title>Lista · Componentes de Fudic</title>
+  <meta name="description" content="La lista de Fudic: elegir una de muchas cosas, con grupos, su etiqueta, su ayuda y su error.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lista · Componentes de Fudic">
+  <meta property="og:description" content="Elegir una de muchas cosas, en una lista que se abre.">
+  <meta property="og:url" content="https://fudic.dev/components/select">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("select")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlo</a></li>
+        <li><a href="#options">Las opciones</a></li>
+        <li><a href="#placeholder">Sin elegir todavía</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Lista</h1>
+
+<p class="lede">Elegir una de muchas cosas, en una lista que se abre.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>El primer formulario es de fudic y el segundo no. Envía el primero sin elegir para ver su error. El servidor contesta con lo que ha recibido.</p>
+
+<div class="live"><demo-select></demo-select></div>
+
+<ui-code>@render fudSelectCode()</ui-code>
+
+<h2 id="when">Cuándo usarlo</h2>
+<ul>
+  <li>Con más de unas siete opciones. Con menos, <a href="/components/radio">un radio</a> las deja todas a la vista.</li>
+  <li>Es la lista del navegador: en el móvil sale la que su dueño ya conoce, y con el teclado se busca escribiendo.</li>
+</ul>
+
+<h2 id="options">Las opciones</h2>
+<p>Van en <code>.options</code>. Cada una lleva su <code>value</code>, que es lo que se envía, y su <code>label</code>, que es lo que se lee. Con <code>disabled</code> se ve, pero no se elige.</p>
+<p>Si son de varias clases, van en <code>.groups</code>, cada grupo con su título:</p>
+
+<ui-code><pre translate="no"><code>const times: Group[] = [
+  &#123; label: "In the morning", options: [&#123; value: "9", label: "9:00" &#125;] &#125;,
+  &#123; label: "In the afternoon", options: [&#123; value: "16", label: "16:00" &#125;] &#125;,
+];</code></pre></ui-code>
+
+<h2 id="placeholder">Sin elegir todavía</h2>
+<ul>
+  <li><code>.placeholder</code> es lo que se lee mientras no hay nada elegido: «Elige un país».</li>
+  <li>Sin él, la primera opción está elegida desde el principio, y no sabrás si alguien la ha elegido.</li>
+  <li>Con <code>.required</code>, después de elegir ya no se puede volver a él. Sin <code>.required</code>, sí.</li>
+</ul>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-select/demo-select.fudapi">@render addressForm()</ui-code>
+
+<p>En la página, la lista solo necesita su <code>control</code>. Su campo es un <code>str</code>: el <code>value</code> de la opción elegida.</p>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en la etiqueta del componente, sin punto: es un atributo de HTML. Envía el <code>value</code> de la opción elegida.</li>
+  <li>Con <code>.required</code>, el formulario no se envía hasta elegir, y el mensaje sale en el idioma de la página.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto alguien elige.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Pulsar la etiqueta lleva a la lista. El lector de pantalla dice su nombre, su ayuda y su error.</li>
+  <li>Se abre, se recorre y se cierra con el teclado, como cualquier lista del navegador.</li>
+  <li>Con <code>.autocomplete</code>, el navegador ofrece rellenarla.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudSelectContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
+</ul>
