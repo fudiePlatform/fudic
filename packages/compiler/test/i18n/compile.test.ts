@@ -184,6 +184,17 @@ describe('criterion 17: t()', () => {
   });
 });
 
+describe('a plural in the code of a file', () => {
+  const CODE = '@code {\n  import { t } from "@fudic/i18n";\n  const say = (n) => t("{n} mensajes", { n });\n}\n';
+  const MESSAGES = { '{n} mensajes': '{n, plural, one {# message} other {# messages}}' };
+
+  it('is said as the one of the view is', () => {
+    const out = compile('<p>@say(1), @say(2)</p>', CODE, MESSAGES);
+    expect(out.server).toBe('<p>1 message, 2 messages</p>');
+    expect(out.created()).toBe(out.server);
+  });
+});
+
 describe('criterion 12, compile side: the source language rewrites its own plural', () => {
   it('with count = 1 the es page says "1 mensaje"', () => {
     const out = compile('<p>Tienes @count mensajes</p>', '@code { const count = 1; }\n', {
