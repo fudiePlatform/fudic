@@ -17,6 +17,8 @@ export function shower(root: ShadowRoot): Shower | null {
   if (shown === null) return null;
   if (shown.localName === 'input') {
     const palette = shown as HTMLInputElement;
+    // A browser with no palette makes it one more field of text, and there is one already.
+    palette.hidden = palette.type !== 'color';
     // Chosen before this came: the page is about to be told, and it is newer than the field.
     let early = palette.hasAttribute('value') && palette.value !== palette.defaultValue.toLowerCase();
     return (_, text) => {

@@ -3,8 +3,10 @@
  * end of a stretch. Alone it is a number, as in `bindNumber`; with the other, the list of the two,
  * `[20, 80]`.
  *
- * An empty list says nothing of where they are, and they stay where their author has put them. What the
- * user does in the other end, the component says it in this one.
+ * A slider is always somewhere: when the form does not say where, with an empty list or with `null`, they
+ * stay where their author has put them, and that is what the form holds. What is seen is what is sent.
+ *
+ * What the user does in the other end, the component says it in this one.
  */
 
 import { effect } from '@fudic/core';
@@ -27,6 +29,7 @@ export function bindRanges(el: HTMLInputElement, control: Control<number | null>
         const text = String(given[i] ?? range.defaultValue);
         if (range.value !== text) range.value = text;
       }
+      if ((given[0] ?? null) === null) read();
     }),
     bindErrors([el], node, slot),
   ]);

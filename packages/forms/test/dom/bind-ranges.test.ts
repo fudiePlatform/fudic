@@ -32,17 +32,18 @@ describe('bindRanges', () => {
     slide(low, '45');
     expect(at()).toBe(45);
     at.set(null);
-    expect(low.value).toBe('20');
+    expect([low.value, at()]).toEqual(['20', 20]);
     off();
     slide(low, '50');
-    expect(at()).toBeNull();
+    expect(at()).toBe(20);
   });
 
-  it('with the other end, it is the list of the two, and an empty one leaves them where they are', () => {
+  it('with the other end, it is the list of the two, and an empty one is where they are', () => {
     const [low, high] = sliders('') as [HTMLInputElement, HTMLInputElement];
     const { at } = form({ at: control<readonly number[]>([]) });
     const off = bindRanges(low, at, null);
     expect([low.value, high.value]).toEqual(['20', '80']);
+    expect(at()).toEqual([20, 80]);
     slide(low, '30');
     expect(at()).toEqual([30, 80]);
     at.set([1, 2]);

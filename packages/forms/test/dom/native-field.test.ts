@@ -983,6 +983,11 @@ describe('the palette beside the code of a colour', () => {
     expect([palette(el).value, palette(el).dataset['empty']]).toEqual(['#a9472a', 'false']);
   });
 
+  it('is not there in a browser that has none, and makes it a text', () => {
+    const { el } = host('<input id="f"><input type="text" data-shown>');
+    expect([palette(el).hidden, palette(host(html()).el).hidden]).toEqual([true, false]);
+  });
+
   it('keeps the one chosen before it came', () => {
     const early = vi.spyOn(HTMLInputElement.prototype, 'defaultValue', 'get').mockReturnValue('#a9472a');
     const { el, field, edit } = host(html('#a9472a', 'value="#00ff88"'));
