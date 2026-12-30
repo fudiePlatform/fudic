@@ -18,9 +18,14 @@ const E2E_PARTS = {
   '@fudic/example-basic': ['--project=preview --shard=1/2', '--project=preview --shard=2/2', '--project=dev', '--project=nosw', '--project=cloudflare'],
   // On a static host, and on Cloudflare as one group and as a group for each app (SDD-92 criterion 31).
   '@fudic/example-workspace': ['', '--cloudflare=one', '--cloudflare=two'],
-  // A browser each.
-  web: ['--project=chrome', '--project=edge', '--project=firefox', '--project=webkit'],
+  // Two machines a browser, split by test: most of them are in one file.
+  web: ['chrome', 'edge', 'firefox', 'webkit'].flatMap((browser) =>
+    [1, 2].map((part) => `--project=${browser} --fully-parallel --shard=${part}/2`),
+  ),
 };
+
+/** The suites of criteria split across machines: how many parts each. Their specs are read from git, so a new one joins. */
+const SPEC_PARTS = { '@fudic/ui': 3 };
 
 /**
  * Changed files outside every package that run nothing: documents, the workflows, the agents' own
@@ -44,7 +49,8 @@ const workspace = JSON.parse(readFileSync(listing, 'utf8'))
 const asked = onlyList.split(/[\s,]+/u).filter(Boolean);
 const chosen = asked.length > 0 ? only(asked) : scope === 'affected' ? affected() : workspace;
 // With `only`, the build makes what those packages need and no more: each with its dependencies.
-const buildFilter = asked.length > 0 ? chosen.map(({ name }) => `--filter "${name}..."`).join(' ') : '';
+// `web` only builds its apps, which are packages of their own and build by themselves.
+const buildFilter = asked.length > 0 ? [...chosen.map(({ name }) => `--filter "${name}..."`), '--filter "!web"'].join(' ') : '';
 
 const packages = [];
 const merges = [];
@@ -52,7 +58,7 @@ const e2e = [];
 for (const { name, dir, manifest } of chosen) {
   const scripts = manifest.scripts ?? {};
   if (scripts['test:e2e'] !== undefined) {
-    for (const args of E2E_PARTS[name] ?? ['']) e2e.push({ app: name, args, label: `${name} ${args}`.trim() });
+    for (const part of e2eParts(name, dir)) e2e.push({ app: name, ...part });
   }
   const suite = scripts.coverage !== undefined ? 'coverage' : scripts.test !== undefined ? 'test' : null;
   if (suite === null) continue;
@@ -73,6 +79,38 @@ for (const [key, value] of Object.entries({ packages, merges, e2e })) {
 }
 appendFileSync(process.env.GITHUB_OUTPUT, `build-filter=${buildFilter}\n`);
 console.log(`scope ${asked.length > 0 ? 'only' : scope}: ${chosen.map((p) => p.name).join(', ') || 'nothing'}`);
+
+/**
+ * The end-to-end jobs of a package: what each one is called, the arguments of its suite, and for the
+ * website its browser.
+ */
+function e2eParts(name, dir) {
+  if (SPEC_PARTS[name] !== undefined) {
+    const parts = specParts(dir, SPEC_PARTS[name]);
+    return parts.map((specs, at) => ({ args: specs.join(' '), browser: '', label: `${name} ${at + 1}/${parts.length}` }));
+  }
+  return (E2E_PARTS[name] ?? ['']).map((args) => ({
+    args,
+    browser: name === 'web' ? /--project=(\w+)/u.exec(args)[1] : '',
+    label: `${name} ${args.replace('--fully-parallel ', '')}`.trim(),
+  }));
+}
+
+/** The `.fudspec` of a package in `count` groups with about as many criteria each: the longest first, to the group with fewest. */
+function specParts(dir, count) {
+  const specs = git('ls-files', '--', `${dir}/*.fudspec`)
+    .split('\n')
+    .filter(Boolean)
+    .map((file) => ({ file: file.slice(dir.length + 1), criteria: readFileSync(file, 'utf8').match(/^criterion /gmu)?.length ?? 0 }))
+    .sort((a, b) => b.criteria - a.criteria);
+  const parts = Array.from({ length: Math.min(count, specs.length) }, () => ({ files: [], criteria: 0 }));
+  for (const { file, criteria } of specs) {
+    const least = parts.reduce((a, b) => (b.criteria < a.criteria ? b : a));
+    least.files.push(file);
+    least.criteria += criteria;
+  }
+  return parts.map(({ files }) => files);
+}
 
 /** The packages `names` names, as written or with `@fudic/` in front; one that names none stops the plan. */
 function only(names) {
