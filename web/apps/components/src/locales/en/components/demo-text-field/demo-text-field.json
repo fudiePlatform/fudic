@@ -28,47 +28,53 @@
       "where": "src/components/demo-text-field/demo-text-field.fud",
       "at": 3
     },
+    "52a39058": {
+      "source": "name@example.com",
+      "translation": "name@example.com",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 4
+    },
     "3f38dbe1": {
       "source": "We only write to confirm your account.",
       "translation": "We only write to confirm your account.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 4
+      "at": 5
     },
     "c1bdc7d7": {
       "source": "Sign up",
       "translation": "Sign up",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 5
+      "at": 6
     },
     "2ad570de": {
       "source": "You are signed up.",
       "translation": "You are signed up.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 6
+      "at": 7
     },
     "3ce555d4": {
       "source": "Name",
       "translation": "Name",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 7
+      "at": 8
     },
     "dd5af1b8": {
       "source": "Price",
       "translation": "Price",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 8
+      "at": 9
     },
     "6e2e4c57": {
       "source": "A whole number.",
       "translation": "A whole number.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 9
+      "at": 10
     },
     "1f999667": {
       "source": "Book",
       "translation": "Book",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 10
+      "at": 11
     }
   },
   "signupForm.email.pattern": {

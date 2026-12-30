@@ -31,6 +31,7 @@
         <li><a href="#native">Sin él</a></li>
         <li><a href="#limit">El límite de caracteres</a></li>
         <li><a href="#label">La etiqueta</a></li>
+        <li><a href="#placeholder">Un ejemplo dentro del campo</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#code">JavaScript</a></li>
         <li><a href="#props">Props</a></li>
@@ -110,6 +111,12 @@
 
 <ui-code><pre translate="no"><code>&lt;label for="delivery"&gt;Delivery notes &lt;small&gt;(optional)&lt;/small&gt;&lt;/label&gt;
 &lt;fud-textarea id="delivery" name="delivery" .rows=@@(2) .help="Where to leave it if you are out."&gt;&lt;/fud-textarea&gt;</code></pre></ui-code>
+
+<h2 id="placeholder">Un ejemplo dentro del campo</h2>
+<ul>
+  <li><code>.placeholder</code> enseña cómo es lo que esperas: «El ascensor no funciona desde el lunes». Es solo un ejemplo: no se envía.</li>
+  <li>Se va con la primera letra, así que nunca sustituye a la etiqueta. Lo que haya que saber para rellenar el campo va en <code>.help</code>, que se queda.</li>
+</ul>
 
 <h2 id="accessibility">Accesibilidad</h2>
 <ul>
