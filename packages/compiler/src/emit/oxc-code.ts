@@ -31,6 +31,7 @@ import {
 import type { Anchor } from './writer.js';
 import { formSendDiagnostics } from './controls.js';
 import { iconFacts, type IconFacts } from './icon-facts.js';
+import { formFills, type FormFill } from './form-fill.js';
 import { deferredSpans, serverCut } from './server-cut.js';
 import {
   changeableBindings,
@@ -262,6 +263,14 @@ export interface NeutralStatement {
   readonly provides: boolean;
 }
 
+/** `personForm.$set(data.person)` at the top level: what the server fills the form with to paint. */
+export interface FillStatement extends Pick<FormFill, 'local' | 'name' | 'partial'> {
+  /** The value, as the author wrote it. */
+  readonly text: string;
+  /** Where the statement starts in the `.fud`. */
+  readonly at: number;
+}
+
 /**
  * One top-level statement of `@client`, and where it came from.
  *
@@ -399,6 +408,8 @@ export interface ExtractedCode {
    * beside them would declare the same name twice.
    */
   readonly neutral: readonly NeutralStatement[];
+  /** What fills a form before the server paints with it, in source order. */
+  readonly fills: readonly FillStatement[];
   /** The parsed JS of the template. Empty for a document with no renderable tree. */
   readonly template: TemplateJs;
   /**
@@ -663,7 +674,19 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
   // cut, which both sides evaluate; everything else to the client's. A layout has no cut: its
   // `@code` only declares props, and whatever else it holds is `FUD0700`'s to say.
   const sliced = doc.type !== 'layout-document' && parts.length > 0;
-  const cut = sliced ? cutOf(ids, fragments, doc, result.value.ast) : undefined;
+  const written = ids.flatMap((id) => {
+    const root = result.value.ast(id);
+    return Array.isArray(root) ? (root as OxcNode[]) : [root as OxcNode];
+  });
+  const filling = sliced ? formFills(written) : new Map<OxcNode, FormFill>();
+  const fills = [...filling].map(([stmt, { local, name, partial, value }]): FillStatement => ({
+    local,
+    name,
+    partial,
+    text: source.slice(map(value.start), map(value.end)),
+    at: map(stmt.start),
+  }));
+  const cut = sliced ? cutOf(written, [...filling.values()].flatMap((f) => [f.form, f.value]), fragments, doc, result.value.ast) : undefined;
   for (const id of ids) {
     const root = result.value.ast(id);
     const stmts = Array.isArray(root) ? (root as OxcNode[]) : [root as OxcNode];
@@ -681,6 +704,9 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
       // as a cell (SDD-60 §4.8).
       if (sliced && zone === 'neutral' && signals.length > reactives && remaining?.length === 0) zone = 'client';
       allStatements.push(stmt);
+      // A page's is the server's alone: the browser finds the form filled. Run again when the page
+      // comes up, long after its fields did, it would undo what the user has typed in them.
+      if (doc.type === 'route-document' && filling.has(stmt)) continue;
       if (zone === 'client') {
         clientStatements.push(stmt);
         continue;
@@ -762,6 +788,7 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
     signals,
     client,
     neutral,
+    fills,
     template,
     // A reassigned binding the markup reads sits in the cut, not in the client's
     // statements, and it is the browser's all the same (SDD-60 §4.8).
@@ -1221,18 +1248,16 @@ function readClientStatement(
  * on both sides.
  */
 function cutOf(
-  ids: readonly number[],
+  statements: readonly OxcNode[],
+  /** What the statements that fill a form read: they run to paint, and no markup names them. */
+  filling: readonly OxcNode[],
   fragments: ReadonlyMap<string, number>,
   doc: CodeDocument,
   ast: (id: number) => OxcNode | readonly OxcNode[],
 ): ReadonlySet<OxcNode> {
-  const statements = ids.flatMap((id) => {
-    const root = ast(id);
-    return Array.isArray(root) ? (root as OxcNode[]) : [root as OxcNode];
-  });
   const functions = topLevelFunctions(statements);
   const deferred = deferredSpans(templateRootsOf(doc));
-  const seeds: (OxcNode | readonly OxcNode[])[] = [];
+  const seeds: (OxcNode | readonly OxcNode[])[] = [...filling];
   for (const [key, id] of fragments) {
     if (deferred.has(key)) continue;
     const root = ast(id);

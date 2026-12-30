@@ -1,0 +1,10 @@
+load ssr
+  contact  Contact
+
+put save
+  form contactForm
+
+type Contact
+  name   str
+  email  str
+  since  u16

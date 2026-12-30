@@ -21,6 +21,7 @@ import type { ImportModule, ResolveChunk } from './chunks.js';
 import type { ImportDeferred } from './deferred.js';
 import type { ElementRegistry } from './registry.js';
 import type { WarmChannel } from './warm/channel.js';
+import type { Held } from './before.js';
 import type { Started, startHydration } from './start.js';
 import { replayer, withhold } from './replay.js';
 
@@ -148,6 +149,8 @@ export function installHydration(options: HydrationOptions): Hydration {
   /** The parts that arrived before the second half, and whether the last one has. */
   const early: PartBlock[] = [];
   let earlyDone = false;
+  /** What is held until then, so nobody says it twice. */
+  const held: Held[] = [];
   /** Settled when the second half is up, whoever asked for it; asking is not this. */
   let up!: (value: Started) => void;
   const whenUp = new Promise<Started>((resolve) => {
@@ -155,7 +158,7 @@ export function installHydration(options: HydrationOptions): Hydration {
   });
   const boot = (): Promise<Started> =>
     (starting ??= (options.importStart ?? importStart)().then((start) => {
-      started = start(options, { withhold, replayer }, early, () => earlyDone);
+      started = start(options, { withhold, replayer }, early, () => earlyDone, held);
       up(started);
       return started;
     }));
@@ -175,6 +178,11 @@ export function installHydration(options: HydrationOptions): Hydration {
       });
   }
 
+  const hold = (event: Event, target: EventTarget): void => {
+    withhold(event, target);
+    held.push([event.type, target]);
+    void boot().then(replayer(event, target));
+  };
   const capture = (event: Event): void => {
     if (started !== null) {
       started.capture(event);
@@ -185,9 +193,13 @@ export function installHydration(options: HydrationOptions): Hydration {
     // An Enter counts anywhere: the button that sends its form may still be on its way (`enter.ts`).
     if (target === undefined || (!onInstance(path) && (event as KeyboardEvent).key !== 'Enter')) return;
     // Nothing is up yet: the gesture waits for the runtime, and is repeated once it is in.
-    withhold(event, target);
-    const replay = replayer(event, target);
-    void boot().then(replay);
+    hold(event, target);
+    // A `change` does not reach the root from inside a component, and an `input` always comes before.
+    if (event.type === 'input') {
+      target.addEventListener('change', (change) => {
+        if (started === null) hold(change, target);
+      }, { capture: true, once: true });
+    }
   };
   for (const type of CAPTURED_TYPES) {
     options.root.addEventListener(type, capture, true);

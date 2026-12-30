@@ -10,13 +10,13 @@
       "source": "Tu app en dos idiomas",
       "translation": "Tu app en dos idiomas",
       "where": "src/snippets/tutorials.fud",
-      "at": 80
+      "at": 81
     },
     "55677936": {
       "source": "Tutoriales de Proyecto y build",
       "translation": "Tutoriales de Proyecto y build",
       "where": "src/snippets/tutorials.fud",
-      "at": 99
+      "at": 100
     },
     "70234237": {
       "source": "Un contador con signals",
@@ -360,347 +360,353 @@
       "where": "src/snippets/tutorials.fud",
       "at": 57
     },
+    "5d00f411": {
+      "source": "Editar con el formulario relleno",
+      "translation": "Editar con el formulario relleno",
+      "where": "src/snippets/tutorials.fud",
+      "at": 58
+    },
     "c583754b": {
       "source": "Subir ficheros",
       "translation": "Subir ficheros",
       "where": "src/snippets/tutorials.fud",
-      "at": 58
+      "at": 59
     },
     "6a722ca4": {
       "source": "Eventos del formulario",
       "translation": "Eventos del formulario",
       "where": "src/snippets/tutorials.fud",
-      "at": 59
+      "at": 60
     },
     "6ab8af59": {
       "source": "Un control form-associated",
       "translation": "Un control form-associated",
       "where": "src/snippets/tutorials.fud",
-      "at": 60
+      "at": 61
     },
     "e54f85c8": {
       "source": "Reglas y patrones propios",
       "translation": "Reglas y patrones propios",
       "where": "src/snippets/tutorials.fud",
-      "at": 61
+      "at": 62
     },
     "7a6382e5": {
       "source": "Servidor",
       "translation": "Servidor",
       "where": "src/snippets/tutorials.fud",
-      "at": 62
+      "at": 63
     },
     "85127bed": {
       "source": "Tutoriales de Servidor",
       "translation": "Tutoriales de Servidor",
       "where": "src/snippets/tutorials.fud",
-      "at": 63
+      "at": 64
     },
     "64bf84fb": {
       "source": "Funciones de servidor",
       "translation": "Funciones de servidor",
       "where": "src/snippets/tutorials.fud",
-      "at": 64
+      "at": 65
     },
     "72f8d926": {
       "source": "El estado de una llamada con task",
       "translation": "El estado de una llamada con task",
       "where": "src/snippets/tutorials.fud",
-      "at": 65
+      "at": 66
     },
     "842f6459": {
       "source": "Una API con su .fudapi",
       "translation": "Una API con su .fudapi",
       "where": "src/snippets/tutorials.fud",
-      "at": 66
+      "at": 67
     },
     "bb339d80": {
       "source": "Tipos compartidos",
       "translation": "Tipos compartidos",
       "where": "src/snippets/tutorials.fud",
-      "at": 67
+      "at": 68
     },
     "317c111e": {
       "source": "Un middleware de login",
       "translation": "Un middleware de login",
       "where": "src/snippets/tutorials.fud",
-      "at": 68
+      "at": 69
     },
     "5d70f83b": {
       "source": "Los pipes de Fudic, y uno propio",
       "translation": "Los pipes de Fudic, y uno propio",
       "where": "src/snippets/tutorials.fud",
-      "at": 69
+      "at": 70
     },
     "dd3d4ada": {
       "source": "Sesión con una cookie",
       "translation": "Sesión con una cookie",
       "where": "src/snippets/tutorials.fud",
-      "at": 70
+      "at": 71
     },
     "2468aaea": {
       "source": "Una búsqueda que sigue a un signal",
       "translation": "Una búsqueda que sigue a un signal",
       "where": "src/snippets/tutorials.fud",
-      "at": 71
+      "at": 72
     },
     "e1628a23": {
       "source": "Arrancarlo en Node",
       "translation": "Arrancarlo en Node",
       "where": "src/snippets/tutorials.fud",
-      "at": 72
+      "at": 73
     },
     "c12ba705": {
       "source": "Inyección de dependencias",
       "translation": "Inyección de dependencias",
       "where": "src/snippets/tutorials.fud",
-      "at": 73
+      "at": 74
     },
     "f897b4fe": {
       "source": "Tutoriales de Inyección de dependencias",
       "translation": "Tutoriales de Inyección de dependencias",
       "where": "src/snippets/tutorials.fud",
-      "at": 74
+      "at": 75
     },
     "609353f3": {
       "source": "Un servicio inyectado",
       "translation": "Un servicio inyectado",
       "where": "src/snippets/tutorials.fud",
-      "at": 75
+      "at": 76
     },
     "09c6ef9d": {
       "source": "Un servicio compartido por quien no se ve",
       "translation": "Un servicio compartido por quien no se ve",
       "where": "src/snippets/tutorials.fud",
-      "at": 76
+      "at": 77
     },
     "7059c78c": {
       "source": "Proveedores en el servidor, por petición",
       "translation": "Proveedores en el servidor, por petición",
       "where": "src/snippets/tutorials.fud",
-      "at": 77
+      "at": 78
     },
     "116566f6": {
       "source": "Internacionalización",
       "translation": "Internacionalización",
       "where": "src/snippets/tutorials.fud",
-      "at": 78
+      "at": 79
     },
     "f49fa9f7": {
       "source": "Tutoriales de Internacionalización",
       "translation": "Tutoriales de Internacionalización",
       "where": "src/snippets/tutorials.fud",
-      "at": 79
+      "at": 80
     },
     "0cb2261d": {
       "source": "URLs con idioma y un selector",
       "translation": "URLs con idioma y un selector",
       "where": "src/snippets/tutorials.fud",
-      "at": 81
+      "at": 82
     },
     "a3141665": {
       "source": "Plurales, moneda y t()",
       "translation": "Plurales, moneda y t()",
       "where": "src/snippets/tutorials.fud",
-      "at": 82
+      "at": 83
     },
     "12d97dd4": {
       "source": "Service worker",
       "translation": "Service worker",
       "where": "src/snippets/tutorials.fud",
-      "at": 83
+      "at": 84
     },
     "88f7f236": {
       "source": "Tutoriales de Service worker",
       "translation": "Tutoriales de Service worker",
       "where": "src/snippets/tutorials.fud",
-      "at": 84
+      "at": 85
     },
     "286c3200": {
       "source": "Arrancar el service worker",
       "translation": "Arrancar el service worker",
       "where": "src/snippets/tutorials.fud",
-      "at": 85
+      "at": 86
     },
     "4a3cc15f": {
       "source": "Funcionar sin red: estrategias de caché",
       "translation": "Funcionar sin red: estrategias de caché",
       "where": "src/snippets/tutorials.fud",
-      "at": 86
+      "at": 87
     },
     "5ca99edb": {
       "source": "Render isomórfico: el mismo HTML en tres sitios",
       "translation": "Render isomórfico: el mismo HTML en tres sitios",
       "where": "src/snippets/tutorials.fud",
-      "at": 87
+      "at": 88
     },
     "d430cdf8": {
       "source": "Seguridad",
       "translation": "Seguridad",
       "where": "src/snippets/tutorials.fud",
-      "at": 88
+      "at": 89
     },
     "d0b22d94": {
       "source": "Tutoriales de Seguridad",
       "translation": "Tutoriales de Seguridad",
       "where": "src/snippets/tutorials.fud",
-      "at": 89
+      "at": 90
     },
     "3cd68867": {
       "source": "Cabeceras de seguridad",
       "translation": "Cabeceras de seguridad",
       "where": "src/snippets/tutorials.fud",
-      "at": 90
+      "at": 91
     },
     "af5a0bac": {
       "source": "Medir con HTTP Observatory",
       "translation": "Medir con HTTP Observatory",
       "where": "src/snippets/tutorials.fud",
-      "at": 91
+      "at": 92
     },
     "0f919e7c": {
       "source": "Content Security Policy",
       "translation": "Content Security Policy",
       "where": "src/snippets/tutorials.fud",
-      "at": 92
+      "at": 93
     },
     "df3713ad": {
       "source": "Trusted Types",
       "translation": "Trusted Types",
       "where": "src/snippets/tutorials.fud",
-      "at": 93
+      "at": 94
     },
     "a288b807": {
       "source": "Rendimiento",
       "translation": "Rendimiento",
       "where": "src/snippets/tutorials.fud",
-      "at": 94
+      "at": 95
     },
     "0adfc297": {
       "source": "Tutoriales de Rendimiento",
       "translation": "Tutoriales de Rendimiento",
       "where": "src/snippets/tutorials.fud",
-      "at": 95
+      "at": 96
     },
     "6c604678": {
       "source": "Caché HTTP de páginas y assets",
       "translation": "Caché HTTP de páginas y assets",
       "where": "src/snippets/tutorials.fud",
-      "at": 96
+      "at": 97
     },
     "1180b41f": {
       "source": "Un 100 en Lighthouse",
       "translation": "Un 100 en Lighthouse",
       "where": "src/snippets/tutorials.fud",
-      "at": 97
+      "at": 98
     },
     "a1720d3f": {
       "source": "Proyecto y build",
       "translation": "Proyecto y build",
       "where": "src/snippets/tutorials.fud",
-      "at": 98
+      "at": 99
     },
     "53627d1b": {
       "source": "Baseline: qué navegadores soportas",
       "translation": "Baseline: qué navegadores soportas",
       "where": "src/snippets/tutorials.fud",
-      "at": 100
+      "at": 101
     },
     "b87aeadc": {
       "source": "Publicar en Cloudflare",
       "translation": "Publicar en Cloudflare",
       "where": "src/snippets/tutorials.fud",
-      "at": 101
+      "at": 102
     },
     "7ce2fa13": {
       "source": "Dos apps y una librería",
       "translation": "Dos apps y una librería",
       "where": "src/snippets/tutorials.fud",
-      "at": 102
+      "at": 103
     },
     "319954ec": {
       "source": "Tests",
       "translation": "Tests",
       "where": "src/snippets/tutorials.fud",
-      "at": 103
+      "at": 104
     },
     "d4afe6e5": {
       "source": "Tutoriales de Tests",
       "translation": "Tutoriales de Tests",
       "where": "src/snippets/tutorials.fud",
-      "at": 104
+      "at": 105
     },
     "31247ba0": {
       "source": "Probar un componente",
       "translation": "Probar un componente",
       "where": "src/snippets/tutorials.fud",
-      "at": 105
+      "at": 106
     },
     "9cd739a2": {
       "source": "Probar una página, su layout y un pipe",
       "translation": "Probar una página, su layout y un pipe",
       "where": "src/snippets/tutorials.fud",
-      "at": 106
+      "at": 107
     },
     "5b599459": {
       "source": "Probar el load de una página",
       "translation": "Probar el load de una página",
       "where": "src/snippets/tutorials.fud",
-      "at": 107
+      "at": 108
     },
     "3e2f4362": {
       "source": "Probar funciones de servidor y middlewares",
       "translation": "Probar funciones de servidor y middlewares",
       "where": "src/snippets/tutorials.fud",
-      "at": 108
+      "at": 109
     },
     "1ec1192d": {
       "source": "Probar un formulario y sus reglas",
       "translation": "Probar un formulario y sus reglas",
       "where": "src/snippets/tutorials.fud",
-      "at": 109
+      "at": 110
     },
     "0979da7b": {
       "source": "Tu primer paso propio en un .fudspec",
       "translation": "Tu primer paso propio en un .fudspec",
       "where": "src/snippets/tutorials.fud",
-      "at": 110
+      "at": 111
     },
     "f6d572a4": {
       "source": "Un showcase de cada componente",
       "translation": "Un showcase de cada componente",
       "where": "src/snippets/tutorials.fud",
-      "at": 111
+      "at": 112
     },
     "5cd78645": {
       "source": "Un flujo entre páginas",
       "translation": "Un flujo entre páginas",
       "where": "src/snippets/tutorials.fud",
-      "at": 112
+      "at": 113
     },
     "27d97025": {
       "source": "Aprobar y aceptar: el historial de una pieza",
       "translation": "Aprobar y aceptar: el historial de una pieza",
       "where": "src/snippets/tutorials.fud",
-      "at": 113
+      "at": 114
     },
     "7dcdc1d6": {
       "source": "Agentes",
       "translation": "Agentes",
       "where": "src/snippets/tutorials.fud",
-      "at": 114
+      "at": 115
     },
     "774ae632": {
       "source": "Tutoriales de Agentes",
       "translation": "Tutoriales de Agentes",
       "where": "src/snippets/tutorials.fud",
-      "at": 115
+      "at": 116
     },
     "e3972930": {
       "source": "Construir con tu agente usando el MCP de Fudic",
       "translation": "Construir con tu agente usando el MCP de Fudic",
       "where": "src/snippets/tutorials.fud",
-      "at": 116
+      "at": 117
     }
   }
 }

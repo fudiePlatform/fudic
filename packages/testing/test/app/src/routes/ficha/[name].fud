@@ -1,0 +1,10 @@
+<link rel="layout" href="../../layouts/_layout.fud">
+<link rel="component" href="../../components/x-ficha.fud">
+<link rel="server" href="./[name].fudapi">
+
+<head>
+  <title>Ficha</title>
+</head>
+
+<h1>@fichaForm.name()</h1>
+<x-ficha></x-ficha>

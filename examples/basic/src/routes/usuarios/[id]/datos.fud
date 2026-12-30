@@ -1,0 +1,79 @@
+<link rel="layout" href="../../../layouts/_layout.fud">
+<link rel="component" href="../../../components/site-nav.fud">
+<link rel="server" href="./datos.fudapi">
+
+@code {
+  // The server runs this line to paint: the form arrives filled. The person has an `id` and an
+  // `avatar` that the form does not, and they stay out of it.
+  fichaForm.$set(data.person);
+}
+
+<head>
+  <title>Editar una persona con sus datos — fudic</title>
+  <style>
+    .ficha {
+      display: grid;
+      gap: var(--gap);
+      max-width: 28rem;
+    }
+    .campo {
+      display: grid;
+      gap: 0.3rem;
+    }
+    .check,
+    .botones {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .error {
+      color: #b3261e;
+      font-size: 0.85rem;
+    }
+    .error:empty {
+      display: none;
+    }
+  </style>
+</head>
+
+@section nav {
+  <site-nav .current="usuarios"></site-nav>
+}
+
+<h1>Editar una persona con sus datos</h1>
+<p class="lede">
+  El <code>load</code> de esta página devuelve una persona, y la página se la da al formulario
+  con <code>fichaForm.$set(data.person)</code>. Sirve cuando el <code>load</code> trae más cosas, o
+  cuando los nombres no coinciden. La otra forma es
+  <a href=@(`/usuarios/${data.person.id}`)>que el load devuelva el formulario</a>.
+</p>
+
+<form class="ficha" control=@fichaForm form:=@save>
+  <div class="campo">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" control=@fichaForm.name>
+    <small class="error" error=@fichaForm.name></small>
+  </div>
+  <div class="campo">
+    <label for="email">Email</label>
+    <input id="email" type="email" control=@fichaForm.email>
+    <small class="error" error=@fichaForm.email></small>
+  </div>
+  <div class="campo">
+    <label for="edad">Edad</label>
+    <input id="edad" type="number" control=@fichaForm.age>
+    <small class="error" error=@fichaForm.age></small>
+  </div>
+  <div class="check">
+    <input id="activo" type="checkbox" control=@fichaForm.active>
+    <label for="activo">Activo</label>
+  </div>
+  <div class="campo">
+    <label for="notas">Notas</label>
+    <textarea id="notas" rows="3" control=@fichaForm.notes></textarea>
+  </div>
+  <div class="botones">
+    <button type="submit">Guardar</button>
+    <a href="/usuarios">Cancelar</a>
+  </div>
+</form>

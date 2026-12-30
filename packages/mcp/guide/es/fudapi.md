@@ -215,8 +215,8 @@ form personForm
   (`access.key`), literales, `== != < <= > >=`, `and or not`, `contains`, `valid f`, `empty f`,
   `length f` y paréntesis, ejecutadas en ambos lados; `when <expression>` agrupa `require`s. Opciones:
   `validate-on submit|blur|input`, `validity rules|interacted`, `catches` (por defecto 400 409 422).
-- Un formulario llega a la vista de todo `.fud` que enlaza un `.fudapi` cuya función lo usa, por su
-  nombre: `<form control=@personForm form:=@create>`. Enlazarlo es el topic view.
+- Un formulario llega a la vista de todo `.fud` que enlaza un `.fudapi` cuya función lo usa, o cuyo
+  `load` lo rellena (`form personForm` debajo de `load`, topic pages), por su nombre: `<form control=@personForm form:=@create>`. Enlazarlo es el topic view.
 
 ## Ficheros
 

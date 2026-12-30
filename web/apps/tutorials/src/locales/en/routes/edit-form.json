@@ -1,0 +1,238 @@
+{
+  "routes/edit-form.fud": {
+    "e3f79838": {
+      "source": "Editar con el formulario relleno · Tutoriales de Fudic",
+      "translation": "Editing with the form filled · Fudic tutorials",
+      "where": "src/routes/edit-form.fud",
+      "at": 0
+    },
+    "8f1589dc": {
+      "source": "La página que edita un contacto llega con su formulario relleno desde el servidor: porque el load de Fudic devuelve el formulario, o porque tú le das los datos.",
+      "translation": "The page that edits a contact arrives with its form filled by the server: because Fudic''s load returns the form, or because you give it the data.",
+      "where": "src/routes/edit-form.fud",
+      "at": 1
+    },
+    "c077e6d0": {
+      "source": "Un formulario de Fudic que llega relleno del servidor, de dos formas.",
+      "translation": "A Fudic form that arrives filled by the server, in two ways.",
+      "where": "src/routes/edit-form.fud",
+      "at": 2
+    },
+    "e1f91a9c": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/edit-form.fud",
+      "at": 3
+    },
+    "ce459012": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/edit-form.fud",
+      "at": 4
+    },
+    "930d0bfa": {
+      "source": "1. Crea la app y el formulario",
+      "translation": "1. Create the app and the form",
+      "where": "src/routes/edit-form.fud",
+      "at": 5
+    },
+    "730d3610": {
+      "source": "2. Unos contactos que editar",
+      "translation": "2. Some contacts to edit",
+      "where": "src/routes/edit-form.fud",
+      "at": 6
+    },
+    "625cb449": {
+      "source": "3. El <0>load</0> devuelve el formulario",
+      "translation": "3. <0>load</0> returns the form",
+      "where": "src/routes/edit-form.fud",
+      "at": 7
+    },
+    "40e0852e": {
+      "source": "4. Le das tú los datos",
+      "translation": "4. You give it the data",
+      "where": "src/routes/edit-form.fud",
+      "at": 8
+    },
+    "04fe685d": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/edit-form.fud",
+      "at": 9
+    },
+    "6674c6e5": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/edit-form.fud",
+      "at": 10
+    },
+    "21e04231": {
+      "source": "Formularios",
+      "translation": "Forms",
+      "where": "src/routes/edit-form.fud",
+      "at": 11
+    },
+    "60d77a9f": {
+      "source": "Editar con el formulario relleno",
+      "translation": "Editing with the form filled",
+      "where": "src/routes/edit-form.fud",
+      "at": 12
+    },
+    "fb87198b": {
+      "source": "Haces la página que edita un contacto. Llega con sus datos ya escritos en los campos, y lo consigues de las dos formas que tiene Fudic.",
+      "translation": "You build the page that edits a contact. It arrives with its data already in the fields, and you do it in the two ways Fudic has.",
+      "where": "src/routes/edit-form.fud",
+      "at": 13
+    },
+    "67796b05": {
+      "source": "Devolver un formulario relleno desde el <0>load</0>, sin código en la página.",
+      "translation": "Return a filled form from <0>load</0>, with no code in the page.",
+      "where": "src/routes/edit-form.fud",
+      "at": 14
+    },
+    "edea5f74": {
+      "source": "Darle los datos tú, con <0>$set</0>, cuando el <1>load</1> trae algo más.",
+      "translation": "Give it the data yourself, with <0>$set</0>, when <1>load</1> brings something else.",
+      "where": "src/routes/edit-form.fud",
+      "at": 15
+    },
+    "dcdea52d": {
+      "source": "Guardar los cambios y volver a la lista.",
+      "translation": "Save the changes and go back to the list.",
+      "where": "src/routes/edit-form.fud",
+      "at": 16
+    },
+    "477c8a2a": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Si no has enviado ningún formulario, empieza por <0>Enviar al servidor</0>.",
+      "translation": "You need Node.js 22.12 or later and pnpm. If you haven''t submitted a form yet, start with <0>Submitting to the server</0>.",
+      "where": "src/routes/edit-form.fud",
+      "at": 17
+    },
+    "52fe1fc1": {
+      "source": "Un contacto tiene nombre y email. Escríbelos en el formulario que acaba de crear la CLI:",
+      "translation": "A contact has a name and an email. Write them in the form the CLI has just created:",
+      "where": "src/routes/edit-form.fud",
+      "at": 18
+    },
+    "1153eea1": {
+      "source": "Una lista en memoria hace de base de datos. <0>findContact</0> busca un contacto, y responde <1>404</1> si no existe:",
+      "translation": "A list in memory plays the database. <0>findContact</0> looks up a contact, and answers <1>404</1> if there is none:",
+      "where": "src/routes/edit-form.fud",
+      "at": 19
+    },
+    "1026f178": {
+      "source": "En la página de inicio, un enlace para editar cada uno:",
+      "translation": "On the home page, a link to edit each one:",
+      "where": "src/routes/edit-form.fud",
+      "at": 20
+    },
+    "e68455f2": {
+      "source": "Crea la página, con su contrato y su código de servidor:",
+      "translation": "Create the page, with its contract and its server code:",
+      "where": "src/routes/edit-form.fud",
+      "at": 21
+    },
+    "dd978d37": {
+      "source": "En el contrato, <0>form contactForm</0> debajo de <1>load</1> dice que la página llega con ese formulario relleno. Debajo de <2>save</2>, que la función lo recibe:",
+      "translation": "In the contract, <0>form contactForm</0> under <1>load</1> says that the page arrives with that form filled. Under <2>save</2>, that the function receives it:",
+      "where": "src/routes/edit-form.fud",
+      "at": 22
+    },
+    "1cb92f2e": {
+      "source": "El handler del <0>load</0> devuelve el contacto por el nombre del formulario. El <1>id</1> y el <2>since</2> del contacto no son campos del formulario, así que se quedan fuera. El de <3>save</3> guarda los cambios y vuelve al inicio:",
+      "translation": "The <0>load</0> handler returns the contact by the form''s name. The contact''s <1>id</1> and <2>since</2> are not fields of the form, so they are left out. The <3>save</3> one stores the changes and goes back to the home page:",
+      "where": "src/routes/edit-form.fud",
+      "at": 23
+    },
+    "e35d863f": {
+      "source": "La página solo enlaza cada campo. No tiene ni una línea de código:",
+      "translation": "The page only binds each field. It has not a single line of code:",
+      "where": "src/routes/edit-form.fud",
+      "at": 24
+    },
+    "0772c667": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y prueba:",
+      "translation": "Start <0>npx fudic dev</0>, open <1>http://localhost:5173/</1> and try it:",
+      "where": "src/routes/edit-form.fud",
+      "at": 25
+    },
+    "31d6b2b2": {
+      "source": "<0>Pulsa «Edit Ada».</0> Los campos ya tienen su nombre y su email.",
+      "translation": "<0>Press “Edit Ada”.</0> The fields already have her name and her email.",
+      "where": "src/routes/edit-form.fud",
+      "at": 26
+    },
+    "2a4364fb": {
+      "source": "<0>Mira el código fuente de la página.</0> Los valores están en el HTML, así que se ven también sin JavaScript:",
+      "translation": "<0>Look at the source of the page.</0> The values are in the HTML, so they show without JavaScript too:",
+      "where": "src/routes/edit-form.fud",
+      "at": 27
+    },
+    "9cfeb1fd": {
+      "source": "<0>Cambia el nombre y pulsa Save.</0> Vuelves al inicio. Entra otra vez en «Edit Ada» y verás el nombre nuevo.",
+      "translation": "<0>Change the name and press Save.</0> You are back on the home page. Open “Edit Ada” again and you will see the new name.",
+      "where": "src/routes/edit-form.fud",
+      "at": 28
+    },
+    "11ce9167": {
+      "source": "<0>Escribe un email que no vale y pulsa Save.</0> Sale «That email does not look valid.» y te quedas en la página.",
+      "translation": "<0>Type an email that is not valid and press Save.</0> “That email does not look valid.” appears and you stay on the page.",
+      "where": "src/routes/edit-form.fud",
+      "at": 29
+    },
+    "9612b597": {
+      "source": "A veces la página quiere enseñar más de lo que cabe en el formulario. Aquí, desde cuándo es cliente. Crea otra página:",
+      "translation": "Sometimes the page wants to show more than fits in the form. Here, since when they have been a customer. Create another page:",
+      "where": "src/routes/edit-form.fud",
+      "at": 30
+    },
+    "aa81e629": {
+      "source": "Ahora el <0>load</0> devuelve el contacto entero:",
+      "translation": "Now <0>load</0> returns the whole contact:",
+      "where": "src/routes/edit-form.fud",
+      "at": 31
+    },
+    "0dd39c57": {
+      "source": "Y la página se lo da al formulario, con una línea en su <0>@code</0>:",
+      "translation": "And the page gives it to the form, with one line in its <0>@code</0>:",
+      "where": "src/routes/edit-form.fud",
+      "at": 32
+    },
+    "72cf4664": {
+      "source": "Abre <0>http://localhost:5173/contacts/2/details</0>. Sale «Customer since 2025» y los campos llegan rellenos, igual que antes: el servidor ejecuta esa línea al pintar la página.",
+      "translation": "Open <0>http://localhost:5173/contacts/2/details</0>. “Customer since 2025” appears and the fields arrive filled, as before: the server runs that line when it paints the page.",
+      "where": "src/routes/edit-form.fud",
+      "at": 33
+    },
+    "9d91cfe3": {
+      "source": "Si los nombres no coinciden, escríbelos tú: <0>contactForm.$set('{' name: data.contact.fullName, email: data.contact.mail '}')</0>. Y para rellenar solo algunos campos, usa <1>$patch</1>.",
+      "translation": "If the names don''t match, write them yourself: <0>contactForm.$set('{' name: data.contact.fullName, email: data.contact.mail '}')</0>. And to fill only some fields, use <1>$patch</1>.",
+      "where": "src/routes/edit-form.fud",
+      "at": 34
+    },
+    "b5c5ed22": {
+      "source": "¿Cuál uso? La primera, siempre que la página solo edite. La segunda, cuando también pinta otros datos. Las dos están en <0>Que llegue relleno</0>.",
+      "translation": "Which one? The first, whenever the page only edits. The second, when it paints other data too. Both are in <0>Arriving filled</0>.",
+      "where": "src/routes/edit-form.fud",
+      "at": 35
+    },
+    "b49f8e62": {
+      "source": "El proyecto terminado está en <0>la solución de Editar con el formulario relleno, en GitHub</0>. Tiene las dos páginas.",
+      "translation": "The finished project is in <0>the solution to Editing with the form filled, on GitHub</0>. It has both pages.",
+      "where": "src/routes/edit-form.fud",
+      "at": 36
+    },
+    "1078c394": {
+      "source": "Enviar al servidor",
+      "translation": "Submitting to the server",
+      "where": "src/routes/edit-form.fud",
+      "at": 37
+    },
+    "ccb51bd8": {
+      "source": "Subir ficheros",
+      "translation": "Uploading files",
+      "where": "src/routes/edit-form.fud",
+      "at": 38
+    }
+  }
+}

@@ -40,8 +40,13 @@ export type WriteMode = 'set' | 'patch';
 
 export interface NodeInternals {
   readonly kind: 'control' | 'form';
-  /** The value a control was declared with, whatever it holds now. A form has none of its own. */
+  /**
+   * The value a control starts with, whatever it holds now: its declaration's, or the one `start`
+   * gave it. A form has none of its own.
+   */
   readonly declared?: unknown;
+  /** From here on it is as if it had been declared with `v`. A control only. */
+  start?(v: unknown): void;
   /** A fresh, independent node with the same declaration. `form()` clones its schema. */
   clone(): AnyNode;
   /** TRACKED read. Reading a form walks its children, so `$value()` tracks all of them. */

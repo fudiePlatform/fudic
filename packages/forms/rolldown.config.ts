@@ -84,6 +84,8 @@ const PIECES: Readonly<Record<string, string>> = {
   'submit-element': 'src/submit-element.ts',
   // The browser half: one binder per shape of field, which is why there is no `switch`.
   wiring: 'bundle/wiring.ts',
+  // What a form starts with on a page that came with it filled.
+  started: 'src/dom/started.ts',
   'bind-form': 'src/dom/bind-form.ts',
   'bind-text': 'src/dom/bind-text.ts',
   'bind-date': 'src/dom/bind-date.ts',
@@ -202,6 +204,8 @@ const FRONTIERS: Readonly<Record<string, string>> = {
   'src/dom/bind-message.ts': 'wiring',
   'src/summary-markup.ts': 'summary',
   'src/dom/summary.ts': 'summary',
+  'src/fill.ts': 'started',
+  'src/dom/started.ts': 'started',
   'src/catches.ts': 'form',
   'src/contract/uuid.ts': 'contract',
   'src/contract/form.ts': 'contract',

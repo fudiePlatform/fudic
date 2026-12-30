@@ -1,0 +1,12 @@
+<link rel="layout" href="../layouts/_layout.fud">
+
+<head>
+  <title>Home</title>
+</head>
+
+<h1>Contacts</h1>
+
+<ul>
+  <li><a href="/contacts/1">Edit Ada</a></li>
+  <li><a href="/contacts/2">Edit Linus</a></li>
+</ul>

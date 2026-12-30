@@ -32,6 +32,10 @@ export class MemoryUsers extends Users {
     return added;
   }
 
+  override update(id: number, changes: Partial<Omit<Person, 'id'>>): Person {
+    return (this.#people[this.#at(id)] = { ...this.#people[this.#at(id)]!, ...changes });
+  }
+
   override setActive(id: number, active: boolean): void {
     const at = this.#at(id);
     this.#people[at] = { ...this.#people[at]!, active };

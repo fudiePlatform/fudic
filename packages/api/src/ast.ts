@@ -327,6 +327,8 @@ export interface LoadDecl extends Documented {
   readonly buffer?: BufferOption;
   readonly uses: readonly UseClause[];
   readonly skips: readonly SkipClause[];
+  /** `form <name>`: the forms the page arrives with filled. The handler returns the value of each. */
+  readonly forms?: readonly FormRef[];
   /** The shape of `data`. */
   readonly fields: readonly TypedField[];
   readonly span: Span;

@@ -597,6 +597,18 @@
       "user-form"
     ]
   },
+  "examples/basic/src/routes/usuarios/[id].fud": {
+    "kind": "route",
+    "reactive": true,
+    "hydration": "gesture",
+    "hydrates": []
+  },
+  "examples/basic/src/routes/usuarios/[id]/datos.fud": {
+    "kind": "route",
+    "reactive": true,
+    "hydration": "gesture",
+    "hydrates": []
+  },
   "examples/basic/src/routes/usuarios/nuevo.fud": {
     "kind": "route",
     "reactive": false,
@@ -1152,6 +1164,16 @@
     "tag": "x-effects",
     "hydrates": true
   },
+  "packages/testing/test/app/src/components/x-ficha-of.fud": {
+    "kind": "component",
+    "tag": "x-ficha-of",
+    "hydrates": true
+  },
+  "packages/testing/test/app/src/components/x-ficha.fud": {
+    "kind": "component",
+    "tag": "x-ficha",
+    "hydrates": true
+  },
   "packages/testing/test/app/src/components/x-finder.fud": {
     "kind": "component",
     "tag": "x-finder",
@@ -1271,6 +1293,30 @@
     "reactive": true,
     "hydration": "gesture",
     "hydrates": []
+  },
+  "packages/testing/test/app/src/routes/ficha/[name].fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": [
+      "x-ficha"
+    ]
+  },
+  "packages/testing/test/app/src/routes/ficha/de.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": [
+      "x-ficha-of"
+    ]
+  },
+  "packages/testing/test/app/src/routes/ficha/partes.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": [
+      "x-ficha"
+    ]
   },
   "packages/testing/test/app/src/routes/gente.fud": {
     "kind": "route",

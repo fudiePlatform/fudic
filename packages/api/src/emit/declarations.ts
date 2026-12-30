@@ -11,6 +11,7 @@ import type { Decl, EnumDecl, FailsClause, FnDecl, FormDecl, LayoutDecl, LoadDec
 import type { ApiIndex, ApiSource } from '../index-api.js';
 import { routeCallables } from '../reach.js';
 import type { ApiContext } from '../validate.js';
+import { loadForms, loadFormType } from '../load-form.js';
 import { schemaType, valueType } from './form.js';
 import { borrowedForms, effective, fieldsType, jsdoc, middlewaresOf, pageParams, pascal, camel, projectRef, str, tsType, type EmitCtx } from './shared.js';
 
@@ -213,13 +214,21 @@ function served(R: string, c: DeclCtx): string {
   return `Served<${R}>`;
 }
 
+/** The fields of `data`, and the value of each form it fills. */
+function loadType(d: LoadDecl, c: DeclCtx): string {
+  const forms = loadForms(d, c.index).map((f) => `readonly ${f.name.text}: ${loadFormType(f)}`);
+  if (forms.length === 0) return fieldsType(d.fields, c);
+  const own = d.fields.length === 0 ? [] : [fieldsType(d.fields, c).slice(2, -2)];
+  return `{ ${[...own, ...forms].join('; ')} }`;
+}
+
 function loadDecl(d: LoadDecl, c: DeclCtx): string {
   c.http.add('PageContext');
   c.http.add('PagePiece');
   c.http.add('BrowserLoadPiece');
   c.http.add('Served');
   const lines = [
-    `${I}export interface LoadData ${fieldsType(d.fields, c)}`,
+    `${I}export interface LoadData ${loadType(d, c)}`,
     `${I}export type LoadCtx = PageContext<${params(c)}>${addsOf(d, c)};`,
     // What the handler returns may hold an `html` field as text (hallazgo 40).
     `${I}export type LoadHandler = (ctx: LoadCtx) => Served<LoadData> | Promise<Served<LoadData>>;`,

@@ -40,6 +40,11 @@ describe('FudIndex.server — the fields of the forms it gives', () => {
     });
   });
 
+  it('a form its load fills: a name of the view, with its fields', () => {
+    const index = indexOf({ ...FORMS, '/p/src/components/up-load.fudapi': 'load ssr\n  form upForm\n' });
+    expect(index.server(PATH, './up-load.fudapi')).toMatchObject({ names: ['upForm'], fields: { upForm: { avatar: { type: 'file' } } } });
+  });
+
   it('its own forms, without walking the others', () => {
     const index = indexOf({ ...FORMS, '/p/src/components/up-load.fudapi': 'put save\n  form upForm\n\nform upForm\n  a  file\n' });
     expect(index.server(PATH, './up-load.fudapi')?.fields).toEqual({ upForm: { a: { type: 'file' } } });

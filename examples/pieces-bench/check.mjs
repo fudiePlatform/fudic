@@ -123,6 +123,10 @@ const EXCEPTIONS = {
       why: 'SDD-80: the server half of a `runs remote` rule — the registry its route looks rules up in, and the runner `@fudic/http` installs for the middlewares around a check. Only `@fudic/http` on the server calls them; the browser half is `forms/remote`. `askRemoteRulesHere` is the switch `@fudic/testing` turns on in Node, where browser and server are one process.',
     },
     {
+      match: /^@fudic\/forms:src\/page-forms\.ts:/,
+      why: 'The forms a page arrives with filled, while it is painted: only what paints calls them, the server and the Service Worker. The browser half is `forms/started`.',
+    },
+    {
       match: /^@fudic\/forms:src\/declared\.ts:(declaredOf|shownOf)$/,
       why: 'The value a render writes in a bound field. Only what paints calls it: the server, and the Service Worker, whose build carries it inside its own chunks. In the page the field is painted by its binder.',
     },

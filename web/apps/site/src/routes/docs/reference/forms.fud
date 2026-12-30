@@ -57,9 +57,9 @@
 <h3 id="write">Escribir</h3>
 
 <ul>
-  <li><strong><code>$set(value)</code></strong>: lo escribe entero, por nombre o en array. Cuenta como una carga: el valor nuevo pasa a ser el de partida, así que ningún campo queda modificado ni tocado. También limpia los errores. Un campo que falta o sobra lanza un error antes de escribir nada.</li>
+  <li><strong><code>$set(value)</code></strong>: lo escribe entero, por nombre o en array. Cuenta como una carga: el valor nuevo pasa a ser el de partida, así que ningún campo queda modificado ni tocado. También limpia los errores. Un campo que falta o sobra lanza un error antes de escribir nada. En el <code>@@code</code> de una página, con lo que trae <code>data</code>, lo ejecuta también el servidor (<a href="/docs/forms#fill">Que llegue relleno</a>).</li>
   <li><strong><code>$patch(value)</code></strong>: escribe solo lo que trae, a cualquier profundidad. Los campos que cambia quedan modificados.</li>
-  <li><strong><code>$reset()</code></strong>: vuelve a los valores declarados y limpia errores, tocados, modificados, el resumen y <code>$submitted</code>.</li>
+  <li><strong><code>$reset()</code></strong>: vuelve a los valores declarados, o a los que trajo la página, y limpia errores, tocados, modificados, el resumen y <code>$submitted</code>.</li>
   <li><strong><code>$touch()</code></strong>: marca como tocados todos los campos.</li>
 </ul>
 

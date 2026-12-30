@@ -130,7 +130,8 @@ post signIn
 
 <ui-code>
 <pre translate="no"><code>load [ssg|ssr|sw] [ttl &lt;duration&gt;] [&lt;policy&gt;] [page never|persist [&lt;duration&gt;]] [buffer &lt;bytes&gt;]
-  &lt;field&gt;  &lt;type&gt;  [later]</code></pre>
+  &lt;field&gt;  &lt;type&gt;  [later]
+  form &lt;name&gt;</code></pre>
 </ui-code>
 
 <p>Los datos de la página, que el handler devuelve y la vista lee como <code>data</code>. Guía: <a href="/docs/routing/data">Los datos de la página</a> y <a href="/docs/routing/rendering">Los modos</a>.</p>
@@ -142,6 +143,7 @@ post signIn
   <li><strong><code>page</code></strong>: si la página pintada se guarda, <code>never</code> o <code>persist</code>, con su duración (<a href="/docs/service-worker/caching">Datos y páginas en caché</a>).</li>
   <li><strong><code>buffer</code></strong>: cuántos bytes junta antes de mandar el primer trozo, <code>0</code>, <code>4096</code> o <code>16k</code>.</li>
   <li><strong><code>later</code></strong> en un campo: no retiene la página; el handler lo devuelve como promesa y llega después (<a href="/docs/template-syntax/await"><code>@@await</code></a>).</li>
+  <li><strong><code>form</code></strong>: la página llega con ese formulario relleno. El handler devuelve su valor por el nombre del formulario, <code>&#123; personForm: person &#125;</code>, sin los ficheros (<a href="/docs/forms#fill">Que llegue relleno</a>).</li>
   <li><strong>Debajo</strong> van también <code>use</code> y <code>skip</code>. <code>fails</code> no: <code>load</code> lanza el error (<a href="/docs/reference/diagnostics/FUD1360"><code>FUD1360</code></a>).</li>
 </ul>
 

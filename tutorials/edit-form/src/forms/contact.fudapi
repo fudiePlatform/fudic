@@ -1,0 +1,6 @@
+form contactForm
+  name   str = ""
+    required  "Enter the name."
+  email  str = ""
+    required       "Enter the email."
+    pattern email  "That email does not look valid."

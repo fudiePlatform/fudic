@@ -23,6 +23,7 @@
 import { parseSync } from 'oxc-parser';
 import { FUD0912, FUD1150 } from '@fudic/diagnostics';
 import { patternNames, walkPattern, type OxcNode } from '../oxc/index.js';
+import { formFills } from '../emit/form-fill.js';
 import { span, type Diagnostic, type RelatedLocation, type Span } from '../types/index.js';
 import type { ProjectModule, SemanticInput } from './model.js';
 import { child, children, field, isNode, nameOf } from './view-ast.js';
@@ -164,6 +165,10 @@ class ServerCut {
     // The first use of a name is the one its diagnostic points back to.
     reads.sort((a, b) => a.use.span.start - b.use.span.start);
     for (const read of reads) this.#read(unit, read);
+    for (const [statement, { value }] of formFills(statements)) {
+      const use = { span: this.#span(unit, statement), message: 'written in a form here, before the page is painted' };
+      this.#expressions(unit, use, filledValues(value, textOf(unit.view)));
+    }
     return { diagnostics: this.#out, expressions: this.#cut, declarations: this.#declared };
   }
 
@@ -489,6 +494,19 @@ function inner(node: OxcNode): OxcNode {
     current = child(current, 'expression')!;
   }
   return current;
+}
+
+/**
+ * The values a form is filled with: one, or those of an object written there, field by field.
+ * What is a literal of data ports as it is.
+ */
+function filledValues(node: OxcNode, text: (call: OxcNode) => boolean): readonly OxcNode[] {
+  const value = inner(node);
+  if (isDataLiteral(value, text)) return [];
+  if (value.type === 'ArrayExpression') return children(value, 'elements').flatMap((e) => filledValues(e, text));
+  if (value.type === 'SpreadElement') return filledValues(child(value, 'argument')!, text);
+  if (value.type !== 'ObjectExpression') return [value];
+  return children(value, 'properties').flatMap((p) => filledValues(p.type === 'Property' ? child(p, 'value')! : p, text));
 }
 
 const NO_TEXT = (): boolean => false;

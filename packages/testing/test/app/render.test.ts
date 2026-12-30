@@ -205,7 +205,7 @@ describe('criterion 6: the preview', () => {
 describe('the concrete URLs of the project', () => {
   test('the routes with no params, and the paths() of those with them', async () => {
     const urls = await concreteRoutes();
-    expect([...urls].sort()).toEqual(['/contador', '/espera', '/gente', '/moved', '/roto', '/tags/dos', '/tags/uno']);
+    expect([...urls].sort()).toEqual(['/contador', '/espera', '/ficha/de', '/ficha/partes', '/gente', '/moved', '/roto', '/tags/dos', '/tags/uno']);
   });
 });
 

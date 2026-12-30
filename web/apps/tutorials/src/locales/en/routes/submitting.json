@@ -210,9 +210,9 @@
       "where": "src/routes/submitting.fud",
       "at": 34
     },
-    "5f7f5020": {
-      "source": "Subir ficheros",
-      "translation": "Uploading files",
+    "474e0825": {
+      "source": "Editar con el formulario relleno",
+      "translation": "Editing with the form filled",
       "where": "src/routes/submitting.fud",
       "at": 35
     }

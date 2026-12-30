@@ -10,6 +10,7 @@
 import type { Span } from '@fudic/diagnostics';
 import type { Decl, FnDecl, Literal, LoadDecl, MiddlewareDecl, RuleDecl, SkipClause, StringLiteral, TypeExpr, UseClause } from '../ast.js';
 import { GLOBAL_ID, type ApiIndex, type ApiSource, type ProjectKind } from '../index-api.js';
+import { formsOf } from '../load-form.js';
 import { FLOATS, INTEGERS } from '../types-check.js';
 
 /** `nif-unique` → `nifUnique`: a kebab name or code in TS. */
@@ -172,19 +173,20 @@ export const pageParams = (params: readonly string[]): string =>
   params.length === 0 ? '{}' : `{ ${params.map((p) => `readonly ${p}: string`).join('; ')} }`;
 
 /**
- * The forms the functions of this file take that another file declares, by that file: the view
+ * The forms the functions and the `load` of this file name that another file declares, by that file: the view
  * of a `.fud` that links this file gets them by name (SDD-60 §3.14), so this module re-exports
  * them. *Decided while implementing.*
  */
 export function borrowedForms(c: EmitCtx): ReadonlyMap<ApiSource, readonly string[]> {
   const out = new Map<ApiSource, string[]>();
   for (const d of c.source.file.declarations) {
-    if (d.kind !== 'fn' || d.form === undefined) continue;
-    const found = c.index.lookup('form', d.form.name.text);
-    if (found === undefined || found.source === c.source) continue;
-    const names = out.get(found.source) ?? [];
-    if (!names.includes(d.form.name.text)) names.push(d.form.name.text);
-    out.set(found.source, names);
+    for (const { name } of formsOf(d)) {
+      const found = c.index.lookup('form', name.text);
+      if (found === undefined || found.source === c.source) continue;
+      const names = out.get(found.source) ?? [];
+      if (!names.includes(name.text)) names.push(name.text);
+      out.set(found.source, names);
+    }
   }
   return out;
 }
