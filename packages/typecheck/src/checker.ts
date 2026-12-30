@@ -109,6 +109,11 @@ interface Mounted {
   readonly commandLine: CheckCommandLine;
   /** The snapshot each file was last read as; `undefined` for a file that is not there. */
   readonly snapshots: Map<string, IScriptSnapshot | undefined>;
+  /**
+   * The paths each file was read by, by where it is. A linked library — pnpm's, or one of the
+   * workspace — is read inside `node_modules` too, and the watcher only names the real file.
+   */
+  readonly spellings: Map<string, Set<string>>;
   /** The parse of each `.fud`, keyed by its text: a re-projection does not re-parse. */
   readonly parses: Map<string, { readonly source: string; readonly parsed: ParsedSource }>;
   /** The handlers beside the `.fudapi` and their generated types (SDD-60 §4.6). */
@@ -166,6 +171,11 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
 
     const commandLine = readCommandLine(typescript, root, [...FUD_EXTRA_FILE_EXTENSIONS]);
     const snapshots = new Map<string, IScriptSnapshot | undefined>();
+    const spellings = new Map<string, Set<string>>();
+    const spelled = (at: string, path: string): void => {
+      const key = keyOf(at);
+      spellings.set(key, (spellings.get(key) ?? new Set()).add(path));
+    };
     const read = (fileName: string): string | undefined =>
       fileName.endsWith('.fud') ? fs.readFile(fileName) : typescript.sys.readFile(fileName);
 
@@ -177,7 +187,12 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
         if (!snapshots.has(key) && includeFsFiles) {
           const text = read(id);
           snapshots.set(key, text === undefined ? undefined : typescript.ScriptSnapshot.fromString(text));
-          if (text !== undefined) inputs.set(key, toPosix(id));
+          if (text !== undefined) {
+            const path = toPosix(id);
+            inputs.set(key, path);
+            spelled(path, path);
+            if (path.includes('/node_modules/')) spelled(fs.realPath(path), path);
+          }
         }
         const snapshot = snapshots.get(key);
         if (snapshot !== undefined) language.scripts.set(id, snapshot);
@@ -217,6 +232,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       service: typescript.createLanguageService(languageServiceHost),
       commandLine,
       snapshots,
+      spellings,
       parses,
       components: new Map(),
       changed: new Set(),
@@ -273,7 +289,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
   const reindex = (state: Mounted): void => {
     if (state.changed.size === 0) return;
     const before = state.index.revision;
-    for (const path of state.changed) state.index.upsert(path);
+    for (const path of state.changed) state.index.upsert(path, state.index.get(path)?.external);
     state.changed.clear();
     // What a tag resolves to changed for every file that links this one, so every `.fud` is
     // projected again — from its cached parse, unless its text changed too.
@@ -514,10 +530,14 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
         return;
       }
       const state = mounted;
-      state.snapshots.delete(keyOf(posix));
+      const paths = [...(state.spellings.get(keyOf(posix)) ?? [posix])];
+      for (const one of paths) state.snapshots.delete(keyOf(one));
       // A handler or a generated type that appeared or went away changes the file list.
       if (state.implementations.covers(posix)) state.implementations = implementationsOf(typescript, root);
-      if (posix.endsWith('.fud')) state.changed.add(posix);
+      if (posix.endsWith('.fud')) {
+        const known = paths.filter((one) => state.index.get(one) !== undefined);
+        for (const one of known.length > 0 ? known : [posix]) state.changed.add(one);
+      }
       state.bump();
     },
   };
