@@ -725,8 +725,13 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
   };
   // The whole `@code`: every name of it is the browser's (FUD0290). The
   // import of `@fudic/i18n` aside: the expansion of translations writes `$message` and
-  // `$href` into it, and any other import that brings a `$` name is the author's.
-  checkReservedPrefix(sliced ? allStatements.filter((s) => !isI18nImport(s)) : clientStatements, map, own);
+  // `$href` into it, and calls them wherever a `t()` was. Any other `$` name is the author's.
+  checkReservedPrefix(
+    sliced ? allStatements.filter((s) => !isI18nImport(s)) : clientStatements,
+    new Set(allStatements.filter(isI18nImport).flatMap((s) => topImports(s))),
+    map,
+    own,
+  );
 
   // `form:=` that cannot send, said HERE and not by the client chunk: a route whose only
   // client-side thing is a broken `form:=` has no chunk at all, and the error would vanish.
@@ -997,12 +1002,19 @@ function effectCalls(stmt: OxcNode): readonly OxcNode[] {
  */
 function checkReservedPrefix(
   statements: readonly OxcNode[],
+  ours: ReadonlySet<string>,
   map: MapOffset,
   out: Diagnostic[],
 ): void {
   for (const id of reservedIdentifiers(statements)) {
+    if (ours.has(name(id))) continue;
     out.push(FUD0290({ span: { start: map(id.start), end: map(id.end) }, name: name(id) }));
   }
+}
+
+/** The names an import brings to the file. */
+function topImports(statement: OxcNode): readonly string[] {
+  return fieldArray(statement, 'specifiers').map((one) => name(field(one, 'local') as OxcNode));
 }
 
 /** Whether a statement is the `import … from '@fudic/i18n'` the expansion of translations writes. */
