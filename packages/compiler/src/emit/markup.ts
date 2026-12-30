@@ -830,9 +830,9 @@ export class MarkupEmitter {
 
   /** What it has inside, or in one that shows a field, what that field says. */
   #shownText(el: ElementNode): void {
-    const node = this.#controls.shown.get(el);
+    const node = this.#controls.shown.get(el)?.node;
     const mark = SHOWN.find((name) => this.#attrValue(el, name) !== undefined);
-    if (node === undefined || mark === undefined) {
+    if (node === undefined || mark === undefined || mark === 'data-off-at') {
       this.#content(el);
       return;
     }
@@ -855,7 +855,7 @@ export class MarkupEmitter {
   #fieldValue(el: ElementNode): { readonly node: string; readonly name: string | null; readonly expr: string } | null {
     const site = this.#controls.sites.get(el);
     // The palette beside the code of a colour is not bound, and shows it.
-    const shown = el.name.toLowerCase() === 'input' ? this.#controls.shown.get(el) : undefined;
+    const shown = el.name.toLowerCase() === 'input' ? this.#controls.shown.get(el)?.node : undefined;
     if (site === undefined && shown !== undefined) return { node: shown, name: 'value', expr: `declaredOf(${shown})` };
     if (site === undefined || site.target.kind !== 'value') return null;
     const bind = site.target.bind;
@@ -864,6 +864,10 @@ export class MarkupEmitter {
     if (lower === 'textarea' && el.children.length > 0) return null;
     const { node } = site;
     const declared = `declaredOf(${node})`;
+    if (bind === 'bindChoices') {
+      const own = this.#attrValue(el, 'value') ?? "'on'";
+      return lower === 'input' ? { node, name: 'checked', expr: `[${declared}].flat().includes(${own})` } : null;
+    }
     if (lower !== 'input') return { node, name: null, expr: declared };
     if (bind === 'bindCheckbox') return { node, name: 'checked', expr: `${declared} === true` };
     // A radio with no value of its own sends `on`, as the browser reads it.
@@ -877,6 +881,9 @@ export class MarkupEmitter {
     if (bind === 'bindDate') return { node, name: 'value', expr: `declaredOf(${node}, ${type})` };
     // Written as text it is known here; as an expression, when it is painted.
     if (!type.startsWith('"')) return { node, name: 'value', expr: `${type} === 'password' ? undefined : ${declared}` };
+    // One that is only taken up and down has always a number.
+    const least = bind === 'bindNumber' ? this.#attrValue(el, 'data-least') : undefined;
+    if (least !== undefined) return { node, name: 'value', expr: `${declared} ?? (${least})` };
     return type.toLowerCase() === '"password"' ? null : { node, name: 'value', expr: declared };
   }
 
@@ -969,6 +976,13 @@ export class MarkupEmitter {
       if (site.target.kind === 'value' && site.inGroup !== true) {
         writes.push({ name: 'aria-invalid', value: 'true', when: `${askOf(site.node)}touched() && ${site.node}.errors()` });
       }
+    }
+    const shown = this.#controls.shown.get(el);
+    const limit = this.#attrValue(el, 'data-off-at');
+    if (shown !== undefined && limit !== undefined) {
+      this.#forms.add('declaredOf');
+      const own = ['value', 'data-least'].map((name) => this.#attrValue(shown.field, name) ?? 'undefined').join(') ?? (');
+      writes.push({ name: 'inert', value: '', when: `(${limit}) != null && String(declaredOf(${shown.node}) ?? (${own})) === String(${limit})` });
     }
     const marker = this.#controls.markers.get(el);
     if (marker !== undefined) {

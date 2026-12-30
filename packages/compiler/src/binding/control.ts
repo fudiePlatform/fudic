@@ -82,6 +82,8 @@ export type BindFunction =
   | 'bindRadioGroup'
   /** `<input type="range" data-ranges>`: a slider, or with another beside it, the list of the two. */
   | 'bindRanges'
+  /** An element marked with `data-choices`: the option chosen of its radios, or the list of its checkboxes. */
+  | 'bindChoices'
   | 'bindSelect'
   | 'bindSelectMultiple'
   /** `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7). */
@@ -156,6 +158,11 @@ function literalValue(attr: Attribute): string | null {
 function isRadioGroup(el: ElementNode): boolean {
   const role = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'role');
   return role !== undefined && literalValue(role) === 'radiogroup';
+}
+
+/** Whether the element says that the options in it are one value, one or several. */
+function isChoices(el: ElementNode): boolean {
+  return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-choices');
 }
 
 /** Whether a slider says it may have another beside it, the other end of a stretch. */
@@ -235,6 +242,7 @@ export function controlTarget(el: ElementNode, isComponent: boolean): ControlTar
     case 'select':
       return { kind: 'value', bind: hasMultiple(el) ? 'bindSelectMultiple' : 'bindSelect' };
     default:
+      if (isChoices(el)) return { kind: 'value', bind: 'bindChoices' };
       if (isRadioGroup(el)) return { kind: 'value', bind: 'bindRadioGroup' };
       // A `<fieldset>`, a `<div>`, a `<section>` — whatever the author chose. What the binding
       // adds is grouping of errors; where it lands is layout (§4.1).

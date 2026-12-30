@@ -79,13 +79,14 @@ export abstract class FudicFieldElement extends FudicControlElement {
     this.#show ??= shower(this.shadowRoot!);
     const show = this.#show;
     const field = this.field();
-    if (field?.type === 'checkbox') (this.#mixed ??= mixed(field))();
+    if (field?.type === 'checkbox' && field === this.target()) (this.#mixed ??= mixed(field))();
     if ((count === null && show === null) || field === null) return;
+    const target = this.target()!;
     const { control } = this;
     const tell = (): void => {
       const value = control === null ? undefined : control();
-      const text = control === null ? field.value : String(value ?? '');
-      show?.(field, text, value);
+      const text = control === null ? this.value : String(value ?? '');
+      show?.(target, text, value);
       const { length } = text;
       // A date that is half written has no value, and it is not empty.
       count?.(length === 0 && field.validity.badInput ? 1 : length);
@@ -95,10 +96,10 @@ export abstract class FudicFieldElement extends FudicControlElement {
     this.#counting?.();
     const off = control === null ? null : effect(tell);
     const heard = ['input', 'focusout'];
-    for (const type of heard) field.addEventListener(type, tell);
+    for (const type of heard) target.addEventListener(type, tell);
     this.#counting = () => {
       off?.();
-      for (const type of heard) field.removeEventListener(type, tell);
+      for (const type of heard) target.removeEventListener(type, tell);
     };
   }
 
@@ -153,7 +154,7 @@ export abstract class FudicFieldElement extends FudicControlElement {
     if (field === null || this.control !== null) return;
     resetField(field);
     this.#count?.(this.value.length);
-    this.#show?.(this.field()!, this.value);
+    this.#show?.(field, this.value);
     report(this, this.internals, field, this.#message());
     this.#page.answer(field);
     this.#page.tell(field, '');

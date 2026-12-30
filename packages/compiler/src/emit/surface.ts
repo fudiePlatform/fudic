@@ -65,6 +65,7 @@ const FIELDS = new Set(['input', 'select', 'textarea', 'fieldset']);
  * - the counter of a field (`data-count`): `data-over`, once it is past its limit;
  * - a slider: `aria-valuetext`, where it is with its unit, and `data-ready`, once its component moves it;
  * - what shows a field (`data-shown`): `data-empty`, while there is nothing in it;
+ * - what is of no use at a limit of the field (`data-off-at`): `inert`;
  * - a custom element: `data-fud-adopt` and `data-fud-id`, the adoption and hydration markers, and
  *   `form`, on the native button a component that sends its form gives it;
  * - every element: `data-fud-space`, which the whitespace model may write.
@@ -86,6 +87,7 @@ export function frameworkAttributesOf(el: ElementNode, sealed = false): readonly
   if (named.has('data-count')) out.push('data-over');
   if (isRange(el)) out.push('aria-valuetext', 'data-ready');
   if (named.has('data-shown')) out.push('data-empty');
+  if (named.has('data-off-at')) out.push('inert');
   if (name.includes('-')) out.push('data-fud-adopt', 'data-fud-id', 'form');
   out.push(SPACE_ATTR);
   return out;

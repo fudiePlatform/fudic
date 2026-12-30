@@ -114,4 +114,22 @@ describe('a bound field, as the server paints it', () => {
     // With no field, there is nothing to say.
     expect(paint('<b data-shown="km">own</b>', of('Ana'))).toContain('>own</b>');
   });
+
+  it('ticks the options of a group that may be one or several', () => {
+    const options = '<fieldset data-choices control=@ctrl>@foreach (const v of ["a", "b", "c"]) key (v) { <input type=@type value=@v checked=@(v === value)> }</fieldset>';
+    const chosen = (html: string): string[] => [...html.matchAll(/value="(\w)" checked=""/gu)].map(([, v]) => v!);
+    expect(chosen(paint(options, of(['a', 'c']), { type: 'checkbox', value: 'b' }))).toEqual(['a', 'c']);
+    expect(chosen(paint(options, of('c'), { type: 'radio', value: 'b' }))).toEqual(['c']);
+    expect(chosen(paint(options, undefined, { type: 'radio', value: 'b' }))).toEqual(['b']);
+    expect(chosen(paint('<fieldset data-choices control=@ctrl><input type="checkbox"></fieldset>', of([])))).toEqual([]);
+  });
+
+  it('puts out of use what is of none at the limit of its field, that is never empty', () => {
+    const stepper = '<input type="number" value=@value data-least="1" control=@ctrl><b data-off-at="1"></b><i data-off-at=@type></i>';
+    expect(paint(stepper, of(null))).toContain('value="1"');
+    expect(paint(stepper, of(null))).toContain('<b data-off-at="1" inert="">');
+    expect(paint(stepper, of(3), { type: '3' })).toContain('<b data-off-at="1"></b><i data-off-at="3" inert="">');
+    expect(paint(stepper, undefined, { value: 1 })).toContain('<b data-off-at="1" inert=""></b><i></i>');
+    expect(paint('<input type="number" control=@ctrl><b data-off-at="1"></b>', undefined)).toContain('<b data-off-at="1"></b>');
+  });
 });

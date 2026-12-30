@@ -6,6 +6,7 @@
  */
 
 import type { Cleanup } from '@fudic/core';
+import { chosenIn, isMany, isMissing } from './choices.js';
 import { fieldIn, radiosIn, type FieldTarget, type NativeField } from './field.js';
 import { placesOf, rangesOf } from './ranges.js';
 import type { PageError } from './page-error.js';
@@ -19,9 +20,10 @@ const isOff = (target: FieldTarget, field: NativeField | null): boolean => targe
 function sentBy(target: FieldTarget, name: string | null): File | string | FormData | null {
   const field = fieldIn(target);
   if (field === null || isOff(target, field)) return null;
-  if (isTicked(field)) return (field as HTMLInputElement).checked ? field.value : null;
-  const many =
-    field.type === 'file'
+  if (isTicked(field) && !isMany(target)) return (field as HTMLInputElement).checked ? field.value : null;
+  const many = isMany(target)
+    ? chosenIn(target)
+    : field.type === 'file'
       ? [...(field as HTMLInputElement).files!]
       : field.type === 'select-multiple'
         ? [...(field as HTMLSelectElement).selectedOptions].map((option) => option.value)
@@ -38,6 +40,18 @@ function sentBy(target: FieldTarget, name: string | null): File | string | FormD
 
 /** What the browser may find wrong with a field, by the name `validity` gives it. */
 const FLAWS = ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooShort', 'tooLong', 'rangeUnderflow', 'rangeOverflow', 'stepMismatch', 'badInput'] as const;
+
+/** What is wrong with it: of several boxes, that there is none, which the browser does not know. */
+const validityOf = (target: FieldTarget, field: NativeField): Partial<ValidityState> =>
+  isMany(target) ? { valid: !isMissing(target), valueMissing: isMissing(target) } : field.validity;
+
+/** What the browser says, in its language, of a box that has to be ticked. */
+function wordsForNone(): string {
+  const box = document.createElement('input');
+  box.type = 'checkbox';
+  box.required = true;
+  return box.validationMessage;
+}
 
 /** A limit of the field as it is read, and not as it is written: a day, in the language of the page. */
 function limitOf(field: NativeField, name: 'min' | 'max'): string {
@@ -63,18 +77,21 @@ function limitOf(field: NativeField, name: 'min' | 'max'): string {
  */
 function wrongWith(target: FieldTarget, message: HTMLElement | null): string {
   const field = fieldIn(target);
-  if (field === null || isOff(target, field) || field.validity.valid) return '';
-  const flaw = FLAWS.find((name) => field.validity[name]);
+  if (field === null || isOff(target, field)) return '';
+  const validity = validityOf(target, field);
+  if (validity.valid) return '';
+  const flaw = FLAWS.find((name) => validity[name]);
   const words = flaw === undefined ? undefined : message?.dataset[flaw];
-  return words?.replace(/%(min|max)\b/gu, (_, name: 'min' | 'max') => limitOf(field, name)) || field.validationMessage;
+  return words?.replace(/%(min|max)\b/gu, (_, name: 'min' | 'max') => limitOf(field, name)) || field.validationMessage || wordsForNone();
 }
 
 /** Tells the form what the field holds now, and whether it is valid. */
 export function report(host: HTMLElement, internals: ElementInternals, target: FieldTarget, message: HTMLElement | null): void {
   const field = fieldIn(target);
   internals.setFormValue(sentBy(target, host.getAttribute('name')));
-  if (field === null || isOff(target, field) || field.validity.valid) internals.setValidity({});
-  else internals.setValidity(field.validity, wrongWith(target, message), field);
+  const validity = field === null ? null : validityOf(target, field);
+  if (field === null || isOff(target, field) || validity!.valid) internals.setValidity({});
+  else internals.setValidity(validity!, wrongWith(target, message), field);
 }
 
 /** The form whose button is being pressed: what the browser checks now, it checks to send it. */

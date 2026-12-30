@@ -997,3 +997,72 @@ describe('the palette beside the code of a colour', () => {
     expect(palette(el).value).toBe('#112233');
   });
 });
+
+describe('a group where several can be chosen', () => {
+  const BOXES = (attrs = '', first = '', second = ''): string =>
+    `<fieldset id="f" data-choices ${attrs}><input type="checkbox" value="a" ${first}><input type="checkbox" value="b" ${second}><input type="checkbox" value="c"></fieldset><p id="m"></p>`;
+  const boxes = (el: Host) => [...el.shadowRoot!.querySelectorAll('input')];
+  const press = (box: HTMLInputElement, on = true): void => {
+    box.checked = on;
+    for (const type of ['input', 'change']) box.dispatchEvent(new Event(type, { bubbles: true }));
+  };
+  const sent = (value: unknown): unknown => (value as FormData | null)?.getAll('x');
+
+  it('sends each one under its name, nothing with none, and a reset puts them back', () => {
+    const { el, said } = host(BOXES('', 'checked'));
+    press(boxes(el)[2]!);
+    expect([el.value, sent(said().value)]).toEqual(['a,c', ['a', 'c']]);
+    press(boxes(el)[0]!, false);
+    press(boxes(el)[2]!, false);
+    expect([el.value, said().value]).toEqual(['', null]);
+    el.formResetCallback();
+    expect(sent(said().value)).toEqual(['a']);
+  });
+
+  it('asks for one at least, in the words of its author or in the ones of the browser', () => {
+    const native = vi.spyOn(HTMLInputElement.prototype, 'validationMessage', 'get').mockReturnValue('Tick it');
+    const { el, field, said } = host(BOXES('data-required'));
+    expect(said()).toMatchObject({ valid: false, message: 'Tick it' });
+    boxes(el)[0]!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    press(boxes(el)[1]!);
+    expect(said().valid).toBe(true);
+    expect(field.hasAttribute('aria-invalid')).toBe(false);
+    native.mockRestore();
+  });
+
+  it('with as many as it takes, the rest go off, and come back when one is left', () => {
+    const { el, field } = host(BOXES('data-most="1"', '', 'disabled'));
+    const off = (): boolean[] => boxes(el).map((box) => box.disabled);
+    expect(off()).toEqual([false, true, false]);
+    press(boxes(el)[0]!);
+    expect(off()).toEqual([false, true, true]);
+    press(boxes(el)[0]!, false);
+    // The one its author put out of use stays so.
+    expect(off()).toEqual([false, true, false]);
+    press(boxes(el)[0]!);
+    field.removeAttribute('data-most');
+    el.u([]);
+    expect(off()).toEqual([false, true, false]);
+  });
+
+  it('counts the ones of its control', () => {
+    const { it: node } = formOf({ it: control<readonly string[]>(['a']) });
+    const { el } = host(BOXES('data-most="1"'), [node]);
+    expect(boxes(el).map((box) => box.disabled)).toEqual([false, true, true]);
+    node.set([]);
+    expect(boxes(el).map((box) => box.disabled)).toEqual([false, false, false]);
+  });
+});
+
+describe('what is of no use at a limit', () => {
+  it('goes off there, and not when it is empty', () => {
+    const { el, field, edit } = host('<input id="f" type="number" value="1"><b data-off-at="1"></b><i data-off-at="3"></i>');
+    const off = (): boolean[] => ['b', 'i'].map((tag) => el.shadowRoot!.querySelector<HTMLElement>(tag)!.inert);
+    expect(off()).toEqual([true, false]);
+    edit(() => (field.value = '3'));
+    expect(off()).toEqual([false, true]);
+    edit(() => (field.value = ''));
+    expect(off()).toEqual([false, false]);
+  });
+});

@@ -145,8 +145,8 @@ export interface ControlPlan {
    * links to (`fud-c-…`).
    */
   readonly ids: ReadonlyMap<ElementNode, string>;
-  /** The elements that show the field somewhere else, `data-shown` or `data-count`: the node of that field. */
-  readonly shown: ReadonlyMap<ElementNode, string>;
+  /** The elements that go with what the field holds, `data-shown`, `data-count` or `data-off-at`: the node of that field, and the field. */
+  readonly shown: ReadonlyMap<ElementNode, { readonly node: string; readonly field: ElementNode }>;
   /** The id its author's `shadowrootreferencetarget` names on the root template, or `null`. */
   readonly field: string | null;
 }
@@ -337,10 +337,11 @@ export function planControls(
     });
   }
   for (const { el, target, node } of found) {
-    if (target.kind !== 'value' || target.bind !== 'bindRadioGroup') continue;
+    if (target.kind !== 'value' || (target.bind !== 'bindRadioGroup' && target.bind !== 'bindChoices')) continue;
+    const many = target.bind === 'bindChoices';
     walkElements(el.children, (radio) => {
-      if (!isRadio(radio) || sites.has(radio)) return;
-      const bind = { kind: 'value', bind: 'bindRadio' } as const;
+      if (!(many ? radio.name.toLowerCase() === 'input' : isRadio(radio)) || sites.has(radio)) return;
+      const bind = { kind: 'value', bind: many ? 'bindChoices' : 'bindRadio' } as const;
       sites.set(radio, { target: bind, node, marker: null, describedBy: '', noValidate: false, bind: null, group: [], inGroup: true });
     });
   }
@@ -355,19 +356,19 @@ export function planControls(
     });
   }
   // Whose field it is there is no doubt of when there is only one.
-  const shown = new Map<ElementNode, string>();
-  const fields = new Set(found.flatMap(({ target, node }) => (target.kind === 'value' ? [node] : [])));
+  const shown = new Map<ElementNode, { readonly node: string; readonly field: ElementNode }>();
+  const fields = found.filter(({ target }) => target.kind === 'value');
   const [only] = fields;
-  if (only !== undefined && fields.size === 1) {
+  if (only !== undefined && fields.every(({ node }) => node === only.node)) {
     walkElements(roots, (el) => {
-      if (SHOWN.some((name) => hasAttribute(el, name))) shown.set(el, only);
+      if (SHOWN.some((name) => hasAttribute(el, name))) shown.set(el, { node: only.node, field: only.el });
     });
   }
   return { sites, markers, ids, shown, field: bridge?.id ?? null };
 }
 
 /** The marks of an element that shows what a field says. */
-export const SHOWN = ['data-shown', 'data-count'] as const;
+export const SHOWN = ['data-shown', 'data-count', 'data-off-at'] as const;
 
 /** Whether the template reads `form.$issues()`. */
 function paintsIssues(source: string, roots: readonly HtmlContent[], form: string): boolean {
