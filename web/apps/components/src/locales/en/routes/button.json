@@ -102,29 +102,35 @@
       "where": "src/routes/button.fud",
       "at": 16
     },
+    "bfb3415f": {
+      "source": "El <0>indicador de espera</0> lo pones tú, en <1>slot=\"start\"</1>. Ahí no necesita nombre: ya lo dice el botón.",
+      "translation": "You put the <0>spinner</0>, in <1>slot=\"start\"</1>. It needs no name there: the button already says it.",
+      "where": "src/routes/button.fud",
+      "at": 17
+    },
     "ab465d35": {
       "source": "Para enviarlo está el <0>botón de enviar</0>, y para vaciarlo, el <1>botón de vaciar</1>. Tienen las mismas props y los mismos slots, y se ven igual.",
       "translation": "To send it there is the <0>submit button</0>, and to empty it, the <1>reset button</1>. They have the same props and the same slots, and they look the same.",
       "where": "src/routes/button.fud",
-      "at": 17
+      "at": 18
     },
     "f9eea0ca": {
       "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
       "translation": "<0>Events</0>: listening from the view, and <1>$value</1>.",
       "where": "src/routes/button.fud",
-      "at": 18
+      "at": 19
     },
     "4396fd23": {
       "source": "<0>Los iconos</0>: usar los de la guía y añadir los tuyos.",
       "translation": "<0>Icons</0>: using the ones of the guide and adding yours.",
       "where": "src/routes/button.fud",
-      "at": 19
+      "at": 20
     },
     "b3921883": {
       "source": "<0>La guía de estilos</0>: los tokens con los que se dibuja, y cómo hacerlos tuyos.",
       "translation": "<0>The style guide</0>: the tokens it is drawn with, and how to make them yours.",
       "where": "src/routes/button.fud",
-      "at": 20
+      "at": 21
     }
   }
 }

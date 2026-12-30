@@ -53,7 +53,7 @@ criterion loading-screen-readers-are-told
     props loading
   then
     text role:status "Sending"
-    visible fud-spinner
+    visible i
 
 criterion there-is-one-button-and-no-other
   given

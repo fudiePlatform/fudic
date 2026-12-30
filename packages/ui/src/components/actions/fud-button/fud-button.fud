@@ -1,5 +1,3 @@
-<link rel="component" href="../../feedback/fud-spinner/fud-spinner.fud">
-
 @code {
   /**
    * A button for an action on the page. It is a native `<button>`, and it downloads no code: the
@@ -14,7 +12,7 @@
     size?: "sm" | "md" | "lg";
     /** Takes the button out of use, and out of the tab order. */
     disabled?: boolean;
-    /** What it started is on its way: the spinner takes the place of `start`, and the focus stays. A press still reaches the page, which knows what is running. */
+    /** What it started is on its way: the focus stays, and a screen reader is told. Put your spinner in `slot="start"`. A press still reaches the page, which knows what is running. */
     loading?: boolean;
     /** What a screen reader says while it is loading, in the language of the page. */
     loadingLabel?: string;
@@ -61,11 +59,7 @@
       aria-label=@(label !== "" ? label : undefined)
       aria-disabled=@(loading ? "true" : undefined)
       disabled=@disabled>
-      @if (loading) {
-        <fud-spinner></fud-spinner>
-      } else {
-        <slot name="start"></slot>
-      }
+      <slot name="start"></slot>
       <slot></slot>
       <slot name="end"></slot>
     </button>
