@@ -1,17 +1,5 @@
 {
   "routes/docs/architecture/hydration.fud": {
-    "11469695": {
-      "source": "<0>Normal</0>: lo que importa <1>fudic-main.js</1>, que es lo que escucha el primer gesto. El <2>103 Early Hints</2> lleva la misma lista.",
-      "translation": "<0>Normal</0>: what <1>fudic-main.js</1> imports, which is what listens for the first gesture. The <2>103 Early Hints</2> carries the same list.",
-      "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 36
-    },
-    "53045903": {
-      "source": "<0>fudic-main.js</0> escucha los eventos en fase de captura, sin descargar ningún componente. El resto de su trabajo espera a que el navegador esté libre.",
-      "translation": "<0>fudic-main.js</0> listens for events in the capture phase, without downloading any component. The rest of its work waits until the browser is idle.",
-      "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 25
-    },
     "3eb0d585": {
       "source": "Cuándo despierta un componente · Fudic",
       "translation": "When a component wakes up · Fudic",
@@ -162,6 +150,12 @@
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 24
     },
+    "f74174b4": {
+      "source": "Un script pequeño, escrito en el <0><head></0>, escucha los eventos en fase de captura desde antes de que la página se vea. Guarda los que llegan pronto y se los entrega a <1>fudic-main.js</1> en cuanto está listo. No hay otro escuchador, y no se descarga ningún componente.",
+      "translation": "A small script, written in the <0><head></0>, listens for events in the capture phase from before the page shows. It keeps the ones that come early and hands them to <1>fudic-main.js</1> as soon as it is ready. There is no other listener, and no component is downloaded.",
+      "where": "src/routes/docs/architecture/hydration.fud",
+      "at": 25
+    },
     "2994d848": {
       "source": "Cuando la primera instancia de un tag entra en pantalla, el chunk de ese tag se descarga en segundo plano.",
       "translation": "When the first instance of a tag enters the viewport, that tag''s chunk downloads in the background.",
@@ -210,9 +204,9 @@
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 33
     },
-    "20806bcc": {
-      "source": "Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no carga ni el runtime. Lo cuenta <0>Qué la hace rápida</0>.",
-      "translation": "Each N3 component is a separate chunk, and Fudic''s runtime is served in pieces: each route requests only the ones it uses. A page with no N3 at all doesn''t even load the runtime. <0>What makes it fast</0> covers it.",
+    "8bd33684": {
+      "source": "Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no lleva ni el runtime ni el script que escucha: ni un byte de JavaScript de hidratación. Lo cuenta <0>Qué la hace rápida</0>.",
+      "translation": "Each N3 component is a separate chunk, and Fudic''s runtime is served in pieces: each route requests only the ones it uses. A page with nothing N3 carries neither the runtime nor the script that listens: not one byte of hydration JavaScript. <0>What makes it fast</0> covers it.",
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 34
     },
@@ -221,6 +215,12 @@
       "translation": "The <0><head></0> preloads the page at two priorities:",
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 35
+    },
+    "bd64f9ca": {
+      "source": "<0>Normal</0>: lo que importa <1>fudic-main.js</1>, que es quien atiende el primer gesto. El <2>103 Early Hints</2> lleva la misma lista.",
+      "translation": "<0>Normal</0>: what <1>fudic-main.js</1> imports, which is what handles the first gesture. The <2>103 Early Hints</2> carries the same list.",
+      "where": "src/routes/docs/architecture/hydration.fud",
+      "at": 36
     },
     "c38becc6": {
       "source": "<0>Baja</0>: los chunks de lo que despierta al cargar, con sus piezas. Hacen falta cuando el navegador queda libre, no antes de pintar.",

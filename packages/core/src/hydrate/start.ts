@@ -36,7 +36,6 @@ import { createCascade } from './cascade.js';
 import { createBusPrehydrator } from './bus.js';
 import { createCapturer } from './capture.js';
 import { createEnter } from './enter.js';
-import { doneBefore, type Held } from './before.js';
 import {
   deferredOnce,
   importDeferred,
@@ -138,7 +137,6 @@ export function startHydration(
   hands: GestureHands,
   early: readonly PartBlock[],
   earlyDone: () => boolean,
-  held: readonly Held[] = [],
 ): Started {
   const doc = options.document ?? document;
   const registry = options.registry ?? browserRegistry;
@@ -516,8 +514,5 @@ export function startHydration(
     capturer(event);
   };
   doc.dispatchEvent(new CustomEvent(READY_EVENT));
-  // Once this has returned and `capture` is in use, and before what the first half holds, which
-  // the user did later: that waits for the promise of this very call.
-  queueMicrotask(doneBefore(doc, held));
   return { cells, capture, onPart, onPartsDone, formReady };
 }

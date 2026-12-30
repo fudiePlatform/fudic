@@ -1,17 +1,5 @@
 {
   "routes/docs/architecture/hydration.fud": {
-    "11469695": {
-      "source": "<0>Normal</0>: lo que importa <1>fudic-main.js</1>, que es lo que escucha el primer gesto. El <2>103 Early Hints</2> lleva la misma lista.",
-      "translation": "<0>Normal</0>: lo que importa <1>fudic-main.js</1>, que es lo que escucha el primer gesto. El <2>103 Early Hints</2> lleva la misma lista.",
-      "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 36
-    },
-    "53045903": {
-      "source": "<0>fudic-main.js</0> escucha los eventos en fase de captura, sin descargar ningún componente. El resto de su trabajo espera a que el navegador esté libre.",
-      "translation": "<0>fudic-main.js</0> escucha los eventos en fase de captura, sin descargar ningún componente. El resto de su trabajo espera a que el navegador esté libre.",
-      "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 25
-    },
     "3eb0d585": {
       "source": "Cuándo despierta un componente · Fudic",
       "translation": "Cuándo despierta un componente · Fudic",
@@ -162,6 +150,12 @@
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 24
     },
+    "f74174b4": {
+      "source": "Un script pequeño, escrito en el <0><head></0>, escucha los eventos en fase de captura desde antes de que la página se vea. Guarda los que llegan pronto y se los entrega a <1>fudic-main.js</1> en cuanto está listo. No hay otro escuchador, y no se descarga ningún componente.",
+      "translation": "Un script pequeño, escrito en el <0><head></0>, escucha los eventos en fase de captura desde antes de que la página se vea. Guarda los que llegan pronto y se los entrega a <1>fudic-main.js</1> en cuanto está listo. No hay otro escuchador, y no se descarga ningún componente.",
+      "where": "src/routes/docs/architecture/hydration.fud",
+      "at": 25
+    },
     "2994d848": {
       "source": "Cuando la primera instancia de un tag entra en pantalla, el chunk de ese tag se descarga en segundo plano.",
       "translation": "Cuando la primera instancia de un tag entra en pantalla, el chunk de ese tag se descarga en segundo plano.",
@@ -210,9 +204,9 @@
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 33
     },
-    "20806bcc": {
-      "source": "Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no carga ni el runtime. Lo cuenta <0>Qué la hace rápida</0>.",
-      "translation": "Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no carga ni el runtime. Lo cuenta <0>Qué la hace rápida</0>.",
+    "8bd33684": {
+      "source": "Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no lleva ni el runtime ni el script que escucha: ni un byte de JavaScript de hidratación. Lo cuenta <0>Qué la hace rápida</0>.",
+      "translation": "Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no lleva ni el runtime ni el script que escucha: ni un byte de JavaScript de hidratación. Lo cuenta <0>Qué la hace rápida</0>.",
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 34
     },
@@ -221,6 +215,12 @@
       "translation": "El <0><head></0> precarga la página en dos prioridades:",
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 35
+    },
+    "bd64f9ca": {
+      "source": "<0>Normal</0>: lo que importa <1>fudic-main.js</1>, que es quien atiende el primer gesto. El <2>103 Early Hints</2> lleva la misma lista.",
+      "translation": "<0>Normal</0>: lo que importa <1>fudic-main.js</1>, que es quien atiende el primer gesto. El <2>103 Early Hints</2> lleva la misma lista.",
+      "where": "src/routes/docs/architecture/hydration.fud",
+      "at": 36
     },
     "c38becc6": {
       "source": "<0>Baja</0>: los chunks de lo que despierta al cargar, con sus piezas. Hacen falta cuando el navegador queda libre, no antes de pintar.",

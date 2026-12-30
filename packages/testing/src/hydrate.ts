@@ -8,6 +8,7 @@
  * Every import is tracked, so a gesture can wait for it (§4.7).
  */
 
+import { listen } from '@fudic/dom';
 import { installHydration, PART_ATTR, readParts, ROUTE_BLOCK, signal, type HydrationOptions } from '@fudic/core';
 import { browserDom } from '@fudic/dom';
 import { track } from './pending.js';
@@ -99,6 +100,8 @@ export function resolverOf(chunks: ChunkMap): (name: string) => string {
  */
 export function hydrate(root: HTMLElement, chunks: ChunkMap, providers: readonly ProviderOverride[]): void {
   const resolveChunk = resolverOf(chunks);
+  // What a page that hydrates has in its `<head>`: a mounted component has none.
+  listen(root);
   installHydration({
     root,
     document,

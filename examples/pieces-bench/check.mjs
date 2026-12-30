@@ -131,6 +131,10 @@ const EXCEPTIONS = {
       why: 'The value a render writes in a bound field. Only what paints calls it: the server, and the Service Worker, whose build carries it inside its own chunks. In the page the field is painted by its binder.',
     },
     {
+      match: /^@fudic\/dom:src\/listen(er)?\.ts:/,
+      why: 'The listener of the gestures: the renderer writes it in the `<head>` of a page that hydrates, and `@fudic/testing` calls it, having no `<head>`. No module of a page imports it.',
+    },
+    {
       match: /^@fudic\/dom:src\/(url\.ts:(isTrustedUrl|safeUrl|guardUrl|iconUrl|INERT_URL)|html\.ts:(isTrustedHtml|htmlOf)|attrs\.ts:|classes\.ts:|escape\.ts:|styles\.ts:)/,
       why: 'The adapter\'s own helpers: `dom/browser` and the renderer call them inside themselves (`styles` is the text a `style:` writes, finding 6), and the emit reaches the guard as `io.guardUrl`, never by name. The escape is the serializer\'s and the compiler\'s, which writes templates with it at build time. What an author imports — `trustedUrl`, `trustedHtml` — is published from `dom/browser`.',
     },

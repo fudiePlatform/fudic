@@ -13,6 +13,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { GESTURE_LISTENER } from '@fudic/dom';
 import { resolveDocument } from '../../src/emit/resolve.js';
 import { emitComponentModule, emitRouteModule } from '../../src/emit/index.js';
 import type { LinkedApi, ResolveIo } from '../../src/types/io.js';
@@ -593,6 +594,7 @@ describe('an @await inside nested elements: blocks and markers where the tree pu
     const html = await rest(
       chunks(streamOf(page({ users: Promise.resolve({ ok: ['a', 'b'] }), stats: Promise.resolve({ ok: 3 }) }, partsIo()))),
     );
-    expect(html).toBe(expected);
+    // The listener of the gestures goes before the runtime of any page that hydrates.
+    expect(html.replace(`<script>${GESTURE_LISTENER}</script>`, '')).toBe(expected);
   });
 });

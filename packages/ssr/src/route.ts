@@ -4,7 +4,7 @@
  * a render answers with (SDD-95 §4.8). A route module hands over its page and its constants.
  */
 
-import { escapeAttr } from '@fudic/dom';
+import { escapeAttr, GESTURE_LISTENER } from '@fudic/dom';
 import { htmlStream, type HtmlWriter } from './writer.js';
 
 /** The URLs of the main-thread entries a page loads (BUG-31 §T1), as the build assembled them. */
@@ -116,6 +116,10 @@ function pageIo(route: RouteModule, ctx: RenderContext): PageIo {
  * URL with its preloads. A page in parts runs it `async`: a plain module waits for the whole
  * document, and the parts are the point.
  *
+ * A page that hydrates also carries the listener that keeps the gestures of the user until the
+ * runtime arrives: inside, so that nothing can be pressed before it. One that does not hydrate has
+ * neither: not one byte of script.
+ *
  * `boot` rides every page (fudic is offline-first, so the Service Worker is registered whether or
  * not the page has JavaScript of its own); empty means the project has no worker, and then there
  * is no tag. Neither entry is preloaded and its PIECES are: a preload of a file whose `<script>`
@@ -129,6 +133,7 @@ function runtimeHead(runtime: RuntimeInfo, inline: boolean, hydrates: boolean, p
   const main = `<script type="module"${parted ? ' async' : ''}${nonce}`;
   let head = runtime.boot === '' ? '' : `<script type="module"${nonce} src="${runtime.boot}"></script>`;
   if (!hydrates) return head;
+  head += `<script${nonce}>${GESTURE_LISTENER}</script>`;
   if (inline) return head + (runtime.inline === '' ? `${main} src="${runtime.main}"></script>` : `${main}>${runtime.inline}</script>`);
   const preload = runtime.pieces.length === 0 ? [] : [runtime.main, ...runtime.pieces];
   for (const url of preload) head += `<link rel="modulepreload"${nonce} href="${url}">`;

@@ -6,7 +6,7 @@
 
 import { beforeEach, describe, expect, it } from 'vitest';
 import { browserDom } from '@fudic/dom';
-import { installHydration } from '../../src/hydrate/install.js';
+import { installHydration } from './_install.js';
 import { signal } from '../../src/signal.js';
 import { host, publish, START_NOW, TestRegistry, type PagePayload } from './_page.js';
 

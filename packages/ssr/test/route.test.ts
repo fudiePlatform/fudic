@@ -4,6 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { GESTURE_LISTENER } from '@fudic/dom';
 import {
   alternatesHtml,
   renderRoute,
@@ -140,7 +141,12 @@ describe('renderRoute: what the page is handed', () => {
 });
 
 describe('io.head: the runtime’s tags', () => {
-  async function head(
+  /** The tags, without the listener every page that hydrates carries: its own test looks at it. */
+  async function head(...args: Parameters<typeof whole>): Promise<string> {
+    return (await whole(...args)).replace(/<script(?: nonce="N")?>\(function.*?<\/script>/u, '');
+  }
+
+  async function whole(
     runtime: RuntimeInfo | undefined,
     inline: boolean,
     nonce = '',
@@ -153,6 +159,20 @@ describe('io.head: the runtime’s tags', () => {
   }
 
   const base: RuntimeInfo = { boot: '', main: '/m.js', pieces: [], inline: '' };
+
+  it('a page that hydrates carries the listener of the gestures, once and before the runtime', async () => {
+    for (const inline of [false, true]) {
+      const html = await whole({ ...base, inline: 'run()' }, inline, 'N');
+      expect(html.startsWith(`<script nonce="N">${GESTURE_LISTENER}</script>`)).toBe(true);
+      expect(html.split(GESTURE_LISTENER)).toHaveLength(2);
+    }
+  });
+
+  it('a page with no state carries not one byte of script', async () => {
+    for (const inline of [false, true]) {
+      expect(await whole({ ...base, pieces: ['/a.js'], later: ['/l.js'], inline: 'run()' }, inline, 'N', undefined, { hydrates: false })).toBe('');
+    }
+  });
 
   it('no runtime, no tags — even with alternates', async () => {
     expect(await head(undefined, false)).toBe('');

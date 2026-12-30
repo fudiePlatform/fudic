@@ -783,6 +783,53 @@ test.describe('fud-error', () => {
   }
 });
 
+test.describe('a gesture before the runtime arrives', () => {
+  /** The page with `core/<piece>` on its way until the answer is called. */
+  const held = async (page: Page, piece: string, url: string): Promise<() => void> => {
+    let release = (): void => undefined;
+    const arrived = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(`**/core/${piece}.js`, async (route) => {
+      await arrived;
+      await route.continue();
+    });
+    await page.goto(url, { waitUntil: 'commit' });
+    return release;
+  };
+
+  for (const piece of ['hydrate', 'start']) {
+    test(`a button pressed before core/${piece} arrives is pressed once`, async ({ page }) => {
+      const release = await held(page, piece, '/components/text-field');
+      const show = page.getByRole('button', { name: /show/iu }).first();
+      await show.click();
+      release();
+      // Pressed twice, it would be back where it was.
+      await expect(page.getByRole('button', { name: /hide/iu }).first()).toBeVisible();
+      await expect(page.locator('input[type=password]')).toHaveCount(0);
+    });
+
+    test(`a box ticked before core/${piece} arrives is ticked once`, async ({ page }) => {
+      const release = await held(page, piece, '/components/checkbox');
+      const box = page.getByRole('checkbox', { name: 'I accept the terms' });
+      const before = await box.isChecked();
+      await box.click();
+      release();
+      await expect(box).toBeChecked({ checked: !before });
+      await page.waitForTimeout(300);
+      await expect(box).toBeChecked({ checked: !before });
+    });
+  }
+
+  test('a link works though the runtime never arrives', async ({ page }) => {
+    await page.route('**/core/hydrate.js', () => undefined);
+    await page.goto('/components/error', { waitUntil: 'commit' });
+    // Inside a component, `ui-nav`, that will not come up.
+    await page.locator('ui-nav a[href="/components/button"]').click();
+    await expect(page).toHaveURL(/\/components\/button/u);
+  });
+});
+
 test.describe('fud-icon', () => {
   test('with a label it is an image with that name, and without one nobody hears it', async ({ page }) => {
     await page.goto('/components/icon');

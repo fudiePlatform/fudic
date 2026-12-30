@@ -6,7 +6,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { browserDom } from '@fudic/dom';
-import { installHydration, type HydrationOptions } from '../../src/hydrate/install.js';
+import { installHydration, listenOn, type HydrationOptions } from './_install.js';
 import { READY_EVENT, startHydration } from '../../src/hydrate/start.js';
 import type { PartBlock } from '../../src/hydrate/maps.js';
 import type { PartsOptions } from '../../src/hydrate/parts.js';
@@ -587,7 +587,8 @@ describe('a field used while the page loads', () => {
     input.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  it('before anything listens, is heard once its component is up', async () => {
+  it('before the runtime arrives, is heard once its component is up', async () => {
+    listenOn(app);
     const { input, heard, ...rest } = field();
     type(input, 'a');
     run(rest);
@@ -614,4 +615,16 @@ describe('a field used while the page loads', () => {
     input.dispatchEvent(new Event('change', { bubbles: true }));
     expect(heard).toEqual(['input d', 'change d']);
   });
+});
+
+it('a button pressed before the runtime arrives is pressed once, when its component is up', async () => {
+  listenOn(app);
+  publish({ state: [[0, 1], ['C']] });
+  document.body.appendChild(app);
+  const button = document.createElement('button');
+  host('ins-early', 0, app).shadowRoot!.appendChild(button);
+  expect(click(button).defaultPrevented).toBe(true);
+  const { trace } = run();
+  await settle();
+  expect(trace.filter((line) => line === 'handler:ins-early')).toHaveLength(1);
 });

@@ -59,7 +59,7 @@
 
 <h2 id="start">Cuándo empieza el runtime</h2>
 
-<p>El runtime de Fudic no trabaja hasta que el navegador está libre. Al cargarse solo pone sus escuchadores de clics y teclas. Lee la página, despierta lo que tiene que estar despierto al cargar y empieza a vigilar la pantalla cuando el navegador ya no tiene nada que hacer. La página ya está pintada, así que nadie espera por él.</p>
+<p>El runtime de Fudic no trabaja hasta que el navegador está libre. Mientras tanto, un script pequeño del <code>&lt;head&gt;</code> guarda los clics y las teclas, así que ninguno se pierde aunque llegue muy pronto. Después, el runtime lee la página, despierta lo que tiene que estar despierto al cargar y empieza a vigilar la pantalla cuando el navegador ya no tiene nada que hacer. La página ya está pintada, así que nadie espera por él.</p>
 
 <p>Un gesto que llega antes no espera a ese momento: arranca el runtime en el acto.</p>
 
