@@ -35,6 +35,7 @@
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#code">JavaScript</a></li>
         <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
         <li><a href="#parts">Parts</a></li>
         <li><a href="#tokens">Tokens</a></li>
         <li><a href="#docs">En la documentación</a></li>
@@ -80,9 +81,13 @@
   &#125;
 &#125;
 
-&lt;fud-search .label="Product" .wait=@@(300) .loading=@@found.pending() @@search=@@find($value)&gt;&lt;/fud-search&gt;</code></pre></ui-code>
+&lt;fud-search .label="Product" .wait=@@(300) @@search=@@find($value)&gt;
+  @@if (found.pending()) &#123;
+    &lt;fud-spinner slot="start" .size="md" .label="Searching"&gt;&lt;/fud-spinner&gt;
+  &#125;
+&lt;/fud-search&gt;</code></pre></ui-code>
 
-<p><code>.loading</code> cambia la lupa por un indicador de espera. Se puede seguir escribiendo. Di tú cuántos resultados hay, en un elemento con <code>role="status"</code>.</p>
+<p>Lo que pones en <code>slot="start"</code> ocupa el sitio de la lupa. Aquí es <a href="/components/spinner">un indicador de espera</a>, que se va en cuanto responde el servidor. Mientras tanto se puede seguir escribiendo. Di tú cuántos resultados hay, en un elemento con <code>role="status"</code>.</p>
 
 <h2 id="site">El buscador de un sitio</h2>
 <p>Con <code>.action</code>, el campo trae su propio formulario y lleva a la página de resultados. Funciona sin JavaScript.</p>
@@ -145,7 +150,7 @@
   <li>Un lector de pantalla lo anuncia como un campo de búsqueda, con su nombre y su ayuda.</li>
   <li>Con <code>.action</code> es además una región de búsqueda, a la que se puede saltar.</li>
   <li>La cruz se alcanza con el tabulador, mide 44 píxeles para el dedo y dice qué hace.</li>
-  <li>Mientras <code>.loading</code> está activo, dice que está buscando.</li>
+  <li>La lupa es un dibujo, y no se lee. Lo que pongas en su sitio lo nombras tú.</li>
   <li><code>.placeholder</code> es solo un ejemplo y se va con la primera letra. No sustituye a la etiqueta.</li>
 </ul>
 

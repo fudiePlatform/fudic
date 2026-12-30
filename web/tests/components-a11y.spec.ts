@@ -1112,7 +1112,8 @@ test.describe('fud-search', () => {
     const search = demo(page).locator('fud-search').first();
     await search.getByRole('searchbox').pressSequentially('boots');
     await expect(search.locator('fud-spinner')).toBeVisible();
-    await expect(search.getByRole('status').filter({ hasText: 'Searching…' })).toHaveCount(1);
+    await expect(search.getByRole('progressbar', { name: 'Searching' })).toBeVisible();
+    await expect(search.locator('fud-icon').first()).toBeHidden();
     await expect(demo(page).getByRole('listitem')).toHaveCount(8);
     answer();
     await expect(demo(page).getByRole('listitem')).toHaveText(['Hiking boots']);

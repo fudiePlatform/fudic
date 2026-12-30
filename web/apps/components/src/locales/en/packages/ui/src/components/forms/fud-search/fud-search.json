@@ -11,12 +11,6 @@
       "translation": "Write what you are looking for.",
       "where": "../../../packages/ui/src/components/forms/fud-search/fud-search.fud",
       "at": 1
-    },
-    "504a35cf": {
-      "source": "Searching…",
-      "translation": "Searching…",
-      "where": "../../../packages/ui/src/components/forms/fud-search/fud-search.fud",
-      "at": 2
     }
   }
 }

@@ -27,6 +27,12 @@
       "where": "src/components/demo-search/demo-search.fud",
       "at": 3
     },
+    "f9c0aeee": {
+      "source": "Searching",
+      "translation": "Searching",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 4
+    },
     "c65d8b58": {
       "source": "{n, plural, one {# product} other {# products}}",
       "translation": "{n, plural, one {# product} other {# products}}",
@@ -34,49 +40,49 @@
         "n": "found.value().length"
       },
       "where": "src/components/demo-search/demo-search.fud",
-      "at": 4
+      "at": 5
     },
     "d73cb13e": {
       "source": "No product matches. Try another word.",
       "translation": "No product matches. Try another word.",
       "where": "src/components/demo-search/demo-search.fud",
-      "at": 5
+      "at": 6
     },
     "67063d75": {
       "source": "Product count",
       "translation": "Product count",
       "where": "src/components/demo-search/demo-search.fud",
-      "at": 6
+      "at": 7
     },
     "df6cecd9": {
       "source": "Fields with * are required.",
       "translation": "Fields with * are required.",
       "where": "src/components/demo-search/demo-search.fud",
-      "at": 7
+      "at": 8
     },
     "8f558741": {
       "source": "Name of the product",
       "translation": "Name of the product",
       "where": "src/components/demo-search/demo-search.fud",
-      "at": 8
+      "at": 9
     },
     "31a2bbe3": {
       "source": "Count",
       "translation": "Count",
       "where": "src/components/demo-search/demo-search.fud",
-      "at": 9
+      "at": 10
     },
     "52b0f5cf": {
       "source": "The whole shop",
       "translation": "The whole shop",
       "where": "src/components/demo-search/demo-search.fud",
-      "at": 10
+      "at": 11
     },
     "a244af46": {
       "source": "Search the shop",
       "translation": "Search the shop",
       "where": "src/components/demo-search/demo-search.fud",
-      "at": 11
+      "at": 12
     }
   },
   "findForm.text.max-length": {

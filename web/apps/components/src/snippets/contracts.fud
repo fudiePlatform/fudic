@@ -1278,6 +1278,7 @@
 @snippet fudSearchCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-search.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/feedback/fud-spinner.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
 &lt;link rel=&quot;server&quot; href=&quot;./demo-search.fudapi&quot;&gt;
 
@@ -1336,7 +1337,11 @@
 &lt;demo-search&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p ul&quot;&gt;
     &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Products&quot;)&gt;
-      &lt;fud-search .label=@@t(&quot;Product&quot;) .help=@@t(&quot;The names are in English: try “shoes”.&quot;) .wait=@@(300) .loading=@@found.pending() @@search=@@find($value)&gt;&lt;/fud-search&gt;
+      &lt;fud-search .label=@@t(&quot;Product&quot;) .help=@@t(&quot;The names are in English: try “shoes”.&quot;) .wait=@@(300) @@search=@@find($value)&gt;
+        @@if (found.pending()) {
+          &lt;fud-spinner slot=&quot;start&quot; .size=&quot;md&quot; .label=@@t(&quot;Searching&quot;)&gt;&lt;/fud-spinner&gt;
+        }
+      &lt;/fud-search&gt;
       &lt;p role=&quot;status&quot;&gt;@@t(&quot;{n, plural, one {# product} other {# products}}&quot;, { n: found.value().length })&lt;/p&gt;
       &lt;ul&gt;
         @@foreach (const product of found.value()) key (product.code) {
@@ -1376,7 +1381,6 @@
 <tr role="row"><th role="rowheader" scope="row"><code>action</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The page of the results. With it, it is the search of a site and brings its own form.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>param</code></th><td role="cell"><code>string</code></td><td role="cell"><span class="contract-default"><code>&quot;q&quot;</code></span></td><td role="cell">What it is called in the address of the results, with <code>action</code>: <code>q</code> in <code>/shop?q=shoes</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>wait</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The milliseconds without writing after which it fires <code>search</code>. Without it, only Enter and the cross do.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>loading</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">The results are on their way: a spinner takes the place of the magnifier. The user can go on writing.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>placeholder</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">An example of what can be looked for. It goes away with the first key, so it is never the name of the field.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name.</td></tr>
@@ -1388,6 +1392,9 @@
 <tr role="row"><th role="rowheader" scope="row"><code>clearLabel</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What a screen reader says of the cross. Without it, &quot;Clear&quot;, in the language of the page.</td></tr>
 </tbody>
 </table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li><code>start</code></li></ul>
 
 <h2 id="parts">Parts</h2>
 <ul><li><code>label</code></li><li><code>box</code></li><li><code>input</code></li><li><code>clear</code></li><li><code>help</code></li><li><code>error</code></li></ul>

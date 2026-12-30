@@ -1,6 +1,5 @@
 <link rel="component" href="../fud-error/fud-error.fud">
 <link rel="component" href="../../actions/fud-button/fud-button.fud">
-<link rel="component" href="../../feedback/fud-spinner/fud-spinner.fud">
 <link rel="component" href="../../media/fud-icon/fud-icon.fud">
 
 @code {
@@ -16,6 +15,9 @@
    *
    * There, `search` fires before leaving the page. Call `preventDefault()` on it to stay, and show the
    * results yourself.
+   *
+   * What goes in `slot="start"` takes the place of the magnifier. While the results are on their way, put
+   * your spinner there: `<fud-spinner slot="start" .label="Searching">`.
    */
   import type { Control } from "@fudic/forms";
 
@@ -26,7 +28,6 @@
     action,
     param = "q",
     wait,
-    loading = false,
     value,
     placeholder,
     help,
@@ -49,8 +50,6 @@
     param?: string;
     /** The milliseconds without writing after which it fires `search`. Without it, only Enter and the cross do. */
     wait?: number;
-    /** The results are on their way: a spinner takes the place of the magnifier. The user can go on writing. */
-    loading?: boolean;
     /** What it starts with, and what a reset goes back to. With a control, the form says it. */
     value?: string;
     /** An example of what can be looked for. It goes away with the first key, so it is never the name of the field. */
@@ -120,8 +119,7 @@
     input::-webkit-search-decoration {
       display: none;
     }
-    .drawing {
-      display: flex;
+    slot fud-icon {
       flex: none;
       color: var(--guide-muted);
     }
@@ -177,13 +175,7 @@
         <form id="go" action=@action @submit=@leave></form>
       }
       <div class="box" part="box">
-        <span class="drawing">
-          @if (loading) {
-            <fud-spinner .size="md"></fud-spinner>
-          } else {
-            <fud-icon .name="search" .size="md"></fud-icon>
-          }
-        </span>
+        <slot name="start"><fud-icon .name="search" .size="md"></fud-icon></slot>
         <input
           ref=@field
           id="field"
@@ -223,7 +215,6 @@
           data-value-missing=@t("Write what you are looking for.")
           error=@ctrl>@error</fud-error>
       </div>
-      <div class="unseen" role="status">@(loading ? t("Searching…") : "")</div>
     </div>
   </template>
 </fud-search>

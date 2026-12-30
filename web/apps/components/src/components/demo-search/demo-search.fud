@@ -1,5 +1,6 @@
 <link rel="component" href="@fudic/ui/forms/fud-search.fud">
 <link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/feedback/fud-spinner.fud">
 <link rel="component" href="@fudic/ui/actions/fud-submit.fud">
 <link rel="server" href="./demo-search.fudapi">
 
@@ -58,7 +59,11 @@
 <demo-search>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p ul">
     <search class="part" aria-label=@t("Products")>
-      <fud-search .label=@t("Product") .help=@t("The names are in English: try “shoes”.") .wait=@(300) .loading=@found.pending() @search=@find($value)></fud-search>
+      <fud-search .label=@t("Product") .help=@t("The names are in English: try “shoes”.") .wait=@(300) @search=@find($value)>
+        @if (found.pending()) {
+          <fud-spinner slot="start" .size="md" .label=@t("Searching")></fud-spinner>
+        }
+      </fud-search>
       <p role="status">@t("{n, plural, one {# product} other {# products}}", { n: found.value().length })</p>
       <ul>
         @foreach (const product of found.value()) key (product.code) {

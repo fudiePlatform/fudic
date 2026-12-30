@@ -13,7 +13,7 @@ export default {
   example: { label, placeholder: 'Running shoes' },
   waits: { label, wait: 300 },
   waitsLong: { label, wait: 2500 },
-  loading: { label, loading: true },
+  waiting: { label, $content: '<b slot="start" role="progressbar" aria-label="Searching">…</b>' },
   disabled: { label, value: 'shoes', disabled: true },
   spanish: { label, value: 'zapatos', clearLabel: 'Borrar' },
   site: { label, hideLabel: true, action: '/results' },

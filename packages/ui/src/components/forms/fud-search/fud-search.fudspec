@@ -185,15 +185,14 @@ criterion disabled-it-is-not-sent-and-has-no-cross
     count fud-search>fud-button 0
     text output "nothing"
 
-criterion loading-it-is-told-and-the-user-goes-on-writing
+criterion what-the-page-puts-at-the-start-takes-the-place-of-the-magnifier
   given
-    props loading
+    props waiting
   when
     focus role:searchbox/"Product"
     type role:searchbox/"Product" "boots"
   then
-    visible fud-spinner
-    says fud-search "Searching…"
+    visible role:progressbar/"Searching"
     focused role:searchbox/"Product"
     value role:searchbox/"Product" "boots"
 

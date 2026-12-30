@@ -1,4 +1,5 @@
 <link rel="component" href="./fud-search.fud">
+<link rel="component" href="../../feedback/fud-spinner/fud-spinner.fud">
 <link rel="server" href="../../../examples/find.fudapi">
 
 @code {
@@ -39,7 +40,7 @@
         <fud-search .label="Product" .required=@(true) control=@findExample.text></fud-search>
       </form>
       <fud-search .label="The whole site" .hideLabel=@(true) .action="/results" .placeholder="Search the site"></fud-search>
-      <fud-search .label="Order" .value="A-1042" .loading=@(true)></fud-search>
+      <fud-search .label="Order" .value="A-1042"><fud-spinner slot="start" .size="md" .label="Searching"></fud-spinner></fud-search>
       <fud-search .label="Customer" .value="Ana" .error="There is nobody called that."></fud-search>
       <fud-search .label="Archive" .disabled=@(true)></fud-search>
     </div>
