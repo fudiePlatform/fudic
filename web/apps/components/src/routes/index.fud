@@ -78,6 +78,7 @@
   <li><a href="/components/switch">Interruptor</a>: un ajuste que está encendido o apagado.</li>
   <li><a href="/components/text-field">Campo de texto</a>: una línea de texto, con su etiqueta, su ayuda y su error.</li>
   <li><a href="/components/textarea">Área de texto</a>: varias líneas, en una caja que crece con lo escrito.</li>
+  <li><a href="/components/search">Búsqueda</a>: lo que se busca, con una cruz para borrarlo. También es el buscador de un sitio.</li>
   <li><a href="/components/select">Lista</a>: elegir una de muchas cosas, en una lista que se abre.</li>
   <li><a href="/components/number">Número</a>: una cantidad, que se escribe o se cambia con dos botones.</li>
   <li><a href="/components/date">Fecha y hora</a>: un día, una hora, las dos cosas o un mes.</li>

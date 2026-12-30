@@ -1,0 +1,46 @@
+{
+  "routes/search/results.fud": {
+    "43a062e0": {
+      "source": "Resultados de la búsqueda · Componentes de Fudic",
+      "translation": "Resultados de la búsqueda · Componentes de Fudic",
+      "where": "src/routes/search/results.fud",
+      "at": 0
+    },
+    "782ff05e": {
+      "source": "La página de resultados del ejemplo de búsqueda de Fudic.",
+      "translation": "La página de resultados del ejemplo de búsqueda de Fudic.",
+      "where": "src/routes/search/results.fud",
+      "at": 1
+    },
+    "e7a2b89a": {
+      "source": "Resultados",
+      "translation": "Resultados",
+      "where": "src/routes/search/results.fud",
+      "at": 2
+    },
+    "bcb473c4": {
+      "source": "No has escrito nada, así que están todos los productos.",
+      "translation": "No has escrito nada, así que están todos los productos.",
+      "where": "src/routes/search/results.fud",
+      "at": 3
+    },
+    "4611e91c": {
+      "source": "Has buscado",
+      "translation": "Has buscado",
+      "where": "src/routes/search/results.fud",
+      "at": 4
+    },
+    "4c761859": {
+      "source": "Ningún producto coincide.",
+      "translation": "Ningún producto coincide.",
+      "where": "src/routes/search/results.fud",
+      "at": 5
+    },
+    "1be5df99": {
+      "source": "Volver a la búsqueda",
+      "translation": "Volver a la búsqueda",
+      "where": "src/routes/search/results.fud",
+      "at": 6
+    }
+  }
+}

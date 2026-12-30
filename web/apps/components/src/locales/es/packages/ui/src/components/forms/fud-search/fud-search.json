@@ -1,0 +1,22 @@
+{
+  "fud-search": {
+    "a87ba89b": {
+      "source": "Clear",
+      "translation": "Borrar",
+      "where": "../../../packages/ui/src/components/forms/fud-search/fud-search.fud",
+      "at": 0
+    },
+    "0e17efd0": {
+      "source": "Write what you are looking for.",
+      "translation": "Escribe lo que buscas.",
+      "where": "../../../packages/ui/src/components/forms/fud-search/fud-search.fud",
+      "at": 1
+    },
+    "504a35cf": {
+      "source": "Searching…",
+      "translation": "Buscando…",
+      "where": "../../../packages/ui/src/components/forms/fud-search/fud-search.fud",
+      "at": 2
+    }
+  }
+}

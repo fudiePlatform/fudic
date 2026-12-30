@@ -1,0 +1,21 @@
+type Product
+  code  str
+  name  str
+
+# The products whose name holds the text. All of them when it is empty.
+get findProducts
+  q  str
+    max-length 80
+  -> Product[]
+
+form findForm
+  validate-on blur input
+
+  text  str
+    required "Write what you are looking for."
+    max-length 80 "Eighty letters at most."
+
+# Receives the form, and answers with the products found.
+post sendSearch
+  form findForm
+  -> Product[]

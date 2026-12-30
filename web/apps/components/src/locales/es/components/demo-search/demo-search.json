@@ -1,0 +1,98 @@
+{
+  "demo-search": {
+    "421a1eff": {
+      "source": "{n, plural, one {# product found.} other {# products found.}}",
+      "translation": "{n, plural, one {# producto encontrado.} other {# productos encontrados.}}",
+      "holes": {
+        "n": "products.length"
+      },
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 0
+    },
+    "3e9ff567": {
+      "source": "Products",
+      "translation": "Productos",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 1
+    },
+    "3a6e03a4": {
+      "source": "Product",
+      "translation": "Producto",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 2
+    },
+    "4f6be9a4": {
+      "source": "The names are in English: try “shoes”.",
+      "translation": "Los nombres están en inglés: prueba «shoes».",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 3
+    },
+    "d73cb13e": {
+      "source": "No product matches. Try another word.",
+      "translation": "Ningún producto coincide. Prueba otra palabra.",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 4
+    },
+    "c65d8b58": {
+      "source": "{n, plural, one {# product} other {# products}}",
+      "translation": "{n, plural, one {# producto} other {# productos}}",
+      "holes": {
+        "n": "found.value().length"
+      },
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 5
+    },
+    "67063d75": {
+      "source": "Product count",
+      "translation": "Contar productos",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 6
+    },
+    "df6cecd9": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 7
+    },
+    "8f558741": {
+      "source": "Name of the product",
+      "translation": "Nombre del producto",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 8
+    },
+    "31a2bbe3": {
+      "source": "Count",
+      "translation": "Contar",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 9
+    },
+    "52b0f5cf": {
+      "source": "The whole shop",
+      "translation": "Toda la tienda",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 10
+    },
+    "a244af46": {
+      "source": "Search the shop",
+      "translation": "Buscar en la tienda",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 11
+    }
+  },
+  "findForm.text.max-length": {
+    "67089998": {
+      "source": "Eighty letters at most.",
+      "translation": "Ochenta letras como mucho.",
+      "where": "src/components/demo-search/demo-search.fudapi",
+      "at": 1
+    }
+  },
+  "findForm.text.required": {
+    "629dc1a8": {
+      "source": "Write what you are looking for.",
+      "translation": "Escribe lo que buscas.",
+      "where": "src/components/demo-search/demo-search.fudapi",
+      "at": 0
+    }
+  }
+}

@@ -31,6 +31,7 @@
         <li><a href="/components/switch" aria-current=@(current === "switch" ? "page" : null)>Interruptor</a></li>
         <li><a href="/components/text-field" aria-current=@(current === "text-field" ? "page" : null)>Campo de texto</a></li>
         <li><a href="/components/textarea" aria-current=@(current === "textarea" ? "page" : null)>Área de texto</a></li>
+        <li><a href="/components/search" aria-current=@(current === "search" ? "page" : null)>Búsqueda</a></li>
         <li><a href="/components/select" aria-current=@(current === "select" ? "page" : null)>Lista</a></li>
         <li><a href="/components/number" aria-current=@(current === "number" ? "page" : null)>Número</a></li>
         <li><a href="/components/date" aria-current=@(current === "date" ? "page" : null)>Fecha y hora</a></li>

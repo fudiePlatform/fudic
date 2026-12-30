@@ -4,7 +4,7 @@
       "source": "<0>Color</0>: de la paleta del navegador, o escrito con su código.",
       "translation": "<0>Color</0>: de la paleta del navegador, o escrito con su código.",
       "where": "src/routes/index.fud",
-      "at": 33
+      "at": 34
     },
     "d6a4afbc": {
       "source": "Componentes de Fudic",
@@ -180,53 +180,59 @@
       "where": "src/routes/index.fud",
       "at": 28
     },
+    "8f039655": {
+      "source": "<0>Búsqueda</0>: lo que se busca, con una cruz para borrarlo. También es el buscador de un sitio.",
+      "translation": "<0>Búsqueda</0>: lo que se busca, con una cruz para borrarlo. También es el buscador de un sitio.",
+      "where": "src/routes/index.fud",
+      "at": 29
+    },
     "7bd5e147": {
       "source": "<0>Lista</0>: elegir una de muchas cosas, en una lista que se abre.",
       "translation": "<0>Lista</0>: elegir una de muchas cosas, en una lista que se abre.",
       "where": "src/routes/index.fud",
-      "at": 29
+      "at": 30
     },
     "4f57b0f9": {
       "source": "<0>Número</0>: una cantidad, que se escribe o se cambia con dos botones.",
       "translation": "<0>Número</0>: una cantidad, que se escribe o se cambia con dos botones.",
       "where": "src/routes/index.fud",
-      "at": 30
+      "at": 31
     },
     "5db77230": {
       "source": "<0>Fecha y hora</0>: un día, una hora, las dos cosas o un mes.",
       "translation": "<0>Fecha y hora</0>: un día, una hora, las dos cosas o un mes.",
       "where": "src/routes/index.fud",
-      "at": 31
+      "at": 32
     },
     "7d84dce3": {
       "source": "<0>Deslizador</0>: una cantidad que se busca moviéndola, con un extremo o con dos.",
       "translation": "<0>Deslizador</0>: una cantidad que se busca moviéndola, con un extremo o con dos.",
       "where": "src/routes/index.fud",
-      "at": 32
+      "at": 33
     },
     "a3be20ca": {
       "source": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",
       "translation": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",
       "where": "src/routes/index.fud",
-      "at": 34
+      "at": 35
     },
     "217e1fa2": {
       "source": "<0>Resumen de errores</0>: todo lo que está mal en un formulario, con un enlace a cada campo.",
       "translation": "<0>Resumen de errores</0>: todo lo que está mal en un formulario, con un enlace a cada campo.",
       "where": "src/routes/index.fud",
-      "at": 35
+      "at": 36
     },
     "26f7e728": {
       "source": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "translation": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "where": "src/routes/index.fud",
-      "at": 36
+      "at": 37
     },
     "a06d9252": {
       "source": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "translation": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "where": "src/routes/index.fud",
-      "at": 37
+      "at": 38
     }
   }
 }

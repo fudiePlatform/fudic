@@ -1,0 +1,98 @@
+{
+  "demo-search": {
+    "421a1eff": {
+      "source": "{n, plural, one {# product found.} other {# products found.}}",
+      "translation": "{n, plural, one {# product found.} other {# products found.}}",
+      "holes": {
+        "n": "products.length"
+      },
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 0
+    },
+    "3e9ff567": {
+      "source": "Products",
+      "translation": "Products",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 1
+    },
+    "3a6e03a4": {
+      "source": "Product",
+      "translation": "Product",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 2
+    },
+    "4f6be9a4": {
+      "source": "The names are in English: try “shoes”.",
+      "translation": "The names are in English: try “shoes”.",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 3
+    },
+    "d73cb13e": {
+      "source": "No product matches. Try another word.",
+      "translation": "No product matches. Try another word.",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 4
+    },
+    "c65d8b58": {
+      "source": "{n, plural, one {# product} other {# products}}",
+      "translation": "{n, plural, one {# product} other {# products}}",
+      "holes": {
+        "n": "found.value().length"
+      },
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 5
+    },
+    "67063d75": {
+      "source": "Product count",
+      "translation": "Product count",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 6
+    },
+    "df6cecd9": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 7
+    },
+    "8f558741": {
+      "source": "Name of the product",
+      "translation": "Name of the product",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 8
+    },
+    "31a2bbe3": {
+      "source": "Count",
+      "translation": "Count",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 9
+    },
+    "52b0f5cf": {
+      "source": "The whole shop",
+      "translation": "The whole shop",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 10
+    },
+    "a244af46": {
+      "source": "Search the shop",
+      "translation": "Search the shop",
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 11
+    }
+  },
+  "findForm.text.max-length": {
+    "67089998": {
+      "source": "Eighty letters at most.",
+      "translation": "Eighty letters at most.",
+      "where": "src/components/demo-search/demo-search.fudapi",
+      "at": 1
+    }
+  },
+  "findForm.text.required": {
+    "629dc1a8": {
+      "source": "Write what you are looking for.",
+      "translation": "Write what you are looking for.",
+      "where": "src/components/demo-search/demo-search.fudapi",
+      "at": 0
+    }
+  }
+}
