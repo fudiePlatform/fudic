@@ -2,14 +2,15 @@
 
 @code {
   /**
-   * One of a few things that have to be compared: a plan, a way to send it. Each one is a card, with
-   * its title and what it is about, and all of it is pressed. When a word is enough, `fud-radio`.
+   * One of a few things that have to be compared: a plan, a way to send it. Or, with `.multiple`, all the
+   * ones that are wanted: the extras of a room. Each one is a card, with its title and what it is about,
+   * and all of it is pressed. When a word is enough, `fud-radio`.
    *
    * It is used as one field: the page listens to its `change`, and `$value` is the `value` of the
-   * option chosen: `@change=@choose($value)`.
+   * option chosen: `@change=@choose($value)`. With several, they go together: `wifi,parking`.
    *
-   * With the forms of fudic, give it its field: `control=@order.shipping`. In any other form, write its
-   * `name` on the tag.
+   * With the forms of fudic, give it its field: `control=@order.shipping`, a `str`, or a `str[]` with
+   * `.multiple`. In any other form, write its `name` on the tag: it sends it once for each one chosen.
    */
   import type { Control } from "@fudic/forms";
 
@@ -27,22 +28,28 @@
     disabled?: boolean;
   }
 
-  const { ctrl, label, options, value, columns, help, error, required = false, disabled = false } = props<{
-    /** The field of a form of fudic, a `string`. It is written `control=@order.shipping`, as on an `<input>`. */
+  const { ctrl, label, options, multiple = false, value, values = [], max, columns, help, error, required = false, disabled = false } = props<{
+    /** The field of a form of fudic: a `str`, or a `str[]` with `.multiple`. It is written `control=@order.shipping`, as on an `<input>`. */
     ctrl?: Control<unknown>;
     /** What is asked. Without it, name the group on the tag, with `aria-label` or `aria-labelledby`. */
     label?: string;
     /** The cards, in their order. */
     options: readonly CardOption[];
+    /** Several can be chosen, and each card has a box to tick. */
+    multiple?: boolean;
     /** The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it. */
     value?: string;
+    /** The ones it starts with, with `.multiple`, and the ones a reset goes back to. With a control, the form says it. */
+    values?: readonly string[];
+    /** The most that can be chosen, with `.multiple`. Once there are that many, the rest are out of use until one is left. Say it in `help`. */
+    max?: number;
     /** The most cards in a row. Fewer where they do not fit. Without it, as many as fit. */
     columns?: 1 | 2 | 3 | 4;
     /** A hint for the whole group, read after its name. */
     help?: string;
     /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses. */
     error?: string;
-    /** One has to be chosen for its form to be sent. Its title gets a `*`: say what it means once, at the top of the form. */
+    /** One has to be chosen, or at least one with `.multiple`, for its form to be sent. Its title gets a `*`: say what it means once, at the top of the form. */
     required?: boolean;
     /** Out of use, whole: nobody changes it, and it is not sent. For one option alone, its own `disabled`. */
     disabled?: boolean;
@@ -138,6 +145,25 @@
       transform: scale(0.5);
       transition: transform var(--guide-duration-fast) var(--guide-easing);
     }
+    /* One that is ticked, and not chosen among the rest: a box, with its tick. */
+    input[type="checkbox"] {
+      border-radius: var(--guide-radius-sm);
+    }
+    input[type="checkbox"]::before {
+      inset: 0.125rem auto auto 0.375rem;
+      box-sizing: border-box;
+      margin: 0;
+      inline-size: 0.4375rem;
+      block-size: 0.75rem;
+      background: none;
+      border: solid var(--guide-on-accent);
+      border-width: 0 2px 2px 0;
+      border-radius: 0;
+      transform: rotate(45deg) scale(0.5);
+    }
+    input[type="checkbox"]:checked::before {
+      transform: rotate(45deg);
+    }
     input:checked {
       background: var(--guide-accent);
       border-color: var(--guide-accent);
@@ -183,6 +209,10 @@
       input:disabled::before {
         background: GrayText;
       }
+      input[type="checkbox"]::before {
+        background: none;
+        border-color: ButtonText;
+      }
       .option:has(:checked) {
         outline-color: Highlight;
       }
@@ -199,10 +229,13 @@
     shadowrootadoptedstylesheets="label input field">
     <fieldset
       id="field"
-      role="radiogroup"
+      role=@(multiple ? "group" : "radiogroup")
       part="group"
       disabled=@disabled
-      aria-required=@(required ? "true" : undefined)
+      aria-required=@(required && !multiple ? "true" : undefined)
+      data-choices
+      data-required=@(required && multiple)
+      data-most=@(multiple ? max : undefined)
       aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
       aria-describedby="help said"
       control=@ctrl>
@@ -210,7 +243,11 @@
         <legend part="label">
           @label
           @if (required) {
-            <span class="required" aria-hidden="true">*</span>
+            @if (multiple) {
+              <span class="required" role="img" aria-label=@t("Required")>*</span>
+            } else {
+              <span class="required" aria-hidden="true">*</span>
+            }
           }
         </legend>
       }
@@ -218,12 +255,12 @@
         @foreach (const option of options) key (option.value) {
           <label class="option" part="card">
             <input
-              type="radio"
+              type=@(multiple ? "checkbox" : "radio")
               name="option"
-              part="radio"
+              part=@(multiple ? "checkbox" : "radio")
               value=@option.value
-              checked=@(option.value === value)
-              required=@required
+              checked=@(multiple ? values.filter((one) => one === option.value).length > 0 : option.value === value)
+              required=@(required && !multiple)
               disabled=@option.disabled>
             <span class="text">
               <span class="title" part="title">@option.label</span>
@@ -239,7 +276,7 @@
       </div>
       <div class="room">
         <span id="help" class="help" part="help">@help</span>
-        <fud-error id="said" part="error" data-value-missing=@t("Choose one to go on.") error=@ctrl>@error</fud-error>
+        <fud-error id="said" part="error" data-value-missing=@(multiple ? t("Choose at least one to go on.") : t("Choose one to go on.")) error=@ctrl>@error</fud-error>
       </div>
     </fieldset>
   </template>
