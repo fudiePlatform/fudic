@@ -4,7 +4,13 @@ import { findProducts, sendSearch } from 'fudic:components/demo-search/demo-sear
 import { load } from 'fudic:routes/search/results';
 import { matching } from '../data/products';
 
-findProducts.handle((ctx) => matching(ctx.args.q));
+/** A slow server, on purpose: with eight products, nobody would see the spinner. */
+const A_WHILE = 1000;
+
+findProducts.handle(async (ctx) => {
+  await new Promise((resolve) => setTimeout(resolve, A_WHILE));
+  return matching(ctx.args.q);
+});
 
 sendSearch.handle((ctx) => matching(ctx.form.$value().text));
 

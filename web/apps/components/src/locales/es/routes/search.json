@@ -114,9 +114,9 @@
       "where": "src/routes/search.fud",
       "at": 18
     },
-    "8357bd5a": {
-      "source": "El primer buscador pregunta al servidor mientras escribes. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.",
-      "translation": "El primer buscador pregunta al servidor mientras escribes. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.",
+    "36a1e733": {
+      "source": "El primer buscador pregunta al servidor mientras escribes. Ese servidor tarda un segundo a propósito, para que se vea la espera. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.",
+      "translation": "El primer buscador pregunta al servidor mientras escribes. Ese servidor tarda un segundo a propósito, para que se vea la espera. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.",
       "where": "src/routes/search.fud",
       "at": 19
     },

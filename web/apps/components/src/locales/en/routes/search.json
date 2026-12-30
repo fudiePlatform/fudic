@@ -114,9 +114,9 @@
       "where": "src/routes/search.fud",
       "at": 18
     },
-    "8357bd5a": {
-      "source": "El primer buscador pregunta al servidor mientras escribes. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.",
-      "translation": "The first search asks the server while you write. The second one is a fudic form: send it empty to see its error. The last one is a shop's, and it takes you to the page of results.",
+    "36a1e733": {
+      "source": "El primer buscador pregunta al servidor mientras escribes. Ese servidor tarda un segundo a propósito, para que se vea la espera. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.",
+      "translation": "The first search asks the server while you write. That server takes a second on purpose, so the wait is seen. The second one is a fudic form: send it empty to see its error. The last one is a shop's, and it takes you to the page of results.",
       "where": "src/routes/search.fud",
       "at": 19
     },
