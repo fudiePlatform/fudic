@@ -16,6 +16,7 @@ import { gzipSync } from 'node:zlib';
 import { assetLayout, headerPlan, parseJsonc, type BuiltApp, type DeployIo, type DeployUnit, type LaidFile, type Prepared } from '@fudic/deploy';
 import { FUD1613, FUD1616, FUD1617, FUD1618, FUD1621, type FudDiagnostic } from '@fudic/diagnostics';
 import { wranglerFileOf } from '../wrangler-file.js';
+import { withEarlyLinks } from './early-links.js';
 import { headersFile } from './headers-file.js';
 import { limitsOf, MAX_ASSET_SIZE, type CloudflareLimits } from './limits.js';
 import { ensureTypes } from './types-file.js';
@@ -135,7 +136,8 @@ export async function prepareUnit(unit: DeployUnit, io: DeployIo): Promise<Prepa
     mkdirSync(dirname(to), { recursive: true });
     copyFileSync(laid.from, to);
   }
-  const plan = headerPlan(unit, layout);
+  const announced = { ...unit, apps: unit.apps.map(withEarlyLinks) };
+  const plan = headerPlan(announced, assetLayout(announced));
   // What Cloudflare serves as files, at the path each is asked by: the Worker's pages go without `_headers`.
   const served = layout.flatMap((laid) => (laid.kind === 'dynamic-page' ? [] : [laid.page ?? laid.path]));
   const headers = headersFile(plan, unit.name, served);
