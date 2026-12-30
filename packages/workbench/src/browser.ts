@@ -206,6 +206,13 @@ const STREAMS = new Set(['eventsource', 'websocket']);
 const frameOf = (request: Request): Frame | null => (request.serviceWorker() === null ? request.frame() : null);
 
 /**
+ * The script of a Service Worker, which the browser asks for on its own: to install it, and on each
+ * navigation to see whether it is another. The page works without it, and no gesture waits for it;
+ * the term `offline`, which does need it, waits by itself.
+ */
+const isWorkerScript = (request: Request): boolean => request.serviceWorker()?.url() === request.url();
+
+/**
  * The requests of a context on their way, kept from now on.
  *
  * A document left half loaded (a `go` while it still loads its modules) never says how its
@@ -216,14 +223,12 @@ const frameOf = (request: Request): Frame | null => (request.serviceWorker() ===
 export function inFlight(context: Pick<BrowserContext, 'on'>): () => readonly string[] {
   const open = new Set<Request>();
   context.on('request', (request) => {
-    if (!STREAMS.has(request.resourceType())) open.add(request);
+    if (!STREAMS.has(request.resourceType()) && !isWorkerScript(request)) open.add(request);
   });
   const done = (request: Request): void => void open.delete(request);
   context.on('requestfinished', done);
   context.on('requestfailed', done);
-  // A worker that goes away says nothing more of what it asked either. Chrome checks a page's
-  // worker for an update on every navigation, with a worker of its own that fetches the script
-  // and is dropped when the bytes are the same: its request may never be told finished.
+  // A worker that goes away says nothing more of what it asked either.
   context.on('serviceworker', (worker) => {
     worker.on('close', () => {
       for (const request of open) if (request.serviceWorker() === worker) open.delete(request);
