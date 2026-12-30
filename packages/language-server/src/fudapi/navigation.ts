@@ -15,6 +15,7 @@ import {
   type ApiSource,
   type Declared,
   type FormMember,
+  type LoadDecl,
   type ProjectDecls,
   type ProjectKind,
   type TypedField,
@@ -252,8 +253,8 @@ function recordPath(line: string, character: number, word: string): readonly str
 
 /** A member of `LoadData`: a field of the `load`, or a form it fills and its fields, wherever it is declared. */
 function loadMember(source: ApiSource, index: ApiIndex, [word, ...inside]: readonly string[]): Found | undefined {
-  const load = source.file.declarations.find((d) => d.kind === 'load');
-  if (load?.kind !== 'load') return undefined;
+  const load = source.file.declarations.find((d): d is LoadDecl => d.kind === 'load');
+  if (load === undefined) return undefined;
   if (!formsOf(load).some((f) => f.name.text === word)) return fieldOf({ fields: load.fields, source }, word!);
   if (inside.length === 0) return formNamed(index, word!);
   const form = index.lookup('form', word!);

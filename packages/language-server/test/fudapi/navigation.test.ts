@@ -350,12 +350,16 @@ describe('from the generated .d.ts of a contract, back to the .fudapi (BUG-59)',
   it('nothing for a file that is not there or not a contract module', () => {
     expect(opened('LoadData', 'n:', 0, `${APP}/.fudic/api/none.d.ts`)).toBeUndefined();
     const { host: plain } = world({ files: { ...files, [TYPES]: DTS.replace('declare module', 'declare namespace') } });
-    expect(generatedDefinition(plain, TYPES, 2, 28)).toBeUndefined();
+    const line = lines.findIndex((l) => l.includes('LoadData'));
+    expect(generatedDefinition(plain, TYPES, line, lines[line]!.indexOf('n:'))).toBeUndefined();
   });
 
   it('a load the contract does not declare has no fields', () => {
     const { host: noLoad } = world({ files: { ...files, [`${SRC}/components/card.fudapi`]: 'put save\n  id  i32\n' } });
-    expect(generatedDefinition(noLoad, TYPES, 2, 30)).toBeUndefined();
+    const line = lines.findIndex((l) => l.includes('LoadData'));
+    const character = lines[line]!.indexOf('n:');
+    expect(generatedDefinition(host, TYPES, line, character)).toBeDefined();
+    expect(generatedDefinition(noLoad, TYPES, line, character)).toBeUndefined();
   });
 });
 
