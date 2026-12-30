@@ -6,8 +6,9 @@
 
 import { beforeEach, describe, expect, it } from 'vitest';
 import { control, form } from '../../src/contract/index.js';
-import { flawOfCells, textIn } from '../../src/cells.js';
+import { flawOfCells, startCells, textIn } from '../../src/cells.js';
 import { bindCells } from '../../src/dom/index.js';
+import { fieldIn } from '../../src/field.js';
 
 beforeEach(() => {
   document.body.innerHTML = '';
@@ -74,5 +75,29 @@ describe('flawOfCells', () => {
     expect(flawOfCells(el)).toEqual({ valid: false, valueMissing: false, tooShort: true });
     for (const cell of cells) cell.value = '1';
     expect(flawOfCells(el).valid).toBe(true);
+  });
+});
+
+describe('startCells', () => {
+  it('puts a character in each, and leaves empty the ones there are none for', () => {
+    const { el, cells } = group();
+    cells[2]!.defaultValue = '9';
+    el.setAttribute('data-cells', '47');
+    startCells(el);
+    expect(cells.map((cell) => cell.defaultValue)).toEqual(['4', '7', '']);
+  });
+});
+
+describe('the field that speaks for them', () => {
+  it('is the first that is empty, the last when none is, and none when there are no inputs', () => {
+    const { el, cells } = group();
+    const target = el as HTMLFieldSetElement;
+    cells[0]!.value = '4';
+    expect(fieldIn(target)).toBe(cells[1]);
+    cells[1]!.value = '7';
+    cells[2]!.value = '1';
+    expect(fieldIn(target)).toBe(cells[2]);
+    target.replaceChildren();
+    expect(fieldIn(target)).toBeNull();
   });
 });
