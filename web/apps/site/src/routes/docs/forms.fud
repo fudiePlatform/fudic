@@ -26,6 +26,7 @@
         <li><a href="#types">El tipo de cada campo</a></li>
         <li><a href="#groups">Grupos</a></li>
         <li><a href="#read">Leerlo y escribirlo</a></li>
+        <li><a href="#fill">Que llegue relleno</a></li>
         <li><a href="#state">El estado de un campo</a></li>
         <li><a href="#test">Probarlo</a></li>
         <li><a href="#mdn">El estándar, en MDN</a></li>
@@ -103,10 +104,42 @@ personForm.$value();     // &#123; name: "Ada", email: "", age: null, active: tr
 <ul id="write">
   <li><code>$set(&#123; … &#125;)</code> escribe todos los campos, y falla si falta uno.</li>
   <li><code>$patch(&#123; … &#125;)</code> escribe solo los que recibe.</li>
-  <li><code>$reset()</code> vuelve a los valores iniciales y borra los errores.</li>
+  <li><code>$reset()</code> vuelve a los valores iniciales, o a los que trajo la página, y borra los errores.</li>
 </ul>
 
 <p><code>$set</code> y <code>$patch</code> son operaciones distintas para que un objeto incompleto no vacíe en silencio los campos que faltan.</p>
+
+<h2 id="fill">Que llegue relleno</h2>
+
+<p>Una página que edita algo llega con el formulario relleno desde el servidor. Lo más corto es que lo devuelva el <a href="/docs/routing/data"><code>load</code></a>. Escribe <code>form</code> y su nombre en el <code>.fudapi</code> de la página:</p>
+
+<ui-code .path="src/routes/people/[id].fudapi">
+<pre translate="no"><code>load ssr
+  form personForm</code></pre>
+</ui-code>
+
+<ui-code .path="src/server/people.ts">
+<pre translate="no"><code>load.handle((ctx) =&gt; (&#123; personForm: findPerson(ctx.params.id) &#125;));</code></pre>
+</ui-code>
+
+<p>La página no lleva código. Sus campos, y los de sus componentes, salen del servidor con los valores.</p>
+
+<p>Si el <code>load</code> devuelve otros datos, dáselos tú al formulario en el <code>@@code</code> de la página:</p>
+
+<ui-code .path="src/routes/people/[id].fud">
+<pre translate="no"><code>@@code &#123;
+  personForm.$set(data.person);
+&#125;</code></pre>
+</ui-code>
+
+<p>El servidor ejecuta esa línea al pintar, así que el resultado es el mismo. Con <code>$patch</code> escribes solo algunos campos.</p>
+
+<ul id="fill-details">
+  <li>Los valores están en el HTML, así que se ven sin JavaScript.</li>
+  <li>Cada petición tiene los suyos: un usuario nunca ve los de otro.</li>
+  <li>Lo que el formulario no tiene, como un <code>id</code>, se queda fuera.</li>
+  <li>Una contraseña no se pinta, y un fichero no se puede rellenar.</li>
+</ul>
 
 <h2 id="state">El estado de un campo</h2>
 

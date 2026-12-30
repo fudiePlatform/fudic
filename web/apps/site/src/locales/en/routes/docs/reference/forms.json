@@ -126,9 +126,9 @@
       "where": "src/routes/docs/reference/forms.fud",
       "at": 17
     },
-    "88b29904": {
-      "source": "<0><1>$set(value)</1></0>: lo escribe entero, por nombre o en array. Cuenta como una carga: el valor nuevo pasa a ser el de partida, así que ningún campo queda modificado ni tocado. También limpia los errores. Un campo que falta o sobra lanza un error antes de escribir nada.",
-      "translation": "<0><1>$set(value)</1></0>: writes the whole value, by name or as an array. It counts as a load: the new value becomes the starting one, so no field ends up modified or touched. It also clears the errors. A missing or extra field throws an error before anything is written.",
+    "45ab2c1f": {
+      "source": "<0><1>$set(value)</1></0>: lo escribe entero, por nombre o en array. Cuenta como una carga: el valor nuevo pasa a ser el de partida, así que ningún campo queda modificado ni tocado. También limpia los errores. Un campo que falta o sobra lanza un error antes de escribir nada. En el <2>@code</2> de una página, con lo que trae <3>data</3>, lo ejecuta también el servidor (<4>Que llegue relleno</4>).",
+      "translation": "<0><1>$set(value)</1></0>: writes the whole value, by name or as an array. It counts as a load: the new value becomes the starting one, so no field ends up modified or touched. It also clears the errors. A missing or extra field throws an error before anything is written. In a page's <2>@code</2>, with what <3>data</3> brings, the server runs it too (<4>Arriving filled</4>).",
       "where": "src/routes/docs/reference/forms.fud",
       "at": 18
     },
@@ -138,9 +138,9 @@
       "where": "src/routes/docs/reference/forms.fud",
       "at": 19
     },
-    "998d1bc1": {
-      "source": "<0><1>$reset()</1></0>: vuelve a los valores declarados y limpia errores, tocados, modificados, el resumen y <2>$submitted</2>.",
-      "translation": "<0><1>$reset()</1></0>: goes back to the declared values and clears errors, touched and modified state, the summary and <2>$submitted</2>.",
+    "e1540c84": {
+      "source": "<0><1>$reset()</1></0>: vuelve a los valores declarados, o a los que trajo la página, y limpia errores, tocados, modificados, el resumen y <2>$submitted</2>.",
+      "translation": "<0><1>$reset()</1></0>: goes back to the declared values, or to the ones the page came with, and clears errors, touched and modified state, the summary and <2>$submitted</2>.",
       "where": "src/routes/docs/reference/forms.fud",
       "at": 20
     },
