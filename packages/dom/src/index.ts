@@ -17,6 +17,8 @@ export { type Dom, type DomClient, type LiveProperty, type MovedBlock } from './
 export { browserDom } from './browser.js';
 export { type Cursor, cursorOf } from './cursor.js';
 export { emit } from './emit.js';
+export { listen, type TakeGesture } from './listen.js';
+export { GESTURE_LISTENER } from './listener.js';
 export type { BusArgs, BusDetail, BusParam } from './emit.js';
 export { type TrustedURL, trustedUrl, isTrustedUrl, safeUrl, guardUrl, INERT_URL, iconUrl } from './url.js';
 export { type TrustedHTML, trustedHtml, isTrustedHtml, htmlOf } from './html.js';
