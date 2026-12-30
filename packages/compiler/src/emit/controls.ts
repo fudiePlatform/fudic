@@ -56,6 +56,8 @@ export interface ControlSite {
   readonly node: string;
   /** A radio of a bound `role="radiogroup"`, or the second of two sliders: what is wrong is not said on it. */
   readonly inGroup?: true;
+  /** The group it is in, bound for all of them. */
+  readonly around?: ElementNode;
   /** The author's marker for this node in the same block, or `null` when they wrote none. */
   readonly marker: ElementNode | null;
   /**
@@ -337,12 +339,12 @@ export function planControls(
     });
   }
   for (const { el, target, node } of found) {
-    if (target.kind !== 'value' || (target.bind !== 'bindRadioGroup' && target.bind !== 'bindChoices')) continue;
-    const many = target.bind === 'bindChoices';
+    if (target.kind !== 'value' || !['bindRadioGroup', 'bindChoices', 'bindCells'].includes(target.bind)) continue;
+    const many = target.bind !== 'bindRadioGroup';
     walkElements(el.children, (radio) => {
       if (!(many ? radio.name.toLowerCase() === 'input' : isRadio(radio)) || sites.has(radio)) return;
-      const bind = { kind: 'value', bind: many ? 'bindChoices' : 'bindRadio' } as const;
-      sites.set(radio, { target: bind, node, marker: null, describedBy: '', noValidate: false, bind: null, group: [], inGroup: true });
+      const bind = { kind: 'value', bind: many ? target.bind : 'bindRadio' } as const;
+      sites.set(radio, { target: bind, node, marker: null, describedBy: '', noValidate: false, bind: null, group: [], inGroup: true, around: el });
     });
   }
   // The other end of a stretch goes beside the one that is bound, and is painted with it.

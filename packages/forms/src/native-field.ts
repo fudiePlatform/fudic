@@ -6,6 +6,7 @@
  */
 
 import type { Cleanup } from '@fudic/core';
+import { cellsIn, flawOfCells, isCells, startCells, textIn } from './cells.js';
 import { chosenIn, isMany, isMissing } from './choices.js';
 import { fieldIn, radiosIn, type FieldTarget, type NativeField } from './field.js';
 import { placesOf, rangesOf } from './ranges.js';
@@ -20,6 +21,7 @@ const isOff = (target: FieldTarget, field: NativeField | null): boolean => targe
 function sentBy(target: FieldTarget, name: string | null): File | string | FormData | null {
   const field = fieldIn(target);
   if (field === null || isOff(target, field)) return null;
+  if (isCells(target)) return textIn(target);
   if (isTicked(field) && !isMany(target)) return (field as HTMLInputElement).checked ? field.value : null;
   const many = isMany(target)
     ? chosenIn(target)
@@ -41,9 +43,9 @@ function sentBy(target: FieldTarget, name: string | null): File | string | FormD
 /** What the browser may find wrong with a field, by the name `validity` gives it. */
 const FLAWS = ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooShort', 'tooLong', 'rangeUnderflow', 'rangeOverflow', 'stepMismatch', 'badInput'] as const;
 
-/** What is wrong with it: of several boxes, that there is none, which the browser does not know. */
+/** What is wrong with it: of several boxes, that there is none, and of a text in cells, that some are empty. The browser knows neither. */
 const validityOf = (target: FieldTarget, field: NativeField): Partial<ValidityState> =>
-  isMany(target) ? { valid: !isMissing(target), valueMissing: isMissing(target) } : field.validity;
+  isCells(target) ? flawOfCells(target) : isMany(target) ? { valid: !isMissing(target), valueMissing: isMissing(target) } : field.validity;
 
 /** What the browser says, in its language, of a box that has to be ticked. */
 function wordsForNone(): string {
@@ -87,6 +89,7 @@ function wrongWith(target: FieldTarget, message: HTMLElement | null): string {
 
 /** Tells the form what the field holds now, and whether it is valid. */
 export function report(host: HTMLElement, internals: ElementInternals, target: FieldTarget, message: HTMLElement | null): void {
+  if (isCells(target)) startCells(target);
   const field = fieldIn(target);
   internals.setFormValue(sentBy(target, host.getAttribute('name')));
   const validity = field === null ? null : validityOf(target, field);
@@ -241,6 +244,10 @@ export function followField(
 
 /** Back to what the field was written with, as the browser resets one of its own. */
 export function resetField(field: FieldTarget): void {
+  if (isCells(field)) {
+    for (const cell of cellsIn(field)) cell.value = cell.defaultValue;
+    return;
+  }
   if (field.localName === 'fieldset') {
     for (const radio of radiosIn(field)) radio.checked = radio.defaultChecked;
     return;
