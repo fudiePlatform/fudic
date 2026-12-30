@@ -556,3 +556,62 @@ describe('the defaults', () => {
     expect(cells).toBeDefined();
   });
 });
+
+describe('a field used while the page loads', () => {
+  /** A component that listens to its field, and what it heard. */
+  function field(): { readonly input: HTMLInputElement; readonly heard: string[]; readonly importModule: (tag: string) => Promise<void>; readonly registry: TestRegistry } {
+    const heard: string[] = [];
+    const registry = new TestRegistry();
+    const input = document.createElement('input');
+    host('x-day', 1, app).shadowRoot!.append(input);
+    return {
+      input,
+      heard,
+      registry,
+      importModule: async (tag) => {
+        registry.define(
+          tag,
+          class extends HTMLElement {
+            h(): void {
+              for (const type of ['input', 'change']) input.addEventListener(type, () => heard.push(`${type} ${input.value}`));
+            }
+          },
+        );
+      },
+    };
+  }
+
+  function type(input: HTMLInputElement, value: string): void {
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  it('before anything listens, is heard once its component is up', async () => {
+    const { input, heard, ...rest } = field();
+    type(input, 'a');
+    run(rest);
+    await settle();
+    expect(heard).toEqual(['input a', 'change a']);
+  });
+
+  it('while the second half is on its way, is heard once', async () => {
+    const { input, heard, ...rest } = field();
+    run({ ...rest, idle: () => undefined });
+    type(input, 'b');
+    await settle();
+    expect(heard).toEqual(['input b', 'change b']);
+    type(input, 'c');
+    expect(heard).toEqual(['input b', 'change b', 'input c', 'change c']);
+  });
+
+  it('a change that comes later is the browser’s own', async () => {
+    const { input, heard, ...rest } = field();
+    run({ ...rest, idle: () => undefined });
+    input.value = 'd';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await settle();
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(heard).toEqual(['input d', 'change d']);
+  });
+});

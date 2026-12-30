@@ -761,6 +761,26 @@ test.describe('fud-error', () => {
     await expect(day).toHaveAccessibleDescription('');
     await expect(page.locator('fud-error')).toBeHidden();
   });
+
+  // What listens, and what brings the components up: the date is chosen before one or the other is in.
+  for (const piece of ['hydrate', 'start']) {
+    test(`a date chosen before core/${piece} arrives is heard`, async ({ page }) => {
+      let release = (): void => undefined;
+      const chosen = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      await page.route(`**/core/${piece}.js`, async (route) => {
+        await chosen;
+        await route.continue();
+      });
+      await page.goto('/components/error', { waitUntil: 'commit' });
+      const day = page.getByLabel('Day of the visit');
+      await day.fill('2999-01-01');
+      release();
+      await expect(day).toHaveAccessibleDescription('');
+      await expect(page.locator('fud-error')).toBeHidden();
+    });
+  }
 });
 
 test.describe('fud-icon', () => {
