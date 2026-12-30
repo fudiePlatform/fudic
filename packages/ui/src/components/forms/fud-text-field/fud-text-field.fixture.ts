@@ -6,6 +6,7 @@ const label = 'Email';
 export default {
   base: { label, type: 'email', help: 'We never share it.', autocomplete: 'email' },
   value: { label, value: 'ana@example.com' },
+  example: { label, type: 'email', placeholder: 'name@example.com' },
   required: { label, type: 'email', required: true },
   error: { label, help: 'We never share it.', error: 'Ana is already in.' },
   disabled: { label, value: 'ana@example.com', required: true, disabled: true },

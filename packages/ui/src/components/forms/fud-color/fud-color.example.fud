@@ -1,0 +1,29 @@
+<link rel="component" href="./fud-color.fud">
+<link rel="server" href="../../../examples/brand.fudapi">
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+    }
+  </style>
+</head>
+
+<fud-color-example>
+  <template shadowrootmode="open">
+    <form control=@brandExample>
+      <fud-color .label="Accent" .placeholder="#a9472a" .help="For the links and the buttons." .required=@(true) control=@brandExample.accent></fud-color>
+    </form>
+    <form>
+      <fud-color name="background" .label="Background" .placeholder="#faf9f5" .help="Empty, the one of the page."></fud-color>
+      <fud-color name="ink" .label="Text" .value="#fafafa" .error="It is not seen on white."></fud-color>
+      <fud-color name="brand" .label="Brand" .value="#c6613f" .readonly=@(true)></fud-color>
+      <fud-color .label="Border" .value="#8b897f" .disabled=@(true)></fud-color>
+    </form>
+  </template>
+</fud-color-example>

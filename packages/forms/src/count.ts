@@ -4,6 +4,9 @@
  *
  * A screen reader does not hear it on every key. The element marked with `data-count-words` — a live
  * region with the words, `%n of %max characters` — says it once the user stops, and only near the end.
+ *
+ * And whether there is anything in it, in the one marked with `data-example`: `empty` or `written`. A date
+ * has no `placeholder` of its own, and what a component shows instead has to know when to go away.
  */
 
 /** From this part of the limit on, it is told. */
@@ -13,11 +16,14 @@ const PAUSE = 1000;
 
 export function counter(root: ShadowRoot): ((length: number) => void) | null {
   const shown = root.querySelector<HTMLElement>('[data-count]');
-  if (shown === null) return null;
+  const example = root.querySelector<HTMLElement>('[data-example]');
+  if (shown === null && example === null) return null;
   const said = root.querySelector<HTMLElement>('[data-count-words]');
   let waiting: ReturnType<typeof setTimeout> | undefined;
   let last: number | null = null;
   return (length) => {
+    if (example !== null) example.dataset['example'] = length === 0 ? 'empty' : 'written';
+    if (shown === null) return;
     const max = Number(shown.dataset['count']);
     shown.textContent = `${length} / ${max}`;
     shown.toggleAttribute('data-over', length > max);

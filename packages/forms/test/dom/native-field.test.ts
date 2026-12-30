@@ -829,6 +829,59 @@ describe('how much of its limit is used', () => {
   });
 });
 
+describe('what is shown while it is empty', () => {
+  const html = '<input id="f" type="date"><i data-example></i>';
+  const state = (el: Host): string | null => el.shadowRoot!.querySelector('i')!.getAttribute('data-example');
+
+  it('goes away as it is filled, and comes back as it is emptied, by the user or by a reset', () => {
+    const { el, field, edit } = host(html);
+    expect(state(el)).toBe('empty');
+    edit(() => (field.value = '2027-01-15'));
+    expect(state(el)).toBe('written');
+    el.formResetCallback();
+    expect(state(el)).toBe('empty');
+  });
+
+  it('is not shown over one that is half written, that has no value yet', () => {
+    const { el, field, edit } = host(html);
+    Object.defineProperty(field, 'validity', { value: { valid: false, badInput: true }, configurable: true });
+    edit(() => {}, 'focusout');
+    expect(state(el)).toBe('written');
+  });
+
+  it('follows its control', () => {
+    const { day } = formOf({ day: control<Date | null>(null) });
+    const { el } = host(html, [day]);
+    expect(state(el)).toBe('empty');
+    day.set(new Date('2027-01-15'));
+    expect(state(el)).toBe('written');
+  });
+});
+
+describe('a limit in the words of its author', () => {
+  const said = (type: string, attrs: string): string => {
+    const { el, field, edit } = host(`<input id="f" type="${type}" ${attrs}><p id="m" data-range-underflow="Not before %min." data-range-overflow="Not after %max."></p>`);
+    const flaw = attrs.startsWith('min') ? 'rangeUnderflow' : 'rangeOverflow';
+    Object.defineProperty(field, 'validity', { value: { valid: false, [flaw]: true }, configurable: true });
+    edit(() => {}, 'change');
+    return el.shadowRoot!.querySelector('#m')!.textContent!;
+  };
+
+  it('is said as it is read, in the language of the page', () => {
+    document.documentElement.lang = 'es';
+    expect(said('date', 'min="2027-01-15"')).toBe('Not before 15 de enero de 2027.');
+    expect(said('month', 'max="2027-01"')).toBe('Not after enero de 2027.');
+    expect(said('datetime-local', 'max="2027-01-15T18:30"')).toMatch(/^Not after 15 de enero de 2027.* 18:30\.$/u);
+    document.documentElement.removeAttribute('lang');
+    expect(said('date', 'min="2027-01-15"')).toContain('2027');
+  });
+
+  it('and as it is when it is not a day', () => {
+    expect(said('time', 'min="18:30"')).toBe('Not before 18:30.');
+    expect(said('number', 'max="10"')).toBe('Not after 10.');
+  });
+});
+
 describe('a checkbox neither on nor off', () => {
   const painted = (): ReturnType<typeof host> => host('<input id="f" type="checkbox" data-indeterminate>');
 
@@ -871,5 +924,145 @@ describe('a press on the host, that a label of the page makes where there is no 
     field.addEventListener('click', pressed);
     el.click();
     expect(pressed).not.toHaveBeenCalled();
+  });
+});
+
+describe('a slider', () => {
+  const ONE = '<data data-shown="km"></data><p><input id="f" type="range" value="20"><input type="range" value="80" hidden></p>';
+  const TWO = '<data data-shown=""></data><p><input id="f" type="range" value="20"><input type="range" value="80"></p>';
+  const ends = (el: Host) => [...el.shadowRoot!.querySelectorAll('input')] as [HTMLInputElement, HTMLInputElement];
+  const words = (el: Host): string | null => el.shadowRoot!.querySelector('data')!.textContent;
+
+  it('says where it is, with its unit, and sends it', () => {
+    const { el, field, said, edit } = host(ONE);
+    expect([words(el), field.getAttribute('aria-valuetext'), said().value]).toEqual(['20 km', '20 km', '20']);
+    edit(() => (field.value = '30'));
+    expect([words(el), el.value, said().value]).toEqual(['30 km', '30', '30']);
+    el.formResetCallback();
+    expect([words(el), el.value, said().value]).toEqual(['20 km', '20', '20']);
+  });
+
+  it('with two ends, sends both under its name, in order, and a reset puts both back', () => {
+    const { el, field, said, edit } = host(TWO);
+    const sent = (): unknown => (said().value as FormData).getAll('x');
+    expect([words(el), el.value, sent()]).toEqual(['20 – 80', '20,80', ['20', '80']]);
+    edit(() => (field.value = '95'));
+    expect([words(el), sent()]).toEqual(['80 – 80', ['80', '80']]);
+    el.formResetCallback();
+    expect([words(el), sent()]).toEqual(['20 – 80', ['20', '80']]);
+  });
+
+  it('is disabled whole', () => {
+    const { el, said } = host(TWO);
+    el.formDisabledCallback(true);
+    expect([ends(el).map((end) => end.disabled), said().value]).toEqual([[true, true], null]);
+    el.formDisabledCallback(false);
+    expect(ends(el).map((end) => end.disabled)).toEqual([false, false]);
+  });
+
+  it('follows its control, and goes on when it is moved in the page', () => {
+    const { at } = formOf({ at: control<readonly number[]>([30, 40]) });
+    const { el } = host(TWO, [at]);
+    expect(words(el)).toBe('30 – 40');
+    document.body.append(el);
+    at.set([1, 2]);
+    expect(words(el)).toBe('1 – 2');
+  });
+});
+
+describe('the palette beside the code of a colour', () => {
+  const html = (code = '', palette = ''): string => `<input id="f" value="${code}"><input type="color" data-shown ${palette}>`;
+  const palette = (el: Host) => el.shadowRoot!.querySelector<HTMLInputElement>('[data-shown]')!;
+
+  it('shows the colour of the field, and says when there is none', () => {
+    const { el, field, edit } = host(html('#A9472A'));
+    expect([palette(el).value, palette(el).dataset['empty']]).toEqual(['#a9472a', 'false']);
+    edit(() => (field.value = '#a94'));
+    expect(palette(el).dataset['empty']).toBe('true');
+    el.formResetCallback();
+    expect([palette(el).value, palette(el).dataset['empty']]).toEqual(['#a9472a', 'false']);
+  });
+
+  it('is not there in a browser that has none, and makes it a text', () => {
+    const { el } = host('<input id="f"><input type="text" data-shown>');
+    expect([palette(el).hidden, palette(host(html()).el).hidden]).toEqual([true, false]);
+  });
+
+  it('keeps the one chosen before it came', () => {
+    const early = vi.spyOn(HTMLInputElement.prototype, 'defaultValue', 'get').mockReturnValue('#a9472a');
+    const { el, field, edit } = host(html('#a9472a', 'value="#00ff88"'));
+    early.mockRestore();
+    expect(palette(el).value).toBe('#00ff88');
+    edit(() => (field.value = '#112233'));
+    expect(palette(el).value).toBe('#112233');
+  });
+});
+
+describe('a group where several can be chosen', () => {
+  const BOXES = (attrs = '', first = '', second = ''): string =>
+    `<fieldset id="f" data-choices ${attrs}><input type="checkbox" value="a" ${first}><input type="checkbox" value="b" ${second}><input type="checkbox" value="c"></fieldset><p id="m"></p>`;
+  const boxes = (el: Host) => [...el.shadowRoot!.querySelectorAll('input')];
+  const press = (box: HTMLInputElement, on = true): void => {
+    box.checked = on;
+    for (const type of ['input', 'change']) box.dispatchEvent(new Event(type, { bubbles: true }));
+  };
+  const sent = (value: unknown): unknown => (value as FormData | null)?.getAll('x');
+
+  it('sends each one under its name, nothing with none, and a reset puts them back', () => {
+    const { el, said } = host(BOXES('', 'checked'));
+    press(boxes(el)[2]!);
+    expect([el.value, sent(said().value)]).toEqual(['a,c', ['a', 'c']]);
+    press(boxes(el)[0]!, false);
+    press(boxes(el)[2]!, false);
+    expect([el.value, said().value]).toEqual(['', null]);
+    el.formResetCallback();
+    expect(sent(said().value)).toEqual(['a']);
+  });
+
+  it('asks for one at least, in the words of its author or in the ones of the browser', () => {
+    const native = vi.spyOn(HTMLInputElement.prototype, 'validationMessage', 'get').mockReturnValue('Tick it');
+    const { el, field, said } = host(BOXES('data-required'));
+    expect(said()).toMatchObject({ valid: false, message: 'Tick it' });
+    boxes(el)[0]!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    press(boxes(el)[1]!);
+    expect(said().valid).toBe(true);
+    expect(field.hasAttribute('aria-invalid')).toBe(false);
+    native.mockRestore();
+  });
+
+  it('with as many as it takes, the rest go off, and come back when one is left', () => {
+    const { el, field } = host(BOXES('data-most="1"', '', 'disabled'));
+    const off = (): boolean[] => boxes(el).map((box) => box.disabled);
+    expect(off()).toEqual([false, true, false]);
+    press(boxes(el)[0]!);
+    expect(off()).toEqual([false, true, true]);
+    press(boxes(el)[0]!, false);
+    // The one its author put out of use stays so.
+    expect(off()).toEqual([false, true, false]);
+    press(boxes(el)[0]!);
+    field.removeAttribute('data-most');
+    el.u([]);
+    expect(off()).toEqual([false, true, false]);
+  });
+
+  it('counts the ones of its control', () => {
+    const { it: node } = formOf({ it: control<readonly string[]>(['a']) });
+    const { el } = host(BOXES('data-most="1"'), [node]);
+    expect(boxes(el).map((box) => box.disabled)).toEqual([false, true, true]);
+    node.set([]);
+    expect(boxes(el).map((box) => box.disabled)).toEqual([false, false, false]);
+  });
+});
+
+describe('what is of no use at a limit', () => {
+  it('goes off there, and not when it is empty', () => {
+    const { el, field, edit } = host('<input id="f" type="number" value="1"><b data-off-at="1"></b><i data-off-at="3"></i>');
+    const off = (): boolean[] => ['b', 'i'].map((tag) => el.shadowRoot!.querySelector<HTMLElement>(tag)!.inert);
+    expect(off()).toEqual([true, false]);
+    edit(() => (field.value = '3'));
+    expect(off()).toEqual([false, true]);
+    edit(() => (field.value = ''));
+    expect(off()).toEqual([false, false]);
   });
 });

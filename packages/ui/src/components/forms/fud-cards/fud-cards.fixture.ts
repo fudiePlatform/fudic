@@ -27,6 +27,10 @@ export default {
       { value: 'c', label: 'Company', detail: 'Ask us', help: 'As many as you are.' },
     ],
   },
+  many: { label: 'Extras', help: 'Up to two.', options, multiple: true, values: ['a'], max: 2 },
+  manyRequired: { label: 'Extras', options, multiple: true, required: true },
+  manyError: { label: 'Extras', options, multiple: true, values: ['a'], error: 'There is none left.' },
+  manyDisabled: { label: 'Extras', options, multiple: true, values: ['a'], disabled: true },
   two: { label, options, columns: 2, value: 'a' },
   bare: { options },
   long: {

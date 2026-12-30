@@ -1,0 +1,75 @@
+{
+  "demo-slider": {
+    "57d91b6a": {
+      "source": "Rooms up to {distance} km, from {from} to {to} €.",
+      "translation": "Habitaciones hasta {distance} km, de {from} a {to} €.",
+      "holes": {
+        "distance": "distance",
+        "from": "from",
+        "to": "to"
+      },
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 0
+    },
+    "e58605fa": {
+      "source": "Kept: from {from} to {to}.",
+      "translation": "Guardado: de {from} a {to}.",
+      "holes": {
+        "from": "String(from)",
+        "to": "String(to)"
+      },
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 1
+    },
+    "df07c561": {
+      "source": "Distance",
+      "translation": "Distancia",
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 2
+    },
+    "985fef1d": {
+      "source": "From the beach, up to 50 km.",
+      "translation": "Desde la playa, hasta 50 km.",
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 3
+    },
+    "2dfa850d": {
+      "source": "Price",
+      "translation": "Precio",
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 4
+    },
+    "14cef600": {
+      "source": "Each night, up to 200 €.",
+      "translation": "Cada noche, hasta 200 €.",
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 5
+    },
+    "c2b7a325": {
+      "source": "Search",
+      "translation": "Buscar",
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 6
+    },
+    "e2e125d1": {
+      "source": "Arrival",
+      "translation": "Llegada",
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 7
+    },
+    "fda94d0a": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-slider/demo-slider.fud",
+      "at": 8
+    }
+  },
+  "filterForm.distance.min": {
+    "6fb04cde": {
+      "source": "There is nothing that near the beach.",
+      "translation": "No hay nada tan cerca de la playa.",
+      "where": "src/components/demo-slider/demo-slider.fudapi",
+      "at": 0
+    }
+  }
+}

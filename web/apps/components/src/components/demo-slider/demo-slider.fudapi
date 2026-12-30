@@ -1,0 +1,16 @@
+form filterForm
+  validate-on blur input
+
+  distance  u16 = 20
+    min 2  "There is nothing that near the beach."
+  price     u16[]
+
+type Filter
+  distance  u16
+  from      u16
+  to        u16
+
+# Receives the two amounts, and answers with them.
+post filterRooms
+  form filterForm
+  -> Filter

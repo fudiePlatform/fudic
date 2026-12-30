@@ -1,0 +1,115 @@
+{
+  "addressForm.country.required": {
+    "1195cc6d": {
+      "source": "Choose where we send it.",
+      "translation": "Elige adónde lo enviamos.",
+      "where": "src/components/demo-select/demo-select.fudapi",
+      "at": 0
+    }
+  },
+  "demo-select": {
+    "47ac69b6": {
+      "source": "Spain",
+      "translation": "España",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 0
+    },
+    "0909d279": {
+      "source": "Portugal",
+      "translation": "Portugal",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 1
+    },
+    "330c91b1": {
+      "source": "France",
+      "translation": "Francia",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 2
+    },
+    "e2a10d4f": {
+      "source": "In the morning",
+      "translation": "Por la mañana",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 3
+    },
+    "f78b241f": {
+      "source": "11:00, full",
+      "translation": "11:00, completo",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 4
+    },
+    "0a08e40b": {
+      "source": "In the afternoon",
+      "translation": "Por la tarde",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 5
+    },
+    "5290be7f": {
+      "source": "Saved: {country}, at {time}.",
+      "translation": "Guardado: {country}, a las {time}.",
+      "holes": {
+        "country": "country",
+        "time": "`${time}:00`"
+      },
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 6
+    },
+    "64aadc4f": {
+      "source": "Kept: {value}.",
+      "translation": "Guardado: {value}.",
+      "holes": {
+        "value": "String(sent || \"-\")"
+      },
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 7
+    },
+    "533e26a3": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 8
+    },
+    "e38c0bd9": {
+      "source": "Country",
+      "translation": "País",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 9
+    },
+    "e8b83133": {
+      "source": "Choose a country",
+      "translation": "Elige un país",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 10
+    },
+    "3fa9b197": {
+      "source": "Where we send it.",
+      "translation": "Adónde lo enviamos.",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 11
+    },
+    "ff33b7ec": {
+      "source": "Time",
+      "translation": "Hora",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 12
+    },
+    "fed796a7": {
+      "source": "Save",
+      "translation": "Guardar",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 13
+    },
+    "5840dccd": {
+      "source": "Language",
+      "translation": "Idioma",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 14
+    },
+    "3f00c29d": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-select/demo-select.fud",
+      "at": 15
+    }
+  }
+}

@@ -175,3 +175,99 @@ criterion a-card-says-its-title-what-stands-out-and-what-it-is-about
     props full
   then
     visible role:radio/"Basic 5 € a month For one person."
+
+criterion several-can-be-chosen-and-it-sends-each-one
+  given
+    props manyRequired
+  when
+    in-a-plain-form fud-cards
+    pressing-text fud-cards "Company"
+    pressing-text fud-cards "Basic"
+    click role:button/"Send"
+  then
+    checked role:checkbox/"Basic"
+    unchecked role:checkbox/"Pro"
+    text output "field=a field=c"
+
+criterion of-several-the-tabulator-goes-one-by-one-and-the-space-ticks
+  given
+    props manyRequired
+  when
+    focus role:checkbox/"Basic"
+    press role:checkbox/"Basic" "Tab"
+    press role:checkbox/"Pro" "Space"
+  then
+    focused role:checkbox/"Pro"
+    checked role:checkbox/"Pro"
+
+criterion with-as-many-as-it-takes-the-rest-go-off-until-one-is-left
+  given
+    props many
+  when
+    pressing-text fud-cards "Pro"
+  then
+    disabled role:checkbox/"Company"
+  when
+    pressing-text fud-cards "Basic"
+  then
+    enabled role:checkbox/"Company"
+    unchecked role:checkbox/"Basic"
+
+criterion of-several-with-none-it-stops-the-form-and-says-it-and-nothing-moves
+  given
+    props manyRequired
+  when
+    in-a-plain-form fud-cards
+    measured fud-cards
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:checkbox/"Basic"
+    described role:group/"Extras Required" "Choose at least one to go on."
+    as-tall fud-cards
+  when
+    pressing-text fud-cards "Pro"
+  then
+    described role:group/"Extras Required" ""
+
+criterion of-several-a-reset-goes-back-to-how-it-started
+  given
+    props many
+  when
+    in-a-plain-form fud-cards
+    pressing-text fud-cards "Pro"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    enabled role:checkbox/"Company"
+    text output "field=a"
+
+criterion of-several-the-page-hears-each-change-once
+  given
+    props manyRequired
+  when
+    listening fud-cards "change"
+    pressing-text fud-cards "Basic"
+    pressing-text fud-cards "Pro"
+  then
+    text output "change 2: on"
+
+criterion of-several-what-the-page-says-goes-away-when-another-is-ticked
+  given
+    props manyError
+  then
+    described role:group/"Extras" "There is none left."
+  when
+    pressing-text fud-cards "Pro"
+  then
+    described role:group/"Extras" ""
+
+criterion of-several-disabled-whole-it-is-not-sent
+  given
+    props manyDisabled
+  when
+    in-a-plain-form fud-cards
+    click role:button/"Send"
+  then
+    disabled role:checkbox/"Basic"
+    text output "nothing"

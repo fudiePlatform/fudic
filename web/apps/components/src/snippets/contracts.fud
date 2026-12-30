@@ -314,6 +314,7 @@
 &lt;link rel=&quot;server&quot; href=&quot;./demo-cards.fudapi&quot;&gt;
 
 @@code {
+  import type { Room } from &quot;fudic:components/demo-cards/demo-cards&quot;;
   import { signal } from &quot;@@fudic/core&quot;;
 
   interface Option {
@@ -333,7 +334,19 @@
     { value: &quot;card&quot;, label: t(&quot;Card&quot;), help: t(&quot;You pay now.&quot;) },
     { value: &quot;transfer&quot;, label: t(&quot;Bank transfer&quot;), help: t(&quot;It takes two days to arrive.&quot;) },
   ];
+  const extras: Option[] = [
+    { value: &quot;breakfast&quot;, label: t(&quot;Breakfast&quot;), detail: &quot;12 €&quot;, help: t(&quot;Until eleven.&quot;) },
+    { value: &quot;parking&quot;, label: t(&quot;Parking&quot;), detail: &quot;10 €&quot;, help: t(&quot;Under the hotel.&quot;) },
+    { value: &quot;late&quot;, label: t(&quot;Leave later&quot;), detail: &quot;20 €&quot;, help: t(&quot;At four, and not at twelve.&quot;) },
+    { value: &quot;cot&quot;, label: t(&quot;A cot&quot;), detail: t(&quot;Free&quot;), help: t(&quot;For a baby up to two years old.&quot;) },
+  ];
   const kept = signal(&quot;&quot;);
+  const added = signal(&quot;&quot;);
+
+  // What the server answers is what it has received.
+  function done({ extras: list }: Room) {
+    added.set(t(&quot;Added: {list}.&quot;, { list: list.join(&quot;, &quot;) }));
+  }
 
   // Without the forms of fudic, a form like any other: what is chosen travels under its name.
   function keep(event: Event) {
@@ -385,6 +398,13 @@
       &lt;fud-summary .issues=@@planForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
 
+    &lt;form control=@@roomForm form:=@@addExtras @@fudic:result=@@done&gt;
+      &lt;fud-cards .label=@@t(&quot;Extras&quot;) .options=@@extras .multiple=@@(true) .max=@@(3) .required=@@(true) .columns=2 .help=@@t(&quot;Up to three.&quot;) control=@@roomForm.extras&gt;&lt;/fud-cards&gt;
+      &lt;fud-submit&gt;Add&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@added()&lt;/p&gt;
+      &lt;fud-summary .issues=@@roomForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
     &lt;form @@submit=@@keep&gt;
       &lt;fud-cards name=&quot;payment&quot; .label=@@t(&quot;How do you want to pay?&quot;) .options=@@payments .value=&quot;card&quot; .columns=2&gt;&lt;/fud-cards&gt;
       &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
@@ -400,23 +420,26 @@
 <div class="contract-table"><table role="table" aria-label="Props">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>string</code>. It is written <code>control=@@order.shipping</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic: a <code>str</code>, or a <code>str[]</code> with <code>.multiple</code>. It is written <code>control=@@order.shipping</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is asked. Without it, name the group on the tag, with <code>aria-label</code> or <code>aria-labelledby</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>options</code></th><td role="cell"><code>readonly CardOption[]</code></td><td role="cell">Required</td><td role="cell">The cards, in their order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>multiple</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Several can be chosen, and each card has a box to tick.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>values</code></th><td role="cell"><code>readonly string[]</code></td><td role="cell"><span class="contract-default"><code>[]</code></span></td><td role="cell">The ones it starts with, with <code>.multiple</code>, and the ones a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most that can be chosen, with <code>.multiple</code>. Once there are that many, the rest are out of use until one is left. Say it in <code>help</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>columns</code></th><td role="cell"><code>1 | 2 | 3 | 4</code></td><td role="cell"></td><td role="cell">The most cards in a row. Fewer where they do not fit. Without it, as many as fit.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint for the whole group, read after its name.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One has to be chosen for its form to be sent. Its title gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One has to be chosen, or at least one with <code>.multiple</code>, for its form to be sent. Its title gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use, whole: nobody changes it, and it is not sent. For one option alone, its own <code>disabled</code>.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="parts">Parts</h2>
-<ul><li><code>group</code></li><li><code>label</code></li><li><code>card</code></li><li><code>radio</code></li><li><code>title</code></li><li><code>detail</code></li><li><code>hint</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+<ul><li><code>group</code></li><li><code>label</code></li><li><code>card</code></li><li><code>title</code></li><li><code>detail</code></li><li><code>hint</code></li><li><code>help</code></li><li><code>error</code></li><li>And parts computed at run time</li></ul>
 
 <h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-space-2</code></li><li><code>--guide-weight-bold</code></li><li><code>--least</code></li><li><code>--guide-space-3</code></li><li><code>--guide-space-4</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-accent</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-danger</code></li><li><code>--guide-raised</code></li></ul>
+<ul><li><code>--guide-space-2</code></li><li><code>--guide-weight-bold</code></li><li><code>--least</code></li><li><code>--guide-space-3</code></li><li><code>--guide-space-4</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-accent</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-radius-sm</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-danger</code></li><li><code>--guide-raised</code></li></ul>
   </div>
 }
 
@@ -545,6 +568,230 @@
 
 <h2 id="tokens">Tokens</h2>
 <ul><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-sm</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-accent</code></li><li><code>--guide-danger</code></li></ul>
+  </div>
+}
+
+@snippet fudColorCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-color.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-color.fudapi&quot;&gt;
+
+@@code {
+  import type { Brand } from &quot;fudic:components/demo-color/demo-color&quot;;
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const saved = signal(&quot;&quot;);
+  const kept = signal(&quot;&quot;);
+
+  // What the server answers is what it has received.
+  function done({ accent }: Brand) {
+    saved.set(t(&quot;Saved: {accent}.&quot;, { accent }));
+  }
+
+  // Without the forms of fudic, a form like any other.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get(&quot;ink&quot;);
+    kept.set(t(&quot;Kept: {value}.&quot;, { value: String(sent || &quot;-&quot;) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-color&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@brandForm form:=@@saveBrand @@fudic:result=@@done&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-color .label=@@t(&quot;Colour of the buttons&quot;) .placeholder=&quot;#a9472a&quot; .help=@@t(&quot;Choose it, or write its code.&quot;) .required=@@(true) control=@@brandForm.accent&gt;&lt;/fud-color&gt;
+      &lt;fud-color .label=@@t(&quot;Colour of the page&quot;) .placeholder=&quot;#faf9f5&quot; .help=@@t(&quot;Empty, it is white.&quot;) control=@@brandForm.page&gt;&lt;/fud-color&gt;
+      &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
+      &lt;fud-summary .issues=@@brandForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-color name=&quot;ink&quot; .label=@@t(&quot;Colour of the text&quot;) .value=&quot;#141413&quot;&gt;&lt;/fud-color&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-color&gt;</code></pre>
+}
+
+@snippet fudColorContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>str</code>. It is written <code>control=@@brand.accent</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the colour is for. Without it, write yours outside: <code>&lt;label for=&quot;accent&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The one it starts with, and the one a reset goes back to: <code>#a9472a</code>. Without it, it is empty. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>placeholder</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">An example of a code. It goes away with the first key, so it is never the name of the field, nor what the user has to know.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user edits the field.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>readonly</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It is read and sent, and nobody changes it.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li><code>start</code></li><li><code>end</code></li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>box</code></li><li><code>input</code></li><li><code>palette</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-3</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-sm</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li></ul>
+  </div>
+}
+
+@snippet fudDateCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-date.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-date.fudapi&quot;&gt;
+
+@@code {
+  import type { Booked } from &quot;fudic:components/demo-date/demo-date&quot;;
+  import { date, format, signal } from &quot;@@fudic/core&quot;;
+
+  // A day has no hour: it is the same one in every time zone.
+  const long = date({ dateStyle: &quot;long&quot;, timeZone: &quot;UTC&quot; });
+
+  const booked = signal(&quot;&quot;);
+  const kept = signal(&quot;&quot;);
+
+  // The server answers with the day it has received, and it is a `Date` here too.
+  function done({ day, hour }: Booked) {
+    booked.set(t(&quot;Booked: {day}, at {hour}.&quot;, { day: format(day, long), hour }));
+  }
+
+  // Without the forms of fudic, a form like any other: a date travels as its text.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get(&quot;birthday&quot;);
+    kept.set(t(&quot;Kept: {day}.&quot;, { day: String(sent) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-date&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@bookingForm form:=@@bookDay @@fudic:result=@@done&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-date .label=@@t(&quot;Day of the visit&quot;) .placeholder=@@t(&quot;Choose a day&quot;) .help=@@t(&quot;We come every day of the week.&quot;) .required=@@(true) control=@@bookingForm.day&gt;&lt;/fud-date&gt;
+      &lt;fud-date .label=@@t(&quot;Hour&quot;) .type=&quot;time&quot; .step=@@(900) .required=@@(true) control=@@bookingForm.hour&gt;&lt;/fud-date&gt;
+      &lt;fud-date .label=@@t(&quot;When can we call you?&quot;) .type=&quot;datetime-local&quot; .placeholder=@@t(&quot;Choose a day and an hour&quot;) control=@@bookingForm.call&gt;&lt;/fud-date&gt;
+      &lt;fud-date .label=@@t(&quot;Month of the bill&quot;) .type=&quot;month&quot; .placeholder=@@t(&quot;Choose a month&quot;) control=@@bookingForm.month&gt;&lt;/fud-date&gt;
+      &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@booked()&lt;/p&gt;
+      &lt;fud-summary .issues=@@bookingForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-date name=&quot;birthday&quot; .label=@@t(&quot;Birthday&quot;) .value=&quot;1990-05-17&quot; .max=&quot;2026-12-31&quot; .autocomplete=&quot;bday&quot; .required=@@(true)&gt;&lt;/fud-date&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-date&gt;</code></pre>
+}
+
+@snippet fudDateContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>date</code> or a <code>str</code>. It is written <code>control=@@visit.day</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;day&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>type</code></th><td role="cell"><code>&quot;date&quot; | &quot;time&quot; | &quot;datetime-local&quot; | &quot;month&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;date&quot;</code></span></td><td role="cell">A day, an hour, a day with its hour, or a whole month. Firefox and Safari have no picker for a month: there it is written, <code>2027-01</code>, and nobody but your form or your server checks its limits.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to: <code>2026-12-30</code>, <code>18:30</code>, <code>2026-12-30T18:30</code> or <code>2026-12</code>. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>min</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The first it takes, written as <code>value</code>. The picker does not offer what goes before.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The last it takes, written as <code>value</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>step</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">Every how much there is one: days in a <code>date</code>, months in a <code>month</code>, and seconds when there is an hour: <code>900</code> for every quarter.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>placeholder</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it says while it is empty: <code>Choose a day</code>. When its user goes in, it leaves its place to the order in which it is written, <code>dd/mm/yyyy</code>, that is of the browser. Without it, that is what is seen from the start.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name. Say the limits here.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user edits the field.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>readonly</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It is read and sent, and nobody changes it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>bday</code>, for example (WCAG 1.3.5).</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li><code>start</code></li><li><code>end</code></li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>box</code></li><li><code>input</code></li><li><code>placeholder</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-3</code></li><li><code>--guide-muted</code></li></ul>
   </div>
 }
 
@@ -689,6 +936,131 @@
 
 <h2 id="tokens">Tokens</h2>
 <ul><li><code>--guide-weight-bold</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-space-2</code></li><li><code>--guide-space-1</code></li></ul>
+  </div>
+}
+
+@snippet fudNumberCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-number.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-number.fudapi&quot;&gt;
+
+@@code {
+  import type { Basket, Table } from &quot;fudic:components/demo-number/demo-number&quot;;
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const saved = signal(&quot;&quot;);
+  const kept = signal(&quot;&quot;);
+  const ordered = signal(&quot;&quot;);
+
+  // What the server answers is what it has received.
+  function done({ guests, deposit }: Table) {
+    saved.set(t(&quot;Booked for {guests}, with {deposit} € in advance.&quot;, { guests, deposit: deposit ?? 0 }));
+  }
+
+  function bought({ things, total }: Basket) {
+    ordered.set(t(&quot;Ordered: {things} things, {total} €.&quot;, { things, total }));
+  }
+
+  // Without the forms of fudic, a form like any other.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get(&quot;nights&quot;);
+    kept.set(t(&quot;Kept: {value}.&quot;, { value: String(sent || &quot;-&quot;) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-number&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@tableForm form:=@@bookTable @@fudic:result=@@done&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-number .label=@@t(&quot;Guests&quot;) .min=@@(1) .max=@@(10) .help=@@t(&quot;From 1 to 10.&quot;) .required=@@(true) control=@@tableForm.guests&gt;&lt;/fud-number&gt;
+      &lt;fud-number .label=@@t(&quot;Paid in advance&quot;) .min=@@(0) .step=@@(0.5) .placeholder=&quot;10.50&quot; .help=@@t(&quot;With cents, if you want.&quot;) control=@@tableForm.deposit&gt;&lt;span slot=&quot;end&quot;&gt;€&lt;/span&gt;&lt;/fud-number&gt;
+      &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
+      &lt;fud-summary .issues=@@tableForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form control=@@basketForm form:=@@orderBasket @@fudic:result=@@bought&gt;
+      &lt;fud-number .label=@@t(&quot;Bread, 3 €&quot;) .variant=&quot;stepper&quot; .min=@@(0) .max=@@(9) control=@@basketForm.bread&gt;&lt;/fud-number&gt;
+      &lt;fud-number .label=@@t(&quot;Cheese, 7 €&quot;) .variant=&quot;stepper&quot; .min=@@(0) .max=@@(9) control=@@basketForm.cheese&gt;&lt;/fud-number&gt;
+      &lt;fud-submit&gt;Order&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@ordered()&lt;/p&gt;
+      &lt;fud-summary .issues=@@basketForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-number name=&quot;nights&quot; .label=@@t(&quot;Nights&quot;) .value=@@(2) .min=@@(1) .max=@@(14) .required=@@(true)&gt;&lt;/fud-number&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-number&gt;</code></pre>
+}
+
+@snippet fudNumberContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a number. It is written <code>control=@@booking.guests</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;guests&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>variant</code></th><td role="cell"><code>&quot;field&quot; | &quot;stepper&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;field&quot;</code></span></td><td role="cell"><code>field</code> is written, as wide as its form. <code>stepper</code> is − 2 +: as wide as it needs, only taken up and down, and never empty.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. Without it, it is empty, that is not 0; a <code>stepper</code> starts at its <code>min</code>, or at 0. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>min</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The least it takes. The buttons stop there.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most it takes. The buttons stop there.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>step</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>1</code></span></td><td role="cell">How much each press adds or takes, and what it is a multiple of: <code>0.01</code> for a price with cents.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>placeholder</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">An example of what goes in it. It goes away with the first key, so it is never the name of the field, nor what the user has to know.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name. Say the limits here.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user edits the field.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>readonly</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It is read and sent, and nobody changes it: it has no buttons.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>bday-year</code>, <code>transaction-amount</code>… (WCAG 1.3.5).</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li><code>start</code></li><li><code>end</code></li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>box</code></li><li><code>input</code></li><li><code>step</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-4</code></li><li><code>--guide-space-1</code></li><li><code>--guide-weight-bold</code></li></ul>
   </div>
 }
 
@@ -1020,6 +1392,243 @@
   </div>
 }
 
+@snippet fudSelectCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-select.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-select.fudapi&quot;&gt;
+
+@@code {
+  import type { Address } from &quot;fudic:components/demo-select/demo-select&quot;;
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  interface Option {
+    value: string;
+    label: string;
+    disabled?: boolean;
+  }
+  interface Group {
+    label: string;
+    options: Option[];
+  }
+
+  const countries: Option[] = [
+    { value: &quot;es&quot;, label: t(&quot;Spain&quot;) },
+    { value: &quot;pt&quot;, label: t(&quot;Portugal&quot;) },
+    { value: &quot;fr&quot;, label: t(&quot;France&quot;) },
+  ];
+  const times: Group[] = [
+    { label: t(&quot;In the morning&quot;), options: [{ value: &quot;9&quot;, label: &quot;9:00&quot; }, { value: &quot;11&quot;, label: t(&quot;11:00, full&quot;), disabled: true }] },
+    { label: t(&quot;In the afternoon&quot;), options: [{ value: &quot;16&quot;, label: &quot;16:00&quot; }, { value: &quot;18&quot;, label: &quot;18:00&quot; }] },
+  ];
+  const languages: Option[] = [
+    { value: &quot;es&quot;, label: &quot;Español&quot; },
+    { value: &quot;en&quot;, label: &quot;English&quot; },
+    { value: &quot;pt&quot;, label: &quot;Português&quot; },
+  ];
+
+  const saved = signal(&quot;&quot;);
+  const kept = signal(&quot;&quot;);
+
+  // What the server answers is what it has received.
+  function done({ country, time }: Address) {
+    saved.set(t(&quot;Saved: {country}, at {time}.&quot;, { country, time: `${time}:00` }));
+  }
+
+  // Without the forms of fudic, a form like any other.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get(&quot;language&quot;);
+    kept.set(t(&quot;Kept: {value}.&quot;, { value: String(sent || &quot;-&quot;) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-select&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@addressForm form:=@@saveAddress @@fudic:result=@@done&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-select .label=@@t(&quot;Country&quot;) .options=@@countries .placeholder=@@t(&quot;Choose a country&quot;) .autocomplete=&quot;country&quot; .help=@@t(&quot;Where we send it.&quot;) .required=@@(true) control=@@addressForm.country&gt;&lt;/fud-select&gt;
+      &lt;fud-select .label=@@t(&quot;Time&quot;) .groups=@@times control=@@addressForm.time&gt;&lt;/fud-select&gt;
+      &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
+      &lt;fud-summary .issues=@@addressForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-select name=&quot;language&quot; .label=@@t(&quot;Language&quot;) .options=@@languages .value=&quot;en&quot; .autocomplete=&quot;language&quot;&gt;&lt;/fud-select&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-select&gt;</code></pre>
+}
+
+@snippet fudSelectContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>string</code>. It is written <code>control=@@address.country</code>, as on a <code>&lt;select&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is asked. Without it, write yours outside: <code>&lt;label for=&quot;country&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>options</code></th><td role="cell"><code>readonly SelectOption[]</code></td><td role="cell"><span class="contract-default"><code>[]</code></span></td><td role="cell">What there is to choose, in its order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>groups</code></th><td role="cell"><code>readonly SelectGroup[]</code></td><td role="cell"><span class="contract-default"><code>[]</code></span></td><td role="cell">What there is to choose, in groups with their title. With <code>options</code> too, those go first.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The one it starts with, and the one a reset goes back to. Without it, the <code>placeholder</code>, or the first. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>placeholder</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it says while none is chosen: <code>Choose a country</code>. Without it, the first option is chosen from the start.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One has to be chosen for its form to be sent: give it a <code>placeholder</code>, or there is always one. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody changes it, and it is not sent.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>country</code>, <code>language</code>… (WCAG 1.3.5).</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>select</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-muted</code></li><li><code>--guide-text</code></li><li><code>--guide-surface</code></li><li><code>--guide-danger</code></li></ul>
+  </div>
+}
+
+@snippet fudSliderCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-slider.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-slider.fudapi&quot;&gt;
+
+@@code {
+  import type { Filter } from &quot;fudic:components/demo-slider/demo-slider&quot;;
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const saved = signal(&quot;&quot;);
+  const kept = signal(&quot;&quot;);
+
+  // What the server answers is what it has received.
+  function done({ distance, from, to }: Filter) {
+    saved.set(t(&quot;Rooms up to {distance} km, from {from} to {to} €.&quot;, { distance, from, to }));
+  }
+
+  // Without the forms of fudic, a form like any other.
+  function keep(event: Event) {
+    event.preventDefault();
+    const [from, to] = new FormData(event.currentTarget as HTMLFormElement).getAll(&quot;hours&quot;);
+    kept.set(t(&quot;Kept: from {from} to {to}.&quot;, { from: String(from), to: String(to) }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-slider&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@filterForm form:=@@filterRooms @@fudic:result=@@done&gt;
+      &lt;fud-slider .label=@@t(&quot;Distance&quot;) .max=@@(50) .unit=&quot;km&quot; .help=@@t(&quot;From the beach, up to 50 km.&quot;) control=@@filterForm.distance&gt;&lt;/fud-slider&gt;
+      &lt;fud-slider .label=@@t(&quot;Price&quot;) .range=@@(true) .max=@@(200) .step=@@(5) .value=@@(20) .end=@@(80) .unit=&quot;€&quot; .help=@@t(&quot;Each night, up to 200 €.&quot;) control=@@filterForm.price&gt;&lt;/fud-slider&gt;
+      &lt;fud-submit&gt;Search&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
+      &lt;fud-summary .issues=@@filterForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
+    &lt;form @@submit=@@keep&gt;
+      &lt;fud-slider name=&quot;hours&quot; .label=@@t(&quot;Arrival&quot;) .range=@@(true) .min=@@(8) .max=@@(22) .value=@@(10) .end=@@(14) .unit=&quot;h&quot;&gt;&lt;/fud-slider&gt;
+      &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-slider&gt;</code></pre>
+}
+
+@snippet fudSliderContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic: a number, or a list of two with <code>.range</code>. It is written <code>control=@@search.distance</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is being set. Without it, write yours outside: <code>&lt;label for=&quot;volume&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>range</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has two ends: from here to there. One never goes past the other.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>min</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>0</code></span></td><td role="cell">The least it takes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>100</code></span></td><td role="cell">The most it takes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>step</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>1</code></span></td><td role="cell">How much each step is. With the keys, one step at a time.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>min</code></span></td><td role="cell">Where it starts, and what a reset goes back to: with two ends, the first. Without it, the least. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>end</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>max</code></span></td><td role="cell">Where the second end starts, with <code>.range</code>. Without it, the most.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>unit</code></th><td role="cell"><code>string</code></td><td role="cell"><span class="contract-default"><code>&quot;&quot;</code></span></td><td role="cell">What is counted, written and read after the amount: <code>€</code>, <code>km</code>, <code>%</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name. Say the limits here.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user moves it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody moves it, and it is not sent.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>value</code></li><li><code>track</code></li><li><code>input</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-line</code></li><li><code>--guide-accent</code></li><li><code>--guide-space-3</code></li><li><code>--guide-weight-bold</code></li><li><code>--fill</code></li><li><code>--rest</code></li><li><code>--guide-surface</code></li><li><code>--cover</code></li><li><code>--guide-focus</code></li><li><code>--guide-danger</code></li><li><code>--guide-muted</code></li></ul>
+  </div>
+}
+
 @snippet fudSummaryCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-text-field.fud&quot;&gt;
@@ -1211,6 +1820,7 @@
         .label=@@t(&quot;Email&quot;)
         .type=&quot;email&quot;
         .autocomplete=&quot;email&quot;
+        .placeholder=@@t(&quot;name@@example.com&quot;)
         .help=@@t(&quot;We only write to confirm your account.&quot;)
         .required=@@(true)
         control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
@@ -1241,6 +1851,7 @@
 <tr role="row"><th role="rowheader" scope="row"><code>type</code></th><td role="cell"><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;password&quot; | &quot;search&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;text&quot;</code></span></td><td role="cell">What it holds: it chooses the keyboard on a phone.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>inputmode</code></th><td role="cell"><code>&quot;text&quot; | &quot;email&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;search&quot; | &quot;decimal&quot; | &quot;numeric&quot;</code></td><td role="cell"></td><td role="cell">The keyboard a phone shows, when <code>type</code> does not say it: <code>numeric</code> for a whole number, <code>decimal</code> for a price with cents.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>placeholder</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">An example of what goes in it: <code>name@@example.com</code>. It goes away with the first key, so it is never the name of the field, nor what the user has to know: that is <code>label</code> and <code>help</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user edits the field. When the form is sent, the field says what is here: empty it once the server has said yes.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
@@ -1249,7 +1860,7 @@
 <tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>email</code>, <code>given-name</code>, <code>one-time-code</code>… (WCAG 1.3.5).</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>minlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The fewest characters it takes, for the rules of the browser.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>maxlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most characters it lets write.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>counter</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The limit it counts up to: <code>480 / 500</code>, beside the help. Without it there is no counter. With a control, it comes with the first touch. It stops nobody: what does is <code>maxlength</code>, or the rule of your form. A screen reader hears it near the end.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>counter</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The limit it counts up to: <code>480 / 500</code>, beside the help. Without it there is no counter. It stops nobody: what does is <code>maxlength</code>, or the rule of your form. A screen reader hears it near the end.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>pattern</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The regular expression it has to match, for the rules of the browser. Say it in <code>help</code> too.</td></tr>
 </tbody>
 </table></div>
@@ -1322,6 +1933,7 @@
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-textarea
         .label=@@t(&quot;Message&quot;)
+        .placeholder=@@t(&quot;The lift has been out since Monday.&quot;)
         .help=@@t(&quot;Between 10 and 500 characters.&quot;)
         .counter=@@(500)
         .required=@@(true)
@@ -1351,6 +1963,7 @@
 <tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;message&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>rows</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>3</code></span></td><td role="cell">The lines it shows when it is empty: it tells the user how much you expect.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>placeholder</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">An example of what goes in it: <code>The lift has been out since Monday</code>. It goes away with the first key, so it is never the name of the field, nor what the user has to know: that is <code>label</code> and <code>help</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name. With <code>maxlength</code>, say the limit here.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user edits the field. When the form is sent, the field says what is here: empty it once the server has said yes.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
@@ -1359,7 +1972,7 @@
 <tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in: <code>street-address</code>, for example (WCAG 1.3.5).</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>minlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The fewest characters it takes, for the rules of the browser.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>maxlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most characters it lets write.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>counter</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The limit it counts up to: <code>480 / 500</code>, beside the help. Without it there is no counter. With a control, it comes with the first touch. It stops nobody: what does is <code>maxlength</code>, or the rule of your form. A screen reader hears it near the end.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>counter</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The limit it counts up to: <code>480 / 500</code>, beside the help. Without it there is no counter. It stops nobody: what does is <code>maxlength</code>, or the rule of your form. A screen reader hears it near the end.</td></tr>
 </tbody>
 </table></div>
 
@@ -1686,7 +2299,20 @@ post chooseShipping
 
 # Receives the plan.
 post choosePlan
-  form planForm</code></pre>
+  form planForm
+
+form roomForm
+  extras  str[]
+    required      &quot;Choose at least one.&quot;
+    max-length 3  &quot;Three at most.&quot;
+
+type Room
+  extras  str[]
+
+# Receives the extras, and answers with them.
+post addExtras
+  form roomForm
+  -&gt; Room</code></pre>
 }
 
 @snippet reviewForm() {
@@ -1697,4 +2323,115 @@ post choosePlan
 # Receives the opinion.
 post sendReview
   form reviewForm</code></pre>
+}
+
+@snippet bookingForm() {
+  <pre translate="no"><code>form bookingForm
+  validate-on blur input
+
+  day    date
+    required  &quot;Choose the day you want us to come.&quot;
+  hour   str = &quot;&quot;
+    required  &quot;Choose an hour.&quot;
+  call   date?
+  month  date?
+
+type Booked
+  day    date
+  hour   str
+
+# Receives the dates, and answers with the day it has received.
+post bookDay
+  form bookingForm
+  -&gt; Booked</code></pre>
+}
+
+@snippet addressForm() {
+  <pre translate="no"><code>form addressForm
+  validate-on blur input
+
+  country  str
+    required  &quot;Choose where we send it.&quot;
+  time     str = &quot;16&quot;
+
+type Address
+  country  str
+  time     str
+
+# Receives the address, and answers with it.
+post saveAddress
+  form addressForm
+  -&gt; Address</code></pre>
+}
+
+@snippet tableForm() {
+  <pre translate="no"><code>form tableForm
+  validate-on blur input
+
+  guests   u8 = 2
+    required  &quot;Say how many you are.&quot;
+    min 1     &quot;There has to be somebody.&quot;
+    max 10    &quot;Ten at most: call us and we will see.&quot;
+  deposit  f64?
+
+type Table
+  guests   u8
+  deposit  f64?
+
+# Receives the numbers, and answers with them.
+post bookTable
+  form tableForm
+  -&gt; Table
+
+form basketForm
+  bread   u8 = 2
+  cheese  u8 = 1
+
+type Basket
+  things  u16
+  total   u16
+
+# Receives the basket, and answers with how much it is.
+post orderBasket
+  form basketForm
+  -&gt; Basket</code></pre>
+}
+
+@snippet filterForm() {
+  <pre translate="no"><code>form filterForm
+  validate-on blur input
+
+  distance  u16 = 20
+    min 2  &quot;There is nothing that near the beach.&quot;
+  price     u16[]
+
+type Filter
+  distance  u16
+  from      u16
+  to        u16
+
+# Receives the two amounts, and answers with them.
+post filterRooms
+  form filterForm
+  -&gt; Filter</code></pre>
+}
+
+@snippet brandForm() {
+  <pre translate="no"><code>form brandForm
+  validate-on blur input
+
+  accent  str = &quot;#a9472a&quot;
+    required        &quot;Choose a colour.&quot;
+    pattern colour  &quot;Write its code, as #a9472a.&quot;
+  page    str = &quot;&quot;
+    pattern colour  &quot;Write its code, as #a9472a.&quot;
+
+type Brand
+  accent  str
+  page    str
+
+# Receives the colours, and answers with them.
+post saveBrand
+  form brandForm
+  -&gt; Brand</code></pre>
 }

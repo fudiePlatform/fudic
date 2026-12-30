@@ -1,9 +1,14 @@
 /** What the demos send, answered. Nothing is kept. */
 
-import { choosePlan } from 'fudic:components/demo-cards/demo-cards';
+import { bookDay } from 'fudic:components/demo-date/demo-date';
+import { addExtras, choosePlan } from 'fudic:components/demo-cards/demo-cards';
+import { saveBrand } from 'fudic:components/demo-color/demo-color';
 import { placeOrder } from 'fudic:components/demo-checkbox/demo-checkbox';
+import { bookTable, orderBasket } from 'fudic:components/demo-number/demo-number';
 import { chooseShipping } from 'fudic:components/demo-radio/demo-radio';
 import { sendReview } from 'fudic:components/demo-rating/demo-rating';
+import { saveAddress } from 'fudic:components/demo-select/demo-select';
+import { filterRooms } from 'fudic:components/demo-slider/demo-slider';
 import { saveSettings } from 'fudic:components/demo-switch/demo-switch';
 import { bookVisit, BookVisitFails } from 'fudic:components/demo-summary/demo-summary';
 import { neededByTeam } from 'fudic:components/demo-switch/needed-by-team';
@@ -36,3 +41,33 @@ chooseShipping.handle(() => {});
 choosePlan.handle(() => {});
 
 sendReview.handle(() => {});
+
+/** What comes is a `Date`, and a `Date` goes back. */
+bookDay.handle((ctx) => {
+  const { day, hour } = ctx.form.$value();
+  return { day, hour };
+});
+
+saveAddress.handle((ctx) => ctx.form.$value());
+
+bookTable.handle((ctx) => {
+  const { guests, deposit } = ctx.form.$value();
+  return deposit === null ? { guests } : { guests, deposit };
+});
+
+filterRooms.handle((ctx) => {
+  const { distance, price } = ctx.form.$value();
+  const [from = 0, to = 0] = price;
+  return { distance: distance ?? 0, from, to };
+});
+
+/** The prices are the ones of the server. */
+orderBasket.handle((ctx) => {
+  const value = ctx.form.$value();
+  const [bread, cheese] = [value.bread ?? 0, value.cheese ?? 0];
+  return { things: bread + cheese, total: bread * 3 + cheese * 7 };
+});
+
+addExtras.handle((ctx) => ctx.form.$value());
+
+saveBrand.handle((ctx) => ctx.form.$value());

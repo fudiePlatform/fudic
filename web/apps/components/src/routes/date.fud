@@ -1,0 +1,107 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-date/demo-date.fud">
+
+<head>
+  <title>Fecha y hora · Componentes de Fudic</title>
+  <meta name="description" content="El campo de fecha de Fudic: un día, una hora, las dos cosas o un mes, con el calendario del navegador.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fecha y hora · Componentes de Fudic">
+  <meta property="og:description" content="Un día, una hora, las dos cosas o un mes entero.">
+  <meta property="og:url" content="https://fudic.dev/components/date">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("date")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#types">Los cuatro tipos</a></li>
+        <li><a href="#placeholder">Mientras está vacío</a></li>
+        <li><a href="#limits">Los límites</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Fecha y hora</h1>
+
+<p class="lede">Un día, una hora, las dos cosas o un mes entero.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>El primer formulario es de fudic y el segundo no. Envía el primero vacío para ver sus errores. El servidor recibe una fecha y contesta con ella.</p>
+
+<div class="live"><demo-date></demo-date></div>
+
+<ui-code>@render fudDateCode()</ui-code>
+
+<h2 id="types">Los cuatro tipos</h2>
+<ul>
+  <li><code>.type="date"</code>, el que trae: un día.</li>
+  <li><code>.type="time"</code>: una hora. Con <code>.step=@@(900)</code> van de cuarto en cuarto.</li>
+  <li><code>.type="datetime-local"</code>: un día con su hora.</li>
+  <li><code>.type="month"</code>: un mes. Firefox y Safari no tienen calendario de meses: ahí se escribe, <code>2027-01</code>.</li>
+</ul>
+<p>Es el calendario del navegador: en el móvil sale el que su dueño ya conoce. También se escribe con el teclado, en el orden de su país.</p>
+<p>Un cumpleaños se sabe de memoria: es más rápido escribirlo que buscarlo.</p>
+
+<h2 id="placeholder">Mientras está vacío</h2>
+<p><code>.placeholder</code> dice qué hacer: «Elige un día». Al entrar deja su sitio al orden en que se escribe, <code>dd/mm/aaaa</code>. Sin él, ese orden se ve desde el principio.</p>
+
+<h2 id="limits">Los límites</h2>
+<p><code>.min</code> y <code>.max</code> se escriben como el valor: <code>2027-01-31</code>. El calendario no ofrece lo que queda fuera. Si alguien lo escribe, el error dice el límite como se lee en el idioma de la página.</p>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-date/demo-date.fudapi">@render bookingForm()</ui-code>
+
+<ul>
+  <li>El campo es un <code>date</code>: en tu código y en el servidor es un <code>Date</code>, y vacío, <code>null</code>.</li>
+  <li>Viaja como un número, no como un texto: no hay que leerlo ni que adivinar su orden.</li>
+  <li>Un día no tiene hora: es las doce de la noche en UTC, y se lee igual en todas partes. Al pintarlo, di <code>timeZone: "UTC"</code>, como en el ejemplo.</li>
+  <li>Una hora sola es un <code>str</code>: <code>18:30</code>.</li>
+</ul>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en la etiqueta del componente, sin punto. Envía <code>2026-12-30</code>, <code>18:30</code>, <code>2026-12-30T18:30</code> o <code>2026-12</code>, se vea como se vea.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto se cambia.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Pulsar la etiqueta lleva al campo. El lector de pantalla dice su nombre, su ayuda y su error.</li>
+  <li>Se rellena entero con el teclado, sin abrir el calendario.</li>
+  <li>El botón del calendario mide 44 píxeles para el dedo.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudDateContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
+</ul>

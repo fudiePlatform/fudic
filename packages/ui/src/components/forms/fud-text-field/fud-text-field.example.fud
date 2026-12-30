@@ -18,6 +18,7 @@
         .label="Email"
         .type="email"
         .autocomplete="email"
+        .placeholder="name@example.com"
         .help="We only write to confirm your account."
         .required=@(true)
         control=@signupExample.email></fud-text-field>

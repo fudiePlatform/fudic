@@ -225,3 +225,13 @@ criterion left-empty-it-says-it-before-the-form-is-sent
     click output
   then
     described role:textbox/"Message" "Fill in this field."
+
+criterion it-shows-an-example-that-is-neither-its-name-nor-its-value
+  given
+    props example
+  when
+    in-a-plain-form fud-textarea
+    click role:button/"Send"
+  then
+    attribute role:textbox/"Message" placeholder "The lift has been out since Monday"
+    text output "field="

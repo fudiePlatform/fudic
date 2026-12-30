@@ -8,7 +8,7 @@
 
 <head>
   <title>Tarjetas para elegir · Componentes de Fudic</title>
-  <meta name="description" content="Las tarjetas para elegir de Fudic: comparar unas pocas opciones y quedarse con una, pulsando la tarjeta entera.">
+  <meta name="description" content="Las tarjetas para elegir de Fudic: comparar unas pocas opciones y quedarse con una o con varias, pulsando la tarjeta entera.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tarjetas para elegir · Componentes de Fudic">
   <meta property="og:description" content="Comparar unas pocas opciones y quedarse con una.">
@@ -27,6 +27,7 @@
         <li><a href="#example">Ejemplo</a></li>
         <li><a href="#when">Cuándo usarlas</a></li>
         <li><a href="#options">Las opciones</a></li>
+        <li><a href="#several">Elegir varias</a></li>
         <li><a href="#columns">Cuántas por fila</a></li>
         <li><a href="#fudic">Con un formulario de fudic</a></li>
         <li><a href="#native">Sin él</a></li>
@@ -45,7 +46,7 @@
 <p class="lede">Comparar unas pocas opciones y quedarse con una.</p>
 
 <h2 id="example">Ejemplo</h2>
-<p>El primer formulario es de fudic y el segundo no. Envía el primero sin elegir para ver su error.</p>
+<p>En el primer formulario se elige una, y en el segundo, varias. Los dos son de fudic, y el último no. Envía los dos primeros sin elegir para ver su error.</p>
 
 <div class="live"><demo-cards></demo-cards></div>
 
@@ -54,6 +55,7 @@
 <h2 id="when">Cuándo usarlas</h2>
 <ul>
   <li>Cuando hay que comparar: un plan, una forma de pago. Si basta con una palabra, usa <a href="/components/radio">un radio</a>.</li>
+  <li>Para elegir varias de una lista corta: los extras de una habitación, lo que lleva una pizza.</li>
   <li>Entre dos y seis. Con más, nadie las compara.</li>
   <li>Cuenta lo mismo y en el mismo orden en todas: así se comparan de un vistazo.</li>
 </ul>
@@ -69,6 +71,24 @@
 <p>Si tu web tiene varios idiomas, los textos van con <code>t()</code>, como en el ejemplo.</p>
 
 <p>El título va en <code>.label</code>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <code>aria-labelledby</code> en la etiqueta del componente.</p>
+
+<h2 id="several">Elegir varias</h2>
+<p>Con <code>.multiple</code>, cada tarjeta lleva una casilla en vez de un punto:</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-cards
+  .label="Extras"
+  .options=@@extras
+  .multiple=@@(true)
+  .max=@@(3)
+  .help="Up to three."
+  control=@@roomForm.extras&gt;&lt;/fud-cards&gt;</code></pre></ui-code>
+
+<ul>
+  <li>Su campo es una lista, <code>str[]</code>. Sin un formulario de fudic, envía su <code>name</code> una vez por cada elegida.</li>
+  <li><code>.values</code> dice con cuáles empieza.</li>
+  <li><code>.required</code> pide al menos una.</li>
+  <li><code>.max</code> es el máximo. Al llegar, las demás se apagan hasta que se quite una. Dilo en <code>.help</code>, y ponlo también en tu formulario: el servidor no ve la página.</li>
+</ul>
 
 <h2 id="columns">Cuántas por fila</h2>
 <p>Sin decir nada, las que quepan. Con <code>.columns</code> pones el máximo, de una a cuatro. En una pantalla estrecha pasan solas a menos.</p>
@@ -92,8 +112,9 @@
   <li>El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».</li>
   <li>De cada tarjeta se lee todo: su título, lo que destaca y su explicación. Por eso conviene que sea corta.</li>
   <li>El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.</li>
+  <li>Con <code>.multiple</code>, el tabulador va de una en una, y se marcan con la barra espaciadora.</li>
   <li>Se pulsa la tarjeta entera.</li>
-  <li>La elegida lleva un punto y un borde más grueso: no se distingue solo por el color.</li>
+  <li>La elegida lleva un punto, o una marca, y un borde más grueso: no se distingue solo por el color.</li>
   <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
 </ul>
 

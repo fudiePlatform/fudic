@@ -7,6 +7,7 @@ const value = 'The door is broken';
 export default {
   base: { label, help: 'A person reads it.' },
   value: { label, value },
+  example: { label, placeholder: 'The lift has been out since Monday' },
   required: { label, required: true },
   error: { label, help: 'A person reads it.', error: 'We need the date.' },
   disabled: { label, value, required: true, disabled: true },

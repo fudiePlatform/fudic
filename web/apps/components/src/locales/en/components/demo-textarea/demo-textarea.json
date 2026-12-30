@@ -45,41 +45,47 @@
       "where": "src/components/demo-textarea/demo-textarea.fud",
       "at": 2
     },
+    "1e89bff4": {
+      "source": "The lift has been out since Monday.",
+      "translation": "The lift has been out since Monday.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 3
+    },
     "e63a97c7": {
       "source": "Between 10 and 500 characters.",
       "translation": "Between 10 and 500 characters.",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 3
+      "at": 4
     },
     "78fe74f3": {
       "source": "Send",
       "translation": "Send",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 4
+      "at": 5
     },
     "875e9e31": {
       "source": "Your message is on its way.",
       "translation": "Your message is on its way.",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 5
+      "at": 6
     },
     "c2c6ca06": {
       "source": "Notes",
       "translation": "Notes",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 6
+      "at": 7
     },
     "2c225b2e": {
       "source": "From 10 to 200 characters.",
       "translation": "From 10 to 200 characters.",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 7
+      "at": 8
     },
     "58921b44": {
       "source": "Keep",
       "translation": "Keep",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 8
+      "at": 9
     }
   },
   "sendMessage.closed": {

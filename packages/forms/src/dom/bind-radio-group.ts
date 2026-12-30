@@ -16,11 +16,23 @@ import { bindErrors, follow, on, undo, valueToPaint } from './wiring.js';
 const radiosIn = (group: HTMLElement): HTMLInputElement[] => [...group.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
 
 export function bindRadioGroup(group: HTMLElement, control: Control<string>, slot: ErrorSlot): Cleanup {
+  const options = (): HTMLInputElement[] => radiosIn(group);
+  return bindOptions(group, control as Control<unknown>, slot, options, () => options().find((radio) => radio.checked)?.value ?? '');
+}
+
+/** The same for any group of options: which they are now, and what it holds. */
+export function bindOptions(
+  group: HTMLElement,
+  control: Control<unknown>,
+  slot: ErrorSlot,
+  options: () => readonly HTMLInputElement[],
+  read: () => unknown,
+): Cleanup {
   const paint = (): void => {
-    const value = valueToPaint(control);
-    for (const radio of radiosIn(group)) {
-      const checked = radio.value === value;
-      if (radio.checked !== checked) radio.checked = checked;
+    const chosen = [valueToPaint(control)].flat();
+    for (const option of options()) {
+      const checked = chosen.includes(option.value);
+      if (option.checked !== checked) option.checked = checked;
     }
   };
   // `blur` does not bubble: what is heard on the group is `focusout`, and from one radio to another
@@ -37,9 +49,9 @@ export function bindRadioGroup(group: HTMLElement, control: Control<string>, slo
       [group],
       control,
       () => {
-        control.set(radiosIn(group).find((radio) => radio.checked)?.value ?? '');
+        control.set(read());
       },
-      radiosIn(group).some((radio) => radio.checked !== radio.defaultChecked),
+      options().some((option) => option.checked !== option.defaultChecked),
     ),
     on(group, 'focusout', leave),
     effect(paint),

@@ -1,0 +1,147 @@
+component fud-select
+
+criterion its-label-names-it-and-its-help-describes-it
+  given
+    props base
+  then
+    visible role:combobox/"Country"
+    described role:combobox/"Country" "Where we send it."
+    value role:combobox/"Country" "pt"
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-select "Your country"
+    click label
+  then
+    focused role:combobox/"Your country"
+
+criterion the-keys-choose
+  given
+    props plain
+  when
+    focus role:combobox/"Country"
+    press role:combobox/"Country" "F"
+  then
+    value role:combobox/"Country" "fr"
+
+criterion the-page-hears-each-change-once
+  given
+    props plain
+  when
+    listening fud-select "change"
+    select role:combobox/"Country" "France"
+    select role:combobox/"Country" "Portugal"
+  then
+    text output "change 2"
+
+criterion in-a-form-without-fudic-it-sends-the-one-chosen
+  given
+    props base
+  when
+    in-a-plain-form fud-select
+    select role:combobox/"Country" "France"
+    click role:button/"Send"
+  then
+    text output "field=fr"
+
+criterion with-none-chosen-it-says-so-and-sends-an-empty-one
+  given
+    props empty
+  when
+    in-a-plain-form fud-select
+    click role:button/"Send"
+  then
+    value role:combobox/"Country" ""
+    text output "field="
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props base
+  when
+    in-a-plain-form fud-select
+    select role:combobox/"Country" "France"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    value role:combobox/"Country" "pt"
+    text output "field=pt"
+
+criterion required-with-none-chosen-it-stops-the-form-and-says-it-in-the-words-of-the-page
+  given
+    props required
+  when
+    in-a-plain-form fud-select
+    measured fud-select
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:combobox/"Country"
+    attribute role:combobox/"Country" aria-invalid "true"
+    described role:combobox/"Country" "Choose one to go on."
+    as-tall fud-select
+
+criterion the-error-goes-away-when-one-is-chosen
+  given
+    props required
+  when
+    in-a-plain-form fud-select
+    click role:button/"Send"
+    select role:combobox/"Country" "Spain"
+  then
+    described role:combobox/"Country" ""
+
+criterion what-the-page-says-is-read-after-the-help
+  given
+    props error
+  then
+    attribute role:combobox/"Country" aria-invalid "true"
+    described role:combobox/"Country" "Where we send it. We do not go there."
+
+criterion what-the-page-says-goes-away-when-another-is-chosen
+  given
+    props error
+  when
+    select role:combobox/"Country" "Spain"
+  then
+    described role:combobox/"Country" "Where we send it."
+
+criterion one-out-of-use-is-not-the-one-it-starts-with
+  given
+    props off
+  then
+    value role:combobox/"Country" "pt"
+
+criterion one-of-a-group-is-chosen-as-any-other
+  given
+    props groups
+  when
+    in-a-plain-form fud-select
+    select role:combobox/"Country" "Mexico"
+    click role:button/"Send"
+  then
+    text output "field=mx"
+
+criterion disabled-it-is-not-sent
+  given
+    props disabled
+  when
+    in-a-plain-form fud-select
+    click role:button/"Send"
+  then
+    disabled role:combobox/"Country"
+    text output "nothing"
+
+criterion a-finger-has-44-pixels
+  given
+    props base
+  then
+    min-height role:combobox/"Country" 44
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-select

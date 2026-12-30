@@ -250,20 +250,20 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | `fud-text-field` | `<input>` | hecho |
 | `fud-switch` | `<input type="checkbox" role="switch">` | cerrado |
 | `fud-textarea` | `<textarea>` | cerrado. Crece con el texto sin código (`field-sizing`) |
-| Número | `<input>` y dos botones | − y +, con mínimo, máximo y paso. En Angular se llamaba `stepper`; aquí «Pasos» es otra cosa |
-| Select | `<select>` | el nativo antes que uno propio |
+| `fud-number` | `<input type="number">` y dos botones | cerrado. Los botones siguen solos si se dejan pulsados. Vacío es `null`, no 0. Con `.variant="stepper"` es − 2 +, con el valor en medio y sin escribirlo (Pedro, 2026-12-30). Cerrado |
+| `fud-select` | `<select>` | cerrado. El nativo, con grupos y con su `placeholder` |
 | Combobox | patrón *combobox*, JS | el más difícil: filtrar, teclado y resultados del servidor |
 | `fud-checkbox` | `<input type="checkbox">` | cerrado. Con sus tres estados: a medias (`data-indeterminate`) es la única que se levanta al cargar. Dibujada, no con `accent-color`: así tiene el borde del error y los 44 px |
 | Radio | `<fieldset>` y `<input type="radio">` | el grupo es el componente |
-| Tarjetas para elegir | `<fieldset>` con radios o casillas | una o varias opciones en cuadrícula, con icono y texto. En la de Angular eran dos componentes, `radio-grid` y `checkbox-grid`: aquí, decidir si uno |
-| Slider | `<input type="range">` | uno o dos extremos: decidir |
-| Fecha | `<input type="date">` | decidir si basta el nativo o hace falta calendario |
-| Hora | `<input type="time">` | igual que la fecha |
-| Color | `<input type="color">` | |
+| `fud-cards` | `<fieldset>` con radios o casillas | **uno solo** para una o varias opciones: con `.multiple` su campo es una lista (Pedro, 2026-12-30). Cerrado |
+| `fud-slider` | uno o dos `<input type="range">` | cerrado. **Uno solo** con uno o dos extremos (Pedro, 2026-12-30): con dos, su campo es una lista. Dibujado sin código, y las asas las mueve el navegador hasta que llega el suyo |
+| `fud-date` | `<input type="date">` | cerrado. Día, hora, los dos o mes, con el selector del navegador. El mes no tiene selector en Firefox ni en Safari: ahí se escribe. Llegará con el calendario propio |
+| Hora | `fud-date` con `.type="time"` | en `fud-date` |
+| `fud-color` | `<input type="color">` y su código escrito | cerrado. Puede estar vacío. Donde no hay paleta, se escribe el código |
 | Ficheros | `<input type="file">` | arrastrar, lista y progreso; fudic ya tiene subidas |
 | Valoración | grupo de radios | estrellas que se leen como «3 de 5» |
 | Grupo de campos | `<fieldset>` y `<legend>` | título, ayuda y error de varios campos |
-| Contraseña | `<input type="password">`, JS | enseñarla y ocultarla |
+| Contraseña | `<input type="password">`, JS | no se hace: ya la cubre `fud-text-field`, con el botón en `slot="end"` (Pedro, 2026-12-30) |
 | Búsqueda | `<search>` e `<input type="search">` | con botón de borrar |
 | Código de un solo uso | un `<input autocomplete="one-time-code">` | un solo campo, no seis |
 | Selección múltiple | combobox con etiquetas, JS | sobre el combobox |
@@ -290,7 +290,7 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 | 9 | Combobox | nada | teclado, filtro y resultados del servidor. Con JavaScript propio |
 | 10 | Selección múltiple | `bindSelectMultiple` | sobre el combobox, con etiquetas que se quitan |
 | 11 | Calendario y rango de fechas | nada | propio, con teclado. Con JavaScript propio |
-| 12 | Contraseña | la demo de `fud-text-field` | enseñarla y ocultarla, ya dentro |
+| — | Contraseña | la demo de `fud-text-field` | nada: la cubre el campo de texto (Pedro, 2026-12-30) |
 | 13 | Búsqueda | `<search>` y `type="search"` | botón de borrar |
 | 14 | Código de un solo uso | `autocomplete="one-time-code"` | un solo campo que se ve como casillas |
 | 15 | Color | `bindText` sirve | la muestra y su valor escrito |
@@ -298,6 +298,19 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 
 **Se hacen todos** (Pedro, 2026-12-29). Fudic sale con una suite completa y muy buena: ninguno espera a «un caso real», ni se quita porque
 otro haga algo parecido. El campo con añadidos ya está: son los huecos `start` y `end` de `fud-text-field`.
+
+**Búsqueda y código de un solo uso, acordados** (Pedro, 2026-12-30; sin empezar):
+
+- **Eventos, no funciones por prop.** Salen en la etiqueta del componente, como el `close` de `fud-dialog`, y el valor llega limpio con `$value`:
+  `@search=@find($value)`, `@complete=@check($value)`.
+- **`fud-search`, de dos formas, que distingue `.action`.** Sin ella es un campo como los demás (`ctrl`, `required`, `error`) dentro del
+  formulario de la página, que pone su `<search>` alrededor. Con ella pinta su `<search>` y su `<form>`, que van por `GET` y funcionan sin
+  JavaScript. Lleva lupa y una cruz para borrar, y `placeholder`. `search` sale con Intro y al borrar, y con `.wait` también cuando el
+  usuario para de escribir.
+- **`fud-code`, una casilla por carácter**, y un solo valor para el formulario. Pegar reparte el código entero, aunque traiga espacios o
+  guiones; copiar lo copia entero; el SMS del móvil lo rellena. Props propias: `length` y `letters`. Hay que probar que no se pierda lo que se
+  escribe o se pega antes de que llegue su código.
+- **El verbo `QUERY` no se hace ahora:** no es prioritario. `fud-search` no depende de él, porque el verbo lo decide el `.fudapi`.
 
 Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
 

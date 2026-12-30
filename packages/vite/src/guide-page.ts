@@ -532,8 +532,11 @@ export function writeGuidePage(root: string, layout: LayoutSource | undefined, c
 /**
  * The routes of `found` and `/_guide` (CLI-43): what the dev server serves. Its brand is the one
  * the root route's layout links, else the first route's that links one.
+ *
+ * In an app with two locales or more it is compiled for one, `locale`, as any page of it: what a
+ * component says goes in `t()`, that no module has until it is compiled for a language.
  */
-export function withGuidePage(found: DiscoverResult, root: string): DiscoverResult {
+export function withGuidePage(found: DiscoverResult, root: string, locale?: string): DiscoverResult {
   const routed = [...found.routes].sort((a, b) => Number(b.route.pattern === '/') - Number(a.route.pattern === '/'));
   const from = routed.find((rb) => rb.analysis.layoutHref !== undefined && rb.analysis.layoutHref !== '');
   let layout: LayoutSource | undefined;
@@ -548,6 +551,7 @@ export function withGuidePage(found: DiscoverResult, root: string): DiscoverResu
     absPath,
     analysis: analyzePage(readFileSync(absPath, 'utf8')),
     decision: { mode: 'ssr', prerender: false, enumerate: false, prerenderedHtml: false },
+    ...(locale === undefined ? {} : { locale }),
   });
   const guide = routeOf(writeGuidePage(root, layout, components), GUIDE_PATTERN);
   const pages = [...writeCatalogPages(components, pagesDir, `../${LAYOUT_FILE}`)].map(([tag, path]) =>

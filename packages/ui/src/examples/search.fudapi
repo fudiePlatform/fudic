@@ -1,0 +1,7 @@
+# The amounts of the examples of @fudic/ui.
+form searchExample
+  validate-on blur input
+
+  distance  u16 = 20
+    min 5  "Nobody delivers that near."
+  price     u16[]

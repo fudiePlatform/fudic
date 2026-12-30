@@ -1,0 +1,17 @@
+form brandForm
+  validate-on blur input
+
+  accent  str = "#a9472a"
+    required        "Choose a colour."
+    pattern colour  "Write its code, as #a9472a."
+  page    str = ""
+    pattern colour  "Write its code, as #a9472a."
+
+type Brand
+  accent  str
+  page    str
+
+# Receives the colours, and answers with them.
+post saveBrand
+  form brandForm
+  -> Brand

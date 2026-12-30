@@ -45,41 +45,47 @@
       "where": "src/components/demo-textarea/demo-textarea.fud",
       "at": 2
     },
+    "1e89bff4": {
+      "source": "The lift has been out since Monday.",
+      "translation": "El ascensor no funciona desde el lunes.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 3
+    },
     "e63a97c7": {
       "source": "Between 10 and 500 characters.",
       "translation": "Entre 10 y 500 caracteres.",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 3
+      "at": 4
     },
     "78fe74f3": {
       "source": "Send",
       "translation": "Enviar",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 4
+      "at": 5
     },
     "875e9e31": {
       "source": "Your message is on its way.",
       "translation": "Tu mensaje está en camino.",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 5
+      "at": 6
     },
     "c2c6ca06": {
       "source": "Notes",
       "translation": "Notas",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 6
+      "at": 7
     },
     "2c225b2e": {
       "source": "From 10 to 200 characters.",
       "translation": "De 10 a 200 caracteres.",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 7
+      "at": 8
     },
     "58921b44": {
       "source": "Keep",
       "translation": "Guardar",
       "where": "src/components/demo-textarea/demo-textarea.fud",
-      "at": 8
+      "at": 9
     }
   },
   "sendMessage.closed": {

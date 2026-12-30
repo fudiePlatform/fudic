@@ -155,6 +155,8 @@ test.describe('when a component hydrates (criteria 11, 27)', () => {
 test.describe('leaving the page (criteria 27, 28)', () => {
   test('to another page and back: restored from the bfcache, onDisconnect then onConnect, no onDispose, state intact', async ({ page }) => {
     await open(page);
+    // A worker that comes up once the page has been left takes it out of the bfcache (`serviceworker-claimed`).
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     await page.locator('button.sumar').click();
     await expect(page.locator('output.contador')).toHaveText('1');
     await page.evaluate(() => {

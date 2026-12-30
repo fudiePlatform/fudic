@@ -13,7 +13,7 @@
 <fud-textarea-example>
   <template shadowrootmode="open">
     <form>
-      <fud-textarea name="message" .label="Message" .help="A person reads it." .minlength=@(10) .maxlength=@(500) .required=@(true)></fud-textarea>
+      <fud-textarea name="message" .label="Message" .placeholder="The lift has been out since Monday." .help="A person reads it." .minlength=@(10) .maxlength=@(500) .required=@(true)></fud-textarea>
       <fud-textarea .label="Address" .rows=@(2) .autocomplete="street-address"></fud-textarea>
       <fud-textarea .label="What happened" .value="The door is broken." .error="Say since when."></fud-textarea>
       <fud-textarea .label="Terms" .value="You can leave whenever you want." .readonly=@(true)></fud-textarea>

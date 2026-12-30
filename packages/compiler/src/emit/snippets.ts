@@ -76,7 +76,7 @@ const GLOBALS: ReadonlySet<string> = new Set([
 ]);
 
 /** What the module a function lives in gives it: the writer's helpers and its own pieces. */
-const PROVIDED: ReadonlySet<string> = new Set(['$S', 'statics', 'startTag', 'summaryEntriesOf', 'declaredOf']);
+const PROVIDED: ReadonlySet<string> = new Set(['$S', 'statics', 'startTag', 'summaryEntriesOf', 'declaredOf', 'shownOf']);
 
 /** Whether a tree holds a node of one of `types`. */
 function holds(node: unknown, types: ReadonlySet<string>): boolean {
@@ -186,7 +186,7 @@ function snippetModule(params: readonly string[], body: PieceWriter, table: Stat
   const ssr = [...(table.empty ? [] : ['statics']), ...(/\bstartTag\(/u.test(text) ? ['startTag'] : [])];
   const w = new CodeWriter();
   if (ssr.length > 0) w.line(`import { ${ssr.join(', ')} } from '@fudic/ssr';`);
-  const forms = ['summaryEntriesOf', 'declaredOf'].filter((name) => text.includes(`${name}(`));
+  const forms = ['summaryEntriesOf', 'declaredOf', 'shownOf'].filter((name) => text.includes(`${name}(`));
   if (forms.length > 0) w.line(`import { ${forms.join(', ')} } from '@fudic/forms';`);
   if (!table.empty) w.line(table.declaration());
   w.line(`export default function (${['$w', ...params].join(', ')}) {`);

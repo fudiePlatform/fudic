@@ -1,0 +1,353 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
+@code {
+  /**
+   * An amount that is found by moving it, and matters more or less than exactly: a volume, a distance, a
+   * budget. With `.range`, it has two ends, and what it says is the stretch between them. For an exact
+   * amount there is `fud-number`.
+   *
+   * With the forms of fudic, give it its field: `control=@search.distance`, a number, or a list of two
+   * numbers when it has two ends. In any other form, write its `name` on the tag: with two ends it sends
+   * that name twice, first the lowest.
+   *
+   * It always has a value, so there is nothing to require.
+   */
+  import type { Control } from "@fudic/forms";
+
+  const {
+    ctrl,
+    label,
+    range = false,
+    min = 0,
+    max = 100,
+    step = 1,
+    value = min,
+    end = max,
+    unit = "",
+    help,
+    error,
+    disabled = false,
+  } = props<{
+    /** The field of a form of fudic: a number, or a list of two with `.range`. It is written `control=@search.distance`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What is being set. Without it, write yours outside: `<label for="volume">`, with that `id` on the tag. */
+    label?: string;
+    /** It has two ends: from here to there. One never goes past the other. */
+    range?: boolean;
+    /** The least it takes. */
+    min?: number;
+    /** The most it takes. */
+    max?: number;
+    /** How much each step is. With the keys, one step at a time. */
+    step?: number;
+    /** Where it starts, and what a reset goes back to: with two ends, the first. Without it, the least. With a control, the form says it. */
+    value?: number;
+    /** Where the second end starts, with `.range`. Without it, the most. */
+    end?: number;
+    /** What is counted, written and read after the amount: `€`, `km`, `%`. */
+    unit?: string;
+    /** A hint under the field, read after its name. Say the limits here. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user moves it. */
+    error?: string;
+    /** Out of use: nobody moves it, and it is not sent. */
+    disabled?: boolean;
+  }>();
+
+  let track: HTMLElement | null = null;
+  let low: HTMLInputElement | null = null;
+  let high: HTMLInputElement | null = null;
+  /** The end that is being moved; while they are together, none until it is known to which side. */
+  let moving: HTMLInputElement | null = null;
+  let dragging = false;
+  let heard = false;
+  let before = "";
+  /** From where it was pressed to the middle of the handle: it does not jump under the finger. */
+  let gap = 0;
+
+  /** Half a handle, where the middle of it is when it is at one end. */
+  const HALF = 12;
+
+  /** The amount under the pointer. */
+  function under(event: MouseEvent, box: DOMRect, back: boolean) {
+    const part = (event.clientX - box.left - HALF) / (box.width - 2 * HALF);
+    return min + (back ? 1 - part : part) * (max - min);
+  }
+
+  /** The nearest end goes where the user presses. */
+  function take(event: MouseEvent) {
+    if (track === null || low === null || high === null) return;
+    if (!range || event.button !== 0 || low.disabled) return;
+    // Pressed before this code came, the browser is already moving that handle.
+    if (event.composedPath()[0] !== track) return;
+    event.preventDefault();
+    const box = track.getBoundingClientRect();
+    const to = under(event, box, track.matches(":dir(rtl)"));
+    const from = Number(low.value);
+    const until = Number(high.value);
+    const near = Math.abs(to - from) < Math.abs(to - until) ? low : high;
+    const away = Number(near.value) - to;
+    const finger = (22 / (box.width - 2 * HALF)) * (max - min);
+    gap = Math.abs(away) <= finger ? away : 0;
+    moving = from === until ? null : near;
+    before = `${from} ${until}`;
+    dragging = true;
+    (moving ?? high).focus();
+    drag(event);
+  }
+
+  /** And goes on with the pointer until it is let go. */
+  function grab(event: PointerEvent) {
+    take(event);
+    heard = true;
+    if (dragging && track !== null) track.setPointerCapture(event.pointerId);
+  }
+
+  /** A press made before this code came is heard only here, when it is over. */
+  function press(event: MouseEvent) {
+    if (!heard) {
+      take(event);
+      drop();
+    }
+    heard = false;
+  }
+
+  function drag(event: MouseEvent) {
+    if (!dragging || track === null || low === null || high === null) return;
+    const to = under(event, track.getBoundingClientRect(), track.matches(":dir(rtl)")) + gap;
+    if (moving === null) {
+      if (Math.abs(to - Number(low.value)) < step / 2) return;
+      moving = to < Number(low.value) ? low : high;
+      moving.focus();
+    }
+    const last = moving.value;
+    // The browser leaves it in the nearest step, and inside its limits.
+    moving.value = String(to);
+    if (moving.value !== last) moving.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  }
+
+  /** What is done in the second end is said by the first, that is the field: the form and the page hear one. */
+  function tell(event: Event) {
+    event.stopPropagation();
+    if (low !== null) low.dispatchEvent(new Event(event.type, { bubbles: true, composed: event.type === "input" }));
+  }
+
+  function drop() {
+    if (!dragging || low === null || high === null) return;
+    dragging = false;
+    if (before !== `${low.value} ${high.value}`) (moving ?? high).dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      --rest: var(--guide-line);
+      --fill: var(--guide-accent);
+    }
+    .head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--guide-space-3);
+    }
+    .name {
+      min-inline-size: 0;
+      margin: 0;
+      font-weight: var(--guide-weight-bold);
+      overflow-wrap: anywhere;
+    }
+    .value {
+      flex: none;
+      margin-inline-start: auto;
+      min-block-size: 1lh;
+      font-variant-numeric: tabular-nums;
+    }
+    /* As high as a finger, though the bar is thin. All of it is filled, and each handle covers what is
+       left outside: it is right before any code comes. */
+    .track {
+      position: relative;
+      display: grid;
+      align-items: center;
+      block-size: 2.75rem;
+    }
+    .track::before {
+      content: "";
+      grid-area: 1 / 1;
+      block-size: 0.375rem;
+      /* A picture, that high contrast leaves as it is. */
+      background: linear-gradient(var(--fill) 0 0);
+    }
+    input {
+      grid-area: 1 / 1;
+      appearance: none;
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-inline-size: 0;
+      block-size: 2.75rem;
+      min-block-size: 0;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      outline: none;
+      cursor: pointer;
+      --cover: linear-gradient(to right, transparent 50%, var(--rest) 0);
+    }
+    input:dir(rtl) {
+      --cover: linear-gradient(to left, transparent 50%, var(--rest) 0);
+    }
+    .both .low {
+      --cover: linear-gradient(to left, transparent 50%, var(--rest) 0);
+    }
+    .both .low:dir(rtl) {
+      --cover: linear-gradient(to right, transparent 50%, var(--rest) 0);
+    }
+    input::-webkit-slider-runnable-track {
+      appearance: none;
+      block-size: 1.5rem;
+      background: none;
+    }
+    input::-moz-range-track {
+      background: none;
+    }
+    input::-webkit-slider-thumb {
+      appearance: none;
+      box-sizing: border-box;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      background: radial-gradient(closest-side, var(--guide-surface) 72%, var(--fill) 76% 96%, transparent);
+      border: 0;
+      border-radius: 0;
+      border-image: var(--cover) 0 1 / 0.5625rem 100vw / 0 100vw;
+    }
+    input::-moz-range-thumb {
+      box-sizing: border-box;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      background: radial-gradient(closest-side, var(--guide-surface) 72%, var(--fill) 76% 96%, transparent);
+      border: 0;
+      border-radius: 0;
+      border-image: var(--cover) 0 1 / 0.5625rem 100vw / 0 100vw;
+    }
+    input:hover::-webkit-slider-thumb,
+    input:active::-webkit-slider-thumb {
+      background: radial-gradient(closest-side, var(--fill) 96%, transparent);
+    }
+    input:hover::-moz-range-thumb,
+    input:active::-moz-range-thumb {
+      background: radial-gradient(closest-side, var(--fill) 96%, transparent);
+    }
+    /* The ring goes inside the handle: at the ends there is no room out of it. */
+    input:focus-visible::-webkit-slider-thumb {
+      background: radial-gradient(closest-side, var(--fill) 46%, var(--guide-surface) 50% 66%, var(--guide-focus) 70% 96%, transparent);
+    }
+    input:focus-visible::-moz-range-thumb {
+      background: radial-gradient(closest-side, var(--fill) 46%, var(--guide-surface) 50% 66%, var(--guide-focus) 70% 96%, transparent);
+    }
+    /* With two, the bar takes the press and gives it to the nearest. */
+    .both {
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    input[hidden] {
+      display: none;
+    }
+    .both input {
+      pointer-events: none;
+    }
+    /* Until its code comes, the browser moves the handles, and the one that has room to move is over the other. */
+    .both input:not([data-ready])::-webkit-slider-thumb {
+      pointer-events: auto;
+    }
+    .both input:not([data-ready])::-moz-range-thumb {
+      pointer-events: auto;
+    }
+    .front {
+      z-index: 1;
+    }
+    .track:has([aria-invalid="true"]) {
+      --fill: var(--guide-danger);
+    }
+    .track:has(:disabled) {
+      --fill: var(--guide-muted);
+      cursor: not-allowed;
+    }
+    input:disabled {
+      cursor: not-allowed;
+    }
+    @media (forced-colors: active) {
+      .track {
+        --rest: GrayText;
+        --fill: Highlight;
+      }
+    }
+  </style>
+</head>
+
+<fud-slider>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field">
+    <div class="head">
+      @if (label !== undefined) {
+        <label id="name" for="field" class="name" part="label">@label</label>
+      }
+      <data class="value" part="value" aria-hidden="true" data-shown=@unit>@(`${value}${unit === "" ? "" : ` ${unit}`}${range ? ` – ${end}${unit === "" ? "" : ` ${unit}`}` : ""}`)</data>
+    </div>
+    <div
+      ref=@track
+      class=@(range ? "track both" : "track")
+      part="track"
+      role=@(range ? "group" : undefined)
+      aria-labelledby=@(range && label !== undefined ? "name" : undefined)
+      @click=@press
+      @pointerdown=@grab
+      @pointermove=@drag
+      @pointerup=@drop
+      @pointercancel=@drop>
+      <input
+        ref=@low
+        id="field"
+        class=@(range && value - min > max - value ? "low front" : "low")
+        part="input"
+        type="range"
+        data-ranges
+        min=@min
+        max=@max
+        step=@step
+        value=@value
+        disabled=@disabled
+        aria-valuetext=@(ctrl !== undefined || unit === "" ? undefined : `${value} ${unit}`)
+        aria-label=@(!range ? undefined : label === undefined ? t("From") : t("From: {label}", { label }))
+        aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+        aria-describedby="help said"
+        control=@ctrl>
+      <input
+        ref=@high
+        class="high"
+        part="input"
+        type="range"
+        hidden=@(!range)
+        min=@min
+        max=@max
+        step=@step
+        value=@end
+        disabled=@disabled
+        aria-valuetext=@(ctrl !== undefined || unit === "" ? undefined : `${end} ${unit}`)
+        aria-label=@(label === undefined ? t("To") : t("To: {label}", { label }))
+        aria-describedby="help said"
+        @input=@tell
+        @change=@tell
+        @focusout=@tell>
+    </div>
+    <div class="room">
+      <span id="help" class="help" part="help">@help</span>
+      <fud-error id="said" part="error" error=@ctrl>@error</fud-error>
+    </div>
+  </template>
+</fud-slider>

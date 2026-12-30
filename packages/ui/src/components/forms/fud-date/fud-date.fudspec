@@ -1,0 +1,178 @@
+component fud-date
+
+criterion its-label-names-it-and-its-help-describes-it
+  given
+    props base
+  then
+    described role:textbox/"Day of the visit" "In January."
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-date "When"
+    click label
+  then
+    described role:textbox/"When" ""
+
+criterion written-with-the-keys-it-sends-the-day
+  given
+    props empty
+  when
+    in-a-plain-form fud-date
+    writes fud-date "2027-01-20"
+    click role:button/"Send"
+  then
+    text output "field=2027-01-20"
+
+criterion an-hour-sends-the-hour
+  given
+    props hour
+  when
+    in-a-plain-form fud-date
+    writes fud-date "19:15"
+    click role:button/"Send"
+  then
+    text output "field=19:15"
+
+criterion a-day-with-its-hour-sends-both
+  given
+    props both
+  when
+    in-a-plain-form fud-date
+    click role:button/"Send"
+  then
+    text output "field=2027-01-15T18:30"
+
+criterion a-whole-month-sends-the-month
+  given
+    props month
+  when
+    in-a-plain-form fud-date
+    click role:button/"Send"
+  then
+    text output "field=2027-01"
+
+criterion the-page-hears-its-change
+  given
+    props base
+  when
+    listening fud-date "change"
+    writes fud-date "2027-01-20"
+  then
+    text output "change 1"
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props base
+  when
+    in-a-plain-form fud-date
+    writes fud-date "2027-01-20"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    text output "field=2027-01-15"
+
+criterion required-and-empty-it-stops-the-form-and-says-it-and-nothing-moves
+  given
+    props required
+  when
+    in-a-plain-form fud-date
+    measured fud-date
+    click role:button/"Send"
+  then
+    text output "not sent"
+    described role:textbox/"Day of the visit" "Fill in this field."
+    as-tall fud-date
+
+criterion past-its-last-day-it-stops-the-form-and-says-it
+  given
+    props limits
+  when
+    in-a-plain-form fud-date
+    writes fud-date "2027-02-03"
+    click role:button/"Send"
+  then
+    text output "not sent"
+    says-what-is-wrong role:textbox/"Day of the visit"
+
+criterion the-error-goes-away-when-it-is-put-right
+  given
+    props required
+  when
+    in-a-plain-form fud-date
+    click role:button/"Send"
+    writes fud-date "2027-01-20"
+  then
+    described role:textbox/"Day of the visit" ""
+
+criterion what-the-page-says-is-read-after-the-help
+  given
+    props error
+  then
+    described role:textbox/"Day of the visit" "In January. We are closed that day."
+
+criterion what-the-page-says-goes-away-when-it-is-edited
+  given
+    props error
+  when
+    writes fud-date "2027-01-20"
+  then
+    described role:textbox/"Day of the visit" "In January."
+
+criterion disabled-it-is-not-sent
+  given
+    props disabled
+  when
+    in-a-plain-form fud-date
+    click role:button/"Send"
+  then
+    text output "nothing"
+
+criterion readonly-it-is-sent
+  given
+    props readonly
+  when
+    in-a-plain-form fud-date
+    click role:button/"Send"
+  then
+    text output "field=2027-01-15"
+
+criterion empty-it-is-as-high-as-full
+  given
+    props empty
+  then
+    min-height fud-date>input 42
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-date
+
+criterion empty-it-says-what-to-do-and-it-goes-away-to-write
+  given
+    props example
+  then
+    visible fud-date>i
+  when
+    focus role:textbox/"Day of the visit"
+  then
+    hidden fud-date>i
+
+criterion with-a-day-there-is-no-example-until-it-is-emptied
+  given
+    props started
+  then
+    hidden fud-date>i
+  when
+    in-a-plain-form fud-date
+    writes fud-date ""
+    focus role:button/"Send"
+  then
+    visible fud-date>i
+  when
+    click role:button/"Reset"
+  then
+    hidden fud-date>i

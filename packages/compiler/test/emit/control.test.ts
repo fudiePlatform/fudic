@@ -168,6 +168,12 @@ describe('§6.7 — the switch is spent at compile time', () => {
     expect(client).toMatch(/bindRadio\(\[\$n\d+, \$n\d+, \$n\d+\]/u);
   });
 
+  it('a date has its own binding, and the server paints it as its type shows it', () => {
+    const { client, server } = emit('<input type="date" control="@f.tone">');
+    expect(client).toMatch(/bindDate\(\$n\d+, f\.tone, null\)/u);
+    expect(server).toContain('declaredOf(f.tone, "date")');
+  });
+
   it('binds a `role="radiogroup"` once, whole, with its radios in a loop', () => {
     const { client, server } = emit(
       '<fieldset role="radiogroup" control="@f.tone">@foreach (const v of ["a", "b"]) key (v) { <input type="radio" name="tone" value=@v> }<input type="checkbox"></fieldset><p error="@f.tone"></p>',
@@ -177,6 +183,13 @@ describe('§6.7 — the switch is spent at compile time', () => {
     expect(server).toContain('declaredOf(f.tone) === (v)');
     expect(literals(server).filter((a) => a === 'aria-describedby=fud-e-f-tone')).toHaveLength(1);
     // What is wrong is said on the group, and not on each radio.
+    expect(server.match(/aria-invalid/gu)).toHaveLength(1);
+  });
+
+  it('binds a slider with its other end once, and says what is wrong on the first', () => {
+    const { client, server } = emit('<p><input type="range" data-ranges control="@f.tone"><input type="range"></p>');
+    expect(client.match(/bindRanges\(/gu)).toHaveLength(1);
+    expect(client).toMatch(/bindRanges\(\$n\d+, f\.tone, null\)/u);
     expect(server.match(/aria-invalid/gu)).toHaveLength(1);
   });
 

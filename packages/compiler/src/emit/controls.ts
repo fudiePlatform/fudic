@@ -37,6 +37,7 @@ import {
   controlTarget,
   FORM_SEND_NAME,
   isRadio,
+  isRange,
   pairMarkers,
   staticId,
   targetOfTypes,
@@ -53,7 +54,7 @@ export interface ControlSite {
   readonly target: ControlTarget;
   /** The form node, sliced from the source: `f.seo.canonical`. */
   readonly node: string;
-  /** A radio of a bound `role="radiogroup"`: what is wrong is said on the group, not on it. */
+  /** A radio of a bound `role="radiogroup"`, or the second of two sliders: what is wrong is not said on it. */
   readonly inGroup?: true;
   /** The author's marker for this node in the same block, or `null` when they wrote none. */
   readonly marker: ElementNode | null;
@@ -144,6 +145,8 @@ export interface ControlPlan {
    * links to (`fud-c-…`).
    */
   readonly ids: ReadonlyMap<ElementNode, string>;
+  /** The elements that go with what the field holds, `data-shown`, `data-count` or `data-off-at`: the node of that field, and the field. */
+  readonly shown: ReadonlyMap<ElementNode, { readonly node: string; readonly field: ElementNode }>;
   /** The id its author's `shadowrootreferencetarget` names on the root template, or `null`. */
   readonly field: string | null;
 }
@@ -158,7 +161,7 @@ export function messageOfField(plan: ControlPlan): string | null {
 }
 
 /** A template with no form in it. */
-export const EMPTY_CONTROLS: ControlPlan = { sites: new Map(), markers: new Map(), ids: new Map(), field: null };
+export const EMPTY_CONTROLS: ControlPlan = { sites: new Map(), markers: new Map(), ids: new Map(), shown: new Map(), field: null };
 
 /**
  * The id a marker gets when the author wrote none, derived from the form node's own path.
@@ -334,15 +337,38 @@ export function planControls(
     });
   }
   for (const { el, target, node } of found) {
-    if (target.kind !== 'value' || target.bind !== 'bindRadioGroup') continue;
+    if (target.kind !== 'value' || (target.bind !== 'bindRadioGroup' && target.bind !== 'bindChoices')) continue;
+    const many = target.bind === 'bindChoices';
     walkElements(el.children, (radio) => {
-      if (!isRadio(radio) || sites.has(radio)) return;
-      const bind = { kind: 'value', bind: 'bindRadio' } as const;
+      if (!(many ? radio.name.toLowerCase() === 'input' : isRadio(radio)) || sites.has(radio)) return;
+      const bind = { kind: 'value', bind: many ? 'bindChoices' : 'bindRadio' } as const;
       sites.set(radio, { target: bind, node, marker: null, describedBy: '', noValidate: false, bind: null, group: [], inGroup: true });
     });
   }
-  return { sites, markers, ids, field: bridge?.id ?? null };
+  // The other end of a stretch goes beside the one that is bound, and is painted with it.
+  const ranges = found.filter(({ target }) => target.kind === 'value' && target.bind === 'bindRanges');
+  if (ranges.length > 0) {
+    walkElements(roots, (el) => {
+      const one = ranges.find((range) => el.children.includes(range.el));
+      const other = el.children.find((child) => child.type === 'element' && isRange(child) && !sites.has(child));
+      if (one === undefined || other === undefined) return;
+      sites.set(other as ElementNode, { target: one.target, node: one.node, marker: null, describedBy: '', noValidate: false, bind: null, group: [], inGroup: true });
+    });
+  }
+  // Whose field it is there is no doubt of when there is only one.
+  const shown = new Map<ElementNode, { readonly node: string; readonly field: ElementNode }>();
+  const fields = found.filter(({ target }) => target.kind === 'value');
+  const [only] = fields;
+  if (only !== undefined && fields.every(({ node }) => node === only.node)) {
+    walkElements(roots, (el) => {
+      if (SHOWN.some((name) => hasAttribute(el, name))) shown.set(el, { node: only.node, field: only.el });
+    });
+  }
+  return { sites, markers, ids, shown, field: bridge?.id ?? null };
 }
+
+/** The marks of an element that shows what a field says. */
+export const SHOWN = ['data-shown', 'data-count', 'data-off-at'] as const;
 
 /** Whether the template reads `form.$issues()`. */
 function paintsIssues(source: string, roots: readonly HtmlContent[], form: string): boolean {
