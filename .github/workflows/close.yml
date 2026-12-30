@@ -1,6 +1,7 @@
 # The tests, run on GitHub instead of a laptop. Three ways in:
 # - A pull request, draft or not, runs on every push what it affects: the packages it changes, the
-#   ones that depend on them, and the end-to-end suites of the apps among them. It is measured
+#   ones that read them, and the end-to-end suites of the apps among them. What already passed in
+#   that pull request, and reads nothing that changed since, is not run again. It is measured
 #   against the branch it goes into, main or another. One of documents alone affects nothing and
 #   ends green at once: main asks for the `close` job.
 # - The `release` workflow runs everything before it publishes.
@@ -38,6 +39,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  # Only a pull request takes as good what it already built and passed: a release runs everything.
+  CLOSE_REUSE: ${{ github.event_name == 'pull_request' }}
   SCOPE: ${{ github.event_name == 'pull_request' && 'affected' || inputs.scope || 'all' }}
 
 jobs:
@@ -60,10 +63,9 @@ jobs:
           fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - id: list
-        run: |
-          pnpm -r ls --json --depth -1 > "$RUNNER_TEMP/ws.json"
-          node .github/scripts/close-plan.mjs "$RUNNER_TEMP/ws.json" "$SCOPE" "$ONLY"
+        run: node .github/scripts/close-plan.mjs "$SCOPE" "$ONLY"
         env:
+          GH_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.only }}
           CLOSE_RANGE: origin/${{ github.base_ref || 'main' }}...HEAD
 
@@ -81,16 +83,30 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # What the last run of this pull request built: only what changed since is built again.
+      - if: env.CLOSE_REUSE == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/built
+          key: build-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: build-
       # With `only`, what those packages need; otherwise the whole build.
       - run: |
-          if [ -n "$FILTER" ]; then eval "pnpm $FILTER build"; else pnpm build; fi
+          if [ -n "$FILTER" ]; then
+            eval "pnpm $FILTER build"
+            git ls-files -z --others --ignored --exclude-standard --directory \
+              | grep -zv -e 'node_modules/' -e 'coverage/' -e 'test-results/' -e 'playwright-report/' \
+              | tar --null -czf "$RUNNER_TEMP/build.tgz" -T -
+          else
+            node .github/scripts/close-build.mjs "$RUNNER_TEMP/built" "$RUNNER_TEMP/build.tgz"
+          fi
         env:
           FILTER: ${{ needs.plan.outputs.build-filter }}
-      - name: Pack the build output
-        run: |
-          git ls-files -z --others --ignored --exclude-standard --directory \
-            | grep -zv -e 'node_modules/' -e 'coverage/' -e 'test-results/' -e 'playwright-report/' \
-            | tar --null -czf "$RUNNER_TEMP/build.tgz" -T -
+      - if: env.CLOSE_REUSE == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/built
+          key: build-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         with:
           name: build
@@ -120,6 +136,8 @@ jobs:
           name: build
           path: ${{ runner.temp }}
       - run: tar -xzf "$RUNNER_TEMP/build.tgz"
+      - if: env.CLOSE_REUSE == 'true'
+        run: node .github/scripts/close-prune.mjs "${{ matrix.pkg.name }}"
       - name: typecheck
         if: matrix.pkg.typecheck
         run: pnpm --filter "${{ matrix.pkg.name }}" typecheck
@@ -149,6 +167,14 @@ jobs:
           path: ${{ matrix.pkg.dir }}/.vitest-reports/
           include-hidden-files: true
           retention-days: 1
+      # Its mark, only if all of the above passed: see close-plan.mjs.
+      - if: env.CLOSE_REUSE == 'true'
+        run: echo passed > "$RUNNER_TEMP/passed"
+      - if: env.CLOSE_REUSE == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/passed
+          key: ${{ matrix.pkg.mark }}
 
   # A package split in parts: its parts merged, its coverage whole, its thresholds checked.
   merge:
@@ -178,6 +204,13 @@ jobs:
       - name: coverage totals
         if: success() || failure()
         run: node .github/scripts/close-totals.mjs "${{ matrix.pkg.dir }}" "${{ matrix.pkg.name }}"
+      - if: env.CLOSE_REUSE == 'true'
+        run: echo passed > "$RUNNER_TEMP/passed"
+      - if: env.CLOSE_REUSE == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/passed
+          key: ${{ matrix.pkg.mark }}
 
   # The end-to-end suites. They drive the system Chrome, which the Ubuntu runner already has.
   e2e:
@@ -202,6 +235,8 @@ jobs:
           name: build
           path: ${{ runner.temp }}
       - run: tar -xzf "$RUNNER_TEMP/build.tgz"
+      - if: env.CLOSE_REUSE == 'true'
+        run: node .github/scripts/close-prune.mjs "${{ matrix.part.app }}"
       # The website runs in Firefox too (SDD-92 criterion 5), and its components and its icons in
       # WebKit: Playwright drives only its own builds of them. Chrome and Edge are the runner's.
       - if: matrix.part.browser == 'firefox' || matrix.part.browser == 'webkit'
@@ -220,6 +255,13 @@ jobs:
             examples/*/test-results/
             web/test-results/
           retention-days: 7
+      - if: env.CLOSE_REUSE == 'true'
+        run: echo passed > "$RUNNER_TEMP/passed"
+      - if: env.CLOSE_REUSE == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/passed
+          key: ${{ matrix.part.mark }}
 
   # A pull request that touches a package and brings no note for the changelog. It only warns: a test or
   # a refactor needs none, and whoever reviews knows.
