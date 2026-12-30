@@ -19,7 +19,8 @@ import { compactProjectCss } from './project-styles.js';
 import { compactStyleCss } from './css-compact.js';
 import { TRUSTED_TYPES_NEEDS } from '@fudic/dom';
 import { isLiteralText, literalText } from './runs.js';
-import type { ExtractedCode, Reactive } from './oxc-code.js';
+import type { ExtractedCode, NeutralStatement, Reactive } from './oxc-code.js';
+import { writeFill } from './page-forms.js';
 import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js';
 import type { CspNeed } from '@fudic/config';
 import { POLYFILL_NEEDS } from './polyfill.js';
@@ -837,10 +838,23 @@ export function hasIcon(head: ElementNode | undefined): boolean {
  */
 export function writeEntryCode(w: CodeWriter, code: ExtractedCode): void {
   for (const s of code.signals) writeInert(w, s);
+  writeNeutral(w, code, (statement) => !statement.provides);
+}
+
+/**
+ * The statements of the neutral zone, and the ones that fill a form among them, in the order they
+ * were written: a value read after its form is filled reads what it was filled with.
+ */
+export function writeNeutral(w: CodeWriter, code: ExtractedCode, keep: (statement: NeutralStatement) => boolean = () => true): void {
+  const fills = [...code.fills];
   for (const statement of code.neutral) {
-    if (statement.hoisted || statement.provides) continue;
+    if (statement.hoisted || !keep(statement)) continue;
+    while (fills.length > 0 && fills[0]!.at < statement.at) writeFill(w, fills.shift()!);
+    // `mappedLine`, not `line`: this is the author's own code, verbatim, and the anchor is what
+    // lets a breakpoint in the `.fud` find it.
     w.mappedLine({ text: statement.text, src: statement.at, anchors: statement.anchors });
   }
+  for (const fill of fills) writeFill(w, fill);
 }
 
 /**

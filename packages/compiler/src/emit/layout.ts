@@ -45,6 +45,7 @@ import { layoutCodeOf, requiredLayoutProps, unresolvedLayoutProps } from './layo
 import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js';
 import { holeSlot } from './compose.js';
 import { apiFields, apiImports } from './api-links.js';
+import { routeForms, writeFilledForms } from './page-forms.js';
 import { guideOf, planPageSheets, type PageSheets } from './page-sheets.js';
 import { FUD1644 } from '@fudic/diagnostics';
 import type { Diagnostic } from '../types/index.js';
@@ -336,6 +337,7 @@ function buildRouteModule(
   // runs on BOTH sides, and the names it declares have to EXIST here, or a `@count()` in the
   // markup is a `ReferenceError` that takes the whole prerender with it (§1.1).
   const code = codeOfDocument(source, route);
+  const pageForms = routeForms(graph, code);
   // Every sheet of the page, pruned (SDD-49 §4.6): the route's graph is the one that reaches
   // the whole page, so the route decides — for its own head, for its layout's and for the
   // project's guide. Before the linker's imports are flushed, like the guide below.
@@ -531,7 +533,9 @@ function buildRouteModule(
   // A form painted by the page itself, in its body or in a section — the same import a
   // component module adds (BUG-42 §4.6).
   const forms = new Set([...em.forms, ...sectionEm.forms]);
-  if (forms.size > 0) w.line(`import { ${[...forms].join(', ')} } from '@fudic/forms';`);
+  const formCalls = [...forms, ...pageForms.calls];
+  if (formCalls.length > 0) w.line(`import { ${formCalls.join(', ')} } from '@fudic/forms';`);
+  for (const line of pageForms.imports) w.line(line);
   for (const line of snippetTable.imports()) w.line(line);
   w.line('');
   w.line(`const COMPONENTS = [${componentPairs(graph, moduled).join(', ')}];`);
@@ -585,6 +589,8 @@ function buildRouteModule(
   // And the author's own `@code`, BEFORE the slots that read it: every one of them — the
   // head, the body, each section — is a closure over this scope, and the layout calls them
   // from inside `layout(...)`, so a name declared here is in scope for all of them.
+  // Its forms first: filled, they are this page's own.
+  pageForms.declare(w);
   writeEntryCode(w, code);
   // A callback the page hands a child by reference lives where the server never evaluates it,
   // exactly as a component's does (BUG-24 §4.6), and the server needs only its identity: the
@@ -603,6 +609,7 @@ function buildRouteModule(
   w.indent();
   w.line("let head = '';");
   w.appendWriter(headW);
+  if (hydrates && pageForms.fills) writeFilledForms(w, graph);
   w.line('return head;');
   w.dedent();
   w.line('},');

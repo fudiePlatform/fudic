@@ -47,8 +47,10 @@ export interface LinkedApi {
   readonly layout: boolean;
   /** The names of its functions. */
   readonly functions: readonly string[];
-  /** Its own forms, and the forms its functions take: the names the view gets. */
+  /** Its own forms, and the ones its functions take and its `load` fills: the names the view gets. */
   readonly forms: readonly string[];
+  /** The forms its `load` fills: `data` holds the value of each, by its name. Absent: none. */
+  readonly fills?: readonly string[];
   /** The `.fud` it is the sibling of, when it sits next to a route; absolute. */
   readonly route?: string;
   /**
