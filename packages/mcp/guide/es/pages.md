@@ -79,6 +79,14 @@ con `<link rel="server" href="./x.fudapi">`. Solo se ejecuta en el servidor. Su 
   persist [<dur>]` guarda también el HTML renderizado de una página `sw` (por defecto `never`).
 - `buffer`: bytes que retiene el stream de la página antes de enviar; `0` envía cada trozo en cuanto está, `16k`
   agrupa hasta 16384, por defecto 8192 (`FUD1325`). Una opción incorrecta es `FUD1074`.
+- `form <name>` debajo de `load`: la página llega con ese formulario relleno. El handler devuelve su
+  valor por el nombre del formulario, `{ personForm: person }`: todos los campos menos los ficheros;
+  lo que el formulario no tiene se queda fuera. La página y sus componentes enlazan
+  `control=@personForm.name` y no escriben nada más. Cuando `load` devuelve otra cosa, dásela al
+  formulario en el nivel superior del `@code` de la página: `personForm.$set(data.person)`, o
+  `$patch` con algunos campos. El servidor también ejecuta esa línea. De las dos formas los campos
+  están en el HTML, `$reset()` vuelve a ellos y cada petición tiene los suyos; una contraseña no se
+  pinta.
 - `load` admite `use` / `skip`, nunca `fails` (`FUD1360`). Un `load` que lanza `notFound()` o
   `forbidden()` responde con ese estado y pinta `_error.fud`; `redirect("/")` redirige.
 
