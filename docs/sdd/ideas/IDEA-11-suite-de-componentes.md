@@ -29,11 +29,17 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-textarea` | aprobados (25) | aprobado | sí |
 | `fud-summary` | aprobados (6) | aprobado | sí |
 | `fud-checkbox` | aprobados (23) | aprobado | sí |
-| `fud-radio` | escritos (20), sin aprobar | sin aprobar | no |
-| `fud-cards` | escritos (19), sin aprobar | sin aprobar | no |
-| `fud-segmented` | escritos (20), sin aprobar | sin aprobar | no |
-| `fud-rating` | escritos (16), sin aprobar | sin aprobar | no |
-| `fud-fieldset` | escritos (6), sin aprobar | sin aprobar | no |
+| `fud-radio` | aprobados (20) | aprobado | sí |
+| `fud-cards` | aprobados (19) | aprobado | sí |
+| `fud-segmented` | aprobados (20) | aprobado | sí |
+| `fud-rating` | aprobados (16) | aprobado | sí |
+| `fud-fieldset` | aprobados (6) | aprobado | sí |
+
+**Reabiertos el 2026-12-30** por Pedro, con el cambio hecho y probado, a falta de su sí para volver a cerrarlos: `fud-text-field`,
+`fud-textarea`, `fud-checkbox` y `fud-switch` (un solo `fud-error`), y `fud-dialog` (la cruz es `fud-icon`).
+
+**Pendiente de hablar con Pedro:** un formulario de fudic que se rellena con datos de `load` (editar un pedido) no sale pintado con ellos del
+servidor: el servidor pinta el valor declarado, y el resto llega con el JavaScript. Afecta a todos los campos con `control`.
 
 **Cerrado es `locked`** (Pedro, 2026-12-29: «los quiero todos en lock, no en done»). El `.fudlog` de un componente cerrado acaba en `locked by Pedro-Hurtado`.
 Mientras esté así no se toca ni se vuelve a aprobar: `fudic_record` y `fudic_write` contestan `FUD1414`. Solo lo abre `reopened`, y solo si Pedro lo
@@ -122,7 +128,7 @@ un campo los conoce todos. Lo comprueba `library.test.ts` en cada componente:
   lo que es (`switch`). Un componente que lleva otro dentro deja pasar sus partes con `exportparts`.
 - **Props de todo campo:** `control`, `label`, `value`, `help`, `error` y `disabled`, con el mismo significado.
 - **El `.error` de la página se quita al editar**, en todos. Lo hace la base (`packages/forms/src/page-error.ts`) en el
-  elemento marcado `data-page-error`; los mensajes de `required` y demás van en `data-value-missing` y compañía, con `t()`.
+  mismo elemento del `error=`; los mensajes de `required` y demás van en `data-value-missing` y compañía, con `t()`.
 - **El cerrojo** solo mira los componentes que se cerraron alguna vez: uno a medias no pone GitHub en rojo.
 - **El porqué, para quien los usa**, está en la web, en `/components/design`. Cada página explica el suyo.
 - **Cero JavaScript siempre que se pueda, y nada al cargar.** Un campo se descarga al entrar en pantalla y se levanta al

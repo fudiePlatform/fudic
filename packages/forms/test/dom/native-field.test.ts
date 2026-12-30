@@ -643,16 +643,12 @@ describe('its own words', () => {
   });
 });
 
-describe.each([
-  ['in the element of its messages', false],
-  ['in one of its own', true],
-])('what the page says is wrong with it, %s', (_where, apart) => {
+describe('what the page says is wrong with it', () => {
   const TAKEN = 'Ana has already booked.';
   /** A field whose view says `error` of it, as one of `@fudic/ui` does. */
   function told(error: string, more = '') {
-    const said = apart ? `<p id="m"></p><p data-page-error>${error}</p>` : `<p id="m">${error}</p>`;
-    const page = host(`<input id="f" ${more} ${error === '' ? '' : 'aria-invalid="true"'}>${said}`);
-    const place = page.el.shadowRoot!.querySelector(apart ? '[data-page-error]' : '#m')!;
+    const page = host(`<input id="f" ${more} ${error === '' ? '' : 'aria-invalid="true"'}><p id="m">${error}</p>`);
+    const place = page.el.shadowRoot!.querySelector('#m')!;
     // The view has its text there from the start, though it says nothing.
     const text = place.firstChild ?? place.appendChild(document.createTextNode(''));
     return {
@@ -720,33 +716,31 @@ describe.each([
   });
 
   it('gives way to what the browser finds', () => {
-    const { field, place, el } = told(TAKEN);
+    const { field, place } = told(TAKEN);
     Object.defineProperty(field, 'validity', { value: { valid: false, valueMissing: true }, configurable: true });
     Object.defineProperty(field, 'validationMessage', { value: 'Fill it in.', configurable: true });
     field.dispatchEvent(new Event('change'));
-    if (apart) expect(place.textContent).toBe('');
-    expect(el.shadowRoot!.querySelector('#m')!.textContent).toBe('Fill it in.');
+    expect(place.textContent).toBe('Fill it in.');
     expect(field.getAttribute('aria-invalid')).toBe('true');
     // Put right, neither is said: the user has answered both.
     Object.defineProperty(field, 'validity', { value: { valid: true }, configurable: true });
     field.dispatchEvent(new Event('input'));
-    expect([place.textContent, el.shadowRoot!.querySelector('#m')!.textContent]).toEqual(['', '']);
+    expect(place.textContent).toBe('');
     expect(field.hasAttribute('aria-invalid')).toBe(false);
   });
 
   it('comes after what the browser found, and takes its place', () => {
-    const { field, place, says, el } = told(TAKEN);
-    const all = () => [...new Set([place.textContent, el.shadowRoot!.querySelector('#m')!.textContent])].filter(Boolean);
+    const { field, place, says } = told(TAKEN);
     says('');
-    expect(all()).toEqual([]);
+    expect(place.textContent).toBe('');
     Object.defineProperty(field, 'validity', { value: { valid: false, valueMissing: true }, configurable: true });
     Object.defineProperty(field, 'validationMessage', { value: 'Fill it in.', configurable: true });
     field.dispatchEvent(new Event('change'));
-    expect(all()).toEqual(['Fill it in.']);
+    expect(place.textContent).toBe('Fill it in.');
     Object.defineProperty(field, 'validity', { value: { valid: true }, configurable: true });
     field.dispatchEvent(new Event('input'));
     says(TAKEN);
-    expect(all()).toEqual([TAKEN]);
+    expect(place.textContent).toBe(TAKEN);
     expect(field.getAttribute('aria-invalid')).toBe('true');
   });
 

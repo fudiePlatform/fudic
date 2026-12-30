@@ -6,8 +6,7 @@
  * nobody has looked at what is there now. Its text is the view's, and the view goes on writing it. So
  * its nodes are taken out and kept, and put back when there is something to say again.
  *
- * `place` is where the page writes it, and `message` where the browser's words go. They are the same
- * element, `<p error=@ctrl>@error</p>`, or two.
+ * Both go in the same element, the one with the `error=` of the field: `<p error=@ctrl>@error</p>`.
  */
 
 export interface PageError {
@@ -26,11 +25,11 @@ export interface PageError {
   readonly telling: boolean;
 }
 
-export function pageError(place: Element | null, message: Element | null): PageError {
+export function pageError(message: Element | null): PageError {
   /** The nodes of the view, while they are out of their place; `null` while they are in it. */
   let out: readonly ChildNode[] | null = null;
   // Read when it is asked, and not kept: the view may still be putting its text there.
-  const textOf = (): string => (out ?? [...(place?.childNodes ?? [])]).map((node) => node.textContent).join('');
+  const textOf = (): string => (out ?? [...(message?.childNodes ?? [])]).map((node) => node.textContent).join('');
   /** What the page said last, and whether the user has answered it. */
   let seen = textOf();
   let answered = false;
@@ -41,14 +40,14 @@ export function pageError(place: Element | null, message: Element | null): PageE
     else field.removeAttribute('aria-invalid');
   };
   const takeOut = (): void => {
-    out ??= [...place!.childNodes];
-    place!.replaceChildren();
+    out ??= [...message!.childNodes];
+    message!.replaceChildren();
   };
   /** The page's own words, where they go. */
   const show = (field: Element): void => {
     answered = false;
-    if (place === message) told = '';
-    if (out !== null) place!.replaceChildren(...out);
+    told = '';
+    if (out !== null) message!.replaceChildren(...out);
     out = null;
     if (seen !== '') mark(field, true);
   };
@@ -73,9 +72,9 @@ export function pageError(place: Element | null, message: Element | null): PageE
     tell(field, text) {
       if (message === null || text === told) return;
       told = text;
-      if (place === message) takeOut();
+      takeOut();
       message.textContent = text;
-      if (place === message && text === '' && !answered) show(field);
+      if (text === '' && !answered) show(field);
       mark(field, text !== '');
     },
     get telling() {

@@ -1,3 +1,4 @@
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
 <link rel="component" href="../../actions/fud-button/fud-button.fud">
 
 @code {
@@ -431,7 +432,7 @@
 </head>
 
 <fud-dialog>
-  <template shadowrootmode="open" shadowrootadoptedstylesheets="dialog p svg">
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="dialog p">
     <slot name="trigger" @click=@show></slot>
     <dialog
       ref=@dialog
@@ -462,15 +463,7 @@
           .round=@(true)
           .label=@closeLabel
           @click=@dismiss>
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          <fud-icon .name="close" .size="md"></fud-icon>
         </fud-button>
       </header>
       <div ref=@body id="text" class="body" part="body"><slot @submit=@sent></slot></div>

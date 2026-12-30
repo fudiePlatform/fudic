@@ -28,13 +28,13 @@ test('with a control, its form says what is wrong with it', async () => {
   await t.clear(input);
   await t.blur(input);
   expect(input).toHaveAttribute('aria-invalid', 'true');
-  expect(t.query('#wrong')).not.toBeEmptyDOMElement();
+  expect(t.query('#said')).not.toBeEmptyDOMElement();
 });
 
 test('the help and what is wrong describe the input, in that order', async () => {
   const t = await mount(FudTextField, { props: cases.error });
   const ids = t.query('input')!.getAttribute('aria-describedby')!.split(' ');
-  expect(ids).toEqual(['help', 'said', 'wrong']);
+  expect(ids).toEqual(['help', 'said']);
 });
 
 test('a required field says it to who sees it, and once to who hears it', async () => {

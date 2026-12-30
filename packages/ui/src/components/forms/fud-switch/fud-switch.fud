@@ -116,8 +116,7 @@
         }
         <div class="room">
           <span id="help" class="help" part="help">@help</span>
-          <fud-error id="said" part="error" data-page-error>@error</fud-error>
-          <fud-error id="wrong" part="error" error=@ctrl></fud-error>
+          <fud-error id="said" part="error" error=@ctrl>@error</fud-error>
         </div>
       </div>
     </div>

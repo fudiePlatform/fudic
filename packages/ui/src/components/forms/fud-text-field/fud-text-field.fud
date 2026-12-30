@@ -142,15 +142,14 @@
     <div class="foot">
       <div class="room">
         <span id="help" class="help" part="help">@help</span>
-        <fud-error id="said" part="error" data-page-error>@error</fud-error>
         <fud-error
-          id="wrong"
+          id="said"
           part="error"
           data-value-missing=@t("Fill in this field.")
           data-type-mismatch=@(type === "email" ? t("That does not look like an email.") : t("That does not look like a web address."))
           data-too-short=@(minlength === undefined ? undefined : t("It is too short. The minimum is {n}.", { n: minlength }))
           data-pattern-mismatch=@t("It does not have the right format.")
-          error=@ctrl></fud-error>
+          error=@ctrl>@error</fud-error>
       </div>
       @if (counter !== undefined) {
         <data class="count" part="count" aria-hidden="true" data-count=@counter>@(ctrl === undefined ? `${(value ?? "").length} / ${counter}` : "")</data>

@@ -31,13 +31,9 @@ export abstract class FudicFieldElement extends FudicControlElement {
 
   #said: PageError | null = null;
 
-  /**
-   * What the page says is wrong with it: inside the element with its `error=`, or in one of its own,
-   * that its author marked with `data-page-error`.
-   */
+  /** What the page says is wrong with it, inside the element with its `error=`. */
   get #page(): PageError {
-    const message = this.#message();
-    return (this.#said ??= pageError(this.shadowRoot!.querySelector('[data-page-error]') ?? message, message));
+    return (this.#said ??= pageError(this.#message()));
   }
 
   #count: ((length: number) => void) | null = null;

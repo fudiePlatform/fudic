@@ -24,5 +24,5 @@ test('with a control, its form says what is wrong with it', async () => {
   const t = await mount(FudCheckbox, { via: 'client', props: { ...cases.plain, ctrl: settings.news } });
   settings.$setErrors({ news: { team: true } });
   await expect.poll(() => t.getByRole('checkbox', { name: 'Weekly summary' }).getAttribute('aria-invalid')).toBe('true');
-  expect(t.query('#wrong')).not.toBeEmptyDOMElement();
+  expect(t.query('#said')).not.toBeEmptyDOMElement();
 });

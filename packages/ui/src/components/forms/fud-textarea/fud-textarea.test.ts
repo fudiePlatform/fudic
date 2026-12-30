@@ -28,7 +28,7 @@ test('with a control, its form says what is wrong with it', async () => {
   await t.clear(input);
   await t.blur(input);
   expect(input).toHaveAttribute('aria-invalid', 'true');
-  expect(t.query('#wrong')).not.toBeEmptyDOMElement();
+  expect(t.query('#said')).not.toBeEmptyDOMElement();
 });
 
 test('the server writes what it starts with as its text, and its rows', async () => {
