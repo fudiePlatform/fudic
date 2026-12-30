@@ -1,0 +1,10 @@
+# What the examples of the list and of the number of @fudic/ui send.
+form orderExample
+  validate-on blur input
+
+  country  str
+    required  "Choose where we send it."
+  time     str = "16"
+  guests   u8 = 2
+    max 10  "Ten at most."
+  price    f64?
