@@ -519,8 +519,8 @@ test.describe('fud-textarea', () => {
     await page.goto('/components/textarea');
     const host = page.locator('demo-textarea fud-textarea').first();
     const count = host.locator('data');
-    // Its form knows what it holds, and says it once the field is up.
-    await expect(count).toBeEmpty();
+    // The server has painted it, before the field is up.
+    await expect(count).toHaveText('0 / 500');
     // Told apart from the text of the field: it is not read on every key.
     await expect(count).toHaveAttribute('aria-hidden', 'true');
     const message = page.getByRole('textbox', { name: 'Message' });
