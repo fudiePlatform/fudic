@@ -572,6 +572,117 @@
   </div>
 }
 
+@snippet fudCodeCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-code.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-code.fudapi&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const said = signal(&quot;&quot;);
+  const wrong = signal(&quot;&quot;);
+  const redeemed = signal(&quot;&quot;);
+
+  async function check(code: string) {
+    wrong.set(&quot;&quot;);
+    const right = await checkCode({ code });
+    said.set(right ? t(&quot;The code is right.&quot;) : &quot;&quot;);
+    wrong.set(right ? &quot;&quot; : t(&quot;That is not the code.&quot;));
+  }
+
+  function done() {
+    redeemed.set(t(&quot;Your voucher is redeemed.&quot;));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    .part {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    .part + .part {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-code&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;div class=&quot;part&quot;&gt;
+      &lt;fud-code
+        .label=@@t(&quot;Code&quot;)
+        .help=@@t(&quot;In this example the code is 471100.&quot;)
+        .error=@@wrong()
+        @@complete=@@check($value)&gt;&lt;/fud-code&gt;
+      &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;form class=&quot;part&quot; control=@@voucherForm form:=@@redeem @@fudic:result=@@done&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-code
+        .label=@@t(&quot;Voucher&quot;)
+        .help=@@t(&quot;In this example it is K7QX2.&quot;)
+        .letters=true
+        .length=5
+        .required=true
+        control=@@voucherForm.voucher&gt;&lt;/fud-code&gt;
+      &lt;fud-submit&gt;Redeem&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@redeemed()&lt;/p&gt;
+      &lt;fud-summary .issues=@@voucherForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-code&gt;</code></pre>
+}
+
+@snippet fudCodeContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>str</code>. It is written <code>control=@@access.code</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the code is of. Without it, name the group on the tag, with <code>aria-label</code> or <code>aria-labelledby</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>length</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>6</code></span></td><td role="cell">How many characters it has. Up to eight fit in a phone.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>letters</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has letters too, that are written as capitals. Without it, only digits, and a phone shows the keyboard of numbers.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"><span class="contract-default"><code>&quot;&quot;</code></span></td><td role="cell">What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the boxes, read after the name: where the code has been sent, for example.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: that the code is not that one, for example. It goes away as soon as the user edits it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody writes in it, and it is not sent.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>group</code></li><li><code>label</code></li><li><code>cells</code></li><li><code>cell</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-2</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-weight-medium</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-text-lg</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-raised</code></li><li><code>--guide-danger</code></li></ul>
+  </div>
+}
+
 @snippet fudColorCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-color.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
@@ -1338,12 +1449,20 @@
 &lt;demo-search&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p ul&quot;&gt;
     &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Products&quot;)&gt;
-      &lt;fud-search .label=@@t(&quot;Product&quot;) .help=@@t(&quot;The names are in English: try “shoes”.&quot;) .wait=@@(300) @@search=@@find($value)&gt;
+      &lt;fud-search
+        .label=@@t(&quot;Product&quot;)
+        .help=@@t(&quot;The names are in English: try “shoes”.&quot;)
+        .wait=300
+        @@search=@@find($value)&gt;
         @@if (found.pending()) {
           &lt;fud-spinner slot=&quot;start&quot; .size=&quot;md&quot; .label=@@t(&quot;Searching&quot;)&gt;&lt;/fud-spinner&gt;
         }
       &lt;/fud-search&gt;
-      &lt;p role=&quot;status&quot;&gt;@@t(&quot;{n, plural, one {# product} other {# products}}&quot;, { n: found.value().length })&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;
+        @@t(&quot;{n, plural, one {# product} other {# products}}&quot;, {
+          n: found.value().length,
+        })
+      &lt;/p&gt;
       &lt;ul&gt;
         @@foreach (const product of found.value()) key (product.code) {
           &lt;li translate=&quot;no&quot;&gt;@@product.name&lt;/li&gt;
@@ -1356,7 +1475,10 @@
     &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Product count&quot;)&gt;
       &lt;form control=@@findForm form:=@@sendSearch @@fudic:result=@@answered&gt;
         &lt;p&gt;Fields with * are required.&lt;/p&gt;
-        &lt;fud-search .label=@@t(&quot;Name of the product&quot;) .required=@@(true) control=@@findForm.text&gt;&lt;/fud-search&gt;
+        &lt;fud-search
+          .label=@@t(&quot;Name of the product&quot;)
+          .required=true
+          control=@@findForm.text&gt;&lt;/fud-search&gt;
         &lt;fud-submit&gt;Count&lt;/fud-submit&gt;
         &lt;p role=&quot;status&quot;&gt;@@sent()&lt;/p&gt;
         &lt;fud-summary .issues=@@findForm.$issues()&gt;&lt;/fud-summary&gt;
@@ -1364,7 +1486,11 @@
     &lt;/search&gt;
 
     &lt;div class=&quot;part&quot;&gt;
-      &lt;fud-search .label=@@t(&quot;The whole shop&quot;) .hideLabel=@@(true) .action=&quot;/components/search/results&quot; .placeholder=@@t(&quot;Search the shop&quot;)&gt;&lt;/fud-search&gt;
+      &lt;fud-search
+        .label=@@t(&quot;The whole shop&quot;)
+        .hideLabel=true
+        .action=&quot;/components/search/results&quot;
+        .placeholder=@@t(&quot;Search the shop&quot;)&gt;&lt;/fud-search&gt;
     &lt;/div&gt;
   &lt;/template&gt;
 &lt;/demo-search&gt;</code></pre>
@@ -2588,4 +2714,24 @@ form findForm
 post sendSearch
   form findForm
   -&gt; Product[]</code></pre>
+}
+
+@snippet codeForm() {
+  <pre translate="no"><code># Whether it is the code that was sent.
+post checkCode
+  code  str
+    max-length 6
+  -&gt; bool
+
+form voucherForm
+  validate-on blur input
+
+  voucher  str = &quot;&quot;
+    required       &quot;Write the voucher.&quot;
+    min-length 5   &quot;The voucher has five characters.&quot;
+    known-voucher  &quot;There is no voucher like that.&quot;
+
+# Receives the voucher. One that does not exist comes back as the error of its field.
+post redeem
+  form voucherForm</code></pre>
 }

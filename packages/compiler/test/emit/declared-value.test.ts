@@ -124,6 +124,16 @@ describe('a bound field, as the server paints it', () => {
     expect(chosen(paint('<fieldset data-choices control=@ctrl><input type="checkbox"></fieldset>', of([])))).toEqual([]);
   });
 
+  it('writes in each cell of a text its own character', () => {
+    const cells = '<fieldset data-cells=@value control=@ctrl>@foreach (const at of [0, 1, 2]) key (at) { <input data-at=@at> }<input></fieldset>';
+    const written = (html: string): string[] => [...html.matchAll(/<input[^>]*?(?: value="(\w)")?>/gu)].map(([, v]) => v ?? '');
+    expect(written(paint(cells, of('4A7'), { value: 'x' }))).toEqual(['4', 'A', '7', '']);
+    expect(written(paint(cells, of('4'), { value: 'x' }))).toEqual(['4', '', '', '']);
+    expect(written(paint(cells, of(''), { value: 'x' }))).toEqual(['', '', '', '']);
+    expect(written(paint(cells, undefined, { value: 'xy' }))).toEqual(['x', 'y', '', '']);
+    expect(written(paint(cells, undefined))).toEqual(['', '', '', '']);
+  });
+
   it('puts out of use what is of none at the limit of its field, that is never empty', () => {
     const stepper = '<input type="number" value=@value data-least="1" control=@ctrl><b data-off-at="1"></b><i data-off-at=@type></i>';
     expect(paint(stepper, of(null))).toContain('value="1"');

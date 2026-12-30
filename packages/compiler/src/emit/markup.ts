@@ -868,6 +868,13 @@ export class MarkupEmitter {
       const own = this.#attrValue(el, 'value') ?? "'on'";
       return lower === 'input' ? { node, name: 'checked', expr: `[${declared}].flat().includes(${own})` } : null;
     }
+    if (bind === 'bindCells') {
+      // Which of its characters is this one's, that its author says; and without a control, of which text.
+      const at = this.#attrValue(el, 'data-at');
+      if (at === undefined || site.around === undefined) return null;
+      const own = this.#attrValue(site.around, 'data-cells');
+      return { node, name: 'value', expr: `[...((${node} == null ? (${own}) : ${declared}) ?? '')][${at}]` };
+    }
     if (lower !== 'input') return { node, name: null, expr: declared };
     if (bind === 'bindCheckbox') return { node, name: 'checked', expr: `${declared} === true` };
     // A radio with no value of its own sends `on`, as the browser reads it.

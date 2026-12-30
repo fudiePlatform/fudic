@@ -1,0 +1,266 @@
+component fud-code
+
+criterion it-is-a-group-with-its-label-and-its-help
+  given
+    props base
+  then
+    described role:group/"Code" "We have sent it to your phone."
+    count fud-code>input 6
+
+criterion each-box-says-which-one-it-is
+  given
+    props base
+  then
+    visible role:textbox/"Digit 1 of 6"
+    visible role:textbox/"Digit 6 of 6"
+
+criterion writing-goes-on-to-the-next-box
+  given
+    props base
+  when
+    in-a-plain-form fud-code
+    click role:textbox/"Digit 1 of 6"
+    press role:textbox/"Digit 1 of 6" "4"
+    press role:textbox/"Digit 2 of 6" "7"
+    click role:button/"Send"
+  then
+    text output "not sent"
+    value role:textbox/"Digit 1 of 6" "4"
+    value role:textbox/"Digit 2 of 6" "7"
+
+criterion full-it-is-one-value
+  given
+    props base
+  when
+    in-a-plain-form fud-code
+    pastes role:textbox/"Digit 1 of 6" "471100"
+    click role:button/"Send"
+  then
+    text output "field=471100"
+
+criterion complete-is-said-once-with-the-code
+  given
+    props base
+  when
+    listening fud-code "complete"
+    pastes role:textbox/"Digit 1 of 6" "471100"
+  then
+    text output "complete 1: 471100"
+    focused role:textbox/"Digit 6 of 6"
+
+criterion key-by-key-it-is-said-with-the-last-one
+  given
+    props base
+  when
+    listening fud-code "complete"
+    type role:textbox/"Digit 1 of 6" "471100"
+  then
+    text output "complete 1: 471100"
+    value role:textbox/"Digit 3 of 6" "1"
+
+criterion going-through-the-boxes-is-one-change
+  given
+    props base
+  when
+    listening fud-code "change"
+    type role:textbox/"Digit 1 of 6" "471100"
+  then
+    text output "change 1"
+
+criterion the-same-code-again-is-said-again
+  given
+    props written
+  when
+    listening fud-code "complete"
+    click role:textbox/"Digit 6 of 6"
+    press role:textbox/"Digit 6 of 6" "6"
+    press role:textbox/"Digit 6 of 6" "6"
+  then
+    text output "complete 2: 123456"
+
+criterion half-written-nothing-is-complete
+  given
+    props base
+  when
+    listening fud-code "complete"
+    type role:textbox/"Digit 1 of 6" "471"
+  then
+    text output "complete 0"
+    focused role:textbox/"Digit 4 of 6"
+
+criterion pasted-with-spaces-or-hyphens-it-is-the-same-code
+  given
+    props base
+  when
+    pastes role:textbox/"Digit 1 of 6" " 471-100 "
+  then
+    value role:textbox/"Digit 1 of 6" "4"
+    value role:textbox/"Digit 4 of 6" "1"
+    value role:textbox/"Digit 6 of 6" "0"
+
+criterion pasted-in-any-box-it-is-written-from-the-first
+  given
+    props half
+  when
+    pastes role:textbox/"Digit 3 of 6" "471100"
+  then
+    value role:textbox/"Digit 1 of 6" "4"
+    value role:textbox/"Digit 3 of 6" "1"
+    value role:textbox/"Digit 6 of 6" "0"
+
+criterion copying-in-one-box-takes-the-whole-code
+  given
+    props written
+  when
+    click role:textbox/"Digit 2 of 6"
+  then
+    copies role:textbox/"Digit 2 of 6" "123456"
+
+criterion what-is-not-a-digit-is-not-written
+  given
+    props half
+  when
+    click role:textbox/"Digit 2 of 6"
+    press role:textbox/"Digit 2 of 6" "x"
+  then
+    value role:textbox/"Digit 2 of 6" "2"
+    focused role:textbox/"Digit 2 of 6"
+
+criterion a-digit-takes-the-place-of-the-one-there-was
+  given
+    props written
+  when
+    click role:textbox/"Digit 2 of 6"
+    press role:textbox/"Digit 2 of 6" "9"
+  then
+    value role:textbox/"Digit 2 of 6" "9"
+    focused role:textbox/"Digit 3 of 6"
+
+criterion backspace-in-an-empty-box-takes-out-the-one-before
+  given
+    props half
+  when
+    click role:textbox/"Digit 4 of 6"
+    press role:textbox/"Digit 4 of 6" "Backspace"
+  then
+    value role:textbox/"Digit 3 of 6" ""
+    focused role:textbox/"Digit 3 of 6"
+
+criterion the-arrows-go-from-one-to-another
+  given
+    props written
+  when
+    click role:textbox/"Digit 3 of 6"
+    press role:textbox/"Digit 3 of 6" "ArrowLeft"
+  then
+    focused role:textbox/"Digit 2 of 6"
+
+# A gap in the middle is not a code.
+criterion no-box-is-reached-before-its-turn
+  given
+    props half
+  when
+    click role:textbox/"Digit 6 of 6"
+  then
+    focused role:textbox/"Digit 4 of 6"
+
+criterion the-tabulator-stops-in-it-once
+  given
+    props half
+  when
+    in-a-plain-form fud-code
+    focus role:textbox/"Digit 1 of 6"
+    press role:textbox/"Digit 4 of 6" "Tab"
+  then
+    focused role:button/"Send"
+
+criterion with-letters-they-are-capitals
+  given
+    props letters
+  when
+    in-a-plain-form fud-code
+    pastes role:textbox/"Character 1 of 5" "k7-qx2"
+    click role:button/"Send"
+  then
+    text output "field=K7QX2"
+
+criterion a-phone-shows-the-keyboard-it-needs-and-fills-it-in
+  given
+    props base
+  then
+    attribute role:textbox/"Digit 1 of 6" inputmode "numeric"
+    attribute role:textbox/"Digit 1 of 6" autocomplete "one-time-code"
+
+criterion a-reset-goes-back-to-its-value
+  given
+    props written
+  when
+    in-a-plain-form fud-code
+    pastes role:textbox/"Digit 1 of 6" "999999"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    text output "field=123456"
+
+criterion required-and-empty-it-stops-the-form-and-says-it
+  given
+    props required
+  when
+    in-a-plain-form fud-code
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:textbox/"Digit 1 of 6"
+    described role:group "Write the code."
+
+criterion half-written-it-stops-the-form-too
+  given
+    props half
+  when
+    in-a-plain-form fud-code
+    click role:button/"Send"
+  then
+    text output "not sent"
+    described role:group/"Code" "The code is not whole: it has 6 characters."
+    focused role:textbox/"Digit 4 of 6"
+
+criterion it-is-not-wrong-while-it-is-written
+  given
+    props base
+  when
+    type role:textbox/"Digit 1 of 6" "47"
+  then
+    described role:group/"Code" "We have sent it to your phone."
+
+criterion what-the-page-says-goes-away-when-it-is-edited
+  given
+    props error
+  when
+    click role:textbox/"Digit 1 of 6"
+    press role:textbox/"Digit 1 of 6" "9"
+  then
+    described role:group/"Code" "We have sent it to your phone."
+
+criterion disabled-it-is-not-sent-and-stops-nobody
+  given
+    props disabled
+  when
+    in-a-plain-form fud-code
+    click role:button/"Send"
+  then
+    disabled role:textbox/"Digit 1 of 6"
+    text output "nothing"
+
+criterion it-is-easy-to-press
+  given
+    props base
+  then
+    min-width role:textbox/"Digit 1 of 6" 44
+    min-height role:textbox/"Digit 1 of 6" 44
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-code

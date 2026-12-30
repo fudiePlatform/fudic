@@ -998,6 +998,38 @@ describe('the palette beside the code of a colour', () => {
   });
 });
 
+describe('a text written one character in each input', () => {
+  const CELLS = (attrs = ''): string => `<fieldset id="f" data-cells="471" ${attrs}><input><input><input></fieldset><p id="m" data-value-missing="Write it." data-too-short="Not whole."></p>`;
+  const cells = (el: Host) => [...el.shadowRoot!.querySelectorAll('input')];
+  const write = (el: Host, at: number, text: string): void => {
+    cells(el)[at]!.value = text;
+    cells(el)[at]!.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+
+  it('starts with its text, is sent whole, and a reset goes back to it', () => {
+    const { el, said } = host(CELLS());
+    expect([el.value, said().value]).toEqual(['471', '471']);
+    write(el, 1, '9');
+    expect([el.value, said().value]).toEqual(['491', '491']);
+    el.formResetCallback();
+    expect([el.value, said().value]).toEqual(['471', '471']);
+  });
+
+  it('half written it is too short, and empty it is missing when it is asked for', () => {
+    const { el, said } = host(CELLS('data-required'));
+    expect(said().valid).toBe(true);
+    write(el, 2, '');
+    expect(said()).toMatchObject({ valid: false, message: 'Not whole.' });
+    write(el, 0, '');
+    write(el, 1, '');
+    expect(said()).toMatchObject({ valid: false, message: 'Write it.' });
+  });
+
+  it('out of use, it is not sent', () => {
+    expect(host(CELLS('disabled')).said().value).toBeNull();
+  });
+});
+
 describe('a group where several can be chosen', () => {
   const BOXES = (attrs = '', first = '', second = ''): string =>
     `<fieldset id="f" data-choices ${attrs}><input type="checkbox" value="a" ${first}><input type="checkbox" value="b" ${second}><input type="checkbox" value="c"></fieldset><p id="m"></p>`;

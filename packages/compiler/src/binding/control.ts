@@ -84,6 +84,8 @@ export type BindFunction =
   | 'bindRanges'
   /** An element marked with `data-choices`: the option chosen of its radios, or the list of its checkboxes. */
   | 'bindChoices'
+  /** An element marked with `data-cells`: the text of its inputs, a character in each. */
+  | 'bindCells'
   | 'bindSelect'
   | 'bindSelectMultiple'
   /** `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7). */
@@ -165,6 +167,11 @@ function isChoices(el: ElementNode): boolean {
   return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-choices');
 }
 
+/** Whether the element says that the inputs in it are one text, a character in each. */
+function isCells(el: ElementNode): boolean {
+  return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-cells');
+}
+
 /** Whether a slider says it may have another beside it, the other end of a stretch. */
 function isRanges(el: ElementNode): boolean {
   return isRange(el) && el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-ranges');
@@ -242,6 +249,7 @@ export function controlTarget(el: ElementNode, isComponent: boolean): ControlTar
     case 'select':
       return { kind: 'value', bind: hasMultiple(el) ? 'bindSelectMultiple' : 'bindSelect' };
     default:
+      if (isCells(el)) return { kind: 'value', bind: 'bindCells' };
       if (isChoices(el)) return { kind: 'value', bind: 'bindChoices' };
       if (isRadioGroup(el)) return { kind: 'value', bind: 'bindRadioGroup' };
       // A `<fieldset>`, a `<div>`, a `<section>` — whatever the author chose. What the binding
@@ -328,6 +336,6 @@ export function valueOf(el: ElementNode): ValueOf {
         ? reader('string[]', 'values of the selected options', (e) => `Array.from(${e}.selectedOptions, ($o) => $o.value)`)
         : reader('string', 'value of the select', (e) => `${e}.value`);
     default:
-      return { kind: 'none' };
+      return isCells(el) ? TEXT : { kind: 'none' };
   }
 }

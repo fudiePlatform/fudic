@@ -1,0 +1,41 @@
+<link rel="component" href="./fud-code.fud">
+<link rel="server" href="../../../examples/access.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const said = signal("");
+
+  function check(code: string) {
+    said.set(t("The code is {code}.", { code }));
+  }
+}
+
+<head>
+  <style>
+    .all {
+      display: grid;
+      gap: var(--guide-space-4);
+      max-inline-size: 26rem;
+    }
+    p {
+      margin: 0;
+      min-block-size: 1lh;
+    }
+  </style>
+</head>
+
+<fud-code-example>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <div class="all">
+      <fud-code .label="Code" .help="We have sent it to your phone." @complete=@check($value)></fud-code>
+      <p role="status">@said()</p>
+      <form control=@accessExample>
+        <fud-code .label="Code of your app" .required=true control=@accessExample.code></fud-code>
+      </form>
+      <fud-code .label="Voucher" .length=5 .letters=true .value="K7Q"></fud-code>
+      <fud-code .label="Second code" .value="123456" .error="That is not the code."></fud-code>
+      <fud-code .label="Old code" .value="123456" .disabled=true></fud-code>
+    </div>
+  </template>
+</fud-code-example>

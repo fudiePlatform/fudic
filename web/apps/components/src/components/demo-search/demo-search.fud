@@ -59,12 +59,20 @@
 <demo-search>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p ul">
     <search class="part" aria-label=@t("Products")>
-      <fud-search .label=@t("Product") .help=@t("The names are in English: try “shoes”.") .wait=@(300) @search=@find($value)>
+      <fud-search
+        .label=@t("Product")
+        .help=@t("The names are in English: try “shoes”.")
+        .wait=300
+        @search=@find($value)>
         @if (found.pending()) {
           <fud-spinner slot="start" .size="md" .label=@t("Searching")></fud-spinner>
         }
       </fud-search>
-      <p role="status">@t("{n, plural, one {# product} other {# products}}", { n: found.value().length })</p>
+      <p role="status">
+        @t("{n, plural, one {# product} other {# products}}", {
+          n: found.value().length,
+        })
+      </p>
       <ul>
         @foreach (const product of found.value()) key (product.code) {
           <li translate="no">@product.name</li>
@@ -77,7 +85,10 @@
     <search class="part" aria-label=@t("Product count")>
       <form control=@findForm form:=@sendSearch @fudic:result=@answered>
         <p>Fields with * are required.</p>
-        <fud-search .label=@t("Name of the product") .required=@(true) control=@findForm.text></fud-search>
+        <fud-search
+          .label=@t("Name of the product")
+          .required=true
+          control=@findForm.text></fud-search>
         <fud-submit>Count</fud-submit>
         <p role="status">@sent()</p>
         <fud-summary .issues=@findForm.$issues()></fud-summary>
@@ -85,7 +96,11 @@
     </search>
 
     <div class="part">
-      <fud-search .label=@t("The whole shop") .hideLabel=@(true) .action="/components/search/results" .placeholder=@t("Search the shop")></fud-search>
+      <fud-search
+        .label=@t("The whole shop")
+        .hideLabel=true
+        .action="/components/search/results"
+        .placeholder=@t("Search the shop")></fud-search>
     </div>
   </template>
 </demo-search>

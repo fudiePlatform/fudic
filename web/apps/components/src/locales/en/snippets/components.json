@@ -126,71 +126,77 @@
       "where": "src/snippets/components.fud",
       "at": 20
     },
+    "978d0aee": {
+      "source": "Código de un solo uso",
+      "translation": "One-time code",
+      "where": "src/snippets/components.fud",
+      "at": 21
+    },
     "64c3c046": {
       "source": "Lista",
       "translation": "Select",
       "where": "src/snippets/components.fud",
-      "at": 21
+      "at": 22
     },
     "babb091a": {
       "source": "Número",
       "translation": "Number",
       "where": "src/snippets/components.fud",
-      "at": 22
+      "at": 23
     },
     "1adf3a47": {
       "source": "Fecha y hora",
       "translation": "Date and time",
       "where": "src/snippets/components.fud",
-      "at": 23
+      "at": 24
     },
     "3e1918fa": {
       "source": "Deslizador",
       "translation": "Slider",
       "where": "src/snippets/components.fud",
-      "at": 24
+      "at": 25
     },
     "7e90649b": {
       "source": "Color",
       "translation": "Colour",
       "where": "src/snippets/components.fud",
-      "at": 25
+      "at": 26
     },
     "c15893ff": {
       "source": "Error de un campo",
       "translation": "Error of a field",
       "where": "src/snippets/components.fud",
-      "at": 26
+      "at": 27
     },
     "b71d1aeb": {
       "source": "Resumen de errores",
       "translation": "Error summary",
       "where": "src/snippets/components.fud",
-      "at": 27
+      "at": 28
     },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Images",
       "where": "src/snippets/components.fud",
-      "at": 28
+      "at": 29
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icon",
       "where": "src/snippets/components.fud",
-      "at": 29
+      "at": 30
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Overlays",
       "where": "src/snippets/components.fud",
-      "at": 30
+      "at": 31
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Dialog",
       "where": "src/snippets/components.fud",
-      "at": 31
+      "at": 32
     }
   }
 }

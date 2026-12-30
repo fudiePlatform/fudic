@@ -35,6 +35,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-rating` | aprobados (16) | aprobado | sí |
 | `fud-fieldset` | aprobados (6) | aprobado | sí |
 | `fud-search` | aprobados (26) | aprobado | sí |
+| `fud-code` | aprobados (28) | aprobado | sí |
 
 **Resuelto, el formulario con datos de `load`** (PR 18, 2026-12-30): sale pintado con ellos del servidor, sin tocar los componentes. O `load` devuelve
 el formulario, o la página se lo da con `$set`. El ejemplo está en `examples/basic` (`/usuarios/1` y `/usuarios/1/datos`).
@@ -88,7 +89,15 @@ Pedro, 2026-12-30. El PR 17 ya era demasiado grande.
 - **El reparto:** Pedro y la sesión hablan las props; la sesión hace el componente; un agente hace su página, su demo y sus traducciones; menú, portada
   y `contracts.fud` los junta la sesión. Ella lo prueba en Chrome, Edge, Firefox y WebKit, y Pedro lo revisa en la web.
 - **Safari lo prueba Pedro** en su Mac. El iPhone tiene que pedirlo: será una sola sesión al final, con todo publicado en fudic.dev.
-- **Los que faltan, en cuatro PR:** `fud-code`; ficheros; combobox y selección múltiple; calendario y rango de fechas.
+- **Dónde se trabaja:** en la carpeta de Pedro, `.claude/worktrees/fudic-ui`, en la rama del componente, y el `localhost:5173` sale de ella: lo que
+  lee es lo que se ejecuta. Los arreglos de fudic, aparte, en `.claude/worktrees/arreglo-…`.
+- **Dos paradas:** el código del componente, sin commit, cuando pasa sus criterios y antes de hacer su página; y la página, ya probada. Hasta su
+  visto bueno no se sigue. Los arreglos internos de fudic no los revisa: se comprueban y se fusionan en verde.
+- **Los que faltan, en tres PR:** ficheros; combobox y selección múltiple; calendario y rango de fechas. **Parado el 2026-12-30:** no se empieza
+  ninguno hasta que Pedro lo diga. De ficheros hay una propuesta de props, sin respuesta: zona de soltar y botón; lista con nombre, tamaño, quitar
+  y miniatura; `multiple`, `accept`, `max` y `maxSize`; elegir otra vez suma; el progreso lo pone la página.
+
+Para mirar en el Mac: copiar un código de `fud-code` en Safari, que el WebKit de Windows no deja escribir en el portapapeles.
 
 Para mirar en el iPhone: el teclado que sale en cada campo, los selectores de fecha, hora y color, el código por SMS en `fud-code`, y VoiceOver.
 
@@ -134,6 +143,17 @@ Salió de `fud-rating`, que dibujaba sus estrellas con tres `<path>` sueltos cad
   hueco con nombre, y la página pone el que quiera.
 - **Un solo `fud-error` por componente:** `<fud-error error=@ctrl>@error</fud-error>`. Con control habla el formulario; sin él, la página o el navegador.
 
+### El ejemplo de un componente
+
+Pedro, 2026-12-30, con `fud-code`:
+
+- **La lógica, en funciones con nombre** dentro de `@code`, que llaman a la función del servidor. La vista lee signals y engancha eventos:
+  `@complete=@check($value)`. Sin condiciones en la vista, y sin buscar nada por el DOM.
+- **Los textos que escribe el código van con `t()`.**
+- **Una prop por línea.** Un ejemplo se ve entero, sin scroll horizontal.
+- **Un primitivo no lleva `@`:** `.letters=true`, `.length=5`. Lo que ya está escrito con `@(true)` se queda.
+- Si el servidor contesta en milisegundos y hay una espera que enseñar, el del ejemplo tarda un segundo, y la página lo dice.
+
 ### Uniformidad
 
 Pedro, 2026-12-29: «quiero uniformidad en toda la suite». Quien usa la librería no se encuentra con un muro, y quien conoce
@@ -156,6 +176,9 @@ un campo los conoce todos. Lo comprueba `library.test.ts` en cada componente:
 2. Cuando se ponga **CSS externo** a un componente: una hoja compartida o adoptada por nombre.
 
 ### Reglas que ya han costado una corrección
+
+- **En un bucle, `delegate:`** (`fud-code`, `fud-summary`): el evento va fuera y la función recibe la fila y el valor, `@input=@write(at, $value)`.
+  Buscar la casilla en `event.target` trae estado y funciones de más. `$event`, solo para lo que no está en otro sitio.
 
 - **No reinventar lo que fudic ya da.** Un formulario de fudic se envía con `form:=`, contesta con `@fudic:result` y
   `@fudic:error`, y sus errores van en `fud-summary`. «Guardado» es `$sent()`: ni señal, ni función, ni condición a mano. Una llamada suelta es `task`. Nada de `@submit` con
@@ -283,7 +306,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Grupo de campos | `<fieldset>` y `<legend>` | título, ayuda y error de varios campos |
 | Contraseña | `<input type="password">`, JS | no se hace: ya la cubre `fud-text-field`, con el botón en `slot="end"` (Pedro, 2026-12-30) |
 | `fud-search` | `<input type="search">` | cerrado. Con `.action` es el buscador de un sitio, y funciona sin JavaScript |
-| Código de un solo uso | un `<input autocomplete="one-time-code">` | un solo campo, no seis |
+| `fud-code` | `<fieldset data-cells>` | cerrado. Una casilla por carácter y un solo valor |
 | Selección múltiple | combobox con etiquetas, JS | sobre el combobox |
 | Rango de fechas | dos fechas o calendario, JS | depende de lo que se decida en Fecha |
 | Campo con añadidos | `<input>` con texto o botón a los lados | «€», «https://»: puede ser el campo de texto con slots |
@@ -318,7 +341,8 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 otro haga algo parecido. El campo con añadidos ya está: son los huecos `start` y `end` de `fud-text-field`.
 
 **Búsqueda y código de un solo uso, acordados** (Pedro, 2026-12-30). `fud-search` está hecho y cerrado, con una
-corrección de Pedro: el spinner no va dentro, lo pone la página en `slot="start"`. `fud-code`, sin empezar.
+corrección de Pedro: el spinner no va dentro, lo pone la página en `slot="start"`. `fud-code`, hecho y cerrado: Pedro corrigió su
+ejemplo, no el componente.
 
 - **Eventos, no funciones por prop.** Salen en la etiqueta del componente, como el `close` de `fud-dialog`, y el valor llega limpio con `$value`:
   `@search=@find($value)`, `@complete=@check($value)`.

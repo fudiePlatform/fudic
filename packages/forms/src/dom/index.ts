@@ -30,6 +30,8 @@ export { bindRadioGroup } from './bind-radio-group.js';
 export { bindRanges } from './bind-ranges.js';
 // The options of a field that may be one or several, in the element marked with `data-choices`.
 export { bindChoices } from './bind-choices.js';
+// A text written one character in each input, in the element marked with `data-cells`.
+export { bindCells } from './bind-cells.js';
 export { bindSelect } from './bind-select.js';
 export { bindSelectMultiple } from './bind-select-multiple.js';
 // `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7).

@@ -4,7 +4,7 @@
       "source": "<0>Color</0>: de la paleta del navegador, o escrito con su código.",
       "translation": "<0>Colour</0>: from the browser's palette, or written with its code.",
       "where": "src/routes/index.fud",
-      "at": 34
+      "at": 35
     },
     "d6a4afbc": {
       "source": "Componentes de Fudic",
@@ -186,53 +186,59 @@
       "where": "src/routes/index.fud",
       "at": 29
     },
+    "4e146e9d": {
+      "source": "<0>Código de un solo uso</0>: el que llega en un mensaje, con una casilla para cada cifra.",
+      "translation": "<0>One-time code</0>: the one that comes in a message, with a box for each digit.",
+      "where": "src/routes/index.fud",
+      "at": 30
+    },
     "7bd5e147": {
       "source": "<0>Lista</0>: elegir una de muchas cosas, en una lista que se abre.",
       "translation": "<0>Select</0>: choosing one of many things, in a list that opens.",
       "where": "src/routes/index.fud",
-      "at": 30
+      "at": 31
     },
     "4f57b0f9": {
       "source": "<0>Número</0>: una cantidad, que se escribe o se cambia con dos botones.",
       "translation": "<0>Number</0>: an amount, that is written or changed with two buttons.",
       "where": "src/routes/index.fud",
-      "at": 31
+      "at": 32
     },
     "5db77230": {
       "source": "<0>Fecha y hora</0>: un día, una hora, las dos cosas o un mes.",
       "translation": "<0>Date and time</0>: a day, an hour, both or a month.",
       "where": "src/routes/index.fud",
-      "at": 32
+      "at": 33
     },
     "7d84dce3": {
       "source": "<0>Deslizador</0>: una cantidad que se busca moviéndola, con un extremo o con dos.",
       "translation": "<0>Slider</0>: an amount that is found by moving it, with one end or two.",
       "where": "src/routes/index.fud",
-      "at": 33
+      "at": 34
     },
     "a3be20ca": {
       "source": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",
       "translation": "<0>Error of a field</0>: what is wrong, under the field.",
       "where": "src/routes/index.fud",
-      "at": 35
+      "at": 36
     },
     "217e1fa2": {
       "source": "<0>Resumen de errores</0>: todo lo que está mal en un formulario, con un enlace a cada campo.",
       "translation": "<0>Error summary</0>: everything wrong with a form, with a link to each field.",
       "where": "src/routes/index.fud",
-      "at": 36
+      "at": 37
     },
     "26f7e728": {
       "source": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
       "translation": "<0>Icon</0>: an icon of your style guide, by its name.",
       "where": "src/routes/index.fud",
-      "at": 37
+      "at": 38
     },
     "a06d9252": {
       "source": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
       "translation": "<0>Dialog</0>: a question over the page that waits for an answer.",
       "where": "src/routes/index.fud",
-      "at": 38
+      "at": 39
     }
   }
 }

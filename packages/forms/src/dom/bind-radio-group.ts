@@ -35,7 +35,19 @@ export function bindOptions(
       if (option.checked !== checked) option.checked = checked;
     }
   };
-  // `blur` does not bubble: what is heard on the group is `focusout`, and from one radio to another
+  return bindInside(group, control, slot, paint, read, options().some((option) => option.checked !== option.defaultChecked));
+}
+
+/** And for anything that is one value and several inputs: how it is painted, what it holds, and whether somebody was there first. */
+export function bindInside(
+  group: HTMLElement,
+  control: Control<unknown>,
+  slot: ErrorSlot,
+  paint: () => void,
+  read: () => unknown,
+  edited: boolean,
+): Cleanup {
+  // `blur` does not bubble: what is heard on the group is `focusout`, and from one of its inputs to another
   // nobody has left it.
   const leave = (event: Event): void => {
     if (group.contains((event as FocusEvent).relatedTarget as Node | null)) return;
@@ -51,7 +63,7 @@ export function bindOptions(
       () => {
         control.set(read());
       },
-      options().some((option) => option.checked !== option.defaultChecked),
+      edited,
     ),
     on(group, 'focusout', leave),
     effect(paint),

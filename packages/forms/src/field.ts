@@ -5,6 +5,7 @@
  * around them. That is its target, and the field is the radio that speaks for all of them.
  */
 
+import { cellsIn, isCells } from './cells.js';
 import { choicesIn } from './choices.js';
 
 /** The native elements that hold a value. */
@@ -14,7 +15,7 @@ export function isNativeField(el: Element | null): el is NativeField {
   return el !== null && /^(input|select|textarea)$/u.test(el.localName);
 }
 
-/** What the author of a component named as its field: a native one, or the `<fieldset>` of its radios. */
+/** What the author of a component named as its field: a native one, or the `<fieldset>` around several. */
 export type FieldTarget = NativeField | HTMLFieldSetElement;
 
 export function isFieldTarget(el: Element | null): el is FieldTarget {
@@ -27,10 +28,14 @@ export const radiosIn = (target: Element): HTMLInputElement[] =>
 
 /**
  * The field of a target. Of a group, the radio that is chosen; with none, the first that can be, which
- * says for all of them that one is missing.
+ * says for all of them that one is missing. Of a text in cells, the first that is empty, or the last.
  */
 export function fieldIn(target: FieldTarget): NativeField | null {
   if (isNativeField(target)) return target;
+  if (isCells(target)) {
+    const cells = cellsIn(target);
+    return cells.find((cell) => cell.value === '') ?? cells.at(-1) ?? null;
+  }
   const radios = radiosIn(target);
   return radios.find((radio) => radio.checked) ?? radios.find((radio) => !radio.disabled) ?? radios[0] ?? null;
 }

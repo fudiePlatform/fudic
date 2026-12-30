@@ -17,6 +17,7 @@ const COMPONENTS = [
   ['text-field', 'Campo de texto', 'demo-text-field'],
   ['textarea', 'Área de texto', 'demo-textarea'],
   ['search', 'Búsqueda', 'demo-search'],
+  ['code', 'Código de un solo uso', 'demo-code'],
   ['select', 'Lista', 'demo-select'],
   ['number', 'Número', 'demo-number'],
   ['date', 'Fecha y hora', 'demo-date'],
