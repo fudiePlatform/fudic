@@ -81,7 +81,7 @@
   &#125;
 &#125;
 
-&lt;fud-search .label="Product" .wait=@@(300) @@search=@@find($value)&gt;
+&lt;fud-search .label="Product" .wait=300 @@search=@@find($value)&gt;
   @@if (found.pending()) &#123;
     &lt;fud-spinner slot="start" .size="md" .label="Searching"&gt;&lt;/fud-spinner&gt;
   &#125;
@@ -92,7 +92,10 @@
 <h2 id="site">El buscador de un sitio</h2>
 <p>Con <code>.action</code>, el campo trae su propio formulario y lleva a la página de resultados. Funciona sin JavaScript.</p>
 
-<ui-code><pre translate="no"><code>&lt;fud-search .label="The whole shop" .hideLabel=@@(true) .action="/search"&gt;&lt;/fud-search&gt;</code></pre></ui-code>
+<ui-code><pre translate="no"><code>&lt;fud-search
+  .label="The whole shop"
+  .hideLabel=true
+  .action="/search"&gt;&lt;/fud-search&gt;</code></pre></ui-code>
 
 <ul>
   <li>Lo escrito viaja en la dirección: <code>/search?q=shoes</code>. Con <code>.param</code> le das otro nombre.</li>
@@ -121,7 +124,10 @@
 
 <ui-code><pre translate="no"><code>&lt;search&gt;
   &lt;form control=@@findForm form:=@@sendSearch @@fudic:result=@@answered&gt;
-    &lt;fud-search .label="Name of the product" .required=@@(true) control=@@findForm.text&gt;&lt;/fud-search&gt;
+    &lt;fud-search
+      .label="Name of the product"
+      .required=true
+      control=@@findForm.text&gt;&lt;/fud-search&gt;
     &lt;fud-submit&gt;Count&lt;/fud-submit&gt;
     &lt;fud-summary .issues=@@findForm.$issues()&gt;&lt;/fud-summary&gt;
   &lt;/form&gt;

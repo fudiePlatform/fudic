@@ -1,31 +1,4 @@
 {
-  "codeForm.code.min-length": {
-    "49e058c6": {
-      "source": "The code is not whole: it has {n} characters.",
-      "translation": "El código no está completo: tiene {n} caracteres.",
-      "holes": {
-        "n": "6"
-      },
-      "where": "src/components/demo-code/demo-code.fudapi",
-      "at": 1
-    }
-  },
-  "codeForm.code.required": {
-    "cc035138": {
-      "source": "Write the code.",
-      "translation": "Escribe el código.",
-      "where": "src/components/demo-code/demo-code.fudapi",
-      "at": 0
-    }
-  },
-  "codeForm.code.right-code": {
-    "bfc5f5a4": {
-      "source": "That is not the code.",
-      "translation": "Ese no es el código.",
-      "where": "src/components/demo-code/demo-code.fudapi",
-      "at": 2
-    }
-  },
   "demo-code": {
     "87fe823d": {
       "source": "The code is right.",
@@ -33,18 +6,15 @@
       "where": "src/components/demo-code/demo-code.fud",
       "at": 0
     },
-    "ca9816f2": {
-      "source": "You have written the voucher {code}.",
-      "translation": "Has escrito el vale {code}.",
-      "holes": {
-        "code": "code"
-      },
+    "3aa9f35f": {
+      "source": "That is not the code.",
+      "translation": "Ese no es el código.",
       "where": "src/components/demo-code/demo-code.fud",
       "at": 1
     },
-    "581e2084": {
-      "source": "Fields with * are required.",
-      "translation": "Los campos con * son obligatorios.",
+    "c3a62b34": {
+      "source": "Your voucher is redeemed.",
+      "translation": "Tu vale está canjeado.",
       "where": "src/components/demo-code/demo-code.fud",
       "at": 2
     },
@@ -60,9 +30,9 @@
       "where": "src/components/demo-code/demo-code.fud",
       "at": 4
     },
-    "75457cdb": {
-      "source": "Verify",
-      "translation": "Comprobar",
+    "581e2084": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
       "where": "src/components/demo-code/demo-code.fud",
       "at": 5
     },
@@ -72,11 +42,41 @@
       "where": "src/components/demo-code/demo-code.fud",
       "at": 6
     },
-    "a3e3db31": {
-      "source": "Five letters or numbers.",
-      "translation": "Cinco letras o números.",
+    "30cbf188": {
+      "source": "In this example it is K7QX2.",
+      "translation": "En este ejemplo es K7QX2.",
       "where": "src/components/demo-code/demo-code.fud",
       "at": 7
+    },
+    "662bf14d": {
+      "source": "Redeem",
+      "translation": "Canjear",
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 8
+    }
+  },
+  "voucherForm.voucher.known-voucher": {
+    "132df7b1": {
+      "source": "There is no voucher like that.",
+      "translation": "No hay ningún vale así.",
+      "where": "src/components/demo-code/demo-code.fudapi",
+      "at": 2
+    }
+  },
+  "voucherForm.voucher.min-length": {
+    "1b9685a2": {
+      "source": "The voucher has five characters.",
+      "translation": "El vale tiene cinco caracteres.",
+      "where": "src/components/demo-code/demo-code.fudapi",
+      "at": 1
+    }
+  },
+  "voucherForm.voucher.required": {
+    "f60b58b8": {
+      "source": "Write the voucher.",
+      "translation": "Escribe el vale.",
+      "where": "src/components/demo-code/demo-code.fudapi",
+      "at": 0
     }
   }
 }

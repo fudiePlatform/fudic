@@ -1,5 +1,0 @@
-# Whether it is the code that was sent. Only the server knows it.
-rule right-code
-  on field str
-  runs server
-  fails right-code

@@ -581,20 +581,19 @@
 @@code {
   import { signal } from &quot;@@fudic/core&quot;;
 
-  const accepted = signal(&quot;&quot;);
+  const said = signal(&quot;&quot;);
+  const wrong = signal(&quot;&quot;);
   const redeemed = signal(&quot;&quot;);
 
-  // The last box sends the form, as the button does.
-  function send(event: Event) {
-    (event.target as HTMLElement).closest(&quot;form&quot;)?.requestSubmit();
+  async function check(code: string) {
+    wrong.set(&quot;&quot;);
+    const right = await checkCode({ code });
+    said.set(right ? t(&quot;The code is right.&quot;) : &quot;&quot;);
+    wrong.set(right ? &quot;&quot; : t(&quot;That is not the code.&quot;));
   }
 
   function done() {
-    accepted.set(t(&quot;The code is right.&quot;));
-  }
-
-  function redeem(code: string) {
-    redeemed.set(t(&quot;You have written the voucher {code}.&quot;, { code }));
+    redeemed.set(t(&quot;Your voucher is redeemed.&quot;));
   }
 }
 
@@ -632,18 +631,28 @@
 
 &lt;demo-code&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
-    &lt;form class=&quot;part&quot; control=@@codeForm form:=@@verify @@fudic:result=@@done @@input=@@(() =&gt; accepted.set(&quot;&quot;))&gt;
-      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-code .label=@@t(&quot;Code&quot;) .help=@@t(&quot;In this example the code is 471100.&quot;) .required=@@(true) control=@@codeForm.code @@complete=@@send&gt;&lt;/fud-code&gt;
-      &lt;fud-submit&gt;Verify&lt;/fud-submit&gt;
-      &lt;p role=&quot;status&quot;&gt;@@accepted()&lt;/p&gt;
-      &lt;fud-summary .issues=@@codeForm.$issues()&gt;&lt;/fud-summary&gt;
-    &lt;/form&gt;
-
     &lt;div class=&quot;part&quot;&gt;
-      &lt;fud-code .label=@@t(&quot;Voucher&quot;) .help=@@t(&quot;Five letters or numbers.&quot;) .letters=@@(true) .length=@@(5) @@complete=@@redeem($value)&gt;&lt;/fud-code&gt;
-      &lt;p role=&quot;status&quot;&gt;@@redeemed()&lt;/p&gt;
+      &lt;fud-code
+        .label=@@t(&quot;Code&quot;)
+        .help=@@t(&quot;In this example the code is 471100.&quot;)
+        .error=@@wrong()
+        @@complete=@@check($value)&gt;&lt;/fud-code&gt;
+      &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
     &lt;/div&gt;
+
+    &lt;form class=&quot;part&quot; control=@@voucherForm form:=@@redeem @@fudic:result=@@done&gt;
+      &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
+      &lt;fud-code
+        .label=@@t(&quot;Voucher&quot;)
+        .help=@@t(&quot;In this example it is K7QX2.&quot;)
+        .letters=true
+        .length=5
+        .required=true
+        control=@@voucherForm.voucher&gt;&lt;/fud-code&gt;
+      &lt;fud-submit&gt;Redeem&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@redeemed()&lt;/p&gt;
+      &lt;fud-summary .issues=@@voucherForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
   &lt;/template&gt;
 &lt;/demo-code&gt;</code></pre>
 }
@@ -1440,12 +1449,20 @@
 &lt;demo-search&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p ul&quot;&gt;
     &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Products&quot;)&gt;
-      &lt;fud-search .label=@@t(&quot;Product&quot;) .help=@@t(&quot;The names are in English: try “shoes”.&quot;) .wait=@@(300) @@search=@@find($value)&gt;
+      &lt;fud-search
+        .label=@@t(&quot;Product&quot;)
+        .help=@@t(&quot;The names are in English: try “shoes”.&quot;)
+        .wait=300
+        @@search=@@find($value)&gt;
         @@if (found.pending()) {
           &lt;fud-spinner slot=&quot;start&quot; .size=&quot;md&quot; .label=@@t(&quot;Searching&quot;)&gt;&lt;/fud-spinner&gt;
         }
       &lt;/fud-search&gt;
-      &lt;p role=&quot;status&quot;&gt;@@t(&quot;{n, plural, one {# product} other {# products}}&quot;, { n: found.value().length })&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;
+        @@t(&quot;{n, plural, one {# product} other {# products}}&quot;, {
+          n: found.value().length,
+        })
+      &lt;/p&gt;
       &lt;ul&gt;
         @@foreach (const product of found.value()) key (product.code) {
           &lt;li translate=&quot;no&quot;&gt;@@product.name&lt;/li&gt;
@@ -1458,7 +1475,10 @@
     &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Product count&quot;)&gt;
       &lt;form control=@@findForm form:=@@sendSearch @@fudic:result=@@answered&gt;
         &lt;p&gt;Fields with * are required.&lt;/p&gt;
-        &lt;fud-search .label=@@t(&quot;Name of the product&quot;) .required=@@(true) control=@@findForm.text&gt;&lt;/fud-search&gt;
+        &lt;fud-search
+          .label=@@t(&quot;Name of the product&quot;)
+          .required=true
+          control=@@findForm.text&gt;&lt;/fud-search&gt;
         &lt;fud-submit&gt;Count&lt;/fud-submit&gt;
         &lt;p role=&quot;status&quot;&gt;@@sent()&lt;/p&gt;
         &lt;fud-summary .issues=@@findForm.$issues()&gt;&lt;/fud-summary&gt;
@@ -1466,7 +1486,11 @@
     &lt;/search&gt;
 
     &lt;div class=&quot;part&quot;&gt;
-      &lt;fud-search .label=@@t(&quot;The whole shop&quot;) .hideLabel=@@(true) .action=&quot;/components/search/results&quot; .placeholder=@@t(&quot;Search the shop&quot;)&gt;&lt;/fud-search&gt;
+      &lt;fud-search
+        .label=@@t(&quot;The whole shop&quot;)
+        .hideLabel=true
+        .action=&quot;/components/search/results&quot;
+        .placeholder=@@t(&quot;Search the shop&quot;)&gt;&lt;/fud-search&gt;
     &lt;/div&gt;
   &lt;/template&gt;
 &lt;/demo-search&gt;</code></pre>
@@ -2693,15 +2717,21 @@ post sendSearch
 }
 
 @snippet codeForm() {
-  <pre translate="no"><code>form codeForm
+  <pre translate="no"><code># Whether it is the code that was sent.
+post checkCode
+  code  str
+    max-length 6
+  -&gt; bool
+
+form voucherForm
   validate-on blur input
 
-  code  str = &quot;&quot;
-    required      &quot;Write the code.&quot;
-    min-length 6  &quot;The code is not whole: it has {n} characters.&quot;
-    right-code    &quot;That is not the code.&quot;
+  voucher  str = &quot;&quot;
+    required       &quot;Write the voucher.&quot;
+    min-length 5   &quot;The voucher has five characters.&quot;
+    known-voucher  &quot;There is no voucher like that.&quot;
 
-# Receives the code. A wrong one comes back as the error of its field.
-post verify
-  form codeForm</code></pre>
+# Receives the voucher. One that does not exist comes back as the error of its field.
+post redeem
+  form voucherForm</code></pre>
 }

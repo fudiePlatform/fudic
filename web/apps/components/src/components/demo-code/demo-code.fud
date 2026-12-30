@@ -6,20 +6,19 @@
 @code {
   import { signal } from "@fudic/core";
 
-  const accepted = signal("");
+  const said = signal("");
+  const wrong = signal("");
   const redeemed = signal("");
 
-  // The last box sends the form, as the button does.
-  function send(event: Event) {
-    (event.target as HTMLElement).closest("form")?.requestSubmit();
+  async function check(code: string) {
+    wrong.set("");
+    const right = await checkCode({ code });
+    said.set(right ? t("The code is right.") : "");
+    wrong.set(right ? "" : t("That is not the code."));
   }
 
   function done() {
-    accepted.set(t("The code is right."));
-  }
-
-  function redeem(code: string) {
-    redeemed.set(t("You have written the voucher {code}.", { code }));
+    redeemed.set(t("Your voucher is redeemed."));
   }
 }
 
@@ -57,17 +56,27 @@
 
 <demo-code>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
-    <form class="part" control=@codeForm form:=@verify @fudic:result=@done @input=@(() => accepted.set(""))>
-      <p class="legend">Fields with * are required.</p>
-      <fud-code .label=@t("Code") .help=@t("In this example the code is 471100.") .required=@(true) control=@codeForm.code @complete=@send></fud-code>
-      <fud-submit>Verify</fud-submit>
-      <p role="status">@accepted()</p>
-      <fud-summary .issues=@codeForm.$issues()></fud-summary>
-    </form>
-
     <div class="part">
-      <fud-code .label=@t("Voucher") .help=@t("Five letters or numbers.") .letters=@(true) .length=@(5) @complete=@redeem($value)></fud-code>
-      <p role="status">@redeemed()</p>
+      <fud-code
+        .label=@t("Code")
+        .help=@t("In this example the code is 471100.")
+        .error=@wrong()
+        @complete=@check($value)></fud-code>
+      <p role="status">@said()</p>
     </div>
+
+    <form class="part" control=@voucherForm form:=@redeem @fudic:result=@done>
+      <p class="legend">Fields with * are required.</p>
+      <fud-code
+        .label=@t("Voucher")
+        .help=@t("In this example it is K7QX2.")
+        .letters=true
+        .length=5
+        .required=true
+        control=@voucherForm.voucher></fud-code>
+      <fud-submit>Redeem</fud-submit>
+      <p role="status">@redeemed()</p>
+      <fud-summary .issues=@voucherForm.$issues()></fud-summary>
+    </form>
   </template>
 </demo-code>

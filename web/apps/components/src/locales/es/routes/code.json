@@ -6,6 +6,12 @@
       "where": "src/routes/code.fud",
       "at": 22
     },
+    "65239801": {
+      "source": "Lo normal es comprobarlo en cuanto está entero, sin botón. Una función pregunta al servidor, y lo que está mal va en <0>.error</0>:",
+      "translation": "Lo normal es comprobarlo en cuanto está entero, sin botón. Una función pregunta al servidor, y lo que está mal va en <0>.error</0>:",
+      "where": "src/routes/code.fud",
+      "at": 30
+    },
     "15d83596": {
       "source": "Código de un solo uso · Componentes de Fudic",
       "translation": "Código de un solo uso · Componentes de Fudic",
@@ -114,9 +120,9 @@
       "where": "src/routes/code.fud",
       "at": 17
     },
-    "dc9c5b8a": {
-      "source": "El primero es un formulario de fudic. Se envía solo al rellenar la última casilla. El código bueno es 471100: con otro, el servidor contesta con un error del campo. El segundo pide un vale con letras, sin formulario.",
-      "translation": "El primero es un formulario de fudic. Se envía solo al rellenar la última casilla. El código bueno es 471100: con otro, el servidor contesta con un error del campo. El segundo pide un vale con letras, sin formulario.",
+    "a1ab70ad": {
+      "source": "El primero pregunta al servidor al rellenar la última casilla. El código bueno es 471100: prueba con otro para ver el error. El segundo es un vale con letras, en un formulario de fudic.",
+      "translation": "El primero pregunta al servidor al rellenar la última casilla. El código bueno es 471100: prueba con otro para ver el error. El segundo es un vale con letras, en un formulario de fudic.",
       "where": "src/routes/code.fud",
       "at": 18
     },
@@ -184,23 +190,17 @@
       "source": "Sin nada, solo admite números. Con <0>.letters</0> admite letras también, y las escribe en mayúscula. <1>.length</1> dice cuántas casillas hay. En un móvil caben hasta ocho.",
       "translation": "Sin nada, solo admite números. Con <0>.letters</0> admite letras también, y las escribe en mayúscula. <1>.length</1> dice cuántas casillas hay. En un móvil caben hasta ocho.",
       "where": "src/routes/code.fud",
-      "at": 30
+      "at": 31
     },
     "ee26ba19": {
       "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
       "translation": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
       "where": "src/routes/code.fud",
-      "at": 31
-    },
-    "b3375122": {
-      "source": "<0>right-code</0> es <1>una regla propia</1> que solo corre en el servidor. Si falla, su texto sale debajo del campo, como cualquier otro error:",
-      "translation": "<0>right-code</0> es <1>una regla propia</1> que solo corre en el servidor. Si falla, su texto sale debajo del campo, como cualquier otro error:",
-      "where": "src/routes/code.fud",
       "at": 32
     },
-    "6228eb25": {
-      "source": "Para enviar sin pulsar el botón, pide el envío del formulario en <0>complete</0>. El botón se queda para quien lo prefiera:",
-      "translation": "Para enviar sin pulsar el botón, pide el envío del formulario en <0>complete</0>. El botón se queda para quien lo prefiera:",
+    "0c5322f6": {
+      "source": "<0>known-voucher</0> es <1>una regla propia</1> que solo corre en el servidor. Si falla, su texto sale debajo del campo, como cualquier otro error.",
+      "translation": "<0>known-voucher</0> es <1>una regla propia</1> que solo corre en el servidor. Si falla, su texto sale debajo del campo, como cualquier otro error.",
       "where": "src/routes/code.fud",
       "at": 33
     },
@@ -264,23 +264,29 @@
       "where": "src/routes/code.fud",
       "at": 43
     },
+    "1690b8e2": {
+      "source": "<0>Funciones de servidor</0>: declararlas y llamarlas desde la página.",
+      "translation": "<0>Funciones de servidor</0>: declararlas y llamarlas desde la página.",
+      "where": "src/routes/code.fud",
+      "at": 44
+    },
     "9729676b": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "where": "src/routes/code.fud",
-      "at": 44
+      "at": 45
     },
     "ac9dd03b": {
       "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
       "translation": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
       "where": "src/routes/code.fud",
-      "at": 45
+      "at": 46
     },
     "e0672672": {
       "source": "<0>Enviar un formulario</0>: qué pasa en el servidor y dónde salen sus errores.",
       "translation": "<0>Enviar un formulario</0>: qué pasa en el servidor y dónde salen sus errores.",
       "where": "src/routes/code.fud",
-      "at": 46
+      "at": 47
     }
   }
 }

@@ -67,6 +67,17 @@ criterion going-through-the-boxes-is-one-change
   then
     text output "change 1"
 
+criterion the-same-code-again-is-said-again
+  given
+    props written
+  when
+    listening fud-code "complete"
+    click role:textbox/"Digit 6 of 6"
+    press role:textbox/"Digit 6 of 6" "6"
+    press role:textbox/"Digit 6 of 6" "6"
+  then
+    text output "complete 2: 123456"
+
 criterion half-written-nothing-is-complete
   given
     props base

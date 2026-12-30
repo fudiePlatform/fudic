@@ -1158,7 +1158,7 @@ test.describe('fud-search', () => {
 });
 
 test.describe('fud-code', () => {
-  const form = (page: Page): Locator => page.locator('demo-code form');
+  const first = (page: Page): Locator => page.locator('demo-code .part').first();
   const box = (page: Page, at: number): Locator => page.getByRole('group', { name: 'Code' }).getByRole('textbox').nth(at);
   /** With the mouse itself: in WebKit, Playwright takes a field this deep for one that is covered. */
   const press = async (page: Page, target: Locator): Promise<void> => {
@@ -1167,11 +1167,11 @@ test.describe('fud-code', () => {
     await page.mouse.click(x + width / 2, y + height / 2);
   };
 
-  test('written key by key it sends itself, and the server says it is right', async ({ page }) => {
+  test('written key by key, the server is asked with the last one, and says it is right', async ({ page }) => {
     await page.goto('/components/code');
     await press(page, box(page, 0));
     await page.keyboard.type('471100');
-    await expect(form(page).locator('p[role=status]')).toHaveText('The code is right.');
+    await expect(first(page).locator('p[role=status]')).toHaveText('The code is right.');
     await audit(page);
   });
 
@@ -1180,13 +1180,17 @@ test.describe('fud-code', () => {
     await page.waitForLoadState('networkidle');
     await press(page, box(page, 0));
     await page.keyboard.insertText('999-999');
-    await expect(form(page).locator('fud-code')).toContainText('That is not the code.');
-    await expect(form(page).locator('p[role=status]')).toHaveText('');
+    await expect(first(page).locator('fud-code')).toContainText('That is not the code.');
+    await expect(first(page).locator('p[role=status]')).toHaveText('');
     await audit(page);
+    // The same one again: it is told again.
+    await press(page, box(page, 5));
+    await page.keyboard.press('9');
+    await expect(first(page).locator('fud-code')).toContainText('That is not the code.');
     await press(page, box(page, 0));
     await page.keyboard.insertText('471 100');
-    await expect(form(page).locator('fud-code')).not.toContainText('That is not the code.');
-    await expect(form(page).locator('p[role=status]')).toHaveText('The code is right.');
+    await expect(first(page).locator('fud-code')).not.toContainText('That is not the code.');
+    await expect(first(page).locator('p[role=status]')).toHaveText('The code is right.');
   });
 
   test('a code pasted before the runtime arrives is not lost', async ({ page }) => {
@@ -1202,18 +1206,26 @@ test.describe('fud-code', () => {
     await press(page, box(page, 0));
     await page.keyboard.insertText('471100');
     release();
-    await expect(form(page).locator('p[role=status]')).toHaveText('The code is right.');
+    await expect(first(page).locator('p[role=status]')).toHaveText('The code is right.');
     await expect(box(page, 5)).toHaveValue('0');
   });
 
-  test('empty, it stops the form and says it; and the one with letters writes them as capitals', async ({ page }) => {
+  test('in a form of fudic, empty it stops it and says it, the server refuses a wrong one, and letters are capitals', async ({ page }) => {
     await page.goto('/components/code');
-    await form(page).getByRole('button', { name: 'Verify' }).click();
-    await expect(form(page).locator('fud-code')).toContainText('Write the code.');
-    await expect(box(page, 0)).toBeFocused();
+    const form = page.locator('demo-code form');
     const voucher = page.getByRole('group', { name: 'Voucher' }).getByRole('textbox');
+    await form.getByRole('button', { name: 'Redeem' }).click();
+    await expect(form.locator('fud-code')).toContainText('Write the voucher.');
+    await expect(voucher.first()).toBeFocused();
+    await page.keyboard.type('aaaaa');
+    await form.getByRole('button', { name: 'Redeem' }).click();
+    await expect(form.locator('fud-code')).toContainText('There is no voucher like that.');
+    await audit(page);
     await press(page, voucher.first());
-    await page.keyboard.type('k7qx2');
-    await expect(page.locator('demo-code .part p[role=status]').last()).toHaveText('You have written the voucher K7QX2.');
+    await page.keyboard.insertText('k7-qx2');
+    await expect(voucher.nth(4)).toHaveValue('2');
+    await expect(voucher.first()).toHaveValue('K');
+    await form.getByRole('button', { name: 'Redeem' }).click();
+    await expect(form.locator('p[role=status]')).toHaveText('Your voucher is redeemed.');
   });
 });

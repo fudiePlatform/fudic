@@ -48,6 +48,7 @@
   let row: HTMLElement | null = null;
   /** What the page has been told it holds. */
   let told: string | undefined;
+  let filled: ReturnType<typeof setTimeout> | undefined;
   /** A finger or the mouse is choosing the box. */
   let pressing = false;
 
@@ -78,7 +79,13 @@
     if (now === told || row === null) return;
     told = now;
     row.dispatchEvent(new Event("change", { bubbles: true }));
-    if (now.length < length) return;
+  }
+
+  /** Whole, and it is said even when it is the same code again: the page has to answer that too. */
+  function complete() {
+    settle();
+    const now = code();
+    if (row === null || now.length < length) return;
     const { host } = row.getRootNode() as ShadowRoot;
     host.dispatchEvent(new CustomEvent("complete", { detail: now }));
   }
@@ -94,7 +101,8 @@
     for (const one of text) if (at < length) all[at++]!.value = one;
     if ((focused && text.length > 0) || text.length > 1) go(at);
     // Once the form has heard it too.
-    if (code().length === length) setTimeout(settle);
+    clearTimeout(filled);
+    if (code().length === length) filled = setTimeout(complete);
   }
 
   /** What does not go in a code is not written, and does not take out what there was. */
