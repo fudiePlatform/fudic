@@ -1,5 +1,5 @@
 // The jobs of the close workflow. Arguments: the JSON of `pnpm -r ls --json --depth -1`, the
-// scope: `all`, or `affected` for the packages the branch changed since main and the ones that
+// scope: `all`, or `affected` for the packages the branch changed since its base and the ones that
 // depend on them; and `only`, a list of packages separated by commas or spaces (`deploy,
 // @fudic/config, example-basic`, `@fudic/` may be left out) that runs those and nothing else —
 // not their dependents — to try a change in minutes instead of running what it affects. Writes
@@ -26,7 +26,7 @@ const E2E_PARTS = {
  */
 const INERT = /^(?:docs\/|\.github\/|\.claude\/|tutorials\/)|\.md$/u;
 
-/** What the branch is measured against; another range only to try this script by hand. */
+/** What the branch is measured against: the base of its pull request, or main when there is none. */
 const RANGE = process.env['CLOSE_RANGE'] ?? 'origin/main...HEAD';
 
 const [listing, scope = 'all', onlyList = ''] = process.argv.slice(2);
@@ -81,7 +81,7 @@ function only(names) {
   });
 }
 
-/** The packages holding a file changed since main, and every package that depends on one of them. */
+/** The packages holding a file changed since the base, and every package that depends on one of them. */
 function affected() {
   const changed = execFileSync('git', ['diff', '--name-only', RANGE], { encoding: 'utf8' }).split('\n').filter(Boolean);
   const owner = (file) =>
