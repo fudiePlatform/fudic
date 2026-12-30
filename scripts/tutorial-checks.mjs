@@ -513,6 +513,17 @@ export const CHECKS = {
     },
     { path: '/thanks', contains: ['<h1>Thanks</h1>'] },
   ],
+  'edit-form': [
+    {
+      path: '/contacts/1',
+      contains: [
+        '<input id="name" aria-describedby="fud-e-contactForm-name" value="Ada">',
+        '<input id="email" type="email" aria-describedby="fud-e-contactForm-email" value="ada@example.com">',
+      ],
+    },
+    { path: '/contacts/2/details', contains: ['<p>Customer since 2025</p>', 'value="Linus"'] },
+    { path: '/contacts/9', status: 404 },
+  ],
   'file-upload': [
     {
       path: '/',

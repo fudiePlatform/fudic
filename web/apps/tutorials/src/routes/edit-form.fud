@@ -1,0 +1,261 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/tutorials.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Editar con el formulario relleno · Tutoriales de Fudic</title>
+  <meta name="description" content="La página que edita un contacto llega con su formulario relleno desde el servidor: porque el load de Fudic devuelve el formulario, o porque tú le das los datos.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Editar con el formulario relleno · Tutoriales de Fudic">
+  <meta property="og:description" content="Un formulario de Fudic que llega relleno del servidor, de dos formas.">
+  <meta property="og:url" content="https://fudic.dev/tutorials/edit-form">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render formsNav("edit-form")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>Pasos</summary></details>
+      <ul>
+        <li><a href="#objectives">Objetivos</a></li>
+        <li><a href="#create">1. Crea la app y el formulario</a></li>
+        <li><a href="#data">2. Unos contactos que editar</a></li>
+        <li><a href="#load">3. El <code>load</code> devuelve el formulario</a></li>
+        <li><a href="#set">4. Le das tú los datos</a></li>
+        <li><a href="#solution">Solución</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<p class="tutorial-meta"><span class="level" data-level="intermediate">Intermedio</span> <span class="category">Formularios</span></p>
+
+<h1>Editar con el formulario relleno</h1>
+
+<p class="lede">Haces la página que edita un contacto. Llega con sus datos ya escritos en los campos, y lo consigues de las dos formas que tiene Fudic.</p>
+
+<section class="objectives" aria-labelledby="objectives">
+  <h2 id="objectives">Objetivos</h2>
+  <ul>
+    <li>Devolver un formulario relleno desde el <code>load</code>, sin código en la página.</li>
+    <li>Darle los datos tú, con <code>$set</code>, cuando el <code>load</code> trae algo más.</li>
+    <li>Guardar los cambios y volver a la lista.</li>
+  </ul>
+  <p>Necesitas Node.js 22.12 o posterior y pnpm. Si no has enviado ningún formulario, empieza por <a href="/tutorials/submitting">Enviar al servidor</a>.</p>
+</section>
+
+<h2 id="create">1. Crea la app y el formulario</h2>
+
+<ui-code>
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
+cd my-app
+npx fudic add forms
+npx fudic g form contact --skip-test</code></pre>
+</ui-code>
+
+<p>Un contacto tiene nombre y email. Escríbelos en el formulario que acaba de crear la CLI:</p>
+
+<ui-code .path="src/forms/contact.fudapi">
+<pre translate="no"><code>form contactForm
+  name   str = ""
+    required  "Enter the name."
+  email  str = ""
+    required       "Enter the email."
+    pattern email  "That email does not look valid."</code></pre>
+</ui-code>
+
+<h2 id="data">2. Unos contactos que editar</h2>
+
+<p>Una lista en memoria hace de base de datos. <code>findContact</code> busca un contacto, y responde <code>404</code> si no existe:</p>
+
+<ui-code .path="src/server/contacts.ts">
+<pre translate="no"><code>import &#123; notFound &#125; from '@@fudic/http';
+
+const contacts = [
+  &#123; id: 1, name: 'Ada', email: 'ada@@example.com', since: 2024 &#125;,
+  &#123; id: 2, name: 'Linus', email: 'linus@@example.com', since: 2025 &#125;,
+];
+
+export function findContact(id: string) &#123;
+  const contact = contacts.find((c) =&gt; String(c.id) === id);
+  if (contact === undefined) throw notFound(`No contact $&#123;id&#125;`);
+  return contact;
+&#125;</code></pre>
+</ui-code>
+
+<p>En la página de inicio, un enlace para editar cada uno:</p>
+
+<ui-code .path="src/routes/index.fud">
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+
+&lt;head&gt;
+  &lt;title&gt;Home&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;h1&gt;Contacts&lt;/h1&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="/contacts/1"&gt;Edit Ada&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="/contacts/2"&gt;Edit Linus&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</ui-code>
+
+<h2 id="load">3. El <code>load</code> devuelve el formulario</h2>
+
+<p>Crea la página, con su contrato y su código de servidor:</p>
+
+<ui-code>
+<pre translate="no"><code>npx fudic g page "contacts/[id]" --server --skip-test</code></pre>
+</ui-code>
+
+<pre class="output" translate="no"><code>  create  src/routes/contacts/[id].fud
+  create  src/routes/contacts/[id].fudapi
+  create  src/server/routes/contacts/[id].ts</code></pre>
+
+<p>En el contrato, <code>form contactForm</code> debajo de <code>load</code> dice que la página llega con ese formulario relleno. Debajo de <code>save</code>, que la función lo recibe:</p>
+
+<ui-code .path="src/routes/contacts/[id].fudapi">
+<pre translate="no"><code>load ssr
+  form contactForm
+
+put save
+  form contactForm</code></pre>
+</ui-code>
+
+<p>El handler del <code>load</code> devuelve el contacto por el nombre del formulario. El <code>id</code> y el <code>since</code> del contacto no son campos del formulario, así que se quedan fuera. El de <code>save</code> guarda los cambios y vuelve al inicio:</p>
+
+<ui-code .path="src/server/routes/contacts/[id].ts">
+<pre translate="no"><code>import &#123; redirect &#125; from '@@fudic/http';
+import &#123; load, save &#125; from 'fudic:routes/contacts/[id]';
+import &#123; findContact &#125; from '../../contacts';
+
+load.handle((ctx) =&gt; (&#123; contactForm: findContact(ctx.params.id) &#125;));
+
+save.handle((ctx) =&gt; &#123;
+  Object.assign(findContact(ctx.params.id), ctx.form.$value());
+  throw redirect('/');
+&#125;);</code></pre>
+</ui-code>
+
+<p>La página solo enlaza cada campo. No tiene ni una línea de código:</p>
+
+<ui-code .path="src/routes/contacts/[id].fud">
+<pre translate="no"><code>&lt;link rel="layout" href="../../layouts/_layout.fud"&gt;
+&lt;link rel="server" href="./[id].fudapi"&gt;
+
+&lt;head&gt;
+  &lt;title&gt;Edit contact&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;h1&gt;Edit contact&lt;/h1&gt;
+
+&lt;form control=@@contactForm form:=@@save&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" control=@@contactForm.name&gt;
+  &lt;small error=@@contactForm.name&gt;&lt;/small&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" type="email" control=@@contactForm.email&gt;
+  &lt;small error=@@contactForm.email&gt;&lt;/small&gt;
+
+  &lt;button type="submit"&gt;Save&lt;/button&gt;
+  &lt;a href="/"&gt;Cancel&lt;/a&gt;
+&lt;/form&gt;</code></pre>
+</ui-code>
+
+<p>Arranca <code>npx fudic dev</code>, abre <code>http://localhost:5173/</code> y prueba:</p>
+
+<ul>
+  <li><strong>Pulsa «Edit Ada».</strong> Los campos ya tienen su nombre y su email.</li>
+  <li><strong>Mira el código fuente de la página.</strong> Los valores están en el HTML, así que se ven también sin JavaScript:</li>
+</ul>
+
+<pre class="output" translate="no"><code>&lt;input id="name" aria-describedby="fud-e-contactForm-name" value="Ada"&gt;</code></pre>
+
+<ul>
+  <li><strong>Cambia el nombre y pulsa Save.</strong> Vuelves al inicio. Entra otra vez en «Edit Ada» y verás el nombre nuevo.</li>
+  <li><strong>Escribe un email que no vale y pulsa Save.</strong> Sale «That email does not look valid.» y te quedas en la página.</li>
+</ul>
+
+<h2 id="set">4. Le das tú los datos</h2>
+
+<p>A veces la página quiere enseñar más de lo que cabe en el formulario. Aquí, desde cuándo es cliente. Crea otra página:</p>
+
+<ui-code>
+<pre translate="no"><code>npx fudic g page "contacts/[id]/details" --server --skip-test</code></pre>
+</ui-code>
+
+<p>Ahora el <code>load</code> devuelve el contacto entero:</p>
+
+<ui-code .path="src/routes/contacts/[id]/details.fudapi">
+<pre translate="no"><code>load ssr
+  contact  Contact
+
+put save
+  form contactForm
+
+type Contact
+  name   str
+  email  str
+  since  u16</code></pre>
+</ui-code>
+
+<ui-code .path="src/server/routes/contacts/[id]/details.ts">
+<pre translate="no"><code>import &#123; redirect &#125; from '@@fudic/http';
+import &#123; load, save &#125; from 'fudic:routes/contacts/[id]/details';
+import &#123; findContact &#125; from '../../../contacts';
+
+load.handle((ctx) =&gt; (&#123; contact: findContact(ctx.params.id) &#125;));
+
+save.handle((ctx) =&gt; &#123;
+  Object.assign(findContact(ctx.params.id), ctx.form.$value());
+  throw redirect('/');
+&#125;);</code></pre>
+</ui-code>
+
+<p>Y la página se lo da al formulario, con una línea en su <code>@@code</code>:</p>
+
+<ui-code .path="src/routes/contacts/[id]/details.fud">
+<pre translate="no"><code>&lt;link rel="layout" href="../../../layouts/_layout.fud"&gt;
+&lt;link rel="server" href="./details.fudapi"&gt;
+
+@@code &#123;
+  contactForm.$set(data.contact);
+&#125;
+
+&lt;head&gt;
+  &lt;title&gt;Edit contact&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;h1&gt;Edit contact&lt;/h1&gt;
+&lt;p&gt;Customer since @@data.contact.since&lt;/p&gt;
+
+&lt;form control=@@contactForm form:=@@save&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" control=@@contactForm.name&gt;
+  &lt;small error=@@contactForm.name&gt;&lt;/small&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" type="email" control=@@contactForm.email&gt;
+  &lt;small error=@@contactForm.email&gt;&lt;/small&gt;
+
+  &lt;button type="submit"&gt;Save&lt;/button&gt;
+  &lt;a href="/"&gt;Cancel&lt;/a&gt;
+&lt;/form&gt;</code></pre>
+</ui-code>
+
+<p>Abre <code>http://localhost:5173/contacts/2/details</code>. Sale «Customer since 2025» y los campos llegan rellenos, igual que antes: el servidor ejecuta esa línea al pintar la página.</p>
+
+<p>Si los nombres no coinciden, escríbelos tú: <code>contactForm.$set(&#123; name: data.contact.fullName, email: data.contact.mail &#125;)</code>. Y para rellenar solo algunos campos, usa <code>$patch</code>.</p>
+
+<p>¿Cuál uso? La primera, siempre que la página solo edite. La segunda, cuando también pinta otros datos. Las dos están en <a href="/docs/forms#fill">Que llegue relleno</a>.</p>
+
+<h2 id="solution">Solución</h2>
+
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/edit-form" target="_blank" rel="noopener">la solución de Editar con el formulario relleno, en GitHub</a>. Tiene las dos páginas.</p>
+
+@render pager(prev: "/tutorials/submitting", prevTitle: @t("Enviar al servidor"), next: "/tutorials/file-upload", nextTitle: @t("Subir ficheros"))

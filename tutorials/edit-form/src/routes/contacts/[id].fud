@@ -1,0 +1,21 @@
+<link rel="layout" href="../../layouts/_layout.fud">
+<link rel="server" href="./[id].fudapi">
+
+<head>
+  <title>Edit contact</title>
+</head>
+
+<h1>Edit contact</h1>
+
+<form control=@contactForm form:=@save>
+  <label for="name">Name</label>
+  <input id="name" control=@contactForm.name>
+  <small error=@contactForm.name></small>
+
+  <label for="email">Email</label>
+  <input id="email" type="email" control=@contactForm.email>
+  <small error=@contactForm.email></small>
+
+  <button type="submit">Save</button>
+  <a href="/">Cancel</a>
+</form>
