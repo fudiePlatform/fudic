@@ -89,7 +89,13 @@ Pedro, 2026-12-30. El PR 17 ya era demasiado grande.
 - **El reparto:** Pedro y la sesión hablan las props; la sesión hace el componente; un agente hace su página, su demo y sus traducciones; menú, portada
   y `contracts.fud` los junta la sesión. Ella lo prueba en Chrome, Edge, Firefox y WebKit, y Pedro lo revisa en la web.
 - **Safari lo prueba Pedro** en su Mac. El iPhone tiene que pedirlo: será una sola sesión al final, con todo publicado en fudic.dev.
-- **Los que faltan, en tres PR:** ficheros; combobox y selección múltiple; calendario y rango de fechas.
+- **Dónde se trabaja:** en la carpeta de Pedro, `.claude/worktrees/fudic-ui`, en la rama del componente, y el `localhost:5173` sale de ella: lo que
+  lee es lo que se ejecuta. Los arreglos de fudic, aparte, en `.claude/worktrees/arreglo-…`.
+- **Dos paradas:** el código del componente, sin commit, cuando pasa sus criterios y antes de hacer su página; y la página, ya probada. Hasta su
+  visto bueno no se sigue. Los arreglos internos de fudic no los revisa: se comprueban y se fusionan en verde.
+- **Los que faltan, en tres PR:** ficheros; combobox y selección múltiple; calendario y rango de fechas. **Parado el 2026-12-30:** no se empieza
+  ninguno hasta que Pedro lo diga. De ficheros hay una propuesta de props, sin respuesta: zona de soltar y botón; lista con nombre, tamaño, quitar
+  y miniatura; `multiple`, `accept`, `max` y `maxSize`; elegir otra vez suma; el progreso lo pone la página.
 
 Para mirar en el Mac: copiar un código de `fud-code` en Safari, que el WebKit de Windows no deja escribir en el portapapeles.
 
@@ -170,6 +176,9 @@ un campo los conoce todos. Lo comprueba `library.test.ts` en cada componente:
 2. Cuando se ponga **CSS externo** a un componente: una hoja compartida o adoptada por nombre.
 
 ### Reglas que ya han costado una corrección
+
+- **En un bucle, `delegate:`** (`fud-code`, `fud-summary`): el evento va fuera y la función recibe la fila y el valor, `@input=@write(at, $value)`.
+  Buscar la casilla en `event.target` trae estado y funciones de más. `$event`, solo para lo que no está en otro sitio.
 
 - **No reinventar lo que fudic ya da.** Un formulario de fudic se envía con `form:=`, contesta con `@fudic:result` y
   `@fudic:error`, y sus errores van en `fud-summary`. «Guardado» es `$sent()`: ni señal, ni función, ni condición a mano. Una llamada suelta es `task`. Nada de `@submit` con
