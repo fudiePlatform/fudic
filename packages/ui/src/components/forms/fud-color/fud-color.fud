@@ -1,0 +1,186 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
+@code {
+  /**
+   * A colour, that is chosen in the palette of the browser or written with its code, `#a9472a`. The code
+   * can come with capitals, short or without its `#`: it is left as the browser writes it.
+   *
+   * With the forms of fudic, give it its field, a `str`: `control=@brand.accent`. In any other form, write
+   * its `name` on the tag. Unlike the one of the browser, that is black until it is touched, it can be empty.
+   *
+   * To choose one among a few, `fud-radio` or `fud-cards` say their names, that not everybody sees in a colour.
+   */
+  import type { Control } from "@fudic/forms";
+
+  const {
+    ctrl,
+    label,
+    value,
+    placeholder,
+    help,
+    error,
+    required = false,
+    disabled = false,
+    readonly = false,
+  } = props<{
+    /** The field of a form of fudic, a `str`. It is written `control=@brand.accent`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What the colour is for. Without it, write yours outside: `<label for="accent">`, with that `id` on the tag. */
+    label?: string;
+    /** The one it starts with, and the one a reset goes back to: `#a9472a`. Without it, it is empty. With a control, the form says it. */
+    value?: string;
+    /** An example of a code. It goes away with the first key, so it is never the name of the field, nor what the user has to know. */
+    placeholder?: string;
+    /** A hint under the field, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user edits the field. */
+    error?: string;
+    /** It has to be filled in. The label gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nobody changes it, and it is not sent. */
+    disabled?: boolean;
+    /** It is read and sent, and nobody changes it. */
+    readonly?: boolean;
+  }>();
+
+  let field: HTMLInputElement | null = null;
+  let palette: HTMLInputElement | null = null;
+
+  /** Leaves a colour in the field, as if the user had written it: the form and the page hear it the same way. */
+  function put(code: string) {
+    if (field === null || field.value === code) return;
+    field.value = code;
+    field.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  }
+
+  /** What the palette says is said by the field, and once. */
+  function choose(event: Event) {
+    event.stopPropagation();
+    if (palette !== null) put(palette.value);
+  }
+
+  function chosen(event: Event) {
+    event.stopPropagation();
+    if (field !== null) field.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  /** `A94` is `#aa9944`. What is no colour stays as it is written, to be put right. */
+  function tidy() {
+    if (field === null) return;
+    const code = /^\s*#?([\da-f]{3}|[\da-f]{6})\s*$/i.exec(field.value);
+    const digits = code?.[1]?.toLowerCase();
+    if (digits === undefined) return;
+    put(`#${digits.length === 3 ? digits.replace(/./g, "$&$&") : digits}`);
+  }
+}
+
+<head>
+  <style>
+    .box input[type="text"] {
+      font-variant-numeric: tabular-nums;
+    }
+    /* A press on it opens the palette. As big as a finger, and what is seen, a little smaller. */
+    .palette {
+      flex: none;
+      appearance: none;
+      box-sizing: border-box;
+      inline-size: 2.75rem;
+      block-size: 2.625rem;
+      min-block-size: 0;
+      margin-inline-end: calc(-1 * var(--guide-space-3));
+      padding: 0.4375rem;
+      background: none;
+      border: 0;
+      border-radius: var(--guide-radius-md);
+      cursor: pointer;
+    }
+    .palette::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    .palette::-webkit-color-swatch {
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-sm);
+    }
+    .palette::-moz-color-swatch {
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-sm);
+    }
+    /* None yet: crossed out, and not black, that is a colour. Before any code comes, the server gives it no value. */
+    .palette:is([data-empty="true"], :not([data-empty], [value]))::-webkit-color-swatch {
+      background: linear-gradient(to top right, transparent 47%, var(--guide-line) 47% 53%, transparent 53%) !important;
+    }
+    .palette:is([data-empty="true"], :not([data-empty], [value]))::-moz-color-swatch {
+      background: linear-gradient(to top right, transparent 47%, var(--guide-line) 47% 53%, transparent 53%) !important;
+    }
+    .palette:focus-visible {
+      outline: var(--guide-focus-width) solid var(--guide-focus);
+      outline-offset: -0.25rem;
+    }
+    /* The ring is of the one that has the focus, and not of both. */
+    .box:has(.palette:focus-visible) {
+      outline: none;
+    }
+    .palette:disabled {
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<fud-color>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field">
+    @if (label !== undefined) {
+      <label for="field" part="label">
+        @label
+        @if (required) {
+          <span class="required" aria-hidden="true">*</span>
+        }
+      </label>
+    }
+    <div class="box" part="box">
+      <slot name="start"></slot>
+      <input
+        ref=@field
+        id="field"
+        part="input"
+        type="text"
+        value=@value
+        placeholder=@placeholder
+        pattern="\s*#?([0-9a-fA-F]@("{3}")|[0-9a-fA-F]@("{6}"))\s*"
+        spellcheck="false"
+        autocomplete="off"
+        required=@required
+        disabled=@disabled
+        readonly=@readonly
+        aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+        aria-describedby="help said"
+        @change=@tidy
+        control=@ctrl>
+      <slot name="end"></slot>
+      <input
+        ref=@palette
+        class="palette"
+        part="palette"
+        type="color"
+        value=@value
+        disabled=@(disabled || readonly)
+        aria-label=@(label === undefined ? t("Palette") : t("Palette: {label}", { label }))
+        data-shown
+        @input=@choose
+        @change=@chosen>
+    </div>
+    <div class="room">
+      <span id="help" class="help" part="help">@help</span>
+      <fud-error
+        id="said"
+        part="error"
+        data-value-missing=@t("Choose a colour.")
+        data-pattern-mismatch=@t("Write its code, as #a9472a.")
+        error=@ctrl>@error</fud-error>
+    </div>
+  </template>
+</fud-color>

@@ -1,0 +1,147 @@
+component fud-color
+
+criterion its-label-names-it-and-its-help-describes-it
+  given
+    props base
+  then
+    described role:textbox/"Accent" "For the links and the buttons."
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-color "Colour"
+    click label
+  then
+    focused role:textbox/"Colour"
+
+criterion chosen-in-the-palette-it-is-written-and-sent
+  given
+    props base
+  when
+    in-a-plain-form fud-color
+    paints fud-color "#00ff88"
+    click role:button/"Send"
+  then
+    value role:textbox/"Accent" "#00ff88"
+    text output "field=#00ff88"
+
+criterion the-page-hears-the-palette-once
+  given
+    props base
+  when
+    listening fud-color "change"
+    paints fud-color "#00ff88"
+  then
+    text output "change 1"
+
+criterion written-in-any-way-it-is-left-as-the-browser-writes-it
+  given
+    props empty
+  when
+    in-a-plain-form fud-color
+    type role:textbox/"Accent" "A94"
+    click role:button/"Send"
+  then
+    text output "field=#aa9944"
+    palette-is fud-color "#aa9944"
+
+criterion empty-it-sends-nothing-written-and-not-black
+  given
+    props empty
+  when
+    in-a-plain-form fud-color
+    click role:button/"Send"
+  then
+    text output "field="
+
+criterion what-is-no-colour-stops-the-form-and-says-how-it-is-written
+  given
+    props empty
+  when
+    in-a-plain-form fud-color
+    type role:textbox/"Accent" "red"
+    click role:button/"Send"
+  then
+    text output "not sent"
+    described role:textbox/"Accent" "Write its code, as #a9472a."
+
+criterion required-and-empty-it-stops-the-form-and-says-it-and-nothing-moves
+  given
+    props required
+  when
+    in-a-plain-form fud-color
+    measured fud-color
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:textbox/"Accent"
+    described role:textbox/"Accent" "Choose a colour."
+    as-tall fud-color
+
+criterion the-palette-puts-it-right
+  given
+    props required
+  when
+    in-a-plain-form fud-color
+    click role:button/"Send"
+    paints fud-color "#00ff88"
+  then
+    described role:textbox/"Accent" ""
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props base
+  when
+    in-a-plain-form fud-color
+    paints fud-color "#00ff88"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    text output "field=#a9472a"
+    palette-is fud-color "#a9472a"
+
+criterion what-the-page-says-is-read-after-the-help-and-goes-away-when-it-is-edited
+  given
+    props error
+  then
+    attribute role:textbox/"Accent" aria-invalid "true"
+    described role:textbox/"Accent" "For the links and the buttons. It is not seen on white."
+  when
+    paints fud-color "#00ff88"
+  then
+    described role:textbox/"Accent" "For the links and the buttons."
+
+criterion disabled-it-is-not-sent-and-its-palette-is-off
+  given
+    props disabled
+  when
+    in-a-plain-form fud-color
+    click role:button/"Send"
+  then
+    disabled role:textbox/"Accent"
+    palette-is fud-color "off"
+    text output "nothing"
+
+criterion readonly-it-is-sent-and-its-palette-is-off
+  given
+    props readonly
+  when
+    in-a-plain-form fud-color
+    click role:button/"Send"
+  then
+    palette-is fud-color "off"
+    text output "field=#a9472a"
+
+criterion it-shows-an-example
+  given
+    props example
+  then
+    attribute role:textbox/"Accent" placeholder "#a9472a"
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-color
