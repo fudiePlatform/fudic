@@ -399,7 +399,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   const discover = (): ReturnType<typeof discoverRoutes> => {
     const found = discoverRoutes(root, options, locales, (fud) => (href) => api.page(resolvePath(dirname(fud), href)), undefined, prefixFirst);
     // The project's style guide as a page (CLI-43): the dev server's only, never a build's.
-    return isDev ? withGuidePage(found, root) : found;
+    return isDev ? withGuidePage(found, root, locales.length < 2 ? undefined : locales[0]) : found;
   };
   /**
    * The io a module compiled for `locale` reads `.fud` through. An untagged module is the one
