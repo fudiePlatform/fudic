@@ -76,6 +76,21 @@ Ningún paquete baja de cobertura respecto a `main`.
      el compilador cuando la vista usa `$issues()`.
 4. Seguir por el mapa de la parte 2.
 
+### Los PR, hasta que la suite esté terminada
+
+Pedro, 2026-12-30. El PR 17 ya era demasiado grande.
+
+- **Un PR pequeño por componente, o por familia como mucho,** desde `worktree-fudic-ui` y contra ella. `close` corre en cualquier PR y mide lo
+  que cambia respecto a la rama a la que va.
+- **A `main` no va nada hasta que estén todos.** Entonces, `close` completo sobre la 17, se fusiona una sola vez, y sale la 0.2.0.
+  Antes no se toca ninguna versión. `@fudic/ui` no existe aún en npm: la primera vez se publica a mano (`docs/publish/README.md`).
+- **El reparto:** Pedro y la sesión hablan las props; la sesión hace el componente; un agente hace su página, su demo y sus traducciones; menú, portada
+  y `contracts.fud` los junta la sesión. Ella lo prueba en Chrome, Edge, Firefox y WebKit, y Pedro lo revisa en la web.
+- **Safari lo prueba Pedro** en su Mac. El iPhone tiene que pedirlo: será una sola sesión al final, con todo publicado en fudic.dev.
+- **Los que faltan, en cinco PR:** `fud-search`; `fud-code`; ficheros; combobox y selección múltiple; calendario y rango de fechas.
+
+Para mirar en el iPhone: el teclado que sale en cada campo, los selectores de fecha, hora y color, el código por SMS en `fud-code`, y VoiceOver.
+
 ### Cómo se trabaja un componente
 
 A prueba desde `fud-checkbox` (Pedro, 2026-12-29: «es un calvario»). `fud-textarea` costó seis publicaciones y una
