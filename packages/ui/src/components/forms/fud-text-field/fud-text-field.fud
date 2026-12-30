@@ -19,6 +19,7 @@
     type = "text",
     inputmode,
     value,
+    placeholder,
     help,
     error,
     required = false,
@@ -40,6 +41,11 @@
     inputmode?: "text" | "decimal" | "numeric" | "tel" | "email" | "url" | "search";
     /** What it starts with, and what a reset goes back to. With a control, the form says it. */
     value?: string;
+    /**
+     * An example of what goes in it: `name@example.com`. It goes away with the first key, so it is never the
+     * name of the field, nor what the user has to know: that is `label` and `help`.
+     */
+    placeholder?: string;
     /** A hint under the field, read after its name. */
     help?: string;
     /**
@@ -127,6 +133,7 @@
         type=@type
         inputmode=@inputmode
         value=@value
+        placeholder=@placeholder
         required=@required
         disabled=@disabled
         readonly=@readonly

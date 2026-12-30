@@ -19,6 +19,7 @@
     label,
     rows = 3,
     value,
+    placeholder,
     help,
     error,
     required = false,
@@ -37,6 +38,11 @@
     rows?: number;
     /** What it starts with, and what a reset goes back to. With a control, the form says it. */
     value?: string;
+    /**
+     * An example of what goes in it: `The lift has been out since Monday`. It goes away with the first key, so it is never the
+     * name of the field, nor what the user has to know: that is `label` and `help`.
+     */
+    placeholder?: string;
     /** A hint under the field, read after its name. With `maxlength`, say the limit here. */
     help?: string;
     /**
@@ -146,6 +152,7 @@
         rows=@rows
         style:--rows=@rows
         value=@value
+        placeholder=@placeholder
         required=@required
         disabled=@disabled
         readonly=@readonly
