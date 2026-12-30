@@ -51,6 +51,7 @@ import type {
   UseClause,
 } from './ast.js';
 import { closest, type ApiIndex, type ApiSource, type Declared, type ProjectKind } from './index-api.js';
+import { formsOf } from './load-form.js';
 import { checkType, fileIn, literalFits, PRIMITIVES } from './types-check.js';
 import { checkArgRules, checkForm } from './validate-form.js';
 
@@ -232,10 +233,7 @@ function fn(decl: FnDecl, c: Ctx): void {
   }
   unique(decl.args.map((a) => a.name), label, c);
   if (decl.returns !== undefined) checkType(decl.returns.type, c.index, {}, c.out);
-  if (decl.form !== undefined && c.index.lookup('form', decl.form.name.text) === undefined) {
-    const name = decl.form.name;
-    c.out.push(FUD1080({ span: name.span, name: name.text, what: 'form', candidates: c.index.candidates('form', name.text) }));
-  }
+  if (decl.form !== undefined) knownForm(decl.form.name, c);
   middlewares(decl.uses, decl.skips, c.index.inherited(c.source, decl), c);
   failCodes(decl.fails, c);
 
@@ -261,6 +259,12 @@ function fn(decl: FnDecl, c: Ctx): void {
   }
 }
 
+/** A form that is named and nobody declares is `FUD1080`. */
+function knownForm(name: Name, c: Ctx): void {
+  if (c.index.lookup('form', name.text) !== undefined) return;
+  c.out.push(FUD1080({ span: name.span, name: name.text, what: 'form', candidates: c.index.candidates('form', name.text) }));
+}
+
 /** A type that is one value in a URL: a primitive or an `enum`. */
 function scalar(type: TypeExpr, c: Ctx): boolean {
   if (type.kind !== 'named') return false;
@@ -270,7 +274,11 @@ function scalar(type: TypeExpr, c: Ctx): boolean {
 function load(decl: LoadDecl, c: Ctx): void {
   routeOnly(decl.keyword, 'load', c);
   if (c.api.route?.error === true) c.out.push(FUD1010({ span: decl.keyword, name: 'load' }));
-  fields(decl.fields, 'load', c);
+  // A form is one more field of `data`, by its name.
+  const forms = formsOf(decl);
+  unique([...decl.fields, ...forms].map((f) => f.name), 'load', c);
+  for (const f of decl.fields) checkType(f.type, c.index, {}, c.out);
+  for (const f of forms) knownForm(f.name, c);
   // What a page renders from is not a file (SDD-81 §3.1): `layout` and `paths` declare no shape
   // here, so `load` is where one could appear.
   for (const f of decl.fields) {

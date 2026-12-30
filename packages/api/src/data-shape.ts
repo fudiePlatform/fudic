@@ -9,8 +9,9 @@
  * validator has already said so.
  */
 
-import type { TypeExpr, TypedField } from './ast.js';
+import type { LoadDecl, TypeExpr, TypedField } from './ast.js';
 import type { ApiIndex, ApiSource } from './index-api.js';
+import { loadForms, loadFormShape } from './load-form.js';
 import { PRIMITIVES } from './types-check.js';
 
 /** A type of `data`: a primitive by its name, or one of the shapes around it. */
@@ -33,7 +34,7 @@ export function dataShape(source: ApiSource, index: ApiIndex): DataShape | undef
   if (load === undefined) return undefined;
   // A `later` field is not in `fud-data`: it arrives in the block of the part that awaited it
   // (SDD-70 §3.5), and at the moment `fud-data` is written it is still a promise.
-  return shapeOf(load.fields.filter((f) => f.later === undefined), index);
+  return shapeOf(load, load.fields.filter((f) => f.later === undefined), index);
 }
 
 /**
@@ -49,11 +50,11 @@ export function framesShape(source: ApiSource, index: ApiIndex): FramesShape | u
   const load = source.file.declarations.find((d) => d.kind === 'load');
   if (load === undefined) return undefined;
   const later = load.fields.filter((f) => f.later !== undefined).map((f) => f.name.text);
-  return { ...shapeOf(load.fields, index), later };
+  return { ...shapeOf(load, load.fields, index), later };
 }
 
-function shapeOf(fields: readonly TypedField[], index: ApiIndex): DataShape {
-  const types: Record<string, Record<string, DataTy>> = {};
+function shapeOf(load: LoadDecl, fields: readonly TypedField[], index: ApiIndex): DataShape {
+  const types: Record<string, Readonly<Record<string, DataTy>>> = {};
 
   const fieldsOf = (fields: readonly TypedField[]): Record<string, DataTy> =>
     Object.fromEntries(fields.map((f) => [f.name.text, of(f.type)]));
@@ -82,5 +83,7 @@ function shapeOf(fields: readonly TypedField[], index: ApiIndex): DataShape {
     }
   }
 
-  return { fields: fieldsOf(fields), types };
+  const own = fieldsOf(fields);
+  const forms = Object.fromEntries(loadForms(load, index).map((f) => [f.name.text, loadFormShape(f, types)]));
+  return { fields: { ...own, ...forms }, types };
 }
