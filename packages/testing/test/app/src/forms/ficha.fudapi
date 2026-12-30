@@ -1,0 +1,6 @@
+form fichaForm
+  name  str = "Nobody"
+  tone  str = "calm"
+  box  group
+    size  u8 = 1
+    key  str = ""

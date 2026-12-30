@@ -1,0 +1,14 @@
+@code {
+  import { fichaForm } from "fudic:forms/ficha";
+}
+
+<x-ficha>
+  <template shadowrootmode="open">
+    <form control=@fichaForm>
+      <input aria-label="Name" control=@fichaForm.name>
+      <input aria-label="Tone" control=@fichaForm.tone>
+      <input aria-label="Size" type="number" control=@fichaForm.box.size>
+      <input aria-label="Key" type="password" control=@fichaForm.box.key>
+    </form>
+  </template>
+</x-ficha>
