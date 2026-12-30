@@ -4,3 +4,4 @@ form brandExample
 
   accent  str = "#a9472a"
     required  "Choose a colour."
+    pattern hex-colour  "Write its code, as #a9472a."

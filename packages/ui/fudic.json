@@ -1,7 +1,7 @@
 {
   "kind": "lib",
   "prefix": "fud",
-  "baseline": { "target": "widely", "allow": ["input-color"] },
+  "baseline": "widely",
   "api": "src/examples",
   "styles": { "press": "src/styles/press.css", "field": "src/styles/field.css", "choice": "src/styles/choice.css" }
 }

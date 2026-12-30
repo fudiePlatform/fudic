@@ -43,6 +43,9 @@
     readonly?: boolean;
   }>();
 
+  /** A browser that has no palette says it is a text, and then it is not shown: the code is written. */
+  const kind = "color";
+
   let field: HTMLInputElement | null = null;
   let palette: HTMLInputElement | null = null;
 
@@ -93,6 +96,9 @@
       border: 0;
       border-radius: var(--guide-radius-md);
       cursor: pointer;
+    }
+    .palette[hidden] {
+      display: none;
     }
     .palette::-webkit-color-swatch-wrapper {
       padding: 0;
@@ -165,7 +171,7 @@
         ref=@palette
         class="palette"
         part="palette"
-        type="color"
+        type=@kind
         value=@value
         disabled=@(disabled || readonly)
         aria-label=@(label === undefined ? t("Palette") : t("Palette: {label}", { label }))
