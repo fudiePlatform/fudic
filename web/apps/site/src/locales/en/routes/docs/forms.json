@@ -194,7 +194,7 @@
     },
     "21f787cf": {
       "source": "Una página que edita algo llega con el formulario relleno desde el servidor. Lo más corto es que lo devuelva el <0><1>load</1></0>. Escribe <2>form</2> y su nombre en el <3>.fudapi</3> de la página:",
-      "translation": "A page that edits something arrives with its form filled by the server. The shortest way is for <0><1>load</1></0> to return it. Write <2>form</2> and its name in the page's <3>.fudapi</3>:",
+      "translation": "A page that edits something arrives with its form filled by the server. The shortest way is for <0><1>load</1></0> to return it. Write <2>form</2> and its name in the page''s <3>.fudapi</3>:",
       "where": "src/routes/docs/forms.fud",
       "at": 32
     },
@@ -206,7 +206,7 @@
     },
     "1b414169": {
       "source": "Si el <0>load</0> devuelve otros datos, dáselos tú al formulario en el <1>@code</1> de la página:",
-      "translation": "If <0>load</0> returns something else, give it to the form yourself in the page's <1>@code</1>:",
+      "translation": "If <0>load</0> returns something else, give it to the form yourself in the page''s <1>@code</1>:",
       "where": "src/routes/docs/forms.fud",
       "at": 34
     },
@@ -224,7 +224,7 @@
     },
     "d8cf8091": {
       "source": "Cada petición tiene los suyos: un usuario nunca ve los de otro.",
-      "translation": "Each request has its own: a user never sees another's.",
+      "translation": "Each request has its own: a user never sees another''s.",
       "where": "src/routes/docs/forms.fud",
       "at": 37
     },

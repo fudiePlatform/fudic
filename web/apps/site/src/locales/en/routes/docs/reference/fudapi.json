@@ -314,7 +314,7 @@
     },
     "f0a1ea22": {
       "source": "<0><1>form</1></0>: la página llega con ese formulario relleno. El handler devuelve su valor por el nombre del formulario, <2>'{' personForm: person '}'</2>, sin los ficheros (<3>Que llegue relleno</3>).",
-      "translation": "<0><1>form</1></0>: the page arrives with that form filled. The handler returns its value by the form's name, <2>'{' personForm: person '}'</2>, without the files (<3>Arriving filled</3>).",
+      "translation": "<0><1>form</1></0>: the page arrives with that form filled. The handler returns its value by the form''s name, <2>'{' personForm: person '}'</2>, without the files (<3>Arriving filled</3>).",
       "where": "src/routes/docs/reference/fudapi.fud",
       "at": 50
     },
