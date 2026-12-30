@@ -299,6 +299,19 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 **Se hacen todos** (Pedro, 2026-12-29). Fudic sale con una suite completa y muy buena: ninguno espera a «un caso real», ni se quita porque
 otro haga algo parecido. El campo con añadidos ya está: son los huecos `start` y `end` de `fud-text-field`.
 
+**Búsqueda y código de un solo uso, acordados** (Pedro, 2026-12-30; sin empezar):
+
+- **Eventos, no funciones por prop.** Salen en la etiqueta del componente, como el `close` de `fud-dialog`, y el valor llega limpio con `$value`:
+  `@search=@find($value)`, `@complete=@check($value)`.
+- **`fud-search`, de dos formas, que distingue `.action`.** Sin ella es un campo como los demás (`ctrl`, `required`, `error`) dentro del
+  formulario de la página, que pone su `<search>` alrededor. Con ella pinta su `<search>` y su `<form>`, que van por `GET` y funcionan sin
+  JavaScript. Lleva lupa y una cruz para borrar, y `placeholder`. `search` sale con Intro y al borrar, y con `.wait` también cuando el
+  usuario para de escribir.
+- **`fud-code`, una casilla por carácter**, y un solo valor para el formulario. Pegar reparte el código entero, aunque traiga espacios o
+  guiones; copiar lo copia entero; el SMS del móvil lo rellena. Props propias: `length` y `letters`. Hay que probar que no se pierda lo que se
+  escribe o se pega antes de que llegue su código.
+- **El verbo `QUERY` no se hace ahora:** no es prioritario. `fud-search` no depende de él, porque el verbo lo decide el `.fudapi`.
+
 Todo control con valor es `formassociated`, y por eso lleva JavaScript sí o sí. Pedro lo da por bueno.
 
 **Con o sin `@fudic/forms`** (requisito de Pedro, 2026-12-29; vale para todo el bloque):
