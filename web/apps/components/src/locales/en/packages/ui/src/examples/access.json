@@ -1,0 +1,18 @@
+{
+  "accessExample.code.min-length": {
+    "24c44392": {
+      "source": "The code has six digits.",
+      "translation": "The code has six digits.",
+      "where": "../../../packages/ui/src/examples/access.fudapi",
+      "at": 1
+    }
+  },
+  "accessExample.code.required": {
+    "9f997ed9": {
+      "source": "Write the code.",
+      "translation": "Write the code.",
+      "where": "../../../packages/ui/src/examples/access.fudapi",
+      "at": 0
+    }
+  }
+}

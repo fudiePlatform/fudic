@@ -1,0 +1,11 @@
+form codeForm
+  validate-on blur input
+
+  code  str = ""
+    required      "Write the code."
+    min-length 6  "The code is not whole: it has {n} characters."
+    right-code    "That is not the code."
+
+# Receives the code. A wrong one comes back as the error of its field.
+post verify
+  form codeForm

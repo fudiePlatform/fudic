@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'design', 'textarea', 'search', 'search/results?q=shoes', 'select', 'number', 'date', 'slider', 'color', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
+const PAGES = ['', 'design', 'textarea', 'search', 'search/results?q=shoes', 'code', 'select', 'number', 'date', 'slider', 'color', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -1154,5 +1154,66 @@ test.describe('fud-search', () => {
       await expect(page).toHaveURL(/\/components\/search\/results\?q=socks$/u);
       await expect(page.locator('main li')).toHaveText(['Wool socks']);
     });
+  });
+});
+
+test.describe('fud-code', () => {
+  const form = (page: Page): Locator => page.locator('demo-code form');
+  const box = (page: Page, at: number): Locator => page.getByRole('group', { name: 'Code' }).getByRole('textbox').nth(at);
+  /** With the mouse itself: in WebKit, Playwright takes a field this deep for one that is covered. */
+  const press = async (page: Page, target: Locator): Promise<void> => {
+    await target.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = (await target.boundingBox())!;
+    await page.mouse.click(x + width / 2, y + height / 2);
+  };
+
+  test('written key by key it sends itself, and the server says it is right', async ({ page }) => {
+    await page.goto('/components/code');
+    await press(page, box(page, 0));
+    await page.keyboard.type('471100');
+    await expect(form(page).locator('p[role=status]')).toHaveText('The code is right.');
+    await audit(page);
+  });
+
+  test('a wrong one is told in its field, and goes away when it is put right', async ({ page }) => {
+    await page.goto('/components/code');
+    await page.waitForLoadState('networkidle');
+    await press(page, box(page, 0));
+    await page.keyboard.insertText('999-999');
+    await expect(form(page).locator('fud-code')).toContainText('That is not the code.');
+    await expect(form(page).locator('p[role=status]')).toHaveText('');
+    await audit(page);
+    await press(page, box(page, 0));
+    await page.keyboard.insertText('471 100');
+    await expect(form(page).locator('fud-code')).not.toContainText('That is not the code.');
+    await expect(form(page).locator('p[role=status]')).toHaveText('The code is right.');
+  });
+
+  test('a code pasted before the runtime arrives is not lost', async ({ page }) => {
+    let release = (): void => undefined;
+    const arrived = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/core/start.js', async (route) => {
+      await arrived;
+      await route.continue();
+    });
+    await page.goto('/components/code', { waitUntil: 'commit' });
+    await press(page, box(page, 0));
+    await page.keyboard.insertText('471100');
+    release();
+    await expect(form(page).locator('p[role=status]')).toHaveText('The code is right.');
+    await expect(box(page, 5)).toHaveValue('0');
+  });
+
+  test('empty, it stops the form and says it; and the one with letters writes them as capitals', async ({ page }) => {
+    await page.goto('/components/code');
+    await form(page).getByRole('button', { name: 'Verify' }).click();
+    await expect(form(page).locator('fud-code')).toContainText('Write the code.');
+    await expect(box(page, 0)).toBeFocused();
+    const voucher = page.getByRole('group', { name: 'Voucher' }).getByRole('textbox');
+    await press(page, voucher.first());
+    await page.keyboard.type('k7qx2');
+    await expect(page.locator('demo-code .part p[role=status]').last()).toHaveText('You have written the voucher K7QX2.');
   });
 });

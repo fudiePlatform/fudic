@@ -161,9 +161,12 @@
       padding: 0;
       border: 0;
     }
+    /* As the label of any other field. */
     legend {
       margin-block-end: var(--guide-space-2);
       padding: 0;
+      font-size: var(--guide-text-sm);
+      font-weight: var(--guide-weight-medium);
     }
     /* A code is read from left to right in any language. */
     .cells {

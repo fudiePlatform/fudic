@@ -1,0 +1,82 @@
+{
+  "codeForm.code.min-length": {
+    "49e058c6": {
+      "source": "The code is not whole: it has {n} characters.",
+      "translation": "El código no está completo: tiene {n} caracteres.",
+      "holes": {
+        "n": "6"
+      },
+      "where": "src/components/demo-code/demo-code.fudapi",
+      "at": 1
+    }
+  },
+  "codeForm.code.required": {
+    "cc035138": {
+      "source": "Write the code.",
+      "translation": "Escribe el código.",
+      "where": "src/components/demo-code/demo-code.fudapi",
+      "at": 0
+    }
+  },
+  "codeForm.code.right-code": {
+    "bfc5f5a4": {
+      "source": "That is not the code.",
+      "translation": "Ese no es el código.",
+      "where": "src/components/demo-code/demo-code.fudapi",
+      "at": 2
+    }
+  },
+  "demo-code": {
+    "87fe823d": {
+      "source": "The code is right.",
+      "translation": "El código es correcto.",
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 0
+    },
+    "ca9816f2": {
+      "source": "You have written the voucher {code}.",
+      "translation": "Has escrito el vale {code}.",
+      "holes": {
+        "code": "code"
+      },
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 1
+    },
+    "581e2084": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 2
+    },
+    "fc5cbf84": {
+      "source": "Code",
+      "translation": "Código",
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 3
+    },
+    "7953872f": {
+      "source": "In this example the code is 471100.",
+      "translation": "En este ejemplo el código es 471100.",
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 4
+    },
+    "75457cdb": {
+      "source": "Verify",
+      "translation": "Comprobar",
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 5
+    },
+    "bac8c887": {
+      "source": "Voucher",
+      "translation": "Vale",
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 6
+    },
+    "a3e3db31": {
+      "source": "Five letters or numbers.",
+      "translation": "Cinco letras o números.",
+      "where": "src/components/demo-code/demo-code.fud",
+      "at": 7
+    }
+  }
+}
