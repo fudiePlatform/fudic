@@ -35,9 +35,6 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-rating` | aprobados (16) | aprobado | sí |
 | `fud-fieldset` | aprobados (6) | aprobado | sí |
 
-**Reabiertos el 2026-12-30** por Pedro, con el cambio hecho y probado, a falta de su sí para volver a cerrarlos: `fud-text-field`,
-`fud-textarea`, `fud-checkbox` y `fud-switch` (un solo `fud-error`), y `fud-dialog` (la cruz es `fud-icon`).
-
 **Pendiente de hablar con Pedro:** un formulario de fudic que se rellena con datos de `load` (editar un pedido) no sale pintado con ellos del
 servidor: el servidor pinta el valor declarado, y el resto llega con el JavaScript. Afecta a todos los campos con `control`.
 
