@@ -1345,9 +1345,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // — changes. What was generated from the old text is stale in every graph: the modules,
       // and the `.fud` that link a file, whose names may have changed.
       api.writeDeclarations();
+      /** The live check, once it starts (below). */
+      let live = NO_LIVE_CHECK;
       const rereadApis = (): void => {
         api.invalidate();
-        api.writeDeclarations();
+        live.changed(api.writeDeclarations());
         for (const environment of Object.values(server.environments)) {
           const graph = environment.moduleGraph;
           for (const mod of graph.idToModuleMap.values()) {
@@ -1458,7 +1460,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // program for seconds, and in a workspace three of them took the cores the first pages
       // needed (finding 172). The first page never waited for it — it shows on the last verdict
       // — so it only says its verdict a little later.
-      let live = NO_LIVE_CHECK;
       let closed = false;
       server.httpServer?.once('close', () => {
         closed = true;
