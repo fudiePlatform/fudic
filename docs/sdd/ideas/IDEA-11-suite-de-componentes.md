@@ -263,7 +263,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Ficheros | `<input type="file">` | arrastrar, lista y progreso; fudic ya tiene subidas |
 | Valoración | grupo de radios | estrellas que se leen como «3 de 5» |
 | Grupo de campos | `<fieldset>` y `<legend>` | título, ayuda y error de varios campos |
-| Contraseña | `<input type="password">`, JS | enseñarla y ocultarla |
+| Contraseña | `<input type="password">`, JS | no se hace: ya la cubre `fud-text-field`, con el botón en `slot="end"` (Pedro, 2026-12-30) |
 | Búsqueda | `<search>` e `<input type="search">` | con botón de borrar |
 | Código de un solo uso | un `<input autocomplete="one-time-code">` | un solo campo, no seis |
 | Selección múltiple | combobox con etiquetas, JS | sobre el combobox |
@@ -290,7 +290,7 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 | 9 | Combobox | nada | teclado, filtro y resultados del servidor. Con JavaScript propio |
 | 10 | Selección múltiple | `bindSelectMultiple` | sobre el combobox, con etiquetas que se quitan |
 | 11 | Calendario y rango de fechas | nada | propio, con teclado. Con JavaScript propio |
-| 12 | Contraseña | la demo de `fud-text-field` | enseñarla y ocultarla, ya dentro |
+| — | Contraseña | la demo de `fud-text-field` | nada: la cubre el campo de texto (Pedro, 2026-12-30) |
 | 13 | Búsqueda | `<search>` y `type="search"` | botón de borrar |
 | 14 | Código de un solo uso | `autocomplete="one-time-code"` | un solo campo que se ve como casillas |
 | 15 | Color | `bindText` sirve | la muestra y su valor escrito |
