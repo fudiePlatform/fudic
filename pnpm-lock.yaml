@@ -1433,6 +1433,9 @@ importers:
       '@fudic/mcp':
         specifier: workspace:*
         version: link:../packages/mcp
+      '@fudic/server':
+        specifier: workspace:*
+        version: link:../packages/server
       '@playwright/test':
         specifier: 1.62.0
         version: 1.62.0
