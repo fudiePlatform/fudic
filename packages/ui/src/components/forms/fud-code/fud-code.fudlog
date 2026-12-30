@@ -5,3 +5,11 @@
 2026-12-30T18:57Z 9ca6b2e documented  9/9
 2026-12-30T18:57Z 9ca6b2e done
 2026-12-30T18:57Z 9ca6b2e locked      by Pedro-Hurtado  hash 517623dccf12
+2026-12-30T19:41Z fcf609b reopened    by agent  "Los bucles de Fudic permiten event delegation con delegate y apuesto a que muchas cosas de las que capturas en los eventos las podrías pasar como valores a las funciones"
+2026-12-30T19:41Z fcf609b tests       pass 4/4  hash 0131e6f6776f  tests 19c799485e0f
+2026-12-30T19:42Z fcf609b spec_run    pass 28/28  hash 0131e6f6776f
+2026-12-30T19:42Z fcf609b approved    by Pedro-Hurtado  spec 28 hash 0ceb57e4450b
+2026-12-30T19:42Z fcf609b look        by Pedro-Hurtado  hash 9428fb4b604c
+2026-12-30T19:42Z fcf609b documented  9/9
+2026-12-30T19:42Z fcf609b done
+2026-12-30T19:42Z fcf609b locked      by Pedro-Hurtado  hash 0131e6f6776f

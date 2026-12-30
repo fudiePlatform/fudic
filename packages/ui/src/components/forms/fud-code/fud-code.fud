@@ -45,114 +45,92 @@
     disabled?: boolean;
   }>();
 
-  let row: HTMLElement | null = null;
-  /** What the page has been told it holds. */
-  let told: string | undefined;
+  let field: HTMLElement | null = null;
+  /** The last code the page has been told of. */
+  let told = "";
   let filled: ReturnType<typeof setTimeout> | undefined;
-  /** A finger or the mouse is choosing the box. */
-  let pressing = false;
 
-  const boxes = () => [...(row?.querySelectorAll("input") ?? [])];
+  const boxes = () => [...(field?.querySelectorAll("input") ?? [])];
   const code = () => boxes().map((box) => box.value).join("");
-
-  /** The first empty one, or the last: where the next character goes. */
-  function next() {
-    const at = boxes().findIndex((box) => box.value === "");
-    return at === -1 ? length - 1 : at;
-  }
-
   const clean = (text: string) =>
     letters ? text.replace(/[^a-z0-9]/gi, "").toUpperCase() : text.replace(/\D/g, "");
 
-  /** To that box, and never past the first empty one. The tabulator stops in one, and not in each. */
+  /** To that box, or to the first empty one when it is before: a code has no gaps. The tabulator stops only there. */
   function go(at: number) {
     const all = boxes();
-    const to = Math.max(0, Math.min(at, next()));
+    const empty = all.findIndex((box) => box.value === "");
+    const to = Math.max(0, Math.min(at, empty === -1 ? length - 1 : empty));
     all.forEach((box, one) => (box.tabIndex = one === to ? 0 : -1));
     all[to]?.focus();
     all[to]?.select();
   }
 
-  /** The field has settled: it is one, and says it once, whatever the boxes the user has gone through. */
-  function settle() {
-    const now = code();
-    if (now === told || row === null) return;
-    told = now;
-    row.dispatchEvent(new Event("change", { bubbles: true }));
-  }
-
-  /** Whole, and it is said even when it is the same code again: the page has to answer that too. */
-  function complete() {
-    settle();
-    const now = code();
-    if (row === null || now.length < length) return;
-    const { host } = row.getRootNode() as ShadowRoot;
-    host.dispatchEvent(new CustomEvent("complete", { detail: now }));
-  }
-
-  /** One key, or a whole code: pasted, filled in by the phone, or written before this was here. */
-  function written(event: Event) {
-    const box = event.target as HTMLInputElement;
+  /**
+   * `text` is one character, or several: pasted, filled in by the phone, or written before this code
+   * came. Each of those keys is heard again now, and only the first one, with them all, moves the focus.
+   */
+  function write(at: number, text: string) {
     const all = boxes();
-    const focused = (box.getRootNode() as ShadowRoot).activeElement === box;
-    const text = [...clean(box.value)];
-    let at = text.length >= length ? 0 : all.indexOf(box);
-    box.value = "";
-    for (const one of text) if (at < length) all[at++]!.value = one;
-    if ((focused && text.length > 0) || text.length > 1) go(at);
-    // Once the form has heard it too.
+    const moves = text.length > 1 || all[at]!.matches(":focus");
+    const characters = [...clean(text)].slice(0, length);
+    const from = characters.length === length ? 0 : at;
+    all[at]!.value = "";
+    characters.forEach((one, after) => {
+      const box = all[from + after];
+      if (box) box.value = one;
+    });
+    if (moves && characters.length > 0) go(from + characters.length);
+    // The form hears what is written after this does: the page is told once it has.
     clearTimeout(filled);
     if (code().length === length) filled = setTimeout(complete);
   }
 
-  /** What does not go in a code is not written, and does not take out what there was. */
-  function check(event: InputEvent) {
+  /** What does not go in a code does not take out the character there was. */
+  function refuse(event: InputEvent) {
     if (event.data && clean(event.data) === "") event.preventDefault();
   }
 
-  function key(event: KeyboardEvent) {
-    const box = event.target as HTMLInputElement;
-    const at = boxes().indexOf(box);
+  function key(at: number, text: string, event: KeyboardEvent) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    // In an empty box, the browser takes out the character of the one before.
+    if (event.key === "Backspace" && text === "") go(at - 1);
     const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: length }[event.key];
-    if (to !== undefined && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
-      event.preventDefault();
-      go(to);
-    } else if (event.key === "Backspace" && box.value === "" && at > 0) {
-      // In an empty one, it is the one before that goes.
-      event.preventDefault();
-      const before = boxes()[at - 1]!;
-      before.value = "";
-      go(at - 1);
-      before.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
-    }
+    if (to === undefined) return;
+    event.preventDefault();
+    go(to);
   }
 
-  function press() {
-    pressing = true;
-  }
+  const fromOutside = (event: FocusEvent) => !field?.contains(event.relatedTarget as Node | null);
 
-  function release(event: Event) {
-    pressing = false;
-    (event.target as Partial<HTMLInputElement>).select?.();
-  }
-
-  /** Coming in, it goes on where it was left. A press chooses its box, to put it right. */
+  /** It goes on where it was left. */
   function enter(event: FocusEvent) {
-    const box = event.target as HTMLInputElement;
-    // With more than one in it, it was written before this was here, and the page has not heard it.
-    told ??= box.value.length > 1 ? "" : code();
-    const at = boxes().indexOf(box);
-    const inside = row?.contains(event.relatedTarget as Node | null);
-    go(inside || pressing ? at : next());
+    if (!fromOutside(event)) return;
+    // Several characters in a box were written before this code came, and the page does not know of them.
+    told = boxes().some((box) => box.value.length > 1) ? "" : code();
+    go(length);
   }
 
   function leave(event: FocusEvent) {
-    if (!row?.contains(event.relatedTarget as Node | null)) settle();
+    if (fromOutside(event)) settle();
   }
 
-  /** Going from one box to the next is not a change of the field. */
+  /** It is one field: it fires one `change`, and not one in each box. */
+  function settle() {
+    if (code() === told) return;
+    told = code();
+    field?.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
   function hush(event: Event) {
-    if (event.target !== row) event.stopPropagation();
+    event.stopPropagation();
+  }
+
+  /** It is said each time it is filled, though the code is the same: the page has to answer that too. */
+  function complete() {
+    settle();
+    if (field === null || code().length < length) return;
+    const { host } = field.getRootNode() as ShadowRoot;
+    host.dispatchEvent(new CustomEvent("complete", { detail: code() }));
   }
 
   function copy(event: ClipboardEvent) {
@@ -216,6 +194,7 @@
     shadowrootreferencetarget="field"
     shadowrootadoptedstylesheets="input field">
     <fieldset
+      ref=@field
       id="field"
       part="group"
       disabled=@disabled
@@ -233,23 +212,22 @@
         </legend>
       }
       <div
-        ref=@row
         class="cells"
         part="cells"
-        @beforeinput=@check
-        @input=@written
-        @change=@hush
-        @keydown=@key
-        @pointerdown=@press
-        @click=@release
-        @focusin=@enter
-        @focusout=@leave
-        @copy=@copy>
+        @beforeinput=@refuse($event)
+        @input=@write(at, $value)
+        @keydown=@key(at, $value, $event)
+        @click=@go(at)
+        @focusin=@enter($event)
+        @focusout=@leave($event)
+        @change=@hush($event)
+        @copy=@copy($event)>
         @for (let at = 0; at < length; at += 1) key (at) {
           <input
             class="cell"
             part="cell"
             type="text"
+            delegate:at
             data-at=@at
             data-letters=@letters
             tabindex=@(at === 0 ? 0 : -1)
