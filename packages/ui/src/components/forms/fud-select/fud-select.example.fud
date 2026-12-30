@@ -1,0 +1,44 @@
+<link rel="component" href="./fud-select.fud">
+
+@code {
+  interface Option {
+    value: string;
+    label: string;
+    disabled?: boolean;
+  }
+  interface Group {
+    label: string;
+    options: Option[];
+  }
+
+  const countries: Option[] = [
+    { value: "es", label: t("Spain") },
+    { value: "pt", label: t("Portugal") },
+    { value: "fr", label: t("France") },
+  ];
+  const times: Group[] = [
+    { label: t("In the morning"), options: [{ value: "9", label: "9:00" }, { value: "11", label: "11:00", disabled: true }] },
+    { label: t("In the afternoon"), options: [{ value: "16", label: "16:00" }, { value: "18", label: "18:00" }] },
+  ];
+}
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+  </style>
+</head>
+
+<fud-select-example>
+  <template shadowrootmode="open">
+    <form>
+      <fud-select .label=@t("Country") .options=@countries .placeholder=@t("Choose a country") .autocomplete="country" .help=@t("Where we send it.") .required=@(true)></fud-select>
+      <fud-select .label=@t("Time") .groups=@times .value="16"></fud-select>
+      <fud-select .label=@t("Country") .options=@countries .value="fr" .error=@t("We do not go there yet.")></fud-select>
+      <fud-select .label=@t("Country") .options=@countries .disabled=@(true)></fud-select>
+    </form>
+  </template>
+</fud-select-example>
