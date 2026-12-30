@@ -17,6 +17,8 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 async function audit(page: Page): Promise<void> {
   // The components that come up with the page are up: a wide block of code takes the focus then.
   await page.waitForLoadState('networkidle');
+  // And it is painted: until then WebKit may answer that <body> has no background yet, and axe takes it for white.
+  await page.screenshot();
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')}${coloursOf(n.any[0]?.data)}`).join(' | ')}`)).toEqual([]);
 }
