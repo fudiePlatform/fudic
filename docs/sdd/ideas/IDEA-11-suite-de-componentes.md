@@ -250,12 +250,12 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | `fud-text-field` | `<input>` | hecho |
 | `fud-switch` | `<input type="checkbox" role="switch">` | cerrado |
 | `fud-textarea` | `<textarea>` | cerrado. Crece con el texto sin código (`field-sizing`) |
-| `fud-number` | `<input type="number">` y dos botones | cerrado. Los botones siguen solos si se dejan pulsados. Vacío es `null`, no 0 |
+| `fud-number` | `<input type="number">` y dos botones | cerrado. Los botones siguen solos si se dejan pulsados. Vacío es `null`, no 0. Con `.variant="stepper"` es − 2 +, con el valor en medio y sin escribirlo (Pedro, 2026-12-30): falta el visto bueno |
 | `fud-select` | `<select>` | cerrado. El nativo, con grupos y con su `placeholder` |
 | Combobox | patrón *combobox*, JS | el más difícil: filtrar, teclado y resultados del servidor |
 | `fud-checkbox` | `<input type="checkbox">` | cerrado. Con sus tres estados: a medias (`data-indeterminate`) es la única que se levanta al cargar. Dibujada, no con `accent-color`: así tiene el borde del error y los 44 px |
 | Radio | `<fieldset>` y `<input type="radio">` | el grupo es el componente |
-| Tarjetas para elegir | `<fieldset>` con radios o casillas | una o varias opciones en cuadrícula, con icono y texto. En la de Angular eran dos componentes, `radio-grid` y `checkbox-grid`: aquí, decidir si uno |
+| `fud-cards` | `<fieldset>` con radios o casillas | **uno solo** para una o varias opciones: con `.multiple` su campo es una lista (Pedro, 2026-12-30): falta el visto bueno |
 | `fud-slider` | uno o dos `<input type="range">` | cerrado. **Uno solo** con uno o dos extremos (Pedro, 2026-12-30): con dos, su campo es una lista. Dibujado sin código, y las asas las mueve el navegador hasta que llega el suyo |
 | `fud-date` | `<input type="date">` | cerrado. Día, hora, los dos o mes, con el selector del navegador. El mes no tiene selector en Firefox ni en Safari: ahí se escribe. Llegará con el calendario propio |
 | Hora | `fud-date` con `.type="time"` | en `fud-date` |
