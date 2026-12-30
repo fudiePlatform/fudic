@@ -34,6 +34,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-segmented` | aprobados (20) | aprobado | sí |
 | `fud-rating` | aprobados (16) | aprobado | sí |
 | `fud-fieldset` | aprobados (6) | aprobado | sí |
+| `fud-search` | aprobados (26) | aprobado | sí |
 
 **Resuelto, el formulario con datos de `load`** (PR 18, 2026-12-30): sale pintado con ellos del servidor, sin tocar los componentes. O `load` devuelve
 el formulario, o la página se lo da con `$set`. El ejemplo está en `examples/basic` (`/usuarios/1` y `/usuarios/1/datos`).
@@ -87,7 +88,7 @@ Pedro, 2026-12-30. El PR 17 ya era demasiado grande.
 - **El reparto:** Pedro y la sesión hablan las props; la sesión hace el componente; un agente hace su página, su demo y sus traducciones; menú, portada
   y `contracts.fud` los junta la sesión. Ella lo prueba en Chrome, Edge, Firefox y WebKit, y Pedro lo revisa en la web.
 - **Safari lo prueba Pedro** en su Mac. El iPhone tiene que pedirlo: será una sola sesión al final, con todo publicado en fudic.dev.
-- **Los que faltan, en cinco PR:** `fud-search`; `fud-code`; ficheros; combobox y selección múltiple; calendario y rango de fechas.
+- **Los que faltan, en cuatro PR:** `fud-code`; ficheros; combobox y selección múltiple; calendario y rango de fechas.
 
 Para mirar en el iPhone: el teclado que sale en cada campo, los selectores de fecha, hora y color, el código por SMS en `fud-code`, y VoiceOver.
 
@@ -129,6 +130,8 @@ Salió de `fud-rating`, que dibujaba sus estrellas con tres `<path>` sueltos cad
 - Un botón es `fud-button`; una espera, `fud-spinner`; un error, `fud-error`; una capa, `fud-dialog`. Lo que falte en una pieza hecha se le pregunta a
   Pedro, porque está en `locked`: ni se copia ni se hace otra parecida.
 - Componer es usar el componente entero. No es compartir hojas de estilo ni trozos entre componentes: cada uno sigue siendo independiente.
+- **Lo que decide la página no se mete dentro** (Pedro, 2026-12-30: «eso es acoplarnos a un spinner»). Un spinner dentro obliga a pasarle sus props: se deja un
+  hueco con nombre, y la página pone el que quiera.
 - **Un solo `fud-error` por componente:** `<fud-error error=@ctrl>@error</fud-error>`. Con control habla el formulario; sin él, la página o el navegador.
 
 ### Uniformidad
@@ -279,7 +282,7 @@ hacerlo solo con HTML y CSS. Antes de usar una pieza de la plataforma hay que mi
 | Valoración | grupo de radios | estrellas que se leen como «3 de 5» |
 | Grupo de campos | `<fieldset>` y `<legend>` | título, ayuda y error de varios campos |
 | Contraseña | `<input type="password">`, JS | no se hace: ya la cubre `fud-text-field`, con el botón en `slot="end"` (Pedro, 2026-12-30) |
-| Búsqueda | `<search>` e `<input type="search">` | con botón de borrar |
+| `fud-search` | `<input type="search">` | cerrado. Con `.action` es el buscador de un sitio, y funciona sin JavaScript |
 | Código de un solo uso | un `<input autocomplete="one-time-code">` | un solo campo, no seis |
 | Selección múltiple | combobox con etiquetas, JS | sobre el combobox |
 | Rango de fechas | dos fechas o calendario, JS | depende de lo que se decida en Fecha |
@@ -314,12 +317,13 @@ Hechos: texto, área de texto, casilla, interruptor, error, resumen, enviar y va
 **Se hacen todos** (Pedro, 2026-12-29). Fudic sale con una suite completa y muy buena: ninguno espera a «un caso real», ni se quita porque
 otro haga algo parecido. El campo con añadidos ya está: son los huecos `start` y `end` de `fud-text-field`.
 
-**Búsqueda y código de un solo uso, acordados** (Pedro, 2026-12-30; sin empezar):
+**Búsqueda y código de un solo uso, acordados** (Pedro, 2026-12-30). `fud-search` está hecho y cerrado, con una
+corrección de Pedro: el spinner no va dentro, lo pone la página en `slot="start"`. `fud-code`, sin empezar.
 
 - **Eventos, no funciones por prop.** Salen en la etiqueta del componente, como el `close` de `fud-dialog`, y el valor llega limpio con `$value`:
   `@search=@find($value)`, `@complete=@check($value)`.
 - **`fud-search`, de dos formas, que distingue `.action`.** Sin ella es un campo como los demás (`ctrl`, `required`, `error`) dentro del
-  formulario de la página, que pone su `<search>` alrededor. Con ella pinta su `<search>` y su `<form>`, que van por `GET` y funcionan sin
+  formulario de la página, que pone su `<search>` alrededor. Con ella es una zona de búsqueda con su `<form>`, que va por `GET` y funciona sin
   JavaScript. Lleva lupa y una cruz para borrar, y `placeholder`. `search` sale con Intro y al borrar, y con `.wait` también cuando el
   usuario para de escribir.
 - **`fud-code`, una casilla por carácter**, y un solo valor para el formulario. Pegar reparte el código entero, aunque traiga espacios o

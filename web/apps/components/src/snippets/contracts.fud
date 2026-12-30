@@ -1275,6 +1275,135 @@
   </div>
 }
 
+@snippet fudSearchCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-search.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/feedback/fud-spinner.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-search.fudapi&quot;&gt;
+
+@@code {
+  import type { Product } from &quot;fudic:components/demo-search/demo-search&quot;;
+  import { signal, task } from &quot;@@fudic/core&quot;;
+  import { PRODUCTS } from &quot;../../data/products&quot;;
+
+  const query = signal(&quot;&quot;);
+  // It asks again each time the text changes. The answer to an older text is never written.
+  const found = task(findProducts, () =&gt; ({ q: query() }), { initial: PRODUCTS });
+  const sent = signal(&quot;&quot;);
+
+  function find(value: string) {
+    query.set(value);
+  }
+
+  function answered(products: readonly Product[]) {
+    sent.set(t(&quot;{n, plural, one {# product found.} other {# products found.}}&quot;, { n: products.length }));
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    .part {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    .part + .part {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p,
+    ul {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-search&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p ul&quot;&gt;
+    &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Products&quot;)&gt;
+      &lt;fud-search .label=@@t(&quot;Product&quot;) .help=@@t(&quot;The names are in English: try “shoes”.&quot;) .wait=@@(300) @@search=@@find($value)&gt;
+        @@if (found.pending()) {
+          &lt;fud-spinner slot=&quot;start&quot; .size=&quot;md&quot; .label=@@t(&quot;Searching&quot;)&gt;&lt;/fud-spinner&gt;
+        }
+      &lt;/fud-search&gt;
+      &lt;p role=&quot;status&quot;&gt;@@t(&quot;{n, plural, one {# product} other {# products}}&quot;, { n: found.value().length })&lt;/p&gt;
+      &lt;ul&gt;
+        @@foreach (const product of found.value()) key (product.code) {
+          &lt;li translate=&quot;no&quot;&gt;@@product.name&lt;/li&gt;
+        } @@empty {
+          &lt;li&gt;No product matches. Try another word.&lt;/li&gt;
+        }
+      &lt;/ul&gt;
+    &lt;/search&gt;
+
+    &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Product count&quot;)&gt;
+      &lt;form control=@@findForm form:=@@sendSearch @@fudic:result=@@answered&gt;
+        &lt;p&gt;Fields with * are required.&lt;/p&gt;
+        &lt;fud-search .label=@@t(&quot;Name of the product&quot;) .required=@@(true) control=@@findForm.text&gt;&lt;/fud-search&gt;
+        &lt;fud-submit&gt;Count&lt;/fud-submit&gt;
+        &lt;p role=&quot;status&quot;&gt;@@sent()&lt;/p&gt;
+        &lt;fud-summary .issues=@@findForm.$issues()&gt;&lt;/fud-summary&gt;
+      &lt;/form&gt;
+    &lt;/search&gt;
+
+    &lt;div class=&quot;part&quot;&gt;
+      &lt;fud-search .label=@@t(&quot;The whole shop&quot;) .hideLabel=@@(true) .action=&quot;/components/search/results&quot; .placeholder=@@t(&quot;Search the shop&quot;)&gt;&lt;/fud-search&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/demo-search&gt;</code></pre>
+}
+
+@snippet fudSearchContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a text. It is written <code>control=@@filters.text</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it looks for. Without it, write yours outside: <code>&lt;label for=&quot;find&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>hideLabel</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">The label is not seen, and a screen reader still says it. For the header of a site, where the magnifier is enough.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>action</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The page of the results. With it, it is the search of a site and brings its own form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>param</code></th><td role="cell"><code>string</code></td><td role="cell"><span class="contract-default"><code>&quot;q&quot;</code></span></td><td role="cell">What it is called in the address of the results, with <code>action</code>: <code>q</code> in <code>/shop?q=shoes</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>wait</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The milliseconds without writing after which it fires <code>search</code>. Without it, only Enter and the cross do.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>placeholder</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">An example of what can be looked for. It goes away with the first key, so it is never the name of the field.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the field, read after its name.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control. It goes away as soon as the user edits the field.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It has to be filled in. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nobody writes in it, and it is not sent.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>autocomplete</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the browser may fill in. <code>off</code> when you show suggestions of your own.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>maxlength</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most characters it lets write.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>clearLabel</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What a screen reader says of the cross. Without it, &quot;Clear&quot;, in the language of the page.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slots">Slots</h2>
+<ul><li><code>start</code></li></ul>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>box</code></li><li><code>input</code></li><li><code>clear</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-muted</code></li><li><code>--guide-space-1</code></li></ul>
+  </div>
+}
+
 @snippet fudSegmentedCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-segmented.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
@@ -2434,4 +2563,28 @@ type Brand
 post saveBrand
   form brandForm
   -&gt; Brand</code></pre>
+}
+
+@snippet findForm() {
+  <pre translate="no"><code>type Product
+  code  str
+  name  str
+
+# The products whose name holds the text. All of them when it is empty.
+get findProducts
+  q  str
+    max-length 80
+  -&gt; Product[]
+
+form findForm
+  validate-on blur input
+
+  text  str
+    required &quot;Write what you are looking for.&quot;
+    max-length 80 &quot;Eighty letters at most.&quot;
+
+# Receives the form, and answers with the products found.
+post sendSearch
+  form findForm
+  -&gt; Product[]</code></pre>
 }

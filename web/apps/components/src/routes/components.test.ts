@@ -16,6 +16,7 @@ const COMPONENTS = [
   ['switch', 'Interruptor', 'demo-switch'],
   ['text-field', 'Campo de texto', 'demo-text-field'],
   ['textarea', 'Área de texto', 'demo-textarea'],
+  ['search', 'Búsqueda', 'demo-search'],
   ['select', 'Lista', 'demo-select'],
   ['number', 'Número', 'demo-number'],
   ['date', 'Fecha y hora', 'demo-date'],

@@ -120,71 +120,77 @@
       "where": "src/snippets/components.fud",
       "at": 19
     },
+    "c0fad40e": {
+      "source": "Búsqueda",
+      "translation": "Búsqueda",
+      "where": "src/snippets/components.fud",
+      "at": 20
+    },
     "64c3c046": {
       "source": "Lista",
       "translation": "Lista",
       "where": "src/snippets/components.fud",
-      "at": 20
+      "at": 21
     },
     "babb091a": {
       "source": "Número",
       "translation": "Número",
       "where": "src/snippets/components.fud",
-      "at": 21
+      "at": 22
     },
     "1adf3a47": {
       "source": "Fecha y hora",
       "translation": "Fecha y hora",
       "where": "src/snippets/components.fud",
-      "at": 22
+      "at": 23
     },
     "3e1918fa": {
       "source": "Deslizador",
       "translation": "Deslizador",
       "where": "src/snippets/components.fud",
-      "at": 23
+      "at": 24
     },
     "7e90649b": {
       "source": "Color",
       "translation": "Color",
       "where": "src/snippets/components.fud",
-      "at": 24
+      "at": 25
     },
     "c15893ff": {
       "source": "Error de un campo",
       "translation": "Error de un campo",
       "where": "src/snippets/components.fud",
-      "at": 25
+      "at": 26
     },
     "b71d1aeb": {
       "source": "Resumen de errores",
       "translation": "Resumen de errores",
       "where": "src/snippets/components.fud",
-      "at": 26
+      "at": 27
     },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Imágenes",
       "where": "src/snippets/components.fud",
-      "at": 27
+      "at": 28
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icono",
       "where": "src/snippets/components.fud",
-      "at": 28
+      "at": 29
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Capas",
       "where": "src/snippets/components.fud",
-      "at": 29
+      "at": 30
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Diálogo",
       "where": "src/snippets/components.fud",
-      "at": 30
+      "at": 31
     }
   }
 }

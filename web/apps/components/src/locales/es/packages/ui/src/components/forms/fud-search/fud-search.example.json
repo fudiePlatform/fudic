@@ -1,0 +1,10 @@
+{
+  "fud-search-example": {
+    "56ac8854": {
+      "source": "Fruit",
+      "translation": "Fruta",
+      "where": "../../../packages/ui/src/components/forms/fud-search/fud-search.example.fud",
+      "at": 0
+    }
+  }
+}

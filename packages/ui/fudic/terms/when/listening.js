@@ -17,7 +17,7 @@ const listen = (host, name) => {
   said.textContent = `${name} 0`;
   host.addEventListener(name, (event) => {
     times += 1;
-    said.textContent = `${name} ${times}: ${event.detail || (host.checked === undefined ? 'nothing' : host.checked ? 'on' : 'off')}`;
+    said.textContent = `${name} ${times}: ${event.detail || (event.detail === '' || host.checked === undefined ? 'nothing' : host.checked ? 'on' : 'off')}`;
   });
   document.body.append(said);
 };

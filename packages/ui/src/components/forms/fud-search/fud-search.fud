@@ -1,0 +1,220 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+<link rel="component" href="../../actions/fud-button/fud-button.fud">
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+
+@code {
+  /**
+   * A field to look for something, with a cross that clears it. It fires `search` on Enter and on
+   * clearing it, and with `wait` also when the user stops writing. The value is `$value`, empty when
+   * there is nothing to look for: `<fud-search .label="Search" @search=@find($value)>`.
+   *
+   * It has two shapes. Without `action` it is a field like any other, for a form of fudic
+   * (`control=@filters.text`) or any other form: write its `name` on the tag, and put your own `<search>`
+   * around that form. With `action` it is the search of a site: a search region of its own, that goes to
+   * that page with what is written, `/shop?q=shoes`, and it works without JavaScript.
+   *
+   * There, `search` fires before leaving the page. Call `preventDefault()` on it to stay, and show the
+   * results yourself.
+   *
+   * What goes in `slot="start"` takes the place of the magnifier. While the results are on their way, put
+   * your spinner there: `<fud-spinner slot="start" .label="Searching">`.
+   */
+  import type { Control } from "@fudic/forms";
+
+  const {
+    ctrl,
+    label,
+    hideLabel = false,
+    action,
+    param = "q",
+    wait,
+    value,
+    placeholder,
+    help,
+    error,
+    required = false,
+    disabled = false,
+    autocomplete,
+    maxlength,
+    clearLabel,
+  } = props<{
+    /** The field of a form of fudic, a text. It is written `control=@filters.text`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What it looks for. Without it, write yours outside: `<label for="find">`, with that `id` on the tag. */
+    label?: string;
+    /** The label is not seen, and a screen reader still says it. For the header of a site, where the magnifier is enough. */
+    hideLabel?: boolean;
+    /** The page of the results. With it, it is the search of a site and brings its own form. */
+    action?: string;
+    /** What it is called in the address of the results, with `action`: `q` in `/shop?q=shoes`. */
+    param?: string;
+    /** The milliseconds without writing after which it fires `search`. Without it, only Enter and the cross do. */
+    wait?: number;
+    /** What it starts with, and what a reset goes back to. With a control, the form says it. */
+    value?: string;
+    /** An example of what can be looked for. It goes away with the first key, so it is never the name of the field. */
+    placeholder?: string;
+    /** A hint under the field, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control. It goes away as soon as the user edits the field. */
+    error?: string;
+    /** It has to be filled in. The label gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nobody writes in it, and it is not sent. */
+    disabled?: boolean;
+    /** What the browser may fill in. `off` when you show suggestions of your own. */
+    autocomplete?: string;
+    /** The most characters it lets write. */
+    maxlength?: number;
+    /** What a screen reader says of the cross. Without it, "Clear", in the language of the page. */
+    clearLabel?: string;
+  }>();
+
+  let field: HTMLInputElement | null = null;
+  let waiting: ReturnType<typeof setTimeout> | undefined;
+
+  /** Says it to the page, and answers whether the page leaves the rest to the browser. */
+  function tell() {
+    clearTimeout(waiting);
+    if (field === null || !field.isConnected) return true;
+    const { host } = field.getRootNode() as ShadowRoot;
+    return host.dispatchEvent(new CustomEvent("search", { detail: field.value, cancelable: true }));
+  }
+
+  function written() {
+    clearTimeout(waiting);
+    if (wait !== undefined) waiting = setTimeout(tell, wait);
+  }
+
+  /**
+   * With `action`, the one that hears the Enter is its form. The one that chooses a word while it is
+   * composed, in Japanese for example, looks for nothing: every browser gives it the code 229, and
+   * Safari does not say `isComposing`.
+   */
+  function key(event: KeyboardEvent) {
+    if (event.key === "Enter" && event.keyCode !== 229 && action === undefined) tell();
+  }
+
+  function leave(event: SubmitEvent) {
+    if (!tell()) event.preventDefault();
+  }
+
+  /** As if the user had taken it out: the form hears it the same way. */
+  function clear() {
+    if (field === null) return;
+    field.value = "";
+    field.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    field.focus();
+    tell();
+  }
+}
+
+<head>
+  <style>
+    /* Each browser draws a cross of its own, or none, and no keyboard reaches it. */
+    input {
+      appearance: none;
+    }
+    input::-webkit-search-cancel-button,
+    input::-webkit-search-decoration {
+      display: none;
+    }
+    slot fud-icon {
+      flex: none;
+      color: var(--guide-muted);
+    }
+    .clear {
+      flex: none;
+      margin-inline-end: calc(-1 * var(--guide-space-1));
+    }
+    /* Its room is kept, so what is written does not move when it comes. */
+    .box:has(input:placeholder-shown) .clear {
+      visibility: hidden;
+    }
+    /* In a header there is no form that could jump. */
+    .site .room {
+      min-block-size: 0;
+      margin-block-start: 0;
+    }
+    .site .help,
+    .site .room fud-error {
+      margin-block-start: var(--guide-space-1);
+    }
+    .unseen {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<fud-search>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field">
+    <div
+      class:site=@(action !== undefined)
+      role=@(action === undefined ? undefined : "search")
+      aria-label=@(action === undefined ? undefined : label)>
+      @if (label !== undefined) {
+        <label for="field" part="label" class:unseen=@hideLabel>
+          @label
+          @if (required) {
+            <span class="required" aria-hidden="true">*</span>
+          }
+        </label>
+      }
+      @if (action !== undefined) {
+        <form id="go" action=@action @submit=@leave></form>
+      }
+      <div class="box" part="box">
+        <slot name="start"><fud-icon .name="search" .size="md"></fud-icon></slot>
+        <input
+          ref=@field
+          id="field"
+          part="input"
+          type="search"
+          enterkeyhint="search"
+          form=@(action === undefined ? undefined : "go")
+          name=@(action === undefined ? undefined : param)
+          value=@value
+          placeholder=@(placeholder ?? " ")
+          required=@required
+          disabled=@disabled
+          autocomplete=@autocomplete
+          maxlength=@maxlength
+          aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+          aria-describedby="help said"
+          @input=@written
+          @keydown=@key
+          control=@ctrl>
+        @if (!disabled) {
+          <fud-button
+            class="clear"
+            exportparts="button: clear"
+            .variant="ghost"
+            .size="sm"
+            .label=@(clearLabel ?? t("Clear"))
+            @click=@clear>
+            <fud-icon .name="close" .size="md"></fud-icon>
+          </fud-button>
+        }
+      </div>
+      <div class="room">
+        <span id="help" class="help" part="help">@help</span>
+        <fud-error
+          id="said"
+          part="error"
+          data-value-missing=@t("Write what you are looking for.")
+          error=@ctrl>@error</fud-error>
+      </div>
+    </div>
+  </template>
+</fud-search>

@@ -1,0 +1,33 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="../../snippets/components.fud">
+<link rel="server" href="./results.fudapi">
+
+<head>
+  <title>Resultados de la búsqueda · Componentes de Fudic</title>
+  <meta name="description" content="La página de resultados del ejemplo de búsqueda de Fudic.">
+  <meta name="robots" content="noindex">
+</head>
+
+@section nav {
+  @render componentsNav("search")
+}
+
+<h1>Resultados</h1>
+
+@if (data.query === "") {
+  <p>No has escrito nada, así que están todos los productos.</p>
+} else {
+  <p>Has buscado <strong translate="no">@data.query</strong>.</p>
+}
+
+@if (data.products.length === 0) {
+  <p>Ningún producto coincide.</p>
+} else {
+  <ul>
+    @foreach (const product of data.products) key (product.code) {
+      <li translate="no">@product.name</li>
+    }
+  </ul>
+}
+
+<p><a href="/components/search">Volver a la búsqueda</a></p>

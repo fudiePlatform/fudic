@@ -1,0 +1,48 @@
+<link rel="component" href="./fud-search.fud">
+<link rel="component" href="../../feedback/fud-spinner/fud-spinner.fud">
+<link rel="server" href="../../../examples/find.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const FRUIT = ["Apple", "Apricot", "Banana", "Cherry", "Lemon", "Orange", "Peach", "Pear"];
+
+  const found = signal(FRUIT);
+
+  function find(value: string) {
+    const text = value.trim().toLowerCase();
+    found.set(FRUIT.filter((fruit) => fruit.toLowerCase().startsWith(text)));
+  }
+}
+
+<head>
+  <style>
+    .all {
+      display: grid;
+      gap: var(--guide-space-4);
+      max-inline-size: 26rem;
+    }
+  </style>
+</head>
+
+<fud-search-example>
+  <template shadowrootmode="open">
+    <div class="all">
+      <search aria-label="Fruit">
+        <fud-search .label="Fruit" .wait=@(300) .placeholder="Pear" .help="The list follows what you write." @search=@find($value)></fud-search>
+        <ul>
+          @foreach (const one of found()) key (one) {
+            <li>@one</li>
+          }
+        </ul>
+      </search>
+      <form control=@findExample>
+        <fud-search .label="Product" .required=@(true) control=@findExample.text></fud-search>
+      </form>
+      <fud-search .label="The whole site" .hideLabel=@(true) .action="/results" .placeholder="Search the site"></fud-search>
+      <fud-search .label="Order" .value="A-1042"><fud-spinner slot="start" .size="md" .label="Searching"></fud-spinner></fud-search>
+      <fud-search .label="Customer" .value="Ana" .error="There is nobody called that."></fud-search>
+      <fud-search .label="Archive" .disabled=@(true)></fud-search>
+    </div>
+  </template>
+</fud-search-example>
