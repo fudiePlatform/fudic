@@ -110,6 +110,8 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0596({ span: S, name: 'summary' }), 'e.g. `summary="@f"`'],
   [c.FUD0598({ span: S, node: 'f', reason: 'loop', attr: 'error' }), 'a `error` marker cannot sit inside a loop'],
   [c.FUD0598({ span: S, node: 'f', reason: 'second' }), '`f` already has a marker in this component'],
+  [c.FUD0599({ span: S, attr: 'error' }), 'a `error` marker must be empty, or have one expression inside, and,'],
+  [c.FUD0599({ span: S, attr: 'summary' }), 'a `summary` marker must be empty and,'],
   [c.FUD0662({ span: S, name: 'x', available: ['item'] }), 'this loop declares `item`'],
   [c.FUD0662({ span: S, name: 'x', available: [] }), 'this loop declares no binding to delegate'],
   [c.FUD0665({ span: S, event: 'focus', substitute: 'focusin' }), 'never be delegated, use `@focusin`'],
