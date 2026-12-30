@@ -1,0 +1,73 @@
+<link rel="layout" href="../../layouts/_layout.fud">
+<link rel="component" href="../../components/site-nav.fud">
+<link rel="server" href="./[id].fudapi">
+
+<head>
+  <title>Editar una persona — fudic</title>
+  <style>
+    .ficha {
+      display: grid;
+      gap: var(--gap);
+      max-width: 28rem;
+    }
+    .campo {
+      display: grid;
+      gap: 0.3rem;
+    }
+    .check,
+    .botones {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .error {
+      color: #b3261e;
+      font-size: 0.85rem;
+    }
+    .error:empty {
+      display: none;
+    }
+  </style>
+</head>
+
+@section nav {
+  <site-nav .current="usuarios"></site-nav>
+}
+
+<h1>Editar una persona</h1>
+<p class="lede">
+  El <code>load</code> de esta página devuelve el formulario: su <code>.fudapi</code> dice
+  <code>form fichaForm</code> y el servidor devuelve <code>&#123; fichaForm: … &#125;</code>. La
+  página no tiene una línea de código, y llega rellena también sin JavaScript. La otra forma es
+  <a href="/usuarios/1/datos">asignarle los datos</a>.
+</p>
+
+<form class="ficha" control=@fichaForm form:=@save>
+  <div class="campo">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" control=@fichaForm.name>
+    <small class="error" error=@fichaForm.name></small>
+  </div>
+  <div class="campo">
+    <label for="email">Email</label>
+    <input id="email" type="email" control=@fichaForm.email>
+    <small class="error" error=@fichaForm.email></small>
+  </div>
+  <div class="campo">
+    <label for="edad">Edad</label>
+    <input id="edad" type="number" control=@fichaForm.age>
+    <small class="error" error=@fichaForm.age></small>
+  </div>
+  <div class="check">
+    <input id="activo" type="checkbox" control=@fichaForm.active>
+    <label for="activo">Activo</label>
+  </div>
+  <div class="campo">
+    <label for="notas">Notas</label>
+    <textarea id="notas" rows="3" control=@fichaForm.notes></textarea>
+  </div>
+  <div class="botones">
+    <button type="submit">Guardar</button>
+    <a href="/usuarios">Cancelar</a>
+  </div>
+</form>

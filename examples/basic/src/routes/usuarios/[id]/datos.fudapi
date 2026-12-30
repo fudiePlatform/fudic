@@ -1,0 +1,7 @@
+# The page has the person, and gives it to the form itself.
+load ssr
+  person  Person
+
+# Saved, it goes back to the list.
+put save
+  form fichaForm

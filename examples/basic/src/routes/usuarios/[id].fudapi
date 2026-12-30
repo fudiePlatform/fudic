@@ -1,0 +1,7 @@
+# The page arrives with the form filled: `load` returns its value, by the form's name.
+load ssr
+  form fichaForm
+
+# The id of the person is the one of the page: `ctx.params.id`. Saved, it goes back to the list.
+put save
+  form fichaForm

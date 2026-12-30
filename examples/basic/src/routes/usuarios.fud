@@ -225,6 +225,7 @@
       <dt>Email</dt><dd>@v.email</dd>
       <dt>Edad</dt><dd>@v.age</dd>
       <dt>Notas</dt><dd>@(v.notes === "" ? "—" : v.notes)</dd>
+      <dt>Editar</dt><dd><a href=@(`/usuarios/${v.id}`)>con el load</a>, <a href=@(`/usuarios/${v.id}/datos`)>con sus datos</a></dd>
     </dl>
   }
   @if (guardar.message() !== "") {

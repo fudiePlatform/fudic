@@ -1,6 +1,6 @@
 import { notFound } from '@fudic/http';
 import { Service } from '@fudic/di';
-import { addPerson, allPeople, removePerson, setActive, type Person } from '../data/people';
+import { addPerson, allPeople, removePerson, setActive, updatePerson, type Person } from '../data/people';
 
 /**
  * What `/usuarios` asks of its data, from the server only: every function that calls it is a
@@ -20,6 +20,18 @@ export class Users {
 
   add(person: Omit<Person, 'id'>): Person {
     return addPerson(person);
+  }
+
+  get(id: number): Person {
+    const person = this.all().find((p) => p.id === id);
+    if (person === undefined) throw notFound(`no hay nadie con id ${String(id)}`);
+    return person;
+  }
+
+  update(id: number, changes: Partial<Omit<Person, 'id'>>): Person {
+    const person = updatePerson(id, changes);
+    if (person === undefined) throw notFound(`no hay nadie con id ${String(id)}`);
+    return person;
   }
 
   setActive(id: number, active: boolean): void {

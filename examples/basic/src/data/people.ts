@@ -33,6 +33,12 @@ export function addPerson(person: Omit<Person, 'id'>): Person {
   return added;
 }
 
+export function updatePerson(id: number, changes: Partial<Omit<Person, 'id'>>): Person | undefined {
+  const at = people.findIndex((p) => p.id === id);
+  if (at === -1) return undefined;
+  return (people[at] = { ...people[at]!, ...changes });
+}
+
 export function setActive(id: number, active: boolean): boolean {
   const at = people.findIndex((p) => p.id === id);
   if (at === -1) return false;
