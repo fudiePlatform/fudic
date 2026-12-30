@@ -34,6 +34,9 @@ export { bindFile } from './bind-file.js';
 // of a component that wrote a dynamic `type` (§4.2).
 export { bindByType } from './bind-by-type.js';
 
+// Around every form a browser module makes: with what the page came with, when it was filled.
+export { started } from './started.js';
+
 export { bindForm } from './bind-form.js';
 export { bindGroup } from './bind-group.js';
 // The message of a control that crosses into a control-component: the child binds the control,

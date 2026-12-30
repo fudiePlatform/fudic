@@ -75,10 +75,12 @@ export function control<T>(
 }
 
 function build<T>(
-  initial: T,
+  declared: T,
   validators: readonly AnyValidator<T>[],
   options: ControlOptions,
 ): Control<T> {
+  /** What it starts with and a reset goes back to: its declaration's, or what the page came with. */
+  let initial = declared;
   const value = signal<T>(initial);
   const errors = signal<Errors | null>(null);
   const touched = signal(false);
@@ -220,8 +222,14 @@ function build<T>(
 
   const internals: NodeInternals = {
     kind: 'control',
-    declared: initial,
-    clone: () => build(initial, validators, options),
+    get declared() {
+      return initial;
+    },
+    clone: () => build(declared, validators, options),
+    start: (v) => {
+      initial = v as T;
+      rebase(initial);
+    },
     read: () => value(),
     // `$set` is a LOAD: the value comes from the other end, so it becomes the new
     // reference and the field is neither dirty nor touched.
