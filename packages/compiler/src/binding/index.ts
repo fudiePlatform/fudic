@@ -65,6 +65,7 @@ export { adoptedStylesOf, ADOPTED_STYLESHEETS_ATTR } from './adopt.js';
 
 export {
   controlTarget,
+  isRange,
   isRadio,
   isFormAssociated,
   sendsForm,

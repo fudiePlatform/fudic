@@ -26,6 +26,8 @@ export { bindCheckbox } from './bind-checkbox.js';
 export { bindRadio } from './bind-radio.js';
 // The element around them, with `role="radiogroup"`: for the ones written in a loop.
 export { bindRadioGroup } from './bind-radio-group.js';
+// `<input type="range" data-ranges>`: a slider, or the two ends of a stretch, a list of two numbers.
+export { bindRanges } from './bind-ranges.js';
 export { bindSelect } from './bind-select.js';
 export { bindSelectMultiple } from './bind-select-multiple.js';
 // `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7).

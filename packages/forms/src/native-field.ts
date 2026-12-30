@@ -7,6 +7,7 @@
 
 import type { Cleanup } from '@fudic/core';
 import { fieldIn, radiosIn, type FieldTarget, type NativeField } from './field.js';
+import { placesOf, rangesOf } from './ranges.js';
 import type { PageError } from './page-error.js';
 
 const isTicked = (field: NativeField): boolean => /^(checkbox|radio)$/u.test(field.type);
@@ -24,7 +25,9 @@ function sentBy(target: FieldTarget, name: string | null): File | string | FormD
       ? [...(field as HTMLInputElement).files!]
       : field.type === 'select-multiple'
         ? [...(field as HTMLSelectElement).selectedOptions].map((option) => option.value)
-        : null;
+        : field.type === 'range' && rangesOf(field as HTMLInputElement).length > 1
+          ? placesOf(field as HTMLInputElement).map(String)
+          : null;
   if (many === null) return field.value;
   // Several values go under one name, and without a name there is nowhere for them to go.
   if (name === null || many.length === 0) return null;
@@ -234,6 +237,7 @@ export function resetField(field: FieldTarget): void {
     return;
   }
   const input = field as HTMLInputElement;
-  if (isTicked(input)) input.checked = input.defaultChecked;
+  if (input.type === 'range') for (const range of rangesOf(input)) range.value = range.defaultValue;
+  else if (isTicked(input)) input.checked = input.defaultChecked;
   else input.value = input.type === 'file' ? '' : input.defaultValue;
 }

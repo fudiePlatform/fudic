@@ -17,6 +17,7 @@ import {
   report,
   resetField,
 } from './native-field.js';
+import { shower, type Shower } from './shown.js';
 import { pageError, type PageError } from './page-error.js';
 
 export abstract class FudicFieldElement extends FudicControlElement {
@@ -37,6 +38,7 @@ export abstract class FudicFieldElement extends FudicControlElement {
   }
 
   #count: ((length: number) => void) | null = null;
+  #show: Shower | null = null;
   #counting: Cleanup | null = null;
   #mixed: (() => void) | null = null;
 
@@ -58,7 +60,7 @@ export abstract class FudicFieldElement extends FudicControlElement {
   override connectedCallback(): void {
     super.connectedCallback();
     // Moved in the page, it leaves and comes back.
-    if (this.#count !== null) this.#follow();
+    if (this.#count !== null || this.#show !== null) this.#follow();
   }
 
   override disconnectedCallback(): void {
@@ -74,14 +76,19 @@ export abstract class FudicFieldElement extends FudicControlElement {
   #follow(): void {
     this.#count ??= counter(this.shadowRoot!);
     const count = this.#count;
+    this.#show ??= shower(this.shadowRoot!);
+    const show = this.#show;
     const field = this.field();
     if (field?.type === 'checkbox') (this.#mixed ??= mixed(field))();
-    if (count === null || field === null) return;
+    if ((count === null && show === null) || field === null) return;
     const { control } = this;
     const tell = (): void => {
-      const { length } = control === null ? field.value : String(control() ?? '');
+      const value = control === null ? undefined : control();
+      const text = control === null ? field.value : String(value ?? '');
+      show?.(field, text, value);
+      const { length } = text;
       // A date that is half written has no value, and it is not empty.
-      count(length === 0 && field.validity.badInput ? 1 : length);
+      count?.(length === 0 && field.validity.badInput ? 1 : length);
     };
     if (control === null) tell();
     if (control === null && this.#counting !== null) return;
@@ -99,6 +106,7 @@ export abstract class FudicFieldElement extends FudicControlElement {
     this.#counting?.();
     this.#counting = null;
     this.#count = null;
+    this.#show = null;
     this.#mixed = null;
     this.#said = null;
     this.#follow();
@@ -145,6 +153,7 @@ export abstract class FudicFieldElement extends FudicControlElement {
     if (field === null || this.control !== null) return;
     resetField(field);
     this.#count?.(this.value.length);
+    this.#show?.(this.field()!, this.value);
     report(this, this.internals, field, this.#message());
     this.#page.answer(field);
     this.#page.tell(field, '');

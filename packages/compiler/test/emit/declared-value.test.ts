@@ -96,4 +96,22 @@ describe('a bound field, as the server paints it', () => {
     expect(componentHtml(render, 'x-f', { ctrl: of('x'), type: 'text' })).toContain('<input type="text" value="x">');
     expect(componentHtml(render, 'x-f', { ctrl: of('x'), type: 'password' })).toContain('<input type="password">');
   });
+
+  it('puts the two sliders of a stretch where the list says, or where their author did', () => {
+    const two = '<p><input type="range" data-ranges value=@value control=@ctrl><input type="range" value="80"></p>';
+    const places = (html: string): string[] => [...html.matchAll(/value="(\d+)"/gu)].map(([, v]) => v!);
+    expect(places(paint(two, of([30, 40]), { value: 20 }))).toEqual(['30', '40']);
+    expect(places(paint(two, of([]), { value: 20 }))).toEqual(['20', '80']);
+    expect(places(paint(two, undefined, { value: 20 }))).toEqual(['20', '80']);
+    expect(places(paint('<p><input type="range" data-ranges control=@ctrl></p>', of(7)))).toEqual(['7']);
+  });
+
+  it('says it too in the element that shows it, or leaves what its author wrote', () => {
+    const shown = '<input control=@ctrl><b data-shown="km">own</b><i data-count="9">@value</i><u>x</u>';
+    expect(paint(shown, of('Ana'), { value: 'own' })).toContain('<b data-shown="km">Ana km</b><i data-count="9">3 / 9</i><u>x</u>');
+    expect(paint(shown, undefined, { value: 'own' })).toContain('<b data-shown="km">own</b><i data-count="9">own</i>');
+    expect(paint('<input control=@ctrl><input type="color" data-shown>', of('#a9472a'))).toContain('<input type="color" data-shown="" value="#a9472a">');
+    // With no field, there is nothing to say.
+    expect(paint('<b data-shown="km">own</b>', of('Ana'))).toContain('>own</b>');
+  });
 });

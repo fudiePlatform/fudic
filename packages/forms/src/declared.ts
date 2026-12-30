@@ -6,6 +6,7 @@
  */
 
 import { internalsOf } from './internals.js';
+import { amount } from './ranges.js';
 import type { AnyNode } from './types.js';
 
 /**
@@ -17,4 +18,17 @@ export function declaredOf(node: unknown, type?: string): unknown {
   const value = node == null ? undefined : internalsOf(node as AnyNode)?.declared;
   if (value instanceof Date) return type === 'date' || type === 'month' ? value.toISOString().slice(0, type === 'month' ? 7 : 10) : undefined;
   return value === '' || value === null ? undefined : value;
+}
+
+/**
+ * What the server writes in the element that shows a field somewhere else of its component, as the browser
+ * will: with `data-count`, how much of its limit is used, and with `data-shown`, where its sliders are.
+ * `undefined` when there is nothing to say, and then what its author wrote stays.
+ */
+export function shownOf(node: unknown, mark: 'data-count' | 'data-shown', given: unknown): string | undefined {
+  if (node == null) return undefined;
+  const value = declaredOf(node);
+  if (mark === 'data-count') return `${String(value ?? '').length} / ${String(given)}`;
+  const all = [value ?? []].flat();
+  return all.length === 0 ? undefined : all.map((one) => amount(one, typeof given === 'string' ? given : '')).join(' – ');
 }

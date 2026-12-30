@@ -30,7 +30,7 @@ export {
 } from './summary-markup.js';
 
 // And the value a field is painted with before any script runs.
-export { declaredOf } from './declared.js';
+export { declaredOf, shownOf } from './declared.js';
 
 export { DEFAULT_CATCHES } from './catches.js';
 

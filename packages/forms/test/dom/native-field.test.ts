@@ -926,3 +926,69 @@ describe('a press on the host, that a label of the page makes where there is no 
     expect(pressed).not.toHaveBeenCalled();
   });
 });
+
+describe('a slider', () => {
+  const ONE = '<data data-shown="km"></data><p><input id="f" type="range" value="20"><input type="range" value="80" hidden></p>';
+  const TWO = '<data data-shown=""></data><p><input id="f" type="range" value="20"><input type="range" value="80"></p>';
+  const ends = (el: Host) => [...el.shadowRoot!.querySelectorAll('input')] as [HTMLInputElement, HTMLInputElement];
+  const words = (el: Host): string | null => el.shadowRoot!.querySelector('data')!.textContent;
+
+  it('says where it is, with its unit, and sends it', () => {
+    const { el, field, said, edit } = host(ONE);
+    expect([words(el), field.getAttribute('aria-valuetext'), said().value]).toEqual(['20 km', '20 km', '20']);
+    edit(() => (field.value = '30'));
+    expect([words(el), el.value, said().value]).toEqual(['30 km', '30', '30']);
+    el.formResetCallback();
+    expect([words(el), el.value, said().value]).toEqual(['20 km', '20', '20']);
+  });
+
+  it('with two ends, sends both under its name, in order, and a reset puts both back', () => {
+    const { el, field, said, edit } = host(TWO);
+    const sent = (): unknown => (said().value as FormData).getAll('x');
+    expect([words(el), el.value, sent()]).toEqual(['20 – 80', '20,80', ['20', '80']]);
+    edit(() => (field.value = '95'));
+    expect([words(el), sent()]).toEqual(['80 – 80', ['80', '80']]);
+    el.formResetCallback();
+    expect([words(el), sent()]).toEqual(['20 – 80', ['20', '80']]);
+  });
+
+  it('is disabled whole', () => {
+    const { el, said } = host(TWO);
+    el.formDisabledCallback(true);
+    expect([ends(el).map((end) => end.disabled), said().value]).toEqual([[true, true], null]);
+    el.formDisabledCallback(false);
+    expect(ends(el).map((end) => end.disabled)).toEqual([false, false]);
+  });
+
+  it('follows its control, and goes on when it is moved in the page', () => {
+    const { at } = formOf({ at: control<readonly number[]>([30, 40]) });
+    const { el } = host(TWO, [at]);
+    expect(words(el)).toBe('30 – 40');
+    document.body.append(el);
+    at.set([1, 2]);
+    expect(words(el)).toBe('1 – 2');
+  });
+});
+
+describe('the palette beside the code of a colour', () => {
+  const html = (code = '', palette = ''): string => `<input id="f" value="${code}"><input type="color" data-shown ${palette}>`;
+  const palette = (el: Host) => el.shadowRoot!.querySelector<HTMLInputElement>('[data-shown]')!;
+
+  it('shows the colour of the field, and says when there is none', () => {
+    const { el, field, edit } = host(html('#A9472A'));
+    expect([palette(el).value, palette(el).dataset['empty']]).toEqual(['#a9472a', 'false']);
+    edit(() => (field.value = '#a94'));
+    expect(palette(el).dataset['empty']).toBe('true');
+    el.formResetCallback();
+    expect([palette(el).value, palette(el).dataset['empty']]).toEqual(['#a9472a', 'false']);
+  });
+
+  it('keeps the one chosen before it came', () => {
+    const early = vi.spyOn(HTMLInputElement.prototype, 'defaultValue', 'get').mockReturnValue('#a9472a');
+    const { el, field, edit } = host(html('#a9472a', 'value="#00ff88"'));
+    early.mockRestore();
+    expect(palette(el).value).toBe('#00ff88');
+    edit(() => (field.value = '#112233'));
+    expect(palette(el).value).toBe('#112233');
+  });
+});

@@ -186,6 +186,13 @@ describe('§6.7 — the switch is spent at compile time', () => {
     expect(server.match(/aria-invalid/gu)).toHaveLength(1);
   });
 
+  it('binds a slider with its other end once, and says what is wrong on the first', () => {
+    const { client, server } = emit('<p><input type="range" data-ranges control="@f.tone"><input type="range"></p>');
+    expect(client.match(/bindRanges\(/gu)).toHaveLength(1);
+    expect(client).toMatch(/bindRanges\(\$n\d+, f\.tone, null\)/u);
+    expect(server.match(/aria-invalid/gu)).toHaveLength(1);
+  });
+
   it('a `<form>` binds state and a `<fieldset>` binds a group', () => {
     const { client } = emit('<form control="@f"><fieldset control="@f.seo"></fieldset></form>');
     expect(client).toContain("import { bindForm, bindGroup } from '@fudic/forms/dom';");

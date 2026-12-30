@@ -35,6 +35,7 @@
 
 import { FudicElement, effect, type Cleanup } from '@fudic/core';
 import { fieldIn, isFieldTarget, sendOnEnter, type FieldTarget, type NativeField } from './field.js';
+import { placesOf, rangesOf } from './ranges.js';
 import { RELAYED, relay } from './relay.js';
 import type { Control } from './types.js';
 
@@ -144,9 +145,10 @@ export abstract class FudicControlElement extends FudicElement {
     else this.moved();
   }
 
-  /** The value of its field, as a native one gives it. Of a group of radios, the one chosen. */
+  /** The value of its field, as a native one gives it. Of a group of radios, the one chosen; of two sliders, `20,80`. */
   get value(): string {
     const field = this.field();
+    if (field?.type === 'range') return placesOf(field as HTMLInputElement).join();
     return field === null || (field !== this.target() && !this.checked) ? '' : field.value;
   }
 
@@ -161,6 +163,7 @@ export abstract class FudicControlElement extends FudicElement {
     if (field === null) return;
     this.#ownDisabled ??= field.disabled;
     field.disabled = disabled || this.#ownDisabled;
+    if (field.type === 'range') for (const range of rangesOf(field as HTMLInputElement)) range.disabled = field.disabled;
     if (!disabled) this.#ownDisabled = null;
     if (this.control === null) this.moved();
   }

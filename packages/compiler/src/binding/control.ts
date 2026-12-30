@@ -80,6 +80,8 @@ export type BindFunction =
   | 'bindRadio'
   /** An element with `role="radiogroup"`: the one value of the radios in it. */
   | 'bindRadioGroup'
+  /** `<input type="range" data-ranges>`: a slider, or with another beside it, the list of the two. */
+  | 'bindRanges'
   | 'bindSelect'
   | 'bindSelectMultiple'
   /** `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7). */
@@ -156,6 +158,11 @@ function isRadioGroup(el: ElementNode): boolean {
   return role !== undefined && literalValue(role) === 'radiogroup';
 }
 
+/** Whether a slider says it may have another beside it, the other end of a stretch. */
+function isRanges(el: ElementNode): boolean {
+  return isRange(el) && el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-ranges');
+}
+
 /** Whether the element carries a bare `multiple` — `<select multiple>` binds an array. */
 function hasMultiple(el: ElementNode): boolean {
   return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'multiple');
@@ -222,7 +229,7 @@ export function controlTarget(el: ElementNode, isComponent: boolean): ControlTar
     case 'form':
       return { kind: 'form' };
     case 'input':
-      return inputBind(staticType(el));
+      return isRanges(el) ? { kind: 'value', bind: 'bindRanges' } : inputBind(staticType(el));
     case 'textarea':
       return { kind: 'value', bind: 'bindText' };
     case 'select':
@@ -233,6 +240,11 @@ export function controlTarget(el: ElementNode, isComponent: boolean): ControlTar
       // adds is grouping of errors; where it lands is layout (§4.1).
       return { kind: 'group' };
   }
+}
+
+/** Whether this element is a slider. */
+export function isRange(el: ElementNode): boolean {
+  return el.name.toLowerCase() === 'input' && staticType(el) === 'range';
 }
 
 /** Whether this element is a radio input — the one shape decision 110 lets share a node. */

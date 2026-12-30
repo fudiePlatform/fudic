@@ -14,6 +14,7 @@
  * prune may keep a rule nobody needs, and must never drop one somebody does.
  */
 
+import { isRange } from '../binding/index.js';
 import type { ElementNode, HtmlContent } from '../html/index.js';
 import type { SectionNode } from '../layout/index.js';
 import type { ControlNode } from '../control/index.js';
@@ -62,6 +63,8 @@ const FIELDS = new Set(['input', 'select', 'textarea', 'fieldset']);
  *   labels the input of its own template, which carries no `control` of its own;
  * - an `error` or `summary` marker: its `id`, and a summary's `aria-live` and `tabindex`;
  * - the counter of a field (`data-count`): `data-over`, once it is past its limit;
+ * - a slider: `aria-valuetext`, where it is with its unit, and `data-ready`, once its component moves it;
+ * - what shows a field (`data-shown`): `data-empty`, while there is nothing in it;
  * - a custom element: `data-fud-adopt` and `data-fud-id`, the adoption and hydration markers, and
  *   `form`, on the native button a component that sends its form gives it;
  * - every element: `data-fud-space`, which the whitespace model may write.
@@ -81,6 +84,8 @@ export function frameworkAttributesOf(el: ElementNode, sealed = false): readonly
   }
   if (named.has('error') || named.has('summary')) out.push('id', 'aria-live', 'tabindex');
   if (named.has('data-count')) out.push('data-over');
+  if (isRange(el)) out.push('aria-valuetext', 'data-ready');
+  if (named.has('data-shown')) out.push('data-empty');
   if (name.includes('-')) out.push('data-fud-adopt', 'data-fud-id', 'form');
   out.push(SPACE_ATTR);
   return out;

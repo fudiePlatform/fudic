@@ -4,3 +4,4 @@
  */
 export { FudicControlElement, formValueOf } from '../src/element.js';
 export { fieldIn, radiosIn } from '../src/field.js';
+export { amount, keepOrder, placesOf, rangesOf } from '../src/ranges.js';
