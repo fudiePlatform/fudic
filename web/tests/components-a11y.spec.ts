@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'design', 'textarea', 'select', 'number', 'date', 'slider', 'color', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
+const PAGES = ['', 'design', 'textarea', 'search', 'search/results?q=shoes', 'select', 'number', 'date', 'slider', 'color', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -675,7 +675,7 @@ test('fud-fieldset names its fields, and says what is wrong with all of them', a
 });
 
 test('a label of the page is the only one of its field, and pressing it reaches it', async ({ page }) => {
-  for (const [path, id] of [['text-field', 'phone'], ['textarea', 'delivery'], ['switch', 'news'], ['checkbox', 'call']]) {
+  for (const [path, id] of [['text-field', 'phone'], ['textarea', 'delivery'], ['search', 'order-code'], ['switch', 'news'], ['checkbox', 'call']]) {
     await page.goto(`/components/${path}`);
     await page.waitForLoadState('networkidle');
     const field = page.locator(`#${id}`).locator('input, textarea');
@@ -1074,5 +1074,63 @@ test.describe('the fields that hold a value of their own', () => {
     await expect(said(page, 'demo-color')).toHaveText('Saved: #00ff88.');
     await send(page, 'demo-color', 'Keep');
     await expect(said(page, 'demo-color', 1)).toHaveText('Kept: #141413.');
+  });
+});
+
+test.describe('fud-search', () => {
+  const demo = (page: Page): Locator => page.locator('demo-search');
+
+  test('the list follows what is written, says how many there are, and the cross brings them all back', async ({ page }) => {
+    await page.goto('/components/search');
+    const field = page.getByRole('searchbox', { name: 'Product', exact: true });
+    const status = demo(page).locator('p[role=status]').first();
+    await expect(status).toHaveText('8 products');
+    await field.pressSequentially('shoes');
+    await expect(status).toHaveText('2 products');
+    await expect(demo(page).getByRole('listitem')).toHaveText(['Running shoes', 'Red shoes']);
+    await audit(page);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await expect(field).toHaveValue('');
+    await expect(field).toBeFocused();
+    await expect(status).toHaveText('8 products');
+    await field.fill('zzz');
+    await expect(status).toHaveText('No product matches. Try another word.');
+  });
+
+  test('in a form of fudic it is asked for, and Enter sends it', async ({ page }) => {
+    await page.goto('/components/search');
+    const field = page.getByRole('searchbox', { name: 'Name of the product' });
+    await demo(page).getByRole('button', { name: 'Count' }).click();
+    await expect(field).toBeFocused();
+    await expect(demo(page).locator('form fud-search')).toContainText('Write what you are looking for.');
+    await audit(page);
+    await field.fill('red');
+    await field.press('Enter');
+    await expect(demo(page).locator('form p[role=status]')).toHaveText('1 product found.');
+  });
+
+  test('the search of a site goes to its results, in the language of the page', async ({ page }) => {
+    for (const [lang, name, said] of [['', 'The whole shop', 'You searched for'], ['es/', 'Toda la tienda', 'Has buscado']] as const) {
+      await page.goto(`/components/${lang}search`);
+      const field = page.getByRole('search', { name }).getByRole('searchbox');
+      await field.fill('red shoes');
+      await field.press('Enter');
+      await expect(page).toHaveURL(new RegExp(`/components/${lang}search/results\\?q=red(\\+|%20)shoes$`, 'u'));
+      await expect(page.getByRole('main')).toContainText(said);
+      await expect(page.getByRole('main').getByRole('listitem')).toHaveText(['Red shoes']);
+    }
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+    test('the search of a site works the same', async ({ page }) => {
+      await page.goto('/components/search');
+      const field = page.locator('demo-search fud-search input[name=q]');
+      await field.fill('socks');
+      await field.press('Enter');
+      await expect(page).toHaveURL(/\/components\/search\/results\?q=socks$/u);
+      await expect(page.locator('main li')).toHaveText(['Wool socks']);
+    });
   });
 });

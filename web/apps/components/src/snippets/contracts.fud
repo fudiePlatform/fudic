@@ -1295,7 +1295,7 @@
     query.set(value);
   }
 
-  function answered(products: Product[]) {
+  function answered(products: readonly Product[]) {
     sent.set(t(&quot;{n, plural, one {# product found.} other {# products found.}}&quot;, { n: products.length }));
   }
 }
@@ -1334,7 +1334,7 @@
 &lt;/head&gt;
 
 &lt;demo-search&gt;
-  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p label&quot;&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p ul&quot;&gt;
     &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Products&quot;)&gt;
       &lt;fud-search .label=@@t(&quot;Product&quot;) .help=@@t(&quot;The names are in English: try “shoes”.&quot;) .wait=@@(300) .loading=@@found.pending() @@search=@@find($value)&gt;&lt;/fud-search&gt;
       &lt;p role=&quot;status&quot;&gt;
