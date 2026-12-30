@@ -35,8 +35,8 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-rating` | aprobados (16) | aprobado | sí |
 | `fud-fieldset` | aprobados (6) | aprobado | sí |
 
-**Pendiente de hablar con Pedro:** un formulario de fudic que se rellena con datos de `load` (editar un pedido) no sale pintado con ellos del
-servidor: el servidor pinta el valor declarado, y el resto llega con el JavaScript. Afecta a todos los campos con `control`.
+**Resuelto, el formulario con datos de `load`** (PR 18, 2026-12-30): sale pintado con ellos del servidor, sin tocar los componentes. O `load` devuelve
+el formulario, o la página se lo da con `$set`. El ejemplo está en `examples/basic` (`/usuarios/1` y `/usuarios/1/datos`).
 
 **Cerrado es `locked`** (Pedro, 2026-12-29: «los quiero todos en lock, no en done»). El `.fudlog` de un componente cerrado acaba en `locked by Pedro-Hurtado`.
 Mientras esté así no se toca ni se vuelve a aprobar: `fudic_record` y `fudic_write` contestan `FUD1414`. Solo lo abre `reopened`, y solo si Pedro lo
