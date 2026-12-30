@@ -27,9 +27,7 @@ jobs:
       - id: runs
         run: echo "runs=[$(seq -s, 1 ${{ inputs.times }})]" >> "$GITHUB_OUTPUT"
       - id: list
-        run: |
-          pnpm -r ls --json --depth -1 > "$RUNNER_TEMP/ws.json"
-          node .github/scripts/close-plan.mjs "$RUNNER_TEMP/ws.json" all
+        run: node .github/scripts/close-plan.mjs all
 
   # `pnpm build` once, shared as in the close workflow.
   build:
