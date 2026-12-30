@@ -186,3 +186,79 @@ criterion it-fits-in-320-pixels
     props long
   then
     fits fud-number
+
+criterion as-a-stepper-its-buttons-are-at-each-side-and-it-sends-what-it-says
+  given
+    props stepper
+  then
+    between fud-number "Less: Guests" "More: Guests"
+  when
+    in-a-plain-form fud-number
+    click role:button/"More: Guests"
+    click role:button/"Send"
+  then
+    text output "field=3"
+
+criterion as-a-stepper-it-is-not-written-and-the-arrows-change-it
+  given
+    props stepper
+  when
+    focus role:spinbutton/"Guests"
+    press role:spinbutton/"Guests" "9"
+    press role:spinbutton/"Guests" "Backspace"
+  then
+    value role:spinbutton/"Guests" "2"
+    attribute role:spinbutton/"Guests" inputmode "none"
+  when
+    press role:spinbutton/"Guests" "ArrowUp"
+  then
+    value role:spinbutton/"Guests" "3"
+
+criterion as-a-stepper-at-its-limit-the-button-goes-off-and-comes-back
+  given
+    props stepper
+  when
+    in-a-plain-form fud-number
+    click role:button/"Less: Guests"
+  then
+    off-buttons fud-number "Less: Guests"
+  when
+    click role:button/"More: Guests"
+  then
+    off-buttons fud-number ""
+  when
+    holding fud-number "More: Guests" 1200
+  then
+    off-buttons fud-number "More: Guests"
+  when
+    click role:button/"Reset"
+  then
+    off-buttons fud-number ""
+
+criterion as-a-stepper-it-is-never-empty
+  given
+    props stepperEmpty
+  then
+    off-buttons fud-number "Less: Guests"
+  when
+    in-a-plain-form fud-number
+    click role:button/"Send"
+  then
+    text output "field=1"
+
+criterion as-a-stepper-disabled-it-is-not-sent
+  given
+    props stepperDisabled
+  when
+    in-a-plain-form fud-number
+    click role:button/"Send"
+  then
+    disabled role:button/"More: Guests"
+    text output "nothing"
+
+criterion as-a-stepper-a-finger-has-44-pixels-in-each-button
+  given
+    props stepper
+  then
+    press-area role:button/"Less: Guests" 44
+    press-area role:button/"More: Guests" 44

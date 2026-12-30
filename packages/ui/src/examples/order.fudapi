@@ -7,4 +7,7 @@ form orderExample
   time     str = "16"
   guests   u8 = 2
     max 10  "Ten at most."
+  children  u8 = 0
+  extras   str[]
+    required  "Choose at least one."
   price    f64?

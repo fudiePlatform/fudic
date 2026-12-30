@@ -49,3 +49,19 @@ test('with no limits it goes below zero, and from empty it starts at the first s
   await t.click(t.getByRole('button', { name: 'Less: Floor' }));
   expect(t.getByRole<HTMLInputElement>('spinbutton').value).toBe('-1');
 });
+
+test('as a stepper with a control, it holds its least when the form brings none', async () => {
+  const ctrl = form({ guests: control<number | null>(null) }).guests;
+  const t = await mount(FudNumber, { via: 'client', props: { ...cases.stepperEmpty, ctrl } });
+  expect(t.getByRole<HTMLInputElement>('spinbutton').value).toBe('1');
+  expect(ctrl()).toBe(1);
+  const off = () => t.queryAll('[inert] fud-button').length;
+  expect(off()).toBe(1);
+  ctrl.set(3);
+  await expect.poll(off).toBe(0);
+});
+
+test('as a stepper, the server paints which button is off', async () => {
+  const t = await mount(FudNumber, { props: { ...cases.stepper, value: 4 } });
+  expect([...t.host.shadowRoot!.querySelectorAll('.step')].map((step) => step.hasAttribute('inert'))).toEqual([false, true]);
+});

@@ -14,6 +14,9 @@ export default {
   cents: { label: 'Price', min: 0, step: 0.05, value: 1, $content: '<span slot="end">€</span>' },
   disabled: { label, value: 2, disabled: true },
   readonly: { label, value: 2, readonly: true },
+  stepper: { label, help, variant: 'stepper', min: 1, max: 4, value: 2 },
+  stepperEmpty: { label, variant: 'stepper', min: 1, max: 4 },
+  stepperDisabled: { label, variant: 'stepper', value: 2, disabled: true },
   bare: {},
   long: { label: 'How many of you are coming, counting the children who need a chair of their own', help: 'You can change it until the day before, and there is nothing to pay if fewer of you come.', value: 2 },
 } satisfies Fixtures<$Props>;

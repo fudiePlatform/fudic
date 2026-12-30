@@ -7,6 +7,9 @@
    * An amount, that is written or taken up and down with two buttons, held to go faster. For what only
    * looks like a number, as a phone, a card or a postcode, there is `fud-text-field` with its `inputmode`.
    *
+   * For a few of something, as in a basket, `.variant="stepper"`: the amount goes between its two buttons,
+   * and it is not written, so a phone opens no keyboard.
+   *
    * With the forms of fudic, give it its field, any of the number types: `control=@booking.guests`. In any
    * other form, write its `name` on the tag, and the rules of the browser —`required`, `min`, `max`,
    * `step`— stop the form and say what is wrong in the language of the page.
@@ -18,6 +21,7 @@
   const {
     ctrl,
     label,
+    variant = "field",
     value,
     min,
     max,
@@ -34,7 +38,9 @@
     ctrl?: Control<unknown>;
     /** What the field asks for. Without it, write yours outside: `<label for="guests">`, with that `id` on the tag. */
     label?: string;
-    /** What it starts with, and what a reset goes back to. Without it, it is empty, that is not 0. With a control, the form says it. */
+    /** `field` is written, as wide as its form. `stepper` is − 2 +: as wide as it needs, only taken up and down, and never empty. */
+    variant?: "field" | "stepper";
+    /** What it starts with, and what a reset goes back to. Without it, it is empty, that is not 0; a `stepper` starts at its `min`, or at 0. With a control, the form says it. */
     value?: number;
     /** The least it takes. The buttons stop there. */
     min?: number;
@@ -78,10 +84,21 @@
   function move(up: boolean) {
     if (field === null) return;
     const to = next(Number(field.value), min ?? Number(field.defaultValue), up);
-    if (field.value !== "" && Number(field.value) === Number(to)) return;
+    if (field.value !== "" && Number(field.value) === Number(to)) return letGo();
     field.value = to;
     field.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
     field.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  /** A `stepper` is not written. Chrome says that the arrows insert a text, so what is asked is the key. */
+  function key(event: KeyboardEvent) {
+    if (variant !== "stepper" || event.ctrlKey || event.metaKey) return;
+    if (event.key.length === 1 || event.key === "Backspace" || event.key === "Delete") event.preventDefault();
+  }
+
+  /** Nor pasted, nor cut. */
+  function paste(event: InputEvent) {
+    if (variant === "stepper" && /^(insertFrom|delete)/.test(event.inputType)) event.preventDefault();
   }
 
   /** Held, it goes on by itself until it is let go. */
@@ -91,8 +108,8 @@
     const again = () => {
       if (field === null || !field.isConnected) return;
       held = true;
-      move(up);
       waiting = setTimeout(again, 75);
+      move(up);
     };
     waiting = setTimeout(again, 450);
   }
@@ -128,6 +145,39 @@
       margin-inline-end: calc(-1 * var(--guide-space-1));
       touch-action: manipulation;
     }
+    /* − 2 +: the amount in the middle, with as much at each side as a finger needs. */
+    .stepper {
+      inline-size: fit-content;
+      gap: 0;
+      padding: 0;
+    }
+    .stepper .steps {
+      display: contents;
+    }
+    .stepper .step {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.625rem;
+      touch-action: manipulation;
+    }
+    .stepper .step:first-child {
+      order: -1;
+    }
+    /* There is no more on that side. */
+    .step[inert] {
+      opacity: 0.4;
+    }
+    .stepper input {
+      flex: none;
+      inline-size: 3.5rem;
+      font-weight: var(--guide-weight-bold);
+      text-align: center;
+      caret-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
   </style>
 </head>
 
@@ -146,57 +196,64 @@
         }
       </label>
     }
-    <div class="box" part="box">
+    <div class=@(variant === "stepper" ? "box stepper" : "box") part="box">
       <slot name="start"></slot>
       <input
         ref=@field
         id="field"
         part="input"
         type="number"
-        inputmode=@(min === undefined || min < 0 ? undefined : step % 1 === 0 ? "numeric" : "decimal")
-        value=@value
+        inputmode=@(variant === "stepper" ? "none" : min === undefined || min < 0 ? undefined : step % 1 === 0 ? "numeric" : "decimal")
+        value=@(variant === "stepper" ? value ?? min ?? 0 : value)
+        data-least=@(variant === "stepper" ? min ?? 0 : undefined)
         min=@min
         max=@max
         step=@step
-        placeholder=@placeholder
+        placeholder=@(variant === "stepper" ? undefined : placeholder)
         required=@required
         disabled=@disabled
         readonly=@readonly
         autocomplete=@autocomplete
         aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
         aria-describedby="help said"
+        @keydown=@key
+        @beforeinput=@paste
         control=@ctrl>
       <slot name="end"></slot>
       @if (!readonly) {
         <div class="steps">
-          <fud-button
-            tabindex="-1"
-            exportparts="button: step"
-            .variant="ghost"
-            .size="sm"
-            .label=@(label === undefined ? t("Less") : t("Less: {label}", { label }))
-            .disabled=@disabled
-            @pointerdown=@((event) => hold(event, false))
-            @pointerup=@letGo
-            @pointerleave=@letGo
-            @pointercancel=@letGo
-            @click=@(() => press(false))>
-            <fud-icon .name="minus" .size="md"></fud-icon>
-          </fud-button>
-          <fud-button
-            tabindex="-1"
-            exportparts="button: step"
-            .variant="ghost"
-            .size="sm"
-            .label=@(label === undefined ? t("More") : t("More: {label}", { label }))
-            .disabled=@disabled
-            @pointerdown=@((event) => hold(event, true))
-            @pointerup=@letGo
-            @pointerleave=@letGo
-            @pointercancel=@letGo
-            @click=@(() => press(true))>
-            <fud-icon .name="plus" .size="md"></fud-icon>
-          </fud-button>
+          <span class="step" data-off-at=@(variant === "stepper" ? min : undefined)>
+            <fud-button
+              tabindex="-1"
+              exportparts="button: step"
+              .variant="ghost"
+              .size="sm"
+              .label=@(label === undefined ? t("Less") : t("Less: {label}", { label }))
+              .disabled=@disabled
+              @pointerdown=@((event) => hold(event, false))
+              @pointerup=@letGo
+              @pointerleave=@letGo
+              @pointercancel=@letGo
+              @click=@(() => press(false))>
+              <fud-icon .name="minus" .size="md"></fud-icon>
+            </fud-button>
+          </span>
+          <span class="step" data-off-at=@(variant === "stepper" ? max : undefined)>
+            <fud-button
+              tabindex="-1"
+              exportparts="button: step"
+              .variant="ghost"
+              .size="sm"
+              .label=@(label === undefined ? t("More") : t("More: {label}", { label }))
+              .disabled=@disabled
+              @pointerdown=@((event) => hold(event, true))
+              @pointerup=@letGo
+              @pointerleave=@letGo
+              @pointercancel=@letGo
+              @click=@(() => press(true))>
+              <fud-icon .name="plus" .size="md"></fud-icon>
+            </fud-button>
+          </span>
         </div>
       }
     </div>
