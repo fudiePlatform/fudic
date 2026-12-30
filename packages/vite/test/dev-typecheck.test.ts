@@ -318,6 +318,21 @@ describe('startLiveCheck — which file events start a check', () => {
     live.dispose();
   });
 
+  it('what the server writes where the watcher does not look re-checks, and nothing written checks nothing', async () => {
+    const { server } = fakeServer();
+    const checker = scripted(CLEAN);
+    const live = startLiveCheck(server, root, checker);
+    await settle();
+    live.changed([]);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
+    live.changed([`${root}/.fudic/api/routes/a.d.ts`]);
+    await settle();
+    expect(checker.invalidate).toHaveBeenCalledWith(`${root}/.fudic/api/routes/a.d.ts`);
+    expect(checker.check).toHaveBeenCalledTimes(2);
+    live.dispose();
+  });
+
   it('any change under fudic/terms/ re-checks: a criterion may resolve a term now (SDD-77 §8.2.10)', async () => {
     const { watcher, checker, live } = await started();
     watcher.emit('all', 'change', `${root}/fudic/terms/then/shown.js`);
