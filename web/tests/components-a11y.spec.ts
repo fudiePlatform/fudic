@@ -923,7 +923,32 @@ test.describe('the fields that hold a value of their own', () => {
     await send(page, 'demo-number', 'Book');
     await expect(said(page, 'demo-number')).toHaveText(/^Booked for 4, with 0?\.5 € in advance\.$/u);
     await send(page, 'demo-number', 'Keep');
-    await expect(said(page, 'demo-number', 1)).toHaveText('Kept: 2.');
+    await expect(said(page, 'demo-number', 2)).toHaveText('Kept: 2.');
+  });
+
+  test("fud-number as a stepper is a basket, and its button goes off at the limit", async ({ page }) => {
+    await open(page, "number");
+    const bread = page.getByRole("spinbutton", { name: "Bread, 3 €" });
+    const less = page.locator("demo-number fud-number .step").filter({ has: page.locator("fud-button") });
+    await page.getByRole("button", { name: "Less: Bread, 3 €" }).click();
+    await page.getByRole("button", { name: "Less: Bread, 3 €" }).click();
+    await expect(bread).toHaveValue("0");
+    await expect(less.and(page.locator("[inert]"))).toHaveCount(1);
+    await audit(page);
+    await page.getByRole("button", { name: "More: Cheese, 7 €" }).click();
+    await send(page, "demo-number", "Order");
+    await expect(said(page, "demo-number", 1)).toHaveText("Ordered: 2 things, 14 €.");
+  });
+
+  test("fud-cards with several sends the list, and puts the rest off once there are enough", async ({ page }) => {
+    await open(page, "cards");
+    await send(page, "demo-cards", "Add");
+    await expect(page.getByRole("checkbox", { name: /^Breakfast/u })).toBeFocused();
+    await audit(page);
+    for (const name of ["Breakfast", "Parking", "A cot"]) await page.getByRole("checkbox", { name: new RegExp(`^${name}`, "u") }).check();
+    await expect(page.getByRole("checkbox", { name: /^Leave later/u })).toBeDisabled();
+    await send(page, "demo-cards", "Add");
+    await expect(said(page, "demo-cards", 1)).toHaveText("Added: breakfast, parking, cot.");
   });
 
   test('fud-date sends a date, and the server answers with it', async ({ page }) => {

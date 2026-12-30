@@ -158,8 +158,7 @@
     },
     "cb00d144": {
       "source": "Su campo es un <0>str</0>. La regla <1>pattern</1> comprueba el código aquí y en el servidor. Está en su fichero, para usarla en todos tus formularios:",
-      "translation": "Its field is a <0>str</0>. The <1>pattern</1> rule checks the code here and on the server.",
-      "review": "Su campo es un <0>str</0>. La regla <1>pattern</1> comprueba el código aquí y en el servidor.",
+      "translation": "Its field is a <0>str</0>. The <1>pattern</1> rule checks the code here and on the server. It is in a file of its own, to use it in all your forms:",
       "where": "src/routes/color.fud",
       "at": 25
     },

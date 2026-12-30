@@ -7,6 +7,14 @@
       "at": 0
     }
   },
+  "orderExample.extras.required": {
+    "99227dce": {
+      "source": "Choose at least one.",
+      "translation": "Choose at least one.",
+      "where": "../../../packages/ui/src/examples/order.fudapi",
+      "at": 2
+    }
+  },
   "orderExample.guests.max": {
     "90f69fa7": {
       "source": "Ten at most.",

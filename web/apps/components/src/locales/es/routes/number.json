@@ -42,197 +42,239 @@
       "where": "src/routes/number.fud",
       "at": 6
     },
+    "d32d11d6": {
+      "source": "Con el valor en medio",
+      "translation": "Con el valor en medio",
+      "where": "src/routes/number.fud",
+      "at": 7
+    },
     "f0f8d1ac": {
       "source": "La unidad",
       "translation": "La unidad",
       "where": "src/routes/number.fud",
-      "at": 7
+      "at": 8
     },
     "cebc7229": {
       "source": "Con un formulario de fudic",
       "translation": "Con un formulario de fudic",
       "where": "src/routes/number.fud",
-      "at": 8
+      "at": 9
     },
     "c39414c9": {
       "source": "Sin él",
       "translation": "Sin él",
       "where": "src/routes/number.fud",
-      "at": 9
+      "at": 10
     },
     "b4c46af9": {
       "source": "Accesibilidad",
       "translation": "Accesibilidad",
       "where": "src/routes/number.fud",
-      "at": 10
+      "at": 11
     },
     "a6059bb0": {
       "source": "JavaScript",
       "translation": "JavaScript",
       "where": "src/routes/number.fud",
-      "at": 11
+      "at": 12
     },
     "7b400ff5": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/number.fud",
-      "at": 12
+      "at": 13
     },
     "a1aa0820": {
       "source": "Slots",
       "translation": "Slots",
       "where": "src/routes/number.fud",
-      "at": 13
+      "at": 14
     },
     "8e9690ce": {
       "source": "Parts",
       "translation": "Parts",
       "where": "src/routes/number.fud",
-      "at": 14
+      "at": 15
     },
     "d318c05e": {
       "source": "Tokens",
       "translation": "Tokens",
       "where": "src/routes/number.fud",
-      "at": 15
+      "at": 16
     },
     "394c14a1": {
       "source": "En la documentación",
       "translation": "En la documentación",
       "where": "src/routes/number.fud",
-      "at": 16
+      "at": 17
     },
     "158aa803": {
       "source": "Número",
       "translation": "Número",
       "where": "src/routes/number.fud",
-      "at": 17
-    },
-    "4352653e": {
-      "source": "El primer formulario es de fudic y el segundo no. Escribe un 12 para ver su error. El servidor contesta con los números que ha recibido.",
-      "translation": "El primer formulario es de fudic y el segundo no. Escribe un 12 para ver su error. El servidor contesta con los números que ha recibido.",
-      "where": "src/routes/number.fud",
       "at": 18
+    },
+    "c83faa20": {
+      "source": "Los dos primeros formularios son de fudic, y el último no. Escribe un 12 en el primero para ver su error. El segundo es un carrito. El servidor contesta con los números que ha recibido.",
+      "translation": "Los dos primeros formularios son de fudic, y el último no. Escribe un 12 en el primero para ver su error. El segundo es un carrito. El servidor contesta con los números que ha recibido.",
+      "where": "src/routes/number.fud",
+      "at": 19
     },
     "46f214cc": {
       "source": "Para algo que se cuenta o se mide: personas, noches, un precio.",
       "translation": "Para algo que se cuenta o se mide: personas, noches, un precio.",
       "where": "src/routes/number.fud",
-      "at": 19
+      "at": 20
     },
     "1105675a": {
       "source": "No para lo que solo parece un número. Un teléfono, una tarjeta o un código postal van en <0>un campo de texto</0> con <1>.inputmode=\"numeric\"</1>.",
       "translation": "No para lo que solo parece un número. Un teléfono, una tarjeta o un código postal van en <0>un campo de texto</0> con <1>.inputmode=\"numeric\"</1>.",
       "where": "src/routes/number.fud",
-      "at": 20
+      "at": 21
     },
     "2ab6b8a8": {
       "source": "Si da igual el número exacto, <0>un deslizador</0> es más rápido.",
       "translation": "Si da igual el número exacto, <0>un deslizador</0> es más rápido.",
       "where": "src/routes/number.fud",
-      "at": 21
+      "at": 22
     },
     "f5103442": {
       "source": "Cada pulsación suma o resta un <0>.step</0>, y nunca pasa de <1>.min</1> ni de <2>.max</2>.",
       "translation": "Cada pulsación suma o resta un <0>.step</0>, y nunca pasa de <1>.min</1> ni de <2>.max</2>.",
       "where": "src/routes/number.fud",
-      "at": 22
+      "at": 23
     },
     "222dc1fd": {
       "source": "Si se dejan pulsados, siguen solos.",
       "translation": "Si se dejan pulsados, siguen solos.",
       "where": "src/routes/number.fud",
-      "at": 23
+      "at": 24
     },
     "657c784d": {
       "source": "Con decimales cuentan bien: de 0,05 en 0,05, después de 1,10 va 1,15.",
       "translation": "Con decimales cuentan bien: de 0,05 en 0,05, después de 1,10 va 1,15.",
       "where": "src/routes/number.fud",
-      "at": 24
+      "at": 25
+    },
+    "deb54559": {
+      "source": "Para pedir unos pocos, como en un carrito: − 2 +. Es el mismo campo con <0>.variant=\"stepper\"</0>.",
+      "translation": "Para pedir unos pocos, como en un carrito: − 2 +. Es el mismo campo con <0>.variant=\"stepper\"</0>.",
+      "where": "src/routes/number.fud",
+      "at": 26
+    },
+    "510a0089": {
+      "source": "El valor no se escribe: en el móvil no se abre el teclado. Con el teclado se cambia con las flechas.",
+      "translation": "El valor no se escribe: en el móvil no se abre el teclado. Con el teclado se cambia con las flechas.",
+      "where": "src/routes/number.fud",
+      "at": 27
+    },
+    "cdd4cbb3": {
+      "source": "Ocupa lo justo, y no todo el ancho.",
+      "translation": "Ocupa lo justo, y no todo el ancho.",
+      "where": "src/routes/number.fud",
+      "at": 28
+    },
+    "a4f8a4c4": {
+      "source": "Nunca está vacío: empieza en <0>.min</0>, o en 0.",
+      "translation": "Nunca está vacío: empieza en <0>.min</0>, o en 0.",
+      "where": "src/routes/number.fud",
+      "at": 29
+    },
+    "94ff5516": {
+      "source": "Al llegar a un límite, ese botón se apaga.",
+      "translation": "Al llegar a un límite, ese botón se apaga.",
+      "where": "src/routes/number.fud",
+      "at": 30
+    },
+    "0103376a": {
+      "source": "Para cantidades grandes usa el otro: escribir 40 es más rápido que pulsar cuarenta veces.",
+      "translation": "Para cantidades grandes usa el otro: escribir 40 es más rápido que pulsar cuarenta veces.",
+      "where": "src/routes/number.fud",
+      "at": 31
     },
     "be34fa5b": {
       "source": "Va dentro del campo, en <0>slot=\"end\"</0> o en <1>slot=\"start\"</1>:",
       "translation": "Va dentro del campo, en <0>slot=\"end\"</0> o en <1>slot=\"start\"</1>:",
       "where": "src/routes/number.fud",
-      "at": 25
+      "at": 32
     },
     "31938d2e": {
       "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
       "translation": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
       "where": "src/routes/number.fud",
-      "at": 26
+      "at": 33
     },
     "cb5f52d9": {
       "source": "Su campo es de cualquiera de los tipos de número. Vacío vale <0>null</0>, que no es 0. Si puede quedarse vacío, declara el tipo con <1>?</1>.",
       "translation": "Su campo es de cualquiera de los tipos de número. Vacío vale <0>null</0>, que no es 0. Si puede quedarse vacío, declara el tipo con <1>?</1>.",
       "where": "src/routes/number.fud",
-      "at": 27
+      "at": 34
     },
     "f6f9c192": {
       "source": "Escribe su <0>name</0> en la etiqueta del componente, sin punto. Envía el número, y nada escrito si está vacío.",
       "translation": "Escribe su <0>name</0> en la etiqueta del componente, sin punto. Envía el número, y nada escrito si está vacío.",
       "where": "src/routes/number.fud",
-      "at": 28
+      "at": 35
     },
     "0baea49a": {
       "source": "<0>.required</0>, <1>.min</1>, <2>.max</2> y <3>.step</3> no dejan enviarlo mal, y dicen cuál es el límite.",
       "translation": "<0>.required</0>, <1>.min</1>, <2>.max</2> y <3>.step</3> no dejan enviarlo mal, y dicen cuál es el límite.",
       "where": "src/routes/number.fud",
-      "at": 29
+      "at": 36
     },
     "059a26f4": {
       "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto se cambia.",
       "translation": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto se cambia.",
       "where": "src/routes/number.fud",
-      "at": 30
+      "at": 37
     },
     "013cc86d": {
       "source": "Con las flechas del teclado se hace lo mismo que con los botones, así que el tabulador no para en ellos.",
       "translation": "Con las flechas del teclado se hace lo mismo que con los botones, así que el tabulador no para en ellos.",
       "where": "src/routes/number.fud",
-      "at": 31
+      "at": 38
     },
     "8b16e027": {
       "source": "Cada botón mide 44 píxeles para el dedo, y dice qué hace: «Más: Personas».",
       "translation": "Cada botón mide 44 píxeles para el dedo, y dice qué hace: «Más: Personas».",
       "where": "src/routes/number.fud",
-      "at": 32
+      "at": 39
     },
     "a4e5b931": {
       "source": "En el móvil sale el teclado de números, con decimales si el campo los admite.",
       "translation": "En el móvil sale el teclado de números, con decimales si el campo los admite.",
       "where": "src/routes/number.fud",
-      "at": 33
+      "at": 40
     },
     "328f7fe9": {
       "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
       "where": "src/routes/number.fud",
-      "at": 34
+      "at": 41
     },
     "bc388884": {
       "source": "Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
       "translation": "Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
       "where": "src/routes/number.fud",
-      "at": 35
+      "at": 42
     },
     "bfa35bc6": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "where": "src/routes/number.fud",
-      "at": 36
+      "at": 43
     },
     "c8d3cf4a": {
       "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
       "translation": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
       "where": "src/routes/number.fud",
-      "at": 37
+      "at": 44
     },
     "717d7b60": {
       "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "translation": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "where": "src/routes/number.fud",
-      "at": 38
+      "at": 45
     }
   }
 }

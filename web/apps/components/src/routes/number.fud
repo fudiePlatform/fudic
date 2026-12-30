@@ -27,6 +27,7 @@
         <li><a href="#example">Ejemplo</a></li>
         <li><a href="#when">Cuándo usarlo</a></li>
         <li><a href="#buttons">Los dos botones</a></li>
+        <li><a href="#stepper">Con el valor en medio</a></li>
         <li><a href="#unit">La unidad</a></li>
         <li><a href="#fudic">Con un formulario de fudic</a></li>
         <li><a href="#native">Sin él</a></li>
@@ -46,7 +47,7 @@
 <p class="lede">Una cantidad, que se escribe o se sube y se baja con dos botones.</p>
 
 <h2 id="example">Ejemplo</h2>
-<p>El primer formulario es de fudic y el segundo no. Escribe un 12 para ver su error. El servidor contesta con los números que ha recibido.</p>
+<p>Los dos primeros formularios son de fudic, y el último no. Escribe un 12 en el primero para ver su error. El segundo es un carrito. El servidor contesta con los números que ha recibido.</p>
 
 <div class="live"><demo-number></demo-number></div>
 
@@ -64,6 +65,24 @@
   <li>Cada pulsación suma o resta un <code>.step</code>, y nunca pasa de <code>.min</code> ni de <code>.max</code>.</li>
   <li>Si se dejan pulsados, siguen solos.</li>
   <li>Con decimales cuentan bien: de 0,05 en 0,05, después de 1,10 va 1,15.</li>
+</ul>
+
+<h2 id="stepper">Con el valor en medio</h2>
+<p>Para pedir unos pocos, como en un carrito: − 2 +. Es el mismo campo con <code>.variant="stepper"</code>.</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-number
+  .label="Bread, 3 €"
+  .variant="stepper"
+  .min=@@(0)
+  .max=@@(9)
+  control=@@basketForm.bread&gt;&lt;/fud-number&gt;</code></pre></ui-code>
+
+<ul>
+  <li>El valor no se escribe: en el móvil no se abre el teclado. Con el teclado se cambia con las flechas.</li>
+  <li>Ocupa lo justo, y no todo el ancho.</li>
+  <li>Nunca está vacío: empieza en <code>.min</code>, o en 0.</li>
+  <li>Al llegar a un límite, ese botón se apaga.</li>
+  <li>Para cantidades grandes usa el otro: escribir 40 es más rápido que pulsar cuarenta veces.</li>
 </ul>
 
 <h2 id="unit">La unidad</h2>

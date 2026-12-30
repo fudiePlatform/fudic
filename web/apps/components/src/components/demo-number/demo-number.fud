@@ -4,15 +4,20 @@
 <link rel="server" href="./demo-number.fudapi">
 
 @code {
-  import type { Table } from "fudic:components/demo-number/demo-number";
+  import type { Basket, Table } from "fudic:components/demo-number/demo-number";
   import { signal } from "@fudic/core";
 
   const saved = signal("");
   const kept = signal("");
+  const ordered = signal("");
 
   // What the server answers is what it has received.
   function done({ guests, deposit }: Table) {
     saved.set(t("Booked for {guests}, with {deposit} € in advance.", { guests, deposit: deposit ?? 0 }));
+  }
+
+  function bought({ things, total }: Basket) {
+    ordered.set(t("Ordered: {things} things, {total} €.", { things, total }));
   }
 
   // Without the forms of fudic, a form like any other.
@@ -64,6 +69,14 @@
       <fud-submit>Book</fud-submit>
       <p role="status">@saved()</p>
       <fud-summary .issues=@tableForm.$issues()></fud-summary>
+    </form>
+
+    <form control=@basketForm form:=@orderBasket @fudic:result=@bought>
+      <fud-number .label=@t("Bread, 3 €") .variant="stepper" .min=@(0) .max=@(9) control=@basketForm.bread></fud-number>
+      <fud-number .label=@t("Cheese, 7 €") .variant="stepper" .min=@(0) .max=@(9) control=@basketForm.cheese></fud-number>
+      <fud-submit>Order</fud-submit>
+      <p role="status">@ordered()</p>
+      <fud-summary .issues=@basketForm.$issues()></fud-summary>
     </form>
 
     <form @submit=@keep>

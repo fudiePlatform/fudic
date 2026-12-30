@@ -15,3 +15,16 @@ type Table
 post bookTable
   form tableForm
   -> Table
+
+form basketForm
+  bread   u8 = 2
+  cheese  u8 = 1
+
+type Basket
+  things  u16
+  total   u16
+
+# Receives the basket, and answers with how much it is.
+post orderBasket
+  form basketForm
+  -> Basket

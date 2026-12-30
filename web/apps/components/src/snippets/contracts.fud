@@ -314,6 +314,7 @@
 &lt;link rel=&quot;server&quot; href=&quot;./demo-cards.fudapi&quot;&gt;
 
 @@code {
+  import type { Room } from &quot;fudic:components/demo-cards/demo-cards&quot;;
   import { signal } from &quot;@@fudic/core&quot;;
 
   interface Option {
@@ -333,7 +334,19 @@
     { value: &quot;card&quot;, label: t(&quot;Card&quot;), help: t(&quot;You pay now.&quot;) },
     { value: &quot;transfer&quot;, label: t(&quot;Bank transfer&quot;), help: t(&quot;It takes two days to arrive.&quot;) },
   ];
+  const extras: Option[] = [
+    { value: &quot;breakfast&quot;, label: t(&quot;Breakfast&quot;), detail: &quot;12 €&quot;, help: t(&quot;Until eleven.&quot;) },
+    { value: &quot;parking&quot;, label: t(&quot;Parking&quot;), detail: &quot;10 €&quot;, help: t(&quot;Under the hotel.&quot;) },
+    { value: &quot;late&quot;, label: t(&quot;Leave later&quot;), detail: &quot;20 €&quot;, help: t(&quot;At four, and not at twelve.&quot;) },
+    { value: &quot;cot&quot;, label: t(&quot;A cot&quot;), detail: t(&quot;Free&quot;), help: t(&quot;For a baby up to two years old.&quot;) },
+  ];
   const kept = signal(&quot;&quot;);
+  const added = signal(&quot;&quot;);
+
+  // What the server answers is what it has received.
+  function done({ extras: list }: Room) {
+    added.set(t(&quot;Added: {list}.&quot;, { list: list.join(&quot;, &quot;) }));
+  }
 
   // Without the forms of fudic, a form like any other: what is chosen travels under its name.
   function keep(event: Event) {
@@ -385,6 +398,13 @@
       &lt;fud-summary .issues=@@planForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
 
+    &lt;form control=@@roomForm form:=@@addExtras @@fudic:result=@@done&gt;
+      &lt;fud-cards .label=@@t(&quot;Extras&quot;) .options=@@extras .multiple=@@(true) .max=@@(3) .required=@@(true) .columns=2 .help=@@t(&quot;Up to three.&quot;) control=@@roomForm.extras&gt;&lt;/fud-cards&gt;
+      &lt;fud-submit&gt;Add&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@added()&lt;/p&gt;
+      &lt;fud-summary .issues=@@roomForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
     &lt;form @@submit=@@keep&gt;
       &lt;fud-cards name=&quot;payment&quot; .label=@@t(&quot;How do you want to pay?&quot;) .options=@@payments .value=&quot;card&quot; .columns=2&gt;&lt;/fud-cards&gt;
       &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
@@ -400,23 +420,26 @@
 <div class="contract-table"><table role="table" aria-label="Props">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>string</code>. It is written <code>control=@@order.shipping</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic: a <code>str</code>, or a <code>str[]</code> with <code>.multiple</code>. It is written <code>control=@@order.shipping</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is asked. Without it, name the group on the tag, with <code>aria-label</code> or <code>aria-labelledby</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>options</code></th><td role="cell"><code>readonly CardOption[]</code></td><td role="cell">Required</td><td role="cell">The cards, in their order.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>multiple</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Several can be chosen, and each card has a box to tick.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>values</code></th><td role="cell"><code>readonly string[]</code></td><td role="cell"><span class="contract-default"><code>[]</code></span></td><td role="cell">The ones it starts with, with <code>.multiple</code>, and the ones a reset goes back to. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most that can be chosen, with <code>.multiple</code>. Once there are that many, the rest are out of use until one is left. Say it in <code>help</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>columns</code></th><td role="cell"><code>1 | 2 | 3 | 4</code></td><td role="cell"></td><td role="cell">The most cards in a row. Fewer where they do not fit. Without it, as many as fit.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint for the whole group, read after its name.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One has to be chosen for its form to be sent. Its title gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">One has to be chosen, or at least one with <code>.multiple</code>, for its form to be sent. Its title gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use, whole: nobody changes it, and it is not sent. For one option alone, its own <code>disabled</code>.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="parts">Parts</h2>
-<ul><li><code>group</code></li><li><code>label</code></li><li><code>card</code></li><li><code>radio</code></li><li><code>title</code></li><li><code>detail</code></li><li><code>hint</code></li><li><code>help</code></li><li><code>error</code></li></ul>
+<ul><li><code>group</code></li><li><code>label</code></li><li><code>card</code></li><li><code>title</code></li><li><code>detail</code></li><li><code>hint</code></li><li><code>help</code></li><li><code>error</code></li><li>And parts computed at run time</li></ul>
 
 <h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-space-2</code></li><li><code>--guide-weight-bold</code></li><li><code>--least</code></li><li><code>--guide-space-3</code></li><li><code>--guide-space-4</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-accent</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-danger</code></li><li><code>--guide-raised</code></li></ul>
+<ul><li><code>--guide-space-2</code></li><li><code>--guide-weight-bold</code></li><li><code>--least</code></li><li><code>--guide-space-3</code></li><li><code>--guide-space-4</code></li><li><code>--guide-surface</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-accent</code></li><li><code>--guide-focus-width</code></li><li><code>--guide-focus</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-on-accent</code></li><li><code>--guide-duration-fast</code></li><li><code>--guide-easing</code></li><li><code>--guide-radius-sm</code></li><li><code>--guide-muted</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-danger</code></li><li><code>--guide-raised</code></li></ul>
   </div>
 }
 
@@ -923,15 +946,20 @@
 &lt;link rel=&quot;server&quot; href=&quot;./demo-number.fudapi&quot;&gt;
 
 @@code {
-  import type { Table } from &quot;fudic:components/demo-number/demo-number&quot;;
+  import type { Basket, Table } from &quot;fudic:components/demo-number/demo-number&quot;;
   import { signal } from &quot;@@fudic/core&quot;;
 
   const saved = signal(&quot;&quot;);
   const kept = signal(&quot;&quot;);
+  const ordered = signal(&quot;&quot;);
 
   // What the server answers is what it has received.
   function done({ guests, deposit }: Table) {
     saved.set(t(&quot;Booked for {guests}, with {deposit} € in advance.&quot;, { guests, deposit: deposit ?? 0 }));
+  }
+
+  function bought({ things, total }: Basket) {
+    ordered.set(t(&quot;Ordered: {things} things, {total} €.&quot;, { things, total }));
   }
 
   // Without the forms of fudic, a form like any other.
@@ -985,6 +1013,14 @@
       &lt;fud-summary .issues=@@tableForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
 
+    &lt;form control=@@basketForm form:=@@orderBasket @@fudic:result=@@bought&gt;
+      &lt;fud-number .label=@@t(&quot;Bread, 3 €&quot;) .variant=&quot;stepper&quot; .min=@@(0) .max=@@(9) control=@@basketForm.bread&gt;&lt;/fud-number&gt;
+      &lt;fud-number .label=@@t(&quot;Cheese, 7 €&quot;) .variant=&quot;stepper&quot; .min=@@(0) .max=@@(9) control=@@basketForm.cheese&gt;&lt;/fud-number&gt;
+      &lt;fud-submit&gt;Order&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@ordered()&lt;/p&gt;
+      &lt;fud-summary .issues=@@basketForm.$issues()&gt;&lt;/fud-summary&gt;
+    &lt;/form&gt;
+
     &lt;form @@submit=@@keep&gt;
       &lt;fud-number name=&quot;nights&quot; .label=@@t(&quot;Nights&quot;) .value=@@(2) .min=@@(1) .max=@@(14) .required=@@(true)&gt;&lt;/fud-number&gt;
       &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
@@ -1002,7 +1038,8 @@
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a number. It is written <code>control=@@booking.guests</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the field asks for. Without it, write yours outside: <code>&lt;label for=&quot;guests&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
-<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. Without it, it is empty, that is not 0. With a control, the form says it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>variant</code></th><td role="cell"><code>&quot;field&quot; | &quot;stepper&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;field&quot;</code></span></td><td role="cell"><code>field</code> is written, as wide as its form. <code>stepper</code> is − 2 +: as wide as it needs, only taken up and down, and never empty.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">What it starts with, and what a reset goes back to. Without it, it is empty, that is not 0; a <code>stepper</code> starts at its <code>min</code>, or at 0. With a control, the form says it.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>min</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The least it takes. The buttons stop there.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most it takes. The buttons stop there.</td></tr>
 <tr role="row"><th role="rowheader" scope="row"><code>step</code></th><td role="cell"><code>number</code></td><td role="cell"><span class="contract-default"><code>1</code></span></td><td role="cell">How much each press adds or takes, and what it is a multiple of: <code>0.01</code> for a price with cents.</td></tr>
@@ -1023,7 +1060,7 @@
 <ul><li><code>label</code></li><li><code>box</code></li><li><code>input</code></li><li><code>step</code></li><li><code>help</code></li><li><code>error</code></li></ul>
 
 <h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-space-4</code></li><li><code>--guide-space-1</code></li></ul>
+<ul><li><code>--guide-space-4</code></li><li><code>--guide-space-1</code></li><li><code>--guide-weight-bold</code></li></ul>
   </div>
 }
 
@@ -2262,7 +2299,20 @@ post chooseShipping
 
 # Receives the plan.
 post choosePlan
-  form planForm</code></pre>
+  form planForm
+
+form roomForm
+  extras  str[]
+    required      &quot;Choose at least one.&quot;
+    max-length 3  &quot;Three at most.&quot;
+
+type Room
+  extras  str[]
+
+# Receives the extras, and answers with them.
+post addExtras
+  form roomForm
+  -&gt; Room</code></pre>
 }
 
 @snippet reviewForm() {
@@ -2331,7 +2381,20 @@ type Table
 # Receives the numbers, and answers with them.
 post bookTable
   form tableForm
-  -&gt; Table</code></pre>
+  -&gt; Table
+
+form basketForm
+  bread   u8 = 2
+  cheese  u8 = 1
+
+type Basket
+  things  u16
+  total   u16
+
+# Receives the basket, and answers with how much it is.
+post orderBasket
+  form basketForm
+  -&gt; Basket</code></pre>
 }
 
 @snippet filterForm() {
