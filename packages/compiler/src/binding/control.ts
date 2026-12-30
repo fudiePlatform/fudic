@@ -73,6 +73,8 @@ export function sendsForm(el: ElementNode): boolean {
  */
 export type BindFunction =
   | 'bindText'
+  /** A day, a month or a day with its time: a `date`, or a `str` with the text of the field. */
+  | 'bindDate'
   | 'bindNumber'
   | 'bindCheckbox'
   | 'bindRadio'
@@ -119,6 +121,9 @@ export type ControlTarget =
  */
 const NO_VALUE_TYPES: ReadonlySet<string> = new Set(['submit', 'reset', 'button', 'image']);
 
+/** The types that show a date, that a `date` of a form holds as a `Date`. */
+const DATE_TYPES: ReadonlySet<string> = new Set(['date', 'month', 'datetime-local']);
+
 /** The types with a coercion of their own. Everything else an `<input>` can be is text. */
 const NUMERIC_TYPES: ReadonlySet<string> = new Set(['number', 'range']);
 
@@ -160,8 +165,8 @@ function hasMultiple(el: ElementNode): boolean {
  * The bind function of an `<input>`, or the reason it has none.
  *
  * **An unlisted `type` is text, and that is HTML's own rule rather than a shortcut.** A browser
- * treats an unknown `type` as `text`, and so do `month`, `week`, `datetime-local` and `hidden`
- * — all of which have a string `value` and none of which SDD-34 §4.2 enumerates. Falling back
+ * treats an unknown `type` as `text`, and so do `week`, `time` and `hidden` — all of which have a
+ * string `value` and none of which SDD-34 §4.2 enumerates. Falling back
  * to `bindText` is therefore the reading that agrees with the element; the closed list is the
  * REJECTED one, and it is closed on purpose.
  */
@@ -173,6 +178,7 @@ function inputBind(type: string | null | undefined): ControlTarget {
   if (type === 'file') return { kind: 'value', bind: 'bindFile' };
   if (type !== undefined && NO_VALUE_TYPES.has(type)) return { kind: 'unsupported', reason: 'no-value' };
   if (type !== undefined && NUMERIC_TYPES.has(type)) return { kind: 'value', bind: 'bindNumber' };
+  if (type !== undefined && DATE_TYPES.has(type)) return { kind: 'value', bind: 'bindDate' };
   if (type === 'checkbox') return { kind: 'value', bind: 'bindCheckbox' };
   if (type === 'radio') return { kind: 'value', bind: 'bindRadio' };
   return { kind: 'value', bind: 'bindText' };
@@ -194,7 +200,10 @@ export function targetOfTypes(declared: string | undefined): ControlTarget | nul
   const targets = (literalTypes(declared) ?? []).map((type) => inputBind(type));
   const [first] = targets;
   if (first?.kind !== 'value') return null;
-  return targets.every((one) => one.kind === 'value' && one.bind === first.bind) ? first : null;
+  if (targets.every((one) => one.kind === 'value' && one.bind === first.bind)) return first;
+  // A date over a `str` is its text, so the binding of a date is good for a text too.
+  const dated = targets.every((one) => one.kind === 'value' && (one.bind === 'bindText' || one.bind === 'bindDate'));
+  return dated ? { kind: 'value', bind: 'bindDate' } : null;
 }
 
 /**

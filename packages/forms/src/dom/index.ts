@@ -20,6 +20,7 @@ export type { Cleanup, ErrorSlot } from './types.js';
 export type { Messages } from '../messages.js';
 
 export { bindText } from './bind-text.js';
+export { bindDate } from './bind-date.js';
 export { bindNumber } from './bind-number.js';
 export { bindCheckbox } from './bind-checkbox.js';
 export { bindRadio } from './bind-radio.js';

@@ -850,6 +850,7 @@ export class MarkupEmitter {
     // A radio with no value of its own sends `on`, as the browser reads it.
     if (bind === 'bindRadio') return { node, name: 'checked', expr: `${declared} === ${this.#attrValue(el, 'value') ?? "'on'"}` };
     const type = this.#attrValue(el, 'type') ?? '"text"';
+    if (bind === 'bindDate') return { node, name: 'value', expr: `declaredOf(${node}, ${type})` };
     // Written as text it is known here; as an expression, when it is painted.
     if (!type.startsWith('"')) return { node, name: 'value', expr: `${type} === 'password' ? undefined : ${declared}` };
     return type.toLowerCase() === '"password"' ? null : { node, name: 'value', expr: declared };

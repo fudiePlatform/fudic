@@ -168,6 +168,12 @@ describe('§6.7 — the switch is spent at compile time', () => {
     expect(client).toMatch(/bindRadio\(\[\$n\d+, \$n\d+, \$n\d+\]/u);
   });
 
+  it('a date has its own binding, and the server paints it as its type shows it', () => {
+    const { client, server } = emit('<input type="date" control="@f.tone">');
+    expect(client).toMatch(/bindDate\(\$n\d+, f\.tone, null\)/u);
+    expect(server).toContain('declaredOf(f.tone, "date")');
+  });
+
   it('binds a `role="radiogroup"` once, whole, with its radios in a loop', () => {
     const { client, server } = emit(
       '<fieldset role="radiogroup" control="@f.tone">@foreach (const v of ["a", "b"]) key (v) { <input type="radio" name="tone" value=@v> }<input type="checkbox"></fieldset><p error="@f.tone"></p>',

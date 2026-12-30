@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { control, form, str } from '../src/contract/index.js';
+import { control, date, form, str } from '../src/contract/index.js';
 import { declaredOf } from '../src/index.js';
 
 describe('the value the server paints a field with', () => {
@@ -14,5 +14,12 @@ describe('the value the server paints a field with', () => {
   it('is none for an empty value, for a field with no control and for a form', () => {
     const f = form({ name: str(), age: control<number | null>(null) });
     for (const node of [f.name, f.age, f, undefined, null, {}]) expect(declaredOf(node)).toBeUndefined();
+  });
+
+  it('is a date as its field shows it, and none where only the browser knows the hour', () => {
+    const { born } = form({ born: date(new Date('1990-05-17T00:00:00Z')) });
+    expect([declaredOf(born, 'date'), declaredOf(born, 'month')]).toEqual(['1990-05-17', '1990-05']);
+    expect(declaredOf(born, 'datetime-local')).toBeUndefined();
+    expect(declaredOf(born)).toBeUndefined();
   });
 });
