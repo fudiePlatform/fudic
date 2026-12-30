@@ -1,0 +1,262 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
+@code {
+  /**
+   * The code that comes in a message or in an app, with a box for each character. It is one field: its
+   * value is the whole code.
+   *
+   * It fires `complete` when the last box is filled, with the code in `$value`:
+   * `<fud-code .label="Code" @complete=@check($value)>`. Pasting the code in any box writes all of it,
+   * whatever spaces or hyphens it has, copying takes all of it, and a phone fills it in from the message.
+   *
+   * With the forms of fudic, give it its field, a text: `control=@access.code`. In any other form, write
+   * its `name` on the tag.
+   */
+  import type { Control } from "@fudic/forms";
+
+  const {
+    ctrl,
+    label,
+    length = 6,
+    letters = false,
+    value = "",
+    help,
+    error,
+    required = false,
+    disabled = false,
+  } = props<{
+    /** The field of a form of fudic, a `str`. It is written `control=@access.code`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What the code is of. Without it, name the group on the tag, with `aria-label` or `aria-labelledby`. */
+    label?: string;
+    /** How many characters it has. Up to eight fit in a phone. */
+    length?: number;
+    /** It has letters too, that are written as capitals. Without it, only digits, and a phone shows the keyboard of numbers. */
+    letters?: boolean;
+    /** What it starts with, and what a reset goes back to. With a control, the form says it. */
+    value?: string;
+    /** A hint under the boxes, read after the name: where the code has been sent, for example. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: that the code is not that one, for example. It goes away as soon as the user edits it. */
+    error?: string;
+    /** It has to be filled in. The label gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nobody writes in it, and it is not sent. */
+    disabled?: boolean;
+  }>();
+
+  let row: HTMLElement | null = null;
+  /** What the page has been told it holds. */
+  let told: string | undefined;
+  /** A finger or the mouse is choosing the box. */
+  let pressing = false;
+
+  const boxes = () => [...(row?.querySelectorAll("input") ?? [])];
+  const code = () => boxes().map((box) => box.value).join("");
+
+  /** The first empty one, or the last: where the next character goes. */
+  function next() {
+    const at = boxes().findIndex((box) => box.value === "");
+    return at === -1 ? length - 1 : at;
+  }
+
+  const clean = (text: string) =>
+    letters ? text.replace(/[^a-z0-9]/gi, "").toUpperCase() : text.replace(/\D/g, "");
+
+  /** To that box, and never past the first empty one. The tabulator stops in one, and not in each. */
+  function go(at: number) {
+    const all = boxes();
+    const to = Math.max(0, Math.min(at, next()));
+    all.forEach((box, one) => (box.tabIndex = one === to ? 0 : -1));
+    all[to]?.focus();
+    all[to]?.select();
+  }
+
+  /** The field has settled: it is one, and says it once, whatever the boxes the user has gone through. */
+  function settle() {
+    const now = code();
+    if (now === told || row === null) return;
+    told = now;
+    row.dispatchEvent(new Event("change", { bubbles: true }));
+    if (now.length < length) return;
+    const { host } = row.getRootNode() as ShadowRoot;
+    host.dispatchEvent(new CustomEvent("complete", { detail: now }));
+  }
+
+  /** One key, or a whole code: pasted, filled in by the phone, or written before this was here. */
+  function written(event: Event) {
+    const box = event.target as HTMLInputElement;
+    const all = boxes();
+    const focused = (box.getRootNode() as ShadowRoot).activeElement === box;
+    const text = [...clean(box.value)];
+    let at = text.length >= length ? 0 : all.indexOf(box);
+    box.value = "";
+    for (const one of text) if (at < length) all[at++]!.value = one;
+    if ((focused && text.length > 0) || text.length > 1) go(at);
+    // Once the form has heard it too.
+    if (code().length === length) setTimeout(settle);
+  }
+
+  /** What does not go in a code is not written, and does not take out what there was. */
+  function check(event: InputEvent) {
+    if (event.data && clean(event.data) === "") event.preventDefault();
+  }
+
+  function key(event: KeyboardEvent) {
+    const box = event.target as HTMLInputElement;
+    const at = boxes().indexOf(box);
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: length }[event.key];
+    if (to !== undefined && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+      event.preventDefault();
+      go(to);
+    } else if (event.key === "Backspace" && box.value === "" && at > 0) {
+      // In an empty one, it is the one before that goes.
+      event.preventDefault();
+      const before = boxes()[at - 1]!;
+      before.value = "";
+      go(at - 1);
+      before.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    }
+  }
+
+  function press() {
+    pressing = true;
+  }
+
+  function release(event: Event) {
+    pressing = false;
+    (event.target as Partial<HTMLInputElement>).select?.();
+  }
+
+  /** Coming in, it goes on where it was left. A press chooses its box, to put it right. */
+  function enter(event: FocusEvent) {
+    const box = event.target as HTMLInputElement;
+    // With more than one in it, it was written before this was here, and the page has not heard it.
+    told ??= box.value.length > 1 ? "" : code();
+    const at = boxes().indexOf(box);
+    const inside = row?.contains(event.relatedTarget as Node | null);
+    go(inside || pressing ? at : next());
+  }
+
+  function leave(event: FocusEvent) {
+    if (!row?.contains(event.relatedTarget as Node | null)) settle();
+  }
+
+  /** Going from one box to the next is not a change of the field. */
+  function hush(event: Event) {
+    if (event.target !== row) event.stopPropagation();
+  }
+
+  function copy(event: ClipboardEvent) {
+    event.clipboardData?.setData("text/plain", code());
+    event.preventDefault();
+  }
+}
+
+<head>
+  <style>
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      margin-block-end: var(--guide-space-2);
+      padding: 0;
+    }
+    /* A code is read from left to right in any language. */
+    .cells {
+      display: flex;
+      gap: var(--guide-space-2);
+      direction: ltr;
+    }
+    .cell {
+      box-sizing: border-box;
+      flex: 0 1 2.75rem;
+      min-inline-size: 0;
+      block-size: 3.25rem;
+      padding: 0;
+      background: var(--guide-surface);
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-md);
+      font-size: var(--guide-text-lg);
+      font-variant-numeric: tabular-nums;
+      font-weight: var(--guide-weight-bold);
+      text-align: center;
+    }
+    .cell[data-letters] {
+      text-transform: uppercase;
+    }
+    .cell:disabled {
+      background: var(--guide-raised);
+    }
+    fieldset[aria-invalid="true"] .cell {
+      border-color: var(--guide-danger);
+    }
+  </style>
+</head>
+
+<fud-code>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="input field">
+    <fieldset
+      id="field"
+      part="group"
+      disabled=@disabled
+      data-cells=@value
+      data-required=@required
+      aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+      aria-describedby="help said"
+      control=@ctrl>
+      @if (label !== undefined) {
+        <legend part="label">
+          @label
+          @if (required) {
+            <span class="required" role="img" aria-label=@t("Required")>*</span>
+          }
+        </legend>
+      }
+      <div
+        ref=@row
+        class="cells"
+        part="cells"
+        @beforeinput=@check
+        @input=@written
+        @change=@hush
+        @keydown=@key
+        @pointerdown=@press
+        @click=@release
+        @focusin=@enter
+        @focusout=@leave
+        @copy=@copy>
+        @for (let at = 0; at < length; at += 1) key (at) {
+          <input
+            class="cell"
+            part="cell"
+            type="text"
+            data-at=@at
+            data-letters=@letters
+            tabindex=@(at === 0 ? 0 : -1)
+            inputmode=@(letters ? "text" : "numeric")
+            autocomplete=@(at === 0 ? "one-time-code" : "off")
+            spellcheck="false"
+            aria-label=@(letters ? t("Character {n} of {total}", { n: at + 1, total: length }) : t("Digit {n} of {total}", { n: at + 1, total: length }))>
+        }
+      </div>
+      <div class="room">
+        <span id="help" class="help" part="help">@help</span>
+        <fud-error
+          id="said"
+          part="error"
+          data-value-missing=@t("Write the code.")
+          data-too-short=@t("The code is not whole: it has {n} characters.", { n: length })
+          error=@ctrl>@error</fud-error>
+      </div>
+    </fieldset>
+  </template>
+</fud-code>

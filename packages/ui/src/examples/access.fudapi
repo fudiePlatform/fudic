@@ -1,0 +1,7 @@
+# The code of the examples of @fudic/ui.
+form accessExample
+  validate-on blur
+
+  code  str
+    required      "Write the code."
+    min-length 6  "The code has six digits."
