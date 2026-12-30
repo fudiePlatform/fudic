@@ -7,9 +7,12 @@ import { listenerText } from '../scripts/minify-listener.mjs';
 let root: HTMLElement;
 let taken: { type: string; target: EventTarget; ours: boolean; event: Event }[];
 
-/** The runtime arrives. */
-function arrive(): void {
-  const detail: TakeGesture = (event, target, ours) => void taken.push({ type: event.type, target, ours, event });
+/** The runtime arrives; `keeps`, when the rest of it is still on its way. */
+function arrive(keeps = false): void {
+  const detail: TakeGesture = (event, target, ours) => {
+    taken.push({ type: event.type, target, ours, event });
+    return keeps;
+  };
   root.dispatchEvent(new CustomEvent('fud:listen', { detail }));
 }
 const types = (): string[] => taken.map((one) => one.type);
@@ -163,8 +166,18 @@ describe('once the runtime is there', () => {
     expect(taken.map((one) => [one.type, one.ours])).toEqual([['click', true], ['click', false], ['submit', false]]);
   });
 
-  it('the change of a field too', () => {
+  it('adds nothing to a field that is written', () => {
     arrive();
+    const field = page('<input id="f">');
+    const adds = vi.spyOn(field, 'addEventListener');
+    fire(field, 'input');
+    fire(field, 'change', { composed: false });
+    expect(adds).not.toHaveBeenCalled();
+    expect(types()).toEqual(['input']);
+  });
+
+  it('while it still keeps them, the change of a field too', () => {
+    arrive(true);
     const field = page('<input id="f">');
     fire(field, 'input');
     fire(field, 'change', { composed: false });

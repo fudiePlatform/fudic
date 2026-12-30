@@ -11,8 +11,11 @@
  * `listener.ts` is this same function minified: `node scripts/minify-listener.mjs` writes it.
  */
 
-/** Who gets the gestures from then on. `ours`: it landed on a component, or it is waited for anyway. */
-export type TakeGesture = (event: Event, target: EventTarget, ours: boolean) => void;
+/**
+ * Who gets the gestures from then on. `ours`: it landed on a component, or it is waited for anyway.
+ * It answers whether it keeps this one for later, as this listener did until then.
+ */
+export type TakeGesture = (event: Event, target: EventTarget, ours: boolean) => boolean;
 
 export function listen(root: EventTarget): void {
   const HOST = '[data-fud-id]';
@@ -23,6 +26,14 @@ export function listen(root: EventTarget): void {
   /** What the browser does by itself, with no script: a link, and the button that sends a form. */
   const native = (node: EventTarget): boolean =>
     has(node, 'a[href],area[href]') || (has(node, '[type=image],[type=submit],button:not([type])') && (node as HTMLButtonElement).form !== null);
+
+  /**
+   * A `change` does not leave the component of its field, and an `input` always comes before it: behind
+   * one that is kept, it is kept too. Once the runtime is up nothing is, and nothing is added.
+   */
+  const expectChange = (type: string, target: EventTarget): void => {
+    if (type === 'input') target.addEventListener('change', on, { capture: true, once: true });
+  };
 
   const on = (event: Event): void => {
     const { type } = event;
@@ -37,10 +48,8 @@ export function listen(root: EventTarget): void {
       (sent
         ? (target as Element).querySelector(HOST) !== null || document.querySelector(`${HOST}[form]`) !== null
         : path.some((node) => has(node, HOST)));
-    // A `change` does not leave the component of its field, and an `input` always comes before it.
-    if (ours && type === 'input') target.addEventListener('change', on, { capture: true, once: true });
     if (take !== undefined) {
-      take(event, target, ours);
+      if (take(event, target, ours)) expectChange(type, target);
       return;
     }
     const pressed = /click|menu/u.test(type);
@@ -55,6 +64,7 @@ export function listen(root: EventTarget): void {
     const { relatedTarget } = event as FocusEvent;
     if (relatedTarget) Object.defineProperty(event, 'relatedTarget', { value: relatedTarget });
     waiting.push([event, target]);
+    expectChange(type, target);
   };
 
   // What is a gesture, and none that fires hundreds of times a second.

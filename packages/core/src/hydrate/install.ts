@@ -171,7 +171,9 @@ export function installHydration(options: HydrationOptions): Hydration {
       // Nothing is up yet: the gesture waits for the runtime, and is repeated once it is in.
       withhold(event, target);
       void boot().then(replayer(event, target));
+      return true;
     }
+    return false;
   };
   options.root.dispatchEvent(new CustomEvent<TakeGesture>('fud:listen', { detail: take }));
 
