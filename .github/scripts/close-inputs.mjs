@@ -24,6 +24,8 @@ const READS = {
   '@fudic/compiler': ['*.fud', '*.fudapi', 'packages/guide/', 'packages/testing/', 'examples/vista-errores/'],
   // The house rules of the codes, over the source of every package.
   '@fudic/diagnostics': ['packages/*/src/'],
+  '@fudic/example-basic': ['@fudic/cli'],
+  '@fudic/example-connector-demo': ['@fudic/cli'],
   '@fudic/language-core': ['packages/core/', 'packages/http/'],
   '@fudic/language-server': ['@fudic/example-basic', '@fudic/example-workspace', '@fudic/example-tienda', '@fudic/example-ui', 'packages/terms/', 'packages/vscode/'],
   '@fudic/mcp': ['@fudic/example-basic', '@fudic/example-workspace', '@fudic/example-tienda', '@fudic/example-ui'],
@@ -38,6 +40,8 @@ const READS = {
   ],
   '@fudic/vite': ['@fudic/example-basic', '@fudic/example-workspace', '@fudic/example-i18n', 'packages/guide/'],
   '@fudic/workbench': ['@fudic/example-basic', '@fudic/terms', '@fudic/testing'],
+  // What the website's apps share: the folder of `web`, and not the apps in it.
+  ...Object.fromEntries(['@web/components', '@web/mcp', '@web/site', '@web/tutorials', '@web/ui'].map((name) => [name, ['web/*', 'web/discovery/']])),
 };
 
 /** What everything is built and tested with: the root of the repository but its documents, and the close itself. */
