@@ -12,7 +12,7 @@
     size?: "sm" | "md" | "lg";
     /** Takes the button out of use, and out of the tab order. */
     disabled?: boolean;
-    /** The form is on its way: the spinner takes the place of `start`, the focus stays, and the form is not sent again. */
+    /** The form is on its way: the focus stays, a screen reader is told, and the form is not sent again. Put your spinner in `slot="start"`. */
     loading?: boolean;
     /** What a screen reader says while it is loading, in the language of the page. */
     loadingLabel?: string;

@@ -1,5 +1,6 @@
 <link rel="component" href="./fud-button.fud">
 <link rel="component" href="../../media/fud-icon/fud-icon.fud">
+<link rel="component" href="../../feedback/fud-spinner/fud-spinner.fud">
 
 <head>
   <style>
@@ -21,7 +22,7 @@
       <fud-button .variant="ghost">Skip</fud-button>
       <fud-button .variant="danger">Delete</fud-button>
       <fud-button .disabled=true>Not yet</fud-button>
-      <fud-button .loading=true .loadingLabel=@t("Sending")>Send</fud-button>
+      <fud-button .loading=true .loadingLabel=@t("Sending")><fud-spinner slot="start"></fud-spinner>Send</fud-button>
     </div>
     <div class="row">
       <fud-button .size="sm">Small</fud-button>

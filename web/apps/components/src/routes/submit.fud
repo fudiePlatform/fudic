@@ -50,6 +50,7 @@
   <li>Antes de enviar, el navegador valida el formulario.</li>
   <li>Intro en un campo también lo envía, como con un botón nativo.</li>
   <li>Con <code>.loading</code> el formulario no se envía otra vez, ni pulsando ni con Intro. El foco no se mueve, y un lector de pantalla oye <code>.loadingLabel</code>.</li>
+  <li>El <a href="/components/spinner">indicador de espera</a> lo pones tú, en <code>slot="start"</code>. Ahí no necesita nombre: ya lo dice el botón.</li>
 </ul>
 
 <h2 id="code">JavaScript</h2>

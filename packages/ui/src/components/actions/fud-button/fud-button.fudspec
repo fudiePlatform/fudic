@@ -86,12 +86,12 @@ criterion loading-it-keeps-the-focus
     focused role:button/"Save"
     attribute role:button/"Save" aria-disabled "true"
 
-criterion loading-shows-the-spinner-where-the-icon-was
+# The page draws the wait as it likes: the button has no spinner of its own.
+criterion loading-it-shows-what-the-page-puts-at-the-start
   given
     props loading
   then
-    visible fud-spinner
-    hidden i
+    visible i
     visible role:button/"Save"
 
 criterion loading-screen-readers-are-told

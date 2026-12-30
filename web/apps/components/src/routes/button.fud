@@ -51,6 +51,7 @@
   <li>Su nombre es su texto. Si solo lleva un icono, ponle <code>.label</code>.</li>
   <li>El dedo tiene 44 × 44 píxeles en todos los tamaños. El pequeño se dibuja de 32, y responde también alrededor: separa dos pequeños 12 píxeles o más, para que sus zonas no se pisen.</li>
   <li>Con <code>.loading</code> conserva el foco, y un lector de pantalla oye <code>.loadingLabel</code>. La pulsación sigue llegando a tu página, que es la que sabe qué hay en marcha.</li>
+  <li>El <a href="/components/spinner">indicador de espera</a> lo pones tú, en <code>slot="start"</code>. Ahí no necesita nombre: ya lo dice el botón.</li>
 </ul>
 
 <h2 id="forms">En un formulario</h2>

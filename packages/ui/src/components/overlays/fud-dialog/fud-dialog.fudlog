@@ -28,3 +28,11 @@
 2026-12-30T09:16Z 82156ec documented  7/7
 2026-12-30T09:16Z 82156ec done
 2026-12-30T09:16Z 82156ec locked      by Pedro-Hurtado  hash 28b7079d894d
+2026-12-30T17:58Z b40d064 reopened    by agent  "Pues si haz eso y por mi todo cerrado (el spinner sale de fud-button; este lo lleva dentro y se ve igual)"
+2026-12-30T17:58Z b40d064 tests       pass 7/7  hash 693d7a3c2556  tests 0d64e9a45f0a
+2026-12-30T17:59Z b40d064 spec_run    pass 47/47  hash 693d7a3c2556
+2026-12-30T17:59Z b40d064 approved    by Pedro-Hurtado  spec 47 hash a76a8539046f
+2026-12-30T18:00Z b40d064 look        by Pedro-Hurtado  hash 4124008ea24b
+2026-12-30T18:00Z b40d064 documented  7/7
+2026-12-30T18:00Z b40d064 done
+2026-12-30T18:01Z b40d064 locked      by Pedro-Hurtado  hash 693d7a3c2556

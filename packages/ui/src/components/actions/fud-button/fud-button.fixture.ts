@@ -14,7 +14,7 @@ export default {
   medium: { size: 'md', $content: 'Save' },
   large: { size: 'lg', $content: 'Save' },
   disabled: { disabled: true, $content: 'Save' },
-  loading: { loading: true, $content: `<i slot="start">+</i>Save` },
+  loading: { loading: true, $content: `<i slot="start" aria-hidden="true">…</i>Save` },
   'loading-in-spanish': { loading: true, loadingLabel: 'Guardando', $content: 'Guardar' },
   start: { $content: `${AT_START}Add` },
   end: { $content: `Next${AT_END}` },

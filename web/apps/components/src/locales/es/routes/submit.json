@@ -96,29 +96,35 @@
       "where": "src/routes/submit.fud",
       "at": 15
     },
+    "8a89a801": {
+      "source": "El <0>indicador de espera</0> lo pones tú, en <1>slot=\"start\"</1>. Ahí no necesita nombre: ya lo dice el botón.",
+      "translation": "El <0>indicador de espera</0> lo pones tú, en <1>slot=\"start\"</1>. Ahí no necesita nombre: ya lo dice el botón.",
+      "where": "src/routes/submit.fud",
+      "at": 16
+    },
     "f8a432c3": {
       "source": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan, y no se ejecuta al cargar: espera a que lo pulsen o a un Intro en el formulario.",
       "translation": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan, y no se ejecuta al cargar: espera a que lo pulsen o a un Intro en el formulario.",
       "where": "src/routes/submit.fud",
-      "at": 16
+      "at": 17
     },
     "36832b7f": {
       "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "translation": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
       "where": "src/routes/submit.fud",
-      "at": 17
+      "at": 18
     },
     "11ac6d37": {
       "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "translation": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
       "where": "src/routes/submit.fud",
-      "at": 18
+      "at": 19
     },
     "3b4d023c": {
       "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
       "where": "src/routes/submit.fud",
-      "at": 19
+      "at": 20
     }
   }
 }
