@@ -30,6 +30,7 @@ function compileError(code = 'FUD0680', message = 'Nothing registers `Cart`', fi
 const checked = (problems: readonly { code: string; message: string; file: string }[]): LiveCheck => ({
   current: () => Promise.resolve({ problems: problems.map((p) => ({ ...p, span: { start: 0, end: 1 }, severity: 'error' as const })), project: [], inputs: [] }),
   blocking: () => Promise.resolve(undefined),
+  changed: () => undefined,
   dispose: () => undefined,
 });
 

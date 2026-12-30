@@ -38,6 +38,11 @@ export interface LiveCheck {
    * that could not run blocks every page: nothing was verified.
    */
   blocking(files: readonly string[]): Promise<OverlayError | undefined>;
+  /**
+   * Files the server itself has written, where the watcher does not look: the types of a `.fudapi`,
+   * under `.fudic/`. What was checked before they were there is checked again.
+   */
+  changed(files: readonly string[]): void;
   /** Stop watching. */
   dispose(): void;
 }
@@ -49,6 +54,7 @@ export interface LiveCheck {
 export const NO_LIVE_CHECK: LiveCheck = {
   current: () => Promise.resolve({ problems: [], project: [], inputs: [] }),
   blocking: () => Promise.resolve(undefined),
+  changed: () => undefined,
   dispose: () => undefined,
 };
 
@@ -178,6 +184,11 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
           [candidate.file, ...(candidate.readBy ?? [])].some((file) => graph.has(keyOf(file))),
       );
       return problem === undefined ? undefined : overlayOf(problem);
+    },
+    changed(files) {
+      if (files.length === 0) return;
+      for (const file of files) checker.invalidate(toPosix(file));
+      schedule();
     },
     dispose() {
       if (timer !== undefined) clearTimeout(timer);
