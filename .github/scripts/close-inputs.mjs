@@ -13,12 +13,15 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 
+/** What the website's apps share: the folder of `web`, and not the apps in it. */
+const OF_WEB = ['web/*', 'web/discovery/'];
+
 /**
  * What a package reads that is not a dependency of its own: another package, with all its
  * dependencies, or files. A folder ends in `/`, `*` is part of a name, and `*.fud` is any `.fud`.
  */
 const READS = {
-  '@fudic/api': ['examples/basic/'],
+  '@fudic/api': ['examples/basic/', 'packages/*/test/generated/'],
   '@fudic/cli': ['@fudic/example-basic', '@fudic/example-workspace', '@fudic/example-admin', '@fudic/example-tienda', '@fudic/example-ui', '@fudic/example-guia'],
   // Every view of the repository is compiled.
   '@fudic/compiler': ['*.fud', '*.fudapi', 'packages/guide/', 'packages/testing/', 'examples/vista-errores/'],
@@ -39,9 +42,9 @@ const READS = {
     'packages/*/fixtures/', 'packages/compiler/test/fixtures/', 'packages/testing/test/', 'packages/workbench/test/', 'packages/transport/',
   ],
   '@fudic/vite': ['@fudic/example-basic', '@fudic/example-workspace', '@fudic/example-i18n', 'packages/guide/'],
-  '@fudic/workbench': ['@fudic/example-basic', '@fudic/terms', '@fudic/testing'],
-  // What the website's apps share: the folder of `web`, and not the apps in it.
-  ...Object.fromEntries(['@web/components', '@web/mcp', '@web/site', '@web/tutorials', '@web/ui'].map((name) => [name, ['web/*', 'web/discovery/']])),
+  '@fudic/workbench': ['@fudic/example-basic', '@fudic/terms', '@fudic/testing', 'packages/testing/test/'],
+  '@web/site': [...OF_WEB, 'examples/connector-folder/'],
+  ...Object.fromEntries(['@web/components', '@web/mcp', '@web/tutorials', '@web/ui'].map((name) => [name, OF_WEB])),
 };
 
 /** What everything is built and tested with: the root of the repository but its documents, and the close itself. */
