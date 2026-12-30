@@ -73,11 +73,17 @@ export function sendsForm(el: ElementNode): boolean {
  */
 export type BindFunction =
   | 'bindText'
+  /** A day, a month or a day with its time: a `date`, or a `str` with the text of the field. */
+  | 'bindDate'
   | 'bindNumber'
   | 'bindCheckbox'
   | 'bindRadio'
   /** An element with `role="radiogroup"`: the one value of the radios in it. */
   | 'bindRadioGroup'
+  /** `<input type="range" data-ranges>`: a slider, or with another beside it, the list of the two. */
+  | 'bindRanges'
+  /** An element marked with `data-choices`: the option chosen of its radios, or the list of its checkboxes. */
+  | 'bindChoices'
   | 'bindSelect'
   | 'bindSelectMultiple'
   /** `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7). */
@@ -119,6 +125,9 @@ export type ControlTarget =
  */
 const NO_VALUE_TYPES: ReadonlySet<string> = new Set(['submit', 'reset', 'button', 'image']);
 
+/** The types that show a date, that a `date` of a form holds as a `Date`. */
+const DATE_TYPES: ReadonlySet<string> = new Set(['date', 'month', 'datetime-local']);
+
 /** The types with a coercion of their own. Everything else an `<input>` can be is text. */
 const NUMERIC_TYPES: ReadonlySet<string> = new Set(['number', 'range']);
 
@@ -151,6 +160,16 @@ function isRadioGroup(el: ElementNode): boolean {
   return role !== undefined && literalValue(role) === 'radiogroup';
 }
 
+/** Whether the element says that the options in it are one value, one or several. */
+function isChoices(el: ElementNode): boolean {
+  return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-choices');
+}
+
+/** Whether a slider says it may have another beside it, the other end of a stretch. */
+function isRanges(el: ElementNode): boolean {
+  return isRange(el) && el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-ranges');
+}
+
 /** Whether the element carries a bare `multiple` — `<select multiple>` binds an array. */
 function hasMultiple(el: ElementNode): boolean {
   return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'multiple');
@@ -160,8 +179,8 @@ function hasMultiple(el: ElementNode): boolean {
  * The bind function of an `<input>`, or the reason it has none.
  *
  * **An unlisted `type` is text, and that is HTML's own rule rather than a shortcut.** A browser
- * treats an unknown `type` as `text`, and so do `month`, `week`, `datetime-local` and `hidden`
- * — all of which have a string `value` and none of which SDD-34 §4.2 enumerates. Falling back
+ * treats an unknown `type` as `text`, and so do `week`, `time` and `hidden` — all of which have a
+ * string `value` and none of which SDD-34 §4.2 enumerates. Falling back
  * to `bindText` is therefore the reading that agrees with the element; the closed list is the
  * REJECTED one, and it is closed on purpose.
  */
@@ -173,6 +192,7 @@ function inputBind(type: string | null | undefined): ControlTarget {
   if (type === 'file') return { kind: 'value', bind: 'bindFile' };
   if (type !== undefined && NO_VALUE_TYPES.has(type)) return { kind: 'unsupported', reason: 'no-value' };
   if (type !== undefined && NUMERIC_TYPES.has(type)) return { kind: 'value', bind: 'bindNumber' };
+  if (type !== undefined && DATE_TYPES.has(type)) return { kind: 'value', bind: 'bindDate' };
   if (type === 'checkbox') return { kind: 'value', bind: 'bindCheckbox' };
   if (type === 'radio') return { kind: 'value', bind: 'bindRadio' };
   return { kind: 'value', bind: 'bindText' };
@@ -194,7 +214,10 @@ export function targetOfTypes(declared: string | undefined): ControlTarget | nul
   const targets = (literalTypes(declared) ?? []).map((type) => inputBind(type));
   const [first] = targets;
   if (first?.kind !== 'value') return null;
-  return targets.every((one) => one.kind === 'value' && one.bind === first.bind) ? first : null;
+  if (targets.every((one) => one.kind === 'value' && one.bind === first.bind)) return first;
+  // A date over a `str` is its text, so the binding of a date is good for a text too.
+  const dated = targets.every((one) => one.kind === 'value' && (one.bind === 'bindText' || one.bind === 'bindDate'));
+  return dated ? { kind: 'value', bind: 'bindDate' } : null;
 }
 
 /**
@@ -213,17 +236,23 @@ export function controlTarget(el: ElementNode, isComponent: boolean): ControlTar
     case 'form':
       return { kind: 'form' };
     case 'input':
-      return inputBind(staticType(el));
+      return isRanges(el) ? { kind: 'value', bind: 'bindRanges' } : inputBind(staticType(el));
     case 'textarea':
       return { kind: 'value', bind: 'bindText' };
     case 'select':
       return { kind: 'value', bind: hasMultiple(el) ? 'bindSelectMultiple' : 'bindSelect' };
     default:
+      if (isChoices(el)) return { kind: 'value', bind: 'bindChoices' };
       if (isRadioGroup(el)) return { kind: 'value', bind: 'bindRadioGroup' };
       // A `<fieldset>`, a `<div>`, a `<section>` — whatever the author chose. What the binding
       // adds is grouping of errors; where it lands is layout (§4.1).
       return { kind: 'group' };
   }
+}
+
+/** Whether this element is a slider. */
+export function isRange(el: ElementNode): boolean {
+  return el.name.toLowerCase() === 'input' && staticType(el) === 'range';
 }
 
 /** Whether this element is a radio input — the one shape decision 110 lets share a node. */

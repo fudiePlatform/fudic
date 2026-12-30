@@ -1,0 +1,2 @@
+# The code of a colour, as the browser writes it.
+pattern hex-colour  [#][0-9a-f]{6}

@@ -144,7 +144,11 @@ describe('controlTarget — one function per shape of element (§4.2)', () => {
     ['<input type="radio" control="@c">', 'bindRadio'],
     // Not enumerated in the table, and text on purpose: the browser gives them a string
     // `value`, and an unknown `type` is `text` by HTML's own rule.
-    ['<input type="month" control="@c">', 'bindText'],
+    ['<input type="week" control="@c">', 'bindText'],
+    ['<input type="time" control="@c">', 'bindText'],
+    ['<input type="date" control="@c">', 'bindDate'],
+    ['<input type="month" control="@c">', 'bindDate'],
+    ['<input type="DateTime-Local" control="@c">', 'bindDate'],
     ['<input type="hidden" control="@c">', 'bindText'],
   ];
 

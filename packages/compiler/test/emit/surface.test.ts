@@ -327,6 +327,9 @@ describe('frameworkAttributesOf (criterion 13)', () => {
       ...frameworkAttributesOf(pageElement('<p error="x"></p>', 'p')),
       ...frameworkAttributesOf(pageElement('<input>', 'input')),
       ...frameworkAttributesOf(pageElement('<i data-count="10"></i>', 'i')),
+      ...frameworkAttributesOf(pageElement('<input type="range">', 'input')),
+      ...frameworkAttributesOf(pageElement('<b data-off-at="1"></b>', 'b')),
+      ...frameworkAttributesOf(pageElement('<input type="color" data-shown>', 'input')),
       ...frameworkAttributesOf(pageElement('<x-send></x-send>', 'x-send')),
     ]);
     for (const attr of written) expect(listed, `@fudic/forms writes ${attr}`).toContain(attr);

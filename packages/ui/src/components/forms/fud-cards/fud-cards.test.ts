@@ -32,3 +32,20 @@ test('the server paints the one chosen, before any code runs', async () => {
   const t = await mount(FudCards, { props: { ...cases.plain, value: 'b' } });
   expect([...t.host.shadowRoot!.querySelectorAll('input[checked]')].map((radio) => radio.getAttribute('value'))).toEqual(['b']);
 });
+
+test('several, with a control, are a list', async () => {
+  const ctrl = form({ extras: control<readonly string[]>(['b']) }).extras;
+  const t = await mount(FudCards, { via: 'client', props: { ...cases.many, ctrl } });
+  expect(t.getByRole('checkbox', { name: 'Pro' })).toBeChecked();
+  await t.click(t.getByRole('checkbox', { name: 'Basic' }));
+  expect(ctrl()).toEqual(['a', 'b']);
+  expect(t.getByRole('checkbox', { name: 'Company' })).toBeDisabled();
+  ctrl.set(['c']);
+  await expect.poll(() => t.getByRole<HTMLInputElement>('checkbox', { name: 'Company' }).checked).toBe(true);
+  expect(t.getByRole('checkbox', { name: 'Basic' })).not.toBeDisabled();
+});
+
+test('the server paints the ones chosen', async () => {
+  const t = await mount(FudCards, { props: { ...cases.many, values: ['a', 'c'] } });
+  expect([...t.host.shadowRoot!.querySelectorAll('input[checked]')].map((box) => box.getAttribute('value'))).toEqual(['a', 'c']);
+});

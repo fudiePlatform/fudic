@@ -120,41 +120,71 @@
       "where": "src/snippets/components.fud",
       "at": 19
     },
+    "64c3c046": {
+      "source": "Lista",
+      "translation": "Select",
+      "where": "src/snippets/components.fud",
+      "at": 20
+    },
+    "babb091a": {
+      "source": "Número",
+      "translation": "Number",
+      "where": "src/snippets/components.fud",
+      "at": 21
+    },
+    "1adf3a47": {
+      "source": "Fecha y hora",
+      "translation": "Date and time",
+      "where": "src/snippets/components.fud",
+      "at": 22
+    },
+    "3e1918fa": {
+      "source": "Deslizador",
+      "translation": "Slider",
+      "where": "src/snippets/components.fud",
+      "at": 23
+    },
+    "7e90649b": {
+      "source": "Color",
+      "translation": "Colour",
+      "where": "src/snippets/components.fud",
+      "at": 24
+    },
     "c15893ff": {
       "source": "Error de un campo",
       "translation": "Error of a field",
       "where": "src/snippets/components.fud",
-      "at": 20
+      "at": 25
     },
     "b71d1aeb": {
       "source": "Resumen de errores",
       "translation": "Error summary",
       "where": "src/snippets/components.fud",
-      "at": 21
+      "at": 26
     },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Images",
       "where": "src/snippets/components.fud",
-      "at": 22
+      "at": 27
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icon",
       "where": "src/snippets/components.fud",
-      "at": 23
+      "at": 28
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Overlays",
       "where": "src/snippets/components.fud",
-      "at": 24
+      "at": 29
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Dialog",
       "where": "src/snippets/components.fud",
-      "at": 25
+      "at": 30
     }
   }
 }

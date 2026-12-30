@@ -5,6 +5,8 @@
  * around them. That is its target, and the field is the radio that speaks for all of them.
  */
 
+import { choicesIn } from './choices.js';
+
 /** The native elements that hold a value. */
 export type NativeField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -19,10 +21,9 @@ export function isFieldTarget(el: Element | null): el is FieldTarget {
   return isNativeField(el) || el?.localName === 'fieldset';
 }
 
-/** The radios of a group; none in a target that is the field itself. */
-export const radiosIn = (target: Element): HTMLInputElement[] => [
-  ...target.querySelectorAll<HTMLInputElement>('input[type="radio"]'),
-];
+/** The options of a group, its radios or, with `data-choices`, its checkboxes too; none in a target that is the field itself. */
+export const radiosIn = (target: Element): HTMLInputElement[] =>
+  target.hasAttribute('data-choices') ? choicesIn(target) : [...target.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
 
 /**
  * The field of a target. Of a group, the radio that is chosen; with none, the first that can be, which

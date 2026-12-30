@@ -94,7 +94,10 @@ describe('a field with an optional control', () => {
       const one = resolveComponents('/page.fud', io);
       return /import \{ (\w+) \} from '@fudic\/forms\/dom'/u.exec(emitComponentClientModule(one, one.components.get('x-f')!))![1]!;
     };
-    expect(bind('"text" | "email" | "datetime-local"')).toBe('bindText');
+    expect(bind('"text" | "email" | "time"')).toBe('bindText');
+    // Over a `str` a date is its text, so one binding is good for both.
+    expect(bind('"date" | "time" | "datetime-local"')).toBe('bindDate');
+    expect(bind('"time" | "date"')).toBe('bindDate');
     expect(bind("'number' | 'range'")).toBe('bindNumber');
     for (const mixed of ['"text" | "number"', '"submit"', 'string', 'Kind']) expect(bind(mixed)).toBe('bindByType');
     expect(bind('"text"', '"@type"')).toBe('bindText');

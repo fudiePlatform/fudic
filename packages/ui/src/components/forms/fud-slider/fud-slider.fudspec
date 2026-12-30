@@ -1,0 +1,152 @@
+component fud-slider
+
+criterion its-label-names-it-and-its-help-describes-it
+  given
+    props base
+  then
+    described role:slider/"Distance" "From where you are."
+    attribute role:slider/"Distance" aria-valuetext "20 km"
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-slider "Volume"
+    click label
+  then
+    focused role:slider/"Volume"
+
+criterion with-the-keys-it-moves-one-step-and-says-where-it-is
+  given
+    props base
+  when
+    in-a-plain-form fud-slider
+    focus role:slider/"Distance"
+    press role:slider/"Distance" "ArrowRight"
+    press role:slider/"Distance" "ArrowRight"
+    click role:button/"Send"
+  then
+    text output "field=22"
+    text fud-slider>data "22 km"
+
+criterion two-ends-send-the-two-in-order
+  given
+    props both
+  when
+    in-a-plain-form fud-slider
+    press role:slider/"To: Price" "ArrowLeft"
+    press role:slider/"From: Price" "ArrowRight"
+    click role:button/"Send"
+  then
+    text output "field=21 field=79"
+    text fud-slider>data "21 € – 79 €"
+
+criterion one-end-never-goes-past-the-other
+  given
+    props both
+  when
+    in-a-plain-form fud-slider
+    press role:slider/"From: Price" "End"
+    click role:button/"Send"
+  then
+    text output "field=80 field=80"
+
+criterion a-press-moves-the-nearest-end
+  given
+    props both
+  when
+    in-a-plain-form fud-slider
+    slides fud-slider 0.95 0.95
+    slides fud-slider 0.1 0.1
+    click role:button/"Send"
+  then
+    text output "field=10 field=95"
+
+criterion dragged-it-goes-with-the-pointer-and-stops-at-the-other
+  given
+    props both
+  when
+    in-a-plain-form fud-slider
+    slides fud-slider 0.8 0.5
+    slides fud-slider 0.2 0.9
+    click role:button/"Send"
+  then
+    text output "field=50 field=50"
+
+criterion together-at-the-end-they-can-still-be-parted
+  given
+    props together
+  when
+    in-a-plain-form fud-slider
+    slides fud-slider 1 0.4
+    click role:button/"Send"
+  then
+    text output "field=40 field=100"
+
+criterion the-page-hears-one-change-for-each-move
+  given
+    props both
+  when
+    listening fud-slider "change"
+    slides fud-slider 0.8 0.6
+    press role:slider/"To: Price" "ArrowLeft"
+  then
+    text output "change 2"
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props both
+  when
+    in-a-plain-form fud-slider
+    slides fud-slider 0.8 0.5
+    slides fud-slider 0.2 0.4
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    text output "field=20 field=80"
+    text fud-slider>data "20 € – 80 €"
+
+criterion what-the-page-says-is-read-after-the-help-and-goes-away-when-it-moves
+  given
+    props error
+  then
+    attribute role:slider/"Distance" aria-invalid "true"
+    described role:slider/"Distance" "From where you are. There is nothing that near."
+  when
+    press role:slider/"Distance" "ArrowRight"
+  then
+    described role:slider/"Distance" "From where you are."
+
+criterion disabled-it-is-not-sent
+  given
+    props disabled
+  when
+    in-a-plain-form fud-slider
+    click role:button/"Send"
+  then
+    disabled role:slider/"Distance"
+    text output "nothing"
+
+criterion disabled-neither-end-moves-nor-is-sent
+  given
+    props bothDisabled
+  when
+    in-a-plain-form fud-slider
+    slides fud-slider 1 0.5
+    click role:button/"Send"
+  then
+    disabled role:slider/"To: Price"
+    text output "nothing"
+
+criterion a-finger-has-44-pixels
+  given
+    props base
+  then
+    press-area role:slider/"Distance" 44
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-slider

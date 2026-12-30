@@ -1,0 +1,226 @@
+{
+  "routes/color.fud": {
+    "91775828": {
+      "source": "Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "The server paints all of it, with its value. Its code runs when somebody touches it or when the form is sent, <0>not when the page loads</0>.",
+      "where": "src/routes/color.fud",
+      "at": 33
+    },
+    "68e83b74": {
+      "source": "Color · Componentes de Fudic",
+      "translation": "Colour · Fudic components",
+      "where": "src/routes/color.fud",
+      "at": 0
+    },
+    "ef5ebe73": {
+      "source": "El campo de color de Fudic: se elige en la paleta del navegador o se escribe su código.",
+      "translation": "Fudic's colour field: it is chosen in the browser's palette, or its code is written.",
+      "where": "src/routes/color.fud",
+      "at": 1
+    },
+    "5b2d83fa": {
+      "source": "Un color, de la paleta o escrito con su código.",
+      "translation": "A colour, from the palette or written with its code.",
+      "where": "src/routes/color.fud",
+      "at": 2
+    },
+    "05425a22": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/color.fud",
+      "at": 3
+    },
+    "18f35ce6": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/color.fud",
+      "at": 4
+    },
+    "9ff50a5f": {
+      "source": "Cuándo usarlo",
+      "translation": "When to use it",
+      "where": "src/routes/color.fud",
+      "at": 5
+    },
+    "23ccfe4c": {
+      "source": "El código",
+      "translation": "The code",
+      "where": "src/routes/color.fud",
+      "at": 6
+    },
+    "c39229df": {
+      "source": "Con un formulario de fudic",
+      "translation": "With a form of fudic",
+      "where": "src/routes/color.fud",
+      "at": 7
+    },
+    "5e6b1d6d": {
+      "source": "Sin él",
+      "translation": "Without one",
+      "where": "src/routes/color.fud",
+      "at": 8
+    },
+    "3201225b": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/color.fud",
+      "at": 9
+    },
+    "49a3f7c2": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/color.fud",
+      "at": 10
+    },
+    "c68c8364": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/color.fud",
+      "at": 11
+    },
+    "b1f4104a": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/color.fud",
+      "at": 12
+    },
+    "9a1586db": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/color.fud",
+      "at": 13
+    },
+    "9dae073f": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/color.fud",
+      "at": 14
+    },
+    "a4d663e7": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/color.fud",
+      "at": 15
+    },
+    "af4d3ba1": {
+      "source": "Color",
+      "translation": "Colour",
+      "where": "src/routes/color.fud",
+      "at": 16
+    },
+    "e0cde216": {
+      "source": "El primer formulario es de fudic y el segundo no. Escribe «rojo» para ver su error. El servidor contesta con el color que ha recibido.",
+      "translation": "The first form is fudic's and the second is not. Write “red” to see its error. The server answers with the colour it has received.",
+      "where": "src/routes/color.fud",
+      "at": 17
+    },
+    "062965ad": {
+      "source": "Cuando vale cualquier color: el de una marca, el de un calendario.",
+      "translation": "When any colour will do: the one of a brand, the one of a calendar.",
+      "where": "src/routes/color.fud",
+      "at": 18
+    },
+    "6c03a0de": {
+      "source": "Para elegir entre unos pocos, usa <0>un radio</0> con sus nombres. No todo el mundo distingue los colores.",
+      "translation": "To choose among a few, use <0>a radio</0> with their names. Not everybody can tell colours apart.",
+      "where": "src/routes/color.fud",
+      "at": 19
+    },
+    "d7354ca1": {
+      "source": "Se puede pegar de cualquier forma: <0>A9472A</0>, <1>#A94</1> o <2>#a9472a</2>. Al salir queda como lo escribe el navegador, <3>#a9472a</3>.",
+      "translation": "It can be pasted in any form: <0>A9472A</0>, <1>#A94</1> or <2>#a9472a</2>. On leaving the field it is left as the browser writes it, <3>#a9472a</3>.",
+      "where": "src/routes/color.fud",
+      "at": 20
+    },
+    "2c558b55": {
+      "source": "La paleta y el código dicen siempre lo mismo.",
+      "translation": "The palette and the code always say the same.",
+      "where": "src/routes/color.fud",
+      "at": 21
+    },
+    "2dcd59e9": {
+      "source": "Puede estar vacío. El del navegador no: es negro hasta que se toca.",
+      "translation": "It can be empty. The browser's cannot: it is black until it is touched.",
+      "where": "src/routes/color.fud",
+      "at": 22
+    },
+    "3093b7af": {
+      "source": "Firefox para Android no tiene paleta. Ahí se escribe el código.",
+      "translation": "Firefox for Android has no palette. There, the code is written.",
+      "where": "src/routes/color.fud",
+      "at": 23
+    },
+    "1e9de526": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "The form is <0>declared once</0>, with its rules and the function that receives it:",
+      "where": "src/routes/color.fud",
+      "at": 24
+    },
+    "cb00d144": {
+      "source": "Su campo es un <0>str</0>. La regla <1>pattern</1> comprueba el código aquí y en el servidor. Está en su fichero, para usarla en todos tus formularios:",
+      "translation": "Its field is a <0>str</0>. The <1>pattern</1> rule checks the code here and on the server. It is in a file of its own, to use it in all your forms:",
+      "where": "src/routes/color.fud",
+      "at": 25
+    },
+    "886c063e": {
+      "source": "Escribe su <0>name</0> en la etiqueta del componente, sin punto. Envía el código, y nada escrito si está vacío.",
+      "translation": "Write its <0>name</0> on the tag of the component, with no dot. It sends the code, and an empty text when it is empty.",
+      "where": "src/routes/color.fud",
+      "at": 26
+    },
+    "56a21954": {
+      "source": "Lo que no es un color no se envía, y el error dice cómo se escribe.",
+      "translation": "What is not a colour is not sent, and the error says how to write it.",
+      "where": "src/routes/color.fud",
+      "at": 27
+    },
+    "f5ce80fe": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto se cambia.",
+      "translation": "What your server says goes in <0>.error</0>, and it goes away as soon as the field changes.",
+      "where": "src/routes/color.fud",
+      "at": 28
+    },
+    "55d04254": {
+      "source": "Quien no ve el color lee su código, y puede escribirlo.",
+      "translation": "Whoever cannot see the colour reads its code, and can write it.",
+      "where": "src/routes/color.fud",
+      "at": 29
+    },
+    "53cfef52": {
+      "source": "La paleta tiene su nombre, «Paleta: Color de los botones», y se abre con el teclado.",
+      "translation": "The palette has its name, “Palette: Colour of the buttons”, and opens with the keyboard.",
+      "where": "src/routes/color.fud",
+      "at": 30
+    },
+    "aa688eed": {
+      "source": "El campo no comprueba si el color se lee bien sobre otro. Compruébalo tú, y di lo que pasa en <0>.error</0>.",
+      "translation": "The field does not check whether the colour reads well on another. Check it yourself, and say what is wrong in <0>.error</0>.",
+      "where": "src/routes/color.fud",
+      "at": 31
+    },
+    "ed26b26e": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "The room of the error is kept: the form does not jump when it comes.",
+      "where": "src/routes/color.fud",
+      "at": 32
+    },
+    "a6af3402": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
+      "where": "src/routes/color.fud",
+      "at": 34
+    },
+    "ea6af586": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Rules</0>: the ones that come made, and your own.",
+      "where": "src/routes/color.fud",
+      "at": 35
+    },
+    "1af3a7d7": {
+      "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
+      "translation": "<0>Result and error</0>: <1>fudic:result</1> and <2>fudic:error</2>.",
+      "where": "src/routes/color.fud",
+      "at": 36
+    }
+  }
+}

@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'design', 'textarea', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
+const PAGES = ['', 'design', 'textarea', 'select', 'number', 'date', 'slider', 'color', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -519,8 +519,8 @@ test.describe('fud-textarea', () => {
     await page.goto('/components/textarea');
     const host = page.locator('demo-textarea fud-textarea').first();
     const count = host.locator('data');
-    // Its form knows what it holds, and says it once the field is up.
-    await expect(count).toBeEmpty();
+    // The server has painted it, before the field is up.
+    await expect(count).toHaveText('0 / 500');
     // Told apart from the text of the field: it is not read on every key.
     await expect(count).toHaveAttribute('aria-hidden', 'true');
     const message = page.getByRole('textbox', { name: 'Message' });
@@ -905,5 +905,119 @@ test.describe('fud-dialog', () => {
     await email.press('Enter');
     await expect(dialog).toBeHidden();
     await expect(answer(page)).toHaveText('Invited: bob@example.com');
+  });
+});
+
+test.describe('the fields that hold a value of their own', () => {
+  const said = (page: Page, demo: string, at = 0): Locator => page.locator(`${demo} form`).nth(at).locator('p[role=status]');
+  const send = async (page: Page, demo: string, button: string): Promise<void> => page.locator(demo).getByRole('button', { name: button, exact: true }).click();
+  const open = async (page: Page, path: string): Promise<void> => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/components/${path}`);
+    await page.waitForLoadState('networkidle');
+  };
+
+  test('fud-select stops its form until one is chosen, and sends it', async ({ page }) => {
+    await open(page, 'select');
+    const country = page.getByRole('combobox', { name: 'Country' });
+    await send(page, 'demo-select', 'Save');
+    await expect(country).toHaveAttribute('aria-invalid', 'true');
+    await expect(country).toBeFocused();
+    await audit(page);
+    await country.selectOption('pt');
+    await send(page, 'demo-select', 'Save');
+    await expect(said(page, 'demo-select')).toHaveText('Saved: pt, at 16:00.');
+    await send(page, 'demo-select', 'Keep');
+    await expect(said(page, 'demo-select', 1)).toHaveText('Kept: en.');
+  });
+
+  test('fud-number sends numbers, and says its limit', async ({ page }) => {
+    await open(page, 'number');
+    const guests = page.getByRole('spinbutton', { name: 'Guests' });
+    await guests.fill('12');
+    await send(page, 'demo-number', 'Book');
+    await expect(guests).toHaveAttribute('aria-invalid', 'true');
+    await audit(page);
+    await guests.fill('4');
+    await page.getByRole('button', { name: 'More: Paid in advance' }).click();
+    await send(page, 'demo-number', 'Book');
+    await expect(said(page, 'demo-number')).toHaveText(/^Booked for 4, with 0?\.5 € in advance\.$/u);
+    await send(page, 'demo-number', 'Keep');
+    await expect(said(page, 'demo-number', 2)).toHaveText('Kept: 2.');
+  });
+
+  test("fud-number as a stepper is a basket, and its button goes off at the limit", async ({ page }) => {
+    await open(page, "number");
+    const bread = page.getByRole("spinbutton", { name: "Bread, 3 €" });
+    const less = page.locator("demo-number fud-number .step").filter({ has: page.locator("fud-button") });
+    await page.getByRole("button", { name: "Less: Bread, 3 €" }).click();
+    await page.getByRole("button", { name: "Less: Bread, 3 €" }).click();
+    await expect(bread).toHaveValue("0");
+    await expect(less.and(page.locator("[inert]"))).toHaveCount(1);
+    await audit(page);
+    await page.getByRole("button", { name: "More: Cheese, 7 €" }).click();
+    await send(page, "demo-number", "Order");
+    await expect(said(page, "demo-number", 1)).toHaveText("Ordered: 2 things, 14 €.");
+  });
+
+  test("fud-cards with several sends the list, and puts the rest off once there are enough", async ({ page }) => {
+    await open(page, "cards");
+    await send(page, "demo-cards", "Add");
+    await expect(page.getByRole("checkbox", { name: /^Breakfast/u })).toBeFocused();
+    await audit(page);
+    for (const name of ["Breakfast", "Parking", "A cot"]) await page.getByRole("checkbox", { name: new RegExp(`^${name}`, "u") }).check();
+    await expect(page.getByRole("checkbox", { name: /^Leave later/u })).toBeDisabled();
+    await send(page, "demo-cards", "Add");
+    await expect(said(page, "demo-cards", 1)).toHaveText("Added: breakfast, parking, cot.");
+  });
+
+  test('fud-date sends a date, and the server answers with it', async ({ page }) => {
+    await open(page, 'date');
+    const form = page.locator('demo-date form').first();
+    const input = (at: number): Locator => form.locator('fud-date').nth(at).locator('input');
+    await send(page, 'demo-date', 'Book');
+    await expect(input(0)).toHaveAttribute('aria-invalid', 'true');
+    await audit(page);
+    await input(0).fill('2027-01-15');
+    await input(1).fill('18:30');
+    await input(2).fill('2027-01-14T09:15');
+    await input(3).fill('2027-02');
+    await send(page, 'demo-date', 'Book');
+    await expect(said(page, 'demo-date')).toHaveText('Booked: January 15, 2027, at 18:30.');
+    await send(page, 'demo-date', 'Keep');
+    await expect(said(page, 'demo-date', 1)).toHaveText('Kept: 1990-05-17.');
+  });
+
+  test('fud-slider sends what is seen, moved or not', async ({ page }) => {
+    await open(page, 'slider');
+    await send(page, 'demo-slider', 'Search');
+    await expect(said(page, 'demo-slider')).toHaveText('Rooms up to 20 km, from 20 to 80 €.');
+    const from = page.getByRole('slider', { name: 'From: Price' });
+    await from.press('ArrowRight');
+    await expect(from).toHaveAttribute('aria-valuetext', '25 €');
+    const distance = page.getByRole('slider', { name: 'Distance' });
+    await distance.press('Home');
+    await send(page, 'demo-slider', 'Search');
+    await expect(distance).toHaveAttribute('aria-invalid', 'true');
+    await audit(page);
+    await distance.press('End');
+    await send(page, 'demo-slider', 'Search');
+    await expect(said(page, 'demo-slider')).toHaveText('Rooms up to 50 km, from 25 to 80 €.');
+    await send(page, 'demo-slider', 'Keep');
+    await expect(said(page, 'demo-slider', 1)).toHaveText('Kept: from 10 to 14.');
+  });
+
+  test('fud-color takes a code written in any way, and refuses what is no colour', async ({ page }) => {
+    await open(page, 'color');
+    const buttons = page.getByRole('textbox', { name: 'Colour of the buttons', exact: true });
+    await buttons.fill('red');
+    await send(page, 'demo-color', 'Save');
+    await expect(buttons).toHaveAttribute('aria-invalid', 'true');
+    await audit(page);
+    await buttons.fill('0F8');
+    await send(page, 'demo-color', 'Save');
+    await expect(said(page, 'demo-color')).toHaveText('Saved: #00ff88.');
+    await send(page, 'demo-color', 'Keep');
+    await expect(said(page, 'demo-color', 1)).toHaveText('Kept: #141413.');
   });
 });

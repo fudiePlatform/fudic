@@ -1,0 +1,10 @@
+# The dates of the examples of @fudic/ui.
+form bookingExample
+  validate-on blur input
+
+  day    date
+    required  "Choose the day you want us to come."
+  hour   str = "18:30"
+    required  "Choose an hour."
+  call   date?
+  month  date?

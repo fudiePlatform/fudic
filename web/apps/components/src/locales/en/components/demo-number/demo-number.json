@@ -1,0 +1,123 @@
+{
+  "demo-number": {
+    "eee66008": {
+      "source": "Booked for {guests}, with {deposit} € in advance.",
+      "translation": "Booked for {guests}, with {deposit} € in advance.",
+      "holes": {
+        "deposit": "deposit ?? 0",
+        "guests": "guests"
+      },
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 0
+    },
+    "84b0edd5": {
+      "source": "Ordered: {things} things, {total} €.",
+      "translation": "Ordered: {things} things, {total} €.",
+      "holes": {
+        "things": "things",
+        "total": "total"
+      },
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 1
+    },
+    "2d4598e9": {
+      "source": "Kept: {value}.",
+      "translation": "Kept: {value}.",
+      "holes": {
+        "value": "String(sent || \"-\")"
+      },
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 2
+    },
+    "a7e8a95a": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 3
+    },
+    "da176020": {
+      "source": "Guests",
+      "translation": "Guests",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 4
+    },
+    "2cf5919e": {
+      "source": "From 1 to 10.",
+      "translation": "From 1 to 10.",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 5
+    },
+    "5d1e79ea": {
+      "source": "Paid in advance",
+      "translation": "Paid in advance",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 6
+    },
+    "1439e0e9": {
+      "source": "With cents, if you want.",
+      "translation": "With cents, if you want.",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 7
+    },
+    "9c762d89": {
+      "source": "Book",
+      "translation": "Book",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 8
+    },
+    "8523a58a": {
+      "source": "Bread, 3 €",
+      "translation": "Bread, 3 €",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 9
+    },
+    "d4380755": {
+      "source": "Cheese, 7 €",
+      "translation": "Cheese, 7 €",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 10
+    },
+    "8a44fa33": {
+      "source": "Order",
+      "translation": "Order",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 11
+    },
+    "4b77057c": {
+      "source": "Nights",
+      "translation": "Nights",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 12
+    },
+    "6f434937": {
+      "source": "Keep",
+      "translation": "Keep",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 13
+    }
+  },
+  "tableForm.guests.max": {
+    "4fa07c22": {
+      "source": "Ten at most: call us and we will see.",
+      "translation": "Ten at most: call us and we will see.",
+      "where": "src/components/demo-number/demo-number.fudapi",
+      "at": 2
+    }
+  },
+  "tableForm.guests.min": {
+    "69e88a8c": {
+      "source": "There has to be somebody.",
+      "translation": "There has to be somebody.",
+      "where": "src/components/demo-number/demo-number.fudapi",
+      "at": 1
+    }
+  },
+  "tableForm.guests.required": {
+    "c4746f15": {
+      "source": "Say how many you are.",
+      "translation": "Say how many you are.",
+      "where": "src/components/demo-number/demo-number.fudapi",
+      "at": 0
+    }
+  }
+}

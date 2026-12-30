@@ -19,6 +19,7 @@
     type = "text",
     inputmode,
     value,
+    placeholder,
     help,
     error,
     required = false,
@@ -40,6 +41,11 @@
     inputmode?: "text" | "decimal" | "numeric" | "tel" | "email" | "url" | "search";
     /** What it starts with, and what a reset goes back to. With a control, the form says it. */
     value?: string;
+    /**
+     * An example of what goes in it: `name@example.com`. It goes away with the first key, so it is never the
+     * name of the field, nor what the user has to know: that is `label` and `help`.
+     */
+    placeholder?: string;
     /** A hint under the field, read after its name. */
     help?: string;
     /**
@@ -61,8 +67,8 @@
     /** The most characters it lets write. */
     maxlength?: number;
     /**
-     * The limit it counts up to: `480 / 500`, beside the help. Without it there is no counter. With a control, it
-     * comes with the first touch. It stops nobody: what does is `maxlength`, or the rule of your form. A screen reader hears it near the end.
+     * The limit it counts up to: `480 / 500`, beside the help. Without it there is no counter.
+     * It stops nobody: what does is `maxlength`, or the rule of your form. A screen reader hears it near the end.
      */
     counter?: number;
     /** The regular expression it has to match, for the rules of the browser. Say it in `help` too. */
@@ -127,6 +133,7 @@
         type=@type
         inputmode=@inputmode
         value=@value
+        placeholder=@placeholder
         required=@required
         disabled=@disabled
         readonly=@readonly

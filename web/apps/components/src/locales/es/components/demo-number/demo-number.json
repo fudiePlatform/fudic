@@ -1,0 +1,123 @@
+{
+  "demo-number": {
+    "eee66008": {
+      "source": "Booked for {guests}, with {deposit} € in advance.",
+      "translation": "Reservado para {guests}, con {deposit} € por adelantado.",
+      "holes": {
+        "deposit": "deposit ?? 0",
+        "guests": "guests"
+      },
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 0
+    },
+    "84b0edd5": {
+      "source": "Ordered: {things} things, {total} €.",
+      "translation": "Pedido: {things} cosas, {total} €.",
+      "holes": {
+        "things": "things",
+        "total": "total"
+      },
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 1
+    },
+    "2d4598e9": {
+      "source": "Kept: {value}.",
+      "translation": "Guardado: {value}.",
+      "holes": {
+        "value": "String(sent || \"-\")"
+      },
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 2
+    },
+    "a7e8a95a": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 3
+    },
+    "da176020": {
+      "source": "Guests",
+      "translation": "Personas",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 4
+    },
+    "2cf5919e": {
+      "source": "From 1 to 10.",
+      "translation": "De 1 a 10.",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 5
+    },
+    "5d1e79ea": {
+      "source": "Paid in advance",
+      "translation": "Pagado por adelantado",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 6
+    },
+    "1439e0e9": {
+      "source": "With cents, if you want.",
+      "translation": "Con céntimos, si quieres.",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 7
+    },
+    "9c762d89": {
+      "source": "Book",
+      "translation": "Reservar",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 8
+    },
+    "8523a58a": {
+      "source": "Bread, 3 €",
+      "translation": "Pan, 3 €",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 9
+    },
+    "d4380755": {
+      "source": "Cheese, 7 €",
+      "translation": "Queso, 7 €",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 10
+    },
+    "8a44fa33": {
+      "source": "Order",
+      "translation": "Pedir",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 11
+    },
+    "4b77057c": {
+      "source": "Nights",
+      "translation": "Noches",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 12
+    },
+    "6f434937": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-number/demo-number.fud",
+      "at": 13
+    }
+  },
+  "tableForm.guests.max": {
+    "4fa07c22": {
+      "source": "Ten at most: call us and we will see.",
+      "translation": "Diez como mucho: llámanos y lo vemos.",
+      "where": "src/components/demo-number/demo-number.fudapi",
+      "at": 2
+    }
+  },
+  "tableForm.guests.min": {
+    "69e88a8c": {
+      "source": "There has to be somebody.",
+      "translation": "Tiene que venir alguien.",
+      "where": "src/components/demo-number/demo-number.fudapi",
+      "at": 1
+    }
+  },
+  "tableForm.guests.required": {
+    "c4746f15": {
+      "source": "Say how many you are.",
+      "translation": "Di cuántos sois.",
+      "where": "src/components/demo-number/demo-number.fudapi",
+      "at": 0
+    }
+  }
+}

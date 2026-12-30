@@ -4,6 +4,7 @@
 <link rel="server" href="./demo-cards.fudapi">
 
 @code {
+  import type { Room } from "fudic:components/demo-cards/demo-cards";
   import { signal } from "@fudic/core";
 
   interface Option {
@@ -23,7 +24,19 @@
     { value: "card", label: t("Card"), help: t("You pay now.") },
     { value: "transfer", label: t("Bank transfer"), help: t("It takes two days to arrive.") },
   ];
+  const extras: Option[] = [
+    { value: "breakfast", label: t("Breakfast"), detail: "12 €", help: t("Until eleven.") },
+    { value: "parking", label: t("Parking"), detail: "10 €", help: t("Under the hotel.") },
+    { value: "late", label: t("Leave later"), detail: "20 €", help: t("At four, and not at twelve.") },
+    { value: "cot", label: t("A cot"), detail: t("Free"), help: t("For a baby up to two years old.") },
+  ];
   const kept = signal("");
+  const added = signal("");
+
+  // What the server answers is what it has received.
+  function done({ extras: list }: Room) {
+    added.set(t("Added: {list}.", { list: list.join(", ") }));
+  }
 
   // Without the forms of fudic, a form like any other: what is chosen travels under its name.
   function keep(event: Event) {
@@ -73,6 +86,13 @@
       <fud-submit>Send</fud-submit>
       <p role="status">@(planForm.$sent() ? "Your plan is on." : "")</p>
       <fud-summary .issues=@planForm.$issues()></fud-summary>
+    </form>
+
+    <form control=@roomForm form:=@addExtras @fudic:result=@done>
+      <fud-cards .label=@t("Extras") .options=@extras .multiple=@(true) .max=@(3) .required=@(true) .columns=2 .help=@t("Up to three.") control=@roomForm.extras></fud-cards>
+      <fud-submit>Add</fud-submit>
+      <p role="status">@added()</p>
+      <fud-summary .issues=@roomForm.$issues()></fud-summary>
     </form>
 
     <form @submit=@keep>

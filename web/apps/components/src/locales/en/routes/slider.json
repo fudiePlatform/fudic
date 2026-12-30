@@ -1,0 +1,238 @@
+{
+  "routes/slider.fud": {
+    "55948351": {
+      "source": "El primer formulario es de fudic y el segundo no. Lleva la distancia a cero para ver su error. El servidor contesta con lo que ha recibido.",
+      "translation": "The first form is fudic's and the second is not. Take the distance to zero to see its error. The server answers with what it has received.",
+      "where": "src/routes/slider.fud",
+      "at": 17
+    },
+    "83ff4293": {
+      "source": "Deslizador · Componentes de Fudic",
+      "translation": "Slider · Fudic components",
+      "where": "src/routes/slider.fud",
+      "at": 0
+    },
+    "c6ba6544": {
+      "source": "El deslizador de Fudic: una cantidad que se busca moviéndola, con un extremo o con dos.",
+      "translation": "Fudic's slider: an amount that is found by moving it, with one end or two.",
+      "where": "src/routes/slider.fud",
+      "at": 1
+    },
+    "88a6d300": {
+      "source": "Una cantidad que se busca moviéndola, o lo que hay entre dos.",
+      "translation": "An amount that is found by moving it, or what there is between two.",
+      "where": "src/routes/slider.fud",
+      "at": 2
+    },
+    "e0029032": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/slider.fud",
+      "at": 3
+    },
+    "592b9b92": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/slider.fud",
+      "at": 4
+    },
+    "ff8c5adb": {
+      "source": "Cuándo usarlo",
+      "translation": "When to use it",
+      "where": "src/routes/slider.fud",
+      "at": 5
+    },
+    "2b4d9f2f": {
+      "source": "Dos extremos",
+      "translation": "Two ends",
+      "where": "src/routes/slider.fud",
+      "at": 6
+    },
+    "c2d9ed15": {
+      "source": "La unidad",
+      "translation": "The unit",
+      "where": "src/routes/slider.fud",
+      "at": 7
+    },
+    "706bf1f4": {
+      "source": "Con un formulario de fudic",
+      "translation": "With a form of fudic",
+      "where": "src/routes/slider.fud",
+      "at": 8
+    },
+    "2ddb19e8": {
+      "source": "Sin él",
+      "translation": "Without one",
+      "where": "src/routes/slider.fud",
+      "at": 9
+    },
+    "71bed04c": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/slider.fud",
+      "at": 10
+    },
+    "1bd93bf2": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/slider.fud",
+      "at": 11
+    },
+    "cfd271f3": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/slider.fud",
+      "at": 12
+    },
+    "791cb1fe": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/slider.fud",
+      "at": 13
+    },
+    "7b25891e": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/slider.fud",
+      "at": 14
+    },
+    "4aec6f62": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/slider.fud",
+      "at": 15
+    },
+    "65d3e09a": {
+      "source": "Deslizador",
+      "translation": "Slider",
+      "where": "src/routes/slider.fud",
+      "at": 16
+    },
+    "4446085c": {
+      "source": "Cuando se busca a ojo: un volumen, una distancia, un presupuesto.",
+      "translation": "When it is found by eye: a volume, a distance, a budget.",
+      "where": "src/routes/slider.fud",
+      "at": 18
+    },
+    "6f01a9a8": {
+      "source": "Si importa el número exacto, usa <0>el campo de número</0>.",
+      "translation": "If the exact number matters, use <0>the number field</0>.",
+      "where": "src/routes/slider.fud",
+      "at": 19
+    },
+    "a5d5b134": {
+      "source": "Siempre tiene un valor, así que no hay <0>.required</0>.",
+      "translation": "It always has a value, so there is no <0>.required</0>.",
+      "where": "src/routes/slider.fud",
+      "at": 20
+    },
+    "90a91d8b": {
+      "source": "Con <0>.range</0> tiene dos: desde aquí hasta aquí. <1>.value</1> dice dónde empieza el primero y <2>.end</2> dónde empieza el segundo.",
+      "translation": "With <0>.range</0> it has two: from here to there. <1>.value</1> says where the first one starts and <2>.end</2> where the second one does.",
+      "where": "src/routes/slider.fud",
+      "at": 21
+    },
+    "1c3f2035": {
+      "source": "Ninguno pasa del otro: se para donde está.",
+      "translation": "Neither goes past the other: it stops where the other is.",
+      "where": "src/routes/slider.fud",
+      "at": 22
+    },
+    "d24ccc62": {
+      "source": "Al pulsar en la barra va el más cercano.",
+      "translation": "On pressing the bar, the nearest one goes there.",
+      "where": "src/routes/slider.fud",
+      "at": 23
+    },
+    "b2b4fefa": {
+      "source": "Aunque estén juntos, siempre se pueden separar.",
+      "translation": "Even when they are together, they can always be parted.",
+      "where": "src/routes/slider.fud",
+      "at": 24
+    },
+    "ff86e8df": {
+      "source": "<0>.unit</0> sale al lado de la cantidad, <1>20 €</1>, y la dice también el lector de pantalla. Di los límites en <2>.help</2>.",
+      "translation": "<0>.unit</0> goes beside the amount, <1>20 €</1>, and the screen reader says it too. Say the limits in <2>.help</2>.",
+      "where": "src/routes/slider.fud",
+      "at": 25
+    },
+    "d8a0d632": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "The form is <0>declared once</0>, with its rules and the function that receives it:",
+      "where": "src/routes/slider.fud",
+      "at": 26
+    },
+    "b82cae0d": {
+      "source": "Con un extremo, su campo es un número. Con dos, una lista de números, <0>u16[]</0>: el primero es el menor.",
+      "translation": "With one end, its field is a number. With two, a list of numbers, <0>u16[]</0>: the first one is the lowest.",
+      "where": "src/routes/slider.fud",
+      "at": 27
+    },
+    "acaa80d7": {
+      "source": "Si el formulario no dice dónde empiezan, empiezan donde digan <0>.value</0> y <1>.end</1>. Eso es lo que se envía, aunque nadie los mueva.",
+      "translation": "If the form does not say where they start, they start where <0>.value</0> and <1>.end</1> say. That is what is sent, even if nobody moves them.",
+      "where": "src/routes/slider.fud",
+      "at": 28
+    },
+    "373e1fab": {
+      "source": "Escribe su <0>name</0> en la etiqueta del componente, sin punto. Con dos extremos lo envía dos veces: <1>hours=10&hours=14</1>.",
+      "translation": "Write its <0>name</0> on the tag of the component, with no dot. With two ends it sends it twice: <1>hours=10&hours=14</1>.",
+      "where": "src/routes/slider.fud",
+      "at": 29
+    },
+    "496654d0": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto se mueve.",
+      "translation": "What your server says goes in <0>.error</0>, and it goes away as soon as it is moved.",
+      "where": "src/routes/slider.fud",
+      "at": 30
+    },
+    "f8dd39b9": {
+      "source": "Con las flechas va paso a paso, y con Inicio y Fin, a los extremos.",
+      "translation": "With the arrows it goes step by step, and with Home and End, to its limits.",
+      "where": "src/routes/slider.fud",
+      "at": 31
+    },
+    "909f18f4": {
+      "source": "Con dos, el tabulador para en cada uno, y se llaman distinto: «Desde: Precio» y «Hasta: Precio».",
+      "translation": "With two, the Tab key stops in each one, and their names are different: “From: Price” and “To: Price”.",
+      "where": "src/routes/slider.fud",
+      "at": 32
+    },
+    "e1d0cb75": {
+      "source": "El lector de pantalla dice la cantidad con su unidad.",
+      "translation": "The screen reader says the amount with its unit.",
+      "where": "src/routes/slider.fud",
+      "at": 33
+    },
+    "8e9e2817": {
+      "source": "Se coge en 44 píxeles de alto, aunque la barra sea fina.",
+      "translation": "It is taken in 44 pixels of height, though the bar is thin.",
+      "where": "src/routes/slider.fud",
+      "at": 34
+    },
+    "aa48447f": {
+      "source": "Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "The server paints all of it, with its value. Its code runs when somebody touches it or when the form is sent, <0>not when the page loads</0>.",
+      "where": "src/routes/slider.fud",
+      "at": 35
+    },
+    "25115e0a": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
+      "where": "src/routes/slider.fud",
+      "at": 36
+    },
+    "0565d48f": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Rules</0>: the ones that come made, and your own.",
+      "where": "src/routes/slider.fud",
+      "at": 37
+    },
+    "891b68ca": {
+      "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
+      "translation": "<0>Result and error</0>: <1>fudic:result</1> and <2>fudic:error</2>.",
+      "where": "src/routes/slider.fud",
+      "at": 38
+    }
+  }
+}

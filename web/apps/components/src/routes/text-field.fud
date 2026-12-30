@@ -31,6 +31,7 @@
         <li><a href="#native">Sin él</a></li>
         <li><a href="#limit">El límite de caracteres</a></li>
         <li><a href="#label">La etiqueta</a></li>
+        <li><a href="#placeholder">Un ejemplo dentro del campo</a></li>
         <li><a href="#password">Una contraseña</a></li>
         <li><a href="#accessibility">Accesibilidad</a></li>
         <li><a href="#props">Props</a></li>
@@ -111,6 +112,12 @@
   .type="tel"
   .autocomplete="tel"
   .help="Only if something goes wrong with your order."&gt;&lt;/fud-text-field&gt;</code></pre></ui-code>
+
+<h2 id="placeholder">Un ejemplo dentro del campo</h2>
+<ul>
+  <li><code>.placeholder</code> enseña cómo es lo que se escribe: <code>name@@example.com</code>. Es solo un ejemplo: no se envía.</li>
+  <li>Se va con la primera letra, así que nunca sustituye a la etiqueta. Lo que haya que saber para rellenar el campo va en <code>.help</code>, que se queda.</li>
+</ul>
 
 <h2 id="password">Una contraseña</h2>
 <ul>

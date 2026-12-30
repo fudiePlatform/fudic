@@ -1,0 +1,273 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+<link rel="component" href="../../actions/fud-button/fud-button.fud">
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+
+@code {
+  /**
+   * An amount, that is written or taken up and down with two buttons, held to go faster. For what only
+   * looks like a number, as a phone, a card or a postcode, there is `fud-text-field` with its `inputmode`.
+   *
+   * For a few of something, as in a basket, `.variant="stepper"`: the amount goes between its two buttons,
+   * and it is not written, so a phone opens no keyboard.
+   *
+   * With the forms of fudic, give it its field, any of the number types: `control=@booking.guests`. In any
+   * other form, write its `name` on the tag, and the rules of the browser —`required`, `min`, `max`,
+   * `step`— stop the form and say what is wrong in the language of the page.
+   *
+   * A unit goes in `slot="start"` or `slot="end"`: `<span slot="end">€</span>`.
+   */
+  import type { Control } from "@fudic/forms";
+
+  const {
+    ctrl,
+    label,
+    variant = "field",
+    value,
+    min,
+    max,
+    step = 1,
+    placeholder,
+    help,
+    error,
+    required = false,
+    disabled = false,
+    readonly = false,
+    autocomplete,
+  } = props<{
+    /** The field of a form of fudic, a number. It is written `control=@booking.guests`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What the field asks for. Without it, write yours outside: `<label for="guests">`, with that `id` on the tag. */
+    label?: string;
+    /** `field` is written, as wide as its form. `stepper` is − 2 +: as wide as it needs, only taken up and down, and never empty. */
+    variant?: "field" | "stepper";
+    /** What it starts with, and what a reset goes back to. Without it, it is empty, that is not 0; a `stepper` starts at its `min`, or at 0. With a control, the form says it. */
+    value?: number;
+    /** The least it takes. The buttons stop there. */
+    min?: number;
+    /** The most it takes. The buttons stop there. */
+    max?: number;
+    /** How much each press adds or takes, and what it is a multiple of: `0.01` for a price with cents. */
+    step?: number;
+    /** An example of what goes in it. It goes away with the first key, so it is never the name of the field, nor what the user has to know. */
+    placeholder?: string;
+    /** A hint under the field, read after its name. Say the limits here. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user edits the field. */
+    error?: string;
+    /** It has to be filled in. The label gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nobody changes it, and it is not sent. */
+    disabled?: boolean;
+    /** It is read and sent, and nobody changes it: it has no buttons. */
+    readonly?: boolean;
+    /** What the browser may fill in: `bday-year`, `transaction-amount`… (WCAG 1.3.5). */
+    autocomplete?: string;
+  }>();
+
+  let field: HTMLInputElement | null = null;
+  let waiting: ReturnType<typeof setTimeout> | undefined;
+  let held = false;
+
+  const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
+
+  /** The next one on that side, counted from where the browser counts, and never past a limit. */
+  function next(from: number, base: number, up: boolean) {
+    // A little is left over in a division with decimals: 0.15 / 0.05 is not 3.
+    const steps = (from - base) / step;
+    let to = up ? Math.floor(steps + 1e-6) + 1 : Math.ceil(steps - 1e-6) - 1;
+    if (max !== undefined) to = Math.min(to, Math.floor((max - base) / step + 1e-6));
+    if (min !== undefined) to = Math.max(to, 0);
+    return (base + to * step).toFixed(Math.max(decimals(step), decimals(base)));
+  }
+
+  /** One press, as if the user had written it: the form and the page hear it the same way. */
+  function move(up: boolean) {
+    if (field === null) return;
+    const to = next(Number(field.value), min ?? Number(field.defaultValue), up);
+    if (field.value !== "" && Number(field.value) === Number(to)) return letGo();
+    field.value = to;
+    field.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  /** A `stepper` is not written. Chrome says that the arrows insert a text, so what is asked is the key. */
+  function key(event: KeyboardEvent) {
+    if (variant !== "stepper" || event.ctrlKey || event.metaKey) return;
+    if (event.key.length === 1 || event.key === "Backspace" || event.key === "Delete") event.preventDefault();
+  }
+
+  /** Nor pasted, nor cut. */
+  function paste(event: InputEvent) {
+    if (variant === "stepper" && /^(insertFrom|delete)/.test(event.inputType)) event.preventDefault();
+  }
+
+  /** Held, it goes on by itself until it is let go. */
+  function hold(event: PointerEvent, up: boolean) {
+    if (event.button !== 0) return;
+    held = false;
+    const again = () => {
+      if (field === null || !field.isConnected) return;
+      held = true;
+      waiting = setTimeout(again, 75);
+      move(up);
+    };
+    waiting = setTimeout(again, 450);
+  }
+
+  function letGo() {
+    clearTimeout(waiting);
+  }
+
+  /** The click that ends a long press is part of it. */
+  function press(up: boolean) {
+    if (!held) move(up);
+    held = false;
+  }
+}
+
+<head>
+  <style>
+    /* The two buttons of the browser are small and only for a mouse: there are two of our own. */
+    input {
+      appearance: textfield;
+      font-variant-numeric: tabular-nums;
+    }
+    input::-webkit-inner-spin-button,
+    input::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+    /* Drawn smaller than a finger, so they are apart: neither takes the presses of the other. */
+    .steps {
+      display: flex;
+      gap: var(--guide-space-4);
+      flex: none;
+      margin-inline-end: calc(-1 * var(--guide-space-1));
+      touch-action: manipulation;
+    }
+    /* − 2 +: the amount in the middle, with as much at each side as a finger needs. */
+    .stepper {
+      inline-size: fit-content;
+      gap: 0;
+      padding: 0;
+    }
+    .stepper .steps {
+      display: contents;
+    }
+    .stepper .step {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.625rem;
+      touch-action: manipulation;
+    }
+    .stepper .step:first-child {
+      order: -1;
+    }
+    /* There is no more on that side. */
+    .step[inert] {
+      opacity: 0.4;
+    }
+    .stepper input {
+      flex: none;
+      inline-size: 3.5rem;
+      font-weight: var(--guide-weight-bold);
+      text-align: center;
+      caret-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<fud-number>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field">
+    @if (label !== undefined) {
+      <label for="field" part="label">
+        @label
+        @if (required) {
+          <span class="required" aria-hidden="true">*</span>
+        }
+      </label>
+    }
+    <div class=@(variant === "stepper" ? "box stepper" : "box") part="box">
+      <slot name="start"></slot>
+      <input
+        ref=@field
+        id="field"
+        part="input"
+        type="number"
+        inputmode=@(variant === "stepper" ? "none" : min === undefined || min < 0 ? undefined : step % 1 === 0 ? "numeric" : "decimal")
+        value=@(variant === "stepper" ? value ?? min ?? 0 : value)
+        data-least=@(variant === "stepper" ? min ?? 0 : undefined)
+        min=@min
+        max=@max
+        step=@step
+        placeholder=@(variant === "stepper" ? undefined : placeholder)
+        required=@required
+        disabled=@disabled
+        readonly=@readonly
+        autocomplete=@autocomplete
+        aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+        aria-describedby="help said"
+        @keydown=@key
+        @beforeinput=@paste
+        control=@ctrl>
+      <slot name="end"></slot>
+      @if (!readonly) {
+        <div class="steps">
+          <span class="step" data-off-at=@(variant === "stepper" ? min : undefined)>
+            <fud-button
+              tabindex="-1"
+              exportparts="button: step"
+              .variant="ghost"
+              .size="sm"
+              .label=@(label === undefined ? t("Less") : t("Less: {label}", { label }))
+              .disabled=@disabled
+              @pointerdown=@((event) => hold(event, false))
+              @pointerup=@letGo
+              @pointerleave=@letGo
+              @pointercancel=@letGo
+              @click=@(() => press(false))>
+              <fud-icon .name="minus" .size="md"></fud-icon>
+            </fud-button>
+          </span>
+          <span class="step" data-off-at=@(variant === "stepper" ? max : undefined)>
+            <fud-button
+              tabindex="-1"
+              exportparts="button: step"
+              .variant="ghost"
+              .size="sm"
+              .label=@(label === undefined ? t("More") : t("More: {label}", { label }))
+              .disabled=@disabled
+              @pointerdown=@((event) => hold(event, true))
+              @pointerup=@letGo
+              @pointerleave=@letGo
+              @pointercancel=@letGo
+              @click=@(() => press(true))>
+              <fud-icon .name="plus" .size="md"></fud-icon>
+            </fud-button>
+          </span>
+        </div>
+      }
+    </div>
+    <div class="room">
+      <span id="help" class="help" part="help">@help</span>
+      <fud-error
+        id="said"
+        part="error"
+        data-value-missing=@t("Fill in this field.")
+        data-bad-input=@t("Write a number.")
+        data-range-underflow=@(min === undefined ? undefined : t("The minimum is {n}.", { n: min }))
+        data-range-overflow=@(max === undefined ? undefined : t("The maximum is {n}.", { n: max }))
+        data-step-mismatch=@t("It goes in steps of {n}.", { n: step })
+        error=@ctrl>@error</fud-error>
+    </div>
+  </template>
+</fud-number>

@@ -96,4 +96,40 @@ describe('a bound field, as the server paints it', () => {
     expect(componentHtml(render, 'x-f', { ctrl: of('x'), type: 'text' })).toContain('<input type="text" value="x">');
     expect(componentHtml(render, 'x-f', { ctrl: of('x'), type: 'password' })).toContain('<input type="password">');
   });
+
+  it('puts the two sliders of a stretch where the list says, or where their author did', () => {
+    const two = '<p><input type="range" data-ranges value=@value control=@ctrl><input type="range" value="80"></p>';
+    const places = (html: string): string[] => [...html.matchAll(/value="(\d+)"/gu)].map(([, v]) => v!);
+    expect(places(paint(two, of([30, 40]), { value: 20 }))).toEqual(['30', '40']);
+    expect(places(paint(two, of([]), { value: 20 }))).toEqual(['20', '80']);
+    expect(places(paint(two, undefined, { value: 20 }))).toEqual(['20', '80']);
+    expect(places(paint('<p><input type="range" data-ranges control=@ctrl></p>', of(7)))).toEqual(['7']);
+  });
+
+  it('says it too in the element that shows it, or leaves what its author wrote', () => {
+    const shown = '<input control=@ctrl><b data-shown="km">own</b><i data-count="9">@value</i><u>x</u>';
+    expect(paint(shown, of('Ana'), { value: 'own' })).toContain('<b data-shown="km">Ana km</b><i data-count="9">3 / 9</i><u>x</u>');
+    expect(paint(shown, undefined, { value: 'own' })).toContain('<b data-shown="km">own</b><i data-count="9">own</i>');
+    expect(paint('<input control=@ctrl><input type="color" data-shown>', of('#a9472a'))).toContain('<input type="color" data-shown="" value="#a9472a">');
+    // With no field, there is nothing to say.
+    expect(paint('<b data-shown="km">own</b>', of('Ana'))).toContain('>own</b>');
+  });
+
+  it('ticks the options of a group that may be one or several', () => {
+    const options = '<fieldset data-choices control=@ctrl>@foreach (const v of ["a", "b", "c"]) key (v) { <input type=@type value=@v checked=@(v === value)> }</fieldset>';
+    const chosen = (html: string): string[] => [...html.matchAll(/value="(\w)" checked=""/gu)].map(([, v]) => v!);
+    expect(chosen(paint(options, of(['a', 'c']), { type: 'checkbox', value: 'b' }))).toEqual(['a', 'c']);
+    expect(chosen(paint(options, of('c'), { type: 'radio', value: 'b' }))).toEqual(['c']);
+    expect(chosen(paint(options, undefined, { type: 'radio', value: 'b' }))).toEqual(['b']);
+    expect(chosen(paint('<fieldset data-choices control=@ctrl><input type="checkbox"></fieldset>', of([])))).toEqual([]);
+  });
+
+  it('puts out of use what is of none at the limit of its field, that is never empty', () => {
+    const stepper = '<input type="number" value=@value data-least="1" control=@ctrl><b data-off-at="1"></b><i data-off-at=@type></i>';
+    expect(paint(stepper, of(null))).toContain('value="1"');
+    expect(paint(stepper, of(null))).toContain('<b data-off-at="1" inert="">');
+    expect(paint(stepper, of(3), { type: '3' })).toContain('<b data-off-at="1"></b><i data-off-at="3" inert="">');
+    expect(paint(stepper, undefined, { value: 1 })).toContain('<b data-off-at="1" inert=""></b><i></i>');
+    expect(paint('<input type="number" control=@ctrl><b data-off-at="1"></b>', undefined)).toContain('<b data-off-at="1"></b>');
+  });
 });

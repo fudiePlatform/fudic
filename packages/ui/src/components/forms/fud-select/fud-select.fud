@@ -1,0 +1,130 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
+@code {
+  /**
+   * One of many things, in a list that opens. Up to about seven, `fud-radio` leaves all of them in
+   * sight; to write and find it among hundreds, there is a combobox.
+   *
+   * It is the list of the browser: on a phone, the one its user knows. The page listens to its `change`,
+   * and `$value` is the `value` of the option chosen: `@change=@choose($value)`.
+   *
+   * With the forms of fudic, give it its field: `control=@address.country`. In any other form, write its
+   * `name` on the tag.
+   */
+  import type { Control } from "@fudic/forms";
+
+  /** One of the things to choose. */
+  interface SelectOption {
+    /** What is sent when it is chosen. */
+    value: string;
+    /** What it says. */
+    label: string;
+    /** Nobody can choose it. */
+    disabled?: boolean;
+  }
+
+  /** Some of them, under a title nobody chooses. */
+  interface SelectGroup {
+    /** The title of the group. */
+    label: string;
+    /** What there is in it. */
+    options: readonly SelectOption[];
+  }
+
+  const { ctrl, label, options = [], groups = [], value, placeholder, help, error, required = false, disabled = false, autocomplete } = props<{
+    /** The field of a form of fudic, a `string`. It is written `control=@address.country`, as on a `<select>`. */
+    ctrl?: Control<unknown>;
+    /** What is asked. Without it, write yours outside: `<label for="country">`, with that `id` on the tag. */
+    label?: string;
+    /** What there is to choose, in its order. */
+    options?: readonly SelectOption[];
+    /** What there is to choose, in groups with their title. With `options` too, those go first. */
+    groups?: readonly SelectGroup[];
+    /** The one it starts with, and the one a reset goes back to. Without it, the `placeholder`, or the first. With a control, the form says it. */
+    value?: string;
+    /** What it says while none is chosen: `Choose a country`. Without it, the first option is chosen from the start. */
+    placeholder?: string;
+    /** A hint under the field, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses. */
+    error?: string;
+    /** One has to be chosen for its form to be sent: give it a `placeholder`, or there is always one. The label gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nobody changes it, and it is not sent. */
+    disabled?: boolean;
+    /** What the browser may fill in: `country`, `language`… (WCAG 1.3.5). */
+    autocomplete?: string;
+  }>();
+}
+
+<head>
+  <style>
+    select {
+      box-sizing: border-box;
+      min-block-size: 2.75rem;
+      text-overflow: ellipsis;
+    }
+    /* None is chosen yet: it says what a placeholder says, and in its colour. */
+    select:has(> option[value=""]:checked) {
+      color: var(--guide-muted);
+    }
+    /* The list is not grey for that. */
+    option,
+    optgroup {
+      color: var(--guide-text);
+      background: var(--guide-surface);
+    }
+    option:disabled {
+      color: var(--guide-muted);
+    }
+    select[aria-invalid="true"] {
+      border-color: var(--guide-danger);
+    }
+  </style>
+</head>
+
+<fud-select>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label select field">
+    @if (label !== undefined) {
+      <label for="field" part="label">
+        @label
+        @if (required) {
+          <span class="required" aria-hidden="true">*</span>
+        }
+      </label>
+    }
+    <select
+      id="field"
+      part="select"
+      value=@value
+      required=@required
+      disabled=@disabled
+      autocomplete=@autocomplete
+      aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+      aria-describedby="help said"
+      control=@ctrl>
+      @if (placeholder !== undefined) {
+        <option value="" hidden=@required>@placeholder</option>
+      }
+      @foreach (const option of options) key (option.value) {
+        <option value=@option.value disabled=@option.disabled>@option.label</option>
+      }
+      @foreach (const group of groups) key (group.label) {
+        <optgroup label=@group.label>
+          @foreach (const option of group.options) key (option.value) {
+            <option value=@option.value disabled=@option.disabled>@option.label</option>
+          }
+        </optgroup>
+      }
+    </select>
+    <div class="room">
+      <span id="help" class="help" part="help">@help</span>
+      <fud-error id="said" part="error" data-value-missing=@t("Choose one to go on.") error=@ctrl>@error</fud-error>
+    </div>
+  </template>
+</fud-select>

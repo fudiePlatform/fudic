@@ -1,0 +1,111 @@
+{
+  "bookingForm.day.required": {
+    "6c2603c4": {
+      "source": "Choose the day you want us to come.",
+      "translation": "Elige el día que quieres que vayamos.",
+      "where": "src/components/demo-date/demo-date.fudapi",
+      "at": 0
+    }
+  },
+  "bookingForm.hour.required": {
+    "a74ce4c2": {
+      "source": "Choose an hour.",
+      "translation": "Elige una hora.",
+      "where": "src/components/demo-date/demo-date.fudapi",
+      "at": 1
+    }
+  },
+  "demo-date": {
+    "7aff84b1": {
+      "source": "Booked: {day}, at {hour}.",
+      "translation": "Reservado: {day}, a las {hour}.",
+      "holes": {
+        "day": "format(day, long)",
+        "hour": "hour"
+      },
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 0
+    },
+    "602f2ceb": {
+      "source": "Kept: {day}.",
+      "translation": "Guardado: {day}.",
+      "holes": {
+        "day": "String(sent)"
+      },
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 1
+    },
+    "fb531cd7": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 2
+    },
+    "db5d41e4": {
+      "source": "Day of the visit",
+      "translation": "Día de la visita",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 3
+    },
+    "f0fb7b78": {
+      "source": "Choose a day",
+      "translation": "Elige un día",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 4
+    },
+    "86e11aa1": {
+      "source": "We come every day of the week.",
+      "translation": "Vamos todos los días de la semana.",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 5
+    },
+    "ae5565e2": {
+      "source": "Hour",
+      "translation": "Hora",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 6
+    },
+    "942893ff": {
+      "source": "When can we call you?",
+      "translation": "¿Cuándo te podemos llamar?",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 7
+    },
+    "42cc3c64": {
+      "source": "Choose a day and an hour",
+      "translation": "Elige un día y una hora",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 8
+    },
+    "ba569926": {
+      "source": "Month of the bill",
+      "translation": "Mes de la factura",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 9
+    },
+    "a2c4c305": {
+      "source": "Choose a month",
+      "translation": "Elige un mes",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 10
+    },
+    "bb840e54": {
+      "source": "Book",
+      "translation": "Reservar",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 11
+    },
+    "8f8b6438": {
+      "source": "Birthday",
+      "translation": "Cumpleaños",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 12
+    },
+    "1aacd79f": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-date/demo-date.fud",
+      "at": 13
+    }
+  }
+}

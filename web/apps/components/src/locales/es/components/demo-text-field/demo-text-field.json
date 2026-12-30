@@ -28,47 +28,53 @@
       "where": "src/components/demo-text-field/demo-text-field.fud",
       "at": 3
     },
+    "52a39058": {
+      "source": "name@example.com",
+      "translation": "nombre@example.com",
+      "where": "src/components/demo-text-field/demo-text-field.fud",
+      "at": 4
+    },
     "3f38dbe1": {
       "source": "We only write to confirm your account.",
       "translation": "Solo te escribimos para confirmar tu cuenta.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 4
+      "at": 5
     },
     "c1bdc7d7": {
       "source": "Sign up",
       "translation": "Darse de alta",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 5
+      "at": 6
     },
     "2ad570de": {
       "source": "You are signed up.",
       "translation": "Ya tienes tu cuenta.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 6
+      "at": 7
     },
     "3ce555d4": {
       "source": "Name",
       "translation": "Nombre",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 7
+      "at": 8
     },
     "dd5af1b8": {
       "source": "Price",
       "translation": "Precio",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 8
+      "at": 9
     },
     "6e2e4c57": {
       "source": "A whole number.",
       "translation": "Un número entero.",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 9
+      "at": 10
     },
     "1f999667": {
       "source": "Book",
       "translation": "Reservar",
       "where": "src/components/demo-text-field/demo-text-field.fud",
-      "at": 10
+      "at": 11
     }
   },
   "signupForm.email.pattern": {

@@ -1,0 +1,116 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-slider/demo-slider.fud">
+
+<head>
+  <title>Deslizador · Componentes de Fudic</title>
+  <meta name="description" content="El deslizador de Fudic: una cantidad que se busca moviéndola, con un extremo o con dos.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Deslizador · Componentes de Fudic">
+  <meta property="og:description" content="Una cantidad que se busca moviéndola, o lo que hay entre dos.">
+  <meta property="og:url" content="https://fudic.dev/components/slider">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("slider")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlo</a></li>
+        <li><a href="#range">Dos extremos</a></li>
+        <li><a href="#unit">La unidad</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Deslizador</h1>
+
+<p class="lede">Una cantidad que se busca moviéndola, o lo que hay entre dos.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>El primer formulario es de fudic y el segundo no. Lleva la distancia a cero para ver su error. El servidor contesta con lo que ha recibido.</p>
+
+<div class="live"><demo-slider></demo-slider></div>
+
+<ui-code>@render fudSliderCode()</ui-code>
+
+<h2 id="when">Cuándo usarlo</h2>
+<ul>
+  <li>Cuando se busca a ojo: un volumen, una distancia, un presupuesto.</li>
+  <li>Si importa el número exacto, usa <a href="/components/number">el campo de número</a>.</li>
+  <li>Siempre tiene un valor, así que no hay <code>.required</code>.</li>
+</ul>
+
+<h2 id="range">Dos extremos</h2>
+<p>Con <code>.range</code> tiene dos: desde aquí hasta aquí. <code>.value</code> dice dónde empieza el primero y <code>.end</code> dónde empieza el segundo.</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-slider
+  name="price"
+  .label="Price"
+  .range=@@(true)
+  .max=@@(200)
+  .value=@@(20)
+  .end=@@(80)
+  .unit="€"&gt;&lt;/fud-slider&gt;</code></pre></ui-code>
+
+<ul>
+  <li>Ninguno pasa del otro: se para donde está.</li>
+  <li>Al pulsar en la barra va el más cercano.</li>
+  <li>Aunque estén juntos, siempre se pueden separar.</li>
+</ul>
+
+<h2 id="unit">La unidad</h2>
+<p><code>.unit</code> sale al lado de la cantidad, <code>20 €</code>, y la dice también el lector de pantalla. Di los límites en <code>.help</code>.</p>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-slider/demo-slider.fudapi">@render filterForm()</ui-code>
+
+<ul>
+  <li>Con un extremo, su campo es un número. Con dos, una lista de números, <code>u16[]</code>: el primero es el menor.</li>
+  <li>Si el formulario no dice dónde empiezan, empiezan donde digan <code>.value</code> y <code>.end</code>. Eso es lo que se envía, aunque nadie los mueva.</li>
+</ul>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en la etiqueta del componente, sin punto. Con dos extremos lo envía dos veces: <code>hours=10&amp;hours=14</code>.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto se mueve.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Con las flechas va paso a paso, y con Inicio y Fin, a los extremos.</li>
+  <li>Con dos, el tabulador para en cada uno, y se llaman distinto: «Desde: Precio» y «Hasta: Precio».</li>
+  <li>El lector de pantalla dice la cantidad con su unidad.</li>
+  <li>Se coge en 44 píxeles de alto, aunque la barra sea fina.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudSliderContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
+</ul>

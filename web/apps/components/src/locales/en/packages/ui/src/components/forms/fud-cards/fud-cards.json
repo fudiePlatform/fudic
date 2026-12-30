@@ -4,7 +4,19 @@
       "source": "Choose one to go on.",
       "translation": "Choose one to go on.",
       "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.fud",
+      "at": 2
+    },
+    "02624130": {
+      "source": "Required",
+      "translation": "Required",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.fud",
       "at": 0
+    },
+    "ab70bd0a": {
+      "source": "Choose at least one to go on.",
+      "translation": "Choose at least one to go on.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.fud",
+      "at": 1
     }
   }
 }

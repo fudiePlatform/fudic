@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { arr, asDeclared, bool, date, file, form, group, onFilled, str, u8 } from '../src/contract/index.js';
-import { declaredOf, filledForms, fillForm, formIn } from '../src/index.js';
+import { declaredOf, filledForms, fillForm, formIn, shownOf } from '../src/index.js';
 import type { AnyForm } from '../src/index.js';
 
 const DAY = new Date(Date.UTC(2026, 11, 30));
@@ -36,6 +36,14 @@ describe('a form the page fills', () => {
     own.name.set('Eva');
     own.$reset();
     expect(own.name()).toBe('Ana');
+  });
+
+  it('paints with them a date, several boxes and what a component shows of its field', () => {
+    const own = fillForm({}, 'person', person, ANA);
+    expect(declaredOf(own.born, 'date')).toBe('2026-12-30');
+    expect(declaredOf(own.tags)).toEqual(['a', 'b']);
+    expect(shownOf(own.age, 'data-shown', 'km')).toBe('41 km');
+    expect(shownOf(own.name, 'data-count', 10)).toBe('3 / 10');
   });
 
   it('is of that page alone', () => {

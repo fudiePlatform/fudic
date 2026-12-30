@@ -1,0 +1,30 @@
+form tableForm
+  validate-on blur input
+
+  guests   u8 = 2
+    required  "Say how many you are."
+    min 1     "There has to be somebody."
+    max 10    "Ten at most: call us and we will see."
+  deposit  f64?
+
+type Table
+  guests   u8
+  deposit  f64?
+
+# Receives the numbers, and answers with them.
+post bookTable
+  form tableForm
+  -> Table
+
+form basketForm
+  bread   u8 = 2
+  cheese  u8 = 1
+
+type Basket
+  things  u16
+  total   u16
+
+# Receives the basket, and answers with how much it is.
+post orderBasket
+  form basketForm
+  -> Basket

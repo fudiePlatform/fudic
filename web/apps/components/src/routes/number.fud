@@ -1,0 +1,127 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-number/demo-number.fud">
+
+<head>
+  <title>Número · Componentes de Fudic</title>
+  <meta name="description" content="El campo de número de Fudic: una cantidad, con sus dos botones, sus límites y su error.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Número · Componentes de Fudic">
+  <meta property="og:description" content="Una cantidad, que se escribe o se sube y se baja con dos botones.">
+  <meta property="og:url" content="https://fudic.dev/components/number">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("number")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlo</a></li>
+        <li><a href="#buttons">Los dos botones</a></li>
+        <li><a href="#stepper">Con el valor en medio</a></li>
+        <li><a href="#unit">La unidad</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Número</h1>
+
+<p class="lede">Una cantidad, que se escribe o se sube y se baja con dos botones.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>Los dos primeros formularios son de fudic, y el último no. Escribe un 12 en el primero para ver su error. El segundo es un carrito. El servidor contesta con los números que ha recibido.</p>
+
+<div class="live"><demo-number></demo-number></div>
+
+<ui-code>@render fudNumberCode()</ui-code>
+
+<h2 id="when">Cuándo usarlo</h2>
+<ul>
+  <li>Para algo que se cuenta o se mide: personas, noches, un precio.</li>
+  <li>No para lo que solo parece un número. Un teléfono, una tarjeta o un código postal van en <a href="/components/text-field">un campo de texto</a> con <code>.inputmode="numeric"</code>.</li>
+  <li>Si da igual el número exacto, <a href="/components/slider">un deslizador</a> es más rápido.</li>
+</ul>
+
+<h2 id="buttons">Los dos botones</h2>
+<ul>
+  <li>Cada pulsación suma o resta un <code>.step</code>, y nunca pasa de <code>.min</code> ni de <code>.max</code>.</li>
+  <li>Si se dejan pulsados, siguen solos.</li>
+  <li>Con decimales cuentan bien: de 0,05 en 0,05, después de 1,10 va 1,15.</li>
+</ul>
+
+<h2 id="stepper">Con el valor en medio</h2>
+<p>Para pedir unos pocos, como en un carrito: − 2 +. Es el mismo campo con <code>.variant="stepper"</code>.</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-number
+  .label="Bread, 3 €"
+  .variant="stepper"
+  .min=@@(0)
+  .max=@@(9)
+  control=@@basketForm.bread&gt;&lt;/fud-number&gt;</code></pre></ui-code>
+
+<ul>
+  <li>El valor no se escribe: en el móvil no se abre el teclado. Con el teclado se cambia con las flechas.</li>
+  <li>Ocupa lo justo, y no todo el ancho.</li>
+  <li>Nunca está vacío: empieza en <code>.min</code>, o en 0.</li>
+  <li>Al llegar a un límite, ese botón se apaga.</li>
+  <li>Para cantidades grandes usa el otro: escribir 40 es más rápido que pulsar cuarenta veces.</li>
+</ul>
+
+<h2 id="unit">La unidad</h2>
+<p>Va dentro del campo, en <code>slot="end"</code> o en <code>slot="start"</code>:</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-number .label="Price" .min=@@(0) .step=@@(0.05)&gt;
+  &lt;span slot="end"&gt;€&lt;/span&gt;
+&lt;/fud-number&gt;</code></pre></ui-code>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-number/demo-number.fudapi">@render tableForm()</ui-code>
+
+<p>Su campo es de cualquiera de los tipos de número. Vacío vale <code>null</code>, que no es 0. Si puede quedarse vacío, declara el tipo con <code>?</code>.</p>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en la etiqueta del componente, sin punto. Envía el número, y nada escrito si está vacío.</li>
+  <li><code>.required</code>, <code>.min</code>, <code>.max</code> y <code>.step</code> no dejan enviarlo mal, y dicen cuál es el límite.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto se cambia.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Con las flechas del teclado se hace lo mismo que con los botones, así que el tabulador no para en ellos.</li>
+  <li>Cada botón mide 44 píxeles para el dedo, y dice qué hace: «Más: Personas».</li>
+  <li>En el móvil sale el teclado de números, con decimales si el campo los admite.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudNumberContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
+</ul>

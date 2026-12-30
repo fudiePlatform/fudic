@@ -1,0 +1,34 @@
+<link rel="component" href="./fud-date.fud">
+<link rel="server" href="../../../examples/booking.fudapi">
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+    }
+  </style>
+</head>
+
+<fud-date-example>
+  <template shadowrootmode="open">
+    <form control=@bookingExample>
+      <fud-date .label="Day of the visit" .placeholder="Choose a day" .min="2027-01-01" .max="2027-01-31" .help="In January of 2027." .required=@(true) control=@bookingExample.day></fud-date>
+      <fud-date .label="Hour" .type="time" .step=@(900) .required=@(true) control=@bookingExample.hour></fud-date>
+      <fud-date .label="When can we call you?" .type="datetime-local" .placeholder="Choose a day and an hour" control=@bookingExample.call></fud-date>
+      <fud-date .label="Month of the bill" .type="month" .placeholder="Choose a month" control=@bookingExample.month></fud-date>
+    </form>
+    <form>
+      <fud-date name="birthday" .label="Birthday" .value="1990-05-17" .max="2026-12-31" .autocomplete="bday"></fud-date>
+      <fud-date name="start" .label="Start" .type="datetime-local" .value="2027-01-15T18:30"></fud-date>
+      <fud-date name="paid" .label="Paid in" .type="month" .value="2027-01"></fud-date>
+      <fud-date name="visit" .label="Day of the visit" .value="2027-01-17" .error="We are closed that day."></fud-date>
+      <fud-date name="booked" .label="Booked on" .value="2026-12-30" .readonly=@(true)></fud-date>
+      <fud-date .label="Day of the visit" .value="2027-01-15" .disabled=@(true)></fud-date>
+    </form>
+  </template>
+</fud-date-example>
