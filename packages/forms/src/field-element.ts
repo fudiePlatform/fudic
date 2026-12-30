@@ -78,16 +78,21 @@ export abstract class FudicFieldElement extends FudicControlElement {
     if (field?.type === 'checkbox') (this.#mixed ??= mixed(field))();
     if (count === null || field === null) return;
     const { control } = this;
-    if (control === null) {
-      count(field.value.length);
-      if (this.#counting !== null) return;
-      const input = (): void => count(field.value.length);
-      field.addEventListener('input', input);
-      this.#counting = () => field.removeEventListener('input', input);
-      return;
-    }
+    const tell = (): void => {
+      const { length } = control === null ? field.value : String(control() ?? '');
+      // A date that is half written has no value, and it is not empty.
+      count(length === 0 && field.validity.badInput ? 1 : length);
+    };
+    if (control === null) tell();
+    if (control === null && this.#counting !== null) return;
     this.#counting?.();
-    this.#counting = effect(() => count(String(control() ?? '').length));
+    const off = control === null ? null : effect(tell);
+    const heard = ['input', 'focusout'];
+    for (const type of heard) field.addEventListener(type, tell);
+    this.#counting = () => {
+      off?.();
+      for (const type of heard) field.removeEventListener(type, tell);
+    };
   }
 
   protected override retaken(): void {

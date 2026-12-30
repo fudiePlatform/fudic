@@ -829,6 +829,59 @@ describe('how much of its limit is used', () => {
   });
 });
 
+describe('what is shown while it is empty', () => {
+  const html = '<input id="f" type="date"><i data-example></i>';
+  const state = (el: Host): string | null => el.shadowRoot!.querySelector('i')!.getAttribute('data-example');
+
+  it('goes away as it is filled, and comes back as it is emptied, by the user or by a reset', () => {
+    const { el, field, edit } = host(html);
+    expect(state(el)).toBe('empty');
+    edit(() => (field.value = '2027-01-15'));
+    expect(state(el)).toBe('written');
+    el.formResetCallback();
+    expect(state(el)).toBe('empty');
+  });
+
+  it('is not shown over one that is half written, that has no value yet', () => {
+    const { el, field, edit } = host(html);
+    Object.defineProperty(field, 'validity', { value: { valid: false, badInput: true }, configurable: true });
+    edit(() => {}, 'focusout');
+    expect(state(el)).toBe('written');
+  });
+
+  it('follows its control', () => {
+    const { day } = formOf({ day: control<Date | null>(null) });
+    const { el } = host(html, [day]);
+    expect(state(el)).toBe('empty');
+    day.set(new Date('2027-01-15'));
+    expect(state(el)).toBe('written');
+  });
+});
+
+describe('a limit in the words of its author', () => {
+  const said = (type: string, attrs: string): string => {
+    const { el, field, edit } = host(`<input id="f" type="${type}" ${attrs}><p id="m" data-range-underflow="Not before %min." data-range-overflow="Not after %max."></p>`);
+    const flaw = attrs.startsWith('min') ? 'rangeUnderflow' : 'rangeOverflow';
+    Object.defineProperty(field, 'validity', { value: { valid: false, [flaw]: true }, configurable: true });
+    edit(() => {}, 'change');
+    return el.shadowRoot!.querySelector('#m')!.textContent!;
+  };
+
+  it('is said as it is read, in the language of the page', () => {
+    document.documentElement.lang = 'es';
+    expect(said('date', 'min="2027-01-15"')).toBe('Not before 15 de enero de 2027.');
+    expect(said('month', 'max="2027-01"')).toBe('Not after enero de 2027.');
+    expect(said('datetime-local', 'max="2027-01-15T18:30"')).toMatch(/^Not after 15 de enero de 2027.* 18:30\.$/u);
+    document.documentElement.removeAttribute('lang');
+    expect(said('date', 'min="2027-01-15"')).toContain('2027');
+  });
+
+  it('and as it is when it is not a day', () => {
+    expect(said('time', 'min="18:30"')).toBe('Not before 18:30.');
+    expect(said('number', 'max="10"')).toBe('Not after 10.');
+  });
+});
+
 describe('a checkbox neither on nor off', () => {
   const painted = (): ReturnType<typeof host> => host('<input id="f" type="checkbox" data-indeterminate>');
 

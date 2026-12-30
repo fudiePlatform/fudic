@@ -36,18 +36,34 @@ function sentBy(target: FieldTarget, name: string | null): File | string | FormD
 /** What the browser may find wrong with a field, by the name `validity` gives it. */
 const FLAWS = ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooShort', 'tooLong', 'rangeUnderflow', 'rangeOverflow', 'stepMismatch', 'badInput'] as const;
 
+/** A limit of the field as it is read, and not as it is written: a day, in the language of the page. */
+function limitOf(field: NativeField, name: 'min' | 'max'): string {
+  const limit = (field as HTMLInputElement)[name];
+  const { type } = field;
+  if (!/^(date|month|datetime-local)$/u.test(type)) return limit;
+  const month = type === 'month';
+  const hour = type === 'datetime-local';
+  return new Intl.DateTimeFormat(document.documentElement.lang || undefined, {
+    ...(month ? { month: 'long', year: 'numeric' } : { dateStyle: 'long' }),
+    // A day is the same wherever it is read, and an hour is the one of the clock of who reads it.
+    ...(hour ? { timeStyle: 'short' } : { timeZone: 'UTC' }),
+  }).format(new Date(limit));
+}
+
 /**
  * What is wrong with the field, or `''`. A disabled one is not validated, whatever its `validity` says.
  *
  * The words are the ones its author wrote on the message, one attribute per flaw
  * (`data-value-missing="Fill in this field."`): they are in the language of the page, and the server
- * has painted them. For a flaw with none, the browser says it in its own language.
+ * has painted them. For a flaw with none, the browser says it in its own language. `%min` and `%max` are
+ * the limits of the field.
  */
 function wrongWith(target: FieldTarget, message: HTMLElement | null): string {
   const field = fieldIn(target);
   if (field === null || isOff(target, field) || field.validity.valid) return '';
   const flaw = FLAWS.find((name) => field.validity[name]);
-  return (flaw === undefined ? undefined : message?.dataset[flaw]) || field.validationMessage;
+  const words = flaw === undefined ? undefined : message?.dataset[flaw];
+  return words?.replace(/%(min|max)\b/gu, (_, name: 'min' | 'max') => limitOf(field, name)) || field.validationMessage;
 }
 
 /** Tells the form what the field holds now, and whether it is valid. */
