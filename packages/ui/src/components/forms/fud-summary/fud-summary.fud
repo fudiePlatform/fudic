@@ -15,12 +15,13 @@
     label?: string;
   }>();
 
+  let list: HTMLElement | null = null;
+
   // The browser looks for an `#id` in the document alone, and the field may be in a component.
-  function go(event: Event) {
-    const link = (event.target as Element).closest("a");
-    if (link === null || event.defaultPrevented) return;
-    const { host } = link.getRootNode() as ShadowRoot;
-    const field = (host.getRootNode() as Document | ShadowRoot).getElementById(link.hash.slice(1));
+  function go({ href }: Issue, event: MouseEvent) {
+    if (list === null || href === undefined || event.defaultPrevented) return;
+    const { host } = list.getRootNode() as ShadowRoot;
+    const field = (host.getRootNode() as Document | ShadowRoot).getElementById(href.slice(1));
     if (field === null) return;
     event.preventDefault();
     field.focus();
@@ -65,11 +66,11 @@
         @if (label !== undefined) {
           <p part="label">@label</p>
         }
-        <ul @click=@go>
+        <ul ref=@list @click=@go(issue, $event)>
           @foreach (const issue of issues) key (issue.path + issue.message) {
             <li>
               @if (issue.href !== undefined) {
-                <a href=@issue.href part="link">@issue.message</a>
+                <a delegate:issue href=@issue.href part="link">@issue.message</a>
               } else {
                 @issue.message
               }
