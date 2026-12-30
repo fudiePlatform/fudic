@@ -83,7 +83,7 @@ type Context =
 /** The words a line of each context can start with. */
 const CHILDREN: Readonly<Record<Context, readonly string[]>> = {
   fn: ['use', 'skip', 'form', 'invalidates', 'compress', 'catches', 'fails', 'query', '->'],
-  load: ['use', 'skip'],
+  load: ['use', 'skip', 'form'],
   chain: ['use', 'skip', 'compress'],
   type: [],
   form: ['validate-on', 'validity', 'catches', 'summary'],
@@ -259,7 +259,7 @@ function argument(
       return list([...inherited.map((m) => item(m, CompletionItemKind.Function)), item('*', CompletionItemKind.Keyword)]);
     }
     case 'form':
-      return context === 'fn' ? list(index.all('form').map((f) => item(f.decl.name.text, CompletionItemKind.Variable))) : undefined;
+      return context === 'fn' || context === 'load' ? list(index.all('form').map((f) => item(f.decl.name.text, CompletionItemKind.Variable))) : undefined;
     case 'runs':
       return list(Object.entries(RUNS_DOC).map(([w, d]) => item(w, CompletionItemKind.Keyword, d)));
     case 'on':

@@ -10,6 +10,7 @@
 
 import {
   API_EXTENSION,
+  formsOf,
   type ApiIndex,
   type ApiSource,
   type Declared,
@@ -185,7 +186,7 @@ export function generatedDefinition(host: ApiHost, path: string, line: number, c
   const [, kind, name = ''] = owner;
 
   return contractDefinition(host, path, id, (source, index): Found | undefined => {
-    if (kind === 'interface') return fieldOf(name === 'LoadData' ? loadFields(source) : typeFields(index, name), word);
+    if (kind === 'interface') return name === 'LoadData' ? loadMember(source, index, recordPath(written, character, word)) : fieldOf(typeFields(index, name), word);
     if (written.indexOf(name) === character) return declarationOf(source, index, { name });
     const fn = source.file.declarations.find((d) => d.kind === 'fn' && d.name.text === name);
     if (fn?.kind === 'fn') {
@@ -231,14 +232,32 @@ function declarationOf(source: ApiSource, index: ApiIndex, what: ServerName): Fo
   if (fn?.kind === 'fn') return { source, span: fn.span, name: fn.name.span };
 
   // A form, wherever the project declares it: a function's `form` only names it.
-  const form = index.lookup('form', what.name);
+  return formNamed(index, what.name);
+}
+
+function formNamed(index: ApiIndex, name: string): Found | undefined {
+  const form = index.lookup('form', name);
   return form === undefined ? undefined : { source: form.source, span: form.decl.span, name: form.decl.name.span };
 }
 
-/** The fields of the `load`, which `LoadData` is written from. */
-function loadFields(source: ApiSource): { readonly fields: readonly TypedField[]; readonly source: ApiSource } | undefined {
+/** The names from `LoadData` to the member at `character`: `personForm.name` in `{ readonly personForm: { readonly name: string } }`. */
+function recordPath(line: string, character: number, word: string): readonly string[] {
+  const open: (string | undefined)[] = [];
+  for (const [opened, name] of line.slice(0, character).matchAll(/(?:(\w+)\??: )?\{|\}/gu)) {
+    if (opened === '}') open.pop();
+    else open.push(name);
+  }
+  return [...open.slice(1).filter((n) => n !== undefined), word];
+}
+
+/** A member of `LoadData`: a field of the `load`, or a form it fills and its fields, wherever it is declared. */
+function loadMember(source: ApiSource, index: ApiIndex, [word, ...inside]: readonly string[]): Found | undefined {
   const load = source.file.declarations.find((d) => d.kind === 'load');
-  return load?.kind === 'load' ? { fields: load.fields, source } : undefined;
+  if (load?.kind !== 'load') return undefined;
+  if (!formsOf(load).some((f) => f.name.text === word)) return fieldOf({ fields: load.fields, source }, word!);
+  if (inside.length === 0) return formNamed(index, word!);
+  const form = index.lookup('form', word!);
+  return form === undefined ? undefined : memberOf(form.decl.fields, form.source, inside);
 }
 
 /** The fields of a project type, in whichever file declares it. */
