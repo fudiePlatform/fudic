@@ -40,8 +40,8 @@ const READS = {
   '@fudic/workbench': ['@fudic/example-basic', '@fudic/terms', '@fudic/testing'],
 };
 
-/** What everything is built and tested with: the root of the repository, and the close itself. */
-const COMMON = /^(?:package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|tsconfig\.base\.json|\.nvmrc|\.npmrc|\.gitignore)$|^(?:scripts|examples\/pieces-bench)\/|^\.github\/(?:workflows\/close\.yml|scripts\/close-[^/]+)$/u;
+/** What everything is built and tested with: the root of the repository but its documents, and the close itself. */
+const COMMON = /^(?!.*\.md$|LICENSE$)[^/]+$|^(?:scripts|examples\/pieces-bench)\/|^\.github\/(?:workflows\/close\.yml|scripts\/close-[^/]+)$/u;
 
 const root = process.cwd();
 
