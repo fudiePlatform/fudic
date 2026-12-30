@@ -19,7 +19,7 @@
   },
   "packageManager": "pnpm@11.9.0",
   "scripts": {
-    "build": "pnpm -r build && node examples/pieces-bench/check.mjs .",
+    "build": "pnpm -r --filter \"!web\" build && node examples/pieces-bench/check.mjs .",
     "changeset": "changeset",
     "release:version": "node scripts/version.mjs",
     "registry": "node scripts/local-registry.mjs",
