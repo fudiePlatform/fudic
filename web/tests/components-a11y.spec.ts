@@ -179,7 +179,9 @@ test.describe('fud-link-button', () => {
     await page.goto('/components/es/link-button');
     const link = page.locator('fud-link-button-example').getByRole('link', { name: 'El icono' });
     await expect(link).toHaveAttribute('href', '/components/es/icon');
-    await tabTo(page, link);
+    // In WebKit, Tab goes past the links of any page unless its user asks for them.
+    if (test.info().project.name === 'webkit') await link.focus();
+    else await tabTo(page, link);
     expect(await outlined(link)).toBe(true);
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/components\/es\/icon$/u);
@@ -679,8 +681,10 @@ test('a label of the page is the only one of its field, and pressing it reaches 
     const field = page.locator(`#${id}`).locator('input, textarea');
     await expect(page.locator(`#${id}`).locator('label')).toHaveCount(0);
     await page.locator(`label[for="${id}"]`).click();
-    await expect(field).toBeFocused();
-    if (path === 'switch' || path === 'checkbox') await expect(field).toBeChecked();
+    const box = path === 'switch' || path === 'checkbox';
+    if (box) await expect(field).toBeChecked();
+    // WebKit gives no focus to a box that is pressed, with fudic or without it.
+    if (!box || test.info().project.name !== 'webkit') await expect(field).toBeFocused();
   }
 });
 
@@ -758,6 +762,8 @@ test.describe('fud-error', () => {
     const day = page.getByLabel('Day of the visit');
     await expect(day).toHaveAccessibleDescription('Choose a date after today.');
     await day.fill('2999-01-01');
+    // Where a date is written as text, as in the WebKit of Playwright, it is chosen on leaving it.
+    await day.blur();
     await expect(day).toHaveAccessibleDescription('');
     await expect(page.locator('fud-error')).toBeHidden();
   });
@@ -776,6 +782,8 @@ test.describe('fud-error', () => {
       await page.goto('/components/error', { waitUntil: 'commit' });
       const day = page.getByLabel('Day of the visit');
       await day.fill('2999-01-01');
+      // Where a date is written as text, as in the WebKit of Playwright, it is chosen on leaving it.
+      await day.blur();
       release();
       await expect(day).toHaveAccessibleDescription('');
       await expect(page.locator('fud-error')).toBeHidden();
