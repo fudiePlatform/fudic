@@ -15,7 +15,7 @@
  * would turn each scaffolding into a full repaint of the project.
  */
 
-import { API_EXTENSION, formFields, parseApi, type Decl } from '@fudic/api';
+import { API_EXTENSION, formFields, formsOf, parseApi, type Decl } from '@fudic/api';
 import {
   codeOfDocument,
   documentRoots,
@@ -364,7 +364,7 @@ export class FudIndex<E extends IndexedFud = IndexedFud> implements LinkIndex, F
     if (root === undefined || text === undefined) return undefined;
     const declarations = parseApi(text).value.declarations;
     const names = declarations.flatMap((d) =>
-      d.kind === 'fn' ? [d.name.text, ...(d.form === undefined ? [] : [d.form.name.text])] : d.kind === 'form' ? [d.name.text] : [],
+      [...(d.kind === 'fn' || d.kind === 'form' ? [d.name.text] : []), ...formsOf(d).map((f) => f.name.text)],
     );
     const later = declarations.flatMap((d) => (d.kind === 'load' ? d.fields.filter((f) => f.later !== undefined) : []));
     const fields = this.#formFields(root, declarations);
@@ -381,14 +381,14 @@ export class FudIndex<E extends IndexedFud = IndexedFud> implements LinkIndex, F
 
   /**
    * The fields of the forms a `.fudapi` gives (SDD-81 §3.7): its own, and those its functions
-   * take by name, found in the other `.fudapi` of the app's `src/` — a form is one per project
+   * and its `load` name, found in the other `.fudapi` of the app's `src/` — a form is one per project
    * (`FUD1081`). The other files are walked only when a form is not declared here, and a form
    * that is in none of them (a library's) is left out.
    */
   #formFields(root: string, declarations: readonly Decl[]): Record<string, ReturnType<typeof formFields>> {
     const out: Record<string, ReturnType<typeof formFields>> = {};
     for (const d of declarations) if (d.kind === 'form') out[d.name.text] = formFields(d);
-    const wanted = new Set(declarations.flatMap((d) => (d.kind === 'fn' && d.form !== undefined ? [d.form.name.text] : [])));
+    const wanted = new Set(declarations.flatMap((d) => formsOf(d).map((f) => f.name.text)));
     for (const name of Object.keys(out)) wanted.delete(name);
     if (wanted.size === 0) return out;
     for (const file of this.#apiFiles(`${root}/${SRC_DIR}`)) {
