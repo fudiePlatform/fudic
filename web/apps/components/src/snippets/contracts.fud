@@ -1337,16 +1337,12 @@
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p ul&quot;&gt;
     &lt;search class=&quot;part&quot; aria-label=@@t(&quot;Products&quot;)&gt;
       &lt;fud-search .label=@@t(&quot;Product&quot;) .help=@@t(&quot;The names are in English: try “shoes”.&quot;) .wait=@@(300) .loading=@@found.pending() @@search=@@find($value)&gt;&lt;/fud-search&gt;
-      &lt;p role=&quot;status&quot;&gt;
-        @@if (found.value().length === 0) {
-          @@t(&quot;No product matches. Try another word.&quot;)
-        } else {
-          @@t(&quot;{n, plural, one {# product} other {# products}}&quot;, { n: found.value().length })
-        }
-      &lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;@@t(&quot;{n, plural, one {# product} other {# products}}&quot;, { n: found.value().length })&lt;/p&gt;
       &lt;ul&gt;
         @@foreach (const product of found.value()) key (product.code) {
           &lt;li translate=&quot;no&quot;&gt;@@product.name&lt;/li&gt;
+        } @@empty {
+          &lt;li&gt;No product matches. Try another word.&lt;/li&gt;
         }
       &lt;/ul&gt;
     &lt;/search&gt;

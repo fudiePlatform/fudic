@@ -59,16 +59,12 @@
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p ul">
     <search class="part" aria-label=@t("Products")>
       <fud-search .label=@t("Product") .help=@t("The names are in English: try “shoes”.") .wait=@(300) .loading=@found.pending() @search=@find($value)></fud-search>
-      <p role="status">
-        @if (found.value().length === 0) {
-          @t("No product matches. Try another word.")
-        } else {
-          @t("{n, plural, one {# product} other {# products}}", { n: found.value().length })
-        }
-      </p>
+      <p role="status">@t("{n, plural, one {# product} other {# products}}", { n: found.value().length })</p>
       <ul>
         @foreach (const product of found.value()) key (product.code) {
           <li translate="no">@product.name</li>
+        } @empty {
+          <li>No product matches. Try another word.</li>
         }
       </ul>
     </search>

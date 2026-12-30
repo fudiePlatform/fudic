@@ -27,18 +27,18 @@
       "where": "src/components/demo-search/demo-search.fud",
       "at": 3
     },
-    "d73cb13e": {
-      "source": "No product matches. Try another word.",
-      "translation": "No product matches. Try another word.",
-      "where": "src/components/demo-search/demo-search.fud",
-      "at": 4
-    },
     "c65d8b58": {
       "source": "{n, plural, one {# product} other {# products}}",
       "translation": "{n, plural, one {# product} other {# products}}",
       "holes": {
         "n": "found.value().length"
       },
+      "where": "src/components/demo-search/demo-search.fud",
+      "at": 4
+    },
+    "d73cb13e": {
+      "source": "No product matches. Try another word.",
+      "translation": "No product matches. Try another word.",
       "where": "src/components/demo-search/demo-search.fud",
       "at": 5
     },

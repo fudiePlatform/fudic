@@ -1095,7 +1095,28 @@ test.describe('fud-search', () => {
     await expect(field).toBeFocused();
     await expect(status).toHaveText('8 products');
     await field.fill('zzz');
-    await expect(status).toHaveText('No product matches. Try another word.');
+    await expect(status).toHaveText('0 products');
+    await expect(demo(page).getByRole('listitem')).toHaveText(['No product matches. Try another word.']);
+  });
+
+  test('while the server thinks, a spinner takes the place of the magnifier, and the list stays', async ({ page }) => {
+    let answer = (): void => undefined;
+    const answered = new Promise<void>((resolve) => {
+      answer = resolve;
+    });
+    await page.route(/findProducts/u, async (route) => {
+      await answered;
+      await route.continue();
+    });
+    await page.goto('/components/search');
+    const search = demo(page).locator('fud-search').first();
+    await search.getByRole('searchbox').pressSequentially('boots');
+    await expect(search.locator('fud-spinner')).toBeVisible();
+    await expect(search.getByRole('status').filter({ hasText: 'Searching…' })).toHaveCount(1);
+    await expect(demo(page).getByRole('listitem')).toHaveCount(8);
+    answer();
+    await expect(demo(page).getByRole('listitem')).toHaveText(['Hiking boots']);
+    await expect(search.locator('fud-spinner')).toHaveCount(0);
   });
 
   test('in a form of fudic it is asked for, and Enter sends it', async ({ page }) => {
