@@ -18,7 +18,12 @@ async function audit(page: Page): Promise<void> {
   // The components that come up with the page are up: a wide block of code takes the focus then.
   await page.waitForLoadState('networkidle');
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')}${coloursOf(n.any[0]?.data)}`).join(' | ')}`)).toEqual([]);
+}
+
+/** What axe saw of a text without contrast: its colour, the one behind it and how far apart they are. */
+function coloursOf(data: { fgColor?: string; bgColor?: string; contrastRatio?: number } | null | undefined): string {
+  return data?.fgColor === undefined ? '' : ` (${data.fgColor} on ${data.bgColor}, ${data.contrastRatio})`;
 }
 
 /** Tab until `target` has the focus; a page has more links before it than anyone wants to count. */
