@@ -1,14 +1,16 @@
-// The jobs of the close workflow. Arguments: the JSON of `pnpm -r ls --json --depth -1`, the
-// scope: `all`, or `affected` for the packages the branch changed since its base and the ones that
-// depend on them; and `only`, a list of packages separated by commas or spaces (`deploy,
+// The jobs of the close workflow. Arguments: the
+// scope: `all`, or `affected` for the packages that read something the branch changed since its base;
+// and `only`, a list of packages separated by commas or spaces (`deploy,
 // @fudic/config, example-basic`, `@fudic/` may be left out) that runs those and nothing else —
 // not their dependents — to try a change in minutes instead of running what it affects. Writes
 // three JSON lists to GITHUB_OUTPUT (the package jobs, the merges of the packages split in parts,
 // the end-to-end jobs), each list's count, and `build-filter`: the pnpm filters that build only
 // what `only` needs, or nothing for the whole build.
-import { execFileSync } from 'node:child_process';
+//
+// With CLOSE_REUSE=true, on a pull request, a job that already passed there with the same print is not
+// run again. Each job leaves its mark on passing: a cache of GitHub named after it and its print.
 import { appendFileSync, readFileSync } from 'node:fs';
-import { relative } from 'node:path';
+import { git, isCommon, readsOf, testPrint, workspace } from './close-inputs.mjs';
 
 /** The slow suites, split across machines: how many parts each. */
 const PARTS = { '@fudic/cli': 3, '@fudic/workbench': 3, '@fudic/typecheck': 2 };
@@ -36,15 +38,8 @@ const INERT = /^(?:docs\/|\.github\/|\.claude\/|tutorials\/)|\.md$/u;
 /** What the branch is measured against: the base of its pull request, or main when there is none. */
 const RANGE = process.env['CLOSE_RANGE'] ?? 'origin/main...HEAD';
 
-const [listing, scope = 'all', onlyList = ''] = process.argv.slice(2);
-const root = process.cwd();
+const [scope = 'all', onlyList = ''] = process.argv.slice(2);
 const slug = (name) => name.replace(/[@/]/gu, '-').replace(/^-/u, '');
-
-// Every package but the root: its test and coverage fan out to all the others, in series.
-const workspace = JSON.parse(readFileSync(listing, 'utf8'))
-  .map(({ name, path }) => ({ name, dir: relative(root, path).replaceAll('\\', '/') }))
-  .filter(({ dir }) => dir !== '')
-  .map((pkg) => ({ ...pkg, manifest: JSON.parse(readFileSync(`${pkg.dir}/package.json`, 'utf8')) }));
 
 const asked = onlyList.split(/[\s,]+/u).filter(Boolean);
 const chosen = asked.length > 0 ? only(asked) : scope === 'affected' ? affected() : workspace;
@@ -52,9 +47,13 @@ const chosen = asked.length > 0 ? only(asked) : scope === 'affected' ? affected(
 // `web` only builds its apps, which are packages of their own and build by themselves.
 const buildFilter = asked.length > 0 ? [...chosen.map(({ name }) => `--filter "${name}..."`), '--filter "!web"'].join(' ') : '';
 
-const packages = [];
-const merges = [];
-const e2e = [];
+const passed = process.env['CLOSE_REUSE'] === 'true' ? await marks() : new Set();
+const markOf = (name, job) => `passed-${slug(name)}-${testPrint(name, job)}`;
+const reused = [];
+
+let packages = [];
+let merges = [];
+let e2e = [];
 for (const { name, dir, manifest } of chosen) {
   const scripts = manifest.scripts ?? {};
   if (scripts['test:e2e'] !== undefined) {
@@ -74,11 +73,45 @@ for (const { name, dir, manifest } of chosen) {
   merges.push({ name, dir, slug: slug(name) });
 }
 
+// The parts of a package and their merge are one: all of them passed, or all of them run.
+packages = packages.map((job) => ({ ...job, mark: markOf(job.name, `test ${job.shard}`) }));
+merges = merges.map((job) => ({ ...job, mark: markOf(job.name, 'merge') }));
+const settled = new Set(
+  chosen.map(({ name }) => name).filter((name) => [...packages, ...merges].filter((job) => job.name === name).every(({ mark }) => passed.has(mark))),
+);
+for (const { name, label } of packages) if (settled.has(name)) reused.push(label);
+packages = packages.filter(({ name }) => !settled.has(name));
+merges = merges.filter(({ name }) => !settled.has(name));
+e2e = e2e.map((job) => ({ ...job, mark: markOf(job.app, `e2e ${job.args}`) }));
+for (const { label, mark } of e2e) if (passed.has(mark)) reused.push(`e2e ${label}`);
+e2e = e2e.filter(({ mark }) => !passed.has(mark));
+
 for (const [key, value] of Object.entries({ packages, merges, e2e })) {
   appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${JSON.stringify(value)}\n${key}-count=${value.length}\n`);
 }
 appendFileSync(process.env.GITHUB_OUTPUT, `build-filter=${buildFilter}\n`);
 console.log(`scope ${asked.length > 0 ? 'only' : scope}: ${chosen.map((p) => p.name).join(', ') || 'nothing'}`);
+const summary = `To run: ${packages.length + e2e.length} jobs. Already passed in this pull request, with nothing they read changed: ${reused.length}${reused.length > 0 ? ` (${reused.join(', ')})` : ''}.`;
+console.log(summary);
+if (process.env['GITHUB_STEP_SUMMARY'] !== undefined) appendFileSync(process.env['GITHUB_STEP_SUMMARY'], `${summary}\n`);
+
+/** The marks the jobs of this pull request left. Not being able to read them runs everything. */
+async function marks() {
+  const { GITHUB_API_URL, GITHUB_REPOSITORY, GITHUB_REF, GH_TOKEN } = process.env;
+  const found = new Set();
+  for (let page = 1; ; page++) {
+    const query = new URLSearchParams({ ref: GITHUB_REF, key: 'passed-', per_page: '100', page: String(page) });
+    const answer = await fetch(`${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/caches?${query}`, { headers: { authorization: `Bearer ${GH_TOKEN}` } });
+    if (!answer.ok) {
+      console.log(`::warning title=Nothing is reused::The marks could not be read: ${answer.status}`);
+      return new Set();
+    }
+    const { actions_caches: caches } = await answer.json();
+    // Only of this pull request: what another one says of itself is not taken as good.
+    for (const { key, ref } of caches) if (ref === GITHUB_REF) found.add(key);
+    if (caches.length < 100) return found;
+  }
+}
 
 /**
  * The end-to-end jobs of a package: what each one is called, the arguments of its suite, and for the
@@ -121,33 +154,20 @@ function only(names) {
   });
 }
 
-/** The packages holding a file changed since the base, and every package that depends on one of them. */
+/** The packages that read a file changed since the base. */
 function affected() {
-  const changed = execFileSync('git', ['diff', '--name-only', RANGE], { encoding: 'utf8' }).split('\n').filter(Boolean);
-  const owner = (file) =>
-    workspace.filter(({ dir }) => file.startsWith(`${dir}/`)).sort((a, b) => b.dir.length - a.dir.length)[0];
+  const changed = git('diff', '--name-only', '--no-renames', RANGE).split('\n').filter(Boolean);
   const hit = new Set();
   for (const file of changed) {
-    const pkg = owner(file);
-    if (pkg !== undefined) hit.add(pkg.name);
-    else if (file === 'pnpm-lock.yaml') {
+    const read = workspace.filter(({ name }) => readsOf(name).reads(file));
+    for (const { name } of read) hit.add(name);
+    if (file === 'pnpm-lock.yaml') {
       const names = lockfileAffected();
       if (names === undefined) return workspace;
-      for (const name of names) hit.add(name);
+      for (const { name } of workspace) if (names.some((changedOne) => readsOf(name).packages.has(changedOne))) hit.add(name);
     }
-    // A file of the whole repo (the root manifest, the shared tsconfig, scripts/): everything.
-    else if (!INERT.test(file)) return workspace;
-  }
-  const dependsOn = (pkg) =>
-    Object.keys({ ...pkg.manifest.dependencies, ...pkg.manifest.devDependencies, ...pkg.manifest.peerDependencies });
-  for (let grown = true; grown; ) {
-    grown = false;
-    for (const pkg of workspace) {
-      if (!hit.has(pkg.name) && dependsOn(pkg).some((dep) => hit.has(dep))) {
-        hit.add(pkg.name);
-        grown = true;
-      }
-    }
+    // A file of the whole repo (the root manifest, the shared tsconfig, scripts/, this close): everything.
+    else if (isCommon(file) || (read.length === 0 && !INERT.test(file))) return workspace;
   }
   return workspace.filter(({ name }) => hit.has(name));
 }
@@ -197,8 +217,4 @@ function lockfileEntries(text) {
     entries.set(key, `${entries.get(key) ?? ''}${line}\n`);
   }
   return entries;
-}
-
-function git(...args) {
-  return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
