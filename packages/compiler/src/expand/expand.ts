@@ -101,6 +101,8 @@ interface ParamRef {
   readonly index: number;
   /** The implicit atom this reference is the head of, when it is one. */
   readonly atom?: RazorExpression;
+  /** The key it also names, when it is a shorthand property: `{ name }`. */
+  readonly key?: string;
 }
 
 /** What a snippet's body needs rewritten, computed once per snippet and reused per call. */
@@ -230,13 +232,15 @@ function planOf(snippet: ResolvedSnippet): BodyPlan {
     const atoms = implicitAtoms(snippet.decl.children);
     for (const id of ids) {
       const written = assignedStarts(parsed.ast(id));
+      const short = shorthandStarts(parsed.ast(id));
       for (const node of freeReferenceNodes([parsed.ast(id)])) {
         const index = names.get(String((node as OxcNode)['name']));
         if (index === undefined) continue;
         if (written.has(node.start)) writesParam = true;
         const at = parsed.mapSpan(node.start, node.end);
         const atom = atoms.get(at.start);
-        refs.push({ at, index, ...(atom !== undefined ? { atom } : {}) });
+        const key = short.has(node.start) ? { key: String((node as OxcNode)['name']) } : {};
+        refs.push({ at, index, ...key, ...(atom !== undefined ? { atom } : {}) });
       }
     }
     refs.sort((a, b) => a.at.start - b.at.start);
@@ -264,6 +268,19 @@ function assignedStarts(root: unknown): ReadonlySet<number> {
     if (type === 'AssignmentExpression') targets((node as OxcNode)['left']);
     else if (type === 'UpdateExpression') targets((node as OxcNode)['argument']);
     for (const value of Object.values(node)) visit(value);
+  };
+  visit(root);
+  return out;
+}
+
+/** Where the values of a fragment's shorthand properties start: the `name` of `{ name }`. */
+function shorthandStarts(root: unknown): ReadonlySet<number> {
+  const out = new Set<number>();
+  const visit = (node: unknown): void => {
+    if (node === null || typeof node !== 'object') return;
+    const { type, shorthand, value } = node as OxcNode;
+    if (type === 'Property' && shorthand === true) out.add((value as OxcNode).start);
+    for (const child of Object.values(node)) visit(child);
   };
   visit(root);
   return out;
@@ -412,6 +429,8 @@ class Expander {
     const anchor = { file: frame.file, at: ref.at };
     const atom = ref.atom;
     if (atom === undefined) {
+      // `{ name }` names its key with the parameter, and the argument takes the value's place only.
+      if (ref.key !== undefined) this.#out.synthetic(`${ref.key}: `, anchor);
       this.#argument(frame, ref.index, arg, anchor, !bare);
       return;
     }

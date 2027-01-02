@@ -165,6 +165,14 @@ describe('the expansion writes the markup in place (§4.8)', () => {
     expect(source).toContain('<i>@(a + b)</i>');
   });
 
+  // Replaced whole, `{ (p.title) }` is no JavaScript, and the file lost its props with it.
+  it('keeps the key of a parameter written as a shorthand property', () => {
+    const { source } = expand({
+      [ENTRY]: `@snippet card(name: string) { <i title=@t("Of {name}", { name })></i> }\n${component('@render card(p.title)')}`,
+    });
+    expect(source).toContain('{ name: (p.title) }');
+  });
+
   it('expands a call written inside a loop, with the loop variable as the argument (criterion 14)', () => {
     const { source } = expand({
       [ENTRY]: `@snippet card(t: string) { <li>@t</li> }\n${component('@foreach (const p of items) key (p.id) { @render card(p.title) }')}`,
