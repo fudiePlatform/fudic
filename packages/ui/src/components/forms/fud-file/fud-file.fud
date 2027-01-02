@@ -71,7 +71,7 @@
     readonly wrong: string;
   }
 
-  const BYTES: Record<string, number> = { kb: 1024, mb: 1024 ** 2, gb: 1024 ** 3 };
+  const BYTES = { kb: 1024, mb: 1024 ** 2, gb: 1024 ** 3 };
 
   /** As wide as a picture is drawn, in pixels: twice what is seen, for the screens that have them. */
   const WIDE = 480;
@@ -91,21 +91,14 @@
 
   const weightOf = (some: readonly File[]) => some.reduce((sum, file) => sum + file.size, 0);
 
+  /** Never in bytes, that each browser writes its own way: the least is 0.1 kB. */
   function sizeOf(bytes: number) {
-    const unit =
-      bytes < 1024
-        ? "byte"
-        : bytes < 1024 ** 2
-          ? "kilobyte"
-          : bytes < 1024 ** 3
-            ? "megabyte"
-            : "gigabyte";
-    const by = { byte: 1, kilobyte: 1024, megabyte: 1024 ** 2, gigabyte: 1024 ** 3 }[unit];
+    const unit = bytes < BYTES.mb ? "kb" : bytes < BYTES.gb ? "mb" : "gb";
     return new Intl.NumberFormat(document.documentElement.lang || undefined, {
       style: "unit",
-      unit,
+      unit: { kb: "kilobyte", mb: "megabyte", gb: "gigabyte" }[unit],
       maximumFractionDigits: 1,
-    }).format(bytes / by);
+    }).format(Math.max(bytes / BYTES[unit], 0.1));
   }
 
   /** As the browser reads `accept`. It only follows it in its window, and a file can be dropped too. */
@@ -125,7 +118,7 @@
   function wrongWith(file: File, at: number) {
     if (!isAccepted(file)) return t("This type of file does not go here.");
     const limit = maxSize
-      ? parseFloat(maxSize) * (BYTES[maxSize.slice(-2).toLowerCase()] ?? 1)
+      ? parseFloat(maxSize) * (BYTES[maxSize.slice(-2).toLowerCase() as keyof typeof BYTES] ?? 1)
       : Infinity;
     if (file.size > limit) return t("It is too big: the limit is {size}.", { size: sizeOf(limit) });
     if (multiple && max && at >= max) return t("It is one too many: the limit is {n}.", { n: max });

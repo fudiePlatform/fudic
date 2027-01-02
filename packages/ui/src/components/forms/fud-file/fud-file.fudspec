@@ -183,11 +183,11 @@ criterion a-type-that-does-not-go-stays-with-its-error
     props images
   when
     in-a-plain-form fud-file
-    chooses fud-file "report.pdf 300, notes.txt 12"
+    chooses fud-file "report.pdf 300, notes.txt 2048"
     click role:button/"Send"
   then
     count fud-file>li 2
-    text fud-file>ul "notes.txt 12 B This type of file does not go here."
+    text fud-file>ul "notes.txt 2 kB This type of file does not go here."
     described fud-file>input "Take out notes.txt to go on."
     text output "not sent"
 
