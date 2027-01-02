@@ -44,14 +44,13 @@ function stepsOf(ref: string): readonly Step[] {
 /**
  * Where the workbench leaves the name of an element that gets it from another tree: a field in a shadow
  * root, from a `<label>` of the page. The browser reads that reference, and Playwright does not.
+ * It is there only in a browser with no Reference Target, whichever it is: a Chromium may have none.
  */
 const NAMED_ATTR = 'data-fudic-named';
 
 /** The elements of a role with that name, wherever the name comes from. */
-function namedOf(page: Page, at: Page | Locator, role: AriaRole, name: string, exact: boolean): Locator {
+function namedOf(at: Page | Locator, role: AriaRole, name: string, exact: boolean): Locator {
   const found = at.getByRole(role, { name, exact });
-  // Chromium has the bridge, and there the label is the field's own.
-  if (page.context().browser()?.browserType().name() === 'chromium') return found;
   const given = at.locator(`[${NAMED_ATTR}${exact ? '' : '*'}=${JSON.stringify(name)}${exact ? '' : ' i'}]`);
   return found.or(at.getByRole(role).and(given));
 }
@@ -65,7 +64,7 @@ export function locatorOf(page: Page, ref: string): Locator {
   let at: Page | Locator = page;
   for (const step of stepsOf(ref)) {
     if ('tag' in step) at = at.locator(step.tag);
-    else at = step.name === undefined ? at.getByRole(step.role) : namedOf(page, at, step.role, step.name, step.exact);
+    else at = step.name === undefined ? at.getByRole(step.role) : namedOf(at, step.role, step.name, step.exact);
   }
   return at as Locator;
 }
