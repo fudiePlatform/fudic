@@ -87,7 +87,6 @@
         <p>Fields with * are required.</p>
         <fud-search
           .label=@t("Name of the product")
-          .required=true
           control=@findForm.text></fud-search>
         <fud-submit>Count</fud-submit>
         <p role="status">@sent()</p>

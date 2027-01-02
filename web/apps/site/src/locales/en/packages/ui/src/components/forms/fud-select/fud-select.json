@@ -1,0 +1,10 @@
+{
+  "fud-select": {
+    "40862859": {
+      "source": "Choose one to go on.",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.fud",
+      "at": 0,
+      "translation": "Choose one to go on."
+    }
+  }
+}

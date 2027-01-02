@@ -1,0 +1,45 @@
+{
+  "fud-code": {
+    "60126f22": {
+      "source": "Required",
+      "where": "../../../packages/ui/src/components/forms/fud-code/fud-code.fud",
+      "at": 0,
+      "translation": "Required"
+    },
+    "d33fdd6c": {
+      "source": "Character {n} of {total}",
+      "holes": {
+        "n": "at + 1",
+        "total": "length"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-code/fud-code.fud",
+      "at": 1,
+      "translation": "Character {n} of {total}"
+    },
+    "819eb375": {
+      "source": "Digit {n} of {total}",
+      "holes": {
+        "n": "at + 1",
+        "total": "length"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-code/fud-code.fud",
+      "at": 2,
+      "translation": "Digit {n} of {total}"
+    },
+    "ec0b14d8": {
+      "source": "Write the code.",
+      "where": "../../../packages/ui/src/components/forms/fud-code/fud-code.fud",
+      "at": 3,
+      "translation": "Write the code."
+    },
+    "a2ca4851": {
+      "source": "The code is not whole: it has {n} characters.",
+      "holes": {
+        "n": "length"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-code/fud-code.fud",
+      "at": 4,
+      "translation": "The code is not whole: it has {n} characters."
+    }
+  }
+}

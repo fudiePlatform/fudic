@@ -922,6 +922,15 @@ test.describe('fud-file', () => {
     await expect(field).toBeFocused();
   });
 
+  test('it knows the limits of its form, that the page does not repeat', async ({ page }) => {
+    await page.goto('/components/file');
+    const field = page.locator('demo-file input[type="file"]');
+    await expect(field).toHaveAttribute('accept', 'image/*');
+    await expect(field).toHaveJSProperty('required', true);
+    await field.setInputFiles(Array.from({ length: 9 }, (_, at) => photo(`${at}.png`)));
+    await expect(page.locator('demo-file').getByText('It is one too many: the limit is 8.')).toHaveCount(1);
+  });
+
   test('one that is not an image says it, in Spanish too, and is not sent', async ({ page }) => {
     await page.goto('/components/es/file');
     const demo = page.locator('demo-file');

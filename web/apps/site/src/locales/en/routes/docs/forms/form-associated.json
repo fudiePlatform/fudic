@@ -4,7 +4,7 @@
       "source": "A veces un campo es un componente: un <0>app-input</0> con su icono, un selector de fechas. La página lo usa como un <1><input></1>, con su <2><label></2> y su error, y para el navegador y los lectores de pantalla es un campo de verdad.",
       "translation": "Sometimes a field is a component: an <0>app-input</0> with its icon, a date picker. The page uses it like an <1><input></1>, with its <2><label></2> and its error, and to the browser and to screen readers it is a real field.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 12
+      "at": 13
     },
     "aa1c36fc": {
       "source": "Controles form-associated · Fudic",
@@ -42,197 +42,233 @@
       "where": "src/routes/docs/forms/form-associated.fud",
       "at": 5
     },
+    "430278a2": {
+      "source": "Las reglas, una sola vez",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 6,
+      "translation": "The rules, only once"
+    },
     "67fbf4b7": {
       "source": "El label: shadowrootreferencetarget",
       "translation": "The label: shadowrootreferencetarget",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 6
+      "at": 7
     },
     "a0329e71": {
       "source": "El label va fuera",
       "translation": "The label goes outside",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 7
+      "at": 8
     },
     "5fed745a": {
       "source": "Un botón que envía",
       "translation": "A button that sends",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 8
+      "at": 9
     },
     "237670e2": {
       "source": "Cuándo se descarga",
       "translation": "When it is downloaded",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 9
+      "at": 10
     },
     "3e70bd39": {
       "source": "El estándar, en MDN",
       "translation": "The standard, on MDN",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 10
+      "at": 11
     },
     "e616ffd8": {
       "source": "Controles form-associated",
       "translation": "Form-associated controls",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 11
+      "at": 12
     },
     "fb4b27c2": {
       "source": "Para el navegador, un componente con un <0><input></0> dentro no es un campo: un <1><label for></1> no llega al <2><input></2> de dentro, su valor no entra en el formulario y no tiene <3>:invalid</3>.",
       "translation": "To the browser, a component with an <0><input></0> inside is not a field: a <1><label for></1> does not reach the <2><input></2> inside, its value does not enter the form and it has no <3>:invalid</3>.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 13
+      "at": 14
     },
     "67e10706": {
       "source": "El estándar lo resuelve con los <0>form-associated custom elements</0>. Un elemento que llama a <1><2>attachInternals()</2></1> recibe lo mismo que el navegador da a sus campos: un valor para el formulario, una validez y unas etiquetas.",
       "translation": "The standard solves this with <0>form-associated custom elements</0>. An element that calls <1><2>attachInternals()</2></1> gets what the browser gives its own fields: a value for the form, a validity and labels.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 14
+      "at": 15
     },
     "e566858f": {
       "source": "En Fudic basta con un marcador en la plantilla del componente:",
       "translation": "In Fudic, a marker in the component's template is enough:",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 15
+      "at": 16
     },
     "05fae3c7": {
       "source": "La página le pasa el campo con <0>control</0>, como a un <1><input></1>, y escribe fuera su label y su error:",
       "translation": "The page passes it the field with <0>control</0>, as it would to an <1><input></1>, and writes its label and its error outside:",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 16
+      "at": 17
     },
     "f74dd05d": {
       "source": "Con el marcador, el componente hace lo que pide el estándar: llama a <0>attachInternals()</0>, entrega su valor y su validez al formulario, y pasa el foco al <1><input></1> de dentro. También funciona en un <2><form></2> que no es de Fudic.",
       "translation": "With the marker, the component does what the standard asks: it calls <0>attachInternals()</0>, hands its value and validity to the form, and passes focus to the <1><input></1> inside. It also works in a <2><form></2> that is not a Fudic one.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 17
+      "at": 18
     },
     "8ff8ad58": {
       "source": "<0>formassociated</0> no es un atributo estándar: es un marcador de Fudic, porque el estándar no tiene una forma declarativa de decirlo.",
       "translation": "<0>formassociated</0> is not a standard attribute: it is a Fudic marker, because the standard has no declarative way to say it.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 18
+      "at": 19
+    },
+    "ef40b141": {
+      "source": "Si el componente declara una de estas props, el compilador le da lo que dice la regla del campo. La página no la repite:",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 20,
+      "translation": "If the component declares one of these props, the compiler gives it what the rule of the field says. The page does not repeat it:"
+    },
+    "2873900b": {
+      "source": "<0>required</0>: la regla <1>required</1>, salvo en un <2>bool</2>.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 21,
+      "translation": "<0>required</0>: the rule <1>required</1>, except in a <2>bool</2>."
+    },
+    "5009483f": {
+      "source": "<0>min</0> y <1>max</1>: las de un número. En un <2>str[]</2> o un <3>file[]</3>, <4>max</4> es cuántos caben, su <5>max-length</5>.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 22,
+      "translation": "<0>min</0> and <1>max</1>: the ones of a number. In a <2>str[]</2> or a <3>file[]</3>, <4>max</4> is how many fit, its <5>max-length</5>."
+    },
+    "7115b67d": {
+      "source": "<0>accept</0> y <1>maxSize</1>: las de un fichero. <2>maxSize</2> llega como se escribió, <3>10mb</3>.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 23,
+      "translation": "<0>accept</0> and <1>maxSize</1>: the ones of a file. <2>maxSize</2> comes as it was written, <3>10mb</3>."
+    },
+    "452f582a": {
+      "source": "Lo que la página escriba en la etiqueta manda sobre la regla. El formulario tiene que venir del <0>.fudapi</0> que enlaza ese fichero: si llega por una prop, el compilador no ve sus reglas.",
+      "where": "src/routes/docs/forms/form-associated.fud",
+      "at": 24,
+      "translation": "What the page writes on the tag wins over the rule. The form has to come from the <0>.fudapi</0> that file links: if it comes in a prop, the compiler does not see its rules."
     },
     "728f4323": {
       "source": "El label: <0>shadowrootreferencetarget</0>",
       "translation": "The label: <0>shadowrootreferencetarget</0>",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 19
+      "at": 25
     },
     "4bebbe3e": {
       "source": "Para que un lector de pantalla diga «Alias» al llegar al <0><input></0>, el label tiene que atravesar el componente. Lo hace <1><2>shadowrootreferencetarget</2></1>: toda referencia que apunta al tag del componente sigue hasta el elemento de dentro que tiene ese <3>id</3>.",
       "translation": "For a screen reader to say \"Alias\" on reaching the <0><input></0>, the label has to reach through the component. <1><2>shadowrootreferencetarget</2></1> does this: every reference that points to the component's tag continues to the element inside that has that <3>id</3>.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 20
+      "at": 26
     },
     "f329a5b1": {
       "source": "Es una propuesta del estándar, y hoy solo la tiene Chrome. En los demás navegadores, Fudic hace de respaldo con <0><1>ariaLabelledByElements</1></0> y <2>ariaDescribedByElements</2>, que también son estándar. Cuando esté en todos, el respaldo se irá y tu HTML no cambiará.",
       "translation": "It is a standard proposal, and today only Chrome has it. In the other browsers, Fudic provides a fallback with <0><1>ariaLabelledByElements</1></0> and <2>ariaDescribedByElements</2>, which are standard too. Once it is in every browser, the fallback will go away and your HTML will not change.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 21
+      "at": 27
     },
     "e62c904e": {
       "source": "El error funciona igual: <0>error=</0> al lado del tag se conecta con el <1><input></1> de dentro.",
       "translation": "The error works the same way: <0>error=</0> next to the tag connects to the <1><input></1> inside.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 22
+      "at": 28
     },
     "23027e1a": {
       "source": "Un <0><label></0> dentro de un componente solo puede apuntar dentro de ese componente. Por eso el label lo escribe la página. Si quieres un componente que lo decore, recíbelo con un <1><slot></1>:",
       "translation": "A <0><label></0> inside a component can only point inside that component. That is why the page writes the label. If you want a component that decorates it, receive it through a <1><slot></1>:",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 23
+      "at": 29
     },
     "ed024ade": {
       "source": "Un componente que envía su formulario no tiene valor: escribe <0>formassociated=\"submit\"</0>. Fudic le da al formulario un botón nativo que nadie ve, así que también se envía con Intro, y pulsar el componente lo pulsa.",
       "translation": "A component that sends its form has no value: write <0>formassociated=\"submit\"</0>. Fudic gives the form a native button nobody sees, so Enter sends it too, and a press on the component presses it.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 24
+      "at": 30
     },
     "3f8f9168": {
       "source": "Con un <0>form</0> en el host, envía el formulario con ese <1>id</1>, aunque esté fuera de él.",
       "translation": "With a <0>form</0> on the host, it sends the form with that <1>id</1>, even from outside it.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 25
+      "at": 31
     },
     "7cd277a3": {
       "source": "Con <0>data-off</0> en el host, no envía nada. Es para un botón desactivado o que ya está enviando.",
       "translation": "With <0>data-off</0> on the host, it sends nothing. It is for a button that is off, or already sending.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 26
+      "at": 32
     },
     "29e9fe4a": {
       "source": "Un campo sigue el principio de Fudic, como cualquier componente: <0>su código se descarga cuando entra en pantalla, y se ejecuta cuando alguien lo toca</0> (<1>Hidratación</1>). Hasta entonces, el usuario ya tiene en el HTML su etiqueta, su ayuda y su error.",
       "translation": "A field follows the principle of Fudic, as any component: <0>its code is downloaded when it comes into view, and runs when somebody touches it</0> (<1>Hydration</1>). Until then, the user already has its label, its help and its error in the HTML.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 27
+      "at": 33
     },
     "4ad2d6a7": {
       "source": "<0>No pongas en un campo nada del ciclo de vida</0>: ni <1>onConnect</1>, ni <2>effect</2>, ni los hooks de hidratar. Con un <3>effect</3>, el campo se descarga y se ejecuta al cargar la página, aunque nadie lo toque.",
       "translation": "<0>Put nothing of the lifecycle in a field</0>: no <1>onConnect</1>, no <2>effect</2>, none of the hydration hooks. With an <3>effect</3>, the field is downloaded and runs when the page loads, even if nobody touches it.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 28
+      "at": 34
     },
     "8eca66e3": {
       "source": "No te hace falta. Unirlo a su formulario, validarlo, devolverlo a su valor inicial y quitar el error al editar lo hace ya la base de <0>@fudic/forms</0>.",
       "translation": "You do not need it. The base of <0>@fudic/forms</0> already joins it to its form, checks it, takes it back to its first value and removes the error when it is edited.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 29
+      "at": 35
     },
     "1b0788dc": {
       "source": "<0>Al enviar no se pierde nada.</0> Si hay campos que nadie ha tocado, Fudic detiene el envío, los despierta y lo repite. Así todos se validan y todos viajan.",
       "translation": "<0>Nothing is lost when it is sent.</0> If there are fields nobody has touched, Fudic holds the send, wakes them up and repeats it. That way all of them are checked and all of them travel.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 30
+      "at": 36
     },
     "ad57b311": {
       "source": "<0>La accesibilidad no espera.</0> Si el nombre, la descripción o el estado del campo vienen de fuera (<1><label for></1>, <2>aria-*</2> o un <3><fieldset></3>), ese campo sí despierta al cargar la página. Hasta que despierta, un lector de pantalla lo leería sin ellos.",
       "translation": "<0>Accessibility does not wait.</0> If the name, the description or the state of the field come from outside (<1><label for></1>, <2>aria-*</2> or a <3><fieldset></3>), that field does wake up when the page loads. Until it does, a screen reader would read it without them.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 31
+      "at": 37
     },
     "b9c1c9ba": {
       "source": "<0>Con la etiqueta dentro no hace falta despertarlo.</0> Es otra razón para que un componente pinte su propia etiqueta.",
       "translation": "<0>With the label inside there is no need to wake it up.</0> It is one more reason for a component to draw its own label.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 32
+      "at": 38
     },
     "32e4d2f7": {
       "source": "<0>Si lees el formulario por tu cuenta</0>, con <1>new FormData(form)</1> y sin enviarlo, faltan los campos que nadie ha tocado. Léelo en su <2>submit</2>.",
       "translation": "<0>If you read the form yourself</0>, with <1>new FormData(form)</1> and without sending it, the fields nobody has touched are missing. Read it in its <2>submit</2>.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 33
+      "at": 39
     },
     "801a3c5d": {
       "source": "<0><1>ElementInternals</1></0>: lo que el navegador da a un campo de formulario personalizado.",
       "translation": "<0><1>ElementInternals</1></0>: what the browser gives a custom form field.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 34
+      "at": 40
     },
     "4f9a66de": {
       "source": "<0><1>delegatesFocus</1></0>: el foco que pasa al <2><input></2> de dentro.",
       "translation": "<0><1>delegatesFocus</1></0>: the focus that passes to the <2><input></2> inside.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 35
+      "at": 41
     },
     "de577fd9": {
       "source": "<0>La propuesta de Reference Target</0>, en el WICG.",
       "translation": "<0>The Reference Target proposal</0>, at the WICG.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 36
+      "at": 42
     },
     "9d1e431f": {
       "source": "Ficheros",
       "translation": "Files",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 37
+      "at": 43
     },
     "8e3cdd4b": {
       "source": "Qué hace",
       "translation": "What it does",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 38
+      "at": 44
     }
   }
 }

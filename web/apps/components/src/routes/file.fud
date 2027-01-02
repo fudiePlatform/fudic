@@ -66,7 +66,9 @@
 
 <h2 id="limits">Los límites</h2>
 <ul>
-  <li><code>.accept</code> son los tipos, como en HTML: <code>image/*,.pdf</code>.
+  <li>Con un formulario de fudic no se escriben aquí: son las reglas de <a href="#fudic">su
+      <code>.fudapi</code></a>, y el campo las conoce.</li>
+  <li>Sin él, <code>.accept</code> son los tipos, como en HTML: <code>image/*,.pdf</code>.
     <code>.maxSize</code> es lo que pesa cada uno como mucho, <code>5mb</code>, y <code>.max</code>,
     cuántos caben.</li>
   <li>El que no vale no desaparece: se queda en la lista con su motivo, y el campo dice cuál hay que
@@ -92,9 +94,8 @@
 
 <ul>
   <li>El campo es un <code>file</code>, o un <code>file[]</code> con <code>.multiple=true</code>.</li>
-  <li>Lo que frena el envío son sus reglas, y el servidor las comprueba otra vez. Pon en el campo
-    los
-    mismos límites: así cada fichero dice lo suyo.</li>
+  <li>Sus reglas se escriben una vez. Las comprueban el navegador y el servidor, y el campo las usa
+    para decir qué le pasa a cada fichero.</li>
   <li><code>$reset()</code> vacía también la lista.</li>
 </ul>
 
@@ -102,7 +103,7 @@
 <ul>
   <li>Escribe su <code>name</code> en la etiqueta del componente, sin punto. Envía todos con ese
     nombre, como un <code>&lt;input type="file"&gt;</code>.</li>
-  <li>Los límites frenan el formulario ellos solos.</li>
+  <li>Aquí los límites van en la etiqueta, y frenan el formulario ellos solos.</li>
   <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto cambian los ficheros.</li>
 </ul>
 

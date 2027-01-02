@@ -81,7 +81,7 @@
   &lt;fud-summary .issues=@@contactForm.$issues()&gt;&lt;/fud-summary&gt;
 &lt;/form&gt;</code></pre></ui-code>
 
-<p>Las reglas y los mensajes son los del formulario. Aquí <code>.required</code> pinta el asterisco y lo anuncia el lector de pantalla.</p>
+<p>Las reglas y los mensajes son los del formulario. Si dicen que es obligatorio, el campo lleva su asterisco y lo anuncia el lector de pantalla.</p>
 
 <h2 id="native">Sin él</h2>
 <ul>

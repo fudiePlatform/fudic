@@ -59,7 +59,6 @@
         .autocomplete="email"
         .placeholder=@t("name@example.com")
         .help=@t("We only write to confirm your account.")
-        .required=@(true)
         control=@signupForm.email></fud-text-field>
       <fud-submit>Sign up</fud-submit>
       <p class="said" role="status">@(signupForm.$sent() ? "You are signed up." : "")</p>

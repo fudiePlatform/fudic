@@ -1,0 +1,26 @@
+{
+  "orderExample.country.required": {
+    "b6a38d5f": {
+      "source": "Choose where we send it.",
+      "where": "../../../packages/ui/src/examples/order.fudapi",
+      "at": 0,
+      "translation": "Choose where we send it."
+    }
+  },
+  "orderExample.extras.required": {
+    "99227dce": {
+      "source": "Choose at least one.",
+      "where": "../../../packages/ui/src/examples/order.fudapi",
+      "at": 2,
+      "translation": "Choose at least one."
+    }
+  },
+  "orderExample.guests.max": {
+    "90f69fa7": {
+      "source": "Ten at most.",
+      "where": "../../../packages/ui/src/examples/order.fudapi",
+      "at": 1,
+      "translation": "Ten at most."
+    }
+  }
+}

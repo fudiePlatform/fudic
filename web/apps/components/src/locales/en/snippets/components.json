@@ -170,9 +170,9 @@
     },
     "ef7475bd": {
       "source": "Ficheros",
+      "translation": "Files",
       "where": "src/snippets/components.fud",
-      "at": 28,
-      "translation": "Files"
+      "at": 28
     },
     "c15893ff": {
       "source": "Error de un campo",

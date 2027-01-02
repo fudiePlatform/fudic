@@ -224,9 +224,9 @@
     },
     "e64c03d2": {
       "source": "<0>Ficheros</0>: uno o varios, elegidos o soltados encima, con su miniatura y lo que llevan subido.",
+      "translation": "<0>Files</0>: one or several, chosen or dropped on it, with their pictures and how much of them has gone up.",
       "where": "src/routes/index.fud",
-      "at": 37,
-      "translation": "<0>Files</0>: one or several, chosen or dropped on it, with their pictures and how much of them has gone up."
+      "at": 37
     },
     "a3be20ca": {
       "source": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",

@@ -1,0 +1,73 @@
+{
+  "fud-number": {
+    "8d22a4c0": {
+      "source": "Less",
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 0,
+      "translation": "Less"
+    },
+    "e2a06811": {
+      "source": "Less: {label}",
+      "holes": {
+        "label": "label"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 1,
+      "translation": "Less: {label}"
+    },
+    "f1204f55": {
+      "source": "More",
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 2,
+      "translation": "More"
+    },
+    "553f003f": {
+      "source": "More: {label}",
+      "holes": {
+        "label": "label"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 3,
+      "translation": "More: {label}"
+    },
+    "5603c95a": {
+      "source": "Fill in this field.",
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 4,
+      "translation": "Fill in this field."
+    },
+    "3aefa553": {
+      "source": "Write a number.",
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 5,
+      "translation": "Write a number."
+    },
+    "f1905228": {
+      "source": "The minimum is {n}.",
+      "holes": {
+        "n": "min"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 6,
+      "translation": "The minimum is {n}."
+    },
+    "c28848bf": {
+      "source": "The maximum is {n}.",
+      "holes": {
+        "n": "max"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 7,
+      "translation": "The maximum is {n}."
+    },
+    "3174551d": {
+      "source": "It goes in steps of {n}.",
+      "holes": {
+        "n": "step"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 8,
+      "translation": "It goes in steps of {n}."
+    }
+  }
+}

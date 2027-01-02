@@ -57,7 +57,6 @@
         .placeholder=@t("The lift has been out since Monday.")
         .help=@t("Between 10 and 500 characters.")
         .counter=@(500)
-        .required=@(true)
         control=@contactForm.message></fud-textarea>
       <fud-submit>Send</fud-submit>
       <p role="status">@(contactForm.$sent() ? "Your message is on its way." : "")</p>

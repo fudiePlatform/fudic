@@ -75,7 +75,7 @@
 
 <ui-code .path="src/components/demo-radio/demo-radio.fudapi">@render shippingForm()</ui-code>
 
-<p>En la página, el radio solo necesita su <code>control</code>. <code>.required</code> pinta el asterisco y lo anuncia el lector de pantalla.</p>
+<p>En la página, el radio solo necesita su <code>control</code>. Si la regla dice que es obligatorio, lleva su asterisco y lo anuncia el lector de pantalla.</p>
 
 <h2 id="native">Sin él</h2>
 <ul>

@@ -69,7 +69,7 @@
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
     <form control=@shippingForm form:=@chooseShipping>
       <p class="legend">Fields with * are required.</p>
-      <fud-radio .label=@t("Shipping") .options=@shipping .required=@(true) .help=@t("You can change it until we send it.") control=@shippingForm.shipping></fud-radio>
+      <fud-radio .label=@t("Shipping") .options=@shipping .help=@t("You can change it until we send it.") control=@shippingForm.shipping></fud-radio>
       <fud-submit>Send</fud-submit>
       <p role="status">@(shippingForm.$sent() ? "Your order is on its way." : "")</p>
       <fud-summary .issues=@shippingForm.$issues()></fud-summary>

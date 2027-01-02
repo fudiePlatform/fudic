@@ -82,14 +82,14 @@
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
     <form control=@planForm form:=@choosePlan>
       <p class="legend">Fields with * are required.</p>
-      <fud-cards .label=@t("Plan") .options=@plans .required=@(true) .help=@t("You can change it whenever you want.") control=@planForm.plan></fud-cards>
+      <fud-cards .label=@t("Plan") .options=@plans .help=@t("You can change it whenever you want.") control=@planForm.plan></fud-cards>
       <fud-submit>Send</fud-submit>
       <p role="status">@(planForm.$sent() ? "Your plan is on." : "")</p>
       <fud-summary .issues=@planForm.$issues()></fud-summary>
     </form>
 
     <form control=@roomForm form:=@addExtras @fudic:result=@done>
-      <fud-cards .label=@t("Extras") .options=@extras .multiple=@(true) .max=@(3) .required=@(true) .columns=2 .help=@t("Up to three.") control=@roomForm.extras></fud-cards>
+      <fud-cards .label=@t("Extras") .options=@extras .multiple=@(true) .columns=2 .help=@t("Up to three.") control=@roomForm.extras></fud-cards>
       <fud-submit>Add</fud-submit>
       <p role="status">@added()</p>
       <fud-summary .issues=@roomForm.$issues()></fud-summary>

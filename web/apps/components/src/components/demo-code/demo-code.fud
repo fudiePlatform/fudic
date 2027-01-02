@@ -72,7 +72,6 @@
         .help=@t("In this example it is K7QX2.")
         .letters=true
         .length=5
-        .required=true
         control=@voucherForm.voucher></fud-code>
       <fud-submit>Redeem</fud-submit>
       <p role="status">@redeemed()</p>

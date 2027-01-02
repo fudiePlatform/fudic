@@ -1,0 +1,10 @@
+{
+  "searchExample.distance.min": {
+    "08871dc7": {
+      "source": "Nobody delivers that near.",
+      "where": "../../../packages/ui/src/examples/search.fudapi",
+      "at": 0,
+      "translation": "Nobody delivers that near."
+    }
+  }
+}

@@ -64,7 +64,7 @@
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
     <form control=@tableForm form:=@bookTable @fudic:result=@done>
       <p class="legend">Fields with * are required.</p>
-      <fud-number .label=@t("Guests") .min=@(1) .max=@(10) .help=@t("From 1 to 10.") .required=@(true) control=@tableForm.guests></fud-number>
+      <fud-number .label=@t("Guests") .help=@t("From 1 to 10.") control=@tableForm.guests></fud-number>
       <fud-number .label=@t("Paid in advance") .min=@(0) .step=@(0.5) .placeholder="10.50" .help=@t("With cents, if you want.") control=@tableForm.deposit><span slot="end">€</span></fud-number>
       <fud-submit>Book</fud-submit>
       <p role="status">@saved()</p>

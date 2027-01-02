@@ -156,9 +156,9 @@
       "where": "src/routes/textarea.fud",
       "at": 25
     },
-    "5191ade5": {
-      "source": "Las reglas y los mensajes son los del formulario. Aquí <0>.required</0> pinta el asterisco y lo anuncia el lector de pantalla.",
-      "translation": "Las reglas y los mensajes son los del formulario. Aquí <0>.required</0> pinta el asterisco y lo anuncia el lector de pantalla.",
+    "f2b41a02": {
+      "source": "Las reglas y los mensajes son los del formulario. Si dicen que es obligatorio, el campo lleva su asterisco y lo anuncia el lector de pantalla.",
+      "translation": "Las reglas y los mensajes son los del formulario. Si dicen que es obligatorio, el campo lleva su asterisco y lo anuncia el lector de pantalla.",
       "where": "src/routes/textarea.fud",
       "at": 26
     },

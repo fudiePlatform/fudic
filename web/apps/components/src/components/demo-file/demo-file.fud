@@ -44,10 +44,6 @@
         .action=@t('Add photos')
         .help=@t('Up to 8 images, of 10 MB at most.')
         .multiple=true
-        .accept="image/*"
-        .maxSize="10mb"
-        .max=8
-        .required=true
         .progress=@claimForm.$progress()
         control=@claimForm.photos
       ></fud-file>

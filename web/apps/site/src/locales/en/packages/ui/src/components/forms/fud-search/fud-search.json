@@ -1,0 +1,16 @@
+{
+  "fud-search": {
+    "a87ba89b": {
+      "source": "Clear",
+      "where": "../../../packages/ui/src/components/forms/fud-search/fud-search.fud",
+      "at": 0,
+      "translation": "Clear"
+    },
+    "0e17efd0": {
+      "source": "Write what you are looking for.",
+      "where": "../../../packages/ui/src/components/forms/fud-search/fud-search.fud",
+      "at": 1,
+      "translation": "Write what you are looking for."
+    }
+  }
+}

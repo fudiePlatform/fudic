@@ -24,6 +24,7 @@
       <ul>
         <li><a href="#problem">Un componente no es un campo</a></li>
         <li><a href="#marker">formassociated</a></li>
+        <li><a href="#rules">Las reglas, una sola vez</a></li>
         <li><a href="#bridge">El label: shadowrootreferencetarget</a></li>
         <li><a href="#label">El label va fuera</a></li>
         <li><a href="#submit">Un botón que envía</a></li>
@@ -73,6 +74,18 @@
 <p>Con el marcador, el componente hace lo que pide el estándar: llama a <code>attachInternals()</code>, entrega su valor y su validez al formulario, y pasa el foco al <code>&lt;input&gt;</code> de dentro. También funciona en un <code>&lt;form&gt;</code> que no es de Fudic.</p>
 
 <p id="internals"><code>formassociated</code> no es un atributo estándar: es un marcador de Fudic, porque el estándar no tiene una forma declarativa de decirlo.</p>
+
+<h2 id="rules">Las reglas, una sola vez</h2>
+
+<p>Si el componente declara una de estas props, el compilador le da lo que dice la regla del campo. La página no la repite:</p>
+
+<ul>
+  <li><code>required</code>: la regla <code>required</code>, salvo en un <code>bool</code>.</li>
+  <li><code>min</code> y <code>max</code>: las de un número. En un <code>str[]</code> o un <code>file[]</code>, <code>max</code> es cuántos caben, su <code>max-length</code>.</li>
+  <li><code>accept</code> y <code>maxSize</code>: las de un fichero. <code>maxSize</code> llega como se escribió, <code>10mb</code>.</li>
+</ul>
+
+<p>Lo que la página escriba en la etiqueta manda sobre la regla. El formulario tiene que venir del <code>.fudapi</code> que enlaza ese fichero: si llega por una prop, el compilador no ve sus reglas.</p>
 
 <h2 id="bridge">El label: <code>shadowrootreferencetarget</code></h2>
 

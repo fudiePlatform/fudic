@@ -8,47 +8,53 @@
     }
   },
   "demo-summary": {
+    "8e86d4c8": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 0
+    },
     "c023922e": {
       "source": "Name",
       "translation": "Nombre",
       "where": "src/components/demo-summary/demo-summary.fud",
-      "at": 0
+      "at": 1
     },
     "348083a0": {
       "source": "Email",
       "translation": "Correo",
       "where": "src/components/demo-summary/demo-summary.fud",
-      "at": 1
+      "at": 2
     },
     "bbffa794": {
       "source": "Day",
       "translation": "Día",
       "where": "src/components/demo-summary/demo-summary.fud",
-      "at": 2
+      "at": 3
     },
     "76b5705a": {
       "source": "Saturdays fill up soon.",
       "translation": "Los sábados se llenan pronto.",
       "where": "src/components/demo-summary/demo-summary.fud",
-      "at": 3
+      "at": 4
     },
     "67dd9319": {
       "source": "Book",
       "translation": "Reservar",
       "where": "src/components/demo-summary/demo-summary.fud",
-      "at": 4
+      "at": 5
     },
     "4aef4898": {
       "source": "Your visit is booked.",
       "translation": "Tu visita está reservada.",
       "where": "src/components/demo-summary/demo-summary.fud",
-      "at": 5
+      "at": 6
     },
     "e37145fa": {
       "source": "Check this:",
       "translation": "Revisa esto:",
       "where": "src/components/demo-summary/demo-summary.fud",
-      "at": 6
+      "at": 7
     }
   },
   "visitForm.day.required": {

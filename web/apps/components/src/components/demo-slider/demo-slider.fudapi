@@ -1,8 +1,7 @@
 form filterForm
   validate-on blur input
-
   distance  u16 = 20
-    min 2  "There is nothing that near the beach."
+    min  2  "There is nothing that near the beach."
   price     u16[]
 
 type Filter

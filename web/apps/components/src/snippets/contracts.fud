@@ -498,14 +498,14 @@
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@planForm form:=@@choosePlan&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-cards .label=@@t(&quot;Plan&quot;) .options=@@plans .required=@@(true) .help=@@t(&quot;You can change it whenever you want.&quot;) control=@@planForm.plan&gt;&lt;/fud-cards&gt;
+      &lt;fud-cards .label=@@t(&quot;Plan&quot;) .options=@@plans .help=@@t(&quot;You can change it whenever you want.&quot;) control=@@planForm.plan&gt;&lt;/fud-cards&gt;
       &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@(planForm.$sent() ? &quot;Your plan is on.&quot; : &quot;&quot;)&lt;/p&gt;
       &lt;fud-summary .issues=@@planForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
 
     &lt;form control=@@roomForm form:=@@addExtras @@fudic:result=@@done&gt;
-      &lt;fud-cards .label=@@t(&quot;Extras&quot;) .options=@@extras .multiple=@@(true) .max=@@(3) .required=@@(true) .columns=2 .help=@@t(&quot;Up to three.&quot;) control=@@roomForm.extras&gt;&lt;/fud-cards&gt;
+      &lt;fud-cards .label=@@t(&quot;Extras&quot;) .options=@@extras .multiple=@@(true) .columns=2 .help=@@t(&quot;Up to three.&quot;) control=@@roomForm.extras&gt;&lt;/fud-cards&gt;
       &lt;fud-submit&gt;Add&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@added()&lt;/p&gt;
       &lt;fud-summary .issues=@@roomForm.$issues()&gt;&lt;/fud-summary&gt;
@@ -752,7 +752,6 @@
         .help=@@t(&quot;In this example it is K7QX2.&quot;)
         .letters=true
         .length=5
-        .required=true
         control=@@voucherForm.voucher&gt;&lt;/fud-code&gt;
       &lt;fud-submit&gt;Redeem&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@redeemed()&lt;/p&gt;
@@ -850,7 +849,7 @@
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@brandForm form:=@@saveBrand @@fudic:result=@@done&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-color .label=@@t(&quot;Colour of the buttons&quot;) .placeholder=&quot;#a9472a&quot; .help=@@t(&quot;Choose it, or write its code.&quot;) .required=@@(true) control=@@brandForm.accent&gt;&lt;/fud-color&gt;
+      &lt;fud-color .label=@@t(&quot;Colour of the buttons&quot;) .placeholder=&quot;#a9472a&quot; .help=@@t(&quot;Choose it, or write its code.&quot;) control=@@brandForm.accent&gt;&lt;/fud-color&gt;
       &lt;fud-color .label=@@t(&quot;Colour of the page&quot;) .placeholder=&quot;#faf9f5&quot; .help=@@t(&quot;Empty, it is white.&quot;) control=@@brandForm.page&gt;&lt;/fud-color&gt;
       &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
@@ -960,8 +959,8 @@
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@bookingForm form:=@@bookDay @@fudic:result=@@done&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-date .label=@@t(&quot;Day of the visit&quot;) .placeholder=@@t(&quot;Choose a day&quot;) .help=@@t(&quot;We come every day of the week.&quot;) .required=@@(true) control=@@bookingForm.day&gt;&lt;/fud-date&gt;
-      &lt;fud-date .label=@@t(&quot;Hour&quot;) .type=&quot;time&quot; .step=@@(900) .required=@@(true) control=@@bookingForm.hour&gt;&lt;/fud-date&gt;
+      &lt;fud-date .label=@@t(&quot;Day of the visit&quot;) .placeholder=@@t(&quot;Choose a day&quot;) .help=@@t(&quot;We come every day of the week.&quot;) control=@@bookingForm.day&gt;&lt;/fud-date&gt;
+      &lt;fud-date .label=@@t(&quot;Hour&quot;) .type=&quot;time&quot; .step=@@(900) control=@@bookingForm.hour&gt;&lt;/fud-date&gt;
       &lt;fud-date .label=@@t(&quot;When can we call you?&quot;) .type=&quot;datetime-local&quot; .placeholder=@@t(&quot;Choose a day and an hour&quot;) control=@@bookingForm.call&gt;&lt;/fud-date&gt;
       &lt;fud-date .label=@@t(&quot;Month of the bill&quot;) .type=&quot;month&quot; .placeholder=@@t(&quot;Choose a month&quot;) control=@@bookingForm.month&gt;&lt;/fud-date&gt;
       &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
@@ -1203,10 +1202,6 @@
         .action=@@t('Add photos')
         .help=@@t('Up to 8 images, of 10 MB at most.')
         .multiple=true
-        .accept=&quot;image/*&quot;
-        .maxSize=&quot;10mb&quot;
-        .max=8
-        .required=true
         .progress=@@claimForm.$progress()
         control=@@claimForm.photos
       &gt;&lt;/fud-file&gt;
@@ -1313,7 +1308,7 @@
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@tableForm form:=@@bookTable @@fudic:result=@@done&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-number .label=@@t(&quot;Guests&quot;) .min=@@(1) .max=@@(10) .help=@@t(&quot;From 1 to 10.&quot;) .required=@@(true) control=@@tableForm.guests&gt;&lt;/fud-number&gt;
+      &lt;fud-number .label=@@t(&quot;Guests&quot;) .help=@@t(&quot;From 1 to 10.&quot;) control=@@tableForm.guests&gt;&lt;/fud-number&gt;
       &lt;fud-number .label=@@t(&quot;Paid in advance&quot;) .min=@@(0) .step=@@(0.5) .placeholder=&quot;10.50&quot; .help=@@t(&quot;With cents, if you want.&quot;) control=@@tableForm.deposit&gt;&lt;span slot=&quot;end&quot;&gt;€&lt;/span&gt;&lt;/fud-number&gt;
       &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
@@ -1443,7 +1438,7 @@
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@shippingForm form:=@@chooseShipping&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-radio .label=@@t(&quot;Shipping&quot;) .options=@@shipping .required=@@(true) .help=@@t(&quot;You can change it until we send it.&quot;) control=@@shippingForm.shipping&gt;&lt;/fud-radio&gt;
+      &lt;fud-radio .label=@@t(&quot;Shipping&quot;) .options=@@shipping .help=@@t(&quot;You can change it until we send it.&quot;) control=@@shippingForm.shipping&gt;&lt;/fud-radio&gt;
       &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@(shippingForm.$sent() ? &quot;Your order is on its way.&quot; : &quot;&quot;)&lt;/p&gt;
       &lt;fud-summary .issues=@@shippingForm.$issues()&gt;&lt;/fud-summary&gt;
@@ -1541,7 +1536,7 @@
 
     &lt;form control=@@reviewForm form:=@@sendReview&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-rating .label=@@t(&quot;The food&quot;) .required=@@(true) control=@@reviewForm.food&gt;&lt;/fud-rating&gt;
+      &lt;fud-rating .label=@@t(&quot;The food&quot;) control=@@reviewForm.food&gt;&lt;/fud-rating&gt;
       &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@(reviewForm.$sent() ? &quot;Thank you for your opinion.&quot; : &quot;&quot;)&lt;/p&gt;
       &lt;fud-summary .issues=@@reviewForm.$issues()&gt;&lt;/fud-summary&gt;
@@ -1672,7 +1667,6 @@
         &lt;p&gt;Fields with * are required.&lt;/p&gt;
         &lt;fud-search
           .label=@@t(&quot;Name of the product&quot;)
-          .required=true
           control=@@findForm.text&gt;&lt;/fud-search&gt;
         &lt;fud-submit&gt;Count&lt;/fud-submit&gt;
         &lt;p role=&quot;status&quot;&gt;@@sent()&lt;/p&gt;
@@ -1930,7 +1924,7 @@
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@addressForm form:=@@saveAddress @@fudic:result=@@done&gt;
       &lt;p class=&quot;legend&quot;&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-select .label=@@t(&quot;Country&quot;) .options=@@countries .placeholder=@@t(&quot;Choose a country&quot;) .autocomplete=&quot;country&quot; .help=@@t(&quot;Where we send it.&quot;) .required=@@(true) control=@@addressForm.country&gt;&lt;/fud-select&gt;
+      &lt;fud-select .label=@@t(&quot;Country&quot;) .options=@@countries .placeholder=@@t(&quot;Choose a country&quot;) .autocomplete=&quot;country&quot; .help=@@t(&quot;Where we send it.&quot;) control=@@addressForm.country&gt;&lt;/fud-select&gt;
       &lt;fud-select .label=@@t(&quot;Time&quot;) .groups=@@times control=@@addressForm.time&gt;&lt;/fud-select&gt;
       &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
@@ -2035,7 +2029,7 @@
 &lt;demo-slider&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@filterForm form:=@@filterRooms @@fudic:result=@@done&gt;
-      &lt;fud-slider .label=@@t(&quot;Distance&quot;) .max=@@(50) .unit=&quot;km&quot; .help=@@t(&quot;From the beach, up to 50 km.&quot;) control=@@filterForm.distance&gt;&lt;/fud-slider&gt;
+      &lt;fud-slider .label=@@t(&quot;Distance&quot;) .min=0 .max=@@(50) .unit=&quot;km&quot; .help=@@t(&quot;From the beach, up to 50 km.&quot;) control=@@filterForm.distance&gt;&lt;/fud-slider&gt;
       &lt;fud-slider .label=@@t(&quot;Price&quot;) .range=@@(true) .max=@@(200) .step=@@(5) .value=@@(20) .end=@@(80) .unit=&quot;€&quot; .help=@@t(&quot;Each night, up to 200 €.&quot;) control=@@filterForm.price&gt;&lt;/fud-slider&gt;
       &lt;fud-submit&gt;Search&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
@@ -2111,6 +2105,7 @@
 &lt;demo-summary&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@visitForm form:=@@bookVisit @@fudic:result=@@visitForm.$reset()&gt;
+      &lt;p&gt;Fields with * are required.&lt;/p&gt;
       &lt;fud-text-field .label=@@t(&quot;Name&quot;) .autocomplete=&quot;name&quot; control=@@visitForm.name&gt;&lt;/fud-text-field&gt;
       &lt;fud-text-field .label=@@t(&quot;Email&quot;) .type=&quot;email&quot; .autocomplete=&quot;email&quot; control=@@visitForm.email&gt;&lt;/fud-text-field&gt;
       &lt;fud-text-field .label=@@t(&quot;Day&quot;) .help=@@t(&quot;Saturdays fill up soon.&quot;) control=@@visitForm.day&gt;&lt;/fud-text-field&gt;
@@ -2273,7 +2268,6 @@
         .autocomplete=&quot;email&quot;
         .placeholder=@@t(&quot;name@@example.com&quot;)
         .help=@@t(&quot;We only write to confirm your account.&quot;)
-        .required=@@(true)
         control=@@signupForm.email&gt;&lt;/fud-text-field&gt;
       &lt;fud-submit&gt;Sign up&lt;/fud-submit&gt;
       &lt;p class=&quot;said&quot; role=&quot;status&quot;&gt;@@(signupForm.$sent() ? &quot;You are signed up.&quot; : &quot;&quot;)&lt;/p&gt;
@@ -2387,7 +2381,6 @@
         .placeholder=@@t(&quot;The lift has been out since Monday.&quot;)
         .help=@@t(&quot;Between 10 and 500 characters.&quot;)
         .counter=@@(500)
-        .required=@@(true)
         control=@@contactForm.message&gt;&lt;/fud-textarea&gt;
       &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@(contactForm.$sent() ? &quot;Your message is on its way.&quot; : &quot;&quot;)&lt;/p&gt;

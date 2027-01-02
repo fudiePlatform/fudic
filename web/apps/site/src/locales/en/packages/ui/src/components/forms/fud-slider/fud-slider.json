@@ -1,0 +1,34 @@
+{
+  "fud-slider": {
+    "47d1f549": {
+      "source": "From",
+      "where": "../../../packages/ui/src/components/forms/fud-slider/fud-slider.fud",
+      "at": 0,
+      "translation": "From"
+    },
+    "f53b34a4": {
+      "source": "From: {label}",
+      "holes": {
+        "label": "label"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-slider/fud-slider.fud",
+      "at": 1,
+      "translation": "From: {label}"
+    },
+    "48382a72": {
+      "source": "To",
+      "where": "../../../packages/ui/src/components/forms/fud-slider/fud-slider.fud",
+      "at": 2,
+      "translation": "To"
+    },
+    "8937c9b0": {
+      "source": "To: {label}",
+      "holes": {
+        "label": "label"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-slider/fud-slider.fud",
+      "at": 3,
+      "translation": "To: {label}"
+    }
+  }
+}

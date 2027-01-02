@@ -282,9 +282,9 @@
       "where": "src/routes/design.fud",
       "at": 46
     },
-    "4226119d": {
-      "source": "<0>Con <1>control</1></0>, las reglas y los mensajes son los de <2>tu formulario</2>, y son los mismos en el navegador y en el servidor.",
-      "translation": "<0>With <1>control</1></0>, the rules and the messages are those of <2>your form</2>, the same in the browser and on the server.",
+    "7e70f017": {
+      "source": "<0>Con <1>control</1></0>, las reglas y los mensajes son los de <2>tu formulario</2>, y son los mismos en el navegador y en el servidor. El campo también las conoce: que es obligatorio, su mínimo, su máximo, sus tipos de fichero. No las repitas en su etiqueta.",
+      "translation": "<0>With <1>control</1></0>, the rules and the messages are those of <2>your form</2>, the same in the browser and on the server. The field knows them too: that it is required, its minimum, its maximum, its types of file. Do not repeat them on its tag.",
       "where": "src/routes/design.fud",
       "at": 47
     },

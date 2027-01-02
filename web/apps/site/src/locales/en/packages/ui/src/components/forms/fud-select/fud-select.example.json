@@ -1,0 +1,70 @@
+{
+  "fud-select-example": {
+    "1bc967dd": {
+      "source": "Spain",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 0,
+      "translation": "Spain"
+    },
+    "daca7d3c": {
+      "source": "Portugal",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 1,
+      "translation": "Portugal"
+    },
+    "71c30ad3": {
+      "source": "France",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 2,
+      "translation": "France"
+    },
+    "b0888967": {
+      "source": "In the morning",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 3,
+      "translation": "In the morning"
+    },
+    "18056acb": {
+      "source": "In the afternoon",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 4,
+      "translation": "In the afternoon"
+    },
+    "a6243bb6": {
+      "source": "Country",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 5,
+      "translation": "Country"
+    },
+    "0551e713": {
+      "source": "Choose a country",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 6,
+      "translation": "Choose a country"
+    },
+    "ffd084da": {
+      "source": "Where we send it.",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 7,
+      "translation": "Where we send it."
+    },
+    "ead88060": {
+      "source": "Time",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 8,
+      "translation": "Time"
+    },
+    "d836755f": {
+      "source": "Shop in",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 9,
+      "translation": "Shop in"
+    },
+    "6d8b941a": {
+      "source": "We do not go there yet.",
+      "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
+      "at": 10,
+      "translation": "We do not go there yet."
+    }
+  }
+}

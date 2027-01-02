@@ -54,17 +54,65 @@
       "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
       "at": 8
     },
+    "a6dc1afc": {
+      "source": "Breakfast",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 9,
+      "translation": "Breakfast"
+    },
+    "3ae6964b": {
+      "source": "Until eleven.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 10,
+      "translation": "Until eleven."
+    },
+    "de6d4d3d": {
+      "source": "Parking",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 11,
+      "translation": "Parking"
+    },
+    "03bb48bc": {
+      "source": "Under the hotel.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 12,
+      "translation": "Under the hotel."
+    },
+    "b7822a87": {
+      "source": "Leave later",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 13,
+      "translation": "Leave later"
+    },
+    "9e4cb925": {
+      "source": "At four, and not at twelve.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 14,
+      "translation": "At four, and not at twelve."
+    },
     "79c16b80": {
       "source": "Plan",
       "translation": "Plan",
       "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
-      "at": 9
+      "at": 15
     },
     "2c97ead1": {
       "source": "You can change it whenever you want.",
       "translation": "You can change it whenever you want.",
       "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
-      "at": 10
+      "at": 16
+    },
+    "678e8731": {
+      "source": "Extras",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 17,
+      "translation": "Extras"
+    },
+    "a00cbb2f": {
+      "source": "Up to two.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 18,
+      "translation": "Up to two."
     }
   }
 }
