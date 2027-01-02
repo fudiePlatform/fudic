@@ -381,9 +381,9 @@ The page writes its label and marker as it would for a native control:
   of a summary entry, `aria-labelledby`, `aria-label` — the bridge does not forward, anywhere.
   `FudicControlElement` hands it to the field with element reflection
   (`ariaDescribedByElements`, `ariaLabelledByElements`), merged with what the field already has.
-  **Where there is no bridge** (Safari, Firefox) it also associates the labels pointing at the
-  host (`internals.labels`). The day the bridge is everywhere that half goes, and the HTML does
-  not change.
+  It also associates the labels pointing at the host (`internals.labels`): it is what names the
+  field **where there is no bridge** (Safari, Firefox), and what axe and Lighthouse read where
+  there is one. A name given both ways is said once.
 - **An outside marker.** `error=` next to a control-component host pairs with it: the compiler
   writes `aria-describedby` on the host and the parent writes the text into the marker. A
   wrapper like `app-error` paints it with a `<slot>` and hides with `:host(:empty)`. Next to a
@@ -398,9 +398,14 @@ clicking that text does not focus the input, because there is no `<label>` assoc
 the click.
 
 `formassociated` is a fudic marker, not a standard attribute; fudic intends to propose it. It
-decides the base class (`FudicControlElement`), `delegatesFocus`, loading the component with the
-page, and the fallback of the bridge: the bridge itself is the standard attribute, and the
+decides the base class (`FudicControlElement`), `delegatesFocus`, and the fallback of the bridge: the bridge itself is the standard attribute, and the
 component's author writes it. The day every browser has it, the fallback goes and no wrapper changes.
+
+**It does not come up when the page loads.** As any component, it is downloaded when it comes into view
+and comes up when it is touched, and also when its form is sent: the send waits for the fields nobody
+has touched. One that is named, described or turned off from outside (`<label for>`, `aria-*`,
+`<fieldset>`) does come up on load, so a screen reader reads it well before anybody touches it. Put no
+`onConnect` nor `effect` in a field: this base already joins it to its form.
 
 ### Files
 

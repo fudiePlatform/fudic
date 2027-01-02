@@ -160,7 +160,7 @@ form profileForm
 
 <p>En la pestaña Accesibilidad de las herramientas del navegador, el <code>&lt;input&gt;</code> de dentro tiene de nombre «Alias», y mientras hay error, el texto del error como descripción y <code>invalid</code> a <code>true</code>: un lector de pantalla lo lee como cualquier campo. Y el componente cumple <code>:invalid</code>, así que se puede pintar desde fuera con CSS.</p>
 
-<p>Lo que cuesta: un componente normal se hidrata en su primera interacción, y uno con <code>formassociated</code>, al cargar la página, porque sin su código no es un campo. En la pestaña Red, <code>myapp-input.js</code> se descarga antes de que toques nada. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <code>&lt;input&gt;</code> nativo.</p>
+<p>Lo que cuesta: su <code>&lt;label&gt;</code> está fuera del componente, así que se hidrata al cargar la página, porque sin su código un lector de pantalla leería un campo sin nombre. En la pestaña Red, <code>myapp-input.js</code> se descarga antes de que toques nada. Con la etiqueta dentro del componente, esperaría a la primera interacción. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <code>&lt;input&gt;</code> nativo.</p>
 
 <p><code>shadowrootreferencetarget</code> hoy solo lo tiene Chrome. En los demás navegadores, Fudic hace de respaldo con otras APIs estándar, y tu HTML no cambia. Cómo funciona el respaldo y cómo se decora el label con un componente está en <a href="/docs/forms/form-associated">Controles form-associated</a>.</p>
 

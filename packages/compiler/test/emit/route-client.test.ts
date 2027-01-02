@@ -14,6 +14,7 @@ import {
   emitRouteClientModuleMapped,
   hydratableTags,
   isReactiveRoute,
+  controlTags,
   routeHydration,
 } from '../../src/emit/index.js';
 import { memoryIo } from './_support.js';
@@ -327,11 +328,15 @@ describe('a `control` written straight in the route (§1.3)', () => {
     '</form>',
   ].join('\n');
 
-  it('gets a chunk, its bindings and its place in the eager list', () => {
+  it('gets a chunk and its bindings, and comes up on a gesture or when its form is sent', () => {
     const code = chunkOf(route)!;
     expect(code).toContain("from '@fudic/forms/dom'");
     expect(code).toContain('import { userForm } from "./user.form.js";');
-    expect(routeHydration(graphOf(route))).toBe('eager');
+    expect(routeHydration(graphOf(route))).toBe('gesture');
+    const graph = graphOf(route);
+    expect(controlTags(graph, hydratableTags(graph), 'signup')).toEqual(['signup']);
+    // Under no name — a route with no client half — there is nothing to bring up.
+    expect(controlTags(graph, hydratableTags(graph))).toEqual([]);
   });
 
   it('writes the message of a control that crosses into a control-component (BUG-42 §4.9)', () => {
@@ -542,14 +547,6 @@ describe('how a route comes up (§4.6)', () => {
     expect(routeHydration(graphOf(route))).toBe('eager');
   });
 
-  it('at install when the route writes a `control`', () => {
-    const route = [
-      '<link rel="layout" href="./l.fud">',
-      '@code { import { f } from "./f.js"; }',
-      '<input control="@f.nombre">',
-    ].join('\n');
-    expect(routeHydration(graphOf(route))).toBe('eager');
-  });
 
   it('says `gesture` for a file that is not a route at all', () => {
     const io = memoryIo({

@@ -63,11 +63,14 @@ describe('@{ … } — the author JS that runs in place', () => {
 
   it('the CLIENT runs it while fabricating and while adopting', () => {
     const src = client(SEEN, TEMPLATE);
-    expect(between(src, 'c: () => {', 'h: () => {')).toContain('marca = 3;');
+    const walk = between(src, 'const $ad = ', 'return {');
+    expect(walk).toContain('marca = 3;');
     // `h` too, and that is not symmetry for its own sake: the block leaves the surrounding
     // scope in the state the rest of the walk reads, so an instance that came alive by
     // hydrating would otherwise hold different variables from one that was created.
-    expect(between(src, 'h: () => {', 'u: (')).toContain('marca = 3;');
+    // One walk, and both run it.
+    expect(between(src, 'c: () => {', 'h: () => {')).toContain('$ad(');
+    expect(between(src, 'h: () => {', 'u: (')).toContain('$ad(');
   });
 
   it('and again in the update pass, because that pass is a render too', () => {
@@ -97,8 +100,9 @@ describe('@{ … } — the author JS that runs in place', () => {
  */
 describe('the client evaluates in place (SDD-51 §3.8)', () => {
   it('reads a name an @{ } declared in the closure that declares it', () => {
-    const fab = between(client('', '@{ const y = 2; }<p>@y</p>'), 'c: () => {', 'h: () => {');
-    expect(fab.indexOf('const y = 2;')).toBeLessThan(fab.indexOf("$x[0] = String((y) ?? '');"));
+    const fab = between(client('', '@{ const y = 2; }<p>@y</p>'), 'const $ad = ', 'return {');
+    expect(fab.indexOf('y = 2;')).toBeGreaterThan(-1);
+    expect(fab.indexOf('y = 2;')).toBeLessThan(fab.indexOf("$x[0] = String((y) ?? '');"));
   });
 
   it('reads each value between the @{ } before it and the one after it', () => {

@@ -1,0 +1,41 @@
+<link rel="component" href="@fudic/ui/forms/fud-switch.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-switch.fudapi">
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    .send {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+      margin-block-start: var(--guide-space-3);
+    }
+    p {
+      margin: 0;
+    }
+    fud-summary {
+      margin-block-start: var(--guide-space-3);
+    }
+  </style>
+</head>
+
+<demo-switch>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@settingsForm form:=@saveSettings>
+      <fud-switch .label=@t("Weekly summary") .help=@t("Every Monday, by email.") control=@settingsForm.weekly></fud-switch>
+      <fud-switch .label=@t("Security alerts") control=@settingsForm.alerts></fud-switch>
+      <fud-switch .label=@t("Offers from our partners") control=@settingsForm.offers></fud-switch>
+      <fud-switch .label=@t("Beta features") .help=@t("Not in your plan.") .disabled=@(true)></fud-switch>
+      <div class="send">
+        <fud-submit>Save</fud-submit>
+        <p role="status">@(settingsForm.$sent() ? "Your settings are saved." : "")</p>
+      </div>
+      <fud-summary .issues=@settingsForm.$issues()></fud-summary>
+    </form>
+  </template>
+</demo-switch>

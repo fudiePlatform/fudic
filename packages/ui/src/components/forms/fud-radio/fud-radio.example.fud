@@ -1,0 +1,29 @@
+<link rel="component" href="./fud-radio.fud">
+
+@code {
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const shipping: Option[] = [
+    { value: "home", label: t("At home"), help: t("In two days.") },
+    { value: "shop", label: t("At the shop"), help: t("From tomorrow.") },
+    { value: "today", label: t("Today"), help: t("It is too late for today."), disabled: true },
+  ];
+  const receipt: Option[] = [
+    { value: "yes", label: t("Yes") },
+    { value: "no", label: t("No") },
+  ];
+}
+
+<fud-radio-example>
+  <template shadowrootmode="open">
+    <fud-radio .label=@t("Shipping") .options=@shipping .value="home" .help=@t("You can change it until we send it.")></fud-radio>
+    <fud-radio .label=@t("Do you want a receipt?") .options=@receipt .inline=@(true) .required=@(true)></fud-radio>
+    <fud-radio .label=@t("Shipping") .options=@shipping .value="home" .disabled=@(true)></fud-radio>
+  </template>
+</fud-radio-example>

@@ -77,6 +77,28 @@ describe('the hash of a look (criterion 14)', () => {
     expect(hash()).toBe(before);
   });
 
+  it('changes with a sheet adopted by name, and only with the ones it adopts', () => {
+    put('fudic.json', JSON.stringify({ kind: 'app', prefix: 'app', styles: { press: 'press.css', other: 'other.css' } }));
+    put('press.css', '.press { color: red; }\n');
+    put('other.css', '.other { color: red; }\n');
+    put(PIECE, '<app-button>\n  <template shadowrootmode="open" shadowrootadoptedstylesheets="press">\n    <button>Go</button>\n  </template>\n</app-button>\n');
+    const first = hash();
+    put('other.css', '.other { color: blue; }\n');
+    expect(hash()).toBe(first);
+    put('press.css', '.press { color: blue; }\n');
+    expect(hash()).not.toBe(first);
+  });
+
+  it('changes with a sheet that a component inside it adopts, from the library too', () => {
+    put('node_modules/@acme/ui/fudic.json', JSON.stringify({ kind: 'lib', prefix: 'ui', styles: { press: 'press.css' } }));
+    put('node_modules/@acme/ui/press.css', '.press { color: red; }\n');
+    put('src/components/app-inner/app-inner.fud', '<app-inner>\n  <template shadowrootmode="open" shadowrootadoptedstylesheets="press">\n    <button>Go</button>\n  </template>\n</app-inner>\n');
+    put(PIECE, '<link rel="component" href="../app-inner/app-inner.fud">\n\n<app-button>\n  <template shadowrootmode="open">\n    <app-inner></app-inner>\n  </template>\n</app-button>\n');
+    const first = hash();
+    put('node_modules/@acme/ui/press.css', '.press { color: blue; }\n');
+    expect(hash()).not.toBe(first);
+  });
+
   it('changes with the view, a global sheet of the project, and one of a library', () => {
     const first = hash();
     put(PIECE, '<app-button>\n  <template shadowrootmode="open">\n    <button>Stop</button>\n  </template>\n</app-button>\n');

@@ -1,0 +1,111 @@
+{
+  "demo-radio": {
+    "67457082": {
+      "source": "Kept: {value}.",
+      "translation": "Guardado: {value}.",
+      "holes": {
+        "value": "String(sent ?? \"-\")"
+      },
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 8
+    },
+    "043cb090": {
+      "source": "At home",
+      "translation": "En casa",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 0
+    },
+    "cd7a795a": {
+      "source": "In two days.",
+      "translation": "En dos días.",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 1
+    },
+    "73bc10a3": {
+      "source": "At the shop",
+      "translation": "En la tienda",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 2
+    },
+    "861288f1": {
+      "source": "From tomorrow.",
+      "translation": "Desde mañana.",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 3
+    },
+    "d1bd74c4": {
+      "source": "Today",
+      "translation": "Hoy",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 4
+    },
+    "4a83ce9a": {
+      "source": "It is too late for today.",
+      "translation": "Ya es tarde para hoy.",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 5
+    },
+    "2215a45d": {
+      "source": "Yes",
+      "translation": "Sí",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 6
+    },
+    "57c1319d": {
+      "source": "No",
+      "translation": "No",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 7
+    },
+    "30d01909": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 9
+    },
+    "87c01cb4": {
+      "source": "Shipping",
+      "translation": "Envío",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 10
+    },
+    "5a6443d4": {
+      "source": "You can change it until we send it.",
+      "translation": "Puedes cambiarlo hasta que lo enviemos.",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 11
+    },
+    "dec174f2": {
+      "source": "Send",
+      "translation": "Enviar",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 12
+    },
+    "026ba61a": {
+      "source": "Your order is on its way.",
+      "translation": "Tu pedido está en camino.",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 13
+    },
+    "ae76cbbf": {
+      "source": "Do you want a receipt?",
+      "translation": "¿Quieres recibo?",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 14
+    },
+    "84be5948": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-radio/demo-radio.fud",
+      "at": 15
+    }
+  },
+  "shippingForm.shipping.required": {
+    "e9d12b0f": {
+      "source": "Choose how you want to get it.",
+      "translation": "Elige cómo quieres recibirlo.",
+      "where": "src/components/demo-radio/demo-radio.fudapi",
+      "at": 0
+    }
+  }
+}

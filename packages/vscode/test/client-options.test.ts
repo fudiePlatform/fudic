@@ -28,6 +28,7 @@ describe('buildClientLaunch', () => {
       '**/fudic.json',
       // The style sheets, whose tokens `var(--` offers (SDD-63 §3.5).
       '**/*.css',
+      '**/icons/*.svg',
       // What an open .fudspec is validated against (SDD-52 criterion 25): a term module deleted
       // on disk, or a fixture renamed, changes its diagnostics without reopening it.
       '**/fudic/terms/**/*.js',

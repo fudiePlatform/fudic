@@ -1,0 +1,28 @@
+{
+  "fud-submit-example": {
+    "dc1bd436": {
+      "source": "Sent.",
+      "translation": "Sent.",
+      "where": "../../../packages/ui/src/components/actions/fud-submit/fud-submit.example.fud",
+      "at": 0
+    },
+    "48d9d2ba": {
+      "source": "Name",
+      "translation": "Name",
+      "where": "../../../packages/ui/src/components/actions/fud-submit/fud-submit.example.fud",
+      "at": 1
+    },
+    "a1da11f1": {
+      "source": "Email",
+      "translation": "Email",
+      "where": "../../../packages/ui/src/components/actions/fud-submit/fud-submit.example.fud",
+      "at": 2
+    },
+    "9730ee04": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "../../../packages/ui/src/components/actions/fud-submit/fud-submit.example.fud",
+      "at": 3
+    }
+  }
+}

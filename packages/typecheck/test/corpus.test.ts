@@ -53,6 +53,7 @@ const ROOTS = [
   'packages/testing/test/locales-first-app',
   'packages/testing/test/render-project',
   'packages/testing/test/run-project',
+  'packages/ui',
   'packages/vscode/fixtures',
   'packages/workbench/test/fixtures/project',
 ] as const;

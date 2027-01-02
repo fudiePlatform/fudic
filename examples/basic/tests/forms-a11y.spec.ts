@@ -13,13 +13,8 @@
  * without the bridge looks like to `FudicControlElement` (criterion 37): it then associates the
  * labels itself. Both have to give the same names.
  *
- * **axe, with one exception that expires on its own.** axe-core computes names from attributes,
- * so it cannot see a label that reaches an input through the bridge or through element
- * reflection, and it reports the two inputs of `app-input` as unlabelled — while the browser
- * names them, as the first test here proves. That false positive, and only that one, is allowed
- * (`KNOWN`). The last test asserts axe STILL reports it: the day axe learns the bridge, that
- * test fails and says to delete the exception. Lighthouse runs axe, so it says the same until
- * then (BUG-42 §6, criterion 41).
+ * **axe finds nothing**, and Lighthouse, which runs it, neither: it does not follow the bridge, and it
+ * does follow element reflection, which `FudicControlElement` uses in both passes.
  */
 
 import AxeBuilder from '@axe-core/playwright';
@@ -119,14 +114,6 @@ const focusPath = (page: Page) =>
 /** The four fields of §0, by the name each input must have: no asterisk in any of them. */
 const NAMES = ['Nombre', 'Alias', 'Email', 'Web'];
 
-/**
- * The one finding axe is allowed: the two inputs of `app-input`, unlabelled to a tool that
- * reads attributes. By rule and by target, so anything else — another rule, another element —
- * still fails.
- */
-const KNOWN_RULES = new Set(['label', 'label-title-only']);
-const KNOWN_TARGETS = new Set(['app-form > #ali > #campo', 'app-form > #email > #campo']);
-
 interface Finding {
   readonly rule: string;
   readonly target: string;
@@ -138,9 +125,6 @@ async function axe(page: Page): Promise<readonly Finding[]> {
     v.nodes.map((n) => ({ rule: v.id, target: n.target.flat().join(' > ') })),
   );
 }
-
-const unexpected = (found: readonly Finding[]): readonly Finding[] =>
-  found.filter((f) => !(KNOWN_RULES.has(f.rule) && KNOWN_TARGETS.has(f.target)));
 
 for (const pass of ['bridge', 'fallback'] as const) {
   test.describe(`BUG-42 §6.G — ${pass === 'bridge' ? 'with the native bridge' : 'without it (criterion 37)'}`, () => {
@@ -235,15 +219,15 @@ for (const pass of ['bridge', 'fallback'] as const) {
       await expect.poll(async () => Object.keys(await textboxes(page))).toContain('Correo');
     });
 
-    test('39 · axe finds nothing but its known blind spot: on arrival, after a failed submit, all valid', async ({
+    test('39 · axe finds nothing: on arrival, after a failed submit, all valid', async ({
       page,
     }) => {
       await open(page, pass);
-      expect(unexpected(await axe(page))).toEqual([]);
+      expect(await axe(page)).toEqual([]);
 
       await submit(page);
       await expect(page.locator('app-form #fud-s-userForm li')).toHaveCount(5);
-      expect(unexpected(await axe(page))).toEqual([]);
+      expect(await axe(page)).toEqual([]);
 
       await enter(field(page, 'nom'), 'Ada');
       await enter(inner(page, 'ali'), 'lovelace');
@@ -251,21 +235,10 @@ for (const pass of ['bridge', 'fallback'] as const) {
       await enter(field(page, 'cla'), 'analitica');
       await enter(field(page, 'rep'), 'analitica');
       await expect(page.locator('app-form button[type="submit"]')).toBeEnabled();
-      expect(unexpected(await axe(page))).toEqual([]);
+      expect(await axe(page)).toEqual([]);
     });
   });
 }
-
-test('the exception above is still needed: axe cannot see a name given through the bridge', async ({
-  page,
-}) => {
-  await open(page, 'bridge');
-  // Chrome names both inputs — criterion 34 — and axe still says they have no label. When this
-  // fails, axe has learned the bridge: delete `KNOWN_RULES`/`KNOWN_TARGETS` and this test.
-  const found = await axe(page);
-  const blind = found.filter((f) => f.rule === 'label').map((f) => f.target);
-  expect(blind.sort()).toEqual([...KNOWN_TARGETS].sort());
-});
 
 /**
  * Every other form of `examples/basic`, measured the same way: names and descriptions in

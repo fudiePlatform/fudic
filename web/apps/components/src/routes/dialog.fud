@@ -1,0 +1,91 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/overlays/fud-dialog.example.fud">
+
+<head>
+  <title>Diálogo · Componentes de Fudic</title>
+  <meta name="description" content="El diálogo de Fudic: una pregunta, un panel lateral o una hoja inferior, en nueve posiciones, con el foco dentro y Escape para cerrarlo.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Diálogo · Componentes de Fudic">
+  <meta property="og:description" content="Una pregunta sobre la página, un panel lateral o una hoja que sube desde abajo.">
+  <meta property="og:url" content="https://fudic.dev/components/dialog">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("dialog")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#placement">Dónde se abre</a></li>
+        <li><a href="#answers">Las respuestas</a></li>
+        <li><a href="#form">Con un formulario</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Diálogo</h1>
+
+<p class="lede">Una pregunta sobre la página, un panel lateral o una hoja que sube desde abajo.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live"><fud-dialog-example></fud-dialog-example></div>
+
+<ui-code>@render fudDialogCode()</ui-code>
+
+<h2 id="placement">Dónde se abre</h2>
+<ul>
+  <li><code>.placement</code> elige entre nueve posiciones. <code>start</code> es la izquierda, y la derecha en una página que se lee de derecha a izquierda.</li>
+  <li>Con <code>.edge</code> va pegado a su lado: <code>start</code> y <code>end</code> son paneles laterales, y <code>bottom</code>, una hoja inferior. En el centro y en las esquinas no cambia nada.</li>
+  <li>Pulsar fuera cierra el que va pegado a un lado. El que flota espera una respuesta.</li>
+</ul>
+
+<h2 id="answers">Las respuestas</h2>
+<ul>
+  <li>Cada botón de <code>slot="actions"</code> lleva su respuesta: <code>data-value="accept"</code>. Al pulsarlo, el diálogo se cierra.</li>
+  <li>Al cerrarse, <code>&lt;fud-dialog&gt;</code> lanza <code>close</code>, con la respuesta en <code>event.detail</code>. Va vacía si nadie respondió: Escape, la cruz o pulsar fuera.</li>
+  <li>Para que no se cierre todavía, llama a <code>event.preventDefault()</code> en el <code>@@click</code> del botón.</li>
+</ul>
+
+<h2 id="form">Con un formulario</h2>
+<ul>
+  <li>Escribe el <code>&lt;form&gt;</code> dentro, con un <code>id</code>, y nómbralo en el botón que lo envía: <code>&lt;fud-submit slot="actions" .form="invite"&gt;</code>.</li>
+  <li>Al abrirse, el foco va al primer campo.</li>
+  <li>Si falta un dato, sigue abierto y el foco va a ese campo. Al enviarse, también con Intro, se cierra.</li>
+  <li>Al cerrarse, el formulario se limpia. Si le has añadido un mensaje tuyo, bórralo en su <code>@@reset</code>.</li>
+  <li>Para esperar al servidor, dale una señal: <code>.open=@@inviting</code>. Entonces sigue abierto al enviarse, y lo cierra tu página con <code>inviting.set(false)</code>. En el ejemplo, prueba con ana@@example.com.</li>
+  <li>Con esa misma señal también lo abres sin su botón: <code>inviting.set(true)</code>.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Al abrirse, el foco va al elemento con <code>autofocus</code>, al primer campo del formulario o al título, y la página de detrás queda inactiva.</li>
+  <li>Antes de algo que no tiene vuelta atrás, como borrar, ponle <code>.alert</code>: el lector de pantalla lo anuncia como una alerta y lee también su texto. Para lo demás, déjalo sin él.</li>
+  <li>Escape lo cierra, y el foco vuelve al botón que lo abrió.</li>
+  <li>La hoja inferior se arrastra para cerrarla, y también la cierran Escape, la cruz y pulsar fuera.</li>
+  <li>Su nombre es su título. El de la cruz se traduce con <code>.closeLabel</code>.</li>
+</ul>
+
+@render fudDialogContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+  <li><a href="/docs/reactivity">Signals</a>: lo que abre y cierra el diálogo desde la página.</li>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+</ul>

@@ -44,6 +44,8 @@ export {
   type ProjectStyle,
 } from './module.js';
 export { lintProjectStyle } from './styles-lint.js';
+export { declaredIconProps, graphIconProps, iconDiagnostics, iconsReadBy, sheetIconDiagnostics, type IconPropsOf } from './icons.js';
+export { ICON_TYPE } from './icon-facts.js';
 export { compactProjectCss } from './project-styles.js';
 export {
   emitComponentClientModule,
@@ -70,6 +72,7 @@ export {
   isReactiveRoute,
   routeHydration,
 } from './level.js';
+export { pageHydratableTags, stillTags } from './page-level.js';
 // Whether a page has anything to hydrate, and therefore whether it gets a runtime tag at all.
 // Exported because SDD-45 §4.4 makes the BUILD ask it too — a page that does not hydrate has
 // no coordinator, so the file has to not be emitted as well as not be linked. Two predicates
@@ -77,7 +80,7 @@ export {
 // learns something.
 export { needsRuntime } from './maps.js';
 // And what a page hydrates at load, for the same reason: its head preloads it (BUG-53 §4.3).
-export { eagerTags } from './maps.js';
+export { controlTags, eagerTags } from './maps.js';
 // And the two maps the runtime walks from them, so the build raises the same set it does.
 export { fudTree, fudBus, type TagMap } from './maps.js';
 // And whether it goes out in parts: its coordinator then names the reader of parts (SDD-70 §4.5).
@@ -98,6 +101,7 @@ export type { ControlPlan, ControlSite, MarkerSite } from './controls.js';
 
 // The contract questions only a resolved graph can answer, and the three diagnostics that
 // need them (BUG-23 §4.4).
+export { componentValue } from './component-value.js';
 export { graphRegistry, contractDiagnostics, propChannelDiagnostics, declaredPropsOf } from './registry.js';
 export { duplicateProviders, injectionDiagnostics, unregisteredInjections } from './di-diagnostics.js';
 
@@ -130,6 +134,7 @@ export {
   shadowSurface,
   templateSurface,
   unionSurfaces,
+  exportedParts,
   frameworkAttributesOf,
   pageTokenConsumers,
   type ScopeSurface,

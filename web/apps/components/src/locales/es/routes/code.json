@@ -1,0 +1,292 @@
+{
+  "routes/code.fud": {
+    "64066961": {
+      "source": "Al escribir un carácter, el foco pasa a la casilla siguiente.",
+      "translation": "Al escribir un carácter, el foco pasa a la casilla siguiente.",
+      "where": "src/routes/code.fud",
+      "at": 22
+    },
+    "65239801": {
+      "source": "Lo normal es comprobarlo en cuanto está entero, sin botón. Una función pregunta al servidor, y lo que está mal va en <0>.error</0>:",
+      "translation": "Lo normal es comprobarlo en cuanto está entero, sin botón. Una función pregunta al servidor, y lo que está mal va en <0>.error</0>:",
+      "where": "src/routes/code.fud",
+      "at": 30
+    },
+    "15d83596": {
+      "source": "Código de un solo uso · Componentes de Fudic",
+      "translation": "Código de un solo uso · Componentes de Fudic",
+      "where": "src/routes/code.fud",
+      "at": 0
+    },
+    "2a140689": {
+      "source": "El campo de Fudic para el código que llega en un mensaje: una casilla por carácter, se pega entero y avisa al completarse.",
+      "translation": "El campo de Fudic para el código que llega en un mensaje: una casilla por carácter, se pega entero y avisa al completarse.",
+      "where": "src/routes/code.fud",
+      "at": 1
+    },
+    "7b108940": {
+      "source": "El código de un mensaje, con una casilla por carácter.",
+      "translation": "El código de un mensaje, con una casilla por carácter.",
+      "where": "src/routes/code.fud",
+      "at": 2
+    },
+    "e0004ae3": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/code.fud",
+      "at": 3
+    },
+    "b0d04805": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/code.fud",
+      "at": 4
+    },
+    "8f6ef5d8": {
+      "source": "Cuándo usarlo",
+      "translation": "Cuándo usarlo",
+      "where": "src/routes/code.fud",
+      "at": 5
+    },
+    "70433e46": {
+      "source": "Escribir, pegar y copiar",
+      "translation": "Escribir, pegar y copiar",
+      "where": "src/routes/code.fud",
+      "at": 6
+    },
+    "6541b639": {
+      "source": "Cuándo avisa",
+      "translation": "Cuándo avisa",
+      "where": "src/routes/code.fud",
+      "at": 7
+    },
+    "2a528031": {
+      "source": "Letras",
+      "translation": "Letras",
+      "where": "src/routes/code.fud",
+      "at": 8
+    },
+    "ae9cdfd8": {
+      "source": "Con un formulario de fudic",
+      "translation": "Con un formulario de fudic",
+      "where": "src/routes/code.fud",
+      "at": 9
+    },
+    "c2aee821": {
+      "source": "Sin él",
+      "translation": "Sin él",
+      "where": "src/routes/code.fud",
+      "at": 10
+    },
+    "56a9ff28": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/code.fud",
+      "at": 11
+    },
+    "4e888359": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/code.fud",
+      "at": 12
+    },
+    "0b016e34": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/code.fud",
+      "at": 13
+    },
+    "04b523c4": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/code.fud",
+      "at": 14
+    },
+    "a5e0089c": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/code.fud",
+      "at": 15
+    },
+    "ac12a32f": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/code.fud",
+      "at": 16
+    },
+    "9c622594": {
+      "source": "Código de un solo uso",
+      "translation": "Código de un solo uso",
+      "where": "src/routes/code.fud",
+      "at": 17
+    },
+    "a1ab70ad": {
+      "source": "El primero pregunta al servidor al rellenar la última casilla. El código bueno es 471100: prueba con otro para ver el error. El segundo es un vale con letras, en un formulario de fudic.",
+      "translation": "El primero pregunta al servidor al rellenar la última casilla. El código bueno es 471100: prueba con otro para ver el error. El segundo es un vale con letras, en un formulario de fudic.",
+      "where": "src/routes/code.fud",
+      "at": 18
+    },
+    "04f532c0": {
+      "source": "Para un código que llega por SMS o que da una aplicación de autenticación.",
+      "translation": "Para un código que llega por SMS o que da una aplicación de autenticación.",
+      "where": "src/routes/code.fud",
+      "at": 19
+    },
+    "fae2403d": {
+      "source": "No para un teléfono ni para una tarjeta. Esos van en <0>un campo de texto</0>.",
+      "translation": "No para un teléfono ni para una tarjeta. Esos van en <0>un campo de texto</0>.",
+      "where": "src/routes/code.fud",
+      "at": 20
+    },
+    "96f94fb9": {
+      "source": "No para una contraseña.",
+      "translation": "No para una contraseña.",
+      "where": "src/routes/code.fud",
+      "at": 21
+    },
+    "94a91d25": {
+      "source": "El código se puede pegar en cualquier casilla. Se reparte entero, aunque traiga espacios o guiones.",
+      "translation": "El código se puede pegar en cualquier casilla. Se reparte entero, aunque traiga espacios o guiones.",
+      "where": "src/routes/code.fud",
+      "at": 23
+    },
+    "7f4d1c1f": {
+      "source": "Al copiar en una casilla se copia el código completo.",
+      "translation": "Al copiar en una casilla se copia el código completo.",
+      "where": "src/routes/code.fud",
+      "at": 24
+    },
+    "4abf886a": {
+      "source": "Borrar en una casilla vacía borra la anterior.",
+      "translation": "Borrar en una casilla vacía borra la anterior.",
+      "where": "src/routes/code.fud",
+      "at": 25
+    },
+    "32c1a2bd": {
+      "source": "No se puede saltar a una casilla dejando huecos detrás.",
+      "translation": "No se puede saltar a una casilla dejando huecos detrás.",
+      "where": "src/routes/code.fud",
+      "at": 26
+    },
+    "640071f1": {
+      "source": "Todas las casillas son un solo campo. Su valor es el código.",
+      "translation": "Todas las casillas son un solo campo. Su valor es el código.",
+      "where": "src/routes/code.fud",
+      "at": 27
+    },
+    "b7efbc4a": {
+      "source": "<0>complete</0>: al rellenar la última casilla. <1>$value</1> es el código.",
+      "translation": "<0>complete</0>: al rellenar la última casilla. <1>$value</1> es el código.",
+      "where": "src/routes/code.fud",
+      "at": 28
+    },
+    "d3492ae2": {
+      "source": "<0>change</0>: una sola vez, al completarse o al salir del campo con un valor nuevo. No avisa en cada casilla.",
+      "translation": "<0>change</0>: una sola vez, al completarse o al salir del campo con un valor nuevo. No avisa en cada casilla.",
+      "where": "src/routes/code.fud",
+      "at": 29
+    },
+    "02d2e26a": {
+      "source": "Sin nada, solo admite números. Con <0>.letters</0> admite letras también, y las escribe en mayúscula. <1>.length</1> dice cuántas casillas hay. En un móvil caben hasta ocho.",
+      "translation": "Sin nada, solo admite números. Con <0>.letters</0> admite letras también, y las escribe en mayúscula. <1>.length</1> dice cuántas casillas hay. En un móvil caben hasta ocho.",
+      "where": "src/routes/code.fud",
+      "at": 31
+    },
+    "ee26ba19": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "where": "src/routes/code.fud",
+      "at": 32
+    },
+    "0c5322f6": {
+      "source": "<0>known-voucher</0> es <1>una regla propia</1> que solo corre en el servidor. Si falla, su texto sale debajo del campo, como cualquier otro error.",
+      "translation": "<0>known-voucher</0> es <1>una regla propia</1> que solo corre en el servidor. Si falla, su texto sale debajo del campo, como cualquier otro error.",
+      "where": "src/routes/code.fud",
+      "at": 33
+    },
+    "683fe0f7": {
+      "source": "Escribe su <0>name</0> en <1><fud-code></1>, sin punto. El código viaja con el formulario, y <2>reset</2> lo devuelve al inicial.",
+      "translation": "Escribe su <0>name</0> en <1><fud-code></1>, sin punto. El código viaja con el formulario, y <2>reset</2> lo devuelve al inicial.",
+      "where": "src/routes/code.fud",
+      "at": 34
+    },
+    "b9f33c7b": {
+      "source": "Con <0>.required</0>, el navegador no deja enviarlo vacío. Tampoco deja enviarlo a medias.",
+      "translation": "Con <0>.required</0>, el navegador no deja enviarlo vacío. Tampoco deja enviarlo a medias.",
+      "where": "src/routes/code.fud",
+      "at": 35
+    },
+    "d02436fd": {
+      "source": "Lo que diga tu página va en <0>.error</0>, y se quita en cuanto se edita.",
+      "translation": "Lo que diga tu página va en <0>.error</0>, y se quita en cuanto se edita.",
+      "where": "src/routes/code.fud",
+      "at": 36
+    },
+    "fc330845": {
+      "source": "Sin formulario, recoge el código en <0>complete</0>.",
+      "translation": "Sin formulario, recoge el código en <0>complete</0>.",
+      "where": "src/routes/code.fud",
+      "at": 37
+    },
+    "a1bd4d3a": {
+      "source": "Es un grupo con su etiqueta. La ayuda y el error se leen con él.",
+      "translation": "Es un grupo con su etiqueta. La ayuda y el error se leen con él.",
+      "where": "src/routes/code.fud",
+      "at": 38
+    },
+    "bb767994": {
+      "source": "Cada casilla dice cuál es: «Dígito 2 de 6».",
+      "translation": "Cada casilla dice cuál es: «Dígito 2 de 6».",
+      "where": "src/routes/code.fud",
+      "at": 39
+    },
+    "e9022a44": {
+      "source": "El tabulador para una sola vez. Las flechas mueven de una casilla a otra.",
+      "translation": "El tabulador para una sola vez. Las flechas mueven de una casilla a otra.",
+      "where": "src/routes/code.fud",
+      "at": 40
+    },
+    "dbdb6b6b": {
+      "source": "El móvil puede rellenar el código desde el mensaje, con <0>autocomplete=\"one-time-code\"</0>.",
+      "translation": "El móvil puede rellenar el código desde el mensaje, con <0>autocomplete=\"one-time-code\"</0>.",
+      "where": "src/routes/code.fud",
+      "at": 41
+    },
+    "fbe5186d": {
+      "source": "Pegar nunca se bloquea. Así cumple el criterio 3.3.8 de las WCAG: entrar sin memorizar ni copiar a mano.",
+      "translation": "Pegar nunca se bloquea. Así cumple el criterio 3.3.8 de las WCAG: entrar sin memorizar ni copiar a mano.",
+      "where": "src/routes/code.fud",
+      "at": 42
+    },
+    "d3242416": {
+      "source": "Se pinta entero en el servidor. Su código se ejecuta cuando alguien lo toca, <0>no al cargar la página</0>. Lo que se escriba o se pegue en la primera casilla antes de que llegue se guarda, y se reparte después.",
+      "translation": "Se pinta entero en el servidor. Su código se ejecuta cuando alguien lo toca, <0>no al cargar la página</0>. Lo que se escriba o se pegue en la primera casilla antes de que llegue se guarda, y se reparte después.",
+      "where": "src/routes/code.fud",
+      "at": 43
+    },
+    "1690b8e2": {
+      "source": "<0>Funciones de servidor</0>: declararlas y llamarlas desde la página.",
+      "translation": "<0>Funciones de servidor</0>: declararlas y llamarlas desde la página.",
+      "where": "src/routes/code.fud",
+      "at": 44
+    },
+    "9729676b": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/code.fud",
+      "at": 45
+    },
+    "ac9dd03b": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "where": "src/routes/code.fud",
+      "at": 46
+    },
+    "e0672672": {
+      "source": "<0>Enviar un formulario</0>: qué pasa en el servidor y dónde salen sus errores.",
+      "translation": "<0>Enviar un formulario</0>: qué pasa en el servidor y dónde salen sus errores.",
+      "where": "src/routes/code.fud",
+      "at": 47
+    }
+  }
+}

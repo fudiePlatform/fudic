@@ -1,0 +1,232 @@
+{
+  "routes/segmented.fud": {
+    "10967694": {
+      "source": "Se pinta entero en el servidor, con la opción elegida ya marcada. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "Se pinta entero en el servidor, con la opción elegida ya marcada. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "where": "src/routes/segmented.fud",
+      "at": 34
+    },
+    "87719071": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/segmented.fud",
+      "at": 9
+    },
+    "3770c302": {
+      "source": "Control segmentado · Componentes de Fudic",
+      "translation": "Control segmentado · Componentes de Fudic",
+      "where": "src/routes/segmented.fud",
+      "at": 0
+    },
+    "d020692a": {
+      "source": "El control segmentado de Fudic: elegir una de dos a cinco palabras, en botones pegados.",
+      "translation": "El control segmentado de Fudic: elegir una de dos a cinco palabras, en botones pegados.",
+      "where": "src/routes/segmented.fud",
+      "at": 1
+    },
+    "ff9a4fe9": {
+      "source": "Elegir una de pocas palabras, en botones pegados.",
+      "translation": "Elegir una de pocas palabras, en botones pegados.",
+      "where": "src/routes/segmented.fud",
+      "at": 2
+    },
+    "812afddb": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/segmented.fud",
+      "at": 3
+    },
+    "1bb4b39a": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/segmented.fud",
+      "at": 4
+    },
+    "4d8db015": {
+      "source": "Cuándo usarlo",
+      "translation": "Cuándo usarlo",
+      "where": "src/routes/segmented.fud",
+      "at": 5
+    },
+    "ce19d3bc": {
+      "source": "Las opciones",
+      "translation": "Las opciones",
+      "where": "src/routes/segmented.fud",
+      "at": 6
+    },
+    "b93519b0": {
+      "source": "Cambiar la página",
+      "translation": "Cambiar la página",
+      "where": "src/routes/segmented.fud",
+      "at": 7
+    },
+    "aa3cbd0d": {
+      "source": "En un formulario",
+      "translation": "En un formulario",
+      "where": "src/routes/segmented.fud",
+      "at": 8
+    },
+    "16378d59": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/segmented.fud",
+      "at": 10
+    },
+    "dc1e73ea": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/segmented.fud",
+      "at": 11
+    },
+    "66d54f4f": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/segmented.fud",
+      "at": 12
+    },
+    "5718125a": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/segmented.fud",
+      "at": 13
+    },
+    "8635bc91": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/segmented.fud",
+      "at": 14
+    },
+    "5d832c3b": {
+      "source": "Control segmentado",
+      "translation": "Control segmentado",
+      "where": "src/routes/segmented.fud",
+      "at": 15
+    },
+    "d3ceedce": {
+      "source": "El primero cambia lo que enseña la página. El segundo está en un formulario: envíalo sin elegir para ver su error.",
+      "translation": "El primero cambia lo que enseña la página. El segundo está en un formulario: envíalo sin elegir para ver su error.",
+      "where": "src/routes/segmented.fud",
+      "at": 16
+    },
+    "757b3e84": {
+      "source": "Para cambiar cómo se ve algo: día, semana o mes. También para algo tan corto como una talla.",
+      "translation": "Para cambiar cómo se ve algo: día, semana o mes. También para algo tan corto como una talla.",
+      "where": "src/routes/segmented.fud",
+      "at": 17
+    },
+    "b6fb5bc4": {
+      "source": "De dos a cinco opciones de una palabra. Si son más largas o necesitan explicación, usa <0>un radio</0>.",
+      "translation": "De dos a cinco opciones de una palabra. Si son más largas o necesitan explicación, usa <0>un radio</0>.",
+      "where": "src/routes/segmented.fud",
+      "at": 18
+    },
+    "be926923": {
+      "source": "No es una navegación. Para ir a otra página, usa enlaces.",
+      "translation": "No es una navegación. Para ir a otra página, usa enlaces.",
+      "where": "src/routes/segmented.fud",
+      "at": 19
+    },
+    "b8a58f88": {
+      "source": "Van en una lista. Cada una lleva su <0>value</0>, que es lo que se envía, y su <1>label</1>, que es lo que se lee. Puede llevar <2>disabled</2>.",
+      "translation": "Van en una lista. Cada una lleva su <0>value</0>, que es lo que se envía, y su <1>label</1>, que es lo que se lee. Puede llevar <2>disabled</2>.",
+      "where": "src/routes/segmented.fud",
+      "at": 20
+    },
+    "c3b20b5e": {
+      "source": "Si tu web tiene varios idiomas, los textos van con <0>t()</0>, como en el ejemplo.",
+      "translation": "Si tu web tiene varios idiomas, los textos van con <0>t()</0>, como en el ejemplo.",
+      "where": "src/routes/segmented.fud",
+      "at": 21
+    },
+    "e473f403": {
+      "source": "El título va en <0>.label</0>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <1>aria-labelledby</1> en la etiqueta del componente.",
+      "translation": "El título va en <0>.label</0>. Si ya lo tienes escrito en la página, no lo repitas: señálalo con <1>aria-labelledby</1> en la etiqueta del componente.",
+      "where": "src/routes/segmented.fud",
+      "at": 22
+    },
+    "e79cdf0e": {
+      "source": "Escucha su <0>change</0>. <1>$value</1> es el <2>value</2> de la opción elegida:",
+      "translation": "Escucha su <0>change</0>. <1>$value</1> es el <2>value</2> de la opción elegida:",
+      "where": "src/routes/segmented.fud",
+      "at": 23
+    },
+    "1b24b118": {
+      "source": "Con <0>.full</0> ocupa todo el ancho, y todas las opciones miden lo mismo.",
+      "translation": "Con <0>.full</0> ocupa todo el ancho, y todas las opciones miden lo mismo.",
+      "where": "src/routes/segmented.fud",
+      "at": 24
+    },
+    "dacb6747": {
+      "source": "En un <0>formulario de fudic</0>, dale su <1>control</1>: <2>control=@order.size</2>. El campo es un <3>str</3>.",
+      "translation": "En un <0>formulario de fudic</0>, dale su <1>control</1>: <2>control=@order.size</2>. El campo es un <3>str</3>.",
+      "where": "src/routes/segmented.fud",
+      "at": 25
+    },
+    "cd8bd1b6": {
+      "source": "En cualquier otro, escribe su <0>name</0> en la etiqueta del componente. Envía el <1>value</1> de la opción elegida, y nada si no hay ninguna. <2>name</2> no está en la tabla de props porque es un atributo de HTML: va sin punto.",
+      "translation": "En cualquier otro, escribe su <0>name</0> en la etiqueta del componente. Envía el <1>value</1> de la opción elegida, y nada si no hay ninguna. <2>name</2> no está en la tabla de props porque es un atributo de HTML: va sin punto.",
+      "where": "src/routes/segmented.fud",
+      "at": 26
+    },
+    "bddaad2c": {
+      "source": "Con <0>.required</0>, el formulario no se envía hasta elegir. El mensaje sale debajo y en el idioma de la página.",
+      "translation": "Con <0>.required</0>, el formulario no se envía hasta elegir. El mensaje sale debajo y en el idioma de la página.",
+      "where": "src/routes/segmented.fud",
+      "at": 27
+    },
+    "51880ff2": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien elige.",
+      "translation": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien elige.",
+      "where": "src/routes/segmented.fud",
+      "at": 28
+    },
+    "5f8756fd": {
+      "source": "El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».",
+      "translation": "El lector de pantalla dice el título del grupo, su ayuda y su error, y luego cada opción con su sitio: «2 de 3».",
+      "where": "src/routes/segmented.fud",
+      "at": 29
+    },
+    "785d6b0c": {
+      "source": "El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.",
+      "translation": "El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.",
+      "where": "src/routes/segmented.fud",
+      "at": 30
+    },
+    "640d737f": {
+      "source": "Cada opción tiene al menos 44 píxeles de alto para el dedo, y se pulsa entera.",
+      "translation": "Cada opción tiene al menos 44 píxeles de alto para el dedo, y se pulsa entera.",
+      "where": "src/routes/segmented.fud",
+      "at": 31
+    },
+    "af914873": {
+      "source": "La elegida tiene otro fondo y otro color de letra, con contraste suficiente. Si alguien fuerza sus colores, lleva además un borde.",
+      "translation": "La elegida tiene otro fondo y otro color de letra, con contraste suficiente. Si alguien fuerza sus colores, lleva además un borde.",
+      "where": "src/routes/segmented.fud",
+      "at": 32
+    },
+    "ca7aa3d1": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "where": "src/routes/segmented.fud",
+      "at": 33
+    },
+    "3b67c972": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/segmented.fud",
+      "at": 35
+    },
+    "5a46635d": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "where": "src/routes/segmented.fud",
+      "at": 36
+    },
+    "b1f8ddc3": {
+      "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "translation": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "where": "src/routes/segmented.fud",
+      "at": 37
+    }
+  }
+}

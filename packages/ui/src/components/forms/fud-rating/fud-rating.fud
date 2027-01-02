@@ -1,0 +1,207 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+
+@code {
+  /**
+   * The stars: to give a mark from one to five, or to show the one something has. Each star is heard as
+   * "3 of 5".
+   *
+   * It is used as one field: the page listens to its `change`, and `$value` is the mark as text, `"3"`,
+   * or `""` with none: `@change=@rate($value)`. In a form it travels the same way.
+   *
+   * With the forms of fudic, give it its field: `control=@review.stars`. In any other form, write its
+   * `name` on the tag.
+   */
+  import type { Control } from "@fudic/forms";
+
+  const { ctrl, label, value, max = 5, readonly = false, help, error, required = false, disabled = false } = props<{
+    /** The field of a form of fudic, a `string`. It is written `control=@review.stars`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What is being marked. Without it, name the group on the tag, with `aria-label` or `aria-labelledby`. */
+    label?: string;
+    /** The mark it starts with, and the one a reset goes back to. Without it, none. With a control, the form says it. */
+    value?: number;
+    /** How many stars there are. */
+    max?: number;
+    /** It only shows a mark, and nobody changes it nor is it sent. It can be 4.3: it is heard as it is, and drawn to the nearest half. */
+    readonly?: boolean;
+    /** A hint, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses. */
+    error?: string;
+    /** It has to have a mark for its form to be sent. Without it, there is a way to take the mark back. Its title gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nobody changes it, and it is not sent. */
+    disabled?: boolean;
+  }>();
+}
+
+<head>
+  <style>
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      padding: 0;
+      margin-block-end: var(--guide-space-2);
+      font-weight: var(--guide-weight-bold);
+      overflow-wrap: anywhere;
+    }
+    fieldset[hidden] {
+      display: none;
+    }
+    .name {
+      display: block;
+      margin-block-end: var(--guide-space-2);
+      font-weight: var(--guide-weight-bold);
+    }
+    .stars {
+      display: flex;
+      flex-wrap: wrap;
+      inline-size: fit-content;
+      color: var(--guide-accent);
+    }
+    /* The room for the finger goes out of the edge: what is seen is in line with the title. */
+    .stars:not(.show) {
+      margin-inline-start: -0.625rem;
+    }
+    /* A finger has 44 by 44 pixels, though the star is drawn smaller. */
+    .star,
+    .none {
+      position: relative;
+      display: grid;
+      flex: none;
+      place-items: center;
+      box-sizing: border-box;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      margin: 0;
+      border-radius: var(--guide-radius-md);
+      cursor: pointer;
+    }
+    /* One over the other: the full star is seen in the one chosen, and in every one before it. */
+    .star fud-icon {
+      grid-area: 1 / 1;
+    }
+    .full {
+      visibility: hidden;
+    }
+    .star:has(:checked) .full,
+    .star:has(~ .star :checked) .full {
+      visibility: visible;
+    }
+    /* Under the pointer, the mark that a press would give. */
+    @media (hover: hover) {
+      fieldset:enabled .stars:has(.star:hover) .full {
+        visibility: hidden;
+      }
+      fieldset:enabled .stars .star:hover .full,
+      fieldset:enabled .stars .star:has(~ .star:hover) .full {
+        visibility: visible;
+      }
+    }
+    /* To take the mark back: seen when there is one. */
+    .none {
+      color: var(--guide-muted);
+    }
+    .none:has(:checked:not(:focus-visible)) fud-icon {
+      visibility: hidden;
+    }
+    /* The radio is all of its star, over the drawing, and is not drawn. */
+    input {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      appearance: none;
+      inline-size: 100%;
+      block-size: 100%;
+      min-block-size: 0;
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    fieldset[aria-invalid="true"] .stars,
+    .stars:has([aria-invalid="true"]) {
+      color: var(--guide-danger);
+    }
+    .stars:has(:disabled) {
+      color: var(--guide-muted);
+    }
+    .stars:has(:disabled) :is(label, input) {
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<fud-rating>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field">
+    @* To show a mark there is no field, but its form still knows of it. *@
+    @if (readonly) {
+      @if (label !== undefined) {
+        <span class="name" part="label">@label</span>
+      }
+      <div class="stars show" part="stars" role="img" aria-label=@t("{n} of {max}", { n: value ?? 0, max })>
+        @for (let n = 1; n <= max; n += 1) key (n) {
+          <fud-icon .size="md" .name=@(n <= (value ?? 0) + 0.25 ? "star" : n <= (value ?? 0) + 0.75 ? "star-half" : "star-empty")></fud-icon>
+        }
+      </div>
+      <span class="help" part="help">@help</span>
+    }
+    <fieldset
+      id="field"
+      role="radiogroup"
+      part="group"
+      hidden=@readonly
+      disabled=@(disabled || readonly)
+      aria-required=@(required ? "true" : undefined)
+      aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+      aria-describedby="help said"
+      control=@ctrl>
+      @if (label !== undefined) {
+        <legend part="label">
+          @label
+          @if (required) {
+            <span class="required" aria-hidden="true">*</span>
+          }
+        </legend>
+      }
+      @if (!readonly) {
+        <div class="stars" part="stars">
+          @for (let n = 1; n <= max; n += 1) key (n) {
+            <label class="star" part="star">
+              <input
+                type="radio"
+                name="option"
+                value=@(`${n}`)
+                checked=@(n === value)
+                required=@required
+                aria-label=@t("{n} of {max}", { n, max })>
+              <fud-icon class="empty" .size="lg" .name="star-empty"></fud-icon>
+              <fud-icon class="full" .size="lg" .name="star"></fud-icon>
+            </label>
+          }
+          @if (!required) {
+            <label class="none" part="none">
+              <input type="radio" name="option" value="" checked=@(value === undefined) aria-label=@t("No rating")>
+              <fud-icon .size="md" .name="close"></fud-icon>
+            </label>
+          }
+        </div>
+      }
+      <div class="room">
+        <span id="help" class="help" part="help">@help</span>
+        <fud-error id="said" part="error" data-value-missing=@t("Give it a mark to go on.") error=@ctrl>@error</fud-error>
+      </div>
+    </fieldset>
+  </template>
+</fud-rating>

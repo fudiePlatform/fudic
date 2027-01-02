@@ -10,6 +10,8 @@
  * > INSIDE the shadow. A class written on the host is resolved OUTSIDE it, against the page
  * > the host lands in — a page this file does not know and cannot see.
  *
+ * Nor does a `style:`: inline, it would beat every rule the page writes for the component.
+ *
  * So the editor would be offering names that never apply and the emit would be writing a
  * class that styles nothing. An error is the honest answer, and it is the same shape as its
  * sister rule: `delegate:` on this very tag is `FUD0663`, reported here rather than by the
@@ -33,8 +35,8 @@ export const hostBindings: Analyzer = {
 
     for (const attr of host.attributes) {
       const binding = classifyAttribute(attr, input.source).value;
-      if (binding.type !== 'class') continue;
-      report(FUD0720({ span: attr.span }));
+      if (binding.type !== 'class' && binding.type !== 'style') continue;
+      report(FUD0720({ span: attr.span, binding: binding.type }));
     }
   },
 };

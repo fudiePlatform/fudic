@@ -70,7 +70,7 @@
 
 <ol class="flow">
   <li>La página se ve y se lee. No se ha ejecutado JavaScript.</li>
-  <li><code>fudic-main.js</code> escucha los eventos en fase de captura, sin descargar ningún componente. El resto de su trabajo espera a que el navegador esté libre.</li>
+  <li>Un script pequeño, escrito en el <code>&lt;head&gt;</code>, escucha los eventos en fase de captura desde antes de que la página se vea. Guarda los que llegan pronto y se los entrega a <code>fudic-main.js</code> en cuanto está listo. No hay otro escuchador, y no se descarga ningún componente.</li>
   <li>Cuando la primera instancia de un tag entra en pantalla, el chunk de ese tag se descarga en segundo plano.</li>
   <li>En el primer clic, tecla o foco, el componente despierta. Si su chunk aún no había llegado, Fudic cancela el evento, termina la descarga, despierta el componente y repite el evento: ningún clic se pierde.</li>
 </ol>
@@ -83,19 +83,21 @@
 
 <ul>
   <li>los que tienen un <code>effect</code>, o un <code>beforeHydrate</code>, <code>afterHydrate</code> u <code>onConnect</code> (<a href="/docs/reactivity/lifecycle">Ciclo de vida</a>);</li>
-  <li>los controles de formulario, porque un control a medio despertar no tiene etiqueta ni validez (<a href="/docs/forms/form-associated">Controles form-associated</a>).</li>
+  <li>un campo que recibe su nombre, su descripción o su estado desde fuera: un <code>&lt;label for&gt;</code>, un atributo <code>aria-*</code> o un <code>&lt;fieldset&gt;</code>. Un lector de pantalla puede leerlo sin tocar nada, y hasta que despierta no los tiene.</li>
 </ul>
 
 <p>Despiertan cuando el navegador queda libre. Con cada uno despierta el componente más externo que lo contiene, y con él todo lo que este pinta dentro.</p>
 
+<p id="forms">Los demás <a href="/docs/forms/form-associated">controles de formulario</a> despiertan como cualquier componente, al tocarlos. También despiertan cuando se envía su formulario: Fudic detiene el envío, despierta los que faltan y lo repite, para que ninguno se quede sin enviar ni sin validar.</p>
+
 <h2 id="javascript">El JavaScript que llega</h2>
 
-<p>Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no carga ni el runtime. Lo cuenta <a href="/docs/performance">Qué la hace rápida</a>.</p>
+<p>Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no lleva ni el runtime ni el script que escucha: ni un byte de JavaScript de hidratación. Lo cuenta <a href="/docs/performance">Qué la hace rápida</a>.</p>
 
 <p>El <code>&lt;head&gt;</code> precarga la página en dos prioridades:</p>
 
 <ul>
-  <li><strong>Normal</strong>: lo que importa <code>fudic-main.js</code>, que es lo que escucha el primer gesto. El <code>103 Early Hints</code> lleva la misma lista.</li>
+  <li><strong>Normal</strong>: lo que importa <code>fudic-main.js</code>, que es quien atiende el primer gesto. El <code>103 Early Hints</code> lleva la misma lista.</li>
   <li><strong>Baja</strong>: los chunks de lo que despierta al cargar, con sus piezas. Hacen falta cuando el navegador queda libre, no antes de pintar.</li>
 </ul>
 

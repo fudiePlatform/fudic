@@ -153,6 +153,7 @@ export class Templates {
   #foreign = false;
   #plain = false;
   #selects = false;
+  #starts = false;
 
   /**
    * The module creates a `<select>` whose value it writes: its clone gets its default from
@@ -160,6 +161,11 @@ export class Templates {
    */
   createsSelect(): void {
     this.#selects = true;
+  }
+
+  /** The module gives a field with an optional control the value it starts with, through `fieldStart`. */
+  startsField(): void {
+    this.#starts = true;
   }
 
   /**
@@ -234,6 +240,7 @@ export class Templates {
       ...(this.#plainJoin ? ['templateOf as $templateOf'] : []),
       ...(this.#foreignJoin ? ['templateInOf as $templateInOf'] : []),
       ...(this.#selects ? ['selectDefault as $selectDefault'] : []),
+      ...(this.#starts ? ['fieldStart as $fieldStart'] : []),
     ];
     return names.length === 0 ? null : `import { ${names.join(', ')} } from '@fudic/dom';`;
   }

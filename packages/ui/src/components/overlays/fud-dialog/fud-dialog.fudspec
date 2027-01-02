@@ -1,0 +1,473 @@
+component fud-dialog
+
+criterion it-starts-closed
+  given
+    props base
+  then
+    hidden dialog
+    visible role:button/"Open"
+
+criterion its-button-opens-it-and-its-title-is-its-name
+  given
+    props base
+  when
+    click role:button/"Open"
+  then
+    visible role:dialog/"Delete the project?"
+    visible role:heading/"Delete the project?"
+
+criterion the-keyboard-opens-it
+  given
+    props base
+  when
+    press role:button/"Open" "Enter"
+  then
+    visible role:dialog/"Delete the project?"
+
+# Not to the cross, which is the last thing anyone wants to press by accident.
+criterion the-focus-goes-to-the-title
+  given
+    props base
+  when
+    click role:button/"Open"
+  then
+    focused role:heading/"Delete the project?"
+
+criterion opened-with-the-keyboard-the-title-is-not-marked
+  given
+    props base
+  when
+    press role:button/"Open" "Enter"
+  then
+    focused role:heading/"Delete the project?"
+    unmarked role:heading/"Delete the project?"
+
+criterion a-question-is-not-an-alert
+  given
+    props base
+  when
+    click role:button/"Open"
+  then
+    visible role:dialog/"Delete the project?"
+    hidden role:alertdialog/"Delete the project?"
+
+criterion before-what-cannot-be-undone-it-is-an-alert-with-its-text
+  given
+    props alert
+  when
+    click role:button/"Open"
+  then
+    visible role:alertdialog/"Delete the project?"
+    focused role:heading/"Delete the project?"
+    described role:alertdialog/"Delete the project?" "This cannot be undone."
+
+criterion with-a-form-the-focus-goes-to-its-first-field
+  given
+    props form
+  when
+    click role:button/"Open"
+  then
+    focused role:textbox/"Email"
+
+criterion with-a-form-the-keyboard-goes-to-its-first-field-too
+  given
+    props form
+  when
+    press role:button/"Open" "Enter"
+  then
+    focused role:textbox/"Email"
+
+criterion a-form-that-is-not-valid-stays-open
+  given
+    props form
+  when
+    listening fud-dialog "close"
+    click role:button/"Open"
+    click role:button/"Send"
+  then
+    visible role:dialog/"Share"
+    focused role:textbox/"Email"
+    text output "close 0"
+
+criterion sending-the-form-closes-it-and-says-the-answer
+  given
+    props form
+  when
+    listening fud-dialog "close"
+    click role:button/"Open"
+    type role:textbox/"Email" "ana@example.com"
+    click role:button/"Send"
+  then
+    hidden dialog
+    text output "close 1: accept"
+
+criterion enter-in-a-field-sends-the-form-too
+  given
+    props form
+  when
+    listening fud-dialog "close"
+    click role:button/"Open"
+    type role:textbox/"Email" "ana@example.com"
+    press role:textbox/"Email" "Enter"
+  then
+    hidden dialog
+    text output "close 1: accept"
+
+criterion closed-without-sending-its-form-opens-clean
+  given
+    props form
+  when
+    click role:button/"Open"
+    type role:textbox/"Email" "ana@example.com"
+    press role:textbox/"Email" "Escape"
+    click role:button/"Open"
+  then
+    visible role:dialog/"Share"
+    value role:textbox/"Email" ""
+
+criterion sent-its-form-opens-clean-too
+  given
+    props form
+  when
+    click role:button/"Open"
+    type role:textbox/"Email" "ana@example.com"
+    click role:button/"Send"
+    click role:button/"Open"
+  then
+    visible role:dialog/"Share"
+    value role:textbox/"Email" ""
+
+criterion the-focus-goes-to-what-asks-for-it
+  given
+    props autofocus
+  when
+    click role:button/"Open"
+  then
+    focused role:textbox/"Name"
+
+criterion the-page-behind-is-out-of-reach
+  given
+    props base
+  when
+    click role:button/"Open"
+  then
+    out-of-reach role:button/"Open"
+
+criterion escape-closes-it-and-the-focus-goes-back
+  given
+    props base
+  when
+    listening fud-dialog "close"
+    press role:button/"Open" "Enter"
+  then
+    visible role:dialog/"Delete the project?"
+  when
+    press role:heading/"Delete the project?" "Escape"
+  then
+    hidden dialog
+    text output "close 1: nothing"
+    focused role:button/"Open"
+
+criterion the-cross-closes-it
+  given
+    props base
+  when
+    listening fud-dialog "close"
+    click role:button/"Open"
+    click role:button/"Close"
+  then
+    hidden dialog
+    text output "close 1: nothing"
+    focused role:button/"Open"
+
+criterion an-action-closes-it-and-says-once-which-one
+  given
+    props base
+  when
+    listening fud-dialog "close"
+    click role:button/"Open"
+    click role:button/"Delete"
+  then
+    hidden dialog
+    text output "close 1: delete"
+
+# The page may have something to say before it closes: a field is missing, for example.
+criterion an-action-the-page-cancels-leaves-it-open
+  given
+    props cancelled
+  when
+    click role:button/"Open"
+    click role:button/"Save"
+  then
+    visible role:dialog/"Delete the project?"
+
+criterion an-action-that-is-busy-leaves-it-open
+  given
+    props busy
+  when
+    click role:button/"Open"
+    press role:button/"Save" "Enter"
+  then
+    visible role:dialog/"Delete the project?"
+
+criterion it-opens-again
+  given
+    props base
+  when
+    click role:button/"Open"
+    click role:button/"Cancel"
+    click role:button/"Open"
+  then
+    visible role:dialog/"Delete the project?"
+
+criterion the-cross-is-big-enough-for-a-finger-and-not-over-the-title
+  given
+    viewport 320 600
+    props long-title
+  when
+    click role:button/"Open"
+  then
+    press-area role:button/"Close" 44
+    apart role:heading role:button/"Close"
+
+criterion it-floats-at-the-center
+  given
+    viewport 1000 800
+    props base
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "center"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion it-floats-at-the-top-start
+  given
+    viewport 1000 800
+    props top-start
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "top-start"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion it-floats-at-the-top
+  given
+    viewport 1000 800
+    props top
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "top"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion it-floats-at-the-top-end
+  given
+    viewport 1000 800
+    props top-end
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "top-end"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion it-floats-at-the-start
+  given
+    viewport 1000 800
+    props start
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "start"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion it-floats-at-the-end
+  given
+    viewport 1000 800
+    props end
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "end"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion it-floats-at-the-bottom-start
+  given
+    viewport 1000 800
+    props bottom-start
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "bottom-start"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion it-floats-at-the-bottom
+  given
+    viewport 1000 800
+    props bottom
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "bottom"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion it-floats-at-the-bottom-end
+  given
+    viewport 1000 800
+    props bottom-end
+  when
+    click role:button/"Open"
+  then
+    placed role:dialog/"Delete the project?" "bottom-end"
+    touches role:dialog/"Delete the project?" "none"
+
+criterion start-is-the-right-in-a-page-from-right-to-left
+  given
+    viewport 1000 800
+    props edge-start
+  when
+    set-attribute html dir "rtl"
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "top right bottom"
+
+criterion on-the-start-edge-it-is-a-panel-as-high-as-the-window
+  given
+    viewport 1000 800
+    props edge-start
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "top bottom left"
+
+criterion on-the-end-edge-it-is-a-panel-as-high-as-the-window
+  given
+    viewport 1000 800
+    props edge-end
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "top right bottom"
+
+# The page has to be seen at its side: it says where one is, and pressing it closes the panel.
+criterion on-a-phone-a-panel-leaves-some-of-the-page-in-sight
+  given
+    viewport 360 640
+    props edge-start
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "top bottom left"
+  when
+    press-at 330 320
+  then
+    hidden dialog
+
+criterion on-a-phone-the-other-panel-does-too
+  given
+    viewport 360 640
+    props edge-end
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "top right bottom"
+
+criterion on-the-top-edge-it-is-as-wide-as-the-window
+  given
+    viewport 1000 800
+    props edge-top
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "top right left"
+
+criterion on-the-bottom-edge-it-is-a-sheet-as-wide-as-the-window
+  given
+    viewport 1000 800
+    props edge-bottom
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "right bottom left"
+
+criterion the-center-has-no-edge
+  given
+    viewport 1000 800
+    props edge-center
+  when
+    click role:button/"Open"
+  then
+    touches role:dialog/"Delete the project?" "none"
+    placed role:dialog/"Delete the project?" "center"
+
+criterion dragged-down-the-sheet-closes
+  given
+    viewport 400 800
+    props edge-bottom
+  when
+    listening fud-dialog "close"
+    click role:button/"Open"
+    drag-down role:dialog/"Delete the project?" 150
+  then
+    hidden dialog
+    text output "close 1: nothing"
+
+criterion dragged-a-little-the-sheet-goes-back
+  given
+    viewport 400 800
+    props edge-bottom
+  when
+    click role:button/"Open"
+    drag-down role:dialog/"Delete the project?" 15
+  then
+    touches role:dialog/"Delete the project?" "right bottom left"
+
+criterion pressed-outside-a-panel-closes
+  given
+    viewport 1000 800
+    props edge-start
+  when
+    click role:button/"Open"
+    press-at 950 400
+  then
+    hidden dialog
+
+# It asks something: a stray touch is not an answer.
+criterion pressed-outside-one-that-floats-stays
+  given
+    viewport 1000 800
+    props base
+  when
+    click role:button/"Open"
+    press-at 20 700
+  then
+    visible role:dialog/"Delete the project?"
+
+criterion with-a-long-text-the-title-and-the-actions-stay-in-sight
+  given
+    viewport 800 500
+    props long-text
+  when
+    click role:button/"Open"
+  then
+    fits role:dialog/"Delete the project?"
+    fits role:heading/"Delete the project?"
+    fits role:button/"Delete"
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 500
+    props base
+  when
+    click role:button/"Open"
+  then
+    fits role:dialog/"Delete the project?"
+    fits role:button/"Delete"
+
+criterion with-less-motion-it-does-not-move
+  given
+    media prefers-reduced-motion reduce
+    props edge-bottom
+  when
+    click role:button/"Open"
+  then
+    still role:dialog/"Delete the project?"

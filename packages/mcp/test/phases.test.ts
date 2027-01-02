@@ -28,7 +28,7 @@ function folder(files: Readonly<Record<string, string>> = {}): string {
 const pass = { state: 'pass', passed: 2, total: 2 } as const;
 
 function state(over: Partial<UnitState> = {}): UnitState {
-  return { unit: 'x', lines: [], diagnostics: [], approval: 'valid', tests: pass, spec: pass, look: 'valid', done: false, ...over };
+  return { unit: 'x', lines: [], diagnostics: [], locked: 'none', approval: 'valid', tests: pass, spec: pass, look: 'valid', done: false, ...over };
 }
 
 const handler = (name: string, connected: boolean): Handler =>

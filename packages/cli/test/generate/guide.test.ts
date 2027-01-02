@@ -207,14 +207,16 @@ describe('fudic new --workspace writes the brand as a library (criterion 6)', ()
 });
 
 describe('fudic guide list (criterion 8)', () => {
-  it('every file of @fudic/guide, in the order of guide.css, then guide.css; what it paints and where from', async () => {
+  it('every file of @fudic/guide, in the order of guide.css, then guide.css, then the icons; what it paints and where from', async () => {
     const fs = await app();
     const { out } = await ok(fs, 'guide', 'list', '--cwd', TIENDA);
     const lines = out.trimEnd().split('\n');
     expect(lines[0]).toMatch(/^piece\s+paints\s+from$/u);
     const rows = lines.slice(1).map((line) => line.split(/\s{2,}/u));
     expect(rows.slice(0, 3).map((r) => r[0])).toEqual(['tokens', 'document', 'base']);
-    expect(rows.at(-1)![0]).toBe('guide');
+    const icons = rows.findIndex((r) => r[0]!.startsWith('icons/'));
+    expect(rows[icons - 1]![0]).toBe('guide');
+    expect(rows.slice(icons).map((r) => r[0])).toEqual(expect.arrayContaining(['icons/arrow', 'icons/close']));
     expect(rows.every((r) => r.at(-1) === '@fudic/guide')).toBe(true);
     expect(rows.find((r) => r[0] === 'input')![1]).toContain('input');
     expect(rows.find((r) => r[0] === 'tokens')![1]).toContain(':root');
@@ -280,6 +282,25 @@ describe('fudic guide eject <names> (criteria 9, 10, 12)', () => {
     await ok(fs, 'guide', 'eject', 'select', '--cwd', TIENDA);
     expect(under(fs, 'tienda/src/guide/')).toEqual(['icons/arrow.svg', 'select.css']);
     expect(fs.at('tienda/src/guide/icons/arrow.svg')).toBe(readFileSync(`${PACKAGE}/icons/arrow.svg`, 'utf8'));
+  });
+
+  it('an icon by its name: that file and no other, and the list says where it comes from now', async () => {
+    const fs = await app();
+    const before = (await ok(fs, 'guide', 'list', '--cwd', TIENDA)).out;
+    expect(before).toMatch(/^icons\/arrow +an icon +@fudic\/guide$/mu);
+    expect(before).toMatch(/^icons\/close +an icon +@fudic\/guide$/mu);
+    await ok(fs, 'guide', 'eject', 'icons/close', '--cwd', TIENDA);
+    expect(under(fs, 'tienda/src/guide/')).toEqual(['icons/close.svg']);
+    expect(fs.at('tienda/src/guide/icons/close.svg')).toBe(readFileSync(`${PACKAGE}/icons/close.svg`, 'utf8'));
+    const after = (await ok(fs, 'guide', 'list', '--cwd', TIENDA)).out;
+    expect(after).toMatch(/^icons\/close +an icon +src\/guide\/icons\/close\.svg$/mu);
+    expect(after).toMatch(/^icons\/arrow +an icon +@fudic\/guide$/mu);
+  });
+
+  it('a piece and the icon it brings, asked for together, are copied once each', async () => {
+    const fs = await app();
+    await ok(fs, 'guide', 'eject', 'select', 'icons/arrow', '--cwd', TIENDA);
+    expect(under(fs, 'tienda/src/guide/')).toEqual(['icons/arrow.svg', 'select.css']);
   });
 
   it('criterion 12: guide is guide.css, the list of pieces; a second eject keeps the folder fudic.json names', async () => {

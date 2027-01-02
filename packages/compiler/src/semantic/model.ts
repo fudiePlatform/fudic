@@ -80,7 +80,7 @@ export interface ProjectModule {
  * What the child declares about one prop. Declared in `binding/crossing.ts` and re-exported
  * from here: a rule the emit and this pass both read cannot live inside either of them.
  */
-import type { ComponentDeclaredProps } from '../binding/index.js';
+import type { ComponentDeclaredProps, ComponentValue } from '../binding/index.js';
 export type { ComponentDeclaredProps } from '../binding/index.js';
 
 /**
@@ -115,6 +115,8 @@ export interface ComponentRegistry {
    * when it cannot be known. What lets an `error` marker describe it from outside (BUG-42 §4.9).
    */
   formAssociated?(tag: string): boolean | undefined;
+  /** What `$value` reads off the tag, when it is a control-component with a field of its own. */
+  readonly fieldValue?: ComponentValue;
 }
 
 /**

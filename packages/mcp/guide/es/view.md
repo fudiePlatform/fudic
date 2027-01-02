@@ -111,7 +111,7 @@ Un comparador debe devolver `0` para elementos iguales y signos opuestos cuando 
 - `const x = e` o `let x = e`, con `e` de esta lista, un literal de datos o una llamada del catálogo: `signal`, `computed`, `props`, `inject(Token)`, `trustedUrl`, `trustedHtml`, los presets de pipe con opciones literales, `t()`, y un pipe propio llamado con parámetros literales;
 - `import` del proyecto (un store de signals, un módulo cuyo `export default` es un literal de datos, un pipe), de `fudic:<id>` (un `.fudapi`), un nombre del catálogo de un paquete `@fudic/*`, o una librería fudic. Cualquier otro paquete es `FUD1150`.
 
-Un literal de datos es una lista de primitivos (`["a", "b"]`) o un literal de objeto/array cuyo tipo tiene nombre: un `type` de un `.fudapi`, o las props de un componente. `now()` solo se permite como argumento completo de `signal(…)` (`FUD0912`): el servidor lo evalúa una vez por render, y el navegador que hidrata lee el mismo instante. Hazlo avanzar desde un handler: `shown.set(new Date())`.
+Un literal de datos es una lista de primitivos (`["a", "b"]`) o un literal de objeto/array cuyo tipo tiene nombre: un `type` de un `.fudapi`, una `interface` del mismo `@code`, o las props de un componente. Un valor suyo puede ser un texto de la página: `{ value: "home", label: t("At home") }`. `now()` solo se permite como argumento completo de `signal(…)` (`FUD0912`): el servidor lo evalúa una vez por render, y el navegador que hidrata lee el mismo instante. Hazlo avanzar desde un handler: `shown.set(new Date())`.
 
 Las funciones, `effect` y todo lo que la vista no lee no tienen restricciones.
 

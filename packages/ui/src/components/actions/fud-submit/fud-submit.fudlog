@@ -1,0 +1,38 @@
+2026-12-28T21:00Z fbc8374 started     by agent  "Sends the form it is in, with Enter too, and looks the same as fud-button"
+2026-12-29T07:50Z 0553ebe tests       pass 4/4  hash 5d4f3d767bbe  tests fd0edc2cbc8e
+2026-12-29T07:51Z 0553ebe spec_run    pass 10/10  hash 5d4f3d767bbe
+2026-12-29T07:51Z 0553ebe tests       pass 4/4  hash 5d4f3d767bbe  tests fd0edc2cbc8e
+2026-12-29T07:52Z 0553ebe spec_run    pass 10/10  hash 5d4f3d767bbe
+2026-12-29T07:52Z 0553ebe tests       pass 4/4  hash 5d4f3d767bbe  tests fd0edc2cbc8e
+2026-12-29T07:53Z 0553ebe spec_run    pass 10/10  hash 5d4f3d767bbe
+2026-12-29T07:53Z 0553ebe approved    by Pedro-Hurtado  spec 10 hash 88d1263c09dc
+2026-12-29T07:53Z 0553ebe tests       pass 4/4  hash 5d4f3d767bbe  tests fd0edc2cbc8e
+2026-12-29T07:54Z 0553ebe spec_run    pass 10/10  hash 5d4f3d767bbe
+2026-12-29T07:54Z 0553ebe look        by Pedro-Hurtado  hash d1465f217a0e
+2026-12-29T07:54Z 0553ebe documented  8/8
+2026-12-29T07:54Z 0553ebe done
+2026-12-29T08:10Z ba319e2 look        by Pedro-Hurtado  hash 4f3f09eab822
+2026-12-29T08:56Z 5eb0f87 tests       pass 5/5  hash 8eabc1ff3e9e  tests 39922d0175b0
+2026-12-29T08:57Z 5eb0f87 spec_run    fail 7/10  hash 8eabc1ff3e9e  pressed-it-sends-the-form-once enter-in-a-field-sends-the-form with-the-keyboard-it-is-pressed-as-any-button
+2026-12-29T08:57Z 5eb0f87 look        by Pedro-Hurtado  hash 91a982c57da8
+2026-12-29T09:02Z 5eb0f87 tests       pass 5/5  hash 8eabc1ff3e9e  tests 39922d0175b0
+2026-12-29T09:03Z 5eb0f87 spec_run    pass 10/10  hash 8eabc1ff3e9e
+2026-12-29T17:41Z 427d92b look        by Pedro-Hurtado  hash 91a982c57da8
+2026-12-29T18:11Z cb11a8a tests       pass 5/5  hash 335ec924307d  tests 39922d0175b0
+2026-12-29T18:11Z cb11a8a spec_run    pass 10/10  hash 335ec924307d
+2026-12-29T18:14Z cb11a8a look        by Pedro-Hurtado  hash a890562d770a
+2026-12-29T18:31Z cb11a8a tests       pass 5/5  hash 05a3f3c8d071  tests 39922d0175b0
+2026-12-29T18:32Z cb11a8a spec_run    pass 10/10  hash 05a3f3c8d071
+2026-12-29T18:36Z 69b3b65 look        by Pedro-Hurtado  hash 5d6d042f7a17
+2026-12-29T19:05Z 30dbe82 tests       pass 5/5  hash 2af8f3e1a748  tests 39922d0175b0
+2026-12-29T19:05Z 30dbe82 spec_run    pass 10/10  hash 2af8f3e1a748
+2026-12-29T19:08Z 30dbe82 look        by Pedro-Hurtado  hash 38c148fd50f0
+2026-12-29T21:51Z 4745073 locked      by Pedro-Hurtado  hash 2af8f3e1a748
+2026-12-30T17:51Z b40d064 reopened    by agent  "Eso es acoplarnos a un spinner y tener que pasar propiedades si mañana el spinner tiene otro aspecto. Pues si haz eso"
+2026-12-30T18:01Z b40d064 tests       pass 5/5  hash 1758a1fa764c  tests 39922d0175b0
+2026-12-30T18:01Z b40d064 spec_run    pass 10/10  hash 1758a1fa764c
+2026-12-30T18:01Z b40d064 approved    by Pedro-Hurtado  spec 10 hash 6099bfaae0cf
+2026-12-30T18:02Z b40d064 look        by Pedro-Hurtado  hash 5321d9841d69
+2026-12-30T18:02Z b40d064 documented  9/9
+2026-12-30T18:02Z b40d064 done
+2026-12-30T18:03Z b40d064 locked      by Pedro-Hurtado  hash 1758a1fa764c

@@ -21,7 +21,7 @@ import { SERVER_RULE } from '../messages.js';
 import type { AnyForm, AnyNode, ErrorMap, Errors, Progress } from '../types.js';
 import { bindSummary } from './summary.js';
 import type { Cleanup } from './types.js';
-import { onSelf, undo } from './wiring.js';
+import { onSelf, repaint, undo } from './wiring.js';
 
 /**
  * The first failing field of the form, in tree order — the order `elements` lists them in.
@@ -172,8 +172,11 @@ export function bindForm(
       // Its bytes feed `$progress()` while it is in flight (SDD-81 §3.6): the call says `null` once
       // it moves no more, whatever it came to.
       const internals = internalsOf(form as unknown as AnyNode);
+      const at = internals.epoch();
       void send!(form, { onProgress: (p) => internals.progress!(p), signal: internals.send!() }).then(
         (value) => {
+          // Before the page hears it: a `$reset` in its handler empties a form that is sent.
+          internals.sent!(at);
           el.dispatchEvent(new CustomEvent('fudic:result', { detail: value, bubbles: true, composed: true }));
         },
         (error: unknown) => {
@@ -191,6 +194,18 @@ export function bindForm(
       );
     }),
   ];
+  // The browser's own reset — a reset button, `form.reset()` — goes back to what was loaded, and
+  // takes the errors away. It writes the elements AFTER this event, and before the next task: then
+  // the model is put right and the fields are painted from it.
+  offs.push(
+    onSelf(el, 'reset', (event) => {
+      setTimeout(() => {
+        if (event.defaultPrevented) return;
+        internalsOf(form as unknown as AnyNode).resetAll(true);
+        repaint();
+      });
+    }),
+  );
   // A link of `$issues()` painted by the author — in a component of his inside the form, or a
   // snippet — moves the focus as a summary's does. `composedPath`, because a component's link
   // reaches here retargeted to its host; the field is looked up in the FORM's tree, where it is.

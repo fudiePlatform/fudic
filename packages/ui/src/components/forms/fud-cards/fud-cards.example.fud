@@ -1,0 +1,33 @@
+<link rel="component" href="./fud-cards.fud">
+<link rel="server" href="../../../examples/order.fudapi">
+
+@code {
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    help?: string;
+    disabled?: boolean;
+  }
+
+  const plans: Option[] = [
+    { value: "basic", label: t("Basic"), detail: t("5 € a month"), help: t("For one person.") },
+    { value: "pro", label: t("Pro"), detail: t("15 € a month"), help: t("For a team of up to ten.") },
+    { value: "company", label: t("Company"), detail: t("Ask us"), help: t("As many as you are.") },
+  ];
+  const extras: Option[] = [
+    { value: "breakfast", label: t("Breakfast"), detail: "12 €", help: t("Until eleven.") },
+    { value: "parking", label: t("Parking"), detail: "10 €", help: t("Under the hotel.") },
+    { value: "late", label: t("Leave later"), detail: "20 €", help: t("At four, and not at twelve.") },
+  ];
+}
+
+<fud-cards-example>
+  <template shadowrootmode="open">
+    <fud-cards .label=@t("Plan") .options=@plans .value="pro" .help=@t("You can change it whenever you want.")></fud-cards>
+    <fud-cards .label=@t("Plan") .options=@plans .columns=1 .required=@(true)></fud-cards>
+    <form control=@orderExample>
+      <fud-cards .label=@t("Extras") .options=@extras .multiple=@(true) .max=@(2) .required=@(true) .help=@t("Up to two.") control=@orderExample.extras></fud-cards>
+    </form>
+  </template>
+</fud-cards-example>

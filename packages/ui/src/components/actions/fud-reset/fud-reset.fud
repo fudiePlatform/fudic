@@ -1,0 +1,42 @@
+<link rel="component" href="../fud-button/fud-button.fud">
+
+@code {
+  /**
+   * The button that empties the form it is in: every field goes back to the value it started with.
+   * It looks like a `fud-button`, and it is "secondary" so it does not compete with the one that sends.
+   */
+  const { variant = "secondary", size = "md", disabled = false, label, block = false, round = false } = props<{
+    /** How much it stands out: one "primary" per view, "danger" for what cannot be undone. */
+    variant?: "primary" | "secondary" | "ghost" | "danger";
+    /** "sm" is drawn 32 pixels high, "md" 44 and "lg" 52. A finger has 44 by 44 in all of them. */
+    size?: "sm" | "md" | "lg";
+    /** Takes the button out of use, and out of the tab order. */
+    disabled?: boolean;
+    /** The accessible name when it only shows an icon. */
+    label?: string;
+    /** As wide as the place it is in. */
+    block?: boolean;
+    /** Round ends; with an icon alone, a full circle. */
+    round?: boolean;
+  }>();
+
+  // A button in a shadow root belongs to no form outside it: the form is the one around the host.
+  function clear(event: Event) {
+    const { host } = (event.currentTarget as Element).getRootNode() as ShadowRoot;
+    host.closest("form")?.reset();
+  }
+}
+
+<fud-reset data-block=@(block ? "" : undefined)>
+  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="press">
+    <fud-button
+      exportparts="button"
+      .variant=@variant
+      .size=@size
+      .label=@label
+      .block=@block
+      .round=@round
+      .disabled=@disabled
+      @click=@clear><slot name="start" slot="start"></slot><slot></slot><slot name="end" slot="end"></slot></fud-button>
+  </template>
+</fud-reset>

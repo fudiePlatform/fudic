@@ -1,0 +1,11 @@
+<link rel="component" href="./fud-fieldset.fud">
+<link rel="component" href="../fud-text-field/fud-text-field.fud">
+
+<fud-fieldset-example>
+  <template shadowrootmode="open">
+    <fud-fieldset .label=@t("Address") .help=@t("Where we take it.")>
+      <fud-text-field name="street" .label=@t("Street")></fud-text-field>
+      <fud-text-field name="city" .label=@t("City")></fud-text-field>
+    </fud-fieldset>
+  </template>
+</fud-fieldset-example>

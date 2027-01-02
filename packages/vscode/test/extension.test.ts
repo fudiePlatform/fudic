@@ -119,6 +119,7 @@ describe('activate', () => {
       '**/package.json',
       '**/fudic.json',
       '**/*.css',
+      '**/icons/*.svg',
       '**/fudic/terms/**/*.js',
       '**/*.fixture.ts',
       '**/src/locales/**/*.json',

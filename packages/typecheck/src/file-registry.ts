@@ -11,22 +11,26 @@
  */
 
 import {
+  componentValue,
   documentRoots,
   isComponentLink,
   linkHref,
   readSnippetLink,
   walk,
+  type ComponentValue,
   type ElementNode,
   type Span,
   type StructuredDocument,
+  type ValueOf,
 } from '@fudic/compiler';
 import type { FileRegistry, ServerImport, SnippetImport } from '@fudic/language-core';
 import type { LinkIndex } from './link-index.js';
 import { serverLinksOf } from './links.js';
 import { layoutHrefOf } from './mode.js';
+import { parseFud } from './parse.js';
 
 /** The registry of a file of a project: it always knows the `.fudapi` the file links. */
-export type ProjectRegistry = FileRegistry & { servers(): readonly ServerImport[] };
+export type ProjectRegistry = FileRegistry & { servers(): readonly ServerImport[]; readonly fieldValue: ComponentValue };
 
 /** The registry of one `.fud`: its own `<link>`s resolved against the index. */
 export function createFileRegistry(
@@ -73,7 +77,21 @@ export function createFileRegistry(
       return read === undefined ? [] : [read];
     });
 
+  // The value of a component used as a control, read off its file the first time `$value` asks.
+  const values = new Map<string, ValueOf | undefined>();
+  const fieldValue: ComponentValue = (tag) => {
+    if (values.has(tag)) return values.get(tag);
+    const href = byTag.get(tag);
+    const path = href === undefined ? undefined : index.serverPath?.(filePath, href);
+    const text = path === undefined ? undefined : index.read?.(path);
+    const child = text === undefined ? undefined : parseFud(text).document;
+    const value = child?.type === 'component-document' ? componentValue(text!, child) : undefined;
+    values.set(tag, value);
+    return value;
+  };
+
   return {
+    fieldValue,
     component: (tag) => byTag.get(tag) ?? broken,
     layout: () => (layout === '' ? undefined : layout),
     snippets: () => snippets,

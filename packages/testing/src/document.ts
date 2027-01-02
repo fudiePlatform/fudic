@@ -8,6 +8,7 @@
  */
 
 import { fragmentOf } from './dsd.js';
+import { startForms } from './forms.js';
 
 /** Copy the attributes written in `<tag …attrs>` onto `target`, dropping the ones it had. */
 function setAttributes(target: Element, attrs: string): void {
@@ -36,6 +37,7 @@ export function showPage(html: string): HTMLElement {
   setAttributes(body, attrsOf(html, 'body'));
   body.append(fragmentOf(innerOf(html, 'body')));
   document.documentElement.replaceChild(body, document.body);
+  startForms();
   return body;
 }
 

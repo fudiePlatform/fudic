@@ -1,0 +1,17 @@
+# Whether it is the code that was sent.
+post checkCode
+  code  str
+    max-length 6
+  -> bool
+
+form voucherForm
+  validate-on blur input
+
+  voucher  str = ""
+    required       "Write the voucher."
+    min-length 5   "The voucher has five characters."
+    known-voucher  "There is no voucher like that."
+
+# Receives the voucher. One that does not exist comes back as the error of its field.
+post redeem
+  form voucherForm

@@ -1,0 +1,256 @@
+{
+  "routes/date.fud": {
+    "23645318": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/date.fud",
+      "at": 3
+    },
+    "796d0d49": {
+      "source": "Fecha y hora · Componentes de Fudic",
+      "translation": "Fecha y hora · Componentes de Fudic",
+      "where": "src/routes/date.fud",
+      "at": 0
+    },
+    "5bc42f3b": {
+      "source": "El campo de fecha de Fudic: un día, una hora, las dos cosas o un mes, con el calendario del navegador.",
+      "translation": "El campo de fecha de Fudic: un día, una hora, las dos cosas o un mes, con el calendario del navegador.",
+      "where": "src/routes/date.fud",
+      "at": 1
+    },
+    "eb353b17": {
+      "source": "Un día, una hora, las dos cosas o un mes entero.",
+      "translation": "Un día, una hora, las dos cosas o un mes entero.",
+      "where": "src/routes/date.fud",
+      "at": 2
+    },
+    "ae0e4080": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/date.fud",
+      "at": 4
+    },
+    "9159ab07": {
+      "source": "Los cuatro tipos",
+      "translation": "Los cuatro tipos",
+      "where": "src/routes/date.fud",
+      "at": 5
+    },
+    "1a6c2bcd": {
+      "source": "Mientras está vacío",
+      "translation": "Mientras está vacío",
+      "where": "src/routes/date.fud",
+      "at": 6
+    },
+    "558456c0": {
+      "source": "Los límites",
+      "translation": "Los límites",
+      "where": "src/routes/date.fud",
+      "at": 7
+    },
+    "44b98c03": {
+      "source": "Con un formulario de fudic",
+      "translation": "Con un formulario de fudic",
+      "where": "src/routes/date.fud",
+      "at": 8
+    },
+    "11b88a06": {
+      "source": "Sin él",
+      "translation": "Sin él",
+      "where": "src/routes/date.fud",
+      "at": 9
+    },
+    "92c48393": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/date.fud",
+      "at": 10
+    },
+    "15431d8b": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/date.fud",
+      "at": 11
+    },
+    "b457bc62": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/date.fud",
+      "at": 12
+    },
+    "d098c78c": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/date.fud",
+      "at": 13
+    },
+    "dd294af6": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/date.fud",
+      "at": 14
+    },
+    "19132d95": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/date.fud",
+      "at": 15
+    },
+    "391478e5": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/date.fud",
+      "at": 16
+    },
+    "41e44ddd": {
+      "source": "Fecha y hora",
+      "translation": "Fecha y hora",
+      "where": "src/routes/date.fud",
+      "at": 17
+    },
+    "615c420b": {
+      "source": "El primer formulario es de fudic y el segundo no. Envía el primero vacío para ver sus errores. El servidor recibe una fecha y contesta con ella.",
+      "translation": "El primer formulario es de fudic y el segundo no. Envía el primero vacío para ver sus errores. El servidor recibe una fecha y contesta con ella.",
+      "where": "src/routes/date.fud",
+      "at": 18
+    },
+    "46c44df7": {
+      "source": "<0>.type=\"date\"</0>, el que trae: un día.",
+      "translation": "<0>.type=\"date\"</0>, el que trae: un día.",
+      "where": "src/routes/date.fud",
+      "at": 19
+    },
+    "0ac0474e": {
+      "source": "<0>.type=\"time\"</0>: una hora. Con <1>.step=@(900)</1> van de cuarto en cuarto.",
+      "translation": "<0>.type=\"time\"</0>: una hora. Con <1>.step=@(900)</1> van de cuarto en cuarto.",
+      "where": "src/routes/date.fud",
+      "at": 20
+    },
+    "752b9714": {
+      "source": "<0>.type=\"datetime-local\"</0>: un día con su hora.",
+      "translation": "<0>.type=\"datetime-local\"</0>: un día con su hora.",
+      "where": "src/routes/date.fud",
+      "at": 21
+    },
+    "bd2e2c96": {
+      "source": "<0>.type=\"month\"</0>: un mes. Firefox y Safari no tienen calendario de meses: ahí se escribe, <1>2027-01</1>.",
+      "translation": "<0>.type=\"month\"</0>: un mes. Firefox y Safari no tienen calendario de meses: ahí se escribe, <1>2027-01</1>.",
+      "where": "src/routes/date.fud",
+      "at": 22
+    },
+    "bca69dbc": {
+      "source": "Es el calendario del navegador: en el móvil sale el que su dueño ya conoce. También se escribe con el teclado, en el orden de su país.",
+      "translation": "Es el calendario del navegador: en el móvil sale el que su dueño ya conoce. También se escribe con el teclado, en el orden de su país.",
+      "where": "src/routes/date.fud",
+      "at": 23
+    },
+    "a908a148": {
+      "source": "Un cumpleaños se sabe de memoria: es más rápido escribirlo que buscarlo.",
+      "translation": "Un cumpleaños se sabe de memoria: es más rápido escribirlo que buscarlo.",
+      "where": "src/routes/date.fud",
+      "at": 24
+    },
+    "545193f0": {
+      "source": "<0>.placeholder</0> dice qué hacer: «Elige un día». Al entrar deja su sitio al orden en que se escribe, <1>dd/mm/aaaa</1>. Sin él, ese orden se ve desde el principio.",
+      "translation": "<0>.placeholder</0> dice qué hacer: «Elige un día». Al entrar deja su sitio al orden en que se escribe, <1>dd/mm/aaaa</1>. Sin él, ese orden se ve desde el principio.",
+      "where": "src/routes/date.fud",
+      "at": 25
+    },
+    "740df434": {
+      "source": "<0>.min</0> y <1>.max</1> se escriben como el valor: <2>2027-01-31</2>. El calendario no ofrece lo que queda fuera. Si alguien lo escribe, el error dice el límite como se lee en el idioma de la página.",
+      "translation": "<0>.min</0> y <1>.max</1> se escriben como el valor: <2>2027-01-31</2>. El calendario no ofrece lo que queda fuera. Si alguien lo escribe, el error dice el límite como se lee en el idioma de la página.",
+      "where": "src/routes/date.fud",
+      "at": 26
+    },
+    "d57d7e9d": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "where": "src/routes/date.fud",
+      "at": 27
+    },
+    "f93a1db7": {
+      "source": "El campo es un <0>date</0>: en tu código y en el servidor es un <1>Date</1>, y vacío, <2>null</2>.",
+      "translation": "El campo es un <0>date</0>: en tu código y en el servidor es un <1>Date</1>, y vacío, <2>null</2>.",
+      "where": "src/routes/date.fud",
+      "at": 28
+    },
+    "5d7ac967": {
+      "source": "Viaja como un número, no como un texto: no hay que leerlo ni que adivinar su orden.",
+      "translation": "Viaja como un número, no como un texto: no hay que leerlo ni que adivinar su orden.",
+      "where": "src/routes/date.fud",
+      "at": 29
+    },
+    "8a268534": {
+      "source": "Un día no tiene hora: es las doce de la noche en UTC, y se lee igual en todas partes. Al pintarlo, di <0>timeZone: \"UTC\"</0>, como en el ejemplo.",
+      "translation": "Un día no tiene hora: es las doce de la noche en UTC, y se lee igual en todas partes. Al pintarlo, di <0>timeZone: \"UTC\"</0>, como en el ejemplo.",
+      "where": "src/routes/date.fud",
+      "at": 30
+    },
+    "aa2ce801": {
+      "source": "Una hora sola es un <0>str</0>: <1>18:30</1>.",
+      "translation": "Una hora sola es un <0>str</0>: <1>18:30</1>.",
+      "where": "src/routes/date.fud",
+      "at": 31
+    },
+    "66c4190d": {
+      "source": "Escribe su <0>name</0> en la etiqueta del componente, sin punto. Envía <1>2026-12-30</1>, <2>18:30</2>, <3>2026-12-30T18:30</3> o <4>2026-12</4>, se vea como se vea.",
+      "translation": "Escribe su <0>name</0> en la etiqueta del componente, sin punto. Envía <1>2026-12-30</1>, <2>18:30</2>, <3>2026-12-30T18:30</3> o <4>2026-12</4>, se vea como se vea.",
+      "where": "src/routes/date.fud",
+      "at": 32
+    },
+    "839b921a": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto se cambia.",
+      "translation": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto se cambia.",
+      "where": "src/routes/date.fud",
+      "at": 33
+    },
+    "b677918c": {
+      "source": "Pulsar la etiqueta lleva al campo. El lector de pantalla dice su nombre, su ayuda y su error.",
+      "translation": "Pulsar la etiqueta lleva al campo. El lector de pantalla dice su nombre, su ayuda y su error.",
+      "where": "src/routes/date.fud",
+      "at": 34
+    },
+    "bcf27715": {
+      "source": "Se rellena entero con el teclado, sin abrir el calendario.",
+      "translation": "Se rellena entero con el teclado, sin abrir el calendario.",
+      "where": "src/routes/date.fud",
+      "at": 35
+    },
+    "4b282912": {
+      "source": "El botón del calendario mide 44 píxeles para el dedo.",
+      "translation": "El botón del calendario mide 44 píxeles para el dedo.",
+      "where": "src/routes/date.fud",
+      "at": 36
+    },
+    "2ccc3562": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "where": "src/routes/date.fud",
+      "at": 37
+    },
+    "5154ecea": {
+      "source": "Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "Se pinta entero en el servidor, con su valor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "where": "src/routes/date.fud",
+      "at": 38
+    },
+    "67160c33": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/date.fud",
+      "at": 39
+    },
+    "1f264073": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "where": "src/routes/date.fud",
+      "at": 40
+    },
+    "64577e56": {
+      "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
+      "translation": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
+      "where": "src/routes/date.fud",
+      "at": 41
+    }
+  }
+}

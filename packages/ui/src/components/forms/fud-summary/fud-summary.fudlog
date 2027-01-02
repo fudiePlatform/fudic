@@ -1,0 +1,19 @@
+2026-12-29T17:34Z 427d92b tests       pass 2/2  hash 0aac3ae6f8d5  tests ba1ce8a3cd6e
+2026-12-29T17:35Z 427d92b spec_run    pass 6/6  hash 0aac3ae6f8d5
+2026-12-29T17:36Z 427d92b approved    by Pedro-Hurtado  spec 6 hash 87a66436bdc3
+2026-12-29T17:37Z 427d92b look        by Pedro-Hurtado  hash 085bae5f6d0e
+2026-12-29T17:37Z 427d92b documented  2/2
+2026-12-29T17:37Z 427d92b done
+2026-12-29T17:41Z 427d92b look        by Pedro-Hurtado  hash 085bae5f6d0e
+2026-12-29T18:12Z cb11a8a tests       pass 2/2  hash 903f7af47f90  tests ba1ce8a3cd6e
+2026-12-29T18:12Z cb11a8a spec_run    pass 6/6  hash 903f7af47f90
+2026-12-29T18:14Z cb11a8a look        by Pedro-Hurtado  hash 3eb69677efe6
+2026-12-29T21:51Z 4745073 locked      by Pedro-Hurtado  hash 903f7af47f90
+2026-12-30T20:15Z ba961ec reopened    by agent  "Reabre el fud-sumary y arregla eso (el evento del bucle, con delegate)"
+2026-12-30T20:16Z ba961ec tests       pass 2/2  hash f0fbc884a520  tests ba1ce8a3cd6e
+2026-12-30T20:16Z ba961ec spec_run    pass 6/6  hash f0fbc884a520
+2026-12-30T20:16Z ba961ec approved    by Pedro-Hurtado  spec 6 hash 87a66436bdc3
+2026-12-30T20:16Z ba961ec look        by Pedro-Hurtado  hash 1f3ce6ac8d5e
+2026-12-30T20:17Z ba961ec documented  2/2
+2026-12-30T20:17Z ba961ec done
+2026-12-30T20:17Z ba961ec locked      by Pedro-Hurtado  hash f0fbc884a520

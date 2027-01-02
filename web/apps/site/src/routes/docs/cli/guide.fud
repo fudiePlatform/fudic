@@ -48,7 +48,7 @@ fudic guide show</code></pre>
     <tr><th scope="col">Argumento</th><th scope="col">Qué es</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>[piece…]</code></td><td>Con <code>eject</code>, los nombres que enseña <code>fudic guide list</code>: una pieza como <code>input</code>, o <code>tokens</code>, <code>document</code>, <code>base</code> y <code>guide</code>. Sin nombres, en una terminal, enseña la lista para elegir.</td></tr>
+    <tr><td><code>[piece…]</code></td><td>Con <code>eject</code>, los nombres que enseña <code>fudic guide list</code>: una pieza como <code>input</code>, o <code>tokens</code>, <code>document</code>, <code>base</code> y <code>guide</code>. Un icono se nombra con su carpeta, <code>icons/close</code>. Sin nombres, en una terminal, enseña la lista para elegir.</td></tr>
   </tbody>
 </table>
 

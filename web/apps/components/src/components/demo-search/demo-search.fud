@@ -1,0 +1,106 @@
+<link rel="component" href="@fudic/ui/forms/fud-search.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/feedback/fud-spinner.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-search.fudapi">
+
+@code {
+  import type { Product } from "fudic:components/demo-search/demo-search";
+  import { signal, task } from "@fudic/core";
+  import { PRODUCTS } from "../../data/products";
+
+  const query = signal("");
+  // It asks again each time the text changes. The answer to an older text is never written.
+  const found = task(findProducts, () => ({ q: query() }), { initial: PRODUCTS });
+  const sent = signal("");
+
+  function find(value: string) {
+    query.set(value);
+  }
+
+  function answered(products: readonly Product[]) {
+    sent.set(t("{n, plural, one {# product found.} other {# products found.}}", { n: products.length }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    .part {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    .part + .part {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p,
+    ul {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+  </style>
+</head>
+
+<demo-search>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p ul">
+    <search class="part" aria-label=@t("Products")>
+      <fud-search
+        .label=@t("Product")
+        .help=@t("The names are in English: try “shoes”.")
+        .wait=300
+        @search=@find($value)>
+        @if (found.pending()) {
+          <fud-spinner slot="start" .size="md" .label=@t("Searching")></fud-spinner>
+        }
+      </fud-search>
+      <p role="status">
+        @t("{n, plural, one {# product} other {# products}}", {
+          n: found.value().length,
+        })
+      </p>
+      <ul>
+        @foreach (const product of found.value()) key (product.code) {
+          <li translate="no">@product.name</li>
+        } @empty {
+          <li>No product matches. Try another word.</li>
+        }
+      </ul>
+    </search>
+
+    <search class="part" aria-label=@t("Product count")>
+      <form control=@findForm form:=@sendSearch @fudic:result=@answered>
+        <p>Fields with * are required.</p>
+        <fud-search
+          .label=@t("Name of the product")
+          .required=true
+          control=@findForm.text></fud-search>
+        <fud-submit>Count</fud-submit>
+        <p role="status">@sent()</p>
+        <fud-summary .issues=@findForm.$issues()></fud-summary>
+      </form>
+    </search>
+
+    <div class="part">
+      <fud-search
+        .label=@t("The whole shop")
+        .hideLabel=true
+        .action="/components/search/results"
+        .placeholder=@t("Search the shop")></fud-search>
+    </div>
+  </template>
+</demo-search>

@@ -1,0 +1,244 @@
+{
+  "routes/index.fud": {
+    "37494002": {
+      "source": "<0>Color</0>: de la paleta del navegador, o escrito con su código.",
+      "translation": "<0>Colour</0>: from the browser's palette, or written with its code.",
+      "where": "src/routes/index.fud",
+      "at": 35
+    },
+    "d6a4afbc": {
+      "source": "Componentes de Fudic",
+      "translation": "Fudic components",
+      "where": "src/routes/index.fud",
+      "at": 0
+    },
+    "582db1eb": {
+      "source": "La librería de componentes de Fudic: accesibles, dibujados con los tokens de tu guía de estilos y sobre los elementos del navegador.",
+      "translation": "Fudic's component library: accessible, drawn with the tokens of your style guide, on top of the browser's own elements.",
+      "where": "src/routes/index.fud",
+      "at": 1
+    },
+    "ad024f71": {
+      "source": "Componentes accesibles, dibujados con los tokens de tu guía de estilos.",
+      "translation": "Accessible components, drawn with the tokens of your style guide.",
+      "where": "src/routes/index.fud",
+      "at": 2
+    },
+    "c0979128": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/index.fud",
+      "at": 3
+    },
+    "e1cbf3a2": {
+      "source": "Instalarla",
+      "translation": "Install it",
+      "where": "src/routes/index.fud",
+      "at": 4
+    },
+    "a137d66b": {
+      "source": "Acciones",
+      "translation": "Actions",
+      "where": "src/routes/index.fud",
+      "at": 5
+    },
+    "d64c1295": {
+      "source": "Avisos",
+      "translation": "Feedback",
+      "where": "src/routes/index.fud",
+      "at": 6
+    },
+    "fbc59288": {
+      "source": "Formularios",
+      "translation": "Forms",
+      "where": "src/routes/index.fud",
+      "at": 7
+    },
+    "07aadbdc": {
+      "source": "Imágenes",
+      "translation": "Images",
+      "where": "src/routes/index.fud",
+      "at": 8
+    },
+    "04cc2f0e": {
+      "source": "Capas",
+      "translation": "Overlays",
+      "where": "src/routes/index.fud",
+      "at": 9
+    },
+    "46e4d862": {
+      "source": "Componentes",
+      "translation": "Components",
+      "where": "src/routes/index.fud",
+      "at": 10
+    },
+    "a44815f9": {
+      "source": "La librería de componentes de Fudic. Por debajo son los elementos del navegador, y se dibujan con los tokens de tu guía de estilos, en claro y en oscuro.",
+      "translation": "Fudic's component library. Underneath they are the browser's own elements, drawn with the tokens of your style guide, in light and dark.",
+      "where": "src/routes/index.fud",
+      "at": 11
+    },
+    "784de803": {
+      "source": "Enlaza los que use cada página. El build se lleva esos y ninguno más:",
+      "translation": "Link the ones each page uses. The build takes those and no others:",
+      "where": "src/routes/index.fud",
+      "at": 12
+    },
+    "dafb9c59": {
+      "source": "En tu proyecto, <0>fudic dev</0> sirve <1>/_guide</1> con estas mismas fichas, y con las de tus propios componentes.",
+      "translation": "In your project, <0>fudic dev</0> serves <1>/_guide</1> with these same cards, and with those of your own components.",
+      "where": "src/routes/index.fud",
+      "at": 13
+    },
+    "a9ba52a0": {
+      "source": "Todos siguen las mismas reglas: los mismos nombres, el mismo comportamiento y la misma forma de cambiar su aspecto. Están en <0>Cómo son, y por qué</0>.",
+      "translation": "They all follow the same rules: the same names, the same behaviour and the same way to change how they look. They are in <0>How they are, and why</0>.",
+      "where": "src/routes/index.fud",
+      "at": 14
+    },
+    "2bb6f8ea": {
+      "source": "<0>Botón</0>: una acción de la página.",
+      "translation": "<0>Buttons</0>: an action on the page.",
+      "where": "src/routes/index.fud",
+      "at": 15
+    },
+    "dfaa0324": {
+      "source": "<0>Botón de enviar</0>: envía el formulario en el que está.",
+      "translation": "<0>Submit button</0>: sends the form it is in.",
+      "where": "src/routes/index.fud",
+      "at": 16
+    },
+    "0b166547": {
+      "source": "<0>Botón de vaciar</0>: devuelve los campos a su valor inicial.",
+      "translation": "<0>Reset button</0>: takes the fields back to the value they started with.",
+      "where": "src/routes/index.fud",
+      "at": 17
+    },
+    "b67ef3f7": {
+      "source": "<0>Enlace con aspecto de botón</0>: lleva a otra página.",
+      "translation": "<0>Link button</0>: goes to another page.",
+      "where": "src/routes/index.fud",
+      "at": 18
+    },
+    "4a1c7532": {
+      "source": "<0>Indicador de espera</0>: algo está en camino, y no se sabe cuánto tarda.",
+      "translation": "<0>Spinner</0>: something is on its way, and nobody knows how long it takes.",
+      "where": "src/routes/index.fud",
+      "at": 19
+    },
+    "628f2012": {
+      "source": "<0>Casilla</0>: algo que se acepta, o una de varias cosas que se eligen.",
+      "translation": "<0>Checkbox</0>: something to accept, or one of several things to choose.",
+      "where": "src/routes/index.fud",
+      "at": 20
+    },
+    "e1a624ed": {
+      "source": "<0>Radio</0>: elegir una de pocas cosas, con todas a la vista.",
+      "translation": "<0>Radio</0>: choosing one of a few things, with all of them in sight.",
+      "where": "src/routes/index.fud",
+      "at": 21
+    },
+    "cee22af1": {
+      "source": "<0>Tarjetas para elegir</0>: comparar unas pocas opciones y quedarse con una.",
+      "translation": "<0>Cards to choose from</0>: comparing a few options and keeping one.",
+      "where": "src/routes/index.fud",
+      "at": 22
+    },
+    "1db274bb": {
+      "source": "<0>Control segmentado</0>: elegir una de pocas palabras, en botones pegados.",
+      "translation": "<0>Segmented control</0>: choosing one of a few words, in buttons side by side.",
+      "where": "src/routes/index.fud",
+      "at": 23
+    },
+    "6213cd15": {
+      "source": "<0>Valoración</0>: las estrellas, para dar una nota o para enseñarla.",
+      "translation": "<0>Rating</0>: the stars, to give a mark or to show one.",
+      "where": "src/routes/index.fud",
+      "at": 24
+    },
+    "2c8aa9d4": {
+      "source": "<0>Grupo de campos</0>: un título, una ayuda y un error para varios campos.",
+      "translation": "<0>Group of fields</0>: a title, a hint and an error for several fields.",
+      "where": "src/routes/index.fud",
+      "at": 25
+    },
+    "388e8097": {
+      "source": "<0>Interruptor</0>: un ajuste que está encendido o apagado.",
+      "translation": "<0>Switch</0>: a setting that is on or off.",
+      "where": "src/routes/index.fud",
+      "at": 26
+    },
+    "5c95a630": {
+      "source": "<0>Campo de texto</0>: una línea de texto, con su etiqueta, su ayuda y su error.",
+      "translation": "<0>Text field</0>: a line of text, with its label, its help and its error.",
+      "where": "src/routes/index.fud",
+      "at": 27
+    },
+    "0e41b605": {
+      "source": "<0>Área de texto</0>: varias líneas, en una caja que crece con lo escrito.",
+      "translation": "<0>Text area</0>: several lines, in a box that grows with what is written.",
+      "where": "src/routes/index.fud",
+      "at": 28
+    },
+    "8f039655": {
+      "source": "<0>Búsqueda</0>: lo que se busca, con una cruz para borrarlo. También es el buscador de un sitio.",
+      "translation": "<0>Search</0>: what somebody looks for, with a cross to clear it. It is the search of a site too.",
+      "where": "src/routes/index.fud",
+      "at": 29
+    },
+    "4e146e9d": {
+      "source": "<0>Código de un solo uso</0>: el que llega en un mensaje, con una casilla para cada cifra.",
+      "translation": "<0>One-time code</0>: the one that comes in a message, with a box for each digit.",
+      "where": "src/routes/index.fud",
+      "at": 30
+    },
+    "7bd5e147": {
+      "source": "<0>Lista</0>: elegir una de muchas cosas, en una lista que se abre.",
+      "translation": "<0>Select</0>: choosing one of many things, in a list that opens.",
+      "where": "src/routes/index.fud",
+      "at": 31
+    },
+    "4f57b0f9": {
+      "source": "<0>Número</0>: una cantidad, que se escribe o se cambia con dos botones.",
+      "translation": "<0>Number</0>: an amount, that is written or changed with two buttons.",
+      "where": "src/routes/index.fud",
+      "at": 32
+    },
+    "5db77230": {
+      "source": "<0>Fecha y hora</0>: un día, una hora, las dos cosas o un mes.",
+      "translation": "<0>Date and time</0>: a day, an hour, both or a month.",
+      "where": "src/routes/index.fud",
+      "at": 33
+    },
+    "7d84dce3": {
+      "source": "<0>Deslizador</0>: una cantidad que se busca moviéndola, con un extremo o con dos.",
+      "translation": "<0>Slider</0>: an amount that is found by moving it, with one end or two.",
+      "where": "src/routes/index.fud",
+      "at": 34
+    },
+    "a3be20ca": {
+      "source": "<0>Error de un campo</0>: lo que está mal, debajo del campo.",
+      "translation": "<0>Error of a field</0>: what is wrong, under the field.",
+      "where": "src/routes/index.fud",
+      "at": 36
+    },
+    "217e1fa2": {
+      "source": "<0>Resumen de errores</0>: todo lo que está mal en un formulario, con un enlace a cada campo.",
+      "translation": "<0>Error summary</0>: everything wrong with a form, with a link to each field.",
+      "where": "src/routes/index.fud",
+      "at": 37
+    },
+    "26f7e728": {
+      "source": "<0>Icono</0>: un icono de tu guía de estilos, por su nombre.",
+      "translation": "<0>Icon</0>: an icon of your style guide, by its name.",
+      "where": "src/routes/index.fud",
+      "at": 38
+    },
+    "a06d9252": {
+      "source": "<0>Diálogo</0>: una pregunta sobre la página, que espera respuesta.",
+      "translation": "<0>Dialog</0>: a question over the page that waits for an answer.",
+      "where": "src/routes/index.fud",
+      "at": 39
+    }
+  }
+}

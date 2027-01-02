@@ -27,12 +27,14 @@ import { Templates, writeTemplates } from './template-html.js';
 import { snippetRegions } from '../expand/index.js';
 import { AssetLinker } from './assets.js';
 import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, type Prop } from './oxc-code.js';
-import { localOf, propDefaults, restAssignments, restGroups } from './rest.js';
-import { codeScope, hookupContext, templateDelegationJs } from './events.js';
+import { arrivesUndefined, localOf, missingProps, propDefaults, restAssignments, restGroups } from './rest.js';
+import { codeScope, hookupContext, newRebinding, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
-import { planControls } from './controls.js';
-import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
+import { graphValue } from './component-value.js';
+import { messageOfField, planControls, type ControlPlan } from './controls.js';
+import { isFormAssociated, sendsForm, shadowOptionsOf } from '../binding/index.js';
 import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
+import { mayStayTags } from './page-level.js';
 import { rootContext } from './display.js';
 import { cellSlots, childEmits, childTargets, reactiveScope, type CellSlot } from './state.js';
 import { projectAdoptOf } from './project-styles.js';
@@ -76,7 +78,7 @@ function declaration(
   const ioc = injects ? [iocName(props, cells)] : [];
   // And the rest object, assembled from the locals its keys just arrived in.
   // Its defaults first, absent being `null` too (SDD-61 §4.4): a key a rest gathers has none.
-  const after = [propDefaults(props), restAssignments(props, true)].filter((part) => part !== '');
+  const after = [propDefaults(props), missingProps(props), restAssignments(props, true)].filter((part) => part !== '');
   return `let [$dom, $shadow${[...names, ...slots, ...ioc].map((n) => `, ${n}`).join('')}] = $props;${after.map((part) => ` ${part}`).join('')}`;
 }
 
@@ -142,7 +144,7 @@ function updateGuards(props: readonly Prop[]): string {
   const guards = props
     .map((p, i) => {
       const cell = `$p[${i + 2}]`;
-      const value = p.def !== undefined ? `${cell} ?? (${p.def})` : cell;
+      const value = p.def !== undefined ? `${cell} ?? (${p.def})` : arrivesUndefined(p) ? `${cell} ?? undefined` : cell;
       return `if (${i + 2} in $p) ${localOf(p)} = ${value};`;
     })
     .join(' ');
@@ -254,6 +256,7 @@ function buildComponentClientModule(
     moving: movingNames(comp),
     // And what moves through a store or a form it binds, from the same function as well.
     through: memberSources(codeOf(comp), comp.source, templateOf(comp)),
+    mayStay: mayStayTags(graph, comp),
     // And the same set the server branch writes `data-fud-adopt` from (BUG-31 §T4): the two
     // create the same host, so they have to answer this identically.
     styled: styledTags(graph),
@@ -279,6 +282,7 @@ function buildComponentClientModule(
     comp.source,
     comp.doc.template!.children,
     templateDelegationJs(template, codeScope(comp.source, comp.doc.code)),
+    graphValue(graph),
   );
   emitDiagnostics.push(...delegation.diagnostics);
   const hookup = hookupContext(
@@ -292,6 +296,7 @@ function buildComponentClientModule(
       isFormAssociated: (t) => formAssociatedTags(graph).has(t),
       field: apiFields(graph),
       template: comp.doc.template!,
+      typeOf: (name) => props.find((p) => localOf(p) === name)?.type,
     }),
     // What tells a `control` whose node CROSSED from the parent (decision 112) from one this
     // component already holds. The two are hooked up at different moments, and only the first
@@ -315,6 +320,7 @@ function buildComponentClientModule(
   const templates = new Templates();
   const regions = snippetRegions(comp.doc);
   const ctx = blockContext(comp.source, scope, linker, ids, usage, hookup, watched, templates, regions);
+  const rebinding = newRebinding();
   const em = new ClientMarkupEmitter({
     source: comp.source,
     regions,
@@ -328,7 +334,7 @@ function buildComponentClientModule(
     at,
     // The factory's own walk, and the only one that can defer a crossed `control` to `$cb`:
     // `$cb`, `u` and the top-level node variables all live in this closure.
-    rebindable: true,
+    rebinding,
     records: true,
   });
   // A callback has no initialiser to fall back on, so its cell cannot be `??`-ed into the
@@ -367,7 +373,7 @@ function buildComponentClientModule(
     ...signals.flatMap((s) => (s.kind === 'signal' ? [s.name] : [])),
     // A gathered key is subscribed through the hidden local it arrived in: the template reads
     // it as `resto.v()`, which is the same signal object.
-    ...props.flatMap((p) => (p.channel === 'signal' ? [localOf(p)] : [])),
+    ...props.flatMap((p) => (p.channel === 'signal' && !mayBeMissing(p) ? [localOf(p)] : [])),
   ];
   // And the names that come from ANOTHER module — a store. The same argument as above ends
   // in a different instruction: a declaration this file can read is subscribed outright, and
@@ -378,6 +384,8 @@ function buildComponentClientModule(
   //
   // Framework imports are already out (`clientImports`), so what is left is the author's own
   // modules — where a store is the whole reason to have one.
+  // A signal prop nobody has to give is asked the same way: without it there is nothing to follow.
+  const asked = [...imported, ...props.flatMap((p) => (p.channel === 'signal' && mayBeMissing(p) ? [localOf(p)] : []))];
   // Nothing to renew: a component with signals but no value write and no construct has no
   // rendering that a `set` could change.
   // A `control` whose node crossed as a prop is bound from `$cb` and not from `$s`, because
@@ -386,27 +394,27 @@ function buildComponentClientModule(
   // that moment is empty and stays empty until `u` brings it (SDD-34 §4.6, BUG-12 §4.2).
   // `$cb` is therefore called from both ends — once on hookup, and again whenever one of the
   // props it reads moves — and it undoes what it made before, so calling it twice binds once.
-  const rebinds = !hookup.rebind.empty;
+  const rebinds = !rebinding.calls.empty;
   if (rebinds) bodies.hook.line('$cb();');
   const renews =
-    (reactive.length > 0 || watched.length > 0 || tasks.length > 0) && (em.writes > 0 || !bodies.update.empty);
+    (reactive.length > 0 || asked.length > 0 || watched.length > 0 || tasks.length > 0) && (em.writes > 0 || !bodies.update.empty);
   const reconcile = bodies.update.empty ? '' : ` ${lines(bodies.update)}`;
   if (renews) {
     // `||=`: a block of the walk may already have subscribed what it reads through an import.
     usage.subscribes ||= reactive.length > 0;
-    usage.guarded = imported.length > 0;
+    usage.guarded = asked.length > 0;
     // Into `$s`, which is where create and hydrate converge — and `$sub` does NOT deliver on
     // subscribe (SDD-31 §4.8), so `h` stays as paint-free as it is today: no text node is
     // rewritten inside the gesture INP measures just for hooking up.
     for (const name of reactive) bodies.hook.line(`$d.push($sub(${name}, $u));`);
-    for (const name of imported) bodies.hook.line(`$d.push($subIf(${name}, $u));`);
+    for (const name of asked) bodies.hook.line(`$d.push($subIf(${name}, $u));`);
     // And what is read THROUGH an imported name — `userForm.$valid()` (BUG-42 §4.3).
     if (em.watchImports(watched, bodies.hook)) usage.subscribes = true;
     watchTasks(tasks, bodies.hook, usage);
     // A write that came before these subscriptions — an `effect` that ran with the factory, or
     // another component writing a store — reached nobody, and the markup still says what the
     // server painted: one repaint.
-    repaintIfWritten(bodies.hook, reactive, imported, em.recorded);
+    repaintIfWritten(bodies.hook, reactive, asked, em.recorded);
   }
 
   const owns = ownsCode(neutral, client.body);
@@ -418,7 +426,17 @@ function buildComponentClientModule(
   // shadow root that delegates focus. `FudicElement` is still imported for nothing it uses,
   // so it is not: the base is one name or the other, never both.
   const formAssociated = isFormAssociated(comp.doc.template!);
-  const base = formAssociated ? 'FudicControlElement' : 'FudicElement';
+  // One whose control nobody has to give answers to a form by itself then, and that is a class of
+  // its own (`FudicFieldElement`): with a control that is always there, nobody downloads it.
+  const fieldAlone = formAssociated && mayLackControl(hookup.controls, props);
+  // And one that sends its form is another.
+  const [base, module] = !formAssociated
+    ? ['FudicElement', '']
+    : sendsForm(comp.doc.template!)
+      ? ['FudicSubmitElement', 'submit-element']
+      : fieldAlone
+        ? ['FudicFieldElement', 'field-element']
+        : ['FudicControlElement', 'element'];
   // Each channel brings only its own name: a component with a signal of its own carries
   // `subscribe`, one that only reads a store carries `subscribeIf`, and one that does both
   // carries the two. Nothing pays for the channel it does not use (§6.20).
@@ -426,7 +444,7 @@ function buildComponentClientModule(
     ...(usage.subscribes ? ['subscribe as $sub'] : []),
     ...(usage.guarded ? ['subscribeIf as $subIf'] : []),
     ...(renews && reactive.length > 0 ? ['written as $written'] : []),
-    ...(renews && imported.length > 0 ? ['writtenIf as $writtenIf'] : []),
+    ...(renews && asked.length > 0 ? ['writtenIf as $writtenIf'] : []),
     ...(bodies.registries.length > 0 ? ['painted as $painted'] : []),
     // Only a file that creates a component host pays for it: a template with no child
     // component of its own never names `live`, and never downloads that branch.
@@ -440,7 +458,7 @@ function buildComponentClientModule(
   ];
   const core = [...(formAssociated ? [] : ['FudicElement']), ...channels].join(', ');
   if (!formAssociated || channels.length > 0) w.line(`import { ${core} } from '@fudic/core';`);
-  if (formAssociated) w.line("import { FudicControlElement } from '@fudic/forms/element';");
+  if (formAssociated) w.line(`import { ${base} } from '@fudic/forms/${module}';`);
   if (injects || provides) {
     // The two halves of resolving on this side: the helper the rewrite named, and the page's
     // tree, which turns the node the payload carried into the container it stands for.
@@ -470,6 +488,7 @@ function buildComponentClientModule(
   // `c` and its handlers reach them (SDD-60 §3.14).
   for (const line of apiImports(graph)) w.line(line);
   if (usage.selects) templates.createsSelect();
+  if (usage.starts) templates.startsField();
   writeTemplates(w, templates);
   w.line('');
   w.line(`customElements.define(${JSON.stringify(comp.tag)}, class extends ${base} {`);
@@ -479,6 +498,10 @@ function buildComponentClientModule(
   // `FudicControlElement` carries the name and the description.
   const target = hookup.controls.field;
   if (target !== null) w.line(`static referenceTarget = ${JSON.stringify(target)};`);
+  // Where that field's `error=` is. Used without a control, the base writes there what the browser
+  // says of the field: nobody else would.
+  const message = fieldAlone ? messageOfField(hookup.controls) : null;
+  if (message !== null) w.line(`static messageTarget = ${JSON.stringify(message)};`);
   // The options its author wrote on the root template (SDD-57 §6.9): an instance created at
   // runtime opens the shadow root the server declared.
   const shadow = shadowOptionsOf(comp.doc.template!);
@@ -546,7 +569,7 @@ function buildComponentClientModule(
     w.indent();
     w.line('for (const $x of $cd) $x();');
     w.line('$cd.length = 0;');
-    w.appendWriter(hookup.rebind);
+    w.appendWriter(rebinding.calls);
     w.dedent();
     w.line('};');
   }
@@ -558,7 +581,8 @@ function buildComponentClientModule(
   // `$a` — the only place a value reaches a node. `c` calls it after adopting its clone and `u`
   // after reassigning, so create and update converge here and cannot drift apart; that the
   // invariant holds is checkable by looking at the chunk.
-  writeClosure(w, '$a', bodies.apply, 'let $v;');
+  const records = em.recorded.length > 0;
+  writeClosure(w, '$a', records ? bodies.recording : bodies.apply, 'let $v;', records ? '$h' : '');
   // `$u` — one rendering pass: the values, then the reconciliation of every construct. It
   // is extracted only when something subscribes to it, because it is the SAME body `u` runs
   // and a component with no signal of its own would pay a closure to say so.
@@ -569,16 +593,18 @@ function buildComponentClientModule(
   // the cursor. Then `c` and `h` differ only in the clone and the values, and repeating the
   // walk in each would only be bytes.
   const from = em.start;
-  const shared = bodies.registries.length === 0 && !bodies.create.empty && bodies.create.toString() === bodies.adopt.toString();
+  const merged = bodies.create.empty ? null : bodies.create.mergedWith(bodies.adopt, '$new');
+  const shared = merged !== null;
   // Its lines are the shadow root's descent: a walk nobody needs goes, with its calls.
   if (shared) {
-    w.descentLine(em.top, 'open', `const $ad = (${from?.cursor ?? ''}) => {`).indent().appendWriter(bodies.create);
+    w.descentLine(em.top, 'open', `const $ad = (${[...(from === null ? [] : [from.cursor]), ...(merged.split ? ['$new'] : [])].join(', ')}) => {`).indent().appendWriter(merged.writer);
     w.dedent().descentLine(em.top, 'close', '};');
   } else {
     // Walked in `c` and `h` themselves, among lines that are not the walk's.
     em.top.holdsMore();
   }
-  const adopted = (at: 'created' | 'painted'): string => `$ad(${from?.[at] ?? ''});`;
+  const adopted = (at: 'created' | 'painted'): string =>
+    `$ad(${[...(from === null ? [] : [from[at]]), ...(merged?.split === true && at === 'created' ? ['true'] : [])].join(', ')});`;
   const opening = (at: 'created' | 'painted'): string | undefined => (from === null ? undefined : `let ${from.cursor} = ${from[at]};`);
   w.line('');
   w.line('return {');
@@ -610,10 +636,16 @@ function buildComponentClientModule(
   w.indent();
   // The server's DOM, nothing adopted yet; then adopted and hooked up.
   runHooks(w, used, 'beforeHydrate');
-  if (shared) w.descentLine(em.top, 'call', adopted('painted'));
-  else writeAdopt(w, bodies, opening('painted'));
+  if (shared) writeAdopt(w, bodies, () => w.descentLine(em.top, 'call', adopted('painted')));
+  else {
+    writeAdopt(w, bodies, () => {
+      const head = opening('painted');
+      if (head !== undefined) w.line(head);
+      w.appendWriter(bodies.adopt);
+    });
+  }
   // What each value reads in the browser, so the first update writes only what it moves.
-  w.appendWriter(em.recordings);
+  if (records) w.line('$a(true);');
   w.line('$s();');
   runHooks(w, used, 'afterHydrate');
   w.dedent();
@@ -633,7 +665,7 @@ function buildComponentClientModule(
   // And, after the pass, the bindings of a crossed node — but only when THAT prop is the one
   // that moved. A rebind tears listeners down and puts them back, so doing it on every
   // update would charge every prop of the component for a node that did not change.
-  const rebound = rebinds ? ` ${rebindGuard(props, hookup.rebound)}` : '';
+  const rebound = rebinds ? ` ${rebindGuard(props, rebinding.names)}` : '';
   w.line(
     props.length > 0
       ? `u: ($p) => { ${updateGuards(props)} ${pass}${rebound} },`
@@ -760,13 +792,12 @@ export function ownedTeardown(owns: boolean): string {
  */
 export function writeAdopt(
   w: CodeWriter,
-  bodies: { readonly adopt: CodeWriter; readonly registries: readonly string[] },
-  head?: string,
+  bodies: { readonly registries: readonly string[] },
+  walk: () => void,
 ): void {
   const wrapped = bodies.registries.length > 0;
   if (wrapped) w.line('$painted(() => {').indent();
-  if (head !== undefined) w.line(head);
-  w.appendWriter(bodies.adopt);
+  walk();
   if (!wrapped) return;
   w.dedent();
   w.line('});');
@@ -792,6 +823,19 @@ export function repaintIfWritten(
   const forget = recorded.length === 0 ? '' : `for (const $i of [${recorded.join(', ')}]) delete $w[$i]; `;
   hook.line(`if (${asked.join(' || ')}) { ${forget}$u(); }`);
 }
+
+/** Whether a prop can arrive with nothing in it: written with `?`, and with no default. */
+/**
+ * Whether nobody has to give the field of a control-component its control: the prop is optional, or
+ * there is none. The field is the one its author names as the target of the bridge.
+ */
+function mayLackControl(plan: ControlPlan, props: readonly Prop[]): boolean {
+  if (plan.field === null) return false;
+  const nodes = [...plan.sites.values()].filter((site) => site.target.kind !== 'form').map((site) => site.node.trim());
+  return nodes.every((node) => props.some((p) => localOf(p) === node && mayBeMissing(p)));
+}
+
+const mayBeMissing = (p: Prop): boolean => p.optional && p.def === undefined;
 
 /** The hooks a `@code` registers, by kind: what decides which moments the controller runs. */
 export function hooksUsed(hooks: readonly HookUse[]): ReadonlySet<HookKind> {
@@ -842,12 +886,12 @@ export function lines(body: CodeWriter): string {
  * block: a component that hooks up nothing, or has no value to apply, should not pay three
  * lines of chunk to say so.
  */
-export function writeClosure(w: CodeWriter, name: string, body: CodeWriter, head?: string): void {
+export function writeClosure(w: CodeWriter, name: string, body: CodeWriter, head?: string, params = ''): void {
   if (body.empty) {
     w.line(`const ${name} = () => {};`);
     return;
   }
-  w.line(`const ${name} = () => {`);
+  w.line(`const ${name} = (${params}) => {`);
   w.indent();
   if (head !== undefined) w.line(head);
   w.appendWriter(body);

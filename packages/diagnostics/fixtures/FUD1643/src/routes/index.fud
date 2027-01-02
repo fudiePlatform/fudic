@@ -1,0 +1,8 @@
+<link rel="layout" href="../layouts/_layout.fud">
+
+<head>
+  <title>Home</title>
+</head>
+
+<h1>Home</h1>
+<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">

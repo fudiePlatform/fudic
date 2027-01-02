@@ -18,6 +18,18 @@ criterion cambia-de-pestana
   then
     text role:tabpanel "panel B"
 
+criterion cambia-con-enter
+  when
+    press role:tab/"Tab B" "Enter"
+  then
+    text role:tabpanel "panel B"
+
+criterion cambia-con-espacio
+  when
+    press role:tab/"Tab B" "Space"
+  then
+    text role:tabpanel "panel B"
+
 criterion espera-y-cambia
   given
     pause 0
@@ -132,6 +144,16 @@ describe('criterion 11 — the first click is served (bug A)', () => {
     bench.slow = CHUNK;
     try {
       const result = await runCriterion(browser, bench.origin, byId('cambia-de-pestana'), loader(0), extensions);
+      expect(result.verdict).toBe('pass');
+    } finally {
+      bench.slow = null;
+    }
+  }, 60_000);
+
+  it.each(['cambia-con-enter', 'cambia-con-espacio'])('a key presses the button too, however long the chunk takes: %s', async (id) => {
+    bench.slow = CHUNK;
+    try {
+      const result = await runCriterion(browser, bench.origin, byId(id), loader(0), extensions);
       expect(result.verdict).toBe('pass');
     } finally {
       bench.slow = null;

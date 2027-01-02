@@ -1,0 +1,88 @@
+<link rel="component" href="@fudic/ui/forms/fud-number.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-number.fudapi">
+
+@code {
+  import type { Basket, Table } from "fudic:components/demo-number/demo-number";
+  import { signal } from "@fudic/core";
+
+  const saved = signal("");
+  const kept = signal("");
+  const ordered = signal("");
+
+  // What the server answers is what it has received.
+  function done({ guests, deposit }: Table) {
+    saved.set(t("Booked for {guests}, with {deposit} € in advance.", { guests, deposit: deposit ?? 0 }));
+  }
+
+  function bought({ things, total }: Basket) {
+    ordered.set(t("Ordered: {things} things, {total} €.", { things, total }));
+  }
+
+  // Without the forms of fudic, a form like any other.
+  function keep(event: Event) {
+    event.preventDefault();
+    const sent = new FormData(event.currentTarget as HTMLFormElement).get("nights");
+    kept.set(t("Kept: {value}.", { value: String(sent || "-") }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  </style>
+</head>
+
+<demo-number>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@tableForm form:=@bookTable @fudic:result=@done>
+      <p class="legend">Fields with * are required.</p>
+      <fud-number .label=@t("Guests") .min=@(1) .max=@(10) .help=@t("From 1 to 10.") .required=@(true) control=@tableForm.guests></fud-number>
+      <fud-number .label=@t("Paid in advance") .min=@(0) .step=@(0.5) .placeholder="10.50" .help=@t("With cents, if you want.") control=@tableForm.deposit><span slot="end">€</span></fud-number>
+      <fud-submit>Book</fud-submit>
+      <p role="status">@saved()</p>
+      <fud-summary .issues=@tableForm.$issues()></fud-summary>
+    </form>
+
+    <form control=@basketForm form:=@orderBasket @fudic:result=@bought>
+      <fud-number .label=@t("Bread, 3 €") .variant="stepper" .min=@(0) .max=@(9) control=@basketForm.bread></fud-number>
+      <fud-number .label=@t("Cheese, 7 €") .variant="stepper" .min=@(0) .max=@(9) control=@basketForm.cheese></fud-number>
+      <fud-submit>Order</fud-submit>
+      <p role="status">@ordered()</p>
+      <fud-summary .issues=@basketForm.$issues()></fud-summary>
+    </form>
+
+    <form @submit=@keep>
+      <fud-number name="nights" .label=@t("Nights") .value=@(2) .min=@(1) .max=@(14) .required=@(true)></fud-number>
+      <fud-submit>Keep</fud-submit>
+      <p role="status">@kept()</p>
+    </form>
+  </template>
+</demo-number>

@@ -123,3 +123,20 @@ describe('$value in the editor (criteria 17, 18)', () => {
     expect(problems.filter((p) => p.includes(' TS'))).toEqual([]);
   });
 });
+
+describe('$value on the tag of a component that is a control', () => {
+  const FIELD = (type: string): string =>
+    `<x-field>\n  <template shadowrootmode="open" formassociated shadowrootreferencetarget="f">\n    <input id="f" type="${type}">\n  </template>\n</x-field>\n`;
+  const page = (param: string): string => component('x-page', `  function save(${param}) { void on; }`, '<x-field @change=@save($value)></x-field>', ['x-field']);
+
+  it('has the type of its field', () => {
+    expect(check({ 'src/x-field.fud': FIELD('checkbox'), 'src/x-page.fud': page('on: boolean') })).toEqual([]);
+    expect(check({ 'src/x-field.fud': FIELD('checkbox'), 'src/x-page.fud': page('on: string') })).toEqual(['src/x-page.fud TS2345 $value']);
+    expect(check({ 'src/x-field.fud': FIELD('text'), 'src/x-page.fud': page('on: string') })).toEqual([]);
+  });
+
+  it('is FUD1462 on one that is not a control', () => {
+    const plain = '<x-field>\n  <template shadowrootmode="open"><p>a</p></template>\n</x-field>\n';
+    expect(check({ 'src/x-field.fud': plain, 'src/x-page.fud': page('on: boolean') })).toEqual(['src/x-page.fud FUD1462 $value']);
+  });
+});

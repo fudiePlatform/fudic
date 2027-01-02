@@ -1,0 +1,12 @@
+# The form that edits a person who is already there: /usuarios/1 and /usuarios/1/datos.
+form fichaForm
+  name    str = ""
+    required  "Escribe el nombre."
+  email   str = ""
+    required             "Escribe el email."
+    pattern email-loose  "Ese email no parece válido."
+  age     u8
+    required  "Escribe la edad."
+    min  18   "Tiene que tener al menos {n} años."
+  active  bool = true
+  notes   str = ""

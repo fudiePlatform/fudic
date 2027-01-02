@@ -11,6 +11,7 @@
  *
  * The result is checked against the plan, path by path, as Cloudflare would apply it; a path it
  * would serve otherwise is `FUD1612`, as are more than 100 rules and lines of over 2000 characters.
+ * A `Link` takes a line for each of its hints.
  */
 
 import { headersAt, type HeaderPlan } from '@fudic/deploy';
@@ -121,7 +122,11 @@ function orderProblems(plan: HeaderPlan, rules: readonly Written[], paths: reado
   return first === undefined ? [] : [FUD1612({ problem: 'order', group, path: first.path, header: first.header, more: wrong.length - 1 })];
 }
 
-/** `_headers` of `plan`, the group's, checked against the plan for each of `paths` it serves. */
+/** The lines of a header: one, and of `Link` one for each hint, which Cloudflare joins with commas and counts as one rule. */
+const linesOf = (name: string, value: string): readonly string[] =>
+  (lower(name) === 'link' ? value.split(/,\s*(?=<)/u) : [value]).map((one) => `  ${name}: ${one}`);
+
+/** `_headers` of `plan`, the group's, checked against it for each of `paths` it serves. */
 export function headersFile(plan: HeaderPlan, group: string, paths: readonly string[]): HeadersFile {
   const lines: string[] = [];
   const diagnostics: FudDiagnostic[] = [];
@@ -133,7 +138,7 @@ export function headersFile(plan: HeaderPlan, group: string, paths: readonly str
     const unset = entries.filter(([name]) => earlier.has(lower(name))).map(([name]) => name);
     const set = entries.filter(([, value]) => value !== '');
     for (const [name] of set) earlier.add(lower(name));
-    const body = entries.flatMap(([name, value]) => [...(unset.includes(name) ? [`  ! ${name}`] : []), ...(value === '' ? [] : [`  ${name}: ${value}`])]);
+    const body = entries.flatMap(([name, value]) => [...(unset.includes(name) ? [`  ! ${name}`] : []), ...(value === '' ? [] : linesOf(name, value))]);
     if (body.length === 0) continue;
     written.push({ pattern: rule.pattern, unset, set });
     lines.push(rule.pattern, ...body);

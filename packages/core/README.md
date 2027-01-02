@@ -6,8 +6,11 @@ the base class the chunk of a component resolves against once it is downloaded.
 
 ## The hydration runtime
 
-`installHydration({ root, resolveChunk, warm })` installs one listener, in the
-capture phase, and downloads nothing. The page is already painted — HTML, CSS
+The page has one listener, in the capture phase, written in its `<head>` by
+`@fudic/ssr` (`listen`, of `@fudic/dom`): it is there before the user can touch
+anything, and it keeps the gestures that come early.
+`installHydration({ root, resolveChunk, warm })` asks it for them, and downloads
+nothing. A page with nothing to hydrate has neither. The page is already painted — HTML, CSS
 and declarative shadow roots — and no component has JavaScript until the user
 touches one.
 

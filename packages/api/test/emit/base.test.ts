@@ -48,3 +48,16 @@ describe('the browser module under a base (criterion 3)', () => {
     expect(admin.replaceAll(', base: "/admin/"', '').replaceAll(', "/admin/")', ')')).toBe(emitModule(SOURCE, INDEX, {}, 'browser'));
   });
 });
+
+describe('the module of a locale that is not the first', () => {
+  const second = emitModule(SOURCE, INDEX, {}, 'server', { second: true });
+  const exported = (name: string): string => second.split('\n').find((l) => l.startsWith(`export const ${name} = `))!;
+
+  it('says so on the server, in each function and each remote rule', () => {
+    for (const name of ['saludo', 'rompe', 'guarda', 'nombreOcupado']) expect(exported(name)).toContain(', second: true');
+  });
+
+  it('the browser module never writes it', () => {
+    expect(emitModule(SOURCE, INDEX, {}, 'browser', { second: true })).toBe(emitModule(SOURCE, INDEX, {}, 'browser'));
+  });
+});

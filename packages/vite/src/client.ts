@@ -22,7 +22,7 @@ import {
   fudBus,
   fudTree,
   hasDependencyInjection,
-  hydratableTags,
+  pageHydratableTags,
   inParts,
   iocName,
   isReactiveRoute,
@@ -138,7 +138,7 @@ export function routeUsesDi(absPath: string, io: ResolveIo): boolean {
 export function routeHydrates(absPath: string, io: ResolveIo): boolean {
   const doc = graphOf(absPath, io);
   return needsRuntime(
-    hydratableTags(doc),
+    pageHydratableTags(doc),
     hasDependencyInjection(doc),
     isReactiveRoute(doc),
   );
@@ -204,7 +204,7 @@ export function loadRaisedTags(
  */
 export function routeLoadTags(absPath: string, io: ResolveIo, pattern: string): readonly string[] {
   const doc = graphOf(absPath, io);
-  const hydratable = hydratableTags(doc);
+  const hydratable = pageHydratableTags(doc);
   const routeName = isReactiveRoute(doc) ? safeName(pattern) : undefined;
   return loadRaisedTags(eagerTags(doc, hydratable, routeName), fudTree(doc, hydratable, routeName), fudBus(doc), routeName);
 }
@@ -217,7 +217,7 @@ export function routeLoadTags(absPath: string, io: ResolveIo, pattern: string): 
  */
 export function routeWarmTags(absPath: string, io: ResolveIo, pattern: string): readonly string[] {
   const doc = graphOf(absPath, io);
-  return [...hydratableTags(doc), ...(isReactiveRoute(doc) ? [safeName(pattern)] : [])].toSorted();
+  return [...pageHydratableTags(doc), ...(isReactiveRoute(doc) ? [safeName(pattern)] : [])].toSorted();
 }
 
 /** A ROUTE that has a client half, and therefore a chunk of its own (SDD-39 §4.5). */

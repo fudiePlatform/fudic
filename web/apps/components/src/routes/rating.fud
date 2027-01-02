@@ -1,0 +1,100 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-rating/demo-rating.fud">
+
+<head>
+  <title>Valoración · Componentes de Fudic</title>
+  <meta name="description" content="La valoración de Fudic: las estrellas, para dar una nota o para enseñar la que tiene algo.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Valoración · Componentes de Fudic">
+  <meta property="og:description" content="Las estrellas: para dar una nota, o para enseñar la que tiene algo.">
+  <meta property="og:url" content="https://fudic.dev/components/rating">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("rating")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#show">Enseñar una nota</a></li>
+        <li><a href="#give">Dar una nota</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Valoración</h1>
+
+<p class="lede">Las estrellas: para dar una nota, o para enseñar la que tiene algo.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>Arriba, una nota que solo se enseña. Debajo, dos formularios: el primero es de fudic y el segundo no.</p>
+
+<div class="live"><demo-rating></demo-rating></div>
+
+<ui-code>@render fudRatingCode()</ui-code>
+
+<h2 id="show">Enseñar una nota</h2>
+<p>Con <code>.readonly</code> nadie la cambia ni se envía. Puede llevar decimales: se dibuja la media estrella más cercana y el lector de pantalla dice la nota exacta.</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-rating .label="What others say" .value=4.3 .readonly=true&gt;&lt;/fud-rating&gt;</code></pre></ui-code>
+
+<p>Escribe también la nota y cuántas opiniones hay. Un 5 de dos personas no es un 4,3 de doscientas.</p>
+
+<h2 id="give">Dar una nota</h2>
+<ul>
+  <li>Son cinco estrellas. Con <code>.max</code> pones otras.</li>
+  <li>Al pasar el ratón se ve la nota que quedaría al pulsar.</li>
+  <li>Al final hay una cruz para quitar la nota. Con <code>.required</code> no está, porque entonces hace falta una.</li>
+</ul>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-rating/demo-rating.fudapi">@render reviewForm()</ui-code>
+
+<p>El campo es un <code>str</code>: la nota viaja como texto, <code>"4"</code>, igual que en cualquier formulario de HTML. Sin nota, es un texto vacío.</p>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en la etiqueta del componente. Envía la nota, o un texto vacío si no hay ninguna. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va sin punto.</li>
+  <li>Con <code>.required</code>, el formulario no se envía hasta dar una nota. El mensaje sale debajo y en el idioma de la página.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto alguien cambia la nota.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Cada estrella se lee como «3 de 5». La que solo se enseña es una imagen que dice su nota.</li>
+  <li>El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.</li>
+  <li>Cada estrella tiene 44 × 44 píxeles para el dedo, aunque se dibuje más pequeña.</li>
+  <li>Las que cuentan están rellenas y las demás vacías: no se distinguen solo por el color.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entera en el servidor. Las estrellas se rellenan solo con CSS, también al pasar el ratón. Su código se ejecuta cuando alguien la toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudRatingContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+</ul>

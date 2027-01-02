@@ -1,0 +1,16 @@
+{
+  "fud-icon-example": {
+    "b74bc7c1": {
+      "source": "In the colour of its text",
+      "translation": "In the colour of its text",
+      "where": "../../../packages/ui/src/components/media/fud-icon/fud-icon.example.fud",
+      "at": 0
+    },
+    "934b8ca0": {
+      "source": "In stock",
+      "translation": "In stock",
+      "where": "../../../packages/ui/src/components/media/fud-icon/fud-icon.example.fud",
+      "at": 1
+    }
+  }
+}

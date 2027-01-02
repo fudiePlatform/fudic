@@ -52,12 +52,14 @@ import {
   fudicDiagnostics,
   fudTrustedTypesDiagnostics,
   governFile,
+  iconProblems,
   portableTypeDiagnostics,
   ROOT_CODE_ID,
   type FudicVirtualCode,
 } from '@fudic/typecheck';
 import { isFudSourceUri } from '../uri.js';
 import { rangeOf as fileRangeOf } from '../fudapi/document.js';
+import { iconItems } from './icons.js';
 import type { WorkspaceIndex } from '../workspace-index.js';
 import type { ProjectConfigs } from '../project-config.js';
 import { translationsMarkdown, type Translations } from '../translations.js';
@@ -175,6 +177,8 @@ export interface FudicServiceContext {
    * the `component` skeleton proposes. Absent means the literal this server always wrote.
    */
   readonly configs?: ProjectConfigs;
+  /** The icons the `.fud` at a path may use. Absent, or none to say, and neither offered nor checked. */
+  readonly iconNames?: (path: string) => readonly string[] | undefined;
   /**
    * The catalogs of each app (SDD-58 §4.11), for the hover over a message. Absent means no
    * translation hover.
@@ -520,6 +524,11 @@ export function createFudicTagService(deps: FudicServiceContext): LanguageServic
                 return link.attribute.name === 'rel' ? relList(cached, document, link) : undefined;
               }
 
+              // `.name="arr|"` of a prop of type `Icon`: a name begun is one of the icons. An empty
+              // value has a projection to ask, and `ts-completion.ts` answers it.
+              const drawn = iconItems(cached, offset, region, document, document.positionAt(offset), { index, names: (path) => deps.iconNames?.(path) });
+              if (drawn?.begun === true) return list([...drawn.items]);
+
               // Begun by hand, so the value is the author's and no name can finish it: the same
               // rule the projection's side applies, and for the same reason — a list left open
               // over a written value turns every Tab into an accept.
@@ -611,6 +620,8 @@ export function createFudicService(deps: FudicServiceContext): LanguageServicePl
           // A string handed to a sink Trusted Types guards, when the project's pages require them (SDD-84 §4.6).
           ...(program !== undefined && deps.configs?.requiresTrustedTypesFor(cached.path) === true ? fudTrustedTypesDiagnostics(program, cached) : []),
           ...(choosable === null ? [] : adoptedStyleDiagnostics(cached, choosable)),
+          // `FUD1640`/`FUD1642`, as the check says them.
+          ...iconProblems(cached, index, deps.iconNames?.(cached.path)),
           ...guidePieceDiagnostics(cached, deps.configs?.guidePiecesFor(cached.path) ?? []),
         ];
       };

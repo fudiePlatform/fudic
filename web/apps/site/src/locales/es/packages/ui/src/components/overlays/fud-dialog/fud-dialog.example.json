@@ -1,0 +1,133 @@
+{
+  "fud-dialog-example": {
+    "9d3ebb64": {
+      "source": "Deleted.",
+      "translation": "Borrado.",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 0
+    },
+    "ead28736": {
+      "source": "Nothing was deleted.",
+      "translation": "No se ha borrado nada.",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 1
+    },
+    "dcd805fa": {
+      "source": "Ana is already in the project.",
+      "translation": "Ana ya está en el proyecto.",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 2
+    },
+    "ca3d1b26": {
+      "source": "Invited: {email}",
+      "translation": "Invitación enviada a {email}",
+      "holes": {
+        "email": "email"
+      },
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 3
+    },
+    "e87bb804": {
+      "source": "Delete the project?",
+      "translation": "¿Borrar el proyecto?",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 4
+    },
+    "abf20b4b": {
+      "source": "Close",
+      "translation": "Cerrar",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 5
+    },
+    "af8cf3e3": {
+      "source": "Delete…",
+      "translation": "Borrar…",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 6
+    },
+    "aaa0092a": {
+      "source": "Its files and its history are deleted too. This cannot be undone.",
+      "translation": "También se borran sus ficheros y su historial. No se puede deshacer.",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 7
+    },
+    "806fcbaa": {
+      "source": "Cancel",
+      "translation": "Cancelar",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 8
+    },
+    "da75ea92": {
+      "source": "Delete",
+      "translation": "Borrar",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 9
+    },
+    "8fd0769b": {
+      "source": "Invite someone",
+      "translation": "Invitar a alguien",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 10
+    },
+    "3aba08db": {
+      "source": "Invite…",
+      "translation": "Invitar…",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 11
+    },
+    "bf03e27e": {
+      "source": "Email",
+      "translation": "Correo",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 12
+    },
+    "de3286d9": {
+      "source": "Message",
+      "translation": "Mensaje",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 13
+    },
+    "fd8b72fd": {
+      "source": "Send",
+      "translation": "Enviar",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 14
+    },
+    "1b17e762": {
+      "source": "Placement",
+      "translation": "Posición",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 15
+    },
+    "af96cc88": {
+      "source": "Edge",
+      "translation": "Pegado al borde",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 16
+    },
+    "96996e2e": {
+      "source": "Share",
+      "translation": "Compartir",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 17
+    },
+    "b9fab625": {
+      "source": "Open it there",
+      "translation": "Abrirlo ahí",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 18
+    },
+    "eb840ed2": {
+      "source": "Whoever has the link can see the project.",
+      "translation": "Quien tenga el enlace puede ver el proyecto.",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 19
+    },
+    "aa63afd9": {
+      "source": "Copy the link",
+      "translation": "Copiar el enlace",
+      "where": "../../../packages/ui/src/components/overlays/fud-dialog/fud-dialog.example.fud",
+      "at": 20
+    }
+  }
+}

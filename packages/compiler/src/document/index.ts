@@ -20,6 +20,9 @@ export {
   cssMarkerForm,
   cssFormOf,
   CSS_MARKER,
+  iconsMarkerForm,
+  ICONS_MARKER,
+  type IconsForm,
   type CssForm,
 } from './structure.js';
 export { alreadyLinked, componentLinkAnchor, componentLinkTag, type LinkAnchor } from './anchor.js';

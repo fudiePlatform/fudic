@@ -7,11 +7,23 @@ test('header renders the wordmark and the main navigation', async () => {
   expect(t.getByRole('navigation', { name: 'Principal' })).toBeInTheDocument();
   expect(t.getByRole('link', { name: 'Documentación' })).toHaveAttribute('href', '/docs/getting-started');
   expect(t.getByRole('link', { name: 'Tutoriales' })).toHaveAttribute('href', '/tutorials/');
+  expect(t.getByRole('link', { name: 'Componentes' })).toHaveAttribute('href', '/components/');
+});
+
+test('header has a button that opens the menu, with the links, the languages and the theme in it', async () => {
+  const t = await renderSnippet('./site.fud', 'header()');
+  const menu = t.query('#site-menu');
+  expect(t.getByRole('button', { name: 'Menú' })).toHaveAttribute('popovertarget', 'site-menu');
+  expect(menu).toHaveAttribute('popover');
+  expect(menu?.querySelectorAll('nav')).toHaveLength(2);
+  expect(menu?.querySelector('ui-theme')).not.toBeNull();
 });
 
 test('footer closes with the motto and links the MIT license on GitHub', async () => {
   const t = await renderSnippet('./site.fud', 'footer()');
   expect(t.query('.site-footer .motto')?.textContent).toContain('Lo que aprendes con Fudic es la web, no Fudic.');
+  // Alone in a paragraph, big and short, it would look like a heading, and it is none.
+  expect(t.query('.site-footer .motto')?.parentElement).toHaveTextContent('Solo estándares');
   expect(t.getByRole('link', { name: 'Licencia MIT' })).toHaveAttribute(
     'href',
     'https://github.com/fudiePlatform/fudic/blob/main/LICENSE',

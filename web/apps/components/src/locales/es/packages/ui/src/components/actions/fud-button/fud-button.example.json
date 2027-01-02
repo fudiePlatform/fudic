@@ -1,0 +1,88 @@
+{
+  "fud-button-example": {
+    "4978ad85": {
+      "source": "Save",
+      "translation": "Guardar",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 0
+    },
+    "2a1fc9d3": {
+      "source": "Cancel",
+      "translation": "Cancelar",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 1
+    },
+    "5c14d709": {
+      "source": "Skip",
+      "translation": "Omitir",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 2
+    },
+    "4e9e950c": {
+      "source": "Delete",
+      "translation": "Borrar",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 3
+    },
+    "29ff8008": {
+      "source": "Not yet",
+      "translation": "Todavía no",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 4
+    },
+    "9816b82f": {
+      "source": "Sending",
+      "translation": "Enviando",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 5
+    },
+    "90d8095c": {
+      "source": "Send",
+      "translation": "Enviar",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 6
+    },
+    "65744a6e": {
+      "source": "Small",
+      "translation": "Pequeño",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 7
+    },
+    "f94ba031": {
+      "source": "Large",
+      "translation": "Grande",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 8
+    },
+    "0db4790e": {
+      "source": "Clear",
+      "translation": "Vaciar",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 9
+    },
+    "980d74fc": {
+      "source": "Close",
+      "translation": "Cerrar",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 10
+    },
+    "df4123ae": {
+      "source": "Dismiss",
+      "translation": "Descartar",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 11
+    },
+    "5ab77fe3": {
+      "source": "Round",
+      "translation": "Redondo",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 12
+    },
+    "4f3695f0": {
+      "source": "As wide as its place",
+      "translation": "Tan ancho como su sitio",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 13
+    }
+  }
+}

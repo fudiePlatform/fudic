@@ -1,0 +1,66 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.example.fud">
+
+<head>
+  <title>Botón de enviar · Componentes de Fudic</title>
+  <meta name="description" content="El botón de enviar de Fudic: envía el formulario en el que está, también con Intro, y no lo envía dos veces.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Botón de enviar · Componentes de Fudic">
+  <meta property="og:description" content="Envía el formulario en el que está.">
+  <meta property="og:url" content="https://fudic.dev/components/submit">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("submit")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Botón de enviar</h1>
+
+<p class="lede">Envía el formulario en el que está, y se ve igual que un <a href="/components/button">botón</a>.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live"><fud-submit-example></fud-submit-example></div>
+
+<ui-code>@render fudSubmitCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Antes de enviar, el navegador valida el formulario.</li>
+  <li>Intro en un campo también lo envía, como con un botón nativo.</li>
+  <li>Con <code>.loading</code> el formulario no se envía otra vez, ni pulsando ni con Intro. El foco no se mueve, y un lector de pantalla oye <code>.loadingLabel</code>.</li>
+  <li>El <a href="/components/spinner">indicador de espera</a> lo pones tú, en <code>slot="start"</code>. Ahí no necesita nombre: ya lo dice el botón.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan, y no se ejecuta al cargar: espera a que lo pulsen o a un Intro en el formulario.</p>
+
+@render fudSubmitContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y <code>fudic:error</code>.</li>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+</ul>

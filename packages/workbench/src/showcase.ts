@@ -37,6 +37,11 @@ export interface ShowcaseComponent {
   readonly fixture: string;
   readonly cases: ExecutedFixtures;
   /**
+   * Its props of type `Icon`. Their value is written in the page, not read off the case: the build
+   * reads there which icons the page needs.
+   */
+  readonly iconProps?: readonly string[];
+  /**
    * Its fixture's `export const services`, executed: what an ancestor provides it in the app. A
    * case is shown in a host that provides the group named after it, or the only one.
    */
@@ -163,9 +168,10 @@ function pageOf(component: ShowcaseComponent, input: ShowcaseInput, mark: string
     }
     const services = choice.group === undefined ? undefined : { group: choice.group, count: groups[choice.group]!.length };
     if (shape.signals.length === 0 && services === undefined) {
-      const locals = new Map(shape.order.map((prop) => [prop, local(variable, prop)]));
+      const icons = iconLiterals(component, name);
+      const locals = new Map(shape.order.filter((prop) => !icons.has(prop)).map((prop) => [prop, local(variable, prop)]));
       if (locals.size > 0) reads.push(`  const { ${[...locals].map(([prop, name]) => `${prop}: ${name}`).join(', ')} } = ${fixtureOf(name, 'cases')};`);
-      const attrs = propAttrs(shape.order, (prop) => locals.get(prop)!);
+      const attrs = propAttrs(shape.order, (prop) => locals.get(prop) ?? `(${icons.get(prop)!})`);
       blocks.push(block(name, `<${component.tag}${attrs}>${shape.content}</${component.tag}>`));
       return;
     }
@@ -174,6 +180,7 @@ function pageOf(component: ShowcaseComponent, input: ShowcaseInput, mark: string
       diagnostics.push(FUD0974({ file: component.file, fixture: name, prop: seeded.failed }));
       return;
     }
+    const icons = iconLiterals(component, name);
     const hostTag = `showcase-${component.tag}-${kebab(variable)}`;
     files.set(
       `${input.hostsDir}/${hostTag}.fud`,
@@ -183,7 +190,8 @@ function pageOf(component: ShowcaseComponent, input: ShowcaseInput, mark: string
         componentTag: component.tag,
         fixture: { specifier: component.fromHosts.fixture, name },
         signals: seeded.literals,
-        forwarded: shape.order.filter((prop) => !shape.signals.includes(prop)),
+        forwarded: shape.order.filter((prop) => !shape.signals.includes(prop) && !icons.has(prop)),
+        icons,
         order: shape.order,
         content: shape.content,
         ...(services !== undefined ? { services } : {}),
@@ -195,6 +203,12 @@ function pageOf(component: ShowcaseComponent, input: ShowcaseInput, mark: string
 
   const code = reads.length === 0 ? '' : `@code {\n  import cases from '${component.fixture}';\n\n${reads.join('\n')}\n}\n\n`;
   return documentOf(input, mark, component.tag, links, code, `<h1>${component.tag}</h1>\n\n${blocks.join('\n\n')}\n`);
+}
+
+/** The icons a case gives by their name, as literals. */
+function iconLiterals(component: ShowcaseComponent, name: string): ReadonlyMap<string, string> {
+  const props = component.cases[name]!;
+  return new Map((component.iconProps ?? []).filter((prop) => typeof props[prop] === 'string').map((prop) => [prop, JSON.stringify(props[prop])]));
 }
 
 function block(name: string, mount: string): string {

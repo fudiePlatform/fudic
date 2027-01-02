@@ -1,0 +1,174 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/forms/fud-search.fud">
+<link rel="component" href="../components/demo-search/demo-search.fud">
+
+<head>
+  <title>Búsqueda · Componentes de Fudic</title>
+  <meta name="description" content="El campo de búsqueda de Fudic: avisa con Intro, con la cruz o al dejar de escribir, y puede ser el buscador de un sitio sin JavaScript.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Búsqueda · Componentes de Fudic">
+  <meta property="og:description" content="Un campo para buscar, con una cruz que lo vacía.">
+  <meta property="og:url" content="https://fudic.dev/components/search">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("search")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlo</a></li>
+        <li><a href="#events">Cuándo avisa</a></li>
+        <li><a href="#site">El buscador de un sitio</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#label">La etiqueta</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Búsqueda</h1>
+
+<p class="lede">Un campo para buscar, con una cruz que lo vacía.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<p>El primer buscador pregunta al servidor mientras escribes. Ese servidor tarda un segundo a propósito, para que se vea la espera. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.</p>
+
+<div class="live"><demo-search></demo-search></div>
+
+<ui-code>@render fudSearchCode()</ui-code>
+
+<h2 id="when">Cuándo usarlo</h2>
+<ul>
+  <li>Para encontrar algo en una lista, en una tabla o en todo el sitio.</li>
+  <li>No para un dato que se guarda, como un nombre. Eso va en <a href="/components/text-field">un campo de texto</a>.</li>
+  <li>Si las opciones son pocas y conocidas, <a href="/components/select">una lista</a> es más rápida.</li>
+</ul>
+
+<h2 id="events">Cuándo avisa</h2>
+<p>El campo avisa con <code>search</code>. <code>$value</code> es lo escrito, y está vacío cuando no hay nada que buscar.</p>
+<ul>
+  <li>Al pulsar Intro.</li>
+  <li>Al pulsar la cruz, que además deja el foco en el campo.</li>
+  <li>Con <code>.wait</code>, también al dejar de escribir durante esos milisegundos.</li>
+</ul>
+
+<p>Para preguntar al servidor, envuelve la función con <a href="/docs/server/task"><code>task</code></a>. Cada texto nuevo cancela la pregunta anterior, así que una respuesta que llega tarde no pisa a la nueva:</p>
+
+<ui-code><pre translate="no"><code>@@code &#123;
+  const query = signal("");
+  const found = task(findProducts, () =&gt; (&#123; q: query() &#125;), &#123; initial: PRODUCTS &#125;);
+
+  function find(value: string) &#123;
+    query.set(value);
+  &#125;
+&#125;
+
+&lt;fud-search .label="Product" .wait=300 @@search=@@find($value)&gt;
+  @@if (found.pending()) &#123;
+    &lt;fud-spinner slot="start" .size="md" .label="Searching"&gt;&lt;/fud-spinner&gt;
+  &#125;
+&lt;/fud-search&gt;</code></pre></ui-code>
+
+<p>Lo que pones en <code>slot="start"</code> ocupa el sitio de la lupa. Aquí es <a href="/components/spinner">un indicador de espera</a>, que se va en cuanto responde el servidor. Mientras tanto se puede seguir escribiendo. Di tú cuántos resultados hay, en un elemento con <code>role="status"</code>.</p>
+
+<h2 id="site">El buscador de un sitio</h2>
+<p>Con <code>.action</code>, el campo trae su propio formulario y lleva a la página de resultados. Funciona sin JavaScript.</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-search
+  .label="The whole shop"
+  .hideLabel=true
+  .action="/search"&gt;&lt;/fud-search&gt;</code></pre></ui-code>
+
+<ul>
+  <li>Lo escrito viaja en la dirección: <code>/search?q=shoes</code>. Con <code>.param</code> le das otro nombre.</li>
+  <li>La página de resultados lo lee en el servidor, con <a href="/docs/routing/data"><code>load</code></a>.</li>
+  <li><code>.hideLabel</code> quita la etiqueta de la vista. Un lector de pantalla la sigue diciendo.</li>
+  <li>Con varios idiomas, va a los resultados en el idioma de la página, como un enlace.</li>
+</ul>
+
+<p>Para quedarte en la página y pintar tú los resultados, llama a <code>preventDefault()</code> en <code>search</code>:</p>
+
+<ui-code><pre translate="no"><code>@@code &#123;
+  function stay(event: Event) &#123;
+    event.preventDefault();
+    find((event as CustomEvent&lt;string&gt;).detail);
+  &#125;
+&#125;
+
+&lt;fud-search .label="Product" .action="/search" @@search=@@stay&gt;&lt;/fud-search&gt;</code></pre></ui-code>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>Sin <code>.action</code>, es un campo como los demás. El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-search/demo-search.fudapi">@render findForm()</ui-code>
+
+<p>En la página, el campo solo necesita su <code>control</code>. Pon tú <code>&lt;search&gt;</code> alrededor del formulario:</p>
+
+<ui-code><pre translate="no"><code>&lt;search&gt;
+  &lt;form control=@@findForm form:=@@sendSearch @@fudic:result=@@answered&gt;
+    &lt;fud-search
+      .label="Name of the product"
+      .required=true
+      control=@@findForm.text&gt;&lt;/fud-search&gt;
+    &lt;fud-submit&gt;Count&lt;/fud-submit&gt;
+    &lt;fud-summary .issues=@@findForm.$issues()&gt;&lt;/fud-summary&gt;
+  &lt;/form&gt;
+&lt;/search&gt;</code></pre></ui-code>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en <code>&lt;fud-search&gt;</code>, sin punto. Su valor viaja con el formulario, y <code>reset</code> lo devuelve al inicial.</li>
+  <li>Con <code>.required</code>, el navegador no deja enviarlo vacío. El mensaje sale debajo del campo.</li>
+  <li>Lo que diga tu página va en <code>.error</code>, y se quita en cuanto se edita.</li>
+</ul>
+
+<h2 id="label">La etiqueta</h2>
+<p>Con <code>.label</code> la pinta el campo. Si la necesitas en otro sitio, escríbela tú con un <code>for</code>, y ese <code>id</code> en <code>&lt;fud-search&gt;</code>:</p>
+
+<div class="live">
+  <label for="order-code">Código del pedido</label>
+  <fud-search id="order-code" name="order"></fud-search>
+</div>
+
+<ui-code><pre translate="no"><code>&lt;label for="order-code"&gt;Order code&lt;/label&gt;
+&lt;fud-search id="order-code" name="order"&gt;&lt;/fud-search&gt;</code></pre></ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Un lector de pantalla lo anuncia como un campo de búsqueda, con su nombre y su ayuda.</li>
+  <li>Con <code>.action</code> es además una región de búsqueda, a la que se puede saltar.</li>
+  <li>La cruz se alcanza con el tabulador, mide 44 píxeles para el dedo y dice qué hace.</li>
+  <li>La lupa es un dibujo, y no se lee. Lo que pongas en su sitio lo nombras tú.</li>
+  <li><code>.placeholder</code> es solo un ejemplo y se va con la primera letra. No sustituye a la etiqueta.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor. El buscador de un sitio envía y lleva a los resultados sin JavaScript. La cruz, <code>search</code> y <code>.wait</code> sí lo usan. Su código se ejecuta cuando alguien lo toca, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudSearchContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/server/task">La tarea</a>: preguntar al servidor sin que una respuesta vieja pise a la nueva.</li>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/routing/data">Los datos de la página</a>: leer la búsqueda en el servidor.</li>
+  <li><a href="/docs/i18n/urls">Idiomas y URLs</a>: qué enlaces reciben el prefijo del idioma.</li>
+</ul>

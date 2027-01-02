@@ -90,15 +90,15 @@
       "where": "src/routes/tools/record.fud",
       "at": 14
     },
-    "f7c7b381": {
-      "source": "<0>approved</0>, <1>accepted</1>, <2>reopened</2>, <3>look</3>, <4>done</4>",
-      "translation": "<0>approved</0>, <1>accepted</1>, <2>reopened</2>, <3>look</3>, <4>done</4>",
+    "04714af6": {
+      "source": "<0>approved</0>, <1>accepted</1>, <2>reopened</2>, <3>look</3>, <4>done</4>, <5>locked</5>",
+      "translation": "<0>approved</0>, <1>accepted</1>, <2>reopened</2>, <3>look</3>, <4>done</4>, <5>locked</5>",
       "where": "src/routes/tools/record.fud",
       "at": 15
     },
-    "4627c9a0": {
-      "source": "<0>approved</0>, los criterios; <1>look</1>, el aspecto; <2>accepted</2>, que el cliente la aceptó; <3>reopened</3>, un cambio en su contrato; <4>done</4>, todas las fases terminadas.",
-      "translation": "<0>approved</0>, the criteria; <1>look</1>, the look; <2>accepted</2>, the client accepted it; <3>reopened</3>, a change to its contract; <4>done</4>, all phases finished.",
+    "5ce80a97": {
+      "source": "<0>approved</0>, los criterios; <1>look</1>, el aspecto; <2>accepted</2>, que el cliente la aceptó; <3>reopened</3>, un cambio en su contrato; <4>done</4>, todas las fases terminadas; <5>locked</5>, cerrada hasta que pidas reabrirla.",
+      "translation": "<0>approved</0>, the criteria; <1>look</1>, the look; <2>accepted</2>, the client accepted it; <3>reopened</3>, a change to its contract; <4>done</4>, all phases finished; <5>locked</5>, closed until you ask to reopen it.",
       "where": "src/routes/tools/record.fud",
       "at": 16
     },

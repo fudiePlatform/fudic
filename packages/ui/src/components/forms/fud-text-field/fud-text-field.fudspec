@@ -1,0 +1,224 @@
+component fud-text-field
+
+criterion its-label-names-it-and-pressing-it-goes-to-the-field
+  given
+    props base
+  when
+    click fud-text-field>label
+  then
+    focused role:textbox/"Email"
+
+criterion its-help-describes-it
+  given
+    props base
+  then
+    described role:textbox/"Email" "We never share it."
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-text-field "Your email"
+    click label
+  then
+    focused role:textbox/"Your email"
+
+criterion in-a-form-without-fudic-it-sends-what-is-written
+  given
+    props base
+  when
+    in-a-plain-form fud-text-field
+    type role:textbox/"Email" "ana@example.com"
+    click role:button/"Send"
+  then
+    text output "field=ana@example.com"
+
+criterion enter-sends-the-form
+  given
+    props base
+  when
+    in-a-plain-form fud-text-field
+    type role:textbox/"Email" "ana@example.com"
+    press role:textbox/"Email" "Enter"
+  then
+    text output "field=ana@example.com"
+
+criterion it-starts-with-its-value-and-a-reset-goes-back-to-it
+  given
+    props value
+  when
+    in-a-plain-form fud-text-field
+    type role:textbox/"Email" "eva@example.com"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    value role:textbox/"Email" "ana@example.com"
+    text output "field=ana@example.com"
+
+criterion required-and-empty-it-stops-the-form-and-says-it
+  given
+    props required
+  when
+    in-a-plain-form fud-text-field
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:textbox/"Email"
+    attribute role:textbox/"Email" aria-invalid "true"
+    says-what-is-wrong role:textbox/"Email"
+
+criterion the-error-goes-away-with-the-key-that-puts-it-right
+  given
+    props required
+  when
+    in-a-plain-form fud-text-field
+    click role:button/"Send"
+    type role:textbox/"Email" "ana@example.com"
+  then
+    described role:textbox/"Email" ""
+
+criterion it-is-not-wrong-while-it-is-written-for-the-first-time
+  given
+    props required
+  when
+    in-a-plain-form fud-text-field
+    type role:textbox/"Email" "ana@"
+  then
+    described role:textbox/"Email" ""
+
+criterion what-the-page-says-is-read-after-the-help
+  given
+    props error
+  then
+    attribute role:textbox/"Email" aria-invalid "true"
+    described role:textbox/"Email" "We never share it. Ana is already in."
+
+criterion what-the-page-says-goes-away-when-the-field-is-edited
+  given
+    props error
+  when
+    type role:textbox/"Email" "eva"
+  then
+    described role:textbox/"Email" "We never share it."
+
+criterion the-field-says-it-in-the-words-of-the-page-and-not-of-the-browser
+  given
+    props required
+  when
+    in-a-plain-form fud-text-field
+    click role:button/"Send"
+  then
+    described role:textbox/"Email" "Fill in this field."
+
+criterion when-the-error-comes-nothing-moves
+  given
+    props required
+  when
+    in-a-plain-form fud-text-field
+    measured fud-text-field
+    click role:button/"Send"
+  then
+    says-what-is-wrong role:textbox/"Email"
+    as-tall fud-text-field
+
+criterion disabled-it-is-not-sent-and-stops-nobody
+  given
+    props disabled
+  when
+    in-a-plain-form fud-text-field
+    click role:button/"Send"
+  then
+    disabled role:textbox/"Email"
+    text output "nothing"
+
+criterion readonly-it-is-sent
+  given
+    props readonly
+  when
+    in-a-plain-form fud-text-field
+    click role:button/"Send"
+  then
+    text output "field=ana@example.com"
+
+criterion the-rules-of-the-browser-stop-the-form
+  given
+    props rules
+  when
+    in-a-plain-form fud-text-field
+    type role:textbox/"Code" "abcd"
+    click role:button/"Send"
+  then
+    text output "not sent"
+    attribute role:textbox/"Code" aria-invalid "true"
+
+criterion a-phone-shows-the-keyboard-it-is-told
+  given
+    props digits
+  then
+    attribute role:textbox/"Price" inputmode "numeric"
+
+criterion an-icon-and-a-button-fit-inside
+  given
+    props slots
+  then
+    visible b
+    visible role:button/"Clear"
+    visible role:textbox/"Price"
+
+criterion it-is-easy-to-press
+  given
+    props base
+  then
+    min-height role:textbox/"Email" 42
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-text-field
+
+criterion without-a-limit-there-is-no-counter
+  given
+    props base
+  then
+    count fud-text-field>data 0
+
+criterion the-counter-follows-what-is-written-and-stops-nobody
+  given
+    props counted
+  when
+    type role:textbox/"Email" "Twelve chars"
+  then
+    text fud-text-field>data "12 / 10"
+    value role:textbox/"Email" "Twelve chars"
+
+criterion the-counter-is-there-with-the-error-and-nothing-moves
+  given
+    props counted
+  when
+    measured fud-text-field
+    refused fud-text-field "We need the date."
+  then
+    as-tall fud-text-field
+    visible fud-text-field>data
+
+criterion left-empty-it-says-it-before-the-form-is-sent
+  given
+    props required
+  when
+    in-a-plain-form fud-text-field
+    click role:textbox/"Email"
+    click output
+  then
+    described role:textbox/"Email" "Fill in this field."
+
+criterion it-shows-an-example-that-is-neither-its-name-nor-its-value
+  given
+    props example
+  when
+    in-a-plain-form fud-text-field
+    click role:button/"Send"
+  then
+    attribute role:textbox/"Email" placeholder "name@example.com"
+    text output "field="

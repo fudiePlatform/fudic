@@ -210,9 +210,9 @@
       "where": "src/routes/docs/styles.fud",
       "at": 34
     },
-    "90222c17": {
-      "source": "<0><1>exportparts</1></0>: las piezas de un componente dentro de otro.",
-      "translation": "<0><1>exportparts</1></0>: las piezas de un componente dentro de otro.",
+    "32a2de32": {
+      "source": "<0><1>exportparts</1></0>: las piezas de un componente dentro de otro. Sin él, <2>::part()</2> no llega a ellas.",
+      "translation": "<0><1>exportparts</1></0>: las piezas de un componente dentro de otro. Sin él, <2>::part()</2> no llega a ellas.",
       "where": "src/routes/docs/styles.fud",
       "at": 35
     },

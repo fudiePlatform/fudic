@@ -14,6 +14,7 @@
  * prune may keep a rule nobody needs, and must never drop one somebody does.
  */
 
+import { isRange } from '../binding/index.js';
 import type { ElementNode, HtmlContent } from '../html/index.js';
 import type { SectionNode } from '../layout/index.js';
 import type { ControlNode } from '../control/index.js';
@@ -61,7 +62,12 @@ const FIELDS = new Set(['input', 'select', 'textarea', 'fieldset']);
  * - any form field, `aria-invalid` and `aria-label` as well: a control-component's relay
  *   labels the input of its own template, which carries no `control` of its own;
  * - an `error` or `summary` marker: its `id`, and a summary's `aria-live` and `tabindex`;
- * - a custom element: `data-fud-adopt` and `data-fud-id`, the adoption and hydration markers;
+ * - the counter of a field (`data-count`): `data-over`, once it is past its limit;
+ * - a slider: `aria-valuetext`, where it is with its unit, and `data-ready`, once its component moves it;
+ * - what shows a field (`data-shown`): `data-empty`, while there is nothing in it;
+ * - what is of no use at a limit of the field (`data-off-at`): `inert`;
+ * - a custom element: `data-fud-adopt` and `data-fud-id`, the adoption and hydration markers, and
+ *   `form`, on the native button a component that sends its form gives it;
  * - every element: `data-fud-space`, which the whitespace model may write.
  */
 export function frameworkAttributesOf(el: ElementNode, sealed = false): readonly string[] {
@@ -78,7 +84,11 @@ export function frameworkAttributesOf(el: ElementNode, sealed = false): readonly
     out.push('aria-invalid', 'aria-label');
   }
   if (named.has('error') || named.has('summary')) out.push('id', 'aria-live', 'tabindex');
-  if (name.includes('-')) out.push('data-fud-adopt', 'data-fud-id');
+  if (named.has('data-count')) out.push('data-over');
+  if (isRange(el)) out.push('aria-valuetext', 'data-ready');
+  if (named.has('data-shown')) out.push('data-empty');
+  if (named.has('data-off-at')) out.push('inert');
+  if (name.includes('-')) out.push('data-fud-adopt', 'data-fud-id', 'form');
   out.push(SPACE_ATTR);
   return out;
 }
@@ -225,6 +235,17 @@ function allRuns(graph: DocumentGraph): readonly (readonly HtmlContent[])[] {
   ];
 }
 
+/**
+ * The names `exportparts` gives to the parts of the component it is written on: `button: close`
+ * hands `button` on as `close`, and a name alone keeps it.
+ */
+export function exportedParts(value: string): readonly string[] {
+  return value.split(',').flatMap((pair) => {
+    const name = pair.slice(pair.indexOf(':') + 1).trim();
+    return name === '' ? [] : [name];
+  });
+}
+
 /** The `part`s the page's components expose, or `'any'` when one is an expression. */
 function partsOf(graph: DocumentGraph): ReadonlySet<string> | 'any' {
   const parts = new Set<string>();
@@ -232,10 +253,10 @@ function partsOf(graph: DocumentGraph): ReadonlySet<string> | 'any' {
   for (const comp of allComponents(graph)) {
     walkElements(comp.doc.template?.children ?? [], (el) => {
       for (const attr of el.attributes) {
-        if (attr.name !== 'part') continue;
+        if (attr.name !== 'part' && attr.name !== 'exportparts') continue;
         const value = literalValue(attr);
         if (value === null) open = true;
-        else for (const w of words(value)) parts.add(w);
+        else for (const w of attr.name === 'part' ? words(value) : exportedParts(value)) parts.add(w);
       }
     });
   }

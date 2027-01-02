@@ -1,0 +1,67 @@
+{
+  "demo-segmented": {
+    "59e88c24": {
+      "source": "Day",
+      "translation": "Día",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 0
+    },
+    "0158fd00": {
+      "source": "Week",
+      "translation": "Semana",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 1
+    },
+    "81e74f8e": {
+      "source": "Month",
+      "translation": "Mes",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 2
+    },
+    "38b350dc": {
+      "source": "Kept: {value}.",
+      "translation": "Guardado: {value}.",
+      "holes": {
+        "value": "String(sent ?? \"-\")"
+      },
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 3
+    },
+    "f9ac8a8b": {
+      "source": "View",
+      "translation": "Vista",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 4
+    },
+    "633291c7": {
+      "source": "Your appointments of today.",
+      "translation": "Tus citas de hoy.",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 5
+    },
+    "09e69bc7": {
+      "source": "Your appointments of this week.",
+      "translation": "Tus citas de esta semana.",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 6
+    },
+    "3dfe9dfd": {
+      "source": "Your appointments of this month.",
+      "translation": "Tus citas de este mes.",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 7
+    },
+    "ad05ae6f": {
+      "source": "Size",
+      "translation": "Talla",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 8
+    },
+    "94ce873e": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 9
+    }
+  }
+}

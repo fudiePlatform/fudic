@@ -1,0 +1,10 @@
+{
+  "fud-radio": {
+    "ce289944": {
+      "source": "Choose one to go on.",
+      "translation": "Elige una opción para continuar.",
+      "where": "../../../packages/ui/src/components/forms/fud-radio/fud-radio.fud",
+      "at": 0
+    }
+  }
+}

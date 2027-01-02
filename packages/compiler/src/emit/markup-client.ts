@@ -83,6 +83,7 @@ import {
   eventHandler,
   isDatumEvent,
   type HookupContext,
+  type Rebinding,
 } from './events.js';
 import { FUD0291 } from '@fudic/diagnostics';
 
@@ -224,6 +225,8 @@ interface TextWalk {
   /** The registry of each construct, by its index. */
   readonly registries: readonly (string | undefined)[];
   readonly level: Level;
+  /** The variable for a node that has no name of its own, once one is needed. */
+  held?: string;
 }
 
 /** A shared source of node variable names, so no two blocks of a file reuse one. */
@@ -269,10 +272,17 @@ export interface ClientBodies {
    * adopted, when that node is known.
    */
   readonly texts: CodeWriter;
+  /** The same texts on the `c` path, over the clone: `$in` holds it, and nothing follows them. */
+  readonly made: CodeWriter;
   /** `m` of a block — put its roots in the tree, and then the blocks at its root. */
   readonly mount: CodeWriter;
   /** `$a` — put a value on a node. The ONLY body that does (BUG-12 §3.3). */
   readonly apply: CodeWriter;
+  /**
+   * `$a` as `h` can run it too, with `$h`: it reads every value and records it, and writes none.
+   * The server painted them; what it saves is saying every expression of the view a second time.
+   */
+  readonly recording: CodeWriter;
   /** `$s` — hook up: the values a child receives, and the subscriptions that renew them. */
   readonly hook: CodeWriter;
   /** `u` — after `$a`, the reconciliation of every construct of this closure (§4.2). */
@@ -351,6 +361,11 @@ export interface ClientScope {
    * from the same function `level.ts` makes that child hydrate with (`memberSources`).
    */
   readonly through: ReadonlySet<string>;
+  /**
+   * The children a page may leave as they are painted (`page-level.ts`). One that was has no `u`, and
+   * needs none: what it would be handed is what it shows.
+   */
+  readonly mayStay: ReadonlySet<string>;
   /**
    * The tags that carry a shared stylesheet (BUG-31 §T4). The client branch creates the
    * same host the server serialized, so it writes `data-fud-adopt` under exactly the same
@@ -442,11 +457,13 @@ export interface CoreUsage {
    * import.
    */
   selects: boolean;
+  /** Whether any walk gives a field with an optional control its first value, through `fieldStart`. */
+  starts: boolean;
 }
 
 /** A file starts owing `@fudic/core` nothing but `FudicElement`. */
 export function coreUsage(): CoreUsage {
-  return { subscribes: false, creates: false, guarded: false, selects: false };
+  return { subscribes: false, creates: false, guarded: false, selects: false, starts: false };
 }
 
 export interface MarkupOptions {
@@ -479,11 +496,10 @@ export interface MarkupOptions {
    */
   readonly trackRoots?: boolean;
   /**
-   * Whether this walk may defer a `control` whose node arrives as a prop into the factory's
-   * `$cb` (SDD-34 §4.6). Only the component's own walk can: `$cb` and `u` live in the
-   * factory, and a block's node variables do not.
+   * Where a `control` whose node arrives as a prop is bound (SDD-34 §4.6): the `$cb` of the closure
+   * this walk writes, the factory's or a block's. A route has none: nobody hands it props.
    */
-  readonly rebindable?: boolean;
+  readonly rebinding?: Rebinding;
   /**
    * The slot every root element of this walk is stamped with (SDD-48 §4.5): a block body
    * that sits at the root of a hole its layout slots.
@@ -514,13 +530,13 @@ export class ClientMarkupEmitter {
   readonly #source: string;
   readonly #records: boolean;
   readonly #recorded: number[] = [];
-  readonly #recordings = new CodeWriter();
   /** The `@render` regions of the file, by the offset each starts at, longest first. */
   readonly #regions = new Map<number, SnippetRegion[]>();
   readonly #bodies: ClientBodies;
   readonly #create: CodeWriter;
   readonly #adopt: CodeWriter;
   readonly #apply: CodeWriter;
+  readonly #recording: CodeWriter;
   readonly #hook: CodeWriter;
   readonly #scope: ClientScope;
   readonly #linker: AssetLinker;
@@ -529,7 +545,7 @@ export class ClientMarkupEmitter {
   readonly #usage: CoreUsage;
   readonly #hookup: HookupContext;
   readonly #trackRoots: boolean;
-  readonly #rebindable: boolean;
+  readonly #rebinding: Rebinding | undefined;
   /** The slot the roots of the walk in progress are stamped with, if any (SDD-48 §4.5). */
   #slot: string | undefined;
   readonly #nodes: string[] = [];
@@ -580,6 +596,7 @@ export class ClientMarkupEmitter {
     this.#create = options.bodies.create;
     this.#adopt = options.bodies.adopt;
     this.#apply = options.bodies.apply;
+    this.#recording = options.bodies.recording;
     this.#hook = options.bodies.hook;
     this.#scope = options.scope;
     this.#linker = options.linker;
@@ -588,7 +605,7 @@ export class ClientMarkupEmitter {
     this.#usage = options.usage;
     this.#hookup = options.hookup;
     this.#trackRoots = options.trackRoots ?? false;
-    this.#rebindable = options.rebindable ?? false;
+    this.#rebinding = options.rebinding;
     this.#records = options.records ?? false;
     this.#slot = options.slot;
     this.#at = options.at;
@@ -728,18 +745,24 @@ export class ClientMarkupEmitter {
     // arrived is theirs, as a form keeps it.
     // A slot `h` never filled is a value nobody applied yet, not a value of `undefined`: the server
     // painted something there, and an update to `undefined` has to take it off.
+    const moved = `$v !== $w[${slot}] || !(${slot} in $w)`;
     if (live) this.#apply.line(write('$v'));
-    else this.#apply.line(`if ($v !== $w[${slot}] || !(${slot} in $w)) { ${prev}$w[${slot}] = $v; ${write('$v')} }`);
+    else this.#apply.line(`if (${moved}) { ${prev}$w[${slot}] = $v; ${write('$v')} }`);
     // `h` writes nothing — the server painted it — but records what the browser's state says
     // there, so an update rewrites only what it moved. Without it the first update of ANY value
     // rewrote every text and attribute, and the browser's string is not always the server's: an
     // id a service counts, built once per request on the server and once on the page, took the
     // place of the painted one in one component and not in the one beside it (finding 174).
     // Not where values are evaluated in place: there `h` would run them out of their order.
-    // Apart from the walk, which `c` may share with `h` (`$ad`): a record reads no node.
-    if (recorded && this.#records && !this.#inPlace) {
-      this.#recordings.mappedLine(`$w[${slot}] = `, ...value, ';');
-      this.#recorded.push(slot);
+    if (this.#records && !this.#inPlace) {
+      if (recorded) {
+        this.#recorded.push(slot);
+        this.#recording.mappedLine('$v = ', ...value, ';');
+        this.#recording.line(`if (${moved}) { $w[${slot}] = $v; if (!$h) { ${write('$v')} } }`);
+      } else {
+        const rest = live ? write('$v') : `if (${moved}) { ${prev}$w[${slot}] = $v; ${write('$v')} }`;
+        this.#recording.mappedLine('if (!$h) { $v = ', ...value, `; ${rest} }`);
+      }
     }
     return slot;
   }
@@ -747,11 +770,6 @@ export class ClientMarkupEmitter {
   /** The slots `h` records (`records`): what a repaint at hookup forgets before it runs. */
   get recorded(): readonly number[] {
     return this.#recorded;
-  }
-
-  /** What `h` records, once its walk is done (`records`). */
-  get recordings(): CodeWriter {
-    return this.#recordings;
   }
 
   /**
@@ -773,16 +791,21 @@ export class ClientMarkupEmitter {
    * `$a`, because a block instance owns its nodes for as long as it lives — which is what
    * closes the hole BUG-12 §3.3.c left open for the inside of a loop.
    */
-  #sinkFor(): ValueSink {
+  #sinkFor(el?: ElementNode): ValueSink {
+    // A field with a control has one owner of its value, and it is the control. With none it is the user:
+    // what the view says is only what the field starts with.
+    const site = el === undefined ? undefined : this.#hookup.controls.sites.get(el);
     return {
       repeats: true,
       once: (expr, write) => this.#applyValue([expr], write, false, false, true),
       bound: (expr, write) => this.#applyValue([expr], write, false, false, true),
       // A control `c` creates gets its default first, as the server paints it, and after its
       // children: the `<option>`s a `<select>` value picks may come from a block inside it.
-      live: (expr, write, initial, select) => {
+      live: (expr, write, initial, select, start) => {
         if (select) this.#usage.selects = true;
-        const slot = this.#applyValue([expr], write, false, true);
+        if (site !== undefined) this.#usage.starts = true;
+        const said = site === undefined ? write : ($v: string): string => `if ((${site.node}) == null) ${start($v)}`;
+        const slot = this.#applyValue([expr], said, false, true);
         this.#defaults.push(initial(this.#inPlace ? `$x[${slot}]` : expr));
       },
       // A native spread, or `class=@expr`. `h` writes nothing — the server painted it — but it
@@ -936,8 +959,8 @@ export class ClientMarkupEmitter {
     const items = this.#itemsOf(children);
     this.#root = at;
     this.#fragment = templateHolds(items, follow);
-    if (this.#fragment) this.#create.mappedLine(here(at), `let ${cursor} = $dom.firstElementChild($f);`);
-    const made = this.#fragment ? '$f' : null;
+    // While it is created its nodes are in the clone, and `$in` says so.
+    const made = this.#fragment ? '$in' : null;
     const follows = follow ? { follows: true as const } : {};
     this.#items(items, { root: true, dom: '$parent', made, cursor, end: '$anchor', body: true, ...follows }, tail);
   }
@@ -1079,13 +1102,14 @@ export class ClientMarkupEmitter {
       this.#rootItems.push({ kind: 'node', name: closing.name });
     }
 
-    const walk = { items, names, markAt, closing, registries, level };
+    const walk: TextWalk = { items, names, markAt, closing, registries, level };
     // On `h`: at the root of a block body, in its `t`, from the node its parent says follows it.
-    if (level.body === true) this.#texts(this.#bodies.texts, walk, level.dom, '$e', true);
+    if (level.body === true) this.#texts(this.#bodies.texts, walk, level.made ?? level.dom, '$e', true);
     else this.#texts(this.#adopt, walk, level.dom, this.#endOf(level, tail), true);
     // On `c`, over the clone, where nothing but the template is yet: a block body's ends with it.
     if (level.made !== null) {
-      this.#texts(this.#create, walk, level.made, level.body === true ? 'null' : this.#endOf(level, tail), false);
+      if (level.body === true) this.#texts(this.#bodies.made, walk, level.made, '$e', false);
+      else this.#texts(this.#create, walk, level.made, this.#endOf(level, tail), false);
     }
 
     if (!tracked) this.#create.appendWriter(mount);
@@ -1134,9 +1158,9 @@ export class ClientMarkupEmitter {
     // `cur` is the node after the one being found: a variable that names it, `null` past the end of
     // the parent, or `e` when only the runtime knows — what a block's `t` hands back. What is known
     // of it decides how the one in front is reached.
-    let held: string | undefined = end === '$e' ? '$e' : undefined;
-    // Declared only by a level that needs one.
-    const e = (): string => (held ??= this.#fresh());
+    let held: string | undefined = end === '$e' ? '$e' : walk.held;
+    // Declared only by a level that needs one, and the same one on both paths.
+    const e = (): string => (held ??= walk.held = this.#fresh());
     let state: 'end' | 'node' | 'unknown' = end === 'null' ? 'end' : 'unknown';
     let cur = end;
     const prev = (): string => {
@@ -1392,7 +1416,7 @@ export class ClientMarkupEmitter {
         this.#create,
         this.#linker,
         this.#host(false),
-        this.#sinkFor(),
+        this.#sinkFor(el),
         this.#literal,
       );
       this.#elementProps(el, v);
@@ -1432,7 +1456,17 @@ export class ClientMarkupEmitter {
     const marker = this.#hookup.controls.markers.get(el);
     if (marker?.bind !== 'bindMessage') return;
     this.#hookup.binds.add(marker.bind);
-    this.#hook.line(`${v} && $d.push(bindMessage(${v}, ${marker.node}));`);
+    // A control that arrives as a prop may move, or never come: as in `#writeBinding`.
+    const prop = this.#crossedProp(marker.node);
+    if (prop === null) {
+      this.#hook.line(`${v} && $d.push(bindMessage(${v}, ${marker.node}));`);
+      return;
+    }
+    const { calls, names } = this.#rebinding!;
+    names.add(prop);
+    const node = `$fc${this.#controlTemps++}`;
+    calls.line(`const ${node} = ${marker.node};`);
+    calls.line(`${v} && ${node} && $cd.push(bindMessage(${v}, ${node}));`);
   }
 
   /**
@@ -1535,12 +1569,12 @@ export class ClientMarkupEmitter {
     // teardown and a hookup, never two live bindings on one element.
     const shape = this.#dynamicTypeProp(el, site.target);
     const deferred = prop !== null || shape !== null;
-    const out = deferred ? this.#hookup.rebind : this.#hook;
+    const out = deferred ? this.#rebinding!.calls : this.#hook;
     const list = deferred ? '$cd' : '$d';
-    if (shape !== null) this.#hookup.rebound.add(shape);
+    if (shape !== null) this.#rebinding!.names.add(shape);
     let node = site.node;
     if (prop !== null) {
-      this.#hookup.rebound.add(prop);
+      this.#rebinding!.names.add(prop);
       node = `$fc${this.#controlTemps++}`;
       // Once, into a const: the guard and the argument have to be the SAME evaluation, and
       // what the author wrote is an expression the emit does not get to run twice.
@@ -1612,7 +1646,7 @@ export class ClientMarkupEmitter {
    * existed, would call `bindText` with `null` and throw inside the hydration.
    */
   #crossedProp(expr: string): string | null {
-    if (!this.#rebindable) return null;
+    if (this.#rebinding === undefined) return null;
     const root = /^[A-Za-z_$][\w$]*/u.exec(expr)?.[0];
     return root !== undefined && this.#hookup.props.has(root) ? root : null;
   }
@@ -1762,16 +1796,17 @@ export class ClientMarkupEmitter {
     const from = this.#scope.creator === undefined ? '' : `, ${this.#scope.creator}`;
     this.#create.mappedLine(here(el.openSpan.start), `$live(${v}, [${initial}]${from});`);
 
+    const call = this.#scope.mayStay.has(el.name) ? '.u?.' : '.u';
     // A value that moves only with the ROW is renewed when the row moved, and then only — the
     // update pass below already covers it when something else of the host moves too. No
     // hookup call for it: `c` composed it into `$live` and `h` adopted what the server painted.
     if (bound.some((s) => s.row === true) && !bound.some((s) => s.changes)) {
       this.#rowMoves = true;
-      this.#bodies.update.line(`if ($moved) ${v}.u([, , ${initial}]);`);
+      this.#bodies.update.line(`if ($moved) ${v}${call}([, , ${initial}]);`);
     }
 
     if (!bound.some((s) => s.signal !== undefined || s.changes || s.ref === true)) return;
-    this.#hook.line(`${v}.u([, , ${initial}]);`);
+    this.#hook.line(`${v}${call}([, , ${initial}]);`);
 
     // What has no signal to subscribe to is renewed by the UPDATE PASS: the same handover,
     // recomposed from bindings that were just reassigned. Dense like the handover it repeats
@@ -1781,7 +1816,7 @@ export class ClientMarkupEmitter {
     // This is what makes drilling work to any depth. The pass reaches one level, that level
     // reassigns its props and runs its own update, which reaches the next: the chain advances
     // by one hop per level, in order, and no level needs to know how far the signal is.
-    if (bound.some((s) => s.changes)) this.#bodies.update.line(`${v}.u([, , ${initial}]);`);
+    if (bound.some((s) => s.changes)) this.#bodies.update.line(`${v}${call}([, , ${initial}]);`);
     // A value read through a store or a form has no name to subscribe to, and no prop of this
     // component moves it: the pass that hands it over again has to hear the read itself, as a
     // value write that reads it does (`watchImports`).

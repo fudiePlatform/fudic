@@ -13,6 +13,7 @@ import { cleanup, onCleanup } from './cleanup.js';
 import { closeClientGraphs } from './client-graph.js';
 import { BASE_URL, RENEW_WINDOW, SERVER_LOAD_TIMEOUT } from './constants.js';
 import { blankPage } from './document.js';
+import { watchForms } from './forms.js';
 import { answerWith, forgetCookies, installFetch } from './fetch.js';
 import { installInternals } from './internals.js';
 import { controlWith } from './sw.js';
@@ -29,6 +30,7 @@ installInternals();
 upgradeInPlaceOnDefine();
 installFetch();
 registerMatchers();
+watchForms();
 
 onCleanup(() => {
   blankPage();

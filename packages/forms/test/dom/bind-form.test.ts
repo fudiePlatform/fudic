@@ -170,9 +170,10 @@ describe('bindForm — the submit is not delegated (BUG-37)', () => {
     const { el, summary, f, offs } = twoFields();
     // The measurement Pedro made by hand on `/delegacion`, turned into an assertion: patch
     // `addEventListener` and keep the RECEIVER of every call. Counting them would not say
-    // this — the count is one either way, and where that one sits is the whole finding.
+    // this — the count is the same either way, and where they sit is the whole finding.
     const seen = witness(el, () => bindForm(el, f, summary));
-    expect(seen).toEqual([el]);
+    // Its `submit` and its `reset`.
+    expect(seen).toEqual([el, el]);
     expect(seen).not.toContain(el.getRootNode());
     for (const o of offs) o();
   });

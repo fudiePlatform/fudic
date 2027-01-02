@@ -1,0 +1,26 @@
+2026-12-28T21:00Z fbc8374 started     by agent  "Empties the form it is in, and looks the same as fud-button"
+2026-12-29T07:50Z 0553ebe tests       pass 2/2  hash 512b9d5ed931  tests d00d21bedb96
+2026-12-29T07:51Z 0553ebe spec_run    pass 6/6  hash 512b9d5ed931
+2026-12-29T07:51Z 0553ebe tests       pass 2/2  hash 512b9d5ed931  tests d00d21bedb96
+2026-12-29T07:52Z 0553ebe spec_run    pass 6/6  hash 512b9d5ed931
+2026-12-29T07:52Z 0553ebe approved    by Pedro-Hurtado  spec 6 hash 3e258460748a
+2026-12-29T07:52Z 0553ebe tests       pass 2/2  hash 512b9d5ed931  tests d00d21bedb96
+2026-12-29T07:53Z 0553ebe spec_run    pass 6/6  hash 512b9d5ed931
+2026-12-29T07:53Z 0553ebe tests       pass 2/2  hash 512b9d5ed931  tests d00d21bedb96
+2026-12-29T07:54Z 0553ebe spec_run    pass 6/6  hash 512b9d5ed931
+2026-12-29T07:54Z 0553ebe look        by Pedro-Hurtado  hash 6eea5ff157ae
+2026-12-29T07:54Z 0553ebe documented  6/6
+2026-12-29T07:54Z 0553ebe done
+2026-12-29T08:10Z ba319e2 look        by Pedro-Hurtado  hash e3c687bc8030
+2026-12-29T18:12Z cb11a8a tests       pass 2/2  hash 9c04c2539442  tests d00d21bedb96
+2026-12-29T18:13Z cb11a8a spec_run    pass 6/6  hash 9c04c2539442
+2026-12-29T18:14Z cb11a8a look        by Pedro-Hurtado  hash e415c3e82f39
+2026-12-29T21:51Z 4745073 locked      by Pedro-Hurtado  hash 9c04c2539442
+2026-12-30T18:03Z b40d064 reopened    by agent  "Pues si haz eso y por mi todo cerrado (el spinner sale de fud-button; este lo lleva dentro y se ve igual)"
+2026-12-30T18:04Z b40d064 tests       pass 2/2  hash 4fb90546fa46  tests d00d21bedb96
+2026-12-30T18:04Z b40d064 spec_run    pass 6/6  hash 4fb90546fa46
+2026-12-30T18:04Z b40d064 approved    by Pedro-Hurtado  spec 6 hash 3e258460748a
+2026-12-30T18:04Z b40d064 look        by Pedro-Hurtado  hash a73df221a85f
+2026-12-30T18:04Z b40d064 documented  6/6
+2026-12-30T18:04Z b40d064 done
+2026-12-30T18:04Z b40d064 locked      by Pedro-Hurtado  hash 4fb90546fa46

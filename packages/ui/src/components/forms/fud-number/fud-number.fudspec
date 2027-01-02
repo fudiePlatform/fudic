@@ -1,0 +1,264 @@
+component fud-number
+
+criterion its-label-names-it-and-its-help-describes-it
+  given
+    props base
+  then
+    described role:spinbutton/"Guests" "From 1 to 10."
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-number "How many"
+    click label
+  then
+    focused role:spinbutton/"How many"
+
+criterion the-buttons-add-and-take-one-step
+  given
+    props base
+  when
+    in-a-plain-form fud-number
+    click role:button/"More: Guests"
+    click role:button/"More: Guests"
+    click role:button/"Less: Guests"
+    click role:button/"Send"
+  then
+    text output "field=3"
+
+criterion the-page-hears-each-press-once
+  given
+    props base
+  when
+    listening fud-number "change"
+    click role:button/"More: Guests"
+    click role:button/"More: Guests"
+  then
+    text output "change 2"
+
+criterion held-it-goes-on-by-itself-until-it-is-let-go
+  given
+    props base
+  when
+    click role:button/"More: Guests"
+    holding fud-number "More: Guests" 1800
+  then
+    value role:spinbutton/"Guests" "10"
+
+criterion at-its-limit-the-button-does-nothing
+  given
+    props last
+  when
+    listening fud-number "change"
+    click role:button/"More: Guests"
+  then
+    value role:spinbutton/"Guests" "10"
+    text output "change 0"
+
+criterion the-arrows-do-what-the-buttons-do-and-the-tabulator-goes-by-them
+  given
+    props base
+  when
+    in-a-plain-form fud-number
+    focus role:spinbutton/"Guests"
+    press role:spinbutton/"Guests" "ArrowUp"
+    press role:spinbutton/"Guests" "Tab"
+  then
+    value role:spinbutton/"Guests" "3"
+    focused role:button/"Send"
+
+criterion with-cents-it-counts-with-no-crumbs
+  given
+    props cents
+  when
+    in-a-plain-form fud-number
+    click role:button/"More: Price"
+    click role:button/"More: Price"
+    click role:button/"More: Price"
+    click role:button/"Send"
+  then
+    text output "field=1.15"
+
+criterion empty-it-sends-nothing-written-and-not-a-zero
+  given
+    props empty
+  when
+    in-a-plain-form fud-number
+    click role:button/"Send"
+  then
+    value role:spinbutton/"Guests" ""
+    text output "field="
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props base
+  when
+    in-a-plain-form fud-number
+    click role:button/"More: Guests"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    text output "field=2"
+
+criterion required-and-empty-it-stops-the-form-and-says-it-and-nothing-moves
+  given
+    props required
+  when
+    in-a-plain-form fud-number
+    measured fud-number
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:spinbutton/"Guests"
+    described role:spinbutton/"Guests" "Fill in this field."
+    as-tall fud-number
+
+criterion past-its-limit-it-says-which-it-is
+  given
+    props empty
+  when
+    in-a-plain-form fud-number
+    type role:spinbutton/"Guests" "12"
+    click role:button/"Send"
+  then
+    text output "not sent"
+    described role:spinbutton/"Guests" "The maximum is 10."
+
+criterion the-press-that-puts-it-right-takes-the-error-away
+  given
+    props required
+  when
+    in-a-plain-form fud-number
+    click role:button/"Send"
+    click role:button/"More: Guests"
+  then
+    described role:spinbutton/"Guests" ""
+
+criterion what-the-page-says-is-read-after-the-help-and-goes-away-when-it-is-edited
+  given
+    props error
+  then
+    attribute role:spinbutton/"Guests" aria-invalid "true"
+    described role:spinbutton/"Guests" "From 1 to 10. There is no room for two."
+  when
+    click role:button/"More: Guests"
+  then
+    described role:spinbutton/"Guests" "From 1 to 10."
+
+criterion disabled-it-is-not-sent-and-its-buttons-are-off
+  given
+    props disabled
+  when
+    in-a-plain-form fud-number
+    click role:button/"Send"
+  then
+    disabled role:spinbutton/"Guests"
+    disabled role:button/"More: Guests"
+    text output "nothing"
+
+criterion readonly-it-is-sent-and-has-no-buttons
+  given
+    props readonly
+  when
+    in-a-plain-form fud-number
+    click role:button/"Send"
+  then
+    count fud-number>fud-button 0
+    text output "field=2"
+
+criterion it-shows-an-example
+  given
+    props example
+  then
+    attribute role:spinbutton/"Guests" placeholder "2"
+
+criterion a-finger-has-44-pixels-in-each-button
+  given
+    props base
+  then
+    press-area role:button/"Less: Guests" 44
+    press-area role:button/"More: Guests" 44
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-number
+
+criterion as-a-stepper-its-buttons-are-at-each-side-and-it-sends-what-it-says
+  given
+    props stepper
+  then
+    between fud-number "Less: Guests" "More: Guests"
+  when
+    in-a-plain-form fud-number
+    click role:button/"More: Guests"
+    click role:button/"Send"
+  then
+    text output "field=3"
+
+criterion as-a-stepper-it-is-not-written-and-the-arrows-change-it
+  given
+    props stepper
+  when
+    focus role:spinbutton/"Guests"
+    press role:spinbutton/"Guests" "9"
+    press role:spinbutton/"Guests" "Backspace"
+  then
+    value role:spinbutton/"Guests" "2"
+    attribute role:spinbutton/"Guests" inputmode "none"
+  when
+    press role:spinbutton/"Guests" "ArrowUp"
+  then
+    value role:spinbutton/"Guests" "3"
+
+criterion as-a-stepper-at-its-limit-the-button-goes-off-and-comes-back
+  given
+    props stepper
+  when
+    in-a-plain-form fud-number
+    click role:button/"Less: Guests"
+  then
+    off-buttons fud-number "Less: Guests"
+  when
+    click role:button/"More: Guests"
+  then
+    off-buttons fud-number ""
+  when
+    holding fud-number "More: Guests" 1200
+  then
+    off-buttons fud-number "More: Guests"
+  when
+    click role:button/"Reset"
+  then
+    off-buttons fud-number ""
+
+criterion as-a-stepper-it-is-never-empty
+  given
+    props stepperEmpty
+  then
+    off-buttons fud-number "Less: Guests"
+  when
+    in-a-plain-form fud-number
+    click role:button/"Send"
+  then
+    text output "field=1"
+
+criterion as-a-stepper-disabled-it-is-not-sent
+  given
+    props stepperDisabled
+  when
+    in-a-plain-form fud-number
+    click role:button/"Send"
+  then
+    disabled role:button/"More: Guests"
+    text output "nothing"
+
+criterion as-a-stepper-a-finger-has-44-pixels-in-each-button
+  given
+    props stepper
+  then
+    press-area role:button/"Less: Guests" 44
+    press-area role:button/"More: Guests" 44

@@ -1,0 +1,93 @@
+/* How the fields of a form look: their label, their box, their help and the room of their error. What
+   each one holds is its own.
+
+   As in the guide, every selector goes inside :where(): it weighs nothing, and any rule of whoever uses
+   the library wins over it. */
+
+:where(:host) {
+  display: block;
+}
+
+:where(label) {
+  margin-block-end: var(--guide-space-2);
+}
+
+:where(.required) {
+  color: var(--guide-danger);
+}
+
+/* The border is the one of the box and not of the input, so an icon or a button fits inside. */
+:where(.box) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--guide-space-2);
+  min-block-size: 2.75rem;
+  padding-inline: var(--guide-space-3);
+  background: var(--guide-surface);
+  border: 1px solid var(--guide-line);
+  border-radius: var(--guide-radius-md);
+}
+
+:where(.box:has([aria-invalid="true"])) {
+  border-color: var(--guide-danger);
+}
+
+:where(.box:has(:is(input, select, textarea):focus-visible)) {
+  outline: var(--guide-focus-width) solid var(--guide-focus);
+  outline-offset: 1px;
+}
+
+:where(.box:has(:is(input, select, textarea):disabled)) {
+  background: var(--guide-raised);
+}
+
+:where(.box input) {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 2.625rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+:where(.box input):focus-visible {
+  outline: none;
+}
+
+/* Edge alone draws an eye in a password: beside the button of the page, there would be two. */
+:where(.box input)::-ms-reveal {
+  display: none;
+}
+
+::slotted(:where([slot="start"], [slot="end"])) {
+  flex: none;
+}
+
+:where(.help) {
+  display: block;
+  color: var(--guide-muted);
+  font-size: var(--guide-text-sm);
+  line-height: var(--guide-leading-normal);
+}
+
+:where(.help:empty) {
+  display: none;
+}
+
+/* The help and the error share a place, as high as the longest of the two and never less than a line:
+   the form does not jump when the error comes. The help is still there for a screen reader. */
+:where(.room) {
+  display: grid;
+  min-block-size: calc(var(--guide-text-sm) * var(--guide-leading-normal));
+  margin-block-start: var(--guide-space-1);
+}
+
+:where(.room > *) {
+  grid-area: 1 / 1;
+}
+
+:where(.room:has(fud-error:not(:empty)) .help) {
+  visibility: hidden;
+}

@@ -1,0 +1,86 @@
+{
+  "bookVisit.full": {
+    "c291116a": {
+      "source": "We are full that day. Choose another one.",
+      "translation": "We are full that day. Choose another one.",
+      "where": "src/components/demo-summary/demo-summary.fudapi",
+      "at": 4
+    }
+  },
+  "demo-summary": {
+    "c023922e": {
+      "source": "Name",
+      "translation": "Name",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 0
+    },
+    "348083a0": {
+      "source": "Email",
+      "translation": "Email",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 1
+    },
+    "bbffa794": {
+      "source": "Day",
+      "translation": "Day",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 2
+    },
+    "76b5705a": {
+      "source": "Saturdays fill up soon.",
+      "translation": "Saturdays fill up soon.",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 3
+    },
+    "67dd9319": {
+      "source": "Book",
+      "translation": "Book",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 4
+    },
+    "4aef4898": {
+      "source": "Your visit is booked.",
+      "translation": "Your visit is booked.",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 5
+    },
+    "e37145fa": {
+      "source": "Check this:",
+      "translation": "Check this:",
+      "where": "src/components/demo-summary/demo-summary.fud",
+      "at": 6
+    }
+  },
+  "visitForm.day.required": {
+    "06e9b809": {
+      "source": "Say which day you are coming.",
+      "translation": "Say which day you are coming.",
+      "where": "src/components/demo-summary/demo-summary.fudapi",
+      "at": 3
+    }
+  },
+  "visitForm.email.pattern": {
+    "e578eda3": {
+      "source": "That does not look like an email.",
+      "translation": "That does not look like an email.",
+      "where": "src/components/demo-summary/demo-summary.fudapi",
+      "at": 2
+    }
+  },
+  "visitForm.email.required": {
+    "91a5c026": {
+      "source": "Write your email.",
+      "translation": "Write your email.",
+      "where": "src/components/demo-summary/demo-summary.fudapi",
+      "at": 1
+    }
+  },
+  "visitForm.name.required": {
+    "babe6107": {
+      "source": "Write your name.",
+      "translation": "Write your name.",
+      "where": "src/components/demo-summary/demo-summary.fudapi",
+      "at": 0
+    }
+  }
+}

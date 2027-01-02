@@ -1,0 +1,70 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
+@code {
+  /**
+   * Several fields that answer to one thing: an address, the days you can come. Its title is heard on
+   * going into the group, before the name of the field. The fields go between its tags, and each one
+   * keeps its own label, its own error and its own place in the form.
+   *
+   * To choose one of several there is no need for it: `fud-radio` is already a group.
+   */
+  const { label, help, error } = props<{
+    /** What the fields are about. */
+    label: string;
+    /** A hint for all of them, read with the title. */
+    help?: string;
+    /** What is wrong with them together: "Choose one day at least". What is wrong with one goes in that one. */
+    error?: string;
+  }>();
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      padding: 0;
+      font-weight: var(--guide-weight-bold);
+      overflow-wrap: anywhere;
+    }
+    .help {
+      display: block;
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+      line-height: var(--guide-leading-normal);
+    }
+    .help:empty {
+      display: none;
+    }
+    .fields {
+      display: grid;
+      gap: var(--guide-space-2);
+      margin-block-start: var(--guide-space-2);
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    .room {
+      min-block-size: calc(var(--guide-text-sm) * var(--guide-leading-normal));
+      margin-block-start: var(--guide-space-1);
+    }
+  </style>
+</head>
+
+<fud-fieldset>
+  <template shadowrootmode="open">
+    <fieldset part="group" aria-describedby="help said">
+      <legend part="label">@label</legend>
+      <span id="help" class="help" part="help">@help</span>
+      <div class="fields" part="fields"><slot></slot></div>
+      <div class="room">
+        <fud-error id="said" part="error">@error</fud-error>
+      </div>
+    </fieldset>
+  </template>
+</fud-fieldset>

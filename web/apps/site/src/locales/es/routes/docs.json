@@ -1,0 +1,10 @@
+{
+  "routes/docs.fud": {
+    "333e6ed4": {
+      "source": "Fudic",
+      "translation": "Fudic",
+      "where": "src/routes/docs.fud",
+      "at": 0
+    }
+  }
+}

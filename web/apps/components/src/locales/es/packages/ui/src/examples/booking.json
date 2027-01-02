@@ -1,0 +1,18 @@
+{
+  "bookingExample.day.required": {
+    "61089199": {
+      "source": "Choose the day you want us to come.",
+      "translation": "Elige el día que quieres que vayamos.",
+      "where": "../../../packages/ui/src/examples/booking.fudapi",
+      "at": 0
+    }
+  },
+  "bookingExample.hour.required": {
+    "a25df1c9": {
+      "source": "Choose an hour.",
+      "translation": "Elige una hora.",
+      "where": "../../../packages/ui/src/examples/booking.fudapi",
+      "at": 1
+    }
+  }
+}

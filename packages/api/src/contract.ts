@@ -55,6 +55,7 @@ import { ruleUse } from './form.js';
 import type { LineNode, Token } from './line.js';
 import { bufferBytes, LOAD_MODES, LOAD_OPTIONS, LOAD_POLICIES, PAGE_CACHES } from './load-options.js';
 import { duration, readType, route, text } from './type.js';
+import { PRIMITIVES } from './types-check.js';
 
 const doc = (node: LineNode): { doc?: string } => (node.doc !== undefined ? { doc: node.doc } : {});
 
@@ -95,11 +96,7 @@ export function fnDecl(node: LineNode, c: Ctx): FnDecl | undefined {
         break;
       }
       case 'form': {
-        if (repeated(form, head, c)) break;
-        leaf(child, c);
-        const formName = declName(child, 'identifier', 'form', c);
-        trailing(child, 2, c);
-        if (formName !== undefined) form = { keyword: head.span, name: formName, span: child.span };
+        if (!repeated(form, head, c)) form = formRef(child, c);
         break;
       }
       case 'invalidates': {
@@ -184,6 +181,22 @@ export function fnDecl(node: LineNode, c: Ctx): FnDecl | undefined {
   };
 }
 
+/** `form <name>`, under a function or `load`. */
+function formRef(node: LineNode, c: Ctx): FormRef | undefined {
+  leaf(node, c);
+  const formName = declName(node, 'identifier', 'form', c);
+  trailing(node, 2, c);
+  return formName === undefined ? undefined : { keyword: node.tokens[0]!.span, name: formName, span: node.span };
+}
+
+/**
+ * Whether a line of `load` is `form <name>` and not a field called `form`: a form is named in lower
+ * case, and what a field has there is a type — a primitive, `map`, or a name in upper case.
+ */
+function isFormLine([head, named]: readonly Token[]): boolean {
+  return head!.raw === 'form' && (named === undefined || (/^[a-z_][A-Za-z0-9_]*$/u.test(named.raw) && named.raw !== 'map' && !PRIMITIVES.has(named.raw)));
+}
+
 /**
  * `<arg> <type>` from `tokens[at]`, and the rules below it: the argument without its place,
  * which the route decides.
@@ -204,7 +217,7 @@ function argDecl(node: LineNode, at: number, c: Ctx): Omit<ArgDecl, 'place'> | u
 
 const ARG_LINES = ['<rule>'];
 
-/** `load [mode] [ttl <dur>] [<policy>] [page <never|persist> [<dur>]] [buffer <bytes>]`, `use`, `skip`, fields; `fails` is FUD1360. */
+/** `load [mode] [ttl <dur>] [<policy>] [page <never|persist> [<dur>]] [buffer <bytes>]`, `use`, `skip`, `form`, fields; `fails` is FUD1360. */
 export function loadDecl(node: LineNode, c: Ctx): LoadDecl {
   const [keyword] = node.tokens as [Token];
   let mode: Name | undefined;
@@ -269,6 +282,7 @@ export function loadDecl(node: LineNode, c: Ctx): LoadDecl {
 
   const uses: UseClause[] = [];
   const skips: SkipClause[] = [];
+  const forms: FormRef[] = [];
   const fields: TypedField[] = [];
   for (const child of node.children) {
     const head = child.tokens[0]!.raw;
@@ -280,8 +294,11 @@ export function loadDecl(node: LineNode, c: Ctx): LoadDecl {
       if (skip !== undefined) skips.push(skip);
     } else if (head === 'fails') {
       c.out.push(FUD1360({ span: child.span }));
+    } else if (isFormLine(child.tokens)) {
+      const form = formRef(child, c);
+      if (form !== undefined) forms.push(form);
     } else {
-      const field = typedField(child, node, ['use', 'skip', '<field> <type> [later]'], c, true);
+      const field = typedField(child, node, ['use', 'skip', 'form', '<field> <type> [later]'], c, true);
       if (field !== undefined) fields.push(field);
     }
   }
@@ -296,6 +313,7 @@ export function loadDecl(node: LineNode, c: Ctx): LoadDecl {
     ...(buffer !== undefined ? { buffer } : {}),
     uses,
     skips,
+    ...(forms.length > 0 ? { forms } : {}),
     fields,
     ...doc(node),
     span: blockSpan(node),

@@ -1,0 +1,74 @@
+<link rel="component" href="@fudic/ui/forms/fud-textarea.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-textarea.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const thanks = signal("");
+
+  // Without the forms of fudic, a form like any other: the browser checks it before this runs.
+  function keep(event: Event) {
+    event.preventDefault();
+    const { notes } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
+    thanks.set(t("Kept: {n} characters.", { n: String(notes).length }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+    .legend {
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+  </style>
+</head>
+
+<demo-textarea>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@contactForm form:=@sendMessage @fudic:result=@contactForm.$reset()>
+      <p class="legend">Fields with * are required.</p>
+      <fud-textarea
+        .label=@t("Message")
+        .placeholder=@t("The lift has been out since Monday.")
+        .help=@t("Between 10 and 500 characters.")
+        .counter=@(500)
+        .required=@(true)
+        control=@contactForm.message></fud-textarea>
+      <fud-submit>Send</fud-submit>
+      <p role="status">@(contactForm.$sent() ? "Your message is on its way." : "")</p>
+      <fud-summary .issues=@contactForm.$issues()></fud-summary>
+    </form>
+
+    <form @submit=@keep @input=@(() => thanks.set(""))>
+      <p class="legend">Fields with * are required.</p>
+      <fud-textarea name="notes" .label=@t("Notes") .rows=@(2) .help=@t("From 10 to 200 characters.") .minlength=@(10) .maxlength=@(200) .required=@(true)></fud-textarea>
+      <fud-submit>Keep</fud-submit>
+      <p role="status">@thanks()</p>
+    </form>
+  </template>
+</demo-textarea>

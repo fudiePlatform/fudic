@@ -1,0 +1,12 @@
+form signupForm
+  validate-on blur input
+
+  email  str = ""
+    required             "Write your email."
+    pattern email        "That does not look like an email."
+
+# Signs up, and answers with the email it has kept.
+post subscribe
+  form signupForm
+  fails taken 409 "That email already has an account."
+  -> str

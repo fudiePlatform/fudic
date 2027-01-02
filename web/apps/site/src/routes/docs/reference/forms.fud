@@ -57,9 +57,9 @@
 <h3 id="write">Escribir</h3>
 
 <ul>
-  <li><strong><code>$set(value)</code></strong>: lo escribe entero, por nombre o en array. Cuenta como una carga: el valor nuevo pasa a ser el de partida, así que ningún campo queda modificado ni tocado. También limpia los errores. Un campo que falta o sobra lanza un error antes de escribir nada.</li>
+  <li><strong><code>$set(value)</code></strong>: lo escribe entero, por nombre o en array. Cuenta como una carga: el valor nuevo pasa a ser el de partida, así que ningún campo queda modificado ni tocado. También limpia los errores. Un campo que falta o sobra lanza un error antes de escribir nada. En el <code>@@code</code> de una página, con lo que trae <code>data</code>, lo ejecuta también el servidor (<a href="/docs/forms#fill">Que llegue relleno</a>).</li>
   <li><strong><code>$patch(value)</code></strong>: escribe solo lo que trae, a cualquier profundidad. Los campos que cambia quedan modificados.</li>
-  <li><strong><code>$reset()</code></strong>: vuelve a los valores declarados y limpia errores, tocados, modificados, el resumen y <code>$submitted</code>.</li>
+  <li><strong><code>$reset()</code></strong>: vuelve a los valores declarados, o a los que trajo la página, y limpia errores, tocados, modificados, el resumen y <code>$submitted</code>.</li>
   <li><strong><code>$touch()</code></strong>: marca como tocados todos los campos.</li>
 </ul>
 
@@ -85,6 +85,7 @@
 
 <ul>
   <li><strong><code>$submitted()</code></strong>: si se intentó enviar.</li>
+  <li><strong><code>$sent()</code></strong>: si el último envío de <code>form:=</code> fue bien y no se ha cambiado nada desde entonces. Es lo que dice «guardado». Vaciar el formulario con <code>$reset()</code> al recibir <code>fudic:result</code> no lo quita.</li>
   <li><strong><code>$progress()</code></strong>: los bytes que mueve el envío de <code>form:=</code> en curso, <code>&#123; loaded, total, phase &#125;</code>, o <code>null</code>.</li>
   <li><strong><code>$cancel()</code></strong>: aborta ese envío, con la subida incluida. No llega resultado ni error.</li>
   <li><strong><code>$catches(status)</code></strong>: si un rechazo con ese status se queda en el formulario. Por defecto, <code>400</code>, <code>409</code> y <code>422</code>.</li>

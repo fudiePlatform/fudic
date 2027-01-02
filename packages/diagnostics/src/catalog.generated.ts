@@ -166,7 +166,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD0701: ['error', "A layout prop may not be reactive"],
   FUD0702: ['error', "The route does not resolve a required layout prop"],
   FUD0705: ['error', "`@{ }` in a layout's body"],
-  FUD0720: ['error', "`class:` on the component's own tag"],
+  FUD0720: ['error', "`class:` or `style:` on the component's own tag"],
   FUD0721: ['warning', "Unused component link"],
   FUD0724: ['error', "Duplicate project id"],
   FUD0725: ['error', "`fudic.json` is malformed"],
@@ -413,6 +413,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1411: ['error', "The command stopped"],
   FUD1412: ['error', "A component name without the project's prefix"],
   FUD1413: ['warning', "A test changed after it was red"],
+  FUD1414: ['error', "The piece is locked"],
   FUD1420: ['error', "The piece threw while rendering"],
   FUD1421: ['error', "No such fixture case"],
   FUD1422: ['error', "A route needs concrete values"],
@@ -528,6 +529,11 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1623: ['warning', "A connector's warning"],
   FUD1630: ['error', "Connector for another contract"],
   FUD1631: ['error', "Unknown deploy environment"],
+  FUD1640: ['error', "The icon cannot be read from the code"],
+  FUD1641: ['error', "A file of icons/ is not an icon"],
+  FUD1642: ['error', "There is no such icon"],
+  FUD1643: ['error', "Where the page's sprite of icons goes"],
+  FUD1644: ['error', "An icon that needs the sprite"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

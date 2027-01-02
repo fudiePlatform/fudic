@@ -1,0 +1,64 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/actions/fud-link-button.example.fud">
+
+<head>
+  <title>Enlace con aspecto de botón · Componentes de Fudic</title>
+  <meta name="description" content="Un enlace de Fudic con aspecto de botón: lleva a otra página, y es un enlace nativo que no descarga JavaScript.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Enlace con aspecto de botón · Componentes de Fudic">
+  <meta property="og:description" content="Lleva a otra página, y se ve como un botón.">
+  <meta property="og:url" content="https://fudic.dev/components/link-button">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("link-button")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Enlace con aspecto de botón</h1>
+
+<p class="lede">Lleva a otra página, y se ve igual que un <a href="/components/button">botón</a>.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live"><fud-link-button-example></fud-link-button-example></div>
+
+<ui-code>@render fudLinkButtonCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Un enlace lleva a otra página, y un botón hace algo en esta. Un lector de pantalla los anuncia distinto, así que elige por lo que hace y no por cómo se ve.</li>
+  <li>Es un <code>&lt;a&gt;</code>: se abre en otra pestaña, se copia y se guarda como cualquier enlace.</li>
+  <li>El dedo tiene 44 × 44 píxeles en todos los tamaños.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Es solo HTML y CSS: no descarga JavaScript.</p>
+
+@render fudLinkButtonContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/routing">Rutas por carpetas</a>: a dónde llevan los enlaces.</li>
+  <li><a href="/docs/styles/guide">La guía de estilos</a>: los tokens con los que se dibuja, y cómo hacerlos tuyos.</li>
+</ul>

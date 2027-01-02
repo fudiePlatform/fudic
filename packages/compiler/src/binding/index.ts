@@ -65,11 +65,16 @@ export { adoptedStylesOf, ADOPTED_STYLESHEETS_ATTR } from './adopt.js';
 
 export {
   controlTarget,
+  isRange,
   isRadio,
   isFormAssociated,
+  sendsForm,
+  targetOfTypes,
   FORM_ASSOCIATED_ATTR,
   CONTROL_PROP,
   valueOf,
+  valueOfTypes,
+  type ComponentValue,
   type ValueOf,
   type ValueReader,
 } from './control.js';

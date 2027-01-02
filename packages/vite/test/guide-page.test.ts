@@ -52,7 +52,7 @@ const LAYOUT = `<!DOCTYPE html>
 `;
 
 /** A project with a brand, a guide piece of its own, and one page. */
-function project(): string {
+function project(extra: Readonly<Record<string, string>> = {}): string {
   const root = mkdtempSync(join(tmpdir(), 'fudic-guide-page-'));
   const files: Record<string, string> = {
     'package.json': JSON.stringify({ name: 'shop', private: true, type: 'module', dependencies: { '@fudic/guide': '*' } }),
@@ -64,6 +64,7 @@ function project(): string {
     'src/brand/tokens.css': ':root {\n  --guide-accent: light-dark(#1d5fd1, #8ab4ff);\n}\n',
     'src/styles/site.css': 'header { margin: 0; }\n',
     'src/guide/button.css': ':where(button) { padding: 0; }\n',
+    ...extra,
   };
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(join(root, path, '..'), { recursive: true });
@@ -234,6 +235,27 @@ describe('the page', () => {
   });
 });
 
+describe('the icons', () => {
+  it('draws each by its name, with the file it comes from, and links the section', () => {
+    const root = project();
+    mkdirSync(join(root, 'src', 'guide', 'icons'));
+    writeFileSync(join(root, 'src', 'guide', 'icons', 'logo.svg'), '<svg viewBox="0 0 1 1"/>');
+    const facts = guideFacts(root, undefined, join(root, GUIDE_DIR));
+    expect(facts.icons).toContainEqual({ name: 'close', from: '@fudic/guide/icons/close.svg', own: false });
+    expect(facts.icons).toContainEqual({ name: 'logo', from: 'src/guide/icons/logo.svg', own: true });
+    const { page } = guidePageSources(facts);
+    expect(page).toContain('<a href="#icons">Icons</a>');
+    expect(page).toContain('style="mask-image: var(--guide-icon-logo)"></span><code>logo</code><span class="g-own">src/guide/icons/logo.svg</span>');
+    expect(page).toContain('<code>close</code><span class="g-meta">@@fudic/guide/icons/close.svg</span>');
+  });
+
+  it('has no section with none', () => {
+    const root = mkdtempSync(join(tmpdir(), 'fudic-guide-noicons-'));
+    const { page } = guidePageSources(guideFacts(root, undefined, join(root, GUIDE_DIR)));
+    expect(page).not.toContain('id="icons"');
+  });
+});
+
 describe('the facts of a project', () => {
   it('with no guide, no pieces and no tokens; with no name, its folder', () => {
     const root = mkdtempSync(join(tmpdir(), 'fudic-guide-none-'));
@@ -366,5 +388,32 @@ describe('fudic dev serves /_guide, and a build never has it', () => {
     expect(names.some((name) => name.includes('_guide'))).toBe(false);
     const routes = String(result.output.find((file) => file.fileName === 'fudic-routes.json')?.source ?? '');
     expect(routes).not.toContain(GUIDE_PATTERN);
+  }, 120000);
+});
+
+describe('in an app with two languages', () => {
+  let server: ViteDevServer;
+
+  afterAll(async () => {
+    await server.close();
+  });
+
+  it('a component whose words go in t() is shown', async () => {
+    const root = project({
+      'fudic.json': JSON.stringify({ id: 'shop', locales: ['en', 'es'], sourceLocale: 'en' }),
+      'src/components/x-save.fud': '<x-save><template shadowrootmode="open"><button aria-label=@t("Save it")>ok</button></template></x-save>\n',
+    });
+    server = await createServer({
+      root,
+      logLevel: 'silent',
+      resolve: { alias: { ...runtimeAlias } },
+      plugins: [fudic({ liveCheck: false })],
+      server: { port: 0 },
+    });
+    await server.listen();
+    const origin = `http://localhost:${(server.httpServer!.address() as AddressInfo).port}`;
+    const res = await fetch(`${origin}${GUIDE_PATTERN}/x-save`, { headers: { accept: 'text/html' } });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('aria-label="Save it"');
   }, 120000);
 });

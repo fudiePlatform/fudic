@@ -24,6 +24,7 @@
  * replay, which here would be a second execution.
  */
 
+import { escapeOf } from './escape.js';
 import { ID_ATTR, idOf, type ElementRegistry, type InstanceState } from './registry.js';
 
 export interface CaptureConfig {
@@ -35,7 +36,7 @@ export interface CaptureConfig {
    * even arrived.
    */
   readonly withhold: (event: Event, target: EventTarget) => void;
-  readonly replayer: (event: Event, target: EventTarget) => () => void;
+  readonly replayer: (event: Event, target: EventTarget) => () => boolean;
   /**
    * Path 2, delegated. The capturer decides WHICH path an event takes; the order
    * bus→cascade→host→replay is the orchestrator's, and that is why this module depends on
@@ -45,10 +46,20 @@ export interface CaptureConfig {
   /** Path 3 — nothing to do but say so. */
   readonly onShared: (host: Element, id: number) => void;
   /**
+   * A host on its way up that no gesture asked for: the page raised it on load. Settled once it is up.
+   * A gesture on it waits as any other: its listeners are not there yet. Absent, none is.
+   */
+  readonly coming?: (id: number) => Promise<void> | undefined;
+  /**
    * Whether a host listens AROUND its child hosts (`fud-around`, SDD-85 decision 43): an
    * `@event` on an element that is, or holds, one of them. Absent, no host does.
    */
   readonly listensAround?: (host: Element) => boolean;
+  /**
+   * Whether a host is a control-component: what it edits is handed to it by whoever holds it, so
+   * every host around it that is not up yet goes first. Absent, no host is.
+   */
+  readonly isControl?: (host: Element) => boolean;
 }
 
 /**
@@ -62,11 +73,14 @@ export interface CaptureConfig {
  * «Not up yet» includes an owner whose path 2 is IN FLIGHT: the hover that raised it is followed
  * by the click, and that click has to wait in the owner's queue. Sent to the nearest host
  * instead, it was replayed when the child came up, before its owner, and was heard by nobody.
+ *
+ * Under a control-component every host around it counts: raised alone it would have no control.
  */
 function targeted(
   path: readonly EventTarget[],
   notUp: (id: number) => boolean,
   listensAround: (host: Element) => boolean,
+  isControl: (host: Element) => boolean,
 ): { host: Element; target: EventTarget } | null {
   const target = path[0];
   if (target === undefined) {
@@ -77,16 +91,17 @@ function targeted(
   for (const node of path) {
     if (!(node instanceof Element) || !node.hasAttribute(ID_ATTR)) continue;
     if (nearest === null) nearest = node;
-    else if (notUp(idOf(node)) && listensAround(node)) around = node;
+    else if (notUp(idOf(node)) && (listensAround(node) || isControl(nearest))) around = node;
   }
   const host = around ?? nearest;
   return host === null ? null : { host, target };
 }
 
-const NOBODY_AROUND = (): boolean => false;
+const NOBODY = (): boolean => false;
+const NOTHING_COMING = (): undefined => undefined;
 
 export function createCapturer(config: CaptureConfig): (event: Event) => void {
-  const { state, registry, onCold, onShared, withhold, replayer, listensAround = NOBODY_AROUND } = config;
+  const { state, registry, onCold, onShared, withhold, replayer, listensAround = NOBODY, isControl = NOBODY, coming = NOTHING_COMING } = config;
   /**
    * The gestures that landed on an instance while its path 2 is in flight, in arrival order.
    *
@@ -96,22 +111,80 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
    */
   const pending = new Map<number, (() => void)[]>();
   /** Not hydrated, or hydrating: what a gesture still has to wait for. */
-  const notUp = (id: number): boolean => !state.hydrated.has(id) || pending.has(id);
+  const notUp = (id: number): boolean => !state.hydrated.has(id) || pending.has(id) || coming(id) !== undefined;
+
+  /** Hold a gesture, and hand back its turn: repeated, and for an Escape, what the browser does. */
+  const hold = (event: Event, target: EventTarget): (() => void) => {
+    withhold(event, target);
+    const replay = replayer(event, target);
+    const escape = escapeOf(event);
+    return () => {
+      if (replay()) escape?.();
+    };
+  };
+  /**
+   * The `change` of a field whose component is on its way. It does not cross the shadow boundary, so
+   * nothing above hears it; but no field changes without the focus or an `input` before, and those do.
+   * From them on it is listened for in the field itself, until its turn comes.
+   */
+  const holdChange = (event: Event, target: EventTarget, queue: (() => void)[]): void => {
+    if (event.type !== 'focusin' && event.type !== 'input') return;
+    const late = (change: Event): void => {
+      change.stopImmediatePropagation();
+      queue.push(replayer(change, target));
+    };
+    target.addEventListener('change', late, true);
+    queue.push(() => {
+      target.removeEventListener('change', late, true);
+    });
+  };
+  /** The first gesture that waits for a host, and the turn of it and of the ones behind it. */
+  const waitFor = (id: number, event: Event, target: EventTarget): (() => void) => {
+    const waiting = [hold(event, target)];
+    holdChange(event, target, waiting);
+    pending.set(id, waiting);
+    return () => {
+      // Out of the queue BEFORE replaying, so each replay re-enters as path 1.
+      pending.delete(id);
+      for (const replay of waiting) replay();
+    };
+  };
+  /**
+   * An Escape this capturer does not hold, with gestures still waiting: the focus is not always in
+   * what was pressed, and what they open is what it closes.
+   */
+  const behind = (event: Event): void => {
+    const queue = [...pending.values()].at(-1);
+    if (queue === undefined) return;
+    const escape = escapeOf(event);
+    if (escape === null) return;
+    queue.push(() => {
+      if (!event.defaultPrevented) escape();
+    });
+  };
 
   return (event: Event): void => {
-    const hit = targeted(event.composedPath(), notUp, listensAround);
+    const hit = targeted(event.composedPath(), notUp, listensAround, isControl);
     if (hit === null) {
+      behind(event);
       return;
     }
     const id = idOf(hit.host);
     const queue = pending.get(id);
     if (queue !== undefined) {
       // PATH 2, still in flight: this one waits behind the first.
-      withhold(event, hit.target);
-      queue.push(replayer(event, hit.target));
+      queue.push(hold(event, hit.target));
+      holdChange(event, hit.target, queue);
+      return;
+    }
+    const flying = coming(id);
+    if (flying !== undefined) {
+      const turn = waitFor(id, event, hit.target);
+      void flying.then(turn, turn);
       return;
     }
     if (state.hydrated.has(id)) {
+      behind(event);
       return; // PATH 1
     }
     const tag = hit.host.localName;
@@ -126,13 +199,6 @@ export function createCapturer(config: CaptureConfig): (event: Event) => void {
 
     // PATH 2. The half-done gesture must not take effect: it is replayed in full once
     // everything the user's handler presupposes alive is alive.
-    withhold(event, hit.target);
-    const waiting = [replayer(event, hit.target)];
-    pending.set(id, waiting);
-    onCold(hit.host, id, () => {
-      // Out of the queue BEFORE replaying, so each replay re-enters as path 1.
-      pending.delete(id);
-      for (const replay of waiting) replay();
-    });
+    onCold(hit.host, id, waitFor(id, event, hit.target));
   };
 }

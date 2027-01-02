@@ -79,6 +79,7 @@ export {
   type Test,
 } from './require.js';
 export { messages, text } from './text.js';
+export { asDeclared, onFilled } from '../page-forms.js';
 export {
   Slot,
   folderOf,

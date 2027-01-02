@@ -1,0 +1,7 @@
+# The colours of the examples of @fudic/ui.
+form brandExample
+  validate-on blur input
+
+  accent  str = "#a9472a"
+    required  "Choose a colour."
+    pattern hex-colour  "Write its code, as #a9472a."

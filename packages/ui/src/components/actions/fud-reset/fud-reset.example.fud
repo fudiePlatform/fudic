@@ -1,0 +1,51 @@
+<link rel="component" href="./fud-reset.fud">
+<link rel="component" href="../fud-submit/fud-submit.fud">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const said = signal("");
+
+  function sent(event: Event) {
+    event.preventDefault();
+    said.set(t("Sent."));
+  }
+
+  function emptied() {
+    said.set(t("The form is empty."));
+  }
+}
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-4);
+      max-inline-size: 24rem;
+    }
+    label {
+      display: grid;
+      gap: var(--guide-space-1);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+    }
+  </style>
+</head>
+
+<fud-reset-example>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="label input p">
+    <form @submit=@sent @reset=@emptied>
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email"></label>
+      <div class="row">
+        <fud-submit>Send</fud-submit>
+        <fud-reset>Clear</fud-reset>
+      </div>
+      <p role="status">@said()</p>
+    </form>
+  </template>
+</fud-reset-example>

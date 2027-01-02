@@ -1,0 +1,34 @@
+{
+  "fud-date": {
+    "669087d7": {
+      "source": "Fill in this field.",
+      "translation": "Fill in this field.",
+      "where": "../../../packages/ui/src/components/forms/fud-date/fud-date.fud",
+      "at": 0
+    },
+    "0807d85b": {
+      "source": "Write it as 2027-01: the year and the month.",
+      "translation": "Write it as 2027-01: the year and the month.",
+      "where": "../../../packages/ui/src/components/forms/fud-date/fud-date.fud",
+      "at": 1
+    },
+    "853109e4": {
+      "source": "It is not finished.",
+      "translation": "It is not finished.",
+      "where": "../../../packages/ui/src/components/forms/fud-date/fud-date.fud",
+      "at": 2
+    },
+    "645817ff": {
+      "source": "It cannot be before %min.",
+      "translation": "It cannot be before %min.",
+      "where": "../../../packages/ui/src/components/forms/fud-date/fud-date.fud",
+      "at": 3
+    },
+    "f2df7d22": {
+      "source": "It cannot be after %max.",
+      "translation": "It cannot be after %max.",
+      "where": "../../../packages/ui/src/components/forms/fud-date/fud-date.fud",
+      "at": 4
+    }
+  }
+}

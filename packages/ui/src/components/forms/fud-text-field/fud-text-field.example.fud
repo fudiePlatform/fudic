@@ -1,0 +1,31 @@
+<link rel="component" href="./fud-text-field.fud">
+<link rel="server" href="../../../examples/signup.fudapi">
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+  </style>
+</head>
+
+<fud-text-field-example>
+  <template shadowrootmode="open">
+    <form control=@signupExample>
+      <fud-text-field
+        .label="Email"
+        .type="email"
+        .autocomplete="email"
+        .placeholder="name@example.com"
+        .help="We only write to confirm your account."
+        .required=@(true)
+        control=@signupExample.email></fud-text-field>
+      <fud-text-field .label="Name" .autocomplete="name" .value="Ana" .error="Ana has already booked."></fud-text-field>
+      <fud-text-field .label="Price" .value="20" .inputmode="numeric" .pattern="[0-9]+" .help="A whole number."><span slot="end">€</span></fud-text-field>
+      <fud-text-field .label="Reference" .value="A-1203" .readonly=@(true)></fud-text-field>
+      <fud-text-field .label="Coupon" .help="There are none today." .disabled=@(true)></fud-text-field>
+    </form>
+  </template>
+</fud-text-field-example>

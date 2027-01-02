@@ -1,0 +1,82 @@
+component fud-submit
+
+criterion pressed-it-sends-the-form-once
+  given
+    props text
+  when
+    in-a-form fud-submit
+    click role:button/"Send"
+  then
+    text output "sent 1"
+
+criterion enter-in-a-field-sends-the-form
+  given
+    props text
+  when
+    in-a-form fud-submit
+    press role:textbox/"Name" "Enter"
+  then
+    text output "sent 1"
+
+criterion with-the-keyboard-it-is-pressed-as-any-button
+  given
+    props text
+  when
+    in-a-form fud-submit
+    press role:button/"Send" "Space"
+  then
+    text output "sent 1"
+
+criterion disabled-nothing-sends-the-form
+  given
+    props disabled
+  when
+    in-a-form fud-submit
+    press role:textbox/"Name" "Enter"
+  then
+    disabled role:button/"Send"
+    text output "nothing yet"
+
+# Neither with the button nor with Enter: what is on its way is not sent twice.
+criterion loading-the-form-is-not-sent-again
+  given
+    props loading
+  when
+    in-a-form fud-submit
+    press role:button/"Send" "Enter"
+    press role:textbox/"Name" "Enter"
+  then
+    text output "nothing yet"
+
+criterion loading-screen-readers-are-told
+  given
+    props loading
+  then
+    text role:status "Sending"
+    visible i
+
+criterion there-is-one-button-and-no-other
+  given
+    props text
+  then
+    count role:button 1
+
+criterion it-takes-an-icon-as-a-button-does
+  given
+    props start
+  then
+    visible i
+    visible role:button/"Send"
+
+criterion round-it-is-a-circle
+  given
+    props round
+  then
+    circle role:button/"Send"
+
+criterion a-block-one-takes-the-whole-width
+  given
+    viewport 400 600
+    props block
+  then
+    min-width role:button 360

@@ -16,6 +16,7 @@ import type { ApiIndex, ApiSource } from '../index-api.js';
 import type { ApiContext } from '../validate.js';
 import { localizedTexts, type ApiLocale } from '../messages.js';
 import { isArgRule } from '../validate-form.js';
+import { loadForms, loadFormWire } from '../load-form.js';
 import { carriesFiles as carriesFilesOf, maxSizes } from '../uploads.js';
 import { formCode } from './form.js';
 import { askedType, canonical, fnv1a, ruleCanonical } from './signature.js';
@@ -51,6 +52,8 @@ interface ModuleCtx extends EmitCtx {
   readonly imports: Map<string, Set<string>>;
   /** The app's `base`, written in the browser module only when it is not `/` (SDD-87 §3.5). */
   readonly base?: string;
+  /** The server module of a locale that is not the first: see `EmitModuleOptions`. */
+  readonly second: boolean;
 }
 
 export interface EmitModuleOptions {
@@ -58,6 +61,11 @@ export interface EmitModuleOptions {
   readonly i18n?: ApiLocale;
   /** The app's `base`, as Vite resolved it: `/admin/`. Only the browser side writes it. */
   readonly base?: string;
+  /**
+   * The module is of a locale that is not the app's first. Its functions and its remote rules say so
+   * on the server, which answers a call with the first locale's when both are loaded.
+   */
+  readonly second?: boolean;
 }
 
 /** Declarations in the order their values must exist. */
@@ -79,6 +87,7 @@ export function emitModule(source: ApiSource, index: ApiIndex, api: ApiContext, 
     side,
     ...(i18n !== undefined ? { texts: localizedTexts(source.file, i18n) } : {}),
     ...(side === 'browser' && base !== undefined && base !== '/' ? { base } : {}),
+    second: side === 'server' && options.second === true,
     http: new Set(),
     forms: new Set(),
     wire: new Set(),
@@ -93,12 +102,15 @@ export function emitModule(source: ApiSource, index: ApiIndex, api: ApiContext, 
   };
   const decls = [...source.file.declarations].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
   const body = decls.map((d) => declaration(d, c)).filter((s) => s !== '');
-  const borrowed = [...borrowedForms(c).values()].flat().sort();
+  const borrowed: string[] = [];
+  for (const [from, names] of borrowedForms(c)) for (const name of names) borrowed.push(c.ref(from, name));
+  borrowed.sort();
   if (borrowed.length > 0) body.push(`export { ${borrowed.join(', ')} };`);
 
   const head: string[] = [];
   if (c.http.size > 0) head.push(`import { ${[...c.http].sort().join(', ')} } from '@fudic/http/contract';`);
   if (c.forms.size > 0) head.push(`import { ${[...c.forms].sort().join(', ')} } from '@fudic/forms/contract';`);
+  if (side === 'browser' && source.file.declarations.some((d) => d.kind === 'form')) head.push(`import { started } from '@fudic/forms/dom';`);
   if (c.wire.size > 0) head.push(`import { ${[...c.wire].sort().join(', ')} } from '@fudic/http/wire';`);
   // One format per module, as its functions need: a page bundles only the codecs it speaks.
   if (c.wires.has('bin')) head.push(`import { binWire } from '@fudic/http/wire/bin';`);
@@ -134,7 +146,10 @@ function declaration(d: Decl, c: ModuleCtx): string {
       c.forms.add('messages');
       return `messages({ ${d.entries.map((e) => `${camel(e.code.text)}: ${str(e.text.text)}`).join(', ')} });`;
     case 'form':
-      return `export const ${d.name.text} = ${formCode(d, c, c.forms)};`;
+      // In the browser it starts with what the page came with, when the server filled it.
+      return c.side === 'browser'
+        ? `export const ${d.name.text} = started(${str(d.name.text)}, ${formCode(d, c, c.forms)});`
+        : `export const ${d.name.text} = ${formCode(d, c, c.forms)};`;
     case 'chain':
       return `export const $chain = ${level(d.uses, d.skips, d.compress, c)};`;
     case 'load':
@@ -184,6 +199,7 @@ function ruleOf(d: RuleDecl, c: ModuleCtx): string {
     ...(remote ? [`wire: ${json ? 'jsonWire' : 'binWire'}`] : []),
     ...(remote && !json ? [`sig: ${str(fnv1a(ruleCanonical(d, c.index)))}`] : []),
     ...(remote && c.base !== undefined ? [`base: ${str(c.base)}`] : []),
+    ...(remote && c.second ? ['second: true'] : []),
     ...(onServer && c.side === 'server' && (remote || d.uses.length > 0 || d.skips.length > 0)
       ? [`chain: ${ruleChain(level(d.uses, d.skips, undefined, c), c)}`]
       : []),
@@ -296,7 +312,9 @@ function load(d: LoadDecl, c: ModuleCtx): string {
   const settles = later.length === 0 ? '' : `, later: [${later.join(', ')}]`;
   // The type of every field, a `later` one by what it resolves to: what the data endpoint writes
   // its frames with, and what the browser reads them back with (SDD-70 §3.7).
-  const fields = d.fields.length === 0 ? '' : `, fields: ${descriptors(d.fields, c)}`;
+  const own = d.fields.map((f) => `${f.name.text}: ${descriptor(f.type, c)}`);
+  const forms = loadForms(d, c.index).map((f) => `${f.name.text}: ${loadFormWire(f)}`);
+  const fields = own.length + forms.length === 0 ? '' : `, fields: { ${[...own, ...forms].join(', ')} }`;
   c.wires.add('frames');
   return `export const load = page({ id: ${str(c.source.id)}, name: "load", chain: ${chain}${fields}${settles}, read: readFrames${browser(c)} });`;
 }
@@ -385,6 +403,7 @@ function fn(d: FnDecl, c: ModuleCtx): string {
       ? [`codes: { ${d.fails.map((f) => `${str(f.code.text)}: [${f.status.value}${f.detail === undefined ? '' : `, ${str(f.detail.text)}`}]`).join(', ')} }`]
       : []),
     ...(c.base !== undefined ? [`base: ${str(c.base)}`] : []),
+    ...(c.second ? ['second: true'] : []),
   ];
   return `export const ${d.name.text} = ${kind}({ ${fields.join(', ')} });${failsOf(pascal(d.name.text), d.fails, c)}`;
 }

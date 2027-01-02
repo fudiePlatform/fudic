@@ -1,0 +1,316 @@
+{
+  "routes/search.fud": {
+    "9ba3930a": {
+      "source": "Búsqueda · Componentes de Fudic",
+      "translation": "Búsqueda · Componentes de Fudic",
+      "where": "src/routes/search.fud",
+      "at": 0
+    },
+    "5139f162": {
+      "source": "El campo de búsqueda de Fudic: avisa con Intro, con la cruz o al dejar de escribir, y puede ser el buscador de un sitio sin JavaScript.",
+      "translation": "El campo de búsqueda de Fudic: avisa con Intro, con la cruz o al dejar de escribir, y puede ser el buscador de un sitio sin JavaScript.",
+      "where": "src/routes/search.fud",
+      "at": 1
+    },
+    "0944c240": {
+      "source": "Un campo para buscar, con una cruz que lo vacía.",
+      "translation": "Un campo para buscar, con una cruz que lo vacía.",
+      "where": "src/routes/search.fud",
+      "at": 2
+    },
+    "9aca76d7": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/search.fud",
+      "at": 3
+    },
+    "cc2ec9b5": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/search.fud",
+      "at": 4
+    },
+    "4614e094": {
+      "source": "Cuándo usarlo",
+      "translation": "Cuándo usarlo",
+      "where": "src/routes/search.fud",
+      "at": 5
+    },
+    "6f63d946": {
+      "source": "Cuándo avisa",
+      "translation": "Cuándo avisa",
+      "where": "src/routes/search.fud",
+      "at": 6
+    },
+    "a096b6af": {
+      "source": "El buscador de un sitio",
+      "translation": "El buscador de un sitio",
+      "where": "src/routes/search.fud",
+      "at": 7
+    },
+    "f02be254": {
+      "source": "Con un formulario de fudic",
+      "translation": "Con un formulario de fudic",
+      "where": "src/routes/search.fud",
+      "at": 8
+    },
+    "aefa92d6": {
+      "source": "Sin él",
+      "translation": "Sin él",
+      "where": "src/routes/search.fud",
+      "at": 9
+    },
+    "2056f2c0": {
+      "source": "La etiqueta",
+      "translation": "La etiqueta",
+      "where": "src/routes/search.fud",
+      "at": 10
+    },
+    "9c6de124": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/search.fud",
+      "at": 11
+    },
+    "d0dc4f09": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/search.fud",
+      "at": 12
+    },
+    "d2d0435a": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/search.fud",
+      "at": 13
+    },
+    "8370317d": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/search.fud",
+      "at": 14
+    },
+    "384be2da": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/search.fud",
+      "at": 15
+    },
+    "50dd43d9": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/search.fud",
+      "at": 16
+    },
+    "767f7ff9": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/search.fud",
+      "at": 17
+    },
+    "846a570f": {
+      "source": "Búsqueda",
+      "translation": "Búsqueda",
+      "where": "src/routes/search.fud",
+      "at": 18
+    },
+    "36a1e733": {
+      "source": "El primer buscador pregunta al servidor mientras escribes. Ese servidor tarda un segundo a propósito, para que se vea la espera. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.",
+      "translation": "El primer buscador pregunta al servidor mientras escribes. Ese servidor tarda un segundo a propósito, para que se vea la espera. El segundo es un formulario de fudic: envíalo vacío para ver su error. El último es el de una tienda, y te lleva a la página de resultados.",
+      "where": "src/routes/search.fud",
+      "at": 19
+    },
+    "6aaef946": {
+      "source": "Para encontrar algo en una lista, en una tabla o en todo el sitio.",
+      "translation": "Para encontrar algo en una lista, en una tabla o en todo el sitio.",
+      "where": "src/routes/search.fud",
+      "at": 20
+    },
+    "e367e7aa": {
+      "source": "No para un dato que se guarda, como un nombre. Eso va en <0>un campo de texto</0>.",
+      "translation": "No para un dato que se guarda, como un nombre. Eso va en <0>un campo de texto</0>.",
+      "where": "src/routes/search.fud",
+      "at": 21
+    },
+    "25b86213": {
+      "source": "Si las opciones son pocas y conocidas, <0>una lista</0> es más rápida.",
+      "translation": "Si las opciones son pocas y conocidas, <0>una lista</0> es más rápida.",
+      "where": "src/routes/search.fud",
+      "at": 22
+    },
+    "1a535298": {
+      "source": "El campo avisa con <0>search</0>. <1>$value</1> es lo escrito, y está vacío cuando no hay nada que buscar.",
+      "translation": "El campo avisa con <0>search</0>. <1>$value</1> es lo escrito, y está vacío cuando no hay nada que buscar.",
+      "where": "src/routes/search.fud",
+      "at": 23
+    },
+    "7b10c450": {
+      "source": "Al pulsar Intro.",
+      "translation": "Al pulsar Intro.",
+      "where": "src/routes/search.fud",
+      "at": 24
+    },
+    "171a7964": {
+      "source": "Al pulsar la cruz, que además deja el foco en el campo.",
+      "translation": "Al pulsar la cruz, que además deja el foco en el campo.",
+      "where": "src/routes/search.fud",
+      "at": 25
+    },
+    "12c463ba": {
+      "source": "Con <0>.wait</0>, también al dejar de escribir durante esos milisegundos.",
+      "translation": "Con <0>.wait</0>, también al dejar de escribir durante esos milisegundos.",
+      "where": "src/routes/search.fud",
+      "at": 26
+    },
+    "ccbd9d44": {
+      "source": "Para preguntar al servidor, envuelve la función con <0><1>task</1></0>. Cada texto nuevo cancela la pregunta anterior, así que una respuesta que llega tarde no pisa a la nueva:",
+      "translation": "Para preguntar al servidor, envuelve la función con <0><1>task</1></0>. Cada texto nuevo cancela la pregunta anterior, así que una respuesta que llega tarde no pisa a la nueva:",
+      "where": "src/routes/search.fud",
+      "at": 27
+    },
+    "c63e72c2": {
+      "source": "Lo que pones en <0>slot=\"start\"</0> ocupa el sitio de la lupa. Aquí es <1>un indicador de espera</1>, que se va en cuanto responde el servidor. Mientras tanto se puede seguir escribiendo. Di tú cuántos resultados hay, en un elemento con <2>role=\"status\"</2>.",
+      "translation": "Lo que pones en <0>slot=\"start\"</0> ocupa el sitio de la lupa. Aquí es <1>un indicador de espera</1>, que se va en cuanto responde el servidor. Mientras tanto se puede seguir escribiendo. Di tú cuántos resultados hay, en un elemento con <2>role=\"status\"</2>.",
+      "where": "src/routes/search.fud",
+      "at": 28
+    },
+    "2ffd18f2": {
+      "source": "Con <0>.action</0>, el campo trae su propio formulario y lleva a la página de resultados. Funciona sin JavaScript.",
+      "translation": "Con <0>.action</0>, el campo trae su propio formulario y lleva a la página de resultados. Funciona sin JavaScript.",
+      "where": "src/routes/search.fud",
+      "at": 29
+    },
+    "201cb4d0": {
+      "source": "Lo escrito viaja en la dirección: <0>/search?q=shoes</0>. Con <1>.param</1> le das otro nombre.",
+      "translation": "Lo escrito viaja en la dirección: <0>/search?q=shoes</0>. Con <1>.param</1> le das otro nombre.",
+      "where": "src/routes/search.fud",
+      "at": 30
+    },
+    "014fadfe": {
+      "source": "La página de resultados lo lee en el servidor, con <0><1>load</1></0>.",
+      "translation": "La página de resultados lo lee en el servidor, con <0><1>load</1></0>.",
+      "where": "src/routes/search.fud",
+      "at": 31
+    },
+    "bca3c5cd": {
+      "source": "<0>.hideLabel</0> quita la etiqueta de la vista. Un lector de pantalla la sigue diciendo.",
+      "translation": "<0>.hideLabel</0> quita la etiqueta de la vista. Un lector de pantalla la sigue diciendo.",
+      "where": "src/routes/search.fud",
+      "at": 32
+    },
+    "2be22e56": {
+      "source": "Con varios idiomas, va a los resultados en el idioma de la página, como un enlace.",
+      "translation": "Con varios idiomas, va a los resultados en el idioma de la página, como un enlace.",
+      "where": "src/routes/search.fud",
+      "at": 33
+    },
+    "808839da": {
+      "source": "Para quedarte en la página y pintar tú los resultados, llama a <0>preventDefault()</0> en <1>search</1>:",
+      "translation": "Para quedarte en la página y pintar tú los resultados, llama a <0>preventDefault()</0> en <1>search</1>:",
+      "where": "src/routes/search.fud",
+      "at": 34
+    },
+    "8ef5d757": {
+      "source": "Sin <0>.action</0>, es un campo como los demás. El formulario se <1>declara una vez</1>, con sus reglas y la función que lo recibe:",
+      "translation": "Sin <0>.action</0>, es un campo como los demás. El formulario se <1>declara una vez</1>, con sus reglas y la función que lo recibe:",
+      "where": "src/routes/search.fud",
+      "at": 35
+    },
+    "a3d59f02": {
+      "source": "En la página, el campo solo necesita su <0>control</0>. Pon tú <1><search></1> alrededor del formulario:",
+      "translation": "En la página, el campo solo necesita su <0>control</0>. Pon tú <1><search></1> alrededor del formulario:",
+      "where": "src/routes/search.fud",
+      "at": 36
+    },
+    "972c4ade": {
+      "source": "Escribe su <0>name</0> en <1><fud-search></1>, sin punto. Su valor viaja con el formulario, y <2>reset</2> lo devuelve al inicial.",
+      "translation": "Escribe su <0>name</0> en <1><fud-search></1>, sin punto. Su valor viaja con el formulario, y <2>reset</2> lo devuelve al inicial.",
+      "where": "src/routes/search.fud",
+      "at": 37
+    },
+    "5a591b16": {
+      "source": "Con <0>.required</0>, el navegador no deja enviarlo vacío. El mensaje sale debajo del campo.",
+      "translation": "Con <0>.required</0>, el navegador no deja enviarlo vacío. El mensaje sale debajo del campo.",
+      "where": "src/routes/search.fud",
+      "at": 38
+    },
+    "5eabe79d": {
+      "source": "Lo que diga tu página va en <0>.error</0>, y se quita en cuanto se edita.",
+      "translation": "Lo que diga tu página va en <0>.error</0>, y se quita en cuanto se edita.",
+      "where": "src/routes/search.fud",
+      "at": 39
+    },
+    "5108e7db": {
+      "source": "Con <0>.label</0> la pinta el campo. Si la necesitas en otro sitio, escríbela tú con un <1>for</1>, y ese <2>id</2> en <3><fud-search></3>:",
+      "translation": "Con <0>.label</0> la pinta el campo. Si la necesitas en otro sitio, escríbela tú con un <1>for</1>, y ese <2>id</2> en <3><fud-search></3>:",
+      "where": "src/routes/search.fud",
+      "at": 40
+    },
+    "7e3ec31c": {
+      "source": "Código del pedido",
+      "translation": "Código del pedido",
+      "where": "src/routes/search.fud",
+      "at": 41
+    },
+    "b5bf9204": {
+      "source": "Un lector de pantalla lo anuncia como un campo de búsqueda, con su nombre y su ayuda.",
+      "translation": "Un lector de pantalla lo anuncia como un campo de búsqueda, con su nombre y su ayuda.",
+      "where": "src/routes/search.fud",
+      "at": 42
+    },
+    "e43ec2a5": {
+      "source": "Con <0>.action</0> es además una región de búsqueda, a la que se puede saltar.",
+      "translation": "Con <0>.action</0> es además una región de búsqueda, a la que se puede saltar.",
+      "where": "src/routes/search.fud",
+      "at": 43
+    },
+    "c68f18b9": {
+      "source": "La cruz se alcanza con el tabulador, mide 44 píxeles para el dedo y dice qué hace.",
+      "translation": "La cruz se alcanza con el tabulador, mide 44 píxeles para el dedo y dice qué hace.",
+      "where": "src/routes/search.fud",
+      "at": 44
+    },
+    "50448d93": {
+      "source": "La lupa es un dibujo, y no se lee. Lo que pongas en su sitio lo nombras tú.",
+      "translation": "La lupa es un dibujo, y no se lee. Lo que pongas en su sitio lo nombras tú.",
+      "where": "src/routes/search.fud",
+      "at": 45
+    },
+    "313cec13": {
+      "source": "<0>.placeholder</0> es solo un ejemplo y se va con la primera letra. No sustituye a la etiqueta.",
+      "translation": "<0>.placeholder</0> es solo un ejemplo y se va con la primera letra. No sustituye a la etiqueta.",
+      "where": "src/routes/search.fud",
+      "at": 46
+    },
+    "cfc38523": {
+      "source": "Se pinta entero en el servidor. El buscador de un sitio envía y lleva a los resultados sin JavaScript. La cruz, <0>search</0> y <1>.wait</1> sí lo usan. Su código se ejecuta cuando alguien lo toca, <2>no al cargar la página</2>.",
+      "translation": "Se pinta entero en el servidor. El buscador de un sitio envía y lleva a los resultados sin JavaScript. La cruz, <0>search</0> y <1>.wait</1> sí lo usan. Su código se ejecuta cuando alguien lo toca, <2>no al cargar la página</2>.",
+      "where": "src/routes/search.fud",
+      "at": 47
+    },
+    "fe461299": {
+      "source": "<0>La tarea</0>: preguntar al servidor sin que una respuesta vieja pise a la nueva.",
+      "translation": "<0>La tarea</0>: preguntar al servidor sin que una respuesta vieja pise a la nueva.",
+      "where": "src/routes/search.fud",
+      "at": 48
+    },
+    "e4c351e2": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/search.fud",
+      "at": 49
+    },
+    "218c0378": {
+      "source": "<0>Los datos de la página</0>: leer la búsqueda en el servidor.",
+      "translation": "<0>Los datos de la página</0>: leer la búsqueda en el servidor.",
+      "where": "src/routes/search.fud",
+      "at": 50
+    },
+    "3a76c515": {
+      "source": "<0>Idiomas y URLs</0>: qué enlaces reciben el prefijo del idioma.",
+      "translation": "<0>Idiomas y URLs</0>: qué enlaces reciben el prefijo del idioma.",
+      "where": "src/routes/search.fud",
+      "at": 51
+    }
+  }
+}

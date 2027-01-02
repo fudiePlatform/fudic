@@ -147,7 +147,7 @@ describe('the emitted text', () => {
 
   it('the row renews its child only when a parameter really changed', () => {
     expect(client).toContain(
-      'u: (...$p) => { const $moved = [p].some(($x, $i) => $x !== $p[$i]); [p] = $p; $a(); if ($moved) $n2.u([, , (p).id, (p).nombre, (p).precio, "oferta"]); },',
+      'u: (...$p) => { const $moved = [p].some(($x, $i) => $x !== $p[$i]); [p] = $p; if ($moved) $n2.u([, , (p).id, (p).nombre, (p).precio, "oferta"]); },',
     );
   });
 
@@ -177,7 +177,7 @@ describe('the emitted text — a spread whose object moves', () => {
   const client = emitComponentClientModuleMapped(graph, graph.components.get('x-par')!).code;
 
   it('renews the whole payload in the update pass, as a moving .prop would (81)', () => {
-    expect(client).toMatch(/\$n0\.u\(\[, , \(item\)\.id, \(item\)\.nombre, \(item\)\.precio, \(item\)\.etiqueta\]\)/u);
+    expect(client).toMatch(/\$n0\.u\?\.\(\[, , \(item\)\.id, \(item\)\.nombre, \(item\)\.precio, \(item\)\.etiqueta\]\)/u);
     expect(client).not.toContain('$moved');
   });
 });

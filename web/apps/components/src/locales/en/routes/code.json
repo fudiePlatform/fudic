@@ -1,0 +1,292 @@
+{
+  "routes/code.fud": {
+    "64066961": {
+      "source": "Al escribir un carácter, el foco pasa a la casilla siguiente.",
+      "translation": "Typing a character moves the focus to the next box.",
+      "where": "src/routes/code.fud",
+      "at": 22
+    },
+    "65239801": {
+      "source": "Lo normal es comprobarlo en cuanto está entero, sin botón. Una función pregunta al servidor, y lo que está mal va en <0>.error</0>:",
+      "translation": "The usual thing is to check it as soon as it is whole, with no button. A function asks the server, and what is wrong goes in <0>.error</0>:",
+      "where": "src/routes/code.fud",
+      "at": 30
+    },
+    "15d83596": {
+      "source": "Código de un solo uso · Componentes de Fudic",
+      "translation": "One-time code · Fudic Components",
+      "where": "src/routes/code.fud",
+      "at": 0
+    },
+    "2a140689": {
+      "source": "El campo de Fudic para el código que llega en un mensaje: una casilla por carácter, se pega entero y avisa al completarse.",
+      "translation": "Fudic's field for the code that comes in a message: a box for each character, pasted whole, and it tells you when it is complete.",
+      "where": "src/routes/code.fud",
+      "at": 1
+    },
+    "7b108940": {
+      "source": "El código de un mensaje, con una casilla por carácter.",
+      "translation": "The code of a message, with a box for each character.",
+      "where": "src/routes/code.fud",
+      "at": 2
+    },
+    "e0004ae3": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/code.fud",
+      "at": 3
+    },
+    "b0d04805": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/code.fud",
+      "at": 4
+    },
+    "8f6ef5d8": {
+      "source": "Cuándo usarlo",
+      "translation": "When to use it",
+      "where": "src/routes/code.fud",
+      "at": 5
+    },
+    "70433e46": {
+      "source": "Escribir, pegar y copiar",
+      "translation": "Typing, pasting and copying",
+      "where": "src/routes/code.fud",
+      "at": 6
+    },
+    "6541b639": {
+      "source": "Cuándo avisa",
+      "translation": "When it tells you",
+      "where": "src/routes/code.fud",
+      "at": 7
+    },
+    "2a528031": {
+      "source": "Letras",
+      "translation": "Letters",
+      "where": "src/routes/code.fud",
+      "at": 8
+    },
+    "ae9cdfd8": {
+      "source": "Con un formulario de fudic",
+      "translation": "With a fudic form",
+      "where": "src/routes/code.fud",
+      "at": 9
+    },
+    "c2aee821": {
+      "source": "Sin él",
+      "translation": "Without it",
+      "where": "src/routes/code.fud",
+      "at": 10
+    },
+    "56a9ff28": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/code.fud",
+      "at": 11
+    },
+    "4e888359": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/code.fud",
+      "at": 12
+    },
+    "0b016e34": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/code.fud",
+      "at": 13
+    },
+    "04b523c4": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/code.fud",
+      "at": 14
+    },
+    "a5e0089c": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/code.fud",
+      "at": 15
+    },
+    "ac12a32f": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/code.fud",
+      "at": 16
+    },
+    "9c622594": {
+      "source": "Código de un solo uso",
+      "translation": "One-time code",
+      "where": "src/routes/code.fud",
+      "at": 17
+    },
+    "a1ab70ad": {
+      "source": "El primero pregunta al servidor al rellenar la última casilla. El código bueno es 471100: prueba con otro para ver el error. El segundo es un vale con letras, en un formulario de fudic.",
+      "translation": "The first one asks the server when the last box is filled. The right code is 471100: try another one to see the error. The second is a voucher with letters, in a fudic form.",
+      "where": "src/routes/code.fud",
+      "at": 18
+    },
+    "04f532c0": {
+      "source": "Para un código que llega por SMS o que da una aplicación de autenticación.",
+      "translation": "For a code that comes by SMS or that an authenticator app gives.",
+      "where": "src/routes/code.fud",
+      "at": 19
+    },
+    "fae2403d": {
+      "source": "No para un teléfono ni para una tarjeta. Esos van en <0>un campo de texto</0>.",
+      "translation": "Not for a phone number or a card. Those go in <0>a text field</0>.",
+      "where": "src/routes/code.fud",
+      "at": 20
+    },
+    "96f94fb9": {
+      "source": "No para una contraseña.",
+      "translation": "Not for a password.",
+      "where": "src/routes/code.fud",
+      "at": 21
+    },
+    "94a91d25": {
+      "source": "El código se puede pegar en cualquier casilla. Se reparte entero, aunque traiga espacios o guiones.",
+      "translation": "The code can be pasted in any box. All of it is written, even with spaces or hyphens.",
+      "where": "src/routes/code.fud",
+      "at": 23
+    },
+    "7f4d1c1f": {
+      "source": "Al copiar en una casilla se copia el código completo.",
+      "translation": "Copying in one box copies the whole code.",
+      "where": "src/routes/code.fud",
+      "at": 24
+    },
+    "4abf886a": {
+      "source": "Borrar en una casilla vacía borra la anterior.",
+      "translation": "Backspace in an empty box deletes the one before.",
+      "where": "src/routes/code.fud",
+      "at": 25
+    },
+    "32c1a2bd": {
+      "source": "No se puede saltar a una casilla dejando huecos detrás.",
+      "translation": "You cannot jump to a box leaving gaps behind.",
+      "where": "src/routes/code.fud",
+      "at": 26
+    },
+    "640071f1": {
+      "source": "Todas las casillas son un solo campo. Su valor es el código.",
+      "translation": "All the boxes are one field. Its value is the code.",
+      "where": "src/routes/code.fud",
+      "at": 27
+    },
+    "b7efbc4a": {
+      "source": "<0>complete</0>: al rellenar la última casilla. <1>$value</1> es el código.",
+      "translation": "<0>complete</0>: when the last box is filled. <1>$value</1> is the code.",
+      "where": "src/routes/code.fud",
+      "at": 28
+    },
+    "d3492ae2": {
+      "source": "<0>change</0>: una sola vez, al completarse o al salir del campo con un valor nuevo. No avisa en cada casilla.",
+      "translation": "<0>change</0>: only once, when it is complete or when you leave the field with a new value. It does not fire on each box.",
+      "where": "src/routes/code.fud",
+      "at": 29
+    },
+    "02d2e26a": {
+      "source": "Sin nada, solo admite números. Con <0>.letters</0> admite letras también, y las escribe en mayúscula. <1>.length</1> dice cuántas casillas hay. En un móvil caben hasta ocho.",
+      "translation": "By default it only takes digits. With <0>.letters</0> it takes letters too, and writes them as capitals. <1>.length</1> says how many boxes there are. Up to eight fit on a phone.",
+      "where": "src/routes/code.fud",
+      "at": 31
+    },
+    "ee26ba19": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "The form is <0>declared once</0>, with its rules and the function that receives it:",
+      "where": "src/routes/code.fud",
+      "at": 32
+    },
+    "0c5322f6": {
+      "source": "<0>known-voucher</0> es <1>una regla propia</1> que solo corre en el servidor. Si falla, su texto sale debajo del campo, como cualquier otro error.",
+      "translation": "<0>known-voucher</0> is <1>a rule of your own</1> that only runs on the server. When it fails, its text shows under the field, as any other error.",
+      "where": "src/routes/code.fud",
+      "at": 33
+    },
+    "683fe0f7": {
+      "source": "Escribe su <0>name</0> en <1><fud-code></1>, sin punto. El código viaja con el formulario, y <2>reset</2> lo devuelve al inicial.",
+      "translation": "Write its <0>name</0> on <1><fud-code></1>, without a dot. The code travels with the form, and <2>reset</2> puts back the first one.",
+      "where": "src/routes/code.fud",
+      "at": 34
+    },
+    "b9f33c7b": {
+      "source": "Con <0>.required</0>, el navegador no deja enviarlo vacío. Tampoco deja enviarlo a medias.",
+      "translation": "With <0>.required</0>, the browser does not send it empty. It does not send it half written either.",
+      "where": "src/routes/code.fud",
+      "at": 35
+    },
+    "d02436fd": {
+      "source": "Lo que diga tu página va en <0>.error</0>, y se quita en cuanto se edita.",
+      "translation": "What your page says goes in <0>.error</0>, and goes away as soon as it is edited.",
+      "where": "src/routes/code.fud",
+      "at": 36
+    },
+    "fc330845": {
+      "source": "Sin formulario, recoge el código en <0>complete</0>.",
+      "translation": "Without a form, take the code on <0>complete</0>.",
+      "where": "src/routes/code.fud",
+      "at": 37
+    },
+    "a1bd4d3a": {
+      "source": "Es un grupo con su etiqueta. La ayuda y el error se leen con él.",
+      "translation": "It is a group with its label. The help and the error are read with it.",
+      "where": "src/routes/code.fud",
+      "at": 38
+    },
+    "bb767994": {
+      "source": "Cada casilla dice cuál es: «Dígito 2 de 6».",
+      "translation": "Each box says which one it is: “Digit 2 of 6”.",
+      "where": "src/routes/code.fud",
+      "at": 39
+    },
+    "e9022a44": {
+      "source": "El tabulador para una sola vez. Las flechas mueven de una casilla a otra.",
+      "translation": "The Tab key stops only once. The arrows move from one box to another.",
+      "where": "src/routes/code.fud",
+      "at": 40
+    },
+    "dbdb6b6b": {
+      "source": "El móvil puede rellenar el código desde el mensaje, con <0>autocomplete=\"one-time-code\"</0>.",
+      "translation": "A phone can fill in the code from the message, with <0>autocomplete=\"one-time-code\"</0>.",
+      "where": "src/routes/code.fud",
+      "at": 41
+    },
+    "fbe5186d": {
+      "source": "Pegar nunca se bloquea. Así cumple el criterio 3.3.8 de las WCAG: entrar sin memorizar ni copiar a mano.",
+      "translation": "Pasting is never blocked. This meets WCAG criterion 3.3.8: signing in without memorising or copying by hand.",
+      "where": "src/routes/code.fud",
+      "at": 42
+    },
+    "d3242416": {
+      "source": "Se pinta entero en el servidor. Su código se ejecuta cuando alguien lo toca, <0>no al cargar la página</0>. Lo que se escriba o se pegue en la primera casilla antes de que llegue se guarda, y se reparte después.",
+      "translation": "It is painted whole on the server. Its code runs when somebody touches it, <0>not when the page loads</0>. What is typed or pasted in the first box before it arrives is kept, and spread afterwards.",
+      "where": "src/routes/code.fud",
+      "at": 43
+    },
+    "1690b8e2": {
+      "source": "<0>Funciones de servidor</0>: declararlas y llamarlas desde la página.",
+      "translation": "<0>Server functions</0>: declaring them, and calling them from the page.",
+      "where": "src/routes/code.fud",
+      "at": 44
+    },
+    "9729676b": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
+      "where": "src/routes/code.fud",
+      "at": 45
+    },
+    "ac9dd03b": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Rules</0>: the ones that come ready, and yours.",
+      "where": "src/routes/code.fud",
+      "at": 46
+    },
+    "e0672672": {
+      "source": "<0>Enviar un formulario</0>: qué pasa en el servidor y dónde salen sus errores.",
+      "translation": "<0>Submitting a form</0>: what happens on the server and where its errors appear.",
+      "where": "src/routes/code.fud",
+      "at": 47
+    }
+  }
+}

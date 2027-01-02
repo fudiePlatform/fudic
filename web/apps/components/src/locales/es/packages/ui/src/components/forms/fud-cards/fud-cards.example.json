@@ -1,0 +1,118 @@
+{
+  "fud-cards-example": {
+    "858e55ef": {
+      "source": "Basic",
+      "translation": "Básico",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 0
+    },
+    "d1c18299": {
+      "source": "5 € a month",
+      "translation": "5 € al mes",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 1
+    },
+    "b006b85e": {
+      "source": "For one person.",
+      "translation": "Para una persona.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 2
+    },
+    "403454ef": {
+      "source": "Pro",
+      "translation": "Pro",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 3
+    },
+    "c721aa2f": {
+      "source": "15 € a month",
+      "translation": "15 € al mes",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 4
+    },
+    "4eec43b8": {
+      "source": "For a team of up to ten.",
+      "translation": "Para un equipo de hasta diez.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 5
+    },
+    "dd0a816b": {
+      "source": "Company",
+      "translation": "Empresa",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 6
+    },
+    "23d74e63": {
+      "source": "Ask us",
+      "translation": "Pregúntanos",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 7
+    },
+    "c7fdfa71": {
+      "source": "As many as you are.",
+      "translation": "Todos los que seáis.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 8
+    },
+    "a6dc1afc": {
+      "source": "Breakfast",
+      "translation": "Desayuno",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 9
+    },
+    "3ae6964b": {
+      "source": "Until eleven.",
+      "translation": "Hasta las once.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 10
+    },
+    "de6d4d3d": {
+      "source": "Parking",
+      "translation": "Aparcamiento",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 11
+    },
+    "03bb48bc": {
+      "source": "Under the hotel.",
+      "translation": "Debajo del hotel.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 12
+    },
+    "b7822a87": {
+      "source": "Leave later",
+      "translation": "Salir más tarde",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 13
+    },
+    "9e4cb925": {
+      "source": "At four, and not at twelve.",
+      "translation": "A las cuatro, y no a las doce.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 14
+    },
+    "79c16b80": {
+      "source": "Plan",
+      "translation": "Plan",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 15
+    },
+    "2c97ead1": {
+      "source": "You can change it whenever you want.",
+      "translation": "Puedes cambiarlo cuando quieras.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 16
+    },
+    "678e8731": {
+      "source": "Extras",
+      "translation": "Extras",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 17
+    },
+    "a00cbb2f": {
+      "source": "Up to two.",
+      "translation": "Hasta dos.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 18
+    }
+  }
+}

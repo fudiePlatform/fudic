@@ -25,6 +25,7 @@ import {
   entryHalf,
   formAssociatedTags,
   isReactiveRoute,
+  routeHoldsControl,
   routeHydration,
   runsOnLoad,
   setsElementPropertyIn,
@@ -232,19 +233,13 @@ export function needsRuntime(
 }
 
 /**
- * `fud-eager` — the ONE list of tags that come up without a gesture (SDD-34 §4.5). It is a
- * flat list and not a map because it answers no question about composition: these tags are
- * defined and hydrated when the runtime installs, and nothing else is.
+ * `fud-eager` — the ONE list of tags that come up without a gesture: the ones that run something on
+ * load (SDD-39 §4.6). An effect is by definition what happens without anybody touching anything, so
+ * one that waits for a gesture is not an effect. It is the same for a component and for a route: a
+ * clock unhydrated paints the server's time and freezes, which is not «works worse».
  *
- * Acted on only where it means something: a tag that never hydrates has no chunk to bring
- * up early, so a `formassociated` component with no hookup at all is not listed. In
- * practice that set is empty — a control-component carries a `control` — and the filter is
- * what keeps the runtime from asking for a chunk that was never emitted.
- * Two reasons to be in it now, and the second is new (SDD-39 §4.6). A `formassociated`
- * component, as before. And anything whose `@code { @client }` calls `effect(...)`: an
- * effect is by definition what happens without anybody touching anything, so one that waits
- * for a gesture is not an effect. It vale for a component and for a route alike — the clock
- * of §6.21 unhydrated paints the server's time and freezes, which is not «works worse».
+ * A control-component is not here for being one: it is in `fud-controls`. Its `onConnect` does not
+ * bring it up either, because what it connects to is its form, and it comes up with it.
  *
  * Exported because the build asks the same question of a route: what a page hydrates at
  * load is what its head has to preload, graph and all (BUG-53 §4.3).
@@ -254,12 +249,14 @@ export function eagerTags(
   hydratable: ReadonlySet<string>,
   routeName?: string,
 ): readonly string[] {
+  const controls = formAssociatedTags(graph);
   return [
     ...new Set([
-      ...[...formAssociatedTags(graph)].filter((tag) => hydratable.has(tag)),
       ...allComponents(graph).flatMap((comp) =>
         // A native element's property is assigned on load or never (finding 60).
-        hydratable.has(comp.tag) && (runsOnLoad(codeOf(comp)) || setsElementPropertyIn(comp.source, templateOf(comp)))
+        hydratable.has(comp.tag) &&
+        ((controls.has(comp.tag) ? codeOf(comp).clientEffects : runsOnLoad(codeOf(comp))) ||
+          setsElementPropertyIn(comp.source, templateOf(comp)))
           ? [comp.tag]
           : [],
       ),
@@ -267,6 +264,22 @@ export function eagerTags(
       // everywhere else: it has no tag to be listed by.
       ...(routeName !== undefined && routeHydration(graph) === 'eager' ? [routeName] : []),
     ]),
+  ];
+}
+
+/**
+ * `fud-controls` — the control-components of the page, and the route by its name when it holds a
+ * `control` (decision 111). They come up on a gesture like the rest, and the runtime brings them up
+ * too when their form is sent: until then they add nothing to it and nobody checks them.
+ */
+export function controlTags(
+  graph: ComponentGraph,
+  hydratable: ReadonlySet<string>,
+  routeName?: string,
+): readonly string[] {
+  return [
+    ...[...formAssociatedTags(graph)].filter((tag) => hydratable.has(tag)),
+    ...(routeName !== undefined && routeHoldsControl(graph) ? [routeName] : []),
   ];
 }
 
@@ -336,10 +349,13 @@ export function writeMapConstants(
   const eager = eagerTags(graph, hydratable, routeName);
   const hasEager = eager.length > 0;
   if (hasEager) w.line(`const FUD_EAGER = ${JSON.stringify(eager)};`);
+  const controls = controlTags(graph, hydratable, routeName);
+  const hasControls = controls.length > 0;
+  if (hasControls) w.line(`const FUD_CONTROLS = ${JSON.stringify(controls)};`);
   const around = aroundTags(graph, hydratable, routeName);
   const hasAround = around.length > 0;
   if (hasAround) w.line(`const FUD_AROUND = ${JSON.stringify(around)};`);
-  return { hasTree, hasBus, hasEager, hasAround };
+  return { hasTree, hasBus, hasEager, hasControls, hasAround };
 }
 
 /** Which map constants a module actually declared — what the block emitter may reference. */
@@ -347,6 +363,7 @@ export interface PageMaps {
   readonly hasTree: boolean;
   readonly hasBus: boolean;
   readonly hasEager: boolean;
+  readonly hasControls: boolean;
   readonly hasAround: boolean;
 }
 
@@ -505,6 +522,7 @@ export function writeHydrationBlocks(w: CodeWriter, maps: PageMaps, ioc?: string
   if (maps.hasTree) w.line(`$w.raw(jsonScript('fud-tree', FUD_TREE));`);
   if (maps.hasBus) w.line(`$w.raw(jsonScript('fud-bus', FUD_BUS));`);
   if (maps.hasEager) w.line(`$w.raw(jsonScript('fud-eager', FUD_EAGER));`);
+  if (maps.hasControls) w.line(`$w.raw(jsonScript('fud-controls', FUD_CONTROLS));`);
   if (maps.hasAround) w.line(`$w.raw(jsonScript('fud-around', FUD_AROUND));`);
   if (route !== undefined) writeRouteBlocks(w, route);
   if (ioc !== undefined) writeIocBlocks(w, ioc);
@@ -546,6 +564,7 @@ function writePartsOpen(w: CodeWriter, maps: PageMaps, parts: string, ioc?: stri
     ...(maps.hasTree ? ['tree: FUD_TREE'] : []),
     ...(maps.hasBus ? ['bus: FUD_BUS'] : []),
     ...(maps.hasEager ? ['eager: FUD_EAGER'] : []),
+    ...(maps.hasControls ? ['controls: FUD_CONTROLS'] : []),
     ...(maps.hasAround ? ['around: FUD_AROUND'] : []),
     ...(route === undefined ? [] : [`route: ${JSON.stringify(route.name)}`]),
     // Nothing empty is written (§3.5): a `data` with only `later` fields is all in `fields`.

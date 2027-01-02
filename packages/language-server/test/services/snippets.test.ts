@@ -294,6 +294,15 @@ describe('snippetsAt — the <link> of fudic (BUG-43)', () => {
   });
 });
 
+describe('snippetsAt — the sprite of icons', () => {
+  it('is offered in the <head> of a layout, and of nothing else that has none open', () => {
+    expect(labelsAt(LAYOUT_HEAD)).toContain('preload-icons');
+    expect(labelsAt('<link rel="layout" href="./_layout.fud">\n<head>\n  <title>a</title>\n  |\n</head>\n<p>x</p>\n')).toContain('preload-icons');
+    for (const at of [LAYOUT, HOST, HOST_TOP, ROUTE_TOP]) expect(labelsAt(at)).not.toContain('preload-icons');
+    expect(SNIPPETS.find((s) => s.label === 'preload-icons')?.body).toBe('<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">');
+  });
+});
+
 describe('the catalogue', () => {
   it('offers nothing where the scope is none — a <style> body', () => {
     const source = '<head>\n  <style>\n    :host { |color: red }\n  </style>\n</head>\n' + HOST.replace('|', '');

@@ -1,0 +1,70 @@
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+
+@code {
+  /**
+   * Something is on its way, and nobody knows how long it takes: a ring that turns, in the colour
+   * of the text beside it. To someone who asks for less motion it fades in and out, and does not
+   * turn. It is decoration, and a screen reader skips it, unless `label` says what is coming.
+   */
+  const { size, label } = props<{
+    /** "sm" is 16 pixels, "md" 20 and "lg" 24. Without it, as big as the text beside it. */
+    size?: "sm" | "md" | "lg";
+    /** What is on its way, when no text beside it says so. Without it, screen readers skip the spinner. */
+    label?: string;
+  }>();
+}
+
+<head>
+  <style>
+    :host {
+      display: inline-block;
+      vertical-align: -0.125em;
+    }
+    /* Only transform and opacity move: the graphics card draws them, and the page does no work on
+       each frame. The box turns and not the drawing: inside an <svg> nothing is drawn apart. */
+    .ring {
+      display: flex;
+      animation: turn 0.8s linear infinite;
+    }
+    @keyframes turn {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring {
+        animation: fade 1.6s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes fade {
+      to {
+        opacity: 0.35;
+      }
+    }
+    circle {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+    }
+    .track {
+      opacity: 0.25;
+    }
+    .arc {
+      stroke-dasharray: 25 100;
+      stroke-linecap: round;
+    }
+  </style>
+</head>
+
+<fud-spinner aria-hidden=@(label === undefined || label === "" ? "true" : undefined)>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="svg">
+    <span
+      class="ring"
+      role=@(label !== undefined && label !== "" ? "progressbar" : undefined)
+      aria-label=@(label !== "" ? label : undefined)>
+      <fud-icon .size=@size>
+        <svg viewBox="0 0 24 24"><circle class="track" cx="12" cy="12" r="10" /><circle class="arc" cx="12" cy="12" r="10" pathLength="100" /></svg>
+      </fud-icon>
+    </span>
+  </template>
+</fud-spinner>

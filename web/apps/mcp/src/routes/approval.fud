@@ -58,12 +58,13 @@
 
 <h2 id="other">Aceptar, reabrir y terminar</h2>
 
-<p>El historial guarda tres cosas más. Las dos primeras las apunta el modelo solo cuando tú lo dices, y con tus palabras:</p>
+<p>El historial guarda cuatro cosas más. Las apunta el modelo solo cuando tú lo dices, salvo <code>done</code>:</p>
 
 <ul>
   <li><strong><code>accepted</code>.</strong> El cliente aceptó la pieza. Hace lo mismo que <a href="/docs/cli/accept"><code>fudic accept</code></a>.</li>
   <li><strong><code>reopened</code>.</strong> Pides cambiar una pieza terminada, y el texto dice por qué.</li>
   <li><strong><code>done</code>.</strong> La pieza pasó por todas sus fases.</li>
+  <li><strong><code>locked</code>.</strong> La cierras. Desde ese momento el modelo no puede escribir en ella ni volver a aprobarla: solo se abre si pides reabrirla.</li>
 </ul>
 
 <p>El historial de una pieza se lee también desde la terminal, sin el MCP, con <a href="/docs/cli/history"><code>fudic history</code></a>.</p>

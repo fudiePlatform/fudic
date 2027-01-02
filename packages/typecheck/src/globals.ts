@@ -13,6 +13,7 @@
 
 import { GLOBALS_DTS, GLOBALS_FILE_NAME } from '@fudic/language-core';
 import type * as ts from 'typescript';
+import { iconTypeOf } from './icons.js';
 import { snapshotOf } from './virtual-code.js';
 
 export { GLOBALS_DTS, GLOBALS_FILE_NAME };
@@ -21,7 +22,7 @@ export { GLOBALS_DTS, GLOBALS_FILE_NAME };
 export type GlobalsHost = Pick<
   ts.LanguageServiceHost,
   'getScriptFileNames' | 'getScriptSnapshot' | 'getScriptVersion' | 'fileExists' | 'readFile'
->;
+> & { getProjectVersion?(): string };
 
 /**
  * Make the ambient declarations of THIS server the ones the project typechecks against.
@@ -32,9 +33,24 @@ export type GlobalsHost = Pick<
  * Returns whether a file had to be added to the program, which is what the log line reports.
  * A project that already lists one gets its CONTENT replaced instead, and that is the point
  * below.
+ *
+ * `icons` names the icons of the project now: with it the declarations end with the type `Icon`,
+ * which is the project's own and no text can be compiled in for. Asked every time, so the type
+ * follows the folder; each new list is a new version of the file and of the project.
  */
-export function mountGlobals(host: GlobalsHost, root: string): boolean {
-  const snapshot = snapshotOf(GLOBALS_DTS);
+export function mountGlobals(host: GlobalsHost, root: string, icons?: () => readonly string[]): boolean {
+  const kept = { names: '', text: GLOBALS_DTS, snapshot: snapshotOf(GLOBALS_DTS) };
+  const current = (): typeof kept => {
+    if (icons === undefined) return kept;
+    const names = icons();
+    const key = `:${names.join(' ')}`;
+    if (key !== kept.names) {
+      kept.names = key;
+      kept.text = GLOBALS_DTS + iconTypeOf(names);
+      kept.snapshot = snapshotOf(kept.text);
+    }
+    return kept;
+  };
   const getScriptFileNames = host.getScriptFileNames.bind(host);
   const getScriptSnapshot = host.getScriptSnapshot.bind(host);
   const getScriptVersion = host.getScriptVersion.bind(host);
@@ -42,6 +58,7 @@ export function mountGlobals(host: GlobalsHost, root: string): boolean {
   // to defend against — TypeScript itself would not accept a host without them.
   const fileExists = host.fileExists.bind(host);
   const readFile = host.readFile.bind(host);
+  const getProjectVersion = host.getProjectVersion?.bind(host);
 
   // THE VERSION ON DISK DOES NOT GET A VOTE, and this is the lesson of BUG-23.
   //
@@ -69,11 +86,14 @@ export function mountGlobals(host: GlobalsHost, root: string): boolean {
   // Added to the program only when the project lists none: a name that is already a root file
   // must not appear twice, or every declaration in it becomes TS2300.
   if (mounting) host.getScriptFileNames = () => [...getScriptFileNames(), fileName];
-  host.getScriptSnapshot = (name) => (owned.has(name) ? snapshot : getScriptSnapshot(name));
-  // A constant version: the text is compiled in, so it can never change while the server runs.
-  host.getScriptVersion = (name) => (owned.has(name) ? '1' : getScriptVersion(name));
+  host.getScriptSnapshot = (name) => (owned.has(name) ? current().snapshot : getScriptSnapshot(name));
+  // The text is compiled in, so only the icons can change it while the server runs.
+  host.getScriptVersion = (name) => (owned.has(name) ? `1${current().names}` : getScriptVersion(name));
+  if (icons !== undefined && getProjectVersion !== undefined) {
+    host.getProjectVersion = () => `${getProjectVersion()}${current().names}`;
+  }
   host.fileExists = (name) => owned.has(name) || fileExists(name);
-  host.readFile = (name, encoding) => (owned.has(name) ? GLOBALS_DTS : readFile(name, encoding));
+  host.readFile = (name, encoding) => (owned.has(name) ? current().text : readFile(name, encoding));
 
   return mounting;
 }

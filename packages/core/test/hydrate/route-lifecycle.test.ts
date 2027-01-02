@@ -10,7 +10,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserDom } from '@fudic/dom';
 import { followPage } from '../../src/hydrate/page-life.js';
-import { installHydration } from '../../src/hydrate/install.js';
+import { installHydration } from './_install.js';
 import { signal } from '../../src/signal.js';
 import { publish, START_NOW, TestRegistry } from './_page.js';
 import type { RouteController } from '../../src/hydrate/chunks.js';

@@ -1,0 +1,28 @@
+{
+  "fud-fieldset-example": {
+    "3b6c0f6a": {
+      "source": "Address",
+      "translation": "Address",
+      "where": "../../../packages/ui/src/components/forms/fud-fieldset/fud-fieldset.example.fud",
+      "at": 0
+    },
+    "7bce2444": {
+      "source": "Where we take it.",
+      "translation": "Where we take it.",
+      "where": "../../../packages/ui/src/components/forms/fud-fieldset/fud-fieldset.example.fud",
+      "at": 1
+    },
+    "fd4c952c": {
+      "source": "Street",
+      "translation": "Street",
+      "where": "../../../packages/ui/src/components/forms/fud-fieldset/fud-fieldset.example.fud",
+      "at": 2
+    },
+    "c975a19e": {
+      "source": "City",
+      "translation": "City",
+      "where": "../../../packages/ui/src/components/forms/fud-fieldset/fud-fieldset.example.fud",
+      "at": 3
+    }
+  }
+}

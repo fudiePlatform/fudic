@@ -26,7 +26,8 @@
         <li><a href="#marker">formassociated</a></li>
         <li><a href="#bridge">El label: shadowrootreferencetarget</a></li>
         <li><a href="#label">El label va fuera</a></li>
-        <li><a href="#cost">Lo que cuesta</a></li>
+        <li><a href="#submit">Un botón que envía</a></li>
+        <li><a href="#cost">Cuándo se descarga</a></li>
         <li><a href="#mdn">El estándar, en MDN</a></li>
       </ul>
   </ui-toc>
@@ -92,9 +93,30 @@
 &lt;app-input id="email" control=@@userForm.email&gt;&lt;/app-input&gt;</code></pre>
 </ui-code>
 
-<h2 id="cost">Lo que cuesta</h2>
+<h2 id="submit">Un botón que envía</h2>
 
-<p>Un componente normal se hidrata en su primera interacción (<a href="/docs/reactivity/hydration">Hidratación</a>). Uno con <code>formassociated</code> se hidrata al cargar la página: sin su código no es un campo, así que no puede esperar. Úsalo solo cuando un campo lo necesite de verdad. Para lo demás, usa un <code>&lt;input&gt;</code> nativo.</p>
+<p>Un componente que envía su formulario no tiene valor: escribe <code>formassociated="submit"</code>. Fudic le da al formulario un botón nativo que nadie ve, así que también se envía con Intro, y pulsar el componente lo pulsa.</p>
+
+<ul>
+  <li>Con un <code>form</code> en el host, envía el formulario con ese <code>id</code>, aunque esté fuera de él.</li>
+  <li>Con <code>data-off</code> en el host, no envía nada. Es para un botón desactivado o que ya está enviando.</li>
+</ul>
+
+<h2 id="cost">Cuándo se descarga</h2>
+
+<p>Un campo sigue el principio de Fudic, como cualquier componente: <strong>su código se descarga cuando entra en pantalla, y se ejecuta cuando alguien lo toca</strong> (<a href="/docs/reactivity/hydration">Hidratación</a>). Hasta entonces, el usuario ya tiene en el HTML su etiqueta, su ayuda y su error.</p>
+
+<ui-note .kind="important">
+  <p><strong>No pongas en un campo nada del ciclo de vida</strong>: ni <code>onConnect</code>, ni <code>effect</code>, ni los hooks de hidratar. Con un <code>effect</code>, el campo se descarga y se ejecuta al cargar la página, aunque nadie lo toque.</p>
+  <p>No te hace falta. Unirlo a su formulario, validarlo, devolverlo a su valor inicial y quitar el error al editar lo hace ya la base de <code>@@fudic/forms</code>.</p>
+</ui-note>
+
+<ul>
+  <li><strong>Al enviar no se pierde nada.</strong> Si hay campos que nadie ha tocado, Fudic detiene el envío, los despierta y lo repite. Así todos se validan y todos viajan.</li>
+  <li><strong>La accesibilidad no espera.</strong> Si el nombre, la descripción o el estado del campo vienen de fuera (<code>&lt;label for&gt;</code>, <code>aria-*</code> o un <code>&lt;fieldset&gt;</code>), ese campo sí despierta al cargar la página. Hasta que despierta, un lector de pantalla lo leería sin ellos.</li>
+  <li><strong>Con la etiqueta dentro no hace falta despertarlo.</strong> Es otra razón para que un componente pinte su propia etiqueta.</li>
+  <li><strong>Si lees el formulario por tu cuenta</strong>, con <code>new FormData(form)</code> y sin enviarlo, faltan los campos que nadie ha tocado. Léelo en su <code>submit</code>.</li>
+</ul>
 
 <h2 id="mdn">El estándar, en MDN</h2>
 

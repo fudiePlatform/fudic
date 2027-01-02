@@ -48,6 +48,8 @@ export interface Aliases {
    * same tag adds no information.
    */
   slotsAliasOf(tag: string): string | undefined;
+  /** The module a tag's component is projected as, or `undefined` when the tag has no `<link>`. */
+  moduleOf(tag: string): string | undefined;
   /** `$L0` when a layout was imported, `undefined` otherwise. */
   readonly layout: string | undefined;
 }
@@ -89,6 +91,10 @@ export function emitImports(
     slotsAliasOf: (tag) => {
       const alias = aliases.get(tag);
       return alias === undefined ? undefined : `$S${alias.slice(2)}`;
+    },
+    moduleOf: (tag) => {
+      const href = registry.component(tag);
+      return href === undefined ? undefined : componentModuleSpecifier(href);
     },
     layout: layoutHref === undefined ? undefined : LAYOUT_ALIAS,
   };

@@ -1,0 +1,140 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-switch/demo-switch.fud">
+<link rel="component" href="@fudic/ui/forms/fud-switch.fud">
+
+<head>
+  <title>Interruptor · Componentes de Fudic</title>
+  <meta name="description" content="El interruptor de Fudic: un ajuste encendido o apagado que se aplica al momento y anuncia su estado al lector de pantalla.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Interruptor · Componentes de Fudic">
+  <meta property="og:description" content="Un ajuste que está encendido o apagado, y se aplica al momento.">
+  <meta property="og:url" content="https://fudic.dev/components/switch">
+  <meta property="og:site_name" content="Fudic">
+  <style>
+    .choice {
+      display: flex;
+      align-items: center;
+    }
+    .choice label {
+      margin: 0;
+    }
+  </style>
+</head>
+
+@section nav {
+  @render componentsNav("switch")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#page">En tu página</a></li>
+        <li><a href="#form">En un formulario</a></li>
+        <li><a href="#label">La etiqueta</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Interruptor</h1>
+
+<p class="lede">Un ajuste que está encendido o apagado, y se aplica al momento.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<p>Apaga «Avisos de seguridad» y guarda: el servidor dice que no, y el error sale en su interruptor y en el resumen, con un enlace a él.</p>
+
+<div class="live"><demo-switch></demo-switch></div>
+
+<ui-code>@render fudSwitchCode()</ui-code>
+
+<h2 id="page">En tu página</h2>
+<ul>
+  <li>Se usa como un <code>&lt;input type="checkbox"&gt;</code>: escucha su <code>change</code>, y <a href="/docs/template-syntax/events#value"><code>$value</code></a> dice si está encendido: <code>@@change=@@save($value)</code>.</li>
+  <li>Suelto, se aplica al momento. Para guardar cada cambio, dale una señal en <code>.checked</code> y llama al servidor con una <a href="/docs/server/task">tarea</a>. Si dice que no, devuelve la señal a como estaba, y el interruptor la sigue.</li>
+  <li>Cuando vuelve a su sitio ya no está mal: el motivo va en un texto de la página, con <code>role="status"</code>. <code>.error</code> es para lo que sigue mal, y se quita en cuanto alguien cambia el interruptor, como en <a href="/components/design#fields">los demás campos</a>.</li>
+</ul>
+
+<h2 id="form">En un formulario</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus valores, sus <a href="/docs/server/rules">reglas</a> y la función que lo recibe entero:</p>
+
+<ui-code .path="src/components/demo-switch/demo-switch.fudapi">@render settingsForm()</ui-code>
+
+<p>En la página solo se nombra. Los interruptores no necesitan código:</p>
+
+<ui-code><pre translate="no"><code>&lt;form control=@@settingsForm form:=@@saveSettings&gt;
+  &lt;fud-switch .label="Weekly summary" control=@@settingsForm.weekly&gt;&lt;/fud-switch&gt;
+  &lt;fud-switch .label="Security alerts" control=@@settingsForm.alerts&gt;&lt;/fud-switch&gt;
+  &lt;fud-submit&gt;Save&lt;/fud-submit&gt;
+  &lt;p role="status"&gt;@@(settingsForm.$sent() ? "Your settings are saved." : "")&lt;/p&gt;
+  &lt;fud-summary .issues=@@settingsForm.$issues()&gt;&lt;/fud-summary&gt;
+&lt;/form&gt;</code></pre></ui-code>
+
+<ul>
+  <li>Lo que el servidor rechaza sale en su interruptor, y también en <a href="/components/summary"><code>fud-summary</code></a>, con un enlace a él. El error ocupa el sitio de la ayuda, y nada se mueve.</li>
+  <li><a href="/docs/reference/forms#send"><code>$sent()</code></a> dice que se guardó, hasta que cambias algo o vuelves a enviar.</li>
+  <li>En un formulario que no es de fudic, escribe su <code>name</code> en <code>&lt;fud-switch&gt;</code>. Encendido envía <code>on</code>, o lo que digas en <code>.value</code>. Apagado no envía nada, como una casilla. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.</li>
+  <li>No tiene <code>.required</code>: apagado es una respuesta tan buena como encendido. Para algo que hay que aceptar, usa una casilla.</li>
+</ul>
+
+<h2 id="label">La etiqueta</h2>
+<ul>
+  <li>Con <code>.label</code> la pinta el interruptor. Di lo que se enciende, y no cambies el texto con el estado.</li>
+  <li>Si la necesitas en otro sitio, escríbela tú: <code>&lt;label for="news"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-switch&gt;</code>. El interruptor no pinta ninguna.</li>
+</ul>
+
+<p>Una etiqueta tuya la colocas tú. Para ponerla al lado y a la misma altura, basta con una fila:</p>
+
+<div class="live">
+  <div class="choice">
+    <fud-switch id="news" name="news"></fud-switch>
+    <label for="news">Novedades <small>(una vez al mes)</small></label>
+  </div>
+</div>
+
+<ui-code><pre translate="no"><code>&lt;div class="choice"&gt;
+  &lt;fud-switch id="news" name="news"&gt;&lt;/fud-switch&gt;
+  &lt;label for="news"&gt;News &lt;small&gt;(once a month)&lt;/small&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  .choice &#123;
+    display: flex;
+    align-items: center;
+  &#125;
+  .choice label &#123;
+    margin: 0;
+  &#125;
+&lt;/style&gt;</code></pre></ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>El lector de pantalla lo anuncia como interruptor, con su etiqueta y su estado.</li>
+  <li>También lee la ayuda y, cuando lo hay, el error.</li>
+  <li>Cambia con la barra espaciadora, y también al pulsar su etiqueta.</li>
+  <li>El estado no depende solo del color: la bola cambia de lado.</li>
+  <li>Un dedo tiene 44 × 44 píxeles para pulsarlo, aunque se dibuje más bajo.</li>
+</ul>
+
+@render fudSwitchContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+  <li><a href="/docs/server/task">task</a>: una llamada con su espera, su mensaje y cómo deshacerla.</li>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+  <li><a href="/docs/forms/form-associated">Controles form-associated</a>: cómo se hace un campo como este.</li>
+  <li><a href="/docs/server/middlewares#csrf">Middlewares y cadena</a>: <code>csrf</code>, para que otra web no llame a tus funciones con la sesión del usuario.</li>
+</ul>

@@ -24,7 +24,7 @@
 
 import { allComponents, componentOf, type ComponentGraph, type DocumentGraph, type ResolvedComponent } from './resolve.js';
 import type { ElementNode, HtmlContent } from '../html/index.js';
-import { bridgeOf, classifyAttribute, isFormAssociated, shadowOptionsOf, type ShadowOptions } from '../binding/index.js';
+import { bridgeOf, classifyAttribute, isFormAssociated, sendsForm, shadowOptionsOf, type ShadowOptions } from '../binding/index.js';
 import { blocksOf, collectTemplateJs } from './constructs.js';
 import { storeImports } from './stores.js';
 import { codeOf, codeOfDocument, type ExtractedCode } from './oxc-code.js';
@@ -205,6 +205,7 @@ export function isIntrinsicallyHydratable(comp: ResolvedComponent): boolean {
     code.clientRuns ||
     code.di.some((d) => d.kind === 'inject') ||
     hasHookup(comp) ||
+    (comp.doc.template !== undefined && sendsForm(comp.doc.template)) ||
     passesFunctionIn(comp.source, comp.doc.host === undefined ? templateOf(comp) : [comp.doc.host], code.clientFunctions) ||
     setsElementPropertyIn(comp.source, templateOf(comp)) ||
     viewReadsIn(comp.source, templateOf(comp), storeImports(comp))
@@ -302,12 +303,8 @@ function walkElementsInBlocks(
 /**
  * The tags of the graph marked `formassociated` (decision 111) — the control-components.
  *
- * They are the ONE exception to gesture-driven hydration (SDD-17): their JavaScript is
- * downloaded and run when the runtime installs, before anything is touched. A form-associated
- * component half-raised — defined but stateless, or not defined at all — is not labelable,
- * contributes nothing to a `FormData` and has no validity, and that is worse than a few
- * kilobytes. The list is bounded by the marker and by nothing else, which is what keeps the
- * exception an exception (SDD-34 §4.5, §6.16).
+ * Until one is up it adds nothing to a `FormData` and has no validity. Neither is asked of it before
+ * its form is sent, so that is when the runtime makes sure it is up (`fud-controls`), and not on load.
  */
 export function formAssociatedTags(graph: ComponentGraph): ReadonlySet<string> {
   const marked = new Set<string>();
@@ -540,12 +537,10 @@ export function isReactiveRoute(graph: ComponentGraph): boolean {
 /**
  * How a route comes up: on a gesture, or at install (SDD-39 §4.6).
  *
- * Two exceptions to the gesture, and both already existed. A `control` comes up at install
- * because a form-associated element half-raised is not labelable, adds nothing to a
- * `FormData` and has no validity (SDD-34 §4.5). An `effect` comes up at install because an
- * effect is by definition what happens without anybody touching anything, so an effect that
- * waits for a gesture is not an effect — a clock that only starts when you click it is not
- * running late, it is not a clock.
+ * One exception to the gesture: what runs on load. An `effect` is by definition what happens
+ * without anybody touching anything, so an effect that waits for a gesture is not an effect — a
+ * clock that only starts when you click it is not running late, it is not a clock. A route with a
+ * `control` waits like a component with one, and comes up when its form is sent (`fud-controls`).
  */
 export function routeHydration(graph: ComponentGraph): 'gesture' | 'eager' {
   const entry = entryHalf(graph);
@@ -555,9 +550,14 @@ export function routeHydration(graph: ComponentGraph): 'gesture' | 'eager' {
   const eager =
     runsOnLoad(entry.code) ||
     layouts.some((l) => runsOnLoad(codeOfDocument(l.source, l.doc))) ||
-    hasControlIn(graph.entrySource, entry.roots) ||
     setsElementPropertyIn(graph.entrySource, entry.roots);
   return eager ? 'eager' : 'gesture';
+}
+
+/** Whether the route binds a `control` in its own markup: its form is not whole until it is up. */
+export function routeHoldsControl(graph: ComponentGraph): boolean {
+  const entry = entryHalf(graph);
+  return entry !== undefined && hasControlIn(graph.entrySource, entry.roots);
 }
 
 /** The hooks whose moment is the page loading: they cannot wait for a gesture. */
@@ -632,4 +632,13 @@ export function memberSources(
     }
   });
   return out;
+}
+
+/**
+ * The tags of the graph that hydrate for what somebody hands them, and not for what they are: the
+ * ones a page can do without (`page-level.ts`).
+ */
+export function inducedTags(graph: ComponentGraph): ReadonlySet<string> {
+  const own = new Set(allComponents(graph).flatMap((comp) => (isIntrinsicallyHydratable(comp) ? [comp.tag] : [])));
+  return new Set([...hydratableTags(graph)].filter((tag) => !own.has(tag)));
 }

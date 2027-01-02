@@ -1,0 +1,123 @@
+component fud-button
+
+criterion its-text-is-its-name
+  given
+    props text
+  then
+    visible role:button/"Save"
+
+# It is HTML and CSS: a page of buttons downloads nothing for them.
+criterion it-needs-no-code
+  given
+    props text
+  then
+    visible fud-button
+    needs-no-code fud-button
+
+criterion medium-is-big-enough-for-a-finger
+  given
+    props text
+  then
+    min-height role:button 44
+
+# Drawn small, pressed as big as the others: a finger needs 44 by 44 pixels.
+criterion small-is-pressed-as-easily-as-the-others
+  given
+    props small
+  then
+    min-height role:button 32
+    press-area role:button 44
+
+criterion a-small-icon-alone-is-pressed-as-easily-too
+  given
+    props small-icon-alone
+  then
+    press-area role:button/"Add" 44
+
+criterion large-is-52-pixels-high
+  given
+    props large
+  then
+    min-height role:button 52
+
+criterion an-icon-goes-before-the-text
+  given
+    props start
+  then
+    slotted svg start
+    visible svg
+    visible role:button/"Add"
+
+criterion an-icon-goes-after-the-text
+  given
+    props end
+  then
+    slotted svg end
+    visible svg
+    visible role:button/"Next"
+
+criterion an-icon-alone-is-named-by-its-label
+  given
+    props icon-alone
+  then
+    visible svg
+    visible role:button/"Add"
+
+criterion an-icon-alone-is-as-wide-as-high
+  given
+    props icon-alone
+  then
+    min-width role:button 44
+    min-height role:button 44
+
+criterion disabled-it-cannot-be-used
+  given
+    props disabled
+  then
+    disabled role:button/"Save"
+
+# Loading is not disabled: whoever pressed it with the keyboard stays where they were.
+criterion loading-it-keeps-the-focus
+  given
+    props loading
+  when
+    focus role:button/"Save"
+  then
+    focused role:button/"Save"
+    attribute role:button/"Save" aria-disabled "true"
+
+# The page draws the wait as it likes: the button has no spinner of its own.
+criterion loading-it-shows-what-the-page-puts-at-the-start
+  given
+    props loading
+  then
+    visible i
+    visible role:button/"Save"
+
+criterion loading-screen-readers-are-told
+  given
+    props loading
+  then
+    text role:status "Loading"
+
+criterion loading-is-told-in-the-language-of-the-page
+  given
+    props loading-in-spanish
+  then
+    text role:status "Guardando"
+
+criterion a-block-button-takes-the-whole-width
+  given
+    viewport 400 600
+    props block
+  then
+    min-width role:button 360
+
+# Its corners are gone, and a finger that lands where they were still presses it.
+criterion round-with-an-icon-alone-is-a-circle
+  given
+    props round
+  then
+    circle role:button
+    min-width role:button 44
+    press-area role:button 44

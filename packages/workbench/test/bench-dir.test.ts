@@ -27,6 +27,7 @@ describe('the workbench folder', () => {
     // Every page of the bench links it (SDD-88): a document whose body is the route's markup.
     expect(readFileSync(join(dir, BENCH_LAYOUT_FILE), 'utf8')).toBe(BENCH_LAYOUT);
     expect(BENCH_LAYOUT).toContain('@RenderHead()');
+    expect(BENCH_LAYOUT).toContain('href="fudic:icons"');
     expect(BENCH_LAYOUT).toContain('@RenderBody()');
     expect(BENCH_LAYOUT).toContain('<script type="module" src="fudic:runtime"></script>');
   });

@@ -1,0 +1,20 @@
+form planForm
+  plan  str = ""
+    required  "Choose a plan."
+
+# Receives the plan.
+post choosePlan
+  form planForm
+
+form roomForm
+  extras  str[]
+    required      "Choose at least one."
+    max-length 3  "Three at most."
+
+type Room
+  extras  str[]
+
+# Receives the extras, and answers with them.
+post addExtras
+  form roomForm
+  -> Room

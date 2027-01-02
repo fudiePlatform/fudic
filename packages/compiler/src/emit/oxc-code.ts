@@ -30,6 +30,8 @@ import {
 } from './constructs.js';
 import type { Anchor } from './writer.js';
 import { formSendDiagnostics } from './controls.js';
+import { iconFacts, type IconFacts } from './icon-facts.js';
+import { formFills, type FormFill } from './form-fill.js';
 import { deferredSpans, serverCut } from './server-cut.js';
 import {
   changeableBindings,
@@ -92,6 +94,11 @@ export interface Prop {
    * rest are the keys of `T` nobody named, and a `T` this file cannot read names none.
    */
   readonly rest?: string;
+  /**
+   * The JSDoc of the key in `T`, delimiters included, in SOURCE coordinates: the one before the
+   * member, or the one after its type, where the formatter may park it. Absent when it has none.
+   */
+  readonly doc?: Span;
 }
 
 /**
@@ -256,6 +263,14 @@ export interface NeutralStatement {
   readonly provides: boolean;
 }
 
+/** `personForm.$set(data.person)` at the top level: what the server fills the form with to paint. */
+export interface FillStatement extends Pick<FormFill, 'local' | 'name' | 'partial'> {
+  /** The value, as the author wrote it. */
+  readonly text: string;
+  /** Where the statement starts in the `.fud`. */
+  readonly at: number;
+}
+
 /**
  * One top-level statement of `@client`, and where it came from.
  *
@@ -393,6 +408,8 @@ export interface ExtractedCode {
    * beside them would declare the same name twice.
    */
   readonly neutral: readonly NeutralStatement[];
+  /** What fills a form before the server paints with it, in source order. */
+  readonly fills: readonly FillStatement[];
   /** The parsed JS of the template. Empty for a document with no renderable tree. */
   readonly template: TemplateJs;
   /**
@@ -517,6 +534,8 @@ export interface ExtractedCode {
    * that names this tag.
    */
   readonly providers: ZoneCode;
+  /** What this `@code` says about the icons of the guide: the props that take one, and from where. */
+  readonly icons: IconFacts;
   /**
    * What Oxc had to say about this `@code`, already in source coordinates (BUG-13 §5.3).
    *
@@ -655,7 +674,19 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
   // cut, which both sides evaluate; everything else to the client's. A layout has no cut: its
   // `@code` only declares props, and whatever else it holds is `FUD0700`'s to say.
   const sliced = doc.type !== 'layout-document' && parts.length > 0;
-  const cut = sliced ? cutOf(ids, fragments, doc, result.value.ast) : undefined;
+  const written = ids.flatMap((id) => {
+    const root = result.value.ast(id);
+    return Array.isArray(root) ? (root as OxcNode[]) : [root as OxcNode];
+  });
+  const filling = sliced ? formFills(written) : new Map<OxcNode, FormFill>();
+  const fills = [...filling].map(([stmt, { local, name, partial, value }]): FillStatement => ({
+    local,
+    name,
+    partial,
+    text: source.slice(map(value.start), map(value.end)),
+    at: map(stmt.start),
+  }));
+  const cut = sliced ? cutOf(written, [...filling.values()].flatMap((f) => [f.form, f.value]), fragments, doc, result.value.ast) : undefined;
   for (const id of ids) {
     const root = result.value.ast(id);
     const stmts = Array.isArray(root) ? (root as OxcNode[]) : [root as OxcNode];
@@ -673,6 +704,9 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
       // as a cell (SDD-60 §4.8).
       if (sliced && zone === 'neutral' && signals.length > reactives && remaining?.length === 0) zone = 'client';
       allStatements.push(stmt);
+      // A page's is the server's alone: the browser finds the form filled. Run again when the page
+      // comes up, long after its fields did, it would undo what the user has typed in them.
+      if (doc.type === 'route-document' && filling.has(stmt)) continue;
       if (zone === 'client') {
         clientStatements.push(stmt);
         continue;
@@ -691,8 +725,13 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
   };
   // The whole `@code`: every name of it is the browser's (FUD0290). The
   // import of `@fudic/i18n` aside: the expansion of translations writes `$message` and
-  // `$href` into it, and any other import that brings a `$` name is the author's.
-  checkReservedPrefix(sliced ? allStatements.filter((s) => !isI18nImport(s)) : clientStatements, map, own);
+  // `$href` into it, and calls them wherever a `t()` was. Any other `$` name is the author's.
+  checkReservedPrefix(
+    sliced ? allStatements.filter((s) => !isI18nImport(s)) : clientStatements,
+    new Set(allStatements.filter(isI18nImport).flatMap((s) => topImports(s))),
+    map,
+    own,
+  );
 
   // `form:=` that cannot send, said HERE and not by the client chunk: a route whose only
   // client-side thing is a broken `form:=` has no chunk at all, and the error would vanish.
@@ -754,6 +793,7 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
     signals,
     client,
     neutral,
+    fills,
     template,
     // A reassigned binding the markup reads sits in the cut, not in the client's
     // statements, and it is the browser's all the same (SDD-60 §4.8).
@@ -808,6 +848,7 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
         rewritten,
       ),
     ),
+    icons: iconFacts(allStatements, props, (node) => source.slice(map(node.start), map(node.end))),
     diagnostics: [...result.diagnostics, ...own],
   };
 }
@@ -961,12 +1002,19 @@ function effectCalls(stmt: OxcNode): readonly OxcNode[] {
  */
 function checkReservedPrefix(
   statements: readonly OxcNode[],
+  ours: ReadonlySet<string>,
   map: MapOffset,
   out: Diagnostic[],
 ): void {
   for (const id of reservedIdentifiers(statements)) {
+    if (ours.has(name(id))) continue;
     out.push(FUD0290({ span: { start: map(id.start), end: map(id.end) }, name: name(id) }));
   }
+}
+
+/** The names an import brings to the file. */
+function topImports(statement: OxcNode): readonly string[] {
+  return fieldArray(statement, 'specifiers').map((one) => name(field(one, 'local') as OxcNode));
 }
 
 /** Whether a statement is the `import … from '@fudic/i18n'` the expansion of translations writes. */
@@ -1212,18 +1260,16 @@ function readClientStatement(
  * on both sides.
  */
 function cutOf(
-  ids: readonly number[],
+  statements: readonly OxcNode[],
+  /** What the statements that fill a form read: they run to paint, and no markup names them. */
+  filling: readonly OxcNode[],
   fragments: ReadonlyMap<string, number>,
   doc: CodeDocument,
   ast: (id: number) => OxcNode | readonly OxcNode[],
 ): ReadonlySet<OxcNode> {
-  const statements = ids.flatMap((id) => {
-    const root = ast(id);
-    return Array.isArray(root) ? (root as OxcNode[]) : [root as OxcNode];
-  });
   const functions = topLevelFunctions(statements);
   const deferred = deferredSpans(templateRootsOf(doc));
-  const seeds: (OxcNode | readonly OxcNode[])[] = [];
+  const seeds: (OxcNode | readonly OxcNode[])[] = [...filling];
   for (const [key, id] of fragments) {
     if (deferred.has(key)) continue;
     const root = ast(id);
@@ -1901,6 +1947,27 @@ interface DeclaredMember {
   readonly channel?: 'signal' | 'fn';
   /** The annotation's own source, when the key carries one. See `Prop.type`. */
   readonly type?: string;
+  /** Its JSDoc. See `Prop.doc`. */
+  readonly doc?: Span;
+}
+
+/**
+ * The JSDoc of a member of `T`: what only whitespace separates from its start, or else the last
+ * thing written in it, before the `;` or the `,` that ends it. Read from the source, because Oxc
+ * leaves the comments out of its tree.
+ */
+function memberDocOf(member: OxcNode, source: string, map: MapOffset): Span | undefined {
+  const start = map(member.start);
+  const written = source.slice(start, map(member.end)).replace(/[\s;,]+$/u, '').length;
+  return docEndingAt(source, source.slice(0, start).trimEnd().length) ?? docEndingAt(source, start + written, start);
+}
+
+/** The JSDoc that ends exactly at `end` and opens after `from`, when it says something. */
+function docEndingAt(source: string, end: number, from = 0): Span | undefined {
+  if (!source.startsWith('*/', end - 2)) return undefined;
+  const open = source.lastIndexOf('/*', end - 3);
+  if (open < from || !/^\/\*\*[\s*]*[^\s*]/u.test(source.slice(open, end - 2))) return undefined;
+  return span(open, end);
 }
 
 /** The type `Signal<T>` is written as. By NAME, because this pass reads an AST, not types. */
@@ -1963,8 +2030,10 @@ function declaredMembers(
     if (!is(member, 'TSPropertySignature') || !is(key, 'Identifier')) continue;
     const channel = channelOf(member);
     const type = typeSourceOf(member, source, map);
+    const doc = memberDocOf(member, source, map);
     out.set(name(key), {
       required: member['optional'] !== true,
+      ...(doc === undefined ? {} : { doc }),
       ...(type === undefined ? {} : { type }),
       ...(channel === undefined ? {} : { channel }),
     });
@@ -1998,6 +2067,7 @@ function readRest(
       rest: name(argument),
       ...(member.type === undefined ? {} : { type: member.type }),
       ...(member.channel === undefined ? {} : { channel: member.channel }),
+      ...(member.doc === undefined ? {} : { doc: member.doc }),
     });
   }
 }
@@ -2017,13 +2087,14 @@ function readProp(
   const optional = member === undefined || !member.required;
   const channel = member?.channel === undefined ? {} : { channel: member.channel };
   const type = member?.type === undefined ? {} : { type: member.type };
+  const doc = member?.doc === undefined ? {} : { doc: member.doc };
   const value = field(property, 'value');
   const at = span(map(property.start), map(property.end));
   if (value && is(value, 'AssignmentPattern')) {
     const right = field(value, 'right')!;
     const def = source.slice(map(right.start), map(right.end));
-    out.push({ name: propName, def, optional, at, ...type, ...channel });
+    out.push({ name: propName, def, optional, at, ...type, ...channel, ...doc });
   } else {
-    out.push({ name: propName, optional, at, ...type, ...channel });
+    out.push({ name: propName, optional, at, ...type, ...channel, ...doc });
   }
 }

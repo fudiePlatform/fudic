@@ -16,7 +16,7 @@ const SITE = 'https://fudic.dev';
 const read = (path: string): unknown => JSON.parse(readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8'));
 
 /** The URL of every page the builds wrote. */
-const BUILT = ['site', 'mcp', 'tutorials'].flatMap((app) => {
+const BUILT = ['site', 'mcp', 'tutorials', 'components'].flatMap((app) => {
   const { base, pages } = read(`../apps/${app}/.fudic/edge/deploy.json`) as { base: string; pages: { path: string }[] };
   return pages.map(({ path }) => `${SITE}${base}${path.slice(1)}`);
 });

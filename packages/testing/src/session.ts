@@ -5,6 +5,7 @@
 
 import { BASE_URL } from './constants.js';
 import { answerWith, type FetchOverride } from './fetch.js';
+import { forgetForms } from './forms.js';
 import { gesturesOf, type Gestures } from './gestures.js';
 import { serveOverrides, type ProviderOverride } from './providers.js';
 import { queriesOf, type Queries } from './queries.js';
@@ -32,6 +33,7 @@ export interface Harness extends Queries, Gestures {
  */
 export function enterWorld(options: WorldOptions, url: string): readonly ProviderOverride[] {
   const providers = options.providers ?? [];
+  forgetForms();
   serveOverrides(providers);
   answerWith(options.fetch);
   controlWith(options.sw === true);

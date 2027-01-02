@@ -1,0 +1,77 @@
+<link rel="component" href="@fudic/ui/forms/fud-text-field.fud">
+<link rel="component" href="@fudic/ui/forms/fud-summary.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-text-field.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const booked = signal("");
+  const taken = signal("");
+
+  // Without the forms of fudic, a form like any other. What the server says goes in `.error`.
+  function book(event: Event) {
+    event.preventDefault();
+    const { name, price } = Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement));
+    taken.set(name === "Ana" ? t("Ana has already booked.") : "");
+    booked.set(name === "Ana" ? "" : t("Booked by {name}, for {price} €", { name: String(name), price: String(price) }));
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-5);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    .legend {
+      margin: 0;
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    .said {
+      min-block-size: 1lh;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<demo-text-field>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@signupForm form:=@subscribe @fudic:result=@signupForm.$reset()>
+      <p class="legend">Fields with * are required.</p>
+      <fud-text-field
+        .label=@t("Email")
+        .type="email"
+        .autocomplete="email"
+        .placeholder=@t("name@example.com")
+        .help=@t("We only write to confirm your account.")
+        .required=@(true)
+        control=@signupForm.email></fud-text-field>
+      <fud-submit>Sign up</fud-submit>
+      <p class="said" role="status">@(signupForm.$sent() ? "You are signed up." : "")</p>
+      <fud-summary .issues=@signupForm.$issues()></fud-summary>
+    </form>
+
+    <form @submit=@book @input=@(() => booked.set(""))>
+      <p class="legend">Fields with * are required.</p>
+      <fud-text-field name="name" .label=@t("Name") .autocomplete="name" .error=@taken() .required=@(true)></fud-text-field>
+      <fud-text-field name="price" .label=@t("Price") .value="20" .inputmode="numeric" .pattern="[0-9]+" .help=@t("A whole number.")><span slot="end">€</span></fud-text-field>
+      <fud-submit>Book</fud-submit>
+      <p class="said" role="status">@booked()</p>
+    </form>
+  </template>
+</demo-text-field>

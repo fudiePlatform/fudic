@@ -35,6 +35,7 @@ import {
 import { createCascade } from './cascade.js';
 import { createBusPrehydrator } from './bus.js';
 import { createCapturer } from './capture.js';
+import { createEnter } from './enter.js';
 import {
   deferredOnce,
   importDeferred,
@@ -92,20 +93,38 @@ function outermostOwner(instance: Element): Element {
   return out;
 }
 
+/**
+ * Whether a control-component cannot wait for a gesture: it holds a checkbox neither on nor off, which
+ * no HTML says (`data-indeterminate`, `@fudic/forms`), or something outside it names it, describes it
+ * or turns it off, and none of that reaches the field inside until the component is up. Somebody who
+ * goes through the page with a screen reader, touching nothing, would hear a field with no name, or
+ * one in use that is not. A label of its own is in its shadow root, and needs nothing.
+ */
+function cannotWait(host: Element): boolean {
+  if (host.shadowRoot?.querySelector('[data-indeterminate]')) return true;
+  if (['aria-label', 'aria-labelledby', 'aria-describedby'].some((name) => host.hasAttribute(name))) return true;
+  if (host.closest('label, fieldset') !== null) return true;
+  const labels = (host.getRootNode() as ParentNode).querySelectorAll('label');
+  return host.id !== '' && [...labels].some((label) => label.htmlFor === host.id);
+}
+
 /** What the second half of installing leaves running: the capturer and the part receiver. */
 export interface Started {
   readonly cells: Cells;
   readonly capture: (event: Event) => void;
   readonly onPart: (block: PartBlock) => void;
   readonly onPartsDone: () => void;
-  /** What comes up at load, while some of it is still coming up; `null` once it all is, or tried. */
-  readonly eager: () => Promise<void> | null;
+  /**
+   * Brings up what a form needs before it is sent: its controls, and who gives them their node.
+   * Settled once they are up, or tried; `null` when there is nothing to wait for.
+   */
+  readonly formReady: (form: HTMLFormElement) => Promise<void> | null;
 }
 
 /** How the first half holds a gesture and gives it back: it owns them, and lends them here. */
 export interface GestureHands {
   readonly withhold: (event: Event, target: EventTarget) => void;
-  readonly replayer: (event: Event, target: EventTarget) => () => void;
+  readonly replayer: (event: Event, target: EventTarget) => () => boolean;
 }
 
 /**
@@ -247,6 +266,9 @@ export function startHydration(
     replay();
   };
 
+  /** The hosts on their way up, whoever asked for them, until their gesture is repeated. */
+  const coming = new Map<number, Promise<void>>();
+
   /**
    * Path 2, in the one order §4.4 fixes.
    *
@@ -255,7 +277,20 @@ export function startHydration(
    * with the turn — it is a snapshot, and the only thing that keeps a snapshot honest is that
    * it does not outlive the gesture it was taken for.
    */
-  const raise = async (host: Element, id: number, replay: () => void): Promise<void> => {
+  const raise = (host: Element, id: number, replay: () => void): Promise<void> => {
+    const landed = (): void => {
+      coming.delete(id);
+    };
+    const running = raiseAndReplay(host, id, () => {
+      // Before the replay: a gesture that sends its form does not wait for itself.
+      landed();
+      replay();
+    });
+    coming.set(id, running);
+    return running.finally(landed);
+  };
+
+  const raiseAndReplay = async (host: Element, id: number, replay: () => void): Promise<void> => {
     const closeTurn = openTurn(doc);
     try {
       await raiseInTurn(host, id, replay);
@@ -301,13 +336,14 @@ export function startHydration(
     replay(); // 6 — one replay, and only on this path
   };
 
-  const capture = createCapturer({
+  const capturer = createCapturer({
     state,
     registry,
     ...hands,
     onCold: (host, id, replay) => {
       void raise(host, id, replay);
     },
+    coming: (id) => coming.get(id),
     onShared: (host, id) => {
       // Nothing was downloaded and nothing waited: the instance was ready before the click.
       report(id, host.localName, '0.0', 'shared-chunk');
@@ -317,32 +353,59 @@ export function startHydration(
     // only when the route has one, and a `null` name is in no list anyway.
     listensAround: (host) =>
       (maps.around as readonly (string | null)[]).includes(host.localName === ROUTE_HOST ? maps.route : host.localName),
+    isControl: (host) => maps.controls.includes(host.localName),
   });
 
-  // **The one hydration nobody asked for** (SDD-34 §4.5). Every other instance in this
-  // framework comes up because the user touched it; a control-component comes up now,
-  // because a form-associated element that is not defined is not labelable, adds nothing to
-  // a `FormData` and has no validity — and a `<label for>` aimed at it is then aimed at an
-  // element that participates in nothing.
+  // **The one hydration nobody asked for.** Every other instance in this framework comes up because
+  // the user touched it. These run something on load, or are a control that something outside names
+  // (`cannotWait`), and an accessible name does not wait for a gesture.
   //
-  // It goes through the SAME path a gesture takes, and that is what keeps it an exception of
-  // one line rather than a second hydration engine. What it does not do is replay anything —
-  // there was no gesture to replay.
+  // It goes through the SAME path a gesture takes, with nothing to replay.
   //
-  // **What comes up is the OWNER, not the marked tag alone**, and that is the sentence above
-  // taken seriously. The node a control-component edits is not in its payload: the parent
-  // names it with `control="@f.body"` and hands it over as a prop (SDD-34 §4.6), and the
-  // cascade hooks children up in post-order, so the child is always hooked up BEFORE the
-  // parent composes what it gives it. A marked tag raised on its own is therefore exactly the
-  // half-raised element §4.5 refuses to accept: defined, upgraded, and holding no node — no
-  // `setFormValue`, no `setValidity`, nothing in anybody's `FormData`. Raising the outermost
-  // hydratable ancestor puts the whole chain up in one post-order walk, and the child gets
-  // its node through the same `u` any other prop travels in.
+  // **What comes up is the OWNER, not the tag alone.** The node a control-component edits is not in
+  // its payload: the parent names it with `control="@f.body"` and hands it over as a prop (SDD-34
+  // §4.6), and the cascade hooks children up in post-order, so the child is always hooked up BEFORE
+  // the parent composes what it gives it. Raising the outermost hydratable ancestor puts the whole
+  // chain up in one post-order walk, and the child gets its node through the same `u` any other prop
+  // travels in.
   //
   // A page in parts runs this again as each part arrives (SDD-70 §4.4): the hosts of that part
   // come up with the same rules, and an id already up is skipped.
-  /** The passes of `raiseEager` still running: what a form sent now has to wait for. */
-  let eagerRunning: Promise<void> | null = null;
+  /** The passes of `raiseHosts` still running: what a form sent now has to wait for. */
+  let passes: Promise<void> | null = null;
+  const raiseHosts = (hosts: ReadonlyMap<number, Element>): void => {
+    if (hosts.size === 0) return;
+    const pass = (async (): Promise<void> => {
+      for (const [id, host] of hosts) {
+        if (state.hydrated.has(id)) continue;
+        // The route waits for the last part (SDD-70 §4.4), and the hosts of this one do not
+        // wait for it: it comes up in the pass that runs once the page is finished.
+        if (!finished && host.localName === ROUTE_HOST) continue;
+        // Before the await, exactly as the capturer does it: a gesture that lands on this
+        // very instance while its chunk is in flight must find it taken (§4.3, path 1).
+        state.hydrated.add(id);
+        await raise(host, id, NOTHING);
+      }
+    })();
+    // Chained after the passes before it, and cleared once the last one ends, failed or not:
+    // a form waits for what was tried, not for what succeeded.
+    const running: Promise<void> = Promise.all([passes, pass]).then(
+      () => undefined,
+      () => undefined,
+    );
+    passes = running;
+    void running.then(() => {
+      if (passes === running) passes = null;
+    });
+    // The error of a pass still reaches the console, as it did before anyone waited on it.
+    void pass.then(undefined, (error: unknown) => Promise.reject(error));
+  };
+  /** An instance to raise, behind the owner that gives it what it edits. */
+  const withOwner = (hosts: Map<number, Element>, instance: Element): void => {
+    const owner = outermostOwner(instance);
+    hosts.set(idOf(owner), owner);
+    hosts.set(idOf(instance), instance);
+  };
   const raiseEager = (): void => {
     const eagerHosts = new Map<number, Element>();
     for (const tag of maps.eager) {
@@ -360,8 +423,6 @@ export function startHydration(
       // `instancesOf` and not `querySelectorAll`: a control-component lives INSIDE the shadow
       // root of the component that owns the form, and a query on the document stops there.
       for (const instance of instancesOf(tag, doc)) {
-        const host = outermostOwner(instance);
-        eagerHosts.set(idOf(host), host);
         // The owner FIRST and then the instance, and the second half is what a route made
         // necessary (SDD-39 §4.10). Raising an owner brings its subtree up with it — through
         // `fud-tree`, which for a component lists every hydratable tag it renders. A ROUTE's
@@ -370,35 +431,28 @@ export function startHydration(
         // everything, `app-clock` inside a route would be raised by nobody. Asking for it
         // afterwards costs nothing when the cascade already got there — the loop below skips
         // an id that is already hydrated — and is the whole difference when it did not.
-        eagerHosts.set(idOf(instance), instance);
+        withOwner(eagerHosts, instance);
       }
     }
-    if (eagerHosts.size > 0) {
-      const pass = (async (): Promise<void> => {
-        for (const [id, host] of eagerHosts) {
-          if (state.hydrated.has(id)) continue;
-          // The route waits for the last part (SDD-70 §4.4), and the hosts of this one do not
-          // wait for it: it comes up in the pass that runs once the page is finished.
-          if (!finished && host.localName === ROUTE_HOST) continue;
-          // Before the await, exactly as the capturer does it: a gesture that lands on this
-          // very instance while its chunk is in flight must find it taken (§4.3, path 1).
-          state.hydrated.add(id);
-          await raise(host, id, NOTHING);
-        }
-      })();
-      // Chained after the passes before it, and cleared once the last one ends, failed or not:
-      // a form waits for what was tried, not for what succeeded.
-      const running: Promise<void> = Promise.all([eagerRunning, pass]).then(
-        () => undefined,
-        () => undefined,
-      );
-      eagerRunning = running;
-      void running.then(() => {
-        if (eagerRunning === running) eagerRunning = null;
-      });
-      // The error of a pass still reaches the console, as it did before anyone waited on it.
-      void pass.then(undefined, (error: unknown) => Promise.reject(error));
+    for (const tag of maps.controls) {
+      for (const instance of instancesOf(tag, doc)) if (cannotWait(instance)) withOwner(eagerHosts, instance);
     }
+    raiseHosts(eagerHosts);
+  };
+  const formReady = (form: HTMLFormElement): Promise<void> | null => {
+    const inside = [...form.querySelectorAll(`[${ID_ATTR}]`)];
+    const outside = form.id === '' ? [] : [...doc.querySelectorAll(`[${ID_ATTR}][form]`)].filter((el) => el.getAttribute('form') === form.id);
+    const controls = [...inside, ...outside].filter((el) => maps.controls.includes(el.localName));
+    const hosts = new Map<number, Element>();
+    // The route that binds the form, by its name: it has no tag to be found by.
+    if (maps.route !== null && maps.controls.includes(maps.route)) {
+      for (const body of instancesOf(ROUTE_HOST, doc)) hosts.set(idOf(body), body);
+    }
+    for (const control of controls) withOwner(hosts, control);
+    const flying = [...hosts.keys()].flatMap((id) => coming.get(id) ?? []);
+    if ([...hosts.keys()].some((id) => !state.hydrated.has(id))) raiseHosts(hosts);
+    if (flying.length === 0) return passes;
+    return Promise.allSettled([...flying, passes]).then(() => undefined);
   };
   // Each part, as it arrives: into memory, its cells swept, the hosts waiting for it woken,
   // and its eager hosts up. The block and the marker are already out of the DOM.
@@ -453,6 +507,12 @@ export function startHydration(
       root: doc,
     });
   }
+  // Before the capturer, which may hold the event: an Enter whose button is still to come.
+  const enter = createEnter(formReady);
+  const capture = (event: Event): void => {
+    enter(event);
+    capturer(event);
+  };
   doc.dispatchEvent(new CustomEvent(READY_EVENT));
-  return { cells, capture, onPart, onPartsDone, eager: () => eagerRunning };
+  return { cells, capture, onPart, onPartsDone, formReady };
 }

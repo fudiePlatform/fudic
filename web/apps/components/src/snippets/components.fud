@@ -1,0 +1,58 @@
+@* The left column of a component's page: every component by category, the current one marked. *@
+@snippet componentsNav(current: string) {
+  <p class="nav-back"><a href="/components/">Todos los componentes</a></p>
+  <details class="toggle"><summary>Componentes</summary></details>
+  <ul>
+    <li><a href="/components/design" aria-current=@(current === "design" ? "page" : null)>Cómo son, y por qué</a></li>
+    <li>
+      <p class="nav-category">Acciones</p>
+      <ul>
+        <li><a href="/components/button" aria-current=@(current === "button" ? "page" : null)>Botón</a></li>
+        <li><a href="/components/submit" aria-current=@(current === "submit" ? "page" : null)>Botón de enviar</a></li>
+        <li><a href="/components/reset" aria-current=@(current === "reset" ? "page" : null)>Botón de vaciar</a></li>
+        <li><a href="/components/link-button" aria-current=@(current === "link-button" ? "page" : null)>Enlace con aspecto de botón</a></li>
+      </ul>
+    </li>
+    <li>
+      <p class="nav-category">Avisos</p>
+      <ul>
+        <li><a href="/components/spinner" aria-current=@(current === "spinner" ? "page" : null)>Indicador de espera</a></li>
+      </ul>
+    </li>
+    <li>
+      <p class="nav-category">Formularios</p>
+      <ul>
+        <li><a href="/components/checkbox" aria-current=@(current === "checkbox" ? "page" : null)>Casilla</a></li>
+        <li><a href="/components/radio" aria-current=@(current === "radio" ? "page" : null)>Radio</a></li>
+        <li><a href="/components/cards" aria-current=@(current === "cards" ? "page" : null)>Tarjetas para elegir</a></li>
+        <li><a href="/components/segmented" aria-current=@(current === "segmented" ? "page" : null)>Control segmentado</a></li>
+        <li><a href="/components/rating" aria-current=@(current === "rating" ? "page" : null)>Valoración</a></li>
+        <li><a href="/components/fieldset" aria-current=@(current === "fieldset" ? "page" : null)>Grupo de campos</a></li>
+        <li><a href="/components/switch" aria-current=@(current === "switch" ? "page" : null)>Interruptor</a></li>
+        <li><a href="/components/text-field" aria-current=@(current === "text-field" ? "page" : null)>Campo de texto</a></li>
+        <li><a href="/components/textarea" aria-current=@(current === "textarea" ? "page" : null)>Área de texto</a></li>
+        <li><a href="/components/search" aria-current=@(current === "search" ? "page" : null)>Búsqueda</a></li>
+        <li><a href="/components/code" aria-current=@(current === "code" ? "page" : null)>Código de un solo uso</a></li>
+        <li><a href="/components/select" aria-current=@(current === "select" ? "page" : null)>Lista</a></li>
+        <li><a href="/components/number" aria-current=@(current === "number" ? "page" : null)>Número</a></li>
+        <li><a href="/components/date" aria-current=@(current === "date" ? "page" : null)>Fecha y hora</a></li>
+        <li><a href="/components/slider" aria-current=@(current === "slider" ? "page" : null)>Deslizador</a></li>
+        <li><a href="/components/color" aria-current=@(current === "color" ? "page" : null)>Color</a></li>
+        <li><a href="/components/error" aria-current=@(current === "error" ? "page" : null)>Error de un campo</a></li>
+        <li><a href="/components/summary" aria-current=@(current === "summary" ? "page" : null)>Resumen de errores</a></li>
+      </ul>
+    </li>
+    <li>
+      <p class="nav-category">Imágenes</p>
+      <ul>
+        <li><a href="/components/icon" aria-current=@(current === "icon" ? "page" : null)>Icono</a></li>
+      </ul>
+    </li>
+    <li>
+      <p class="nav-category">Capas</p>
+      <ul>
+        <li><a href="/components/dialog" aria-current=@(current === "dialog" ? "page" : null)>Diálogo</a></li>
+      </ul>
+    </li>
+  </ul>
+}

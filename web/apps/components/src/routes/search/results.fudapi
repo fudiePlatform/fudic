@@ -1,0 +1,4 @@
+# What was looked for (`?q=`) and the products that match. Its handler is in src/server/search.ts.
+load ssr
+  query     str
+  products  Product[]

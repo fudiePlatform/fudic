@@ -1,0 +1,16 @@
+{
+  "fud-spinner-example": {
+    "5f0ee712": {
+      "source": "Loading",
+      "translation": "Cargando",
+      "where": "../../../packages/ui/src/components/feedback/fud-spinner/fud-spinner.example.fud",
+      "at": 0
+    },
+    "2f126e38": {
+      "source": "Saving…",
+      "translation": "Guardando…",
+      "where": "../../../packages/ui/src/components/feedback/fud-spinner/fud-spinner.example.fud",
+      "at": 1
+    }
+  }
+}

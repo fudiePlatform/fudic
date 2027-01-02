@@ -36,6 +36,7 @@ describe('a piece with no history', () => {
       spec: { state: 'not run' },
       look: 'none',
       done: false,
+      locked: 'none',
     });
   });
 
@@ -137,6 +138,18 @@ describe('look', () => {
 });
 
 describe('done and accepted', () => {
+  it('locked takes no line but the one that reopens it, and says when its files changed all the same', async () => {
+    const q = io();
+    await write(q, { kind: 'locked', by: 'pedro', hash: await inputsHash(UNIT, q) });
+    expect((await unitState(UNIT, q)).locked).toBe('valid');
+    await write(q, { kind: 'look', by: 'agent', hash: OTHER });
+    expect((await unitState(UNIT, q)).look).toBe('none');
+    await write(q, { kind: 'reopened', by: 'pedro', text: 'x' });
+    expect((await unitState(UNIT, q)).locked).toBe('none');
+    await write(q, { kind: 'locked', by: 'pedro', hash: OTHER });
+    expect((await unitState(UNIT, q)).locked).toBe('expired');
+  });
+
   it('done is the last of done and reopened', async () => {
     const q = io();
     await write(q, { kind: 'done' });

@@ -61,9 +61,9 @@ export function shadowOpenHtml(host: AttrMap, init: ShadowInit = {}): string {
 }
 
 /**
- * Whether an `<option>` is the one a `<select>`'s value chooses (SDD-74 §4.4). Its value is its
+ * Whether an `<option>` is one a `<select>`'s value chooses (SDD-74 §4.4). Its value is its
  * `value` attribute, or its text with its white space collapsed, as HTML reads it.
  */
-export function optionChosen(value: string | undefined, text: string, wanted: string): boolean {
-  return (value ?? text.replace(/[\t\n\f\r ]+/gu, ' ').trim()) === wanted;
+export function optionChosen(value: string | undefined, text: string, wanted: readonly string[]): boolean {
+  return wanted.includes(value ?? text.replace(/[\t\n\f\r ]+/gu, ' ').trim());
 }

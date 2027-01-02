@@ -79,6 +79,13 @@ with `<link rel="server" href="./x.fudapi">`. It runs on the server only. Its li
   persist [<dur>]` keeps the rendered HTML of an `sw` page too (default `never`).
 - `buffer`: bytes the page stream holds before sending; `0` sends every piece at once, `16k`
   groups up to 16384, default 8192 (`FUD1325`). A bad option is `FUD1074`.
+- `form <name>` under `load`: the page arrives with that form filled. The handler returns its value
+  by the form's name, `{ personForm: person }`: every field but the files; one the form has no field
+  for is left out. The page and its components bind `control=@personForm.name` and write nothing
+  else. When `load` returns something else, give it to the form at the top level of the page's
+  `@code`: `personForm.$set(data.person)`, or `$patch` with some fields. The server runs that line
+  too. Both ways the fields are in the HTML, `$reset()` goes back to them, and each request has its
+  own; a password is not painted.
 - `load` takes `use` / `skip`, never `fails` (`FUD1360`). A `load` that throws `notFound()` or
   `forbidden()` answers with that status and paints `_error.fud`; `redirect("/")` redirects.
 

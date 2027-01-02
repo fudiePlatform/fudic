@@ -62,6 +62,7 @@ describe('NO_LIVE_CHECK', () => {
     const { NO_LIVE_CHECK } = await import('../src/dev-typecheck.js');
     await expect(NO_LIVE_CHECK.current()).resolves.toEqual({ problems: [], project: [], inputs: [] });
     await expect(NO_LIVE_CHECK.blocking(['/p/x.fud'])).resolves.toBeUndefined();
+    expect(NO_LIVE_CHECK.changed(['/p/x.d.ts'])).toBeUndefined();
     expect(NO_LIVE_CHECK.dispose()).toBeUndefined();
   });
 });

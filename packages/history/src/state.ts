@@ -28,6 +28,8 @@ export interface UnitState {
   readonly look: 'none' | 'valid' | 'expired';
   /** The last of done/reopened is done. */
   readonly done: boolean;
+  /** Whether a person locked it and has not reopened it: `expired` when its files changed all the same. */
+  readonly locked: 'none' | 'valid' | 'expired';
   readonly accepted?: { readonly tag: string; readonly commit: string };
 }
 
@@ -72,6 +74,7 @@ export async function unitState(unit: string, io: HistoryIo = nodeIo()): Promise
     spec: runState(lastOf(lines, 'spec_run'), inputs),
     look: signature(look, io.lookHash === undefined ? undefined : await io.lookHash(path)),
     done: lastOf(lines, 'done', 'reopened')?.event.kind === 'done',
+    locked: signature(lastOf(current, 'locked'), inputs),
     ...(accepted === undefined ? {} : { accepted: { tag: accepted.event.tag, commit: accepted.commit } }),
   };
 }

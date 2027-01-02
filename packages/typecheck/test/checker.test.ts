@@ -8,7 +8,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import ts from 'typescript';
@@ -299,6 +299,31 @@ describe('createProjectChecker — the live program (§4.5)', () => {
       "src/components/app-badge.fud TS2367 tone === 'info'",
       'src/routes/index.fud TS2322 tone',
     ]);
+  });
+
+  it('sees a slot that a component of a linked library gains, told by where the file really is', () => {
+    const card = (slot: string): string => `<acme-card>\n  <template shadowrootmode="open">${slot}<slot name="end"></slot></template>\n</acme-card>\n`;
+    const library = project({
+      'package.json': JSON.stringify({ name: '@acme/ui', version: '1.0.0' }),
+      'fudic.json': JSON.stringify({ kind: 'lib', prefix: 'acme' }),
+      'acme-card.fud': card(''),
+    });
+    const root = project({
+      'package.json': JSON.stringify({ name: 'app', dependencies: { '@acme/ui': '1.0.0' } }),
+      'src/routes/index.fud': `<link rel="layout" href="../layouts/_layout.fud">\n<link rel="component" href="@acme/ui/acme-card.fud">\n<head><title>t</title></head>\n<acme-card><b slot="start">hi</b></acme-card>\n`,
+    });
+    mkdirSync(join(root, 'node_modules/@acme'), { recursive: true });
+    symlinkSync(library, join(root, 'node_modules/@acme/ui'), 'junction');
+    const checker = createProjectChecker({ root });
+    expect(checker.check().problems.map(({ code }) => code)).toEqual(['FUD1155']);
+
+    write(library, { 'acme-card.fud': card('<slot name="start"></slot>') });
+    checker.invalidate(`${library}/acme-card.fud`);
+    expect(checker.check().problems).toEqual([]);
+
+    write(library, { 'acme-card.fud': card('') });
+    checker.invalidate(`${library}/acme-card.fud`);
+    expect(checker.check().problems.map(({ code }) => code)).toEqual(['FUD1155']);
   });
 
   it('sees a .fud that appears and one that goes away', () => {

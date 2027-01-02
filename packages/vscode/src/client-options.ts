@@ -24,6 +24,8 @@ export const FILE_EVENTS: readonly string[] = [
   '**/fudic.json',
   // The sheets of `globalStyles` and `styles`: a token edited there is what `var(--` offers next.
   '**/*.css',
+  // The icons of the guide: a file added is a name more a prop of type `Icon` takes.
+  '**/icons/*.svg',
   // What an open `.fudspec` is validated against (SDD-52 §4.4): the workspace's term modules
   // and the fixture files. A term deleted on disk turns its lines red without reopening.
   '**/fudic/terms/**/*.js',

@@ -1,0 +1,88 @@
+{
+  "fud-button-example": {
+    "4978ad85": {
+      "source": "Save",
+      "translation": "Save",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 0
+    },
+    "2a1fc9d3": {
+      "source": "Cancel",
+      "translation": "Cancel",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 1
+    },
+    "5c14d709": {
+      "source": "Skip",
+      "translation": "Skip",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 2
+    },
+    "4e9e950c": {
+      "source": "Delete",
+      "translation": "Delete",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 3
+    },
+    "29ff8008": {
+      "source": "Not yet",
+      "translation": "Not yet",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 4
+    },
+    "9816b82f": {
+      "source": "Sending",
+      "translation": "Sending",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 5
+    },
+    "90d8095c": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 6
+    },
+    "65744a6e": {
+      "source": "Small",
+      "translation": "Small",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 7
+    },
+    "f94ba031": {
+      "source": "Large",
+      "translation": "Large",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 8
+    },
+    "0db4790e": {
+      "source": "Clear",
+      "translation": "Clear",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 9
+    },
+    "980d74fc": {
+      "source": "Close",
+      "translation": "Close",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 10
+    },
+    "df4123ae": {
+      "source": "Dismiss",
+      "translation": "Dismiss",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 11
+    },
+    "5ab77fe3": {
+      "source": "Round",
+      "translation": "Round",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 12
+    },
+    "4f3695f0": {
+      "source": "As wide as its place",
+      "translation": "As wide as its place",
+      "where": "../../../packages/ui/src/components/actions/fud-button/fud-button.example.fud",
+      "at": 13
+    }
+  }
+}

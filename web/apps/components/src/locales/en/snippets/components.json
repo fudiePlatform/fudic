@@ -1,0 +1,202 @@
+{
+  "snippets/components.fud": {
+    "b4c2df69": {
+      "source": "Todos los componentes",
+      "translation": "All components",
+      "where": "src/snippets/components.fud",
+      "at": 0
+    },
+    "6673bc3c": {
+      "source": "Componentes",
+      "translation": "Components",
+      "where": "src/snippets/components.fud",
+      "at": 1
+    },
+    "469c28c3": {
+      "source": "Cómo son, y por qué",
+      "translation": "How they are, and why",
+      "where": "src/snippets/components.fud",
+      "at": 2
+    },
+    "d300656a": {
+      "source": "Acciones",
+      "translation": "Actions",
+      "where": "src/snippets/components.fud",
+      "at": 3
+    },
+    "4f034c1b": {
+      "source": "Botón",
+      "translation": "Buttons",
+      "where": "src/snippets/components.fud",
+      "at": 4
+    },
+    "a11bf411": {
+      "source": "Botón de enviar",
+      "translation": "Submit button",
+      "where": "src/snippets/components.fud",
+      "at": 5
+    },
+    "7f54bebc": {
+      "source": "Botón de vaciar",
+      "translation": "Reset button",
+      "where": "src/snippets/components.fud",
+      "at": 6
+    },
+    "482f53f2": {
+      "source": "Enlace con aspecto de botón",
+      "translation": "Link button",
+      "where": "src/snippets/components.fud",
+      "at": 7
+    },
+    "5821034e": {
+      "source": "Avisos",
+      "translation": "Feedback",
+      "where": "src/snippets/components.fud",
+      "at": 8
+    },
+    "0332efdf": {
+      "source": "Indicador de espera",
+      "translation": "Spinner",
+      "where": "src/snippets/components.fud",
+      "at": 9
+    },
+    "a977980a": {
+      "source": "Formularios",
+      "translation": "Forms",
+      "where": "src/snippets/components.fud",
+      "at": 10
+    },
+    "3c55d363": {
+      "source": "Casilla",
+      "translation": "Checkbox",
+      "where": "src/snippets/components.fud",
+      "at": 11
+    },
+    "dad302f4": {
+      "source": "Radio",
+      "translation": "Radio",
+      "where": "src/snippets/components.fud",
+      "at": 12
+    },
+    "5bccfeb5": {
+      "source": "Tarjetas para elegir",
+      "translation": "Cards to choose from",
+      "where": "src/snippets/components.fud",
+      "at": 13
+    },
+    "17f4b17a": {
+      "source": "Control segmentado",
+      "translation": "Segmented control",
+      "where": "src/snippets/components.fud",
+      "at": 14
+    },
+    "596ce665": {
+      "source": "Valoración",
+      "translation": "Rating",
+      "where": "src/snippets/components.fud",
+      "at": 15
+    },
+    "d5020c19": {
+      "source": "Grupo de campos",
+      "translation": "Group of fields",
+      "where": "src/snippets/components.fud",
+      "at": 16
+    },
+    "03c7e709": {
+      "source": "Interruptor",
+      "translation": "Switch",
+      "where": "src/snippets/components.fud",
+      "at": 17
+    },
+    "f23999c3": {
+      "source": "Campo de texto",
+      "translation": "Text field",
+      "where": "src/snippets/components.fud",
+      "at": 18
+    },
+    "69cb926b": {
+      "source": "Área de texto",
+      "translation": "Text area",
+      "where": "src/snippets/components.fud",
+      "at": 19
+    },
+    "c0fad40e": {
+      "source": "Búsqueda",
+      "translation": "Search",
+      "where": "src/snippets/components.fud",
+      "at": 20
+    },
+    "978d0aee": {
+      "source": "Código de un solo uso",
+      "translation": "One-time code",
+      "where": "src/snippets/components.fud",
+      "at": 21
+    },
+    "64c3c046": {
+      "source": "Lista",
+      "translation": "Select",
+      "where": "src/snippets/components.fud",
+      "at": 22
+    },
+    "babb091a": {
+      "source": "Número",
+      "translation": "Number",
+      "where": "src/snippets/components.fud",
+      "at": 23
+    },
+    "1adf3a47": {
+      "source": "Fecha y hora",
+      "translation": "Date and time",
+      "where": "src/snippets/components.fud",
+      "at": 24
+    },
+    "3e1918fa": {
+      "source": "Deslizador",
+      "translation": "Slider",
+      "where": "src/snippets/components.fud",
+      "at": 25
+    },
+    "7e90649b": {
+      "source": "Color",
+      "translation": "Colour",
+      "where": "src/snippets/components.fud",
+      "at": 26
+    },
+    "c15893ff": {
+      "source": "Error de un campo",
+      "translation": "Error of a field",
+      "where": "src/snippets/components.fud",
+      "at": 27
+    },
+    "b71d1aeb": {
+      "source": "Resumen de errores",
+      "translation": "Error summary",
+      "where": "src/snippets/components.fud",
+      "at": 28
+    },
+    "d18c7b62": {
+      "source": "Imágenes",
+      "translation": "Images",
+      "where": "src/snippets/components.fud",
+      "at": 29
+    },
+    "e020bbf4": {
+      "source": "Icono",
+      "translation": "Icon",
+      "where": "src/snippets/components.fud",
+      "at": 30
+    },
+    "05d29037": {
+      "source": "Capas",
+      "translation": "Overlays",
+      "where": "src/snippets/components.fud",
+      "at": 31
+    },
+    "4bc13720": {
+      "source": "Diálogo",
+      "translation": "Dialog",
+      "where": "src/snippets/components.fud",
+      "at": 32
+    }
+  }
+}

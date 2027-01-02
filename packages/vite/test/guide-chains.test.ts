@@ -7,14 +7,14 @@
 
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { GuideFs } from '@fudic/resolve';
+import type { GuideFs, IconFs } from '@fudic/resolve';
 import { entryGuide, readPackageGuide, specFrom } from '../src/guide.js';
 import { ProjectStyleChains } from '../src/styles.js';
 
 const APP = '/ws/apps/tienda';
 const GUIDE = `${APP}/node_modules/@acme/guide`;
 
-const fs = (files: Readonly<Record<string, string>>): GuideFs => ({
+const fs = (files: Readonly<Record<string, string>>): GuideFs & IconFs => ({
   // As node spells it on any platform: the build resolves the guide's imports with `path.resolve`.
   readFile: (path) => files[path.replace(/\\/gu, '/').replace(/^[A-Za-z]:/u, '')],
   realPath: (path) => path,
@@ -24,6 +24,11 @@ const fs = (files: Readonly<Record<string, string>>): GuideFs => ({
     if (inside.length === 0) return undefined;
     return inside.map((p) => p.slice(dir.length + 1)).filter((n) => !n.includes('/') && n.endsWith('.css')).sort();
   },
+  svgFiles: (dir) =>
+    Object.keys(files)
+      .filter((p) => p.startsWith(`${dir}/`) && p.endsWith('.svg'))
+      .map((p) => p.slice(dir.length + 1))
+      .sort(),
 });
 
 const json = (value: unknown): string => JSON.stringify(value);
@@ -72,13 +77,14 @@ describe('ProjectStyleChains and the guide', () => {
   it('every page of a folder shares its guide, and each file is read once (finding 172)', () => {
     const asked = new Map<string, number>();
     const inner = fs(WORKSPACE);
-    const counting: GuideFs = {
+    const counting: GuideFs & IconFs = {
       readFile: (path) => {
         asked.set(path, (asked.get(path) ?? 0) + 1);
         return inner.readFile(path);
       },
       realPath: (path) => inner.realPath(path),
       cssFiles: (dir) => inner.cssFiles(dir),
+      svgFiles: (dir) => inner.svgFiles(dir),
     };
     const chains = new ProjectStyleChains(APP, counting);
     const index = chains.guidesFor(ROUTE);
@@ -277,7 +283,7 @@ function rebased(): {
   readonly GUIDE: string;
   readonly ROUTE: string;
   readonly WORKSPACE: Readonly<Record<string, string>>;
-  readonly fs: (files: Readonly<Record<string, string>>) => GuideFs;
+  readonly fs: (files: Readonly<Record<string, string>>) => GuideFs & IconFs;
 } {
   const base = resolve('/ws').replace(/\\/gu, '/');
   const at = (path: string): string => `${base}${path.slice('/ws'.length)}`;
@@ -297,7 +303,7 @@ function rebased(): {
 describe('ProjectStyleChains with extracted pieces (SDD-89 §4.1)', () => {
   const { APP, GUIDE, ROUTE, WORKSPACE, fs } = rebased();
   /** The workspace with the app extracting `pieces` into `src/guide`. */
-  const withPieces = (pieces: Readonly<Record<string, string>>, extra: Readonly<Record<string, string>> = {}): GuideFs =>
+  const withPieces = (pieces: Readonly<Record<string, string>>, extra: Readonly<Record<string, string>> = {}): GuideFs & IconFs =>
     fs({
       ...WORKSPACE,
       [`${APP}/fudic.json`]: json({ kind: 'app', id: 'tienda', guide: { pieces: 'src/guide' } }),
@@ -460,5 +466,62 @@ describe('ProjectStyleChains with extracted pieces (SDD-89 §4.1)', () => {
     });
     const base = chains.chainFor(`${APP}/src/components/x.fud`).find((s) => s.specifier === 'base');
     expect(base).toMatchObject({ file: `${APP}/src/guide/base.css`, css: '* { box-sizing: border-box; }' });
+  });
+});
+
+describe('ProjectStyleChains and the icons', () => {
+  const SVG = '<svg viewBox="0 0 24 24"/>';
+  const LIB_A = `${APP}/node_modules/@acme/a`;
+  const files = {
+    ...WORKSPACE,
+    [`${APP}/package.json`]: json({ name: '@acme/tienda', dependencies: { '@acme/a': '*', '@acme/guide': '*' } }),
+    [`${APP}/fudic.json`]: json({ kind: 'app', id: 'tienda', styles: { panel: 'panel.css' }, guide: { pieces: 'src/guide' } }),
+    [`${APP}/panel.css`]: '.panel { mask: var(--guide-icon-close); }',
+    [`${APP}/src/guide/icons/logo.svg`]: SVG,
+    [`${LIB_A}/package.json`]: json({ name: '@acme/a', dependencies: { '@acme/guide': '*' } }),
+    [`${LIB_A}/fudic.json`]: json({ kind: 'lib' }),
+    [`${GUIDE}/icons/close.svg`]: SVG,
+  };
+
+  it('a file has those of its own package: a library does not see the app\'s', () => {
+    const chains = new ProjectStyleChains(APP, fs(files));
+    expect([...chains.iconsFor(ROUTE).keys()]).toEqual(['close', 'logo']);
+    expect([...chains.iconsFor(`${LIB_A}/src/x-a.fud`).keys()]).toEqual(['close']);
+    expect(chains.diagnostics).toEqual([]);
+  });
+
+  it('a sheet a library outside the app extracted is named by its path, and one that is not there reads nothing', () => {
+    // Linked into the app as pnpm does: its real folder is beside the app.
+    const real = '/ws/libs/a';
+    const io = fs({
+      ...files,
+      [`${real}/package.json`]: json({ name: '@acme/a', dependencies: { '@acme/guide': '*' } }),
+      [`${real}/fudic.json`]: json({ kind: 'lib', guide: { pieces: 'src/guide' } }),
+      [`${real}/src/guide/h1.css`]: 'h1 { mask: var(--guide-icon-lost); }',
+      [`${GUIDE}/guide.css`]: `${WORKSPACE[`${GUIDE}/guide.css`]}\n@import "./gone.css";`,
+    });
+    const chains = new ProjectStyleChains(APP, { ...io, realPath: (path) => path.replace(LIB_A, real) });
+    chains.chainOfPackage(APP);
+    expect(chains.diagnostics.filter((d) => d.code === 'FUD1642').map((d) => d.file)).toEqual([`${real}/src/guide/h1.css`]);
+  });
+
+  it('a sheet that reads one there is not is FUD1642 in its file, in the app and in the guide', () => {
+    const chains = new ProjectStyleChains(
+      APP,
+      fs({
+        ...files,
+        [`${APP}/panel.css`]: '.panel { mask: var(--guide-icon-nope); }',
+        [`${GUIDE}/button.css`]: 'button { mask: var(--guide-icon-gone); }',
+        [`${APP}/src/guide/h1.css`]: 'h1 { mask: var(--guide-icon-lost); }',
+        [`${APP}/src/guide/icons/bad.svg`]: '<svg/>',
+      }),
+    );
+    chains.chainOfPackage(APP);
+    expect(chains.diagnostics.map((d) => [d.code, d.file]).sort()).toEqual([
+      ['FUD1641', 'src/guide/icons/bad.svg'],
+      ['FUD1642', '@acme/guide/button.css'],
+      ['FUD1642', 'panel.css'],
+      ['FUD1642', 'src/guide/h1.css'],
+    ]);
   });
 });

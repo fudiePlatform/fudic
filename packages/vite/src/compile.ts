@@ -52,9 +52,11 @@ export function compileFud(
   i18n?: LocaleCompile,
   /** With it, every element is stamped with where it was written: `vite dev` asked for it. */
   sourceLabel?: SourceLabel,
+  /** A page a harness wrote to mount one component: the icon it is given is a value, so it carries them all. */
+  anyIcon?: boolean,
 ): Promise<CompiledFud | null> {
   return remembered(io, `fud:${path}#${routeName ?? ''}`, async () => {
-    const result = transformFud(path, io, routeName, styles, assets, i18n, sourceLabel);
+    const result = transformFud(path, io, routeName, styles, assets, i18n, sourceLabel, anyIcon);
     if (result === null) return null;
     // `inMap`: Oxc composes `.fud` → TS with its own TS → JS, so the map describes the code
     // it actually returns rather than the text before the strip.

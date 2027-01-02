@@ -500,6 +500,10 @@ describe('a library on top of another library', () => {
   <template shadowrootmode="open"><p>@who|upper</p></template>
 </base-shout>
 `,
+        // A module loaded when it is needed, which imports another one.
+        'libs/base/src/pipes/later.ts': 'export const later = () => import("./heavy.ts");\n',
+        'libs/base/src/pipes/heavy.ts': 'import { word } from "./word.ts";\nexport const heavy = () => word;\n',
+        'libs/base/src/pipes/word.ts': 'export const word = "heavy";\n',
         // A library with browser modules and no component: only `m/`.
         'libs/kit/package.json': json({ name: '@acme/kit', type: 'module', exports: { './*': './src/*.ts' } }),
         'libs/kit/fudic.json': json({ kind: 'lib', prefix: 'kit' }),
@@ -552,6 +556,12 @@ describe('a library on top of another library', () => {
       expect(text(o), o.fileName).not.toContain('fudic:@acme');
     }
     expect(file(`${base}r/base-shout.js`)).toContain('toUpperCase');
+  });
+
+  it('an import in the middle of the code is the import alone: nothing is preloaded at an address of the root', () => {
+    const later = file(`${folder('base')}m/pipes/later.js`);
+    expect(later).toMatch(/import\(/u);
+    expect(later).not.toMatch(/modulepreload|__vite__mapDeps/u);
   });
 
   it('a library of modules alone publishes its m/ and nothing else', () => {

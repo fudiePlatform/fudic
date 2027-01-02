@@ -107,6 +107,7 @@
     @render tutorial("first-form", @t("Un formulario con binding"), "beginner", @current)
     @render tutorial("validation", @t("Validación y mensajes de error"), "intermediate", @current)
     @render tutorial("submitting", @t("Enviar al servidor"), "intermediate", @current)
+    @render tutorial("edit-form", @t("Editar con el formulario relleno"), "intermediate", @current)
     @render tutorial("file-upload", @t("Subir ficheros"), "intermediate", @current)
     @render tutorial("form-events", @t("Eventos del formulario"), "intermediate", @current)
     @render tutorial("form-control", @t("Un control form-associated"), "advanced", @current)

@@ -1,0 +1,24 @@
+2026-12-28T20:35Z 4d78837 started     by agent  "A button that draws a native one and downloads nothing: its variants, its sizes, an icon on each side, and a loading state that keeps the focus"
+2026-12-28T20:35Z 4d78837 approved    by Pedro-Hurtado  spec 16 hash 5a13fffec2de
+2026-12-29T07:50Z 0553ebe approved    by Pedro-Hurtado  spec 17 hash 1328cfc9abe8
+2026-12-29T07:50Z 0553ebe tests       pass 8/8  hash de0241cfbb24  tests e11159cf3528
+2026-12-29T07:51Z 0553ebe spec_run    pass 17/17  hash de0241cfbb24
+2026-12-29T07:51Z 0553ebe tests       pass 8/8  hash de0241cfbb24  tests e11159cf3528
+2026-12-29T07:52Z 0553ebe spec_run    pass 17/17  hash de0241cfbb24
+2026-12-29T07:52Z 0553ebe tests       pass 8/8  hash de0241cfbb24  tests e11159cf3528
+2026-12-29T07:53Z 0553ebe spec_run    pass 17/17  hash de0241cfbb24
+2026-12-29T07:53Z 0553ebe tests       pass 8/8  hash de0241cfbb24  tests e11159cf3528
+2026-12-29T07:54Z 0553ebe spec_run    pass 17/17  hash de0241cfbb24
+2026-12-29T07:54Z 0553ebe look        by Pedro-Hurtado  hash cb95c0f33cf4
+2026-12-29T07:54Z 0553ebe documented  8/8
+2026-12-29T07:54Z 0553ebe done
+2026-12-29T08:10Z ba319e2 look        by Pedro-Hurtado  hash dc8d29d66e82
+2026-12-29T21:51Z 4745073 locked      by Pedro-Hurtado  hash de0241cfbb24
+2026-12-30T17:51Z b40d064 reopened    by agent  "Eso es acoplarnos a un spinner y tener que pasar propiedades si mañana el spinner tiene otro aspecto. Pues si haz eso"
+2026-12-30T17:58Z b40d064 tests       pass 8/8  hash bf30d720d498  tests e11159cf3528
+2026-12-30T17:59Z b40d064 spec_run    pass 17/17  hash bf30d720d498
+2026-12-30T17:59Z b40d064 approved    by Pedro-Hurtado  spec 17 hash 1ff2ad06ca2f
+2026-12-30T17:59Z b40d064 look        by Pedro-Hurtado  hash 7fae1c60525d
+2026-12-30T18:00Z b40d064 documented  8/8
+2026-12-30T18:00Z b40d064 done
+2026-12-30T18:00Z b40d064 locked      by Pedro-Hurtado  hash bf30d720d498

@@ -1,0 +1,140 @@
+component fud-switch
+
+criterion its-label-names-it-and-pressing-it-changes-it
+  given
+    props base
+  when
+    click fud-switch>label
+  then
+    checked role:switch/"Email notifications"
+
+criterion the-space-bar-changes-it-and-its-name-stays
+  given
+    props on
+  when
+    press role:switch/"Email notifications" "Space"
+  then
+    unchecked role:switch/"Email notifications"
+
+criterion its-help-describes-it
+  given
+    props base
+  then
+    described role:switch/"Email notifications" "Once a day at most."
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-switch "Weekly summary"
+    click label
+  then
+    checked role:switch/"Weekly summary"
+
+criterion the-page-hears-each-change-once-with-its-new-state
+  given
+    props plain
+  when
+    listening fud-switch "change"
+    click role:switch/"Email notifications"
+    click role:switch/"Email notifications"
+  then
+    text output "change 2: off"
+
+criterion in-a-form-without-fudic-it-is-sent-only-when-it-is-on
+  given
+    props plain
+  when
+    in-a-plain-form fud-switch
+    click role:button/"Send"
+  then
+    text output "nothing"
+
+criterion on-it-sends-on-as-the-browser-does
+  given
+    props on
+  when
+    in-a-plain-form fud-switch
+    click role:button/"Send"
+  then
+    text output "field=on"
+
+criterion on-it-sends-its-own-value-when-it-has-one
+  given
+    props value
+  when
+    in-a-plain-form fud-switch
+    click role:switch/"Email notifications"
+    click role:button/"Send"
+  then
+    text output "field=daily"
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props on
+  when
+    in-a-plain-form fud-switch
+    click role:switch/"Email notifications"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    checked role:switch/"Email notifications"
+    text output "field=on"
+
+criterion what-the-page-says-is-read-after-the-help
+  given
+    props error
+  then
+    attribute role:switch/"Email notifications" aria-invalid "true"
+    described role:switch/"Email notifications" "Once a day at most. Your team needs them on."
+
+criterion what-the-page-says-goes-away-when-the-switch-is-changed
+  given
+    props error
+  when
+    click role:switch/"Email notifications"
+  then
+    described role:switch/"Email notifications" "Once a day at most."
+
+criterion disabled-it-is-not-sent
+  given
+    props disabled
+  when
+    in-a-plain-form fud-switch
+    click role:button/"Send"
+  then
+    disabled role:switch/"Email notifications"
+    text output "nothing"
+
+criterion a-finger-has-44-by-44-pixels
+  given
+    props plain
+  then
+    press-area role:switch/"Email notifications" 44
+    min-height fud-switch>label 44
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-switch
+
+criterion when-the-error-comes-nothing-moves
+  given
+    props plain
+  when
+    measured fud-switch
+    refused fud-switch "Your team needs them on."
+  then
+    as-tall fud-switch
+
+criterion the-error-takes-the-place-of-the-help
+  given
+    props base
+  when
+    measured fud-switch
+    refused fud-switch "Your team needs them on."
+  then
+    as-tall fud-switch
+    hidden fud-switch>span

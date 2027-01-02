@@ -68,7 +68,8 @@ An `@event` inside a loop adds one listener per item, and the compiler warns abo
   handler's call: `@change=@toggle(p, $value)` hands `toggle` the `checked` of the box of that
   row, a `boolean`. Delegated, it reads the marked element that serves the handler, never the
   `target`; on its own element, the element that carries the `@event`. The readers are the ones
-  `control=` binds with: a `number` is `number | null`, a `<select multiple>` `string[]`. Where
+  `control=` binds with: a `number` is `number | null`, a `<select multiple>` `string[]`. On the tag of
+  a `formassociated` component it is the value of the field named in `shadowrootreferencetarget`. Where
   there is no control to read — a `<div>`, `bus:`, `@fudic:*` — it is `FUD1462`.
 - **Two handlers of one event take a name each**: `@click.remove=@remove(p) @click.view=@view(p)`
   on the `<tbody>`, `delegate:p="click.remove"` and `delegate:p="click.view"` on the buttons. A

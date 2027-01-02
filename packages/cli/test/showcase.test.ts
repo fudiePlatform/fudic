@@ -15,7 +15,7 @@ import { build } from 'vite';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { fudic } from '@fudic/vite';
 import { nodeReadIo, nodeWriteIo } from '../src/io.js';
-import { workbenchOf, type ShowcaseKit } from '../src/plans/showcase.js';
+import { overlay, workbenchOf, type ShowcaseKit } from '../src/plans/showcase.js';
 import { parseFud } from '../src/parse.js';
 import { run } from '../src/run.js';
 import { captureStreams, MemoryFs, RecordingRunner } from './helpers.js';
@@ -469,5 +469,19 @@ describe('criterion 6: g showcase ui over examples/workspace builds, each case p
 
   it('the index links the page', () => {
     expect(html('index.html')).toMatch(/<a href="[^"]*ui-card">ui-card<\/a>/u);
+  });
+});
+
+describe('the disk with a plan already written', () => {
+  it('has its files, its folders and what was there; a file that is no text reads as empty', () => {
+    const fs = new MemoryFs({ 'app/a.txt': 'a' }, W);
+    const view = overlay(fs, W, [
+      { kind: 'create', path: 'app/src/b.txt', contents: 'b' },
+      { kind: 'create', path: 'app/font.woff2', bytes: Uint8Array.of(1, 2) },
+    ]);
+    expect(['a.txt', 'src/b.txt', 'font.woff2'].map((path) => view.read(`${W}/app/${path}`))).toEqual(['a', 'b', '']);
+    expect(view.exists(`${W}/app/font.woff2`)).toBe(true);
+    expect(view.isDirectory(`${W}/app/src`)).toBe(true);
+    expect([...view.list(`${W}/app`)].sort()).toEqual(['a.txt', 'font.woff2', 'src']);
   });
 });

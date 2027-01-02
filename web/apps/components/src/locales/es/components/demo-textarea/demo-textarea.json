@@ -1,0 +1,99 @@
+{
+  "contactForm.message.max-length": {
+    "9e5bfcfd": {
+      "source": "It is too long. The maximum is 500.",
+      "translation": "Es demasiado largo. El máximo es 500.",
+      "where": "src/components/demo-textarea/demo-textarea.fudapi",
+      "at": 2
+    }
+  },
+  "contactForm.message.min-length": {
+    "fcac9465": {
+      "source": "Tell us a little more: at least 10 characters.",
+      "translation": "Cuéntanos un poco más: al menos 10 caracteres.",
+      "where": "src/components/demo-textarea/demo-textarea.fudapi",
+      "at": 1
+    }
+  },
+  "contactForm.message.required": {
+    "4e475eac": {
+      "source": "Write your message.",
+      "translation": "Escribe tu mensaje.",
+      "where": "src/components/demo-textarea/demo-textarea.fudapi",
+      "at": 0
+    }
+  },
+  "demo-textarea": {
+    "5dabc5b6": {
+      "source": "Kept: {n} characters.",
+      "translation": "Guardado: {n} caracteres.",
+      "holes": {
+        "n": "String(notes).length"
+      },
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 0
+    },
+    "43ab2451": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 1
+    },
+    "3a1395ad": {
+      "source": "Message",
+      "translation": "Mensaje",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 2
+    },
+    "1e89bff4": {
+      "source": "The lift has been out since Monday.",
+      "translation": "El ascensor no funciona desde el lunes.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 3
+    },
+    "e63a97c7": {
+      "source": "Between 10 and 500 characters.",
+      "translation": "Entre 10 y 500 caracteres.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 4
+    },
+    "78fe74f3": {
+      "source": "Send",
+      "translation": "Enviar",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 5
+    },
+    "875e9e31": {
+      "source": "Your message is on its way.",
+      "translation": "Tu mensaje está en camino.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 6
+    },
+    "c2c6ca06": {
+      "source": "Notes",
+      "translation": "Notas",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 7
+    },
+    "2c225b2e": {
+      "source": "From 10 to 200 characters.",
+      "translation": "De 10 a 200 caracteres.",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 8
+    },
+    "58921b44": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-textarea/demo-textarea.fud",
+      "at": 9
+    }
+  },
+  "sendMessage.closed": {
+    "33b50560": {
+      "source": "We are closed today. Write to us tomorrow.",
+      "translation": "Hoy está cerrado. Escríbenos mañana.",
+      "where": "src/components/demo-textarea/demo-textarea.fudapi",
+      "at": 3
+    }
+  }
+}

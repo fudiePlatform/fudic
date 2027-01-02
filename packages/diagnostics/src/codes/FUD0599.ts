@@ -12,6 +12,6 @@ export const FUD0599 = (p: FUD0599Params): SourceDiagnostic =>
   source(
     'FUD0599',
     'error',
-    `a \`${p.attr}\` marker must be empty and, if it has an \`id\`, a static one: the runtime writes its content, and \`aria-describedby\` has to name it`,
+    `a \`${p.attr}\` marker must be empty${p.attr === 'error' ? ', or have one expression inside,' : ''} and, if it has an \`id\`, a static one: the runtime writes its content, and \`aria-describedby\` has to name it`,
     p,
   );

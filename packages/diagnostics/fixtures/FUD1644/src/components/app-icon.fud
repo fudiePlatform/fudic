@@ -1,0 +1,9 @@
+@code {
+  const { name } = props<{ name: Icon }>();
+}
+
+<app-icon>
+  <template shadowrootmode="open">
+    <span style:background=@("var(--guide-icon-" + name + "--paint, none)")></span>
+  </template>
+</app-icon>

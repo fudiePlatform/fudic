@@ -1,0 +1,118 @@
+{
+  "fud-cards-example": {
+    "858e55ef": {
+      "source": "Basic",
+      "translation": "Basic",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 0
+    },
+    "d1c18299": {
+      "source": "5 € a month",
+      "translation": "5 € a month",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 1
+    },
+    "b006b85e": {
+      "source": "For one person.",
+      "translation": "For one person.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 2
+    },
+    "403454ef": {
+      "source": "Pro",
+      "translation": "Pro",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 3
+    },
+    "c721aa2f": {
+      "source": "15 € a month",
+      "translation": "15 € a month",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 4
+    },
+    "4eec43b8": {
+      "source": "For a team of up to ten.",
+      "translation": "For a team of up to ten.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 5
+    },
+    "dd0a816b": {
+      "source": "Company",
+      "translation": "Company",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 6
+    },
+    "23d74e63": {
+      "source": "Ask us",
+      "translation": "Ask us",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 7
+    },
+    "c7fdfa71": {
+      "source": "As many as you are.",
+      "translation": "As many as you are.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 8
+    },
+    "a6dc1afc": {
+      "source": "Breakfast",
+      "translation": "Breakfast",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 9
+    },
+    "3ae6964b": {
+      "source": "Until eleven.",
+      "translation": "Until eleven.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 10
+    },
+    "de6d4d3d": {
+      "source": "Parking",
+      "translation": "Parking",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 11
+    },
+    "03bb48bc": {
+      "source": "Under the hotel.",
+      "translation": "Under the hotel.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 12
+    },
+    "b7822a87": {
+      "source": "Leave later",
+      "translation": "Leave later",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 13
+    },
+    "9e4cb925": {
+      "source": "At four, and not at twelve.",
+      "translation": "At four, and not at twelve.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 14
+    },
+    "79c16b80": {
+      "source": "Plan",
+      "translation": "Plan",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 15
+    },
+    "2c97ead1": {
+      "source": "You can change it whenever you want.",
+      "translation": "You can change it whenever you want.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 16
+    },
+    "678e8731": {
+      "source": "Extras",
+      "translation": "Extras",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 17
+    },
+    "a00cbb2f": {
+      "source": "Up to two.",
+      "translation": "Up to two.",
+      "where": "../../../packages/ui/src/components/forms/fud-cards/fud-cards.example.fud",
+      "at": 18
+    }
+  }
+}

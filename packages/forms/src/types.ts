@@ -306,6 +306,12 @@ export interface FormApi<S extends Schema> {
   /** A submit was attempted. `bindForm` marks it; `$reset` and `$set` clear it. Tracked. */
   readonly $submitted: Readable<boolean>;
   /**
+   * The last send of `form:=` went well, and nothing has changed since: a change, another
+   * submit, a reset of the user or `$set` put it back to `false`. `$reset()` does not, so a page may
+   * empty the form when it hears `fudic:result`. Tracked.
+   */
+  readonly $sent: Readable<boolean>;
+  /**
    * Whether the whole tree and its own rules hold, under each control's `validity` (BUG-42 §4.3).
    * Tracked and SILENT. A reading for the view, not the gate of the submit.
    */

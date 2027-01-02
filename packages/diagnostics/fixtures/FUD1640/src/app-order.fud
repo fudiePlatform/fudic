@@ -1,0 +1,13 @@
+<link rel="component" href="./app-icon.fud">
+
+@code {
+  const { icons } = props<{ icons: readonly Icon[] }>();
+}
+
+<app-order>
+  <template shadowrootmode="open">
+    @foreach (const icon of icons) key (icon) {
+      <app-icon .name=@icon></app-icon>
+    }
+  </template>
+</app-order>

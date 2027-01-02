@@ -1,0 +1,153 @@
+<link rel="component" href="./fud-dialog.fud">
+<link rel="component" href="../../actions/fud-button/fud-button.fud">
+<link rel="component" href="../../actions/fud-submit/fud-submit.fud">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  type Placement = "top-start" | "top" | "top-end" | "start" | "center" | "end" | "bottom-start" | "bottom" | "bottom-end";
+
+  const said = signal("");
+  const inviting = signal(false);
+  const problem = signal("");
+  const placement = signal<Placement>("bottom");
+  const edge = signal(true);
+
+  function answered(event: Event) {
+    const { detail } = event as CustomEvent<string>;
+    said.set(detail === "delete" ? t("Deleted.") : t("Nothing was deleted."));
+  }
+
+  // What a server would say: ana@example.com is already in, and the dialog stays open to tell it.
+  function invite(event: Event) {
+    event.preventDefault();
+    const email = String(new FormData(event.currentTarget as HTMLFormElement).get("email"));
+    if (email === "ana@example.com") {
+      problem.set(t("Ana is already in the project."));
+      return;
+    }
+    problem.set("");
+    said.set(t("Invited: {email}", { email }));
+    inviting.set(false);
+  }
+
+  function forget() {
+    problem.set("");
+  }
+
+  function place(event: Event) {
+    placement.set((event.currentTarget as HTMLSelectElement).value as Placement);
+  }
+
+  function against(event: Event) {
+    edge.set((event.currentTarget as HTMLInputElement).checked);
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--guide-space-4);
+    }
+    .place {
+      align-items: end;
+      margin-block-start: var(--guide-space-5);
+      padding-block-start: var(--guide-space-4);
+      border-block-start: 1px solid var(--guide-rule);
+    }
+    .field {
+      flex: 1 1 9rem;
+      max-inline-size: 14rem;
+    }
+    .names {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--guide-space-4);
+      margin-block-end: var(--guide-space-2);
+    }
+    .names label {
+      display: flex;
+      align-items: center;
+      gap: var(--guide-space-2);
+      min-block-size: 1.5rem;
+      margin: 0;
+    }
+    /* As high as the button at its side. */
+    select {
+      min-block-size: 2.75rem;
+    }
+    .said {
+      margin: 0;
+    }
+    .said:not(:empty) {
+      margin-block-start: var(--guide-space-4);
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-4);
+    }
+    form label {
+      display: grid;
+      gap: var(--guide-space-1);
+    }
+    .problem {
+      margin: 0;
+      color: var(--guide-danger);
+    }
+  </style>
+</head>
+
+<fud-dialog-example>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p label select input">
+    <div class="row">
+      <fud-dialog .title=@t("Delete the project?") .closeLabel=@t("Close") .alert=@(true) @close=@answered>
+        <fud-button slot="trigger" .variant="danger">Delete…</fud-button>
+        <p>Its files and its history are deleted too. This cannot be undone.</p>
+        <fud-button slot="actions" .variant="secondary" data-value="cancel">Cancel</fud-button>
+        <fud-button slot="actions" .variant="danger" data-value="delete">Delete</fud-button>
+      </fud-dialog>
+      <fud-dialog .title=@t("Invite someone") .closeLabel=@t("Close") .open=@inviting>
+        <fud-button slot="trigger">Invite…</fud-button>
+        <form id="invite" @submit=@invite @reset=@forget>
+          <label>Email <input name="email" type="email" autocomplete="off" required></label>
+          <label>Message <input name="message"></label>
+          <p class="problem" role="alert">@problem()</p>
+        </form>
+        <fud-button slot="actions" .variant="secondary" data-value="cancel">Cancel</fud-button>
+        <fud-submit slot="actions" .form="invite" data-value="accept">Send</fud-submit>
+      </fud-dialog>
+    </div>
+    <p class="said" role="status">@said()</p>
+
+    <div class="row place">
+      <div class="field">
+        <div class="names">
+          <label for="placement">Placement</label>
+          <label><input type="checkbox" checked @change=@against> Edge</label>
+        </div>
+        <select id="placement" translate="no" @change=@place>
+          <option>top-start</option>
+          <option>top</option>
+          <option>top-end</option>
+          <option>start</option>
+          <option>center</option>
+          <option>end</option>
+          <option>bottom-start</option>
+          <option selected>bottom</option>
+          <option>bottom-end</option>
+        </select>
+      </div>
+      <fud-dialog .title=@t("Share") .closeLabel=@t("Close") .placement=@placement() .edge=@edge()>
+        <fud-button slot="trigger" .variant="secondary">Open it there</fud-button>
+        <p>Whoever has the link can see the project.</p>
+        <fud-button slot="actions">Copy the link</fud-button>
+      </fud-dialog>
+    </div>
+  </template>
+</fud-dialog-example>

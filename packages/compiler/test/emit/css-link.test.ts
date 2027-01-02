@@ -163,6 +163,13 @@ describe('the components wear their sheets as files (criteria 7, 9)', () => {
 });
 
 describe('sheetUrlsOf: the files of one tag', () => {
+  it('knows the ones of the component being compiled, which is in no graph of its own', () => {
+    const { options } = host();
+    const own = resolveComponents('/ui/x-card.fud', memoryIo({ '/ui/x-card.fud': CARD }));
+    expect(own.components.has('x-card')).toBe(false);
+    expect(sheetUrlsOf(own, options, linker(options))!('x-card')).toMatch(/\/assets\/x-card\.css$/u);
+  });
+
   const g = (): DocumentGraph => graph();
   const linker = (o: EmitOptions) => new AssetLinker(true, undefined, o.assetUrl);
 
@@ -231,8 +238,8 @@ describe('the client chunk (criterion 10)', () => {
 
   it('the adopt path finds the root’s first element past the `<link>`s that open it', () => {
     // `x-p` wears one file, the project's: one step.
-    expect(client('x-p', host().options)).toContain('= $dom.nextElementSibling($dom.firstElementChild($shadow));');
-    expect(client('x-p', host(false).options)).toContain('= $dom.firstElementChild($shadow);');
+    expect(client('x-p', host().options)).toContain('$ad($dom.nextElementSibling($dom.firstElementChild($shadow)));');
+    expect(client('x-p', host(false).options)).toContain('$ad($dom.firstElementChild($shadow));');
   });
 
   it('the `<link>`s in front do not split the walk: each path hands `$ad` where it starts', () => {

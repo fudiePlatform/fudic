@@ -1,0 +1,17 @@
+{
+  "id": "components",
+  "kind": "app",
+  "prefix": "components",
+  "server": "src/server",
+  "browser": "src/browser",
+  "baseline": "widely",
+  "guide": { "pieces": "src/guide" },
+  "deploy": {
+    "target": "cloudflare",
+    "group": "fudic"
+  },
+  "locales": ["en", "es"],
+  "sourceLocale": "es",
+  "i18nMeta": { "text": ["og:title", "og:description"], "url": ["og:url"] },
+  "site": "https://fudic.dev"
+}

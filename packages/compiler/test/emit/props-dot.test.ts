@@ -203,7 +203,7 @@ describe('reflecting is still available — spelled as what it is (BUG-32 T1)', 
 
   it('stays in sync on the client, in `$a()` like every other value', () => {
     const { client } = outputs('<app-badge data-tone="@(t)"></app-badge>');
-    const apply = client.slice(client.indexOf('const $a = () => {'), client.indexOf('return {'));
+    const apply = client.slice(client.indexOf('const $a = ($h) => {'), client.lastIndexOf('return {'));
     expect(apply).toContain('"data-tone"');
   });
 

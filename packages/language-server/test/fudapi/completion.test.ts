@@ -47,7 +47,7 @@ describe('completion (criterion 28)', () => {
   describe('the first word of an indented line', () => {
     it('what its parent takes', () => {
       expect(labels('get f\n  |')).toEqual(['use', 'skip', 'form', 'invalidates', 'compress', 'catches', 'fails', 'query', '->']);
-      expect(labels('load\n  |')).toEqual(['use', 'skip']);
+      expect(labels('load\n  |')).toEqual(['use', 'skip', 'form']);
       expect(labels('chain\n  |')).toEqual(['use', 'skip', 'compress']);
       expect(labels('type A\n  |')).toEqual([]);
       // And a file field (SDD-81 §3.8), as a snippet.

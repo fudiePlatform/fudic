@@ -1235,6 +1235,64 @@ importers:
         specifier: npm:typescript@6.0.3
         version: typescript@6.0.3
 
+  packages/ui:
+    dependencies:
+      '@fudic/guide':
+        specifier: workspace:*
+        version: link:../guide
+    devDependencies:
+      '@fudic/compiler':
+        specifier: workspace:*
+        version: link:../compiler
+      '@fudic/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fudic/dom':
+        specifier: workspace:*
+        version: link:../dom
+      '@fudic/forms':
+        specifier: workspace:*
+        version: link:../forms
+      '@fudic/history':
+        specifier: workspace:*
+        version: link:../history
+      '@fudic/http':
+        specifier: workspace:*
+        version: link:../http
+      '@fudic/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@fudic/mcp':
+        specifier: workspace:*
+        version: link:../mcp
+      '@fudic/ssr':
+        specifier: workspace:*
+        version: link:../ssr
+      '@fudic/terms':
+        specifier: workspace:*
+        version: link:../terms
+      '@fudic/testing':
+        specifier: workspace:*
+        version: link:../testing
+      '@fudic/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@fudic/typecheck':
+        specifier: workspace:*
+        version: link:../typecheck
+      '@fudic/vite':
+        specifier: workspace:*
+        version: link:../vite
+      '@fudic/workbench':
+        specifier: workspace:*
+        version: link:../workbench
+      vite:
+        specifier: 8.0.16
+        version: 8.0.16(@types/node@22.20.0)(esbuild@0.28.2)(yaml@2.9.1)
+      vitest:
+        specifier: 4.1.9
+        version: 4.1.9(@types/node@22.20.0)(@vitest/coverage-istanbul@4.1.9)(@vitest/coverage-v8@4.1.9)(happy-dom@20.10.6)(vite@8.0.16(@types/node@22.20.0)(esbuild@0.28.2)(yaml@2.9.1))
+
   packages/vite:
     dependencies:
       '@fudic/api':
@@ -1366,15 +1424,24 @@ importers:
 
   web:
     devDependencies:
+      '@axe-core/playwright':
+        specifier: 4.13.0
+        version: 4.13.0(playwright-core@1.62.0)
       '@fudic/cli':
         specifier: workspace:*
         version: link:../packages/cli
       '@fudic/mcp':
         specifier: workspace:*
         version: link:../packages/mcp
+      '@fudic/server':
+        specifier: workspace:*
+        version: link:../packages/server
       '@playwright/test':
         specifier: 1.62.0
         version: 1.62.0
+      '@web/components':
+        specifier: workspace:*
+        version: link:apps/components
       '@web/mcp':
         specifier: workspace:*
         version: link:apps/mcp
@@ -1390,6 +1457,70 @@ importers:
       typescript:
         specifier: 5.9.3
         version: 5.9.3
+
+  web/apps/components:
+    dependencies:
+      '@fudic/core':
+        specifier: workspace:*
+        version: link:../../../packages/core
+      '@fudic/dom':
+        specifier: workspace:*
+        version: link:../../../packages/dom
+      '@fudic/forms':
+        specifier: workspace:*
+        version: link:../../../packages/forms
+      '@fudic/guide':
+        specifier: workspace:*
+        version: link:../../../packages/guide
+      '@fudic/http':
+        specifier: workspace:*
+        version: link:../../../packages/http
+      '@fudic/i18n':
+        specifier: workspace:*
+        version: link:../../../packages/i18n
+      '@fudic/ssr':
+        specifier: workspace:*
+        version: link:../../../packages/ssr
+      '@fudic/transport':
+        specifier: workspace:*
+        version: link:../../../packages/transport
+      '@fudic/ui':
+        specifier: workspace:*
+        version: link:../../../packages/ui
+      '@web/ui':
+        specifier: workspace:*
+        version: link:../../libs/ui
+    devDependencies:
+      '@fudic/cli':
+        specifier: workspace:*
+        version: link:../../../packages/cli
+      '@fudic/cloudflare':
+        specifier: workspace:*
+        version: link:../../../packages/cloudflare
+      '@fudic/terms':
+        specifier: workspace:*
+        version: link:../../../packages/terms
+      '@fudic/testing':
+        specifier: workspace:*
+        version: link:../../../packages/testing
+      '@fudic/vite':
+        specifier: workspace:*
+        version: link:../../../packages/vite
+      '@fudic/workbench':
+        specifier: workspace:*
+        version: link:../../../packages/workbench
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vite:
+        specifier: 8.0.16
+        version: 8.0.16(@types/node@22.20.0)(esbuild@0.28.2)(yaml@2.9.1)
+      vitest:
+        specifier: 4.1.9
+        version: 4.1.9(@types/node@22.20.0)(@vitest/coverage-istanbul@4.1.9)(@vitest/coverage-v8@4.1.9)(happy-dom@20.10.6)(vite@8.0.16(@types/node@22.20.0)(esbuild@0.28.2)(yaml@2.9.1))
+      wrangler:
+        specifier: 4.172.1
+        version: 4.172.1(@types/node@22.20.0)(vitest@4.1.9)
 
   web/apps/mcp:
     dependencies:
@@ -1457,6 +1588,9 @@ importers:
       '@fudic/dom':
         specifier: workspace:*
         version: link:../../../packages/dom
+      '@fudic/forms':
+        specifier: workspace:*
+        version: link:../../../packages/forms
       '@fudic/guide':
         specifier: workspace:*
         version: link:../../../packages/guide
@@ -1472,6 +1606,9 @@ importers:
       '@fudic/transport':
         specifier: workspace:*
         version: link:../../../packages/transport
+      '@fudic/ui':
+        specifier: workspace:*
+        version: link:../../../packages/ui
       '@web/ui':
         specifier: workspace:*
         version: link:../../libs/ui
@@ -1904,6 +2041,9 @@ packages:
 
   '@emnapi/runtime@1.11.1':
     resolution: {integrity: sha512-vgj7R3y3Wgx24IQaGPA/R6YFXLHVMOZ0uVEyIQPaWs+rd1AzfEMXlAC22FYwO1XkKR6NPsq7mUandH8oIRdZFw==}
+
+  '@emnapi/runtime@1.11.3':
+    resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
 
   '@emnapi/runtime@2.0.0-alpha.3':
     resolution: {integrity: sha512-hFPAhMUjJD9BSyCANEISPOogeXC9Zo9ZQl7L6vKnaVsMkCtzznaW/naYypeyl0Gv5rYfWYsZbpixTMpjDJzQeA==}
@@ -6202,6 +6342,11 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@emnapi/runtime@1.11.3':
+    dependencies:
+      tslib: 2.8.1
+    optional: true
+
   '@emnapi/runtime@2.0.0-alpha.3':
     dependencies:
       tslib: 2.8.1
@@ -6392,6 +6537,8 @@ snapshots:
     optional: true
 
   '@img/sharp-wasm32@0.35.5':
+    dependencies:
+      '@emnapi/runtime': 1.11.3
     optional: true
 
   '@img/sharp-webcontainers-wasm32@0.35.5':

@@ -1,0 +1,38 @@
+@code {
+  /**
+   * A link that looks like a `fud-button`: it goes to another page, and a button does something on
+   * this one. It is a native `<a>`, so it opens in another tab, is copied and is saved as any link,
+   * and it downloads no code.
+   */
+  const { href, variant = "primary", size = "md", label, block = false, round = false } = props<{
+    /** Where it goes. */
+    href: string;
+    /** How much it stands out: one "primary" per view. */
+    variant?: "primary" | "secondary" | "ghost";
+    /** "sm" is drawn 32 pixels high, "md" 44 and "lg" 52. A finger has 44 by 44 in all of them. */
+    size?: "sm" | "md" | "lg";
+    /** The accessible name when it only shows an icon. */
+    label?: string;
+    /** As wide as the place it is in. */
+    block?: boolean;
+    /** Round ends; with an icon alone, a full circle. */
+    round?: boolean;
+  }>();
+}
+
+<fud-link-button data-block=@(block ? "" : undefined)>
+  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="a press">
+    <a
+      part="link"
+      href=@href
+      class="press"
+      class:secondary=@(variant === "secondary")
+      class:ghost=@(variant === "ghost")
+      class:sm=@(size === "sm")
+      class:lg=@(size === "lg")
+      class:icon=@(label !== undefined && label !== "")
+      class:round=@round
+      class:block=@block
+      aria-label=@(label !== "" ? label : undefined)><slot name="start"></slot><slot></slot><slot name="end"></slot></a>
+  </template>
+</fud-link-button>

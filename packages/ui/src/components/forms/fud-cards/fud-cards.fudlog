@@ -1,0 +1,23 @@
+2026-12-29T22:41Z 2c30c05 tests       pass 3/3  hash 70331f3ce69c  tests 4997accc0e56
+2026-12-29T22:42Z 2c30c05 spec_run    error 6/19  hash 70331f3ce69c  pressing-the-text-of-one-chooses-it the-arrows-go-from-one-to-the-next-and-choose-it one-tab-goes-in-and-the-next-goes-out the-page-hears-each-change-once in-a-form-without-fudic-with-none-chosen-it-sends-nothing it-sends-the-one-chosen-whichever-it-is untouched-it-sends-the-one-it-started-with a-reset-goes-back-to-how-it-started required-with-none-chosen-it-stops-the-form-and-says-it-in-the-words-of-the-page the-error-goes-away-when-one-is-chosen what-the-page-says-goes-away-when-another-is-chosen one-out-of-use-is-not-chosen-and-the-rest-are disabled-whole-it-is-not-sent
+2026-12-29T22:46Z 2c30c05 tests       pass 3/3  hash 70331f3ce69c  tests 4997accc0e56
+2026-12-29T22:47Z 2c30c05 spec_run    error 6/19  hash 70331f3ce69c  pressing-the-text-of-one-chooses-it the-arrows-go-from-one-to-the-next-and-choose-it one-tab-goes-in-and-the-next-goes-out the-page-hears-each-change-once in-a-form-without-fudic-with-none-chosen-it-sends-nothing it-sends-the-one-chosen-whichever-it-is untouched-it-sends-the-one-it-started-with a-reset-goes-back-to-how-it-started required-with-none-chosen-it-stops-the-form-and-says-it-in-the-words-of-the-page the-error-goes-away-when-one-is-chosen what-the-page-says-goes-away-when-another-is-chosen one-out-of-use-is-not-chosen-and-the-rest-are disabled-whole-it-is-not-sent
+2026-12-29T22:49Z 2c30c05 tests       pass 3/3  hash 70331f3ce69c  tests 4997accc0e56
+2026-12-29T22:50Z 2c30c05 spec_run    pass 19/19  hash 70331f3ce69c
+2026-12-29T23:34Z 963ca88 tests       pass 4/4  hash 332db4e50e18  tests 0c2b5c77daa6
+2026-12-29T23:34Z 963ca88 spec_run    pass 19/19  hash 332db4e50e18
+2026-12-30T08:56Z b7c7dad tests       pass 4/4  hash 332db4e50e18  tests 0c2b5c77daa6
+2026-12-30T08:58Z b7c7dad spec_run    pass 19/19  hash 332db4e50e18
+2026-12-30T09:11Z b7c7dad approved    by Pedro-Hurtado  spec 19 hash c3de1a8af46e
+2026-12-30T09:11Z b7c7dad look        by Pedro-Hurtado  hash 4be6f96153be
+2026-12-30T09:11Z b7c7dad documented  9/9
+2026-12-30T09:11Z b7c7dad done
+2026-12-30T09:11Z b7c7dad locked      by Pedro-Hurtado  hash 332db4e50e18
+2026-12-30T14:57Z 44f2b55 reopened    by agent  "Al igual que tenemos card con un radio button podríamos tener lo mismo pero seleccionando un grupo"
+2026-12-30T15:19Z 5d25652 tests       pass 6/6  hash 83c7d4ebd60d  tests e9935b021ba4
+2026-12-30T15:20Z 5d25652 spec_run    pass 27/27  hash 83c7d4ebd60d
+2026-12-30T15:20Z 5d25652 approved    by Pedro-Hurtado  spec 27 hash bb8a8da43173
+2026-12-30T15:20Z 5d25652 look        by Pedro-Hurtado  hash 6b7fc5af007f
+2026-12-30T15:21Z 5d25652 documented  12/12
+2026-12-30T15:21Z 5d25652 done
+2026-12-30T15:21Z 5d25652 locked      by Pedro-Hurtado  hash 83c7d4ebd60d

@@ -1,0 +1,15 @@
+2026-12-29T22:41Z 2c30c05 tests       pass 3/3  hash 31e5beaf1bf9  tests d9718d1ae222
+2026-12-29T22:42Z 2c30c05 spec_run    error 7/20  hash 31e5beaf1bf9  pressing-the-text-of-one-chooses-it the-arrows-go-from-one-to-the-next-and-choose-it one-tab-goes-in-and-the-next-goes-out the-page-hears-each-change-once in-a-form-without-fudic-with-none-chosen-it-sends-nothing it-sends-the-one-chosen-whichever-it-is untouched-it-sends-the-one-it-started-with a-reset-goes-back-to-how-it-started required-with-none-chosen-it-stops-the-form-and-says-it-in-the-words-of-the-page the-error-goes-away-when-one-is-chosen what-the-page-says-goes-away-when-another-is-chosen one-out-of-use-is-not-chosen-and-the-rest-are disabled-whole-it-is-not-sent
+2026-12-29T22:46Z 2c30c05 tests       pass 3/3  hash 31e5beaf1bf9  tests d9718d1ae222
+2026-12-29T22:46Z 2c30c05 spec_run    error 7/20  hash 31e5beaf1bf9  pressing-the-text-of-one-chooses-it the-arrows-go-from-one-to-the-next-and-choose-it one-tab-goes-in-and-the-next-goes-out the-page-hears-each-change-once in-a-form-without-fudic-with-none-chosen-it-sends-nothing it-sends-the-one-chosen-whichever-it-is untouched-it-sends-the-one-it-started-with a-reset-goes-back-to-how-it-started required-with-none-chosen-it-stops-the-form-and-says-it-in-the-words-of-the-page the-error-goes-away-when-one-is-chosen what-the-page-says-goes-away-when-another-is-chosen one-out-of-use-is-not-chosen-and-the-rest-are disabled-whole-it-is-not-sent
+2026-12-29T22:49Z 2c30c05 tests       pass 3/3  hash 31e5beaf1bf9  tests d9718d1ae222
+2026-12-29T22:50Z 2c30c05 spec_run    pass 20/20  hash 31e5beaf1bf9
+2026-12-29T23:34Z 963ca88 tests       pass 4/4  hash 9214bdf27fc7  tests ee5d53e8ad07
+2026-12-29T23:34Z 963ca88 spec_run    pass 20/20  hash 9214bdf27fc7
+2026-12-30T08:56Z b7c7dad tests       pass 4/4  hash 9214bdf27fc7  tests ee5d53e8ad07
+2026-12-30T08:58Z b7c7dad spec_run    pass 20/20  hash 9214bdf27fc7
+2026-12-30T09:11Z b7c7dad approved    by Pedro-Hurtado  spec 20 hash b355f8aceb47
+2026-12-30T09:11Z b7c7dad look        by Pedro-Hurtado  hash 5aa37bc25d16
+2026-12-30T09:12Z b7c7dad documented  9/9
+2026-12-30T09:12Z b7c7dad done
+2026-12-30T09:12Z b7c7dad locked      by Pedro-Hurtado  hash 9214bdf27fc7

@@ -87,7 +87,7 @@ const GUIDE: Readonly<Record<string, string>> = {
   'libs/guide/h1.css': ':where(h1) { font-size: 2rem; }',
   'libs/guide/button.css': ':where(button) { padding: 1px; }',
   'libs/guide/select.css': ':where(select) { background: url(./icons/arrow.svg) no-repeat; }',
-  'libs/guide/icons/arrow.svg': '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>',
+  'libs/guide/icons/arrow.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8"><path d="M0 0"/></svg>',
 };
 
 /** What the app extracted (criteria 9–12): tokens, button, select with its icon, base, and guide.css with a new piece. */
@@ -95,7 +95,7 @@ const EXTRACTED: Readonly<Record<string, string>> = {
   'apps/tienda/src/guide/tokens.css': ':root { --acme-ink: #222222; }',
   'apps/tienda/src/guide/button.css': ':where(button) { padding: 9px; }',
   'apps/tienda/src/guide/select.css': ':where(select) { background: url(./icons/arrow.svg) no-repeat; }',
-  'apps/tienda/src/guide/icons/arrow.svg': '<svg xmlns="http://www.w3.org/2000/svg"><path d="M9 9"/></svg>',
+  'apps/tienda/src/guide/icons/arrow.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8"><path d="M9 9"/></svg>',
   'apps/tienda/src/guide/base.css': '*, *::before, *::after { box-sizing: content-box; }',
   'apps/tienda/src/guide/guide.css': ['tokens', 'document', 'base', 'h1', 'button', 'select', 'tag'].map((f) => `@import "./${f}.css";`).join('\n'),
   'apps/tienda/src/guide/tag.css': ':where(mark) { padding: 0 2px; }',

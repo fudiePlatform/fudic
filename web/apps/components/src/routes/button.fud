@@ -1,0 +1,67 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/actions/fud-button.example.fud">
+
+<head>
+  <title>Botón · Componentes de Fudic</title>
+  <meta name="description" content="El botón de Fudic: cuatro pesos visuales, tres tamaños, iconos, un estado de carga que conserva el foco, y nada de JavaScript que descargar.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Botón · Componentes de Fudic">
+  <meta property="og:description" content="Una acción de la página, sin JavaScript que descargar.">
+  <meta property="og:url" content="https://fudic.dev/components/button">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("button")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#forms">En un formulario</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Botón</h1>
+
+<p class="lede">Una acción de la página. Es solo HTML y CSS: no descarga JavaScript.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live"><fud-button-example></fud-button-example></div>
+
+<ui-code>@render fudButtonCode()</ui-code>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Es un <code>&lt;button&gt;</code>: responde a Intro y a la barra espaciadora.</li>
+  <li>Su nombre es su texto. Si solo lleva un icono, ponle <code>.label</code>.</li>
+  <li>El dedo tiene 44 × 44 píxeles en todos los tamaños. El pequeño se dibuja de 32, y responde también alrededor: separa dos pequeños 12 píxeles o más, para que sus zonas no se pisen.</li>
+  <li>Con <code>.loading</code> conserva el foco, y un lector de pantalla oye <code>.loadingLabel</code>. La pulsación sigue llegando a tu página, que es la que sabe qué hay en marcha.</li>
+  <li>El <a href="/components/spinner">indicador de espera</a> lo pones tú, en <code>slot="start"</code>. Ahí no necesita nombre: ya lo dice el botón.</li>
+</ul>
+
+<h2 id="forms">En un formulario</h2>
+<p>Para enviarlo está el <a href="/components/submit">botón de enviar</a>, y para vaciarlo, el <a href="/components/reset">botón de vaciar</a>. Tienen las mismas props y los mismos slots, y se ven igual.</p>
+
+@render fudButtonContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/template-syntax/events">Eventos</a>: escuchar desde la vista, y <code>$value</code>.</li>
+  <li><a href="/docs/styles/icons">Los iconos</a>: usar los de la guía y añadir los tuyos.</li>
+  <li><a href="/docs/styles/guide">La guía de estilos</a>: los tokens con los que se dibuja, y cómo hacerlos tuyos.</li>
+</ul>

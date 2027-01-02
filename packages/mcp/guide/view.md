@@ -111,7 +111,7 @@ A comparator must return `0` for equal items and opposite signs when `a` and `b`
 - `const x = e` or `let x = e`, with `e` from this list, a data literal or a catalogue call: `signal`, `computed`, `props`, `inject(Token)`, `trustedUrl`, `trustedHtml`, the pipe presets with literal options, `t()`, and a pipe of your own called with literal parameters;
 - `import` from the project (a store of signals, a module whose `export default` is a data literal, a pipe), from `fudic:<id>` (a `.fudapi`), a catalogue name from a `@fudic/*` package, or a fudic library. Any other package is `FUD1150`.
 
-A data literal is a list of primitives (`["a", "b"]`) or an object/array literal whose type is named: a `type` of a `.fudapi`, or the props of a component. `now()` is allowed only as the whole argument of `signal(…)` (`FUD0912`): the server evaluates it once per render, and the browser that hydrates reads the same instant. Move it on from a handler: `shown.set(new Date())`.
+A data literal is a list of primitives (`["a", "b"]`) or an object/array literal whose type is named: a `type` of a `.fudapi`, an `interface` of the same `@code`, or the props of a component. A value of it may be a text of the page: `{ value: "home", label: t("At home") }`. `now()` is allowed only as the whole argument of `signal(…)` (`FUD0912`): the server evaluates it once per render, and the browser that hydrates reads the same instant. Move it on from a handler: `shown.set(new Date())`.
 
 Functions, `effect` and everything the view does not read are not restricted.
 

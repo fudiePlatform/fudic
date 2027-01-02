@@ -116,6 +116,17 @@ describe('the forms of the cut (§3.9)', () => {
     expect(cut('<p>@lista.valor @(pasos().length) @conTipo.a @vacia()</p>', code)).toEqual([]);
   });
 
+  it('a list of data may hold texts of the page', () => {
+    const code = `import { signal } from '@fudic/core';
+      import { t } from '@fudic/i18n';
+      const n = 1;
+      const xs = [{ value: 'a', label: t('At home') }];
+      const some = signal([{ label: t('In {n} days', { n: 2 }) }]);
+      const no = [t('In {n} days', { n })];
+      const other = [shout('x')];`;
+    expect(cut('<p>@xs @some() @no @other</p>', code)).toEqual(["FUD1143 [t('In {n} days', { n })]", "FUD1143 [shout('x')]"]);
+  });
+
   it('a literal that is not all data is the view\'s FUD1143', () => {
     const code = `${CORE}
       const a = 1;

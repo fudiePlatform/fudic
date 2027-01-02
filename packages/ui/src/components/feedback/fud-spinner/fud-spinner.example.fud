@@ -1,0 +1,26 @@
+<link rel="component" href="./fud-spinner.fud">
+
+<head>
+  <style>
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-4);
+    }
+    .accent {
+      color: var(--guide-accent);
+    }
+  </style>
+</head>
+
+<fud-spinner-example>
+  <template shadowrootmode="open">
+    <div class="row">
+      <fud-spinner .size="sm"></fud-spinner>
+      <fud-spinner .size="md"></fud-spinner>
+      <fud-spinner .size="lg" .label=@t("Loading")></fud-spinner>
+      <span class="accent"><fud-spinner></fud-spinner> Saving…</span>
+    </div>
+  </template>
+</fud-spinner-example>

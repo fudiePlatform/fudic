@@ -7,6 +7,7 @@
 
 [Documentation](https://fudic.dev/docs/getting-started) ·
 [Tutorials](https://fudic.dev/tutorials/) ·
+[Components](https://fudic.dev/components/) ·
 [MCP for your agent](https://fudic.dev/mcp/)
 
 [![fudic.dev](https://img.shields.io/badge/web-fudic.dev-a9472a)](https://fudic.dev)
@@ -21,7 +22,7 @@ Fudic stops sending.
 
 - **100 · 100 · 100 · 100** in Lighthouse, on mobile and desktop
   ([how it is measured](https://fudic.dev/docs/performance/lighthouse))
-- **2.36 KiB** of JavaScript on the critical path ([what they are](https://fudic.dev/#standard))
+- **2.44 KiB** of JavaScript on the critical path ([what they are](https://fudic.dev/#standard))
 - **0 JS** on a page with no state ([why](https://fudic.dev/#standard))
 - **155/100 · A+** in Mozilla Observatory, 12 of 12 mandatory tests
   ([how to get it](https://fudic.dev/tutorials/observatory))
@@ -110,6 +111,7 @@ A **pnpm monorepo**. Everything a project installs is under [`packages/`](./pack
 | Runtime | [`core`](./packages/core) (signals, tasks, pipes), [`dom`](./packages/dom) (DOM contract and hydration), [`ssr`](./packages/ssr) (streaming serializer), [`transport`](./packages/transport) (the Service Worker that renders routes) |
 | Server | [`server`](./packages/server) (pages, data and functions from a `Request` to a `Response`), [`http`](./packages/http) (server functions and middlewares), [`di`](./packages/di), [`forms`](./packages/forms), [`i18n`](./packages/i18n) |
 | Build and tooling | [`vite`](./packages/vite) (the Vite plugin), [`cli`](./packages/cli) (`fudic new`, `fudic dev`, `fudic g`…), [`config`](./packages/config), [`conventions`](./packages/conventions), [`resolve`](./packages/resolve), [`baseline`](./packages/baseline), [`formatter`](./packages/formatter), [`guide`](./packages/guide) (the style guide) |
+| Components | [`ui`](./packages/ui) (accessible components drawn with your style guide: [see them](https://fudic.dev/components/)) |
 | Deploy | [`deploy`](./packages/deploy) (what a connector is written with), [`cloudflare`](./packages/cloudflare) |
 | Tests | [`testing`](./packages/testing) (unit tests in vitest), [`terms`](./packages/terms) (the words `.fudspec` criteria are written with), [`workbench`](./packages/workbench), [`history`](./packages/history) (`.fudlog`) |
 | Editor and agents | [`language-core`](./packages/language-core), [`typecheck`](./packages/typecheck), [`language-server`](./packages/language-server), [`vscode`](./packages/vscode) (the VS Code extension), [`mcp`](./packages/mcp) (the MCP server) |
@@ -121,7 +123,7 @@ They are on npm as `@fudic/<name>`, except `vscode`, which is in the Marketplace
 |---|---|
 | [`examples/`](./examples) | Apps that exercise the framework end to end; `pnpm build` builds them after the packages, so a broken example breaks the build. |
 | [`tutorials/`](./tutorials) | The finished project of every tutorial on [fudic.dev/tutorials](https://fudic.dev/tutorials/). |
-| [`web/`](./web) | fudic.dev itself: a fudic workspace with the documentation, the tutorials and the MCP guide. |
+| [`web/`](./web) | fudic.dev itself: a fudic workspace with the documentation, the tutorials, the [components](https://fudic.dev/components/) and the MCP guide. |
 | [`docs/sdd/`](./docs/sdd/INDEX.md) | The specs that guide the implementation (in Spanish) and the progress log. |
 
 To build it and run its tests, see [CONTRIBUTING](./CONTRIBUTING.md).

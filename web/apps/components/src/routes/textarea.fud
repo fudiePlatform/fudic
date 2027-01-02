@@ -1,0 +1,141 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-textarea/demo-textarea.fud">
+<link rel="component" href="@fudic/ui/forms/fud-textarea.fud">
+
+<head>
+  <title>Área de texto · Componentes de Fudic</title>
+  <meta name="description" content="El área de texto de Fudic: varias líneas de un formulario, en una caja que crece con lo escrito, con su etiqueta, su ayuda y su error.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Área de texto · Componentes de Fudic">
+  <meta property="og:description" content="Varias líneas de un formulario, en una caja que crece con lo escrito.">
+  <meta property="og:url" content="https://fudic.dev/components/textarea">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("textarea")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#height">La altura</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#limit">El límite de caracteres</a></li>
+        <li><a href="#label">La etiqueta</a></li>
+        <li><a href="#placeholder">Un ejemplo dentro del campo</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Área de texto</h1>
+
+<p class="lede">Varias líneas de un formulario, en una caja que crece con lo escrito.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<p>El primer formulario es de fudic y el segundo no. Envíalos sin rellenar para ver sus errores. El servidor rechaza el primero si el mensaje lleva la palabra <code>cerrado</code>.</p>
+
+<div class="live"><demo-textarea></demo-textarea></div>
+
+<ui-code>@render fudTextareaCode()</ui-code>
+
+<p>Los textos de la vista se traducen solos. Solo llevan <a href="/docs/i18n"><code>t()</code></a> los que van en una prop o en el código.</p>
+
+<h2 id="height">La altura</h2>
+<ul>
+  <li><code>.rows</code> dice cuántas líneas enseña vacía. Es una pista para quien escribe: dos líneas piden una nota, y ocho, una explicación.</li>
+  <li>Después crece con el texto, para que se pueda releer entero sin desplazarse dentro de una caja pequeña. Lo hace el navegador con <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing" target="_blank" rel="noopener"><code>field-sizing</code></a>, sin código.</li>
+  <li>Un navegador que aún no lo tiene enseña las líneas de <code>.rows</code> y se desplaza por dentro, como cualquier <code>&lt;textarea&gt;</code>.</li>
+  <li>No tiene un máximo, porque cuánto cabe depende de tu página. Ponlo tú:</li>
+</ul>
+
+<ui-code><pre translate="no"><code>fud-textarea::part(input) &#123;
+  max-block-size: 20rem;
+&#125;</code></pre></ui-code>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y sus mensajes, y con la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-textarea/demo-textarea.fudapi">@render contactForm()</ui-code>
+
+<p>En la página, el campo solo necesita su <code>control</code>:</p>
+
+<ui-code><pre translate="no"><code>&lt;form control=@@contactForm form:=@@sendMessage @@fudic:result=@@contactForm.$reset()&gt;
+  &lt;fud-textarea .label="Message" .required=@@(true) control=@@contactForm.message&gt;&lt;/fud-textarea&gt;
+  &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+  &lt;fud-summary .issues=@@contactForm.$issues()&gt;&lt;/fud-summary&gt;
+&lt;/form&gt;</code></pre></ui-code>
+
+<p>Las reglas y los mensajes son los del formulario. Aquí <code>.required</code> pinta el asterisco y lo anuncia el lector de pantalla.</p>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en <code>&lt;fud-textarea&gt;</code>, como en un <code>&lt;textarea&gt;</code>: su valor viaja con el formulario, y <code>reset</code> lo devuelve al inicial. <code>name</code> no está en la tabla de props porque es un atributo de HTML: va en la etiqueta, sin punto.</li>
+  <li>Con <code>.required</code> o <code>.minlength</code>, el navegador no deja enviarlo mal. El mensaje sale debajo del campo y en el idioma de la página, porque el del navegador puede ser otro.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>. Se quita en cuanto se edita el campo, porque lo que estaba mal ya no está escrito.</li>
+</ul>
+
+<h2 id="limit">El límite de caracteres</h2>
+<ul>
+  <li><code>.maxlength</code> no deja escribir más, y lo que sobra al pegar un texto se pierde sin aviso. Di el límite en <code>.help</code>, para que se sepa antes de empezar.</li>
+  <li>Con un formulario de fudic, usa la regla <code>max-length</code>: deja pegarlo todo y dice que sobra, y nadie pierde lo que traía.</li>
+  <li>El contador es opcional. <code>.counter=@@(500)</code> enseña cuánto llevas: <code>480 / 500</code>. Sale al lado de la ayuda y sigue ahí con el error, que es cuando más falta hace.</li>
+  <li>El contador no corta: solo informa. Un lector de pantalla no lo oye en cada tecla, porque no dejaría escribir. Lo dice cuando paras, y solo cerca del límite.</li>
+</ul>
+
+<h2 id="label">La etiqueta</h2>
+<ul>
+  <li>Con <code>.label</code> la pinta el campo. Es lo normal.</li>
+  <li>Si la necesitas en otro sitio, o con algo más que texto, escríbela tú: <code>&lt;label for="delivery"&gt;</code>, y ese <code>id</code> en <code>&lt;fud-textarea&gt;</code>. El campo no pinta ninguna.</li>
+</ul>
+
+<div class="live">
+  <label for="delivery">Notas para la entrega <small>(opcional)</small></label>
+  <fud-textarea id="delivery" name="delivery" .rows=@(2) .help=@t("Dónde dejarlo si no estás.")></fud-textarea>
+</div>
+
+<ui-code><pre translate="no"><code>&lt;label for="delivery"&gt;Delivery notes &lt;small&gt;(optional)&lt;/small&gt;&lt;/label&gt;
+&lt;fud-textarea id="delivery" name="delivery" .rows=@@(2) .help="Where to leave it if you are out."&gt;&lt;/fud-textarea&gt;</code></pre></ui-code>
+
+<h2 id="placeholder">Un ejemplo dentro del campo</h2>
+<ul>
+  <li><code>.placeholder</code> enseña cómo es lo que esperas: «El ascensor no funciona desde el lunes». Es solo un ejemplo: no se envía.</li>
+  <li>Se va con la primera letra, así que nunca sustituye a la etiqueta. Lo que haya que saber para rellenar el campo va en <code>.help</code>, que se queda.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Pulsar la etiqueta lleva al campo, esté dentro o fuera.</li>
+  <li>El lector de pantalla lee la ayuda y, cuando lo hay, el error.</li>
+  <li>Intro hace una línea nueva y no envía el formulario.</li>
+  <li>Al enviar con algo mal, el foco va al primer campo que lo está.</li>
+  <li>El sitio del error está reservado: el formulario no salta cuando aparece.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Crecer, la etiqueta, la ayuda y el aspecto no usan JavaScript. El campo lo descarga para pertenecer a su formulario, porque un <code>&lt;textarea&gt;</code> dentro de un shadow root no se envía con el de fuera. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudTextareaContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/forms/submitting">Enviar al servidor</a>: <code>form:=</code>, y los errores que se quedan en el formulario.</li>
+  <li><a href="/docs/i18n/catalogs">Los catálogos</a>: traducir los mensajes del campo.</li>
+  <li><a href="/docs/forms/form-associated">Controles form-associated</a>: cómo se hace un campo como este.</li>
+</ul>

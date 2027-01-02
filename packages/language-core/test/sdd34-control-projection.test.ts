@@ -113,6 +113,14 @@ describe('`control` on a native element', () => {
     expect(typecheckCorpus(corpus(`<input control="@f.title">`)).map(describeDiag)).toEqual([]);
   });
 
+  it('takes one that may be missing: a component used without `control=`', () => {
+    const badge = CONTROL_BADGE.replace('ctrl: Control', 'ctrl?: Control').replace(
+      '<span class="badge">@ctrl()</span>',
+      '<input control=@ctrl><small error=@ctrl></small>',
+    );
+    expect(typecheckCorpus(corpus('<app-badge></app-badge>', badge)).map(describeDiag)).toEqual([]);
+  });
+
   it('reports a misspelt path ON the path — the literal promise of §4.9', () => {
     const diags = typecheckCorpus(corpus(`<input control="@f.titulo">`));
 
@@ -316,5 +324,26 @@ describe('SDD-81 §3.8: a file input in the editor', () => {
   it('control on an <input type="file"> projects and checks like any other field', () => {
     expect(typecheckCorpus(corpus('<input type="file" control="@f.title">')).map(describeDiag)).toEqual([]);
     expect(typecheckCorpus(corpus('<input type="file" control="@f.titulo">')).map((d) => d.sourceText)).toEqual(['titulo']);
+  });
+});
+
+describe('the attributes HTML gives a form-associated element', () => {
+  const badge = (marker: string): string =>
+    CONTROL_BADGE.replace('ctrl: Control', 'ctrl?: Control')
+      .replace('shadowrootmode="open"', `shadowrootmode="open"${marker}`)
+      .replace('<span class="badge">@ctrl()</span>', '<input control=@ctrl>');
+  const tag = '<app-badge name="email" form="signup" disabled readonly></app-badge>';
+
+  it('go on the tag of a component marked formassociated', () => {
+    expect(typecheckCorpus(corpus(tag, badge(' formassociated'))).map(describeDiag)).toEqual([]);
+  });
+
+  it('a tag nobody linked says only that', () => {
+    expect(typecheckCorpus(corpus('<app-nobody name="email"></app-nobody>')).map((d) => d.code)).toContain(2304);
+  });
+
+  it('and on no other', () => {
+    const [first] = typecheckCorpus(corpus(tag, badge('')));
+    expect(first).toMatchObject({ code: 2353, sourceText: 'name' });
   });
 });

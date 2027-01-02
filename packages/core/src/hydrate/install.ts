@@ -1,8 +1,12 @@
 /**
- * What a fudic page downloads before it is painted, and all of it: the listeners that catch a
- * gesture (SDD-17 §4.2) and, on a page in parts, the receiver that queues the parts. Nothing
- * else of hydration is here. The capturer, the maps, the cascade and the viewport observer are
- * `start.ts`, a piece of their own asked for once the browser is idle.
+ * What a fudic page downloads before it is painted, and all of it: who holds the gestures of the
+ * user until the runtime is up (SDD-17 §4.2) and, on a page in parts, the receiver that queues the
+ * parts. Nothing else of hydration is here. The capturer, the maps, the cascade and the viewport
+ * observer are `start.ts`, a piece of their own asked for once the browser is idle.
+ *
+ * It does not listen: the page has ONE listener, written in its `<head>` (`listen.ts` of
+ * `@fudic/dom`), which was there before the user could touch anything. This asks it for the gestures:
+ * first the ones it kept, in order, and from then on each one as it comes.
  *
  * A gesture that lands on a component before that piece has arrived is held — cancelled the way
  * the capturer cancels one — and asks for the piece at once. When it is in, the gesture is
@@ -14,6 +18,7 @@
  * only what holds and repeats a gesture. `start.ts` is imported with `import()` and never by name.
  */
 
+import type { TakeGesture } from '@fudic/dom';
 import type { PartBlock } from './maps.js';
 import type { PartsOptions } from './parts.js';
 import type { Cells } from './cells.js';
@@ -24,39 +29,8 @@ import type { WarmChannel } from './warm/channel.js';
 import type { Started, startHydration } from './start.js';
 import { replayer, withhold } from './replay.js';
 
-/**
- * The event types the capturer listens to.
- *
- * A listener in the CAPTURE phase on the document hears every event that crosses the shadow
- * boundary (`composed`), whether it bubbles or not. So what decides the list is not what can
- * reach the root but what is a GESTURE: the discrete pointer ones, the keyboard, editing and
- * focus. `focusin`/`focusout` and not `focus`/`blur`, because they are the same moment and one
- * pair is enough.
- *
- * Out on purpose: the continuous ones (`mousemove`, `pointermove`, `mouseover`, `wheel`,
- * `touchmove`, `scroll`), which fire hundreds of times a second — anticipating a download is
- * the viewport's job, not the hover's. And the ones that do not cross a shadow (`change`,
- * `submit`, `invalid`, `toggle`): they never reach the document from inside a component, and
- * a form is already up at install.
- */
-const CAPTURED_TYPES: readonly string[] = [
-  'click',
-  'dblclick',
-  'auxclick',
-  'contextmenu',
-  'keydown',
-  'keyup',
-  'beforeinput',
-  'input',
-  'focusin',
-  'focusout',
-];
-
-/** The identity attribute of a hydratable instance: what makes a gesture one to hold. */
-const ID_ATTR = 'data-fud-id';
-
 export interface HydrationOptions {
-  /** Where the single capture listener goes — the root of the application area (§4.2). */
+  /** Where the page's one listener is — the root of the application area (§4.2). */
   readonly root: EventTarget;
   /** The URL of a tag's hydration chunk (§4.6). Injected: the bootstrap knows the mode. */
   readonly resolveChunk: ResolveChunk;
@@ -132,13 +106,8 @@ export interface Hydration {
   readonly started: Promise<{ readonly cells: Cells }>;
 }
 
-/** Whether a gesture's path crosses a hydratable instance: only those are held. */
-function onInstance(path: readonly EventTarget[]): boolean {
-  return path.some((node) => (node as Partial<Element>).hasAttribute?.(ID_ATTR) === true);
-}
-
 /**
- * Install hydration in two halves (§3.5 of the startup): the listeners now, the rest once the
+ * Install hydration in two halves (§3.5 of the startup): the gestures now, the rest once the
  * browser is idle or a gesture asks for it.
  */
 export function installHydration(options: HydrationOptions): Hydration {
@@ -175,40 +144,38 @@ export function installHydration(options: HydrationOptions): Hydration {
       });
   }
 
-  const capture = (event: Event): void => {
-    if (started !== null) {
-      started.capture(event);
-      return;
-    }
-    const path = event.composedPath();
-    const target = path[0];
-    if (target === undefined || !onInstance(path)) return;
-    // Nothing is up yet: the gesture waits for the runtime, and is repeated once it is in.
-    withhold(event, target);
-    const replay = replayer(event, target);
-    void boot().then(replay);
-  };
-  for (const type of CAPTURED_TYPES) {
-    options.root.addEventListener(type, capture, true);
-  }
-  // A form sent before what comes up at load is up would leave a control out of its data: the
-  // send waits for it, and goes again once it is. Only the document's own forms reach here; one
+  // A form sent with a control that is not up would leave it out of its data, and unchecked: the
+  // send brings them up, waits for them, and goes again. Only the document's own forms reach here; one
   // inside a component is raised by the gesture that sends it.
-  options.root.addEventListener(
-    'submit',
-    (event) => {
-      // Before the runtime is up nothing is: the send waits for it, and for what it raises.
-      const pending = started === null ? boot().then((s) => s.eager()) : started.eager();
-      if (pending === null) return;
-      event.preventDefault();
-      const form = event.target as HTMLFormElement;
-      const submitter = (event as SubmitEvent).submitter;
-      void pending.then(() => {
-        form.requestSubmit(submitter ?? undefined);
-      });
-    },
-    true,
-  );
+  const send = (event: Event, form: HTMLFormElement): void => {
+    // Before the runtime is up nothing is: the send waits for it, and for what it raises.
+    const pending = started === null ? boot().then((s) => s.formReady(form)) : started.formReady(form);
+    if (pending === null) return;
+    event.preventDefault();
+    // The page's own listeners would take it for sent, and hear it again when it is.
+    event.stopImmediatePropagation();
+    const submitter = (event as SubmitEvent).submitter;
+    void pending.then(() => {
+      // The user is sending it, though no press comes with it: its fields say what is wrong.
+      form.dispatchEvent(new Event('fud:send', { bubbles: true }));
+      form.requestSubmit(submitter ?? undefined);
+    });
+  };
+  const take: TakeGesture = (event, target, ours) => {
+    if (event.type === 'submit') {
+      send(event, target as HTMLFormElement);
+    } else if (started !== null) {
+      // A `change` is held only until here: a component on its way listens for its own.
+      if (event.type !== 'change') started.capture(event);
+    } else if (ours) {
+      // Nothing is up yet: the gesture waits for the runtime, and is repeated once it is in.
+      withhold(event, target);
+      void boot().then(replayer(event, target));
+      return true;
+    }
+    return false;
+  };
+  options.root.dispatchEvent(new CustomEvent<TakeGesture>('fud:listen', { detail: take }));
 
   (options.idle ?? onIdle)(() => {
     void boot();

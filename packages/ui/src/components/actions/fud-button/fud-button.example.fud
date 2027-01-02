@@ -1,0 +1,37 @@
+<link rel="component" href="./fud-button.fud">
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+<link rel="component" href="../../feedback/fud-spinner/fud-spinner.fud">
+
+<head>
+  <style>
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+      margin-block-end: var(--guide-space-4);
+    }
+  </style>
+</head>
+
+<fud-button-example>
+  <template shadowrootmode="open">
+    <div class="row">
+      <fud-button>Save</fud-button>
+      <fud-button .variant="secondary">Cancel</fud-button>
+      <fud-button .variant="ghost">Skip</fud-button>
+      <fud-button .variant="danger">Delete</fud-button>
+      <fud-button .disabled=true>Not yet</fud-button>
+      <fud-button .loading=true .loadingLabel=@t("Sending")><fud-spinner slot="start"></fud-spinner>Send</fud-button>
+    </div>
+    <div class="row">
+      <fud-button .size="sm">Small</fud-button>
+      <fud-button .size="lg">Large</fud-button>
+      <fud-button .variant="secondary"><fud-icon slot="start" .name="close"></fud-icon>Clear</fud-button>
+      <fud-button .variant="ghost" .label=@t("Close")><fud-icon .name="close" .size="md"></fud-icon></fud-button>
+      <fud-button .round=true .label=@t("Dismiss")><fud-icon .name="close" .size="md"></fud-icon></fud-button>
+      <fud-button .variant="secondary" .round=true>Round</fud-button>
+    </div>
+    <fud-button .block=true>As wide as its place</fud-button>
+  </template>
+</fud-button-example>

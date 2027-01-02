@@ -65,7 +65,8 @@ export interface FudicOptions {
   /**
    * The pages whose root registry the host that mounts them fills, by path: `@fudic/testing`'s
    * host pages, whose services the test gives as `providers` (finding 86). `FUD0680` — an
-   * `inject` nothing registers — is not asked of them: what registers is not in the page.
+   * `inject` nothing registers — is not asked of them: what registers is not in the page. Neither
+   * is `FUD1640`: the icon a test gives is a value, so the page carries them all.
    */
   readonly providedByHost?: RegExp;
   /**

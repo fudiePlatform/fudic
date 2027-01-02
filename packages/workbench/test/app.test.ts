@@ -152,7 +152,7 @@ describe('inFlight', () => {
   it('counts the requests of a context until they finish or fail, never a stream', () => {
     const listeners = new Map<string, (request: unknown) => void>();
     const pending = inFlight({ on: ((event: string, listener: (request: unknown) => void) => void listeners.set(event, listener)) as never });
-    const request = (type: string, path: string) => ({ resourceType: () => type, method: () => 'GET', url: () => `http://x${path}?q=1` });
+    const request = (type: string, path: string) => ({ resourceType: () => type, method: () => 'GET', url: () => `http://x${path}?q=1`, serviceWorker: () => null });
     const a = request('fetch', '/a');
     const b = request('document', '/b');
     listeners.get('request')!(a);
@@ -175,7 +175,7 @@ describe('inFlight', () => {
       method: () => 'GET',
       url: () => `http://x${path}`,
       isNavigationRequest: () => navigation,
-      serviceWorker: () => (worker ? {} : null),
+      serviceWorker: () => (worker ? { url: () => 'http://x/fudic-sw.js' } : null),
       frame: () => {
         if (worker) throw new Error('a Service Worker request has no frame');
         return frame;
@@ -199,12 +199,12 @@ describe('inFlight', () => {
     expect(pending()).toEqual(['GET /sw-warm.js', 'GET /frame.js', 'GET /cuenta', 'GET /cuenta.js']);
   });
 
-  it('a worker that closes ends what it asked: an update check of identical bytes says nothing more', () => {
+  it('the script of a worker is not waited for, and a worker that closes ends what it asked', () => {
     const listeners = new Map<string, (value: unknown) => void>();
     const pending = inFlight({ on: ((event: string, listener: (value: unknown) => void) => void listeners.set(event, listener)) as never });
-    const worker = (): { on: (event: string, listener: () => void) => void; close: () => void } => {
+    const worker = (): { url: () => string; on: (event: string, listener: () => void) => void; close: () => void } => {
       let closed = (): void => undefined;
-      return { on: (_event, listener) => void (closed = listener), close: () => closed() };
+      return { url: () => 'http://x/fudic-sw.js', on: (_event, listener) => void (closed = listener), close: () => closed() };
     };
     const checking = worker();
     const running = worker();
@@ -212,6 +212,8 @@ describe('inFlight', () => {
     listeners.get('serviceworker')!(checking);
     listeners.get('serviceworker')!(running);
     listeners.get('request')!(request('/fudic-sw.js', checking));
+    expect(pending()).toEqual([]);
+    listeners.get('request')!(request('/manifest.json', checking));
     listeners.get('request')!(request('/precache.css', running));
     listeners.get('request')!(request('/page.js', null));
     checking.close();

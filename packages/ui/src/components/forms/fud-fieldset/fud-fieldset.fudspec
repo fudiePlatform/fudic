@@ -1,0 +1,42 @@
+component fud-fieldset
+
+criterion its-title-names-the-group-and-its-help-describes-it
+  given
+    props base
+  then
+    visible role:group/"Address"
+    described role:group/"Address" "Where we take it."
+
+criterion what-goes-between-its-tags-is-in-the-group
+  given
+    props base
+  then
+    visible role:textbox/"Street"
+
+criterion what-is-wrong-with-all-of-them-is-read-after-the-help
+  given
+    props error
+  then
+    described role:group/"Address" "Where we take it. We do not go there yet."
+
+criterion when-the-error-comes-nothing-moves
+  given
+    props base
+  when
+    measured fud-fieldset
+    refused fud-fieldset "We do not go there yet."
+  then
+    as-tall fud-fieldset
+
+criterion it-needs-no-code
+  given
+    props base
+  then
+    needs-no-code fud-fieldset
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-fieldset

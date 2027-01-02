@@ -25,18 +25,17 @@ export interface PageMaps {
   /** Emitter tag → the tags that must be alive before it (SDD-15 §3.5). */
   readonly bus: TagMap;
   /**
-   * The tags that come up WITHOUT a gesture — the control-components (SDD-34 §4.5).
-   *
-   * It is the one exception to gesture-driven hydration in the whole framework, and it is
-   * taken on purpose: a form-associated custom element that is not defined is not labelable,
-   * contributes nothing to a `FormData` and has no validity, so a `<label for>` pointing at it
-   * points at an element that participates in nothing. That is an accessibility failure, not a
-   * deferred optimisation.
-   *
-   * A flat list and not a map, because it answers no question about composition. Empty for
-   * every page that has no control-component, which is the base case.
+   * The tags that come up WITHOUT a gesture: the ones that run something on load (an `effect`, an
+   * `onConnect`). A flat list, because it answers no question about composition. Empty for a page
+   * with none, which is the base case.
    */
   readonly eager: readonly string[];
+  /**
+   * The control-components (`formassociated`), and the route by its name when it holds a `control`.
+   * They come up as anything else does, on a gesture, and also when the form they are in is sent:
+   * until then they add nothing to it. A gesture on one raises who gave it its control first.
+   */
+  readonly controls: readonly string[];
   /**
    * The tags — and the route, by its name — that listen AROUND a child host: an `@event` on an
    * element that is, or holds, a hydratable host of their own markup (SDD-85 decision 43). A
@@ -109,6 +108,7 @@ export interface PartBlock {
   readonly tree?: TagMap;
   readonly bus?: TagMap;
   readonly eager?: readonly string[];
+  readonly controls?: readonly string[];
   readonly around?: readonly string[];
   readonly route?: string;
   readonly data?: unknown;
@@ -125,6 +125,7 @@ export const STATE_BLOCK = 'fud-state';
 export const TREE_BLOCK = 'fud-tree';
 export const BUS_BLOCK = 'fud-bus';
 export const EAGER_BLOCK = 'fud-eager';
+export const CONTROLS_BLOCK = 'fud-controls';
 export const AROUND_BLOCK = 'fud-around';
 /** The route's own two (SDD-39 §3.3). Both may be absent, and absence is the base case. */
 export const ROUTE_BLOCK = 'fud-route';
@@ -187,6 +188,9 @@ export function growingMaps(): GrowingMaps {
     get eager() {
       return first.eager ?? [];
     },
+    get controls() {
+      return first.controls ?? [];
+    },
     get around() {
       return first.around ?? [];
     },
@@ -234,6 +238,7 @@ const CLASSIC: readonly (readonly [string, keyof PartBlock])[] = [
   [TREE_BLOCK, 'tree'],
   [BUS_BLOCK, 'bus'],
   [EAGER_BLOCK, 'eager'],
+  [CONTROLS_BLOCK, 'controls'],
   [AROUND_BLOCK, 'around'],
   [ROUTE_BLOCK, 'route'],
   [DATA_BLOCK, 'data'],

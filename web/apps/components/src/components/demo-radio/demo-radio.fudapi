@@ -1,0 +1,7 @@
+form shippingForm
+  shipping  str = ""
+    required  "Choose how you want to get it."
+
+# Receives how the order is sent.
+post chooseShipping
+  form shippingForm

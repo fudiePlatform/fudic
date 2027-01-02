@@ -1,0 +1,10 @@
+<link rel="component" href="./fud-switch.fud">
+
+<fud-switch-example>
+  <template shadowrootmode="open">
+    <fud-switch .label="Weekly summary" .help="Every Monday, by email."></fud-switch>
+    <fud-switch .label="Security alerts" .checked=@(true)></fud-switch>
+    <fud-switch .label="Public profile" .checked=@(true) .error="Add a photo first."></fud-switch>
+    <fud-switch .label="Beta features" .help="Not in your plan." .disabled=@(true)></fud-switch>
+  </template>
+</fud-switch-example>

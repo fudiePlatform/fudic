@@ -1,0 +1,24 @@
+<link rel="component" href="./fud-link-button.fud">
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+
+<head>
+  <style>
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+    }
+  </style>
+</head>
+
+<fud-link-button-example>
+  <template shadowrootmode="open">
+    <div class="row">
+      <fud-link-button .href="/components/">Every component</fud-link-button>
+      <fud-link-button .href="/components/icon" .variant="secondary">The icon</fud-link-button>
+      <fud-link-button .href="/components/spinner" .variant="ghost">The spinner</fud-link-button>
+      <fud-link-button .href="/components/" .variant="secondary" .round=true .label=@t("Close")><fud-icon .name="close" .size="md"></fud-icon></fud-link-button>
+    </div>
+  </template>
+</fud-link-button-example>

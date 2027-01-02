@@ -246,7 +246,8 @@ export function createServer(options: ServerOptions): McpServer {
         'Writes in the history of a fudic piece what a person decided, or that it is finished: "approved" (its props and ' +
         'criteria, only after the user approved them in this conversation), "accepted" (the client accepted it, with the ' +
         "user's words in text), \"reopened\" (a change to its contract, with text), \"look\" (how a component looks, only after " +
-        'fudic_look showed it and the user approved it in this conversation) or "done" (every phase finished).',
+        'fudic_look showed it and the user approved it in this conversation), "done" (every phase finished) or "locked" (only when the user says so: ' +
+        'from then on nothing in it is changed until they ask to reopen it).',
       inputSchema: {
         piece: z.string().describe("A component's or a route's .fud, or its folder, relative to the project"),
         event: z.enum(RECORD_EVENTS),

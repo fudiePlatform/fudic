@@ -1,0 +1,130 @@
+{
+  "routes/submit.fud": {
+    "16db9237": {
+      "source": "Botón de enviar · Componentes de Fudic",
+      "translation": "Botón de enviar · Componentes de Fudic",
+      "where": "src/routes/submit.fud",
+      "at": 0
+    },
+    "4e308933": {
+      "source": "El botón de enviar de Fudic: envía el formulario en el que está, también con Intro, y no lo envía dos veces.",
+      "translation": "El botón de enviar de Fudic: envía el formulario en el que está, también con Intro, y no lo envía dos veces.",
+      "where": "src/routes/submit.fud",
+      "at": 1
+    },
+    "bf0ec0e6": {
+      "source": "Envía el formulario en el que está.",
+      "translation": "Envía el formulario en el que está.",
+      "where": "src/routes/submit.fud",
+      "at": 2
+    },
+    "83c6dec6": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/submit.fud",
+      "at": 3
+    },
+    "a823f7e1": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/submit.fud",
+      "at": 4
+    },
+    "9a235f87": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/submit.fud",
+      "at": 5
+    },
+    "1640aede": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/submit.fud",
+      "at": 6
+    },
+    "28a893df": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/submit.fud",
+      "at": 7
+    },
+    "b7313960": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/submit.fud",
+      "at": 8
+    },
+    "5194ecac": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/submit.fud",
+      "at": 9
+    },
+    "74a149e4": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/submit.fud",
+      "at": 10
+    },
+    "d9b5bedd": {
+      "source": "Botón de enviar",
+      "translation": "Botón de enviar",
+      "where": "src/routes/submit.fud",
+      "at": 11
+    },
+    "581a19ce": {
+      "source": "Envía el formulario en el que está, y se ve igual que un <0>botón</0>.",
+      "translation": "Envía el formulario en el que está, y se ve igual que un <0>botón</0>.",
+      "where": "src/routes/submit.fud",
+      "at": 12
+    },
+    "df51697c": {
+      "source": "Antes de enviar, el navegador valida el formulario.",
+      "translation": "Antes de enviar, el navegador valida el formulario.",
+      "where": "src/routes/submit.fud",
+      "at": 13
+    },
+    "d9e8a12a": {
+      "source": "Intro en un campo también lo envía, como con un botón nativo.",
+      "translation": "Intro en un campo también lo envía, como con un botón nativo.",
+      "where": "src/routes/submit.fud",
+      "at": 14
+    },
+    "ec880ba6": {
+      "source": "Con <0>.loading</0> el formulario no se envía otra vez, ni pulsando ni con Intro. El foco no se mueve, y un lector de pantalla oye <1>.loadingLabel</1>.",
+      "translation": "Con <0>.loading</0> el formulario no se envía otra vez, ni pulsando ni con Intro. El foco no se mueve, y un lector de pantalla oye <1>.loadingLabel</1>.",
+      "where": "src/routes/submit.fud",
+      "at": 15
+    },
+    "8a89a801": {
+      "source": "El <0>indicador de espera</0> lo pones tú, en <1>slot=\"start\"</1>. Ahí no necesita nombre: ya lo dice el botón.",
+      "translation": "El <0>indicador de espera</0> lo pones tú, en <1>slot=\"start\"</1>. Ahí no necesita nombre: ya lo dice el botón.",
+      "where": "src/routes/submit.fud",
+      "at": 16
+    },
+    "f8a432c3": {
+      "source": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan, y no se ejecuta al cargar: espera a que lo pulsen o a un Intro en el formulario.",
+      "translation": "Necesita JavaScript, porque un botón dentro de un shadow root no pertenece a ningún formulario de fuera. Solo lo descargan las páginas que lo usan, y no se ejecuta al cargar: espera a que lo pulsen o a un Intro en el formulario.",
+      "where": "src/routes/submit.fud",
+      "at": 17
+    },
+    "36832b7f": {
+      "source": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
+      "translation": "<0>Enviar al servidor</0>: <1>form:=</1>, y los errores que se quedan en el formulario.",
+      "where": "src/routes/submit.fud",
+      "at": 18
+    },
+    "11ac6d37": {
+      "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
+      "translation": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
+      "where": "src/routes/submit.fud",
+      "at": 19
+    },
+    "3b4d023c": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/submit.fud",
+      "at": 20
+    }
+  }
+}

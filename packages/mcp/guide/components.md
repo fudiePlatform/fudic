@@ -68,7 +68,7 @@ Out of order is `FUD0155`. A component may have no `@code` and no `<head>`.
 }
 ```
 
-Styles: `:host` is the component's own tag, `:host(:empty)` and the like work, `::slotted(sel)` styles what the page put in a slot. A `class:` on the component's own tag is `FUD0720`: put it on an element inside the template. Tokens and the CSS fudic accepts: topic `html-css`. Expressions, `@if`, `@foreach`, `@render`: topic `view`. Tests and criteria: topic `testing`; after every write, `fudic_check`.
+Styles: `:host` is the component's own tag, `:host(:empty)` and the like work, `::slotted(sel)` styles what the page put in a slot. A `class:` or a `style:` on the component's own tag is `FUD0720`: put it on an element inside the template, or give the host an attribute (`data-block=@(block ? "" : undefined)`) and style it with `:host([data-block])`. Tokens and the CSS fudic accepts: topic `html-css`. Expressions, `@if`, `@foreach`, `@render`: topic `view`. Tests and criteria: topic `testing`; after every write, `fudic_check`.
 
 ## Props
 

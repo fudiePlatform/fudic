@@ -42,6 +42,7 @@ export {
   type CheckFs,
   type FudList,
 } from './files.js';
+export { iconFsOf, iconProblems, iconPropsOf, IconRegistry, iconsAt, iconTypeOf } from './icons.js';
 export { mountGlobals, GLOBALS_DTS, GLOBALS_FILE_NAME, type GlobalsHost } from './globals.js';
 export {
   toCodeInformation,

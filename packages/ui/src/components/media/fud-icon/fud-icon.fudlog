@@ -1,0 +1,12 @@
+2026-12-28T18:03Z 507a0be started     by Pedro-Hurtado  "Paints an icon of the guide by its name, or the SVG written inside it, in the colour and the size of the text beside it"
+2026-12-28T19:26Z c5199cc approved    by Pedro-Hurtado  spec 12 hash 43b93a66e174
+2026-12-28T19:45Z 12e4ec5 look        by Pedro-Hurtado  hash fdc409118f08
+2026-12-28T19:45Z 12e4ec5 tests       pass 3/3  hash b52c12b1276f  tests c2221722bb0a
+2026-12-28T19:45Z 12e4ec5 spec_run    pass 12/12  hash b52c12b1276f
+2026-12-28T19:45Z 12e4ec5 documented  3/3
+2026-12-28T19:45Z 12e4ec5 done
+2026-12-28T20:14Z e82bba6 spec_run    pass 12/12  hash b52c12b1276f
+2026-12-28T20:15Z e82bba6 spec_run    pass 12/12  hash b52c12b1276f
+2026-12-28T20:25Z 065ffcc spec_run    pass 12/12  hash b52c12b1276f
+2026-12-29T17:41Z 427d92b look        by Pedro-Hurtado  hash fdc409118f08
+2026-12-29T21:52Z 4745073 locked      by Pedro-Hurtado  hash b52c12b1276f

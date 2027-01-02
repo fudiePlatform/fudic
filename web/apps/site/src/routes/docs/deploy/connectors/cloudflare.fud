@@ -138,6 +138,8 @@ const photos = env.PHOTOS;</code></pre>
 
 <p>La primera vez, Fudic crea el secreto del Worker, <code>FUDIC_SECRET</code>, con 32 bytes al azar. En las siguientes no lo toca, porque cambiarlo cerraría las sesiones abiertas. Al acabar, <code>fudic deploy</code> dice la URL del Worker, la versión que publicó y el comando que la deshace.</p>
 
+<p id="kept">Una versión tarda unos segundos, a veces algún minuto, en llegar a todos los servidores de Cloudflare, y mientras tanto una página nueva puede pedir su JavaScript a uno que aún tiene la anterior. También puede haber páginas abiertas de antes, que piden ficheros que ya no están. Para que no les falte ninguno, <code>fudic deploy</code> guarda antes los ficheros con hash en un espacio de <a href="https://developers.cloudflare.com/kv/" target="_blank" rel="noopener">KV</a>, <code>&lt;grupo&gt;-files</code>, y el Worker los sirve si no los tiene. Cada uno se borra solo 30 días después de guardarse. Si no puede guardarlos, lo dice y publica igual.</p>
+
 <h2 id="environments">Entornos</h2>
 
 <p>Un entorno, como uno de pruebas, es otro Worker con su propia configuración. Se declara en el fichero de Wrangler, bajo <code>env</code>, con lo que cambia en él:</p>

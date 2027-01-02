@@ -8,7 +8,7 @@
  */
 
 import type { AttributeValuePart, ElementNode, HtmlContent } from '../html/index.js';
-import { cssMarkerForm, isComponentLink, isLayoutLink, isServerLink, isSnippetLink } from '../document/index.js';
+import { cssMarkerForm, iconsMarkerForm, isComponentLink, isLayoutLink, isServerLink, isSnippetLink } from '../document/index.js';
 import type { Span } from '../types/index.js';
 import type { StyleNode } from '../css/index.js';
 import type { ComponentGraph, ResolvedComponent, ResolvedLayout } from './resolve.js';
@@ -19,7 +19,8 @@ import { compactProjectCss } from './project-styles.js';
 import { compactStyleCss } from './css-compact.js';
 import { TRUSTED_TYPES_NEEDS } from '@fudic/dom';
 import { isLiteralText, literalText } from './runs.js';
-import type { ExtractedCode, Reactive } from './oxc-code.js';
+import type { ExtractedCode, NeutralStatement, Reactive } from './oxc-code.js';
+import { writeFill } from './page-forms.js';
 import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js';
 import type { CspNeed } from '@fudic/config';
 import { POLYFILL_NEEDS } from './polyfill.js';
@@ -39,8 +40,9 @@ import { POLYFILL_NEEDS } from './polyfill.js';
 export const HEAD_NEEDS = {
   // The registration hands the browser the worker's URL through the `fudic` policy (SDD-84 §4.6).
   boot: [{ loads: 'script', piece: 'the Service Worker registration' }, ...TRUSTED_TYPES_NEEDS],
-  runtime: [{ loads: 'script', piece: 'the runtime and its preloads' }, ...TRUSTED_TYPES_NEEDS],
-  inlineRuntime: [{ loads: 'inline-script', piece: 'the inline runtime' }],
+  // Both with the listener that keeps the gestures until the runtime arrives, written in the page.
+  runtime: [{ loads: 'script', piece: 'the runtime and its preloads' }, { loads: 'inline-script', piece: 'the listener of the gestures' }, ...TRUSTED_TYPES_NEEDS],
+  inlineRuntime: [{ loads: 'inline-script', piece: 'the inline runtime' }, { loads: 'inline-script', piece: 'the listener of the gestures' }],
   styleModules: [{ loads: 'inline-style', piece: 'the style modules' }],
   headStyle: [{ loads: 'inline-style', piece: 'a <style> of the head' }],
   embeddedSheet: [{ loads: 'inline-style', piece: 'an embedded stylesheet' }],
@@ -48,6 +50,7 @@ export const HEAD_NEEDS = {
   headScript: [{ loads: 'script', piece: 'a <script src> of the head' }],
   headModule: [{ loads: 'script', piece: 'a <script type="module" src> of the head' }],
   importMap: [{ loads: 'inline-script', piece: 'the import map' }],
+  icons: [{ loads: 'data-image', piece: 'the icons of the guide' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
 
 /**
@@ -310,7 +313,7 @@ export function headElementExpr(source: string, el: ElementNode, linker: AssetLi
     const parts = attr.value;
     const first = parts[0];
     const last = parts[parts.length - 1];
-    if (parts.length === 0 || first === undefined || last === undefined) continue;
+    if (first === undefined || last === undefined) continue;
     // Every part is text: an element whose attributes carry a `@` never gets here, it goes
     // through `writeOpenTag` instead (BUG-44).
     // `'head'`: this is a document's own head, so what it links is what every page needs to
@@ -698,6 +701,11 @@ export function writeHeadElements(
      */
     readonly onCss?: () => void;
     /**
+     * What the `fudic:icons` marker becomes here: the preload of the page's sprite, which only the
+     * route knows, or nothing. Absent, the marker is not honoured.
+     */
+    readonly onIcons?: () => void;
+    /**
      * What a prunable stylesheet becomes here (SDD-49 §4.6): a JS expression for its element,
      * or `null` for one this head writes as it always did. Absent — no pruning — and every
      * sheet is written as the author wrote it.
@@ -738,6 +746,10 @@ export function writeHeadElements(
     if (isFrameworkLink(child)) continue;
     if (options.onCss !== undefined && cssMarkerForm(child) !== null) {
       options.onCss();
+      continue;
+    }
+    if (options.onIcons !== undefined && iconsMarkerForm(child) !== null) {
+      options.onIcons();
       continue;
     }
     const pruned = options.sheet?.(child) ?? null;
@@ -827,10 +839,23 @@ export function hasIcon(head: ElementNode | undefined): boolean {
  */
 export function writeEntryCode(w: CodeWriter, code: ExtractedCode): void {
   for (const s of code.signals) writeInert(w, s);
+  writeNeutral(w, code, (statement) => !statement.provides);
+}
+
+/**
+ * The statements of the neutral zone, and the ones that fill a form among them, in the order they
+ * were written: a value read after its form is filled reads what it was filled with.
+ */
+export function writeNeutral(w: CodeWriter, code: ExtractedCode, keep: (statement: NeutralStatement) => boolean = () => true): void {
+  const fills = [...code.fills];
   for (const statement of code.neutral) {
-    if (statement.hoisted || statement.provides) continue;
+    if (statement.hoisted || !keep(statement)) continue;
+    while (fills.length > 0 && fills[0]!.at < statement.at) writeFill(w, fills.shift()!);
+    // `mappedLine`, not `line`: this is the author's own code, verbatim, and the anchor is what
+    // lets a breakpoint in the `.fud` find it.
     w.mappedLine({ text: statement.text, src: statement.at, anchors: statement.anchors });
   }
+  for (const fill of fills) writeFill(w, fill);
 }
 
 /**

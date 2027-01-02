@@ -1,0 +1,203 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
+@code {
+  /**
+   * One of a few things, all of them in sight. With many, a list that opens takes less room; to accept
+   * one thing, or to choose several, there is `fud-checkbox`.
+   *
+   * It is used as one field: the page listens to its `change`, and `$value` is the `value` of the
+   * option chosen: `@change=@choose($value)`.
+   *
+   * With the forms of fudic, give it its field: `control=@order.shipping`. In any other form, write its
+   * `name` on the tag.
+   */
+  import type { Control } from "@fudic/forms";
+
+  /** One of the things to choose. */
+  interface RadioOption {
+    /** What is sent when it is chosen. */
+    value: string;
+    /** What it says. */
+    label: string;
+    /** A hint under it. */
+    help?: string;
+    /** Nobody can choose it. */
+    disabled?: boolean;
+  }
+
+  const { ctrl, label, options, value, inline = false, help, error, required = false, disabled = false } = props<{
+    /** The field of a form of fudic, a `string`. It is written `control=@order.shipping`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What is asked. Without it, name the group on the tag, with `aria-label` or `aria-labelledby`. */
+    label?: string;
+    /** What there is to choose, in its order. */
+    options: readonly RadioOption[];
+    /** The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it. */
+    value?: string;
+    /** One beside another, and not one under another. Only for two or three of a word or two. */
+    inline?: boolean;
+    /** A hint for the whole group, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses. */
+    error?: string;
+    /** One has to be chosen for its form to be sent. Its title gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use, whole: nobody changes it, and it is not sent. For one option alone, its own `disabled`. */
+    disabled?: boolean;
+  }>();
+}
+
+<head>
+  <style>
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      padding: 0;
+      margin-block-end: var(--guide-space-2);
+      font-weight: var(--guide-weight-bold);
+      overflow-wrap: anywhere;
+    }
+    .options {
+      display: grid;
+    }
+    .options.inline {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--guide-space-5);
+    }
+    /* As high as a finger, and all of it is pressed. */
+    .option {
+      display: flex;
+      align-items: start;
+      gap: var(--guide-space-3);
+      box-sizing: border-box;
+      min-block-size: 2.75rem;
+      margin: 0;
+      padding-block: calc((2.75rem - 1lh) / 2);
+      font-weight: inherit;
+      cursor: pointer;
+    }
+    input {
+      position: relative;
+      appearance: none;
+      flex: none;
+      box-sizing: border-box;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      margin: 0;
+      padding: 0;
+      background: var(--guide-surface);
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-full);
+      cursor: pointer;
+      margin-block-start: calc((1lh - 1.25rem) / 2);
+    }
+    input::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      background: var(--guide-on-accent);
+      border-radius: var(--guide-radius-full);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: transform var(--guide-duration-fast) var(--guide-easing);
+    }
+    input:checked {
+      background: var(--guide-accent);
+      border-color: var(--guide-accent);
+    }
+    input:checked::before {
+      opacity: 1;
+      transform: none;
+    }
+    .text {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    .hint {
+      display: block;
+      color: var(--guide-muted);
+      font-size: var(--guide-text-sm);
+      line-height: var(--guide-leading-normal);
+    }
+    fieldset[aria-invalid="true"] input,
+    input[aria-invalid="true"] {
+      border-color: var(--guide-danger);
+    }
+    .option:has(:disabled) {
+      color: var(--guide-muted);
+      cursor: not-allowed;
+    }
+    input:disabled {
+      cursor: not-allowed;
+    }
+    /* Forced colours drop the backgrounds: the dot is still there. */
+    @media (forced-colors: active) {
+      input::before {
+        background: ButtonText;
+      }
+      input:disabled::before {
+        background: GrayText;
+      }
+    }
+  </style>
+</head>
+
+<fud-radio>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field">
+    <fieldset
+      id="field"
+      role="radiogroup"
+      part="group"
+      disabled=@disabled
+      aria-required=@(required ? "true" : undefined)
+      aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+      aria-describedby="help said"
+      control=@ctrl>
+      @if (label !== undefined) {
+        <legend part="label">
+          @label
+          @if (required) {
+            <span class="required" aria-hidden="true">*</span>
+          }
+        </legend>
+      }
+      <div class="options" class:inline=@inline>
+        @foreach (const option of options) key (option.value) {
+          <label class="option" part="option">
+            <input
+              type="radio"
+              name="option"
+              part="radio"
+              value=@option.value
+              checked=@(option.value === value)
+              required=@required
+              disabled=@option.disabled>
+            <span class="text">
+              @option.label
+              @if (option.help !== undefined) {
+                <span class="hint" part="hint">@option.help</span>
+              }
+            </span>
+          </label>
+        }
+      </div>
+      <div class="room">
+        <span id="help" class="help" part="help">@help</span>
+        <fud-error id="said" part="error" data-value-missing=@t("Choose one to go on.") error=@ctrl>@error</fud-error>
+      </div>
+    </fieldset>
+  </template>
+</fud-radio>

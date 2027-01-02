@@ -29,10 +29,12 @@ import { AssetLinker } from './assets.js';
 import { codeOf, type ExtractedCode } from './oxc-code.js';
 import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
+import { graphValue } from './component-value.js';
 import { planControls } from './controls.js';
 import { NO_BOXES, rootContext } from './display.js';
 import { childEmits, childTargets, entryCellSlots, entryReactiveScope, type CellSlot } from './state.js';
 import { entryHalf, entryMoving, formAssociatedTags, isReactiveRoute, memberSources, refreshesData, viewLocals } from './level.js';
+import { mayStayTags } from './page-level.js';
 import {
   authorCode,
   cellNameAt,
@@ -211,6 +213,7 @@ function buildRouteClientModule(
     signals: entryReactiveScope(half),
     moving: entryMoving(code, refreshes),
     through: memberSources(code, source, roots, apiForms(graph)),
+    mayStay: mayStayTags(graph, 'entry'),
     styled: styledTags(graph),
     projectAdopt: projectAdoptOf(options.projectStyles, options.styleChains),
     ...stampOption(options, graph.entryPath, graph.entryMap),
@@ -219,6 +222,7 @@ function buildRouteClientModule(
     source,
     roots,
     templateDelegationJs(code.template, codeScope(source, graph.entry.code)),
+    graphValue(graph),
   );
   emitDiagnostics.push(...delegation.diagnostics);
   const hookup = hookupContext(
@@ -320,6 +324,7 @@ function buildRouteClientModule(
   for (const line of apiImports(graph)) w.line(line);
   if (refreshes) w.line(loadImport(graph)!);
   if (usage.selects) templates.createsSelect();
+  if (usage.starts) templates.startsField();
   writeTemplates(w, templates);
   w.line('');
   // A default export and NOT a custom element: a route is not defined, not instantiated and
@@ -346,7 +351,8 @@ function buildRouteClientModule(
   w.line('');
   w.appendWriter(bodies.decls);
   writeClosure(w, '$s', bodies.hook);
-  writeClosure(w, '$a', bodies.apply, 'let $v;');
+  const records = em.recorded.length > 0;
+  writeClosure(w, '$a', records ? bodies.recording : bodies.apply, 'let $v;', records ? '$h' : '');
   if (renews) w.line(`const $u = () => { ${renderPass(em.inPlace, reconcile)} };`);
   w.line('');
   w.line('return {');
@@ -356,8 +362,8 @@ function buildRouteClientModule(
   w.line('h: () => {');
   w.indent();
   runHooks(w, used, 'beforeHydrate');
-  writeAdopt(w, bodies);
-  w.appendWriter(em.recordings);
+  writeAdopt(w, bodies, () => w.appendWriter(bodies.adopt));
+  if (records) w.line('$a(true);');
   w.line('$s();');
   runHooks(w, used, 'afterHydrate');
   w.dedent();

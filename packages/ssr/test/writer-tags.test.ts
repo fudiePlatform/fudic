@@ -297,6 +297,9 @@ describe('a <select> with a live value marks its options', () => {
       '<select><option value="x">x</option><option value="" selected="">none</option></select>'],
     ['non-ASCII text, retained whole', 'año ✓', [{ text: 'otro' }, { text: 'año ✓', hole: true }],
       '<select><option>otro</option><option selected="">año ✓</option></select>'],
+    ['a list marks each of its values', ['a', 3], [{ attrs: { value: 'a' }, text: '1' }, { text: 'b' }, { text: '3' }],
+      '<select><option value="a" selected="">1</option><option>b</option><option selected="">3</option></select>'],
+    ['an empty list marks none', [], [{ attrs: { value: '' }, text: '—' }], '<select><option value="">—</option></select>'],
     ['two options that hold the value are both marked', 'a', [
       { attrs: { value: 'a' }, text: '1' }, { attrs: { value: 'a' }, text: '2' },
     ], '<select><option value="a" selected="">1</option><option value="a" selected="">2</option></select>'],

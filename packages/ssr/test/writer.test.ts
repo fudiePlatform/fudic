@@ -93,6 +93,29 @@ describe('holes', () => {
     expect(written((w) => w.url(tag, name, value))).toBe(escapeAttr(guardUrl(tag, name, value)));
   });
 
+  it('the icon a <use> names is of the sprite of the page, and of no file without one', () => {
+    const ref = 'fudic:icons#close';
+    expect(written((w) => w.url('use', 'href', ref))).toBe('#close');
+    expect(written((w) => {
+      w.sprite('/assets/icons.svg');
+      w.url('use', 'href', ref);
+      w.raw(' ');
+      w.url('use', 'href', '/other.svg#a');
+      w.raw(' ');
+      w.url('a', 'href', ref);
+    })).toBe('/assets/icons.svg#close /other.svg#a about:blank');
+  });
+
+  it('the same on a start tag whose attributes are only known when painting', () => {
+    expect(written((w) => {
+      w.sprite('/assets/icons.svg');
+      const use = startTag('use');
+      use.url('href', 'fudic:icons#close');
+      w.start(use);
+      w.start(startTag('use'));
+    })).toBe('<use href="/assets/icons.svg#close"><use>');
+  });
+
   it.each<[string, unknown, string]>([
     ['trusted html is markup', trustedHtml('<em>hola</em> & co'), '<em>hola</em> & co'],
     ['a plain string is escaped text', '<em>x</em> & y', '&lt;em&gt;x&lt;/em&gt; &amp; y'],

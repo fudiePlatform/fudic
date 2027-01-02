@@ -1,0 +1,47 @@
+component fud-reset
+
+criterion pressed-it-empties-the-form
+  given
+    props text
+  when
+    in-a-form fud-reset
+    type role:textbox/"Name" "Ana"
+    click role:button/"Clear"
+  then
+    text output "emptied"
+    value role:textbox/"Name" ""
+
+criterion with-the-keyboard-it-is-pressed-as-any-button
+  given
+    props text
+  when
+    in-a-form fud-reset
+    press role:button/"Clear" "Enter"
+  then
+    text output "emptied"
+
+criterion disabled-it-cannot-be-used
+  given
+    props disabled
+  then
+    disabled role:button/"Clear"
+
+criterion it-takes-an-icon-as-a-button-does
+  given
+    props start
+  then
+    visible i
+    visible role:button/"Clear"
+
+criterion round-it-is-a-circle
+  given
+    props round
+  then
+    circle role:button/"Clear"
+
+criterion a-block-one-takes-the-whole-width
+  given
+    viewport 400 600
+    props block
+  then
+    min-width role:button 360

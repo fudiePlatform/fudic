@@ -38,5 +38,23 @@ list, and `--all` copies every file. Extracting `guide.css` gives you the list o
 an `@import` to drop a piece, add one to add a piece of your own. The editor can do the same from
 the file of a piece.
 
+**Icons.** Every `.svg` in `icons/` is an icon, named after its file. Draw it with `fud-icon`, of
+`@fudic/ui`: `<fud-icon .name="close"></fud-icon>`. What is `currentColor` in the drawing takes the
+colour of the text, and what has a colour of its own keeps it. The icons a page uses go inside it, or
+in a sprite with `<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">` in the
+`<head>` of the page or of its layout.
+
+Where no element fits, your CSS reads the icon as a custom property, `--guide-icon-<name>`:
+
+```css
+.close { mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }
+@media (forced-colors: active) { .close { background: CanvasText; } }
+```
+
+A page carries only the icons it uses. Put your own in `src/guide/icons/`: one with a name of this
+package replaces it, any other is added, and a prop of the global type `Icon` takes their names.
+`fudic guide eject icons/close` copies one. This package brings only the ones its pieces and Fudic's
+components need; it is not a collection.
+
 In the tokens, every colour is `light-dark(light, dark)`, on `:root` in `tokens.css`; a zone of a
 page forces a mode with `color-scheme: dark`. Pieces are plain CSS, written with the tokens.

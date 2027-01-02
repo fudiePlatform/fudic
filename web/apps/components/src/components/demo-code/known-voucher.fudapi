@@ -1,0 +1,5 @@
+# Whether there is a voucher like that. Only the server knows it.
+rule known-voucher
+  on field str
+  runs server
+  fails known-voucher

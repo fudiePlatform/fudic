@@ -1,0 +1,316 @@
+{
+  "routes/docs/styles/icons.fud": {
+    "99823456": {
+      "source": "<0><1>forced-colors</1></0>: el modo de alto contraste.",
+      "translation": "<0><1>forced-colors</1></0>: high contrast mode.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 49
+    },
+    "5c3c0afc": {
+      "source": "Los iconos · Fudic",
+      "translation": "Icons · Fudic",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 0
+    },
+    "c7384e42": {
+      "source": "Un icono es un fichero SVG en la guía de estilos. Se usa por su nombre y cada página lleva solo los que usa.",
+      "translation": "An icon is an SVG file in the style guide. You use it by its name, and each page carries only the ones it uses.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 1
+    },
+    "deeafee5": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 2
+    },
+    "333207fe": {
+      "source": "Usar un icono",
+      "translation": "Using an icon",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 3
+    },
+    "8c2c72df": {
+      "source": "Añadir un icono",
+      "translation": "Adding an icon",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 4
+    },
+    "8cdd6ca4": {
+      "source": "El color",
+      "translation": "The colour",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 5
+    },
+    "1f6ea1c0": {
+      "source": "Cuando depende de un dato",
+      "translation": "When it depends on data",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 6
+    },
+    "0307faf1": {
+      "source": "En la página o en un sprite",
+      "translation": "In the page or in a sprite",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 7
+    },
+    "9d06d360": {
+      "source": "Un SVG pegado",
+      "translation": "A pasted SVG",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 8
+    },
+    "1e672f4d": {
+      "source": "Pasarlo por una prop",
+      "translation": "Passing it through a prop",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 9
+    },
+    "465f14d2": {
+      "source": "Desde tu CSS",
+      "translation": "From your CSS",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 10
+    },
+    "3e06eb38": {
+      "source": "Detalles",
+      "translation": "Details",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 11
+    },
+    "403e1d5c": {
+      "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 12
+    },
+    "b9274372": {
+      "source": "Los iconos",
+      "translation": "Icons",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 13
+    },
+    "9d127450": {
+      "source": "Un icono es un fichero <0>.svg</0> en la <1>guía de estilos</1>. Se usa por su nombre, y cada página lleva solo los iconos que usa.",
+      "translation": "An icon is an <0>.svg</0> file in the <1>style guide</1>. You use it by its name, and each page carries only the icons it uses.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 14
+    },
+    "8c203f74": {
+      "source": "Con <0><1>fud-icon</1></0>, el componente de <2>@fudic/ui</2>, y el nombre del icono:",
+      "translation": "With <0><1>fud-icon</1></0>, the component of <2>@fudic/ui</2>, and the name of the icon:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 15
+    },
+    "c870110a": {
+      "source": "Este es <0>close</0>, dibujado así en esta página:",
+      "translation": "This is <0>close</0>, drawn that way on this page:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 16
+    },
+    "e6abb46c": {
+      "source": "Mide lo que el texto que tiene al lado. Con <0>.size</0> elige otro tamaño, y con <1>.label</1> le dice a un lector de pantalla lo que significa.",
+      "translation": "It is as big as the text beside it. With <0>.size</0> you choose another size, and with <1>.label</1> you tell a screen reader what it means.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 17
+    },
+    "9a1a3528": {
+      "source": "Deja el fichero en la carpeta <0>icons/</0> de tus piezas. El nombre del icono es el del fichero:",
+      "translation": "Put the file in the <0>icons/</0> folder of your pieces. The icon is named after the file:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 18
+    },
+    "e0cd0f04": {
+      "source": "El <0><svg></0> necesita <1>viewBox</1>, porque sin ese atributo no se puede cambiar de tamaño.",
+      "translation": "The <0><svg></0> needs a <1>viewBox</1>, because without that attribute it cannot be resized.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 19
+    },
+    "508e3c7d": {
+      "source": "El nombre lleva minúsculas, números y guiones: <0>arrow-up.svg</0>.",
+      "translation": "The name has lowercase letters, digits and hyphens: <0>arrow-up.svg</0>.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 20
+    },
+    "6988859f": {
+      "source": "<0>@fudic/guide</0> trae solo los iconos que necesitan sus piezas y los componentes de Fudic. No es una colección.",
+      "translation": "<0>@fudic/guide</0> brings only the icons its pieces and Fudic's components need. It is not a collection.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 21
+    },
+    "cc6fbb8b": {
+      "source": "<0>fudic guide list</0> enseña los iconos junto a las piezas, y <1>/_guide</1> los dibuja todos. Para cambiar uno de la guía, cópialo a tu proyecto:",
+      "translation": "<0>fudic guide list</0> shows the icons next to the pieces, and <1>/_guide</1> draws them all. To change one of the guide's, copy it into your project:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 22
+    },
+    "28a51990": {
+      "source": "Lo decide el dibujo, parte a parte:",
+      "translation": "The drawing decides it, part by part:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 23
+    },
+    "7294ea11": {
+      "source": "Lo que lleva <0>currentColor</0>, o ningún color, toma el del texto.",
+      "translation": "What has <0>currentColor</0>, or no colour, takes the text's.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 24
+    },
+    "6d83cc56": {
+      "source": "Lo que lleva un color propio lo conserva. Así funciona un logo de varios colores.",
+      "translation": "What has a colour of its own keeps it. That is how a logo with several colours works.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 25
+    },
+    "7c3486a3": {
+      "source": "Fudic lee en el código qué iconos necesita cada página, así que los nombres tienen que estar escritos. Si hay dos posibles, se escriben los dos:",
+      "translation": "Fudic reads in the code which icons each page needs, so the names have to be written. If there are two possible ones, you write both:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 26
+    },
+    "ba0b41c6": {
+      "source": "Si el icono depende de un dato, los nombres van en un objeto de <0>@code</0>, y la página lleva todos los del objeto:",
+      "translation": "If the icon depends on data, the names go in an object in <0>@code</0>, and the page carries every one in the object:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 27
+    },
+    "f6762730": {
+      "source": "Detrás de <0>??</0> va el icono para un estado que no está en el objeto.",
+      "translation": "After <0>??</0> goes the icon for a state that is not in the object.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 28
+    },
+    "0a4f24e2": {
+      "source": "Cualquier otra expresión es un error (<0><1>FUD1640</1></0>), porque la página se publicaría sin ese icono.",
+      "translation": "Any other expression is an error (<0><1>FUD1640</1></0>), because the page would be published without that icon.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 29
+    },
+    "362430f6": {
+      "source": "Puedes tener doscientos iconos: una página que usa tres lleva tres, y cada dibujo va una vez aunque se use en cien filas. Van en el CSS de la página, sin pedir nada más a la red.",
+      "translation": "You can have two hundred icons: a page that uses three carries three, and each drawing goes once even if you use it in a hundred rows. They go in the page's CSS, with nothing more to ask the network for.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 30
+    },
+    "e43fd81e": {
+      "source": "Si prefieres que el navegador los descargue en un fichero y lo guarde en caché, pide el sprite en el <0><head></0>:",
+      "translation": "If you prefer the browser to download them in a file and keep it in its cache, ask for the sprite in the <0><head></0>:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 31
+    },
+    "7e8a526c": {
+      "source": "En el <0><head></0> de una página vale para esa página. En el del layout, para todas las suyas.",
+      "translation": "In the <0><head></0> of a page it counts for that page. In the layout's, for all of its pages.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 32
+    },
+    "1f3027a5": {
+      "source": "Si está en los dos, manda la página. Con <0>fudic:icons?inline</0>, una página lleva sus iconos dentro aunque su layout pida el sprite.",
+      "translation": "If it is in both, the page wins. With <0>fudic:icons?inline</0>, a page carries its icons inside even if its layout asks for the sprite.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 33
+    },
+    "28d28dbc": {
+      "source": "El sprite es de cada página, con los iconos que usa. Dos páginas con los mismos comparten el fichero.",
+      "translation": "The sprite belongs to each page, with the icons it uses. Two pages with the same ones share the file.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 34
+    },
+    "e70af287": {
+      "source": "El componente se escribe igual en los dos casos.",
+      "translation": "You write the component the same way in both cases.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 35
+    },
+    "5bf74c4d": {
+      "source": "Un icono que mezcla <0>currentColor</0> con colores propios solo se puede dibujar desde el sprite. En una página que no lo pide es un error (<1><2>FUD1644</2></1>).",
+      "translation": "An icon that mixes <0>currentColor</0> with colours of its own can only be drawn from the sprite. In a page that does not ask for it, it is an error (<1><2>FUD1644</2></1>).",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 36
+    },
+    "1763099b": {
+      "source": "También puedes escribir el dibujo dentro de <0>fud-icon</0>, sin nombre. Toma el tamaño y el <1>.label</1> del componente. Va en la página tantas veces como se escriba:",
+      "translation": "You can also write the drawing inside <0>fud-icon</0>, with no name. It takes the component's size and <1>.label</1>. It goes in the page as many times as you write it:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 37
+    },
+    "d9743e85": {
+      "source": "Un componente tuyo que recibe un icono declara la prop con el tipo <0>Icon</0>, que es la unión de los nombres de tu proyecto. No hay que importarlo:",
+      "translation": "A component of yours that takes an icon declares the prop with the type <0>Icon</0>, which is the union of your project's names. There is nothing to import:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 38
+    },
+    "852cfa87": {
+      "source": "Al escribir el nombre, el editor ofrece los iconos que hay, y uno que no existe es un error de tipos. Al añadir un fichero a la carpeta, su nombre aparece sin reiniciar nada.",
+      "translation": "As you write the name, the editor offers the icons there are, and one that does not exist is a type error. When you add a file to the folder, its name appears without restarting anything.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 39
+    },
+    "91a87742": {
+      "source": "Con <0>fud-icon</0> no escribes CSS. Si quieres un icono donde no cabe un elemento, como un <1>::before</1>, cada uno es también una custom property, y fudic la escribe en la página que la lee:",
+      "translation": "With <0>fud-icon</0> you write no CSS. If you want an icon where no element fits, such as a <1>::before</1>, each one is also a custom property, and fudic writes it in the page that reads it:",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 40
+    },
+    "895aff86": {
+      "source": "La segunda regla es para el modo de alto contraste. En ese modo el navegador cambia los fondos, y sin esa regla el icono no se vería.",
+      "translation": "The second rule is for high contrast mode. In that mode the browser changes backgrounds, and without that rule the icon would not be seen.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 41
+    },
+    "e77060e7": {
+      "source": "Un fichero de <0>icons/</0> sin <1>viewBox</1>, que no es un SVG o con un nombre no válido detiene el build (<2><3>FUD1641</3></2>).",
+      "translation": "A file in <0>icons/</0> with no <1>viewBox</1>, that is not an SVG or whose name is not valid stops the build (<2><3>FUD1641</3></2>).",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 42
+    },
+    "0e6a1b36": {
+      "source": "Un CSS que lee un icono que no existe también lo detiene (<0><1>FUD1642</1></0>).",
+      "translation": "CSS that reads an icon that does not exist stops it too (<0><1>FUD1642</1></0>).",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 43
+    },
+    "c1bbc79c": {
+      "source": "Un icono que va en la página es una imagen para el navegador, y la política de seguridad necesita <0>img-src data:</0>. Los ficheros que crea <1>fudic new</1> ya la llevan, y el build avisa si falta (<2><3>FUD1545</3></2>).",
+      "translation": "To the browser, an icon that goes in the page is an image, and the security policy needs <0>img-src data:</0>. The files <1>fudic new</1> creates already have it, and the build tells you if it is missing (<2><3>FUD1545</3></2>).",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 44
+    },
+    "2b45187d": {
+      "source": "El nombre <0>Icon</0> es global. Un <1>Icon</1> que declares o importes en un fichero es el tuyo en ese fichero.",
+      "translation": "The name <0>Icon</0> is global. An <1>Icon</1> you declare or import in a file is yours in that file.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 45
+    },
+    "e900e163": {
+      "source": "<0><1><use></1></0>: cómo se dibuja un símbolo de un sprite.",
+      "translation": "<0><1><use></1></0>: how a symbol of a sprite is drawn.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 46
+    },
+    "583bd50c": {
+      "source": "<0><1>mask</1></0>: cómo un dibujo recorta un fondo.",
+      "translation": "<0><1>mask</1></0>: how a drawing cuts out a background.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 47
+    },
+    "e77053fa": {
+      "source": "<0><1>viewBox</1></0>: el lienzo de un SVG.",
+      "translation": "<0><1>viewBox</1></0>: the canvas of an SVG.",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 48
+    },
+    "7993b471": {
+      "source": "La guía de estilos",
+      "translation": "The style guide",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 50
+    },
+    "26e3fade": {
+      "source": "La marca",
+      "translation": "The brand",
+      "where": "src/routes/docs/styles/icons.fud",
+      "at": 51
+    }
+  }
+}

@@ -166,15 +166,30 @@ export class LinkedAssets {
    * again here would be the second path for CSS this module refuses to have.
    */
   sheet(absPath: string, css: string, origin: AssetOrigin = 'markup'): string {
-    const path = slashes(absPath);
-    const bytes = Buffer.from(css, 'utf8');
+    const url = this.#publish(slashes(absPath), css);
+    if (origin === 'head') this.#shell.add(url);
+    return url;
+  }
+
+  /** A file the build wrote, named after `path` and the hash of its text. */
+  #publish(path: string, text: string): string {
+    const bytes = Buffer.from(text, 'utf8');
     const hash = createHash('sha256').update(bytes).digest('base64url').slice(0, 8);
-    const fileName = `${this.#sheetDir}/${baseNameOf(path)}-${hash}.css`;
+    const fileName = `${this.#sheetDir}/${baseNameOf(path)}-${hash}${extOf(path)}`;
     const url = this.#base + fileName;
     this.#files.set(fileName, bytes);
     this.#sources.set(url, path);
-    if (origin === 'head') this.#shell.add(url);
     return url;
+  }
+
+  /**
+   * The URL of a page's sprite of icons, by the hash of its bytes: two pages that draw the same
+   * icons ask for one file. `href` for the `<link>` of a head and `url` for a `<use>`, which in dev
+   * nobody joins the app's base onto, as nobody does onto a sheet's `url()`.
+   */
+  sprite(svg: string): { readonly href: string; readonly url: string } {
+    const href = this.#publish('/icons.svg', svg);
+    return { href, url: this.#from(href, 'sheet') };
   }
 
   /**

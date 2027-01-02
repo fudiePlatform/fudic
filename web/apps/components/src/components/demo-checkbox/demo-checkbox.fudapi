@@ -1,0 +1,8 @@
+form orderForm
+  terms  bool = false
+    accepted  "Accept the terms to go on."
+  gift   bool = false
+
+# Receives the order.
+post placeOrder
+  form orderForm

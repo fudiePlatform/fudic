@@ -55,6 +55,12 @@ export function isFormAssociated(el: ElementNode): boolean {
   );
 }
 
+/** Whether the marker says `formassociated="submit"`: the component sends its form, and holds no value. */
+export function sendsForm(el: ElementNode): boolean {
+  const marker = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === FORM_ASSOCIATED_ATTR);
+  return marker?.value.length === 1 && marker.value[0]!.type === 'attribute-text' && marker.value[0]!.value === 'submit';
+}
+
 /**
  * The bind functions of `@fudic/forms/dom`: six chosen at compile time, one per FORM of
  * element (§3.2), plus `bindByType` for the `<input type="@t">` that has no compile-time
@@ -67,9 +73,19 @@ export function isFormAssociated(el: ElementNode): boolean {
  */
 export type BindFunction =
   | 'bindText'
+  /** A day, a month or a day with its time: a `date`, or a `str` with the text of the field. */
+  | 'bindDate'
   | 'bindNumber'
   | 'bindCheckbox'
   | 'bindRadio'
+  /** An element with `role="radiogroup"`: the one value of the radios in it. */
+  | 'bindRadioGroup'
+  /** `<input type="range" data-ranges>`: a slider, or with another beside it, the list of the two. */
+  | 'bindRanges'
+  /** An element marked with `data-choices`: the option chosen of its radios, or the list of its checkboxes. */
+  | 'bindChoices'
+  /** An element marked with `data-cells`: the text of its inputs, a character in each. */
+  | 'bindCells'
   | 'bindSelect'
   | 'bindSelectMultiple'
   /** `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7). */
@@ -111,6 +127,9 @@ export type ControlTarget =
  */
 const NO_VALUE_TYPES: ReadonlySet<string> = new Set(['submit', 'reset', 'button', 'image']);
 
+/** The types that show a date, that a `date` of a form holds as a `Date`. */
+const DATE_TYPES: ReadonlySet<string> = new Set(['date', 'month', 'datetime-local']);
+
 /** The types with a coercion of their own. Everything else an `<input>` can be is text. */
 const NUMERIC_TYPES: ReadonlySet<string> = new Set(['number', 'range']);
 
@@ -137,6 +156,27 @@ function literalValue(attr: Attribute): string | null {
   return texts.join('');
 }
 
+/** Whether the element says it is a group of radios, one value and not a group of fields. */
+function isRadioGroup(el: ElementNode): boolean {
+  const role = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'role');
+  return role !== undefined && literalValue(role) === 'radiogroup';
+}
+
+/** Whether the element says that the options in it are one value, one or several. */
+function isChoices(el: ElementNode): boolean {
+  return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-choices');
+}
+
+/** Whether the element says that the inputs in it are one text, a character in each. */
+function isCells(el: ElementNode): boolean {
+  return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-cells');
+}
+
+/** Whether a slider says it may have another beside it, the other end of a stretch. */
+function isRanges(el: ElementNode): boolean {
+  return isRange(el) && el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'data-ranges');
+}
+
 /** Whether the element carries a bare `multiple` — `<select multiple>` binds an array. */
 function hasMultiple(el: ElementNode): boolean {
   return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'multiple');
@@ -146,8 +186,8 @@ function hasMultiple(el: ElementNode): boolean {
  * The bind function of an `<input>`, or the reason it has none.
  *
  * **An unlisted `type` is text, and that is HTML's own rule rather than a shortcut.** A browser
- * treats an unknown `type` as `text`, and so do `month`, `week`, `datetime-local` and `hidden`
- * — all of which have a string `value` and none of which SDD-34 §4.2 enumerates. Falling back
+ * treats an unknown `type` as `text`, and so do `week`, `time` and `hidden` — all of which have a
+ * string `value` and none of which SDD-34 §4.2 enumerates. Falling back
  * to `bindText` is therefore the reading that agrees with the element; the closed list is the
  * REJECTED one, and it is closed on purpose.
  */
@@ -159,9 +199,32 @@ function inputBind(type: string | null | undefined): ControlTarget {
   if (type === 'file') return { kind: 'value', bind: 'bindFile' };
   if (type !== undefined && NO_VALUE_TYPES.has(type)) return { kind: 'unsupported', reason: 'no-value' };
   if (type !== undefined && NUMERIC_TYPES.has(type)) return { kind: 'value', bind: 'bindNumber' };
+  if (type !== undefined && DATE_TYPES.has(type)) return { kind: 'value', bind: 'bindDate' };
   if (type === 'checkbox') return { kind: 'value', bind: 'bindCheckbox' };
   if (type === 'radio') return { kind: 'value', bind: 'bindRadio' };
   return { kind: 'value', bind: 'bindText' };
+}
+
+/** The words of a type that is a list of string literals, `"text" | "email"`; `null` for any other. */
+function literalTypes(declared: string | undefined): readonly string[] | null {
+  if (declared === undefined || !/^\s*\|?\s*(?:"[\w-]*"|'[\w-]*')(?:\s*\|\s*(?:"[\w-]*"|'[\w-]*'))*\s*$/u.test(declared)) return null;
+  return declared.match(/[\w-]+/gu);
+}
+
+/**
+ * The target of an `<input>` whose `type` is a prop, read off the TYPE of the prop: a list of
+ * literals that all bind the same way has one binding, and the component does not download the
+ * others. `declared` is the source of that type, `"text" | "email"`; anything else is `null`, and
+ * the choice stays for the browser.
+ */
+export function targetOfTypes(declared: string | undefined): ControlTarget | null {
+  const targets = (literalTypes(declared) ?? []).map((type) => inputBind(type));
+  const [first] = targets;
+  if (first?.kind !== 'value') return null;
+  if (targets.every((one) => one.kind === 'value' && one.bind === first.bind)) return first;
+  // A date over a `str` is its text, so the binding of a date is good for a text too.
+  const dated = targets.every((one) => one.kind === 'value' && (one.bind === 'bindText' || one.bind === 'bindDate'));
+  return dated ? { kind: 'value', bind: 'bindDate' } : null;
 }
 
 /**
@@ -180,16 +243,24 @@ export function controlTarget(el: ElementNode, isComponent: boolean): ControlTar
     case 'form':
       return { kind: 'form' };
     case 'input':
-      return inputBind(staticType(el));
+      return isRanges(el) ? { kind: 'value', bind: 'bindRanges' } : inputBind(staticType(el));
     case 'textarea':
       return { kind: 'value', bind: 'bindText' };
     case 'select':
       return { kind: 'value', bind: hasMultiple(el) ? 'bindSelectMultiple' : 'bindSelect' };
     default:
+      if (isCells(el)) return { kind: 'value', bind: 'bindCells' };
+      if (isChoices(el)) return { kind: 'value', bind: 'bindChoices' };
+      if (isRadioGroup(el)) return { kind: 'value', bind: 'bindRadioGroup' };
       // A `<fieldset>`, a `<div>`, a `<section>` — whatever the author chose. What the binding
       // adds is grouping of errors; where it lands is layout (§4.1).
       return { kind: 'group' };
   }
+}
+
+/** Whether this element is a slider. */
+export function isRange(el: ElementNode): boolean {
+  return el.name.toLowerCase() === 'input' && staticType(el) === 'range';
 }
 
 /** Whether this element is a radio input — the one shape decision 110 lets share a node. */
@@ -233,6 +304,21 @@ const INPUT_VALUES: ReadonlyMap<string, ValueReader> = new Map([
 const ONE_FILE = reader('File | null', 'file chosen, null when none', (el) => `(${el}.files?.[0] ?? null)`);
 const FILES = reader('readonly File[]', 'files chosen', (el) => `Array.from(${el}.files ?? [])`);
 
+/** The value of a component tag, by tag: `undefined` when it is not one with a field of its own. */
+export type ComponentValue = (tag: string) => ValueOf | undefined;
+
+/**
+ * The value of an `<input>` whose `type` is a prop, read off the TYPE of the prop as
+ * `targetOfTypes` does: a list of literals that all read the same has one value, and any other
+ * type is only known at runtime.
+ */
+export function valueOfTypes(declared: string | undefined): ValueOf {
+  const types = literalTypes(declared);
+  const found = (types ?? []).map((type) => (NO_VALUE_TYPES.has(type) || type === 'file' ? undefined : (INPUT_VALUES.get(type) ?? TEXT)));
+  const [first] = found;
+  return first !== undefined && found.every((one) => one?.type === first.type) ? first : { kind: 'dynamic' };
+}
+
 /** What `$value` is on `el`: the element that fires the event, or the marked one that serves it. */
 export function valueOf(el: ElementNode): ValueOf {
   switch (el.name.toLowerCase()) {
@@ -250,6 +336,6 @@ export function valueOf(el: ElementNode): ValueOf {
         ? reader('string[]', 'values of the selected options', (e) => `Array.from(${e}.selectedOptions, ($o) => $o.value)`)
         : reader('string', 'value of the select', (e) => `${e}.value`);
     default:
-      return { kind: 'none' };
+      return isCells(el) ? TEXT : { kind: 'none' };
   }
 }

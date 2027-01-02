@@ -301,6 +301,25 @@ describe('assetFile', () => {
   });
 });
 
+describe('LinkedAssets.sprite — the icons of a page in one file', () => {
+  it('is named by its bytes, and served as an SVG', () => {
+    const assets = new LinkedAssets('/app/');
+    const { href, url } = assets.sprite('<svg/>');
+    expect(href).toMatch(/^\/app\/assets\/icons-[\w-]{8}\.svg$/u);
+    expect(url).toBe(href);
+    expect(assets.sprite('<svg/>').href).toBe(href);
+    expect(assets.sprite('<svg></svg>').href).not.toBe(href);
+    expect(assets.served(href)).toEqual({ bytes: Buffer.from('<svg/>'), type: 'image/svg+xml' });
+    expect(assets.shell()).toEqual([]);
+  });
+
+  it('in dev the <use> carries the base nobody joins onto it', () => {
+    const { href, url } = new LinkedAssets('/', '', '@fudic/sheet', false, '/app/').sprite('<svg/>');
+    expect(href).toMatch(/^\/@fudic\/sheet\/icons-/u);
+    expect(url).toBe(`/app${href}`);
+  });
+});
+
 /**
  * SDD-49 §3.7, §4.9–§4.11: the pruned copy of a sheet, and what the build learns about each
  * sheet page by page.

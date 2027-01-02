@@ -50,10 +50,27 @@ const MISSING_API = `load
   n  i32
 `;
 
+/** A page with a form and no `load`: nothing in it waits for the implementations of its locale. */
+const CONTACT = `<link rel="layout" href="../layouts/_layout.fud">
+<link rel="server" href="./contact.fudapi">
+<head><title>x</title></head>
+<form control=@contactForm form:=@send><input control=@contactForm.name><button>Va</button></form>
+`;
+
+const CONTACT_API = `form contactForm
+  name  str = ""
+    required  "Escribe tu nombre."
+
+post send
+  form contactForm
+`;
+
 const SERVER = `import { notFound } from '@fudic/http';
+import { send } from 'fudic:routes/contact';
 import { load as post } from 'fudic:routes/blog/[slug]';
 import { load as missing } from 'fudic:routes/missing';
 
+send.handle(() => {});
 post.handle((ctx) => ({ slug: ctx.params.slug }));
 missing.handle(() => {
   throw notFound('no está');
@@ -83,12 +100,14 @@ const FILES = {
   'src/routes/blog/[slug].fud': POST,
   'src/routes/blog/[slug].fudapi': POST_API,
   'src/routes/missing.fud': MISSING,
+  'src/routes/contact.fud': CONTACT,
+  'src/routes/contact.fudapi': CONTACT_API,
   'src/routes/missing.fudapi': MISSING_API,
   'src/server/routes.ts': SERVER,
   'src/routes/_error.fud': ERROR_PAGE,
 };
 
-const EN = { 'Hola mundo': 'Hello world', 'Error {status}': 'Failure {status}', 'Sumar uno': 'Add one' };
+const EN = { 'Escribe tu nombre.': 'Write your name.', 'Hola mundo': 'Hello world', 'Error {status}': 'Failure {status}', 'Sumar uno': 'Add one' };
 
 const html = (origin: string, path: string, headers: Record<string, string> = {}): Promise<Response> =>
   fetch(`${origin}${path}`, { headers: { accept: 'text/html', ...headers }, redirect: 'manual' });
@@ -109,6 +128,14 @@ function servesAtRoot(name: string, origin: () => string): void {
     it('en under its prefix; /es/… is no page', async () => {
       expect(await (await html(origin(), '/en/about')).text()).toContain('Hello world');
       expect((await html(origin(), '/es/about')).status).toBe(404);
+    });
+
+    it('a function is still answered once its page is rendered in the other language', async () => {
+      // With no version of the contract it is a 412, and one that nobody wrote is a 404 before that.
+      const call = async (): Promise<number> => (await fetch(`${origin()}/_fudic/fn/routes/contact/send`, { method: 'POST' })).status;
+      expect(await call()).toBe(412);
+      expect((await html(origin(), '/en/contact')).status).toBe(200);
+      expect(await call()).toBe(412);
     });
 
     it('the data endpoint under each pattern', async () => {
@@ -195,7 +222,7 @@ describe('dev, the first locale at the root', () => {
   let server: ViteDevServer;
   let origin = '';
   beforeAll(async () => {
-    const root = writeI18nProject({ locales: ['es', 'en'], files: FILES, catalogs: { en: EN } });
+    const root = writeI18nProject({ locales: ['es', 'en'], files: FILES, installed: ['forms'], catalogs: { en: EN } });
     server = await createServer({ root, logLevel: 'silent', plugins: [fudic({ liveCheck: false })], server: { port: 0 } });
     await server.listen();
     origin = `http://localhost:${(server.httpServer!.address() as AddressInfo).port}`;
@@ -220,7 +247,7 @@ describe('preview, the first locale at the root', () => {
   let server: PreviewServer;
   let origin = '';
   beforeAll(async () => {
-    const root = writeI18nProject({ locales: ['es', 'en'], files: FILES, catalogs: { en: EN } });
+    const root = writeI18nProject({ locales: ['es', 'en'], files: FILES, installed: ['forms'], catalogs: { en: EN } });
     const config = { root, logLevel: 'silent' as const, plugins: [fudic()], preview: { port: 0 } };
     await build({ ...config, build: { minify: false } });
     server = await preview(config);
@@ -238,7 +265,7 @@ describe('dev, prefixFirstLocale', () => {
   let server: ViteDevServer;
   let origin = '';
   beforeAll(async () => {
-    root = writeI18nProject({ locales: ['es', 'en'], prefixFirstLocale: true, files: FILES, catalogs: { en: EN } });
+    root = writeI18nProject({ locales: ['es', 'en'], prefixFirstLocale: true, files: FILES, installed: ['forms'], catalogs: { en: EN } });
     // Not about the live typecheck, whose child is a whole TypeScript per server (BUG-51).
     server = await createServer({ root, logLevel: 'silent', plugins: [fudic({ liveCheck: false })], server: { port: 0 } });
     await server.listen();
@@ -277,6 +304,14 @@ describe('dev, prefixFirstLocale', () => {
     expect(code).not.toContain('Sumar uno');
   });
 
+  it('the text of a `.fudapi` too, once its catalog is saved', async () => {
+    const texts = async (): Promise<string> => (await server.environments.client.transformRequest('fudic:routes/contact?locale=en'))?.code ?? '';
+    expect(await texts()).toContain('Write your name.');
+    const file = join(root, 'src/locales/en/routes/contact.json');
+    writeFileSync(file, readFileSync(file, 'utf8').replace('Write your name.', 'Type your name.'));
+    await vi.waitFor(async () => expect(await texts()).toContain('Type your name.'), { timeout: 10000 });
+  });
+
   it('criterion 34: saving a catalog is seen by /en/… without a restart', async () => {
     const file = join(root, 'src', 'locales', 'en', 'routes', 'about.json');
     writeFileSync(file, readFileSync(file, 'utf8').replace('Hello world', 'Hello there'));
@@ -293,7 +328,7 @@ describe('preview, prefixFirstLocale', () => {
   let server: PreviewServer;
   let origin = '';
   beforeAll(async () => {
-    const root = writeI18nProject({ locales: ['es', 'en'], prefixFirstLocale: true, files: FILES, catalogs: { en: EN } });
+    const root = writeI18nProject({ locales: ['es', 'en'], prefixFirstLocale: true, files: FILES, installed: ['forms'], catalogs: { en: EN } });
     const config = { root, logLevel: 'silent' as const, plugins: [fudic()], preview: { port: 0 } };
     await build({ ...config, build: { minify: false } });
     server = await preview(config);

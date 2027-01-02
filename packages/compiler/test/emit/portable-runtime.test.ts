@@ -73,7 +73,7 @@ describe('@empty on the client (§4.4.3)', () => {
     expect(fab).toMatch(/if \(\$k0\.length === 0\) \{ const \$i = \$b1\(\$n\d+, null, label\); \$i\.c\(\); \$i\.s\(\); \$k0\.push\(\$i\); \}/u);
     // Mounted with the rows, once the level around them is adopted (SDD-85 §4.2).
     expect(fab).toMatch(/for \(const \$i of \$k0\) \$i\.m\(/u);
-    const adopt = between(src, 'h: () => {', 'u: (');
+    const adopt = between(src, 'const $ad = ', 'h: () => {');
     expect(adopt).toMatch(/if \(\$k0\.length === 0\) \{ const \$i = \$b1\(\$n\d+, null, label\); \$c\d+ = \$i\.h\(\$c\d+\); \$i\.s\(\); \$k0\.push\(\$i\); \}/u);
   });
 

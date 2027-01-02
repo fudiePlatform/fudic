@@ -7,7 +7,7 @@
  * what the check reports are read from the same files in the same way.
  */
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import {
   API_EXTENSION,
@@ -98,7 +98,9 @@ export function readApiProject(root: string): ApiProjectFiles {
     sources,
     index: createApiIndex(sources),
     byId: new Map(sources.map((s) => [s.id, s])),
-    byPath: new Map(sources.map((s) => [s.path, s])),
+    // A library's own components link its `.fudapi` by path, and the graph names them by their real
+    // one: a workspace library, and everything pnpm installs, is a link in `node_modules`.
+    byPath: new Map(sources.flatMap((s) => (s.origin === 'app' ? [s.path] : spellings(s.path)).map((path) => [path, s] as const))),
     parse,
     texts,
     libraries,
@@ -213,6 +215,9 @@ function ownPipes(root: string): { readonly folder: string; readonly name: strin
   const pipes = typeof config['pipes'] === 'string' ? config['pipes'] : PIPES_DIR;
   return { folder: `${root}/${pipes}/`, name };
 }
+
+/** A path as it was reached and by its real name, in the two ways Node writes a Windows drive. */
+const spellings = (path: string): readonly string[] => [path, posix(realpathSync(path)), posix(realpathSync.native(path))];
 
 /** Every `.fudapi` under a folder, `node_modules` and dot folders left out. */
 function walk(folder: string): string[] {

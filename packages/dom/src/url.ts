@@ -14,6 +14,18 @@
  * a browser invents tomorrow are refused without anybody having to think of them.
  */
 
+/**
+ * What a component names an icon of the page's sprite with, in the `href` of a `<use>`:
+ * `fudic:icons#close`. It cannot name the file, which is each page's; whoever writes the attribute
+ * puts the page's there.
+ */
+export const ICON_REF = 'fudic:icons#';
+
+/** `url` with the page's sprite in it; with none, a fragment that names nothing and draws nothing. */
+export function iconUrl(url: string, sprite: string): string {
+  return url.startsWith(ICON_REF) ? `${sprite}#${url.slice(ICON_REF.length)}` : url;
+}
+
 /** What an unsafe URL is written as: a document that is empty and runs nothing. */
 export const INERT_URL = 'about:blank';
 
@@ -105,6 +117,7 @@ function candidateUrls(text: string): readonly string[] {
 }
 
 function isSafe(tag: string, name: string, url: string): boolean {
+  if (name === 'href' && tag.toLowerCase() === 'use' && url.startsWith(ICON_REF)) return true;
   // What a browser ignores before it reads a scheme: tabs and line breaks anywhere, and control
   // characters and spaces in front. `java\tscript:` and `  javascript:` are both `javascript:`.
   // `\x00` and not the `\u` form: the source travels in the maps, which must hold no NUL escape.

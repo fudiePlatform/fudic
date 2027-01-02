@@ -12,13 +12,14 @@ import { join } from 'node:path';
 import { type AddressInfo } from 'node:net';
 
 /** How many live checkers dev started: none for a server closed before its start was done. */
-const checkers = vi.hoisted(() => ({ started: 0 }));
+const checkers = vi.hoisted(() => ({ started: 0, before: undefined as (() => void) | undefined }));
 vi.mock('../src/live-checker.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../src/live-checker.js')>();
   return {
     ...actual,
     startLiveChecker: (...args: Parameters<typeof actual.startLiveChecker>) => {
       checkers.started += 1;
+      checkers.before?.();
       return actual.startLiveChecker(...args);
     },
   };
@@ -133,6 +134,24 @@ describe('dev start (finding 172)', () => {
       timeout: 10_000,
     });
   });
+});
+
+describe('a file deleted during the start', () => {
+  it('is said, and dev goes on', async () => {
+    const root = project();
+    const said: string[] = [];
+    checkers.before = () => rmSync(join(root, 'src', 'routes', 'roto.fud'));
+    const { server, origin } = await serve(root, said);
+    try {
+      await vi.waitFor(() => expect(said.some((line) => line.includes("dev's start failed") && line.includes('roto.fud'))).toBe(true), {
+        timeout: 30_000,
+      });
+      expect((await fetch(`${origin}/`, { headers: { accept: 'text/html' } })).status).toBe(200);
+    } finally {
+      checkers.before = undefined;
+      await server.close();
+    }
+  }, 60_000);
 });
 
 describe('a script fudic serves, asked during the start', () => {

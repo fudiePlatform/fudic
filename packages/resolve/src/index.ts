@@ -31,6 +31,16 @@ export {
   type PackagePieces,
 } from './guide-pieces.js';
 export {
+  chainIcons,
+  iconsDirOf,
+  ICON_PROPERTY,
+  ICONS_DIR,
+  type ChainIcons,
+  type GuideIcon,
+  type IconFs,
+} from './guide-icons.js';
+export { type IconColours, type IconDrawing, type IconProblem } from './svg-icon.js';
+export {
   errorPageOf,
   libraryErrorFiles,
   LIBRARY_ERROR_FILE,

@@ -27,10 +27,10 @@ const component = (body: string): string => `@code {
 `;
 
 /** The document and the region at the `|` of `marked`. */
-function at(marked: string) {
+function at(marked: string, others: Readonly<Record<string, string>> = {}) {
   const offset = marked.indexOf('|');
   const text = marked.replace('|', '');
-  const index = new WorkspaceIndex(memoryFs({ [PATH]: text }));
+  const index = new WorkspaceIndex(memoryFs({ ...others, [PATH]: text }));
   index.scan('/p');
   const cached = new DocumentCache(index).get(PATH, 1, text);
   return { cached, offset, text, region: regionAt(text, cached.html, offset) };
@@ -47,6 +47,15 @@ describe('handlerHover', () => {
   it('over `$value` of a handler on its own element: the element that carries the event', () => {
     expect(hover(component('<input type="number" @input=@f($va|lue)>'))).toBe(
       '`$value: number | null` — value of the number, null when empty, read from the element that carries the event.',
+    );
+  });
+
+  it('over `$value` on a component that is a control: its field', () => {
+    const field = '<x-field><template shadowrootmode="open" formassociated shadowrootreferencetarget="f"><input id="f" type="checkbox"></template></x-field>\n';
+    const source = `<link rel="component" href="./x-field.fud">\n${component('<x-field @change=@f($va|lue)></x-field>')}`;
+    const { cached, offset, region } = at(source, { '/p/src/components/x-field.fud': field });
+    expect(handlerHover(cached, offset, region)?.value).toBe(
+      '`$value: boolean` — checked of the checkbox in <x-field>, read from the element that carries the event.',
     );
   });
 

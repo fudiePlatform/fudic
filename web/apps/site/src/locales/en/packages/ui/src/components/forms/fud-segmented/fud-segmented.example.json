@@ -1,0 +1,28 @@
+{
+  "fud-segmented-example": {
+    "1352cc8f": {
+      "source": "Day",
+      "translation": "Day",
+      "where": "../../../packages/ui/src/components/forms/fud-segmented/fud-segmented.example.fud",
+      "at": 0
+    },
+    "ef66b062": {
+      "source": "Week",
+      "translation": "Week",
+      "where": "../../../packages/ui/src/components/forms/fud-segmented/fud-segmented.example.fud",
+      "at": 1
+    },
+    "c4ffee1e": {
+      "source": "Month",
+      "translation": "Month",
+      "where": "../../../packages/ui/src/components/forms/fud-segmented/fud-segmented.example.fud",
+      "at": 2
+    },
+    "a9167773": {
+      "source": "View",
+      "translation": "View",
+      "where": "../../../packages/ui/src/components/forms/fud-segmented/fud-segmented.example.fud",
+      "at": 3
+    }
+  }
+}

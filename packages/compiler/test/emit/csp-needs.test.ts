@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { TRUSTED_TYPES_NEEDS } from '@fudic/dom';
+import { GESTURE_LISTENER, TRUSTED_TYPES_NEEDS } from '@fudic/dom';
 import {
   emitComponentClientModuleMapped,
   emitLayoutModuleMapped,
@@ -156,6 +156,25 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     // modules of its components; the layout writes nothing inline of its own.
     expect(route).toEqual(uniqueNeeds([...POLYFILL_NEEDS, ...HEAD_NEEDS.styleModules, ...HEAD_NEEDS.inlineRuntime]));
     expect(layout).toEqual([]);
+  });
+});
+
+describe('the listener of the gestures is only in a page with state', () => {
+  /** The `<head>` and `<body>` of `/home.fud` with the component `x-count`, on a layout that asks for the runtime. */
+  const htmlWith = async (component: string, marker = 'fudic:runtime'): Promise<string> => {
+    const files = { ...page(`<script src="${marker}"></script>`), '/x-count.fud': component };
+    return drain((await pageModuleOf(routeGraph(files)))({}, { ...pageIo(), runtime: { ...RUNTIME, boot: '' } }));
+  };
+  const STILL = [
+    "@code { const name = 'Ana'; }",
+    '<x-count><template shadowrootmode="open"><a href="/x">@name</a><button type="button">x</button></template></x-count>',
+  ].join('\n');
+
+  it.each(['fudic:runtime', 'fudic:runtime?inline'])('with %s: a signal brings it, once; without one, not one byte of script', async (marker) => {
+    expect((await htmlWith(COUNTER, marker)).split(GESTURE_LISTENER)).toHaveLength(2);
+    const still = await htmlWith(STILL, marker);
+    expect(still).toContain('Ana');
+    expect(still).not.toContain('<script');
   });
 });
 

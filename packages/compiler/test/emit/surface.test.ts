@@ -186,6 +186,13 @@ describe('shadowSurface (criterion 11)', () => {
     expect(literal.parts).toEqual(new Set(['a', 'b']));
   });
 
+  it('`parts`: what a component hands on from the one inside it, by the name it gives it', () => {
+    const handed = (value: string) =>
+      shadowSurface(graphOf('/c.fud', { '/c.fud': component('x-c', `<p exportparts="${value}">x</p>`) }), 'x-c').parts;
+    expect(handed('button: close, label,')).toEqual(new Set(['close', 'label']));
+    expect(handed('@data.p')).toBe('any');
+  });
+
   it('a tag that is not in the graph has an empty surface', () => {
     const none = shadowSurface(graph, 'x-none');
     expect(none.tags.size).toBe(0);
@@ -278,6 +285,7 @@ describe('frameworkAttributesOf (criterion 13)', () => {
     expect(frameworkAttributesOf(pageElement('<x-a></x-a>', 'x-a'))).toEqual([
       'data-fud-adopt',
       'data-fud-id',
+      'form',
       'data-fud-space',
     ]);
   });
@@ -318,6 +326,11 @@ describe('frameworkAttributesOf (criterion 13)', () => {
       ...frameworkAttributesOf(pageElement('<form control="x"></form>', 'form')),
       ...frameworkAttributesOf(pageElement('<p error="x"></p>', 'p')),
       ...frameworkAttributesOf(pageElement('<input>', 'input')),
+      ...frameworkAttributesOf(pageElement('<i data-count="10"></i>', 'i')),
+      ...frameworkAttributesOf(pageElement('<input type="range">', 'input')),
+      ...frameworkAttributesOf(pageElement('<b data-off-at="1"></b>', 'b')),
+      ...frameworkAttributesOf(pageElement('<input type="color" data-shown>', 'input')),
+      ...frameworkAttributesOf(pageElement('<x-send></x-send>', 'x-send')),
     ]);
     for (const attr of written) expect(listed, `@fudic/forms writes ${attr}`).toContain(attr);
   });

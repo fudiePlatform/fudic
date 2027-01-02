@@ -122,12 +122,24 @@ function isEditable(target: EventTarget): boolean {
 }
 
 /**
+ * Whether the browser answers this key in a way no replay can repeat: Tab moves the focus, Enter
+ * and Space press a button, the arrows move a slider or a radio. A synthetic key does none of it,
+ * so cancelled it would be lost. The click that comes out of a press is a gesture too, and that
+ * one is held and repeated.
+ */
+function answeredByBrowser(event: Event, target: EventTarget): boolean {
+  const { key } = event as Partial<KeyboardEvent>;
+  // The keys and the elements they press, as one word: `Enter button`. On an `<input>`, any key.
+  return key !== undefined && /^Tab |^(Enter| ) (button|a|summary)$| input$/u.test(`${key} ${(target as Element).localName}`);
+}
+
+/**
  * Cancel a gesture the handler is not there to see, keeping what the user typed — and the file
  * dialog a click on a file input opens: the browser shows it only for the user's own click, so a
  * cancelled one would leave the user with no dialog, and the choice arrives later as a `change`.
  */
 export function withhold(event: Event, target: EventTarget): void {
-  if (!isEditable(target) && !opensPicker(target)) event.preventDefault();
+  if (!isEditable(target) && !opensPicker(target) && !answeredByBrowser(event, target)) event.preventDefault();
   event.stopImmediatePropagation();
 }
 
@@ -138,8 +150,10 @@ export function withhold(event: Event, target: EventTarget): void {
  * passed and the event is no longer being dispatched, so `composedPath()` is empty and
  * `target` has been retargeted back. What the replay needs has to be read synchronously,
  * inside the capture listener.
+ *
+ * It answers whether nobody cancelled the repeated gesture, as `dispatchEvent` does.
  */
-export function replayer(event: Event, target: EventTarget): () => void {
+export function replayer(event: Event, target: EventTarget): () => boolean {
   const type = event.type;
   const init = initOf(event);
   const Ctor = type === 'click' && opensPicker(target) ? Event : (event.constructor as EventCtor);
@@ -152,6 +166,6 @@ export function replayer(event: Event, target: EventTarget): () => void {
       // `document.createEvent`. The gesture is worth more than its exact class.
       replay = new Event(type, init);
     }
-    target.dispatchEvent(replay);
+    return target.dispatchEvent(replay);
   };
 }

@@ -442,6 +442,11 @@ puede producirlo hoy; el atributo solo dice de qué clase hereda lo que se emite
 `<template shadowrootmode>` raíz de un componente —en un template anidado o en modo página— es
 `FUD0593`.
 
+> **Cambio (Pedro, 2026-12-29).** Un control-componente **ya no se levanta al cargar la página**. Sigue el principio
+> de Fudic: se descarga al entrar en pantalla y se levanta al tocarlo. Va en `fud-controls`, no en `fud-eager`, y el
+> runtime lo levanta también cuando se envía su formulario. Solo sube al cargar el que recibe de fuera su nombre, su
+> descripción o su estado (`<label for>`, `aria-*`, `<fieldset>`): la accesibilidad no espera.
+
 **112.** **Sobre un tag de componente, `control` cruza la referencia del nodo como prop.** El
 hijo recibe el `Control<T>` y lo enlaza a su `<input>` interno con las mismas reglas de la 109.
 Convive con la **decisión 151** —ninguna signal cruza el shadow boundary— y no la deroga: lo que
@@ -1441,6 +1446,10 @@ control (un `<div>`, un `<button>`, un tag de componente, `bus:`, `@fudic:*`), `
 argumentos de un handler sigue siendo un `$` reservado (`FUD0666`). *Por qué: `(e.target as
 HTMLInputElement).checked` en cada handler, y un `ref` no se admite en un bucle ni da el valor; la
 forma de `$event` se explica y se lee igual (Pedro, 2026-11-07).*
+
+*Enmendada el 2026-12-29 (Pedro): `$value` traspasa el host. En el tag de un componente que es un control
+(`formassociated`), es el valor del campo que su autor nombra en `shadowrootreferencetarget`, con su
+tipo; un `type` que es una prop se lee de su tipo. Cualquier otro componente sigue siendo `FUD1462`.*
 
 *Enmendada por la 182: en un `<input type="file">`, `$value` es `File | null`, y con `multiple`,
 `readonly File[]`.*

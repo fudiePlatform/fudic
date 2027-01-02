@@ -26,6 +26,8 @@ import {
 } from '@volar/language-core';
 import { createLanguageServiceHost, resolveFileLanguageId } from '@volar/typescript';
 import { FUD0870, FUD0871, type SourceDiagnostic as Diagnostic } from '@fudic/diagnostics';
+import { clientFileName, mapToGenerated } from '@fudic/language-core';
+import { contractOf, typedContract, type Contract } from './contract.js';
 import { nodeFileSystem, type CheckFs } from './files.js';
 import { describeFud, FudIndex } from './fud-index.js';
 import { fudicDiagnostics } from './fudic-diagnostics.js';
@@ -45,6 +47,7 @@ import { adoptedStyleDiagnostics, styleChoiceOf, type StyleChoice } from './styl
 import { governFile, projectPolicies } from './govern.js';
 import { headersDiagnostics } from './headers.js';
 import { mountGlobals } from './globals.js';
+import { iconFsOf, iconProblems, IconRegistry } from './icons.js';
 import { echoes } from './one-voice.js';
 import { FUD_EXTRA_FILE_EXTENSIONS, fudLanguagePlugin } from './language-plugin.js';
 import { implementationsOf, type Implementations } from './implementations.js';
@@ -91,6 +94,11 @@ export interface ProjectChecker {
    * program (finding 152). Undefined when the project does not read.
    */
   languageService(): ts.LanguageService | undefined;
+  /**
+   * The contract of the component in `file`, with the types only TypeScript knows: what the
+   * editor's hover shows. Undefined when the project has no such file.
+   */
+  contract(file: string): Contract | undefined;
 }
 
 /** Everything a check holds between runs. Rebuilt only when the `tsconfig.json` changes. */
@@ -101,6 +109,11 @@ interface Mounted {
   readonly commandLine: CheckCommandLine;
   /** The snapshot each file was last read as; `undefined` for a file that is not there. */
   readonly snapshots: Map<string, IScriptSnapshot | undefined>;
+  /**
+   * The paths each file was read by, by where it is. A linked library — pnpm's, or one of the
+   * workspace — is read inside `node_modules` too, and the watcher only names the real file.
+   */
+  readonly spellings: Map<string, Set<string>>;
   /** The parse of each `.fud`, keyed by its text: a re-projection does not re-parse. */
   readonly parses: Map<string, { readonly source: string; readonly parsed: ParsedSource }>;
   /** The handlers beside the `.fudapi` and their generated types (SDD-60 §4.6). */
@@ -130,6 +143,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
   const keyOf = (path: string): string => (caseSensitive ? toPosix(path) : toPosix(path).toLowerCase());
   const inputs = new Map<string, string>();
   let mounted: Mounted | undefined;
+  const icons = new IconRegistry(iconFsOf(fs));
 
   const mount = (): Mounted => {
     const index = new FudIndex(fs, describeFud);
@@ -157,6 +171,11 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
 
     const commandLine = readCommandLine(typescript, root, [...FUD_EXTRA_FILE_EXTENSIONS]);
     const snapshots = new Map<string, IScriptSnapshot | undefined>();
+    const spellings = new Map<string, Set<string>>();
+    const spelled = (at: string, path: string): void => {
+      const key = keyOf(at);
+      spellings.set(key, (spellings.get(key) ?? new Set()).add(path));
+    };
     const read = (fileName: string): string | undefined =>
       fileName.endsWith('.fud') ? fs.readFile(fileName) : typescript.sys.readFile(fileName);
 
@@ -168,7 +187,12 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
         if (!snapshots.has(key) && includeFsFiles) {
           const text = read(id);
           snapshots.set(key, text === undefined ? undefined : typescript.ScriptSnapshot.fromString(text));
-          if (text !== undefined) inputs.set(key, toPosix(id));
+          if (text !== undefined) {
+            const path = toPosix(id);
+            inputs.set(key, path);
+            spelled(path, path);
+            if (path.includes('/node_modules/')) spelled(fs.realPath(path), path);
+          }
         }
         const snapshot = snapshots.get(key);
         if (snapshot !== undefined) language.scripts.set(id, snapshot);
@@ -200,7 +224,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       getCompilationSettings: () => commandLine.options,
       getProjectReferences: () => commandLine.projectReferences,
     });
-    mountGlobals(languageServiceHost, root);
+    mountGlobals(languageServiceHost, root, () => [...icons.at(root).icons.keys()]);
 
     return {
       index,
@@ -208,6 +232,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       service: typescript.createLanguageService(languageServiceHost),
       commandLine,
       snapshots,
+      spellings,
       parses,
       components: new Map(),
       changed: new Set(),
@@ -264,7 +289,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
   const reindex = (state: Mounted): void => {
     if (state.changed.size === 0) return;
     const before = state.index.revision;
-    for (const path of state.changed) state.index.upsert(path);
+    for (const path of state.changed) state.index.upsert(path, state.index.get(path)?.external);
     state.changed.clear();
     // What a tag resolves to changed for every file that links this one, so every `.fud` is
     // projected again — from its cached parse, unless its text changed too.
@@ -336,6 +361,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
           ...(baseline === undefined ? [] : fudBaselineDiagnostics(program, root.document, baseline)),
           ...(requiresTrusted(entry.path) ? fudTrustedTypesDiagnostics(program, root.document) : []),
           ...adopted(entry, root.document),
+          ...iconProblems(root.document, state.index, icons.namesFor(entry.path, policies.projectOf(entry.path)?.root)),
         ],
         policies.policyOf(entry.path),
         { parsed: root.document, complete: true },
@@ -481,9 +507,22 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       }
     },
 
+    contract(file) {
+      const service = this.languageService();
+      // The program projects each `.fud`, so it is built before asking for one.
+      service?.getProgram();
+      const path = toPosix(file);
+      const fud = mounted === undefined ? undefined : projectedOf(mounted, path);
+      if (fud === undefined) return undefined;
+      // Every projection has its client file: it is what makes the `.fud` a root of the program.
+      const client = fud.virtuals.find((virtual) => virtual.fileName === clientFileName(fud.path))!;
+      return typedContract(contractOf(fud.source, fud.document), service, path, (at) => mapToGenerated(client, at, 'completion'));
+    },
+
     invalidate(path) {
-      if (mounted === undefined) return;
       const posix = toPosix(path);
+      icons.invalidate(posix);
+      if (mounted === undefined) return;
       // The options, the file list and every resolution depend on it: start over. So do the
       // packages installed, which a module that did not resolve before may now be (finding 142).
       if (/(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix) || DEPENDENCIES.test(posix)) {
@@ -491,10 +530,14 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
         return;
       }
       const state = mounted;
-      state.snapshots.delete(keyOf(posix));
+      const paths = [...(state.spellings.get(keyOf(posix)) ?? [posix])];
+      for (const one of paths) state.snapshots.delete(keyOf(one));
       // A handler or a generated type that appeared or went away changes the file list.
       if (state.implementations.covers(posix)) state.implementations = implementationsOf(typescript, root);
-      if (posix.endsWith('.fud')) state.changed.add(posix);
+      if (posix.endsWith('.fud')) {
+        const known = paths.filter((one) => state.index.get(one) !== undefined);
+        for (const one of known.length > 0 ? known : [posix]) state.changed.add(one);
+      }
       state.bump();
     },
   };

@@ -90,6 +90,29 @@ describe('contractOf', () => {
     ]);
   });
 
+  it('reads the doc of each prop without a checker: before the member, or after its type', () => {
+    const { props } = contract(
+      componentWith(
+        '  const { a = 1, b, c, d, e, ...rest } = props<{\n' +
+          '    /** Before. */\n    a?: number;\n' +
+          '    b: number /** After. */;\n' +
+          '    /* Not a doc. */\n    c: number;\n' +
+          '    /** */\n    d: number;\n' +
+          '    e: { /** Inside. */ x: number };\n' +
+          '    /**\n     * Two\n     * lines.\n     */\n    f?: string;\n  }>();',
+      ),
+    );
+
+    expect(props.map((prop) => [prop.name, prop.doc])).toEqual([
+      ['a', 'Before.'],
+      ['b', 'After.'],
+      ['c', undefined],
+      ['d', undefined],
+      ['e', undefined],
+      ['f', 'Two\nlines.'],
+    ]);
+  });
+
   it('leaves `type` out when the file states none', () => {
     const { props } = contract(componentWith('  const { label } = props();'));
 
@@ -472,6 +495,12 @@ describe('the contract, piece by piece (SDD-63)', () => {
     expect(
       contract(componentWith('  const cls = "a";', '<span part="label"></span><b part=@(cls)></b>')),
     ).toMatchObject({ parts: ['label'], partsDynamic: true });
+  });
+
+  it('reads the parts it hands on from a component inside it, by the name it gives them', () => {
+    const inside = (attribute: string) => contract(componentWith('  const a = "b";', `<b part="title"></b><x-button ${attribute}></x-button>`));
+    expect(inside('exportparts="button: close, icon"')).toMatchObject({ parts: ['title', 'close', 'icon'], partsDynamic: false });
+    expect(inside('exportparts=@(a)')).toMatchObject({ parts: ['title'], partsDynamic: true });
   });
 
   describe('§6.5 — the tokens its `<style>` reads', () => {

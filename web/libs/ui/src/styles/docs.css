@@ -88,6 +88,94 @@
   font-weight: var(--guide-weight-medium);
 }
 
+/* The menu. On a phone the header is one line, with the button at its end, and the menu is a panel
+   under it. On a wide screen the panel is as if it were not there: what it holds is in the header,
+   and the button goes. */
+
+.menu-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  color: var(--guide-ink);
+  background: transparent;
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-md);
+}
+
+.menu-button svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.menu-button .when-open,
+.site-header:has(.site-menu:popover-open) .when-closed {
+  display: none;
+}
+
+.site-header:has(.site-menu:popover-open) .when-open {
+  display: inline;
+}
+
+@media (max-width: 63.99rem) {
+  .site-header {
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    block-size: var(--site-bar);
+    padding-block: 0;
+  }
+
+  .site-menu:popover-open {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--guide-space-3);
+  }
+
+  /* Absolute and not fixed: it goes with its header when the page scrolls. */
+  .site-menu {
+    position: absolute;
+    inset: calc(var(--site-bar) + var(--guide-space-2)) var(--guide-space-4) auto;
+    inline-size: auto;
+    max-inline-size: none;
+    margin: 0;
+    padding: var(--guide-space-3) var(--guide-space-4);
+  }
+
+  .site-menu nav:not(.lang) {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-block-end: var(--guide-space-3);
+    border-block-end: 1px solid var(--guide-rule);
+  }
+
+  .site-menu ul {
+    display: grid;
+    gap: 0;
+  }
+
+  .site-menu nav a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .menu-button {
+    display: none;
+  }
+
+  .site-menu {
+    display: contents;
+  }
+}
+
+:root {
+  --site-bar: 4.25rem;
+}
+
 /* The three columns */
 
 .docs {
@@ -186,7 +274,7 @@
 
 /* The chapters and the headings of the page */
 
-.docs-nav ol,
+.docs-nav :is(ol, ul),
 .docs-toc ul {
   margin: var(--guide-space-2) 0 0;
   padding: 0;
@@ -547,6 +635,11 @@ a[target="_blank"]:lang(es)::after {
   }
 }
 
+/* Inside the list, the category opens and closes with it: its toggle does not name it. */
+.docs-nav li > .nav-category {
+  display: block;
+}
+
 .tutorial-list a,
 .tutorial-list .soon {
   display: grid;
@@ -637,6 +730,8 @@ pre.output {
 }
 
 .site-footer p {
+  display: grid;
+  gap: var(--guide-space-3);
   margin: 0;
 }
 
@@ -651,7 +746,7 @@ pre.output {
 
 .site-footer .motto .at {
   margin-inline-end: 0.15em;
-  color: var(--guide-brand);
+  color: var(--guide-accent);
 }
 
 .site-footer ul {
@@ -889,4 +984,57 @@ pre.output {
 
 @media (prefers-reduced-motion: reduce) {
   .scene .pk { animation: none; transform: translateX(88px); }
+}
+
+/* A component of the library, alive on its page, and the tables of what it takes. */
+.live {
+  margin-block-end: var(--guide-space-4);
+  padding: var(--guide-space-5);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-md);
+}
+
+/* Where it is narrow, each row stacks: the table never scrolls, so the keyboard need not stop in it. */
+.contract-table {
+  position: relative;
+  container-type: inline-size;
+}
+
+.contract-table th {
+  text-align: start;
+  white-space: nowrap;
+}
+
+@container (inline-size < 40rem) {
+  .contract-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .contract-table :is(table, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .contract-table tbody tr {
+    padding-block: var(--guide-space-3);
+    border-bottom: 1px solid var(--guide-rule);
+  }
+
+  .contract-table tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .contract-table tbody td:not(:empty) {
+    margin-block-start: var(--guide-space-2);
+  }
+
+  .contract-default::before {
+    content: "Default: ";
+  }
 }

@@ -1,0 +1,220 @@
+{
+  "routes/rating.fud": {
+    "42966461": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/rating.fud",
+      "at": 10
+    },
+    "80346495": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/rating.fud",
+      "at": 13
+    },
+    "a46984db": {
+      "source": "Valoración · Componentes de Fudic",
+      "translation": "Rating · Fudic components",
+      "where": "src/routes/rating.fud",
+      "at": 0
+    },
+    "a81ee58b": {
+      "source": "La valoración de Fudic: las estrellas, para dar una nota o para enseñar la que tiene algo.",
+      "translation": "Fudic's rating: the stars, to give a mark or to show the one something has.",
+      "where": "src/routes/rating.fud",
+      "at": 1
+    },
+    "0bd8c7df": {
+      "source": "Las estrellas: para dar una nota, o para enseñar la que tiene algo.",
+      "translation": "The stars: to give a mark, or to show the one something has.",
+      "where": "src/routes/rating.fud",
+      "at": 2
+    },
+    "9c51724e": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/rating.fud",
+      "at": 3
+    },
+    "d8dcac41": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/rating.fud",
+      "at": 4
+    },
+    "7575bae7": {
+      "source": "Enseñar una nota",
+      "translation": "Showing a mark",
+      "where": "src/routes/rating.fud",
+      "at": 5
+    },
+    "7e50efce": {
+      "source": "Dar una nota",
+      "translation": "Giving a mark",
+      "where": "src/routes/rating.fud",
+      "at": 6
+    },
+    "1402242b": {
+      "source": "Con un formulario de fudic",
+      "translation": "With a form of fudic",
+      "where": "src/routes/rating.fud",
+      "at": 7
+    },
+    "49f620a0": {
+      "source": "Sin él",
+      "translation": "Without it",
+      "where": "src/routes/rating.fud",
+      "at": 8
+    },
+    "da69f134": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/rating.fud",
+      "at": 9
+    },
+    "fe82195f": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/rating.fud",
+      "at": 11
+    },
+    "01a6337f": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/rating.fud",
+      "at": 12
+    },
+    "8c565dab": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/rating.fud",
+      "at": 14
+    },
+    "b63c408b": {
+      "source": "Valoración",
+      "translation": "Rating",
+      "where": "src/routes/rating.fud",
+      "at": 15
+    },
+    "7f953181": {
+      "source": "Arriba, una nota que solo se enseña. Debajo, dos formularios: el primero es de fudic y el segundo no.",
+      "translation": "Above, a mark that is only shown. Under it, two forms: the first is one of fudic and the second is not.",
+      "where": "src/routes/rating.fud",
+      "at": 16
+    },
+    "8728819c": {
+      "source": "Con <0>.readonly</0> nadie la cambia ni se envía. Puede llevar decimales: se dibuja la media estrella más cercana y el lector de pantalla dice la nota exacta.",
+      "translation": "With <0>.readonly</0> nobody changes it, and it is not sent. It can have decimals: the nearest half star is drawn, and the screen reader says the exact mark.",
+      "where": "src/routes/rating.fud",
+      "at": 17
+    },
+    "671425a1": {
+      "source": "Escribe también la nota y cuántas opiniones hay. Un 5 de dos personas no es un 4,3 de doscientas.",
+      "translation": "Write the mark too, and how many opinions there are. A 5 from two people is not a 4.3 from two hundred.",
+      "where": "src/routes/rating.fud",
+      "at": 18
+    },
+    "5d5f407d": {
+      "source": "Son cinco estrellas. Con <0>.max</0> pones otras.",
+      "translation": "There are five stars. With <0>.max</0> you set another number.",
+      "where": "src/routes/rating.fud",
+      "at": 19
+    },
+    "b2ab9fd1": {
+      "source": "Al pasar el ratón se ve la nota que quedaría al pulsar.",
+      "translation": "Under the pointer, you see the mark that a press would give.",
+      "where": "src/routes/rating.fud",
+      "at": 20
+    },
+    "a78407f3": {
+      "source": "Al final hay una cruz para quitar la nota. Con <0>.required</0> no está, porque entonces hace falta una.",
+      "translation": "At the end there is a cross to take the mark back. With <0>.required</0> it is not there, because then a mark is needed.",
+      "where": "src/routes/rating.fud",
+      "at": 21
+    },
+    "a07daf11": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "The form is <0>declared once</0>, with its rules and the function that receives it:",
+      "where": "src/routes/rating.fud",
+      "at": 22
+    },
+    "15b2d385": {
+      "source": "El campo es un <0>str</0>: la nota viaja como texto, <1>\"4\"</1>, igual que en cualquier formulario de HTML. Sin nota, es un texto vacío.",
+      "translation": "The field is a <0>str</0>: the mark travels as text, <1>\"4\"</1>, as in any HTML form. With no mark, it is an empty text.",
+      "where": "src/routes/rating.fud",
+      "at": 23
+    },
+    "629cd79b": {
+      "source": "Escribe su <0>name</0> en la etiqueta del componente. Envía la nota, o un texto vacío si no hay ninguna. <1>name</1> no está en la tabla de props porque es un atributo de HTML: va sin punto.",
+      "translation": "Write its <0>name</0> on the tag of the component. It sends the mark, or an empty text if there is none. <1>name</1> is not in the table of props because it is an HTML attribute: it goes without a dot.",
+      "where": "src/routes/rating.fud",
+      "at": 24
+    },
+    "66f697ae": {
+      "source": "Con <0>.required</0>, el formulario no se envía hasta dar una nota. El mensaje sale debajo y en el idioma de la página.",
+      "translation": "With <0>.required</0>, the form is not sent until there is a mark. The message comes under it, in the language of the page.",
+      "where": "src/routes/rating.fud",
+      "at": 25
+    },
+    "8a417008": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto alguien cambia la nota.",
+      "translation": "What your server says goes in <0>.error</0>, and it goes away as soon as somebody changes the mark.",
+      "where": "src/routes/rating.fud",
+      "at": 26
+    },
+    "2ff07ebb": {
+      "source": "Cada estrella se lee como «3 de 5». La que solo se enseña es una imagen que dice su nota.",
+      "translation": "Each star is read as \"3 of 5\". The one that is only shown is an image that says its mark.",
+      "where": "src/routes/rating.fud",
+      "at": 27
+    },
+    "8d682ef6": {
+      "source": "El tabulador entra en el grupo y el siguiente sale. Dentro se cambia con las flechas.",
+      "translation": "The Tab key goes into the group, and the next one goes out. Inside, the arrows change the choice.",
+      "where": "src/routes/rating.fud",
+      "at": 28
+    },
+    "b88a25d3": {
+      "source": "Cada estrella tiene 44 × 44 píxeles para el dedo, aunque se dibuje más pequeña.",
+      "translation": "Each star has 44 × 44 pixels for the finger, though it is drawn smaller.",
+      "where": "src/routes/rating.fud",
+      "at": 29
+    },
+    "1d95c239": {
+      "source": "Las que cuentan están rellenas y las demás vacías: no se distinguen solo por el color.",
+      "translation": "The ones that count are filled and the rest are empty: they are not told by their colour alone.",
+      "where": "src/routes/rating.fud",
+      "at": 30
+    },
+    "fbb71bc8": {
+      "source": "El sitio del error está reservado: el formulario no salta cuando aparece.",
+      "translation": "The room of the error is kept: the form does not jump when it comes.",
+      "where": "src/routes/rating.fud",
+      "at": 31
+    },
+    "4fdc3edd": {
+      "source": "Se pinta entera en el servidor. Las estrellas se rellenan solo con CSS, también al pasar el ratón. Su código se ejecuta cuando alguien la toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "It is painted whole on the server. The stars are filled with CSS alone, under the pointer too. Its code runs when somebody touches it or when the form is sent, <0>not when the page loads</0>.",
+      "where": "src/routes/rating.fud",
+      "at": 32
+    },
+    "32481b68": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>The form</0>: declaring it in its <1>.fudapi</1>, with its rules and its texts.",
+      "where": "src/routes/rating.fud",
+      "at": 33
+    },
+    "8bc9c809": {
+      "source": "<0>Reglas</0>: las que vienen hechas, y las tuyas.",
+      "translation": "<0>Rules</0>: the ones that come made, and yours.",
+      "where": "src/routes/rating.fud",
+      "at": 34
+    },
+    "ff0ab87c": {
+      "source": "<0>Eventos</0>: escuchar desde la vista, y <1>$value</1>.",
+      "translation": "<0>Events</0>: listening from the view, and <1>$value</1>.",
+      "where": "src/routes/rating.fud",
+      "at": 35
+    }
+  }
+}

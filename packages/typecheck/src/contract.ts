@@ -16,6 +16,7 @@ import type * as ts from 'typescript';
 import {
   codeOfDocument,
   documentRoots,
+  exportedParts,
   parseCssRules,
   walk,
   type Attribute,
@@ -41,7 +42,7 @@ export interface ContractProp {
   readonly type?: string;
   /** The default value as written in the destructuring: `'primary'`, `0`, `[]`. */
   readonly default?: string;
-  /** Its JSDoc (needs a checker). */
+  /** Its JSDoc: from the parse when `T` is a literal of the file, else from the checker. */
   readonly doc?: string;
 }
 
@@ -69,7 +70,10 @@ export interface Contract {
   readonly defaultSlot: boolean;
   /** The events the component emits, from every `emit('…')` whose name resolves statically. */
   readonly events: readonly ContractEvent[];
-  /** The literal names of every `part="…"` in its template, in source order, without repeats. */
+  /**
+   * The literal names of every `part="…"` in its template, and of those `exportparts="…"` hands on
+   * from a component inside it, in source order, without repeats.
+   */
   readonly parts: readonly string[];
   /** True when some `part` takes an expression: then `parts` may not be all. */
   readonly partsDynamic: boolean;
@@ -135,12 +139,16 @@ function propContract(
   source: string,
   document: ComponentDocument | LayoutDocument,
 ): readonly ContractProp[] {
-  return codeOfDocument(source, document).props.map((prop) => ({
-    name: prop.name,
-    required: !prop.optional,
-    ...(prop.type === undefined ? {} : { type: prop.type }),
-    ...(prop.def === undefined ? {} : { default: prop.def }),
-  }));
+  return codeOfDocument(source, document).props.map((prop) => {
+    const doc = prop.doc && unstarred(source.slice(prop.doc.start + DOC_OPEN.length, prop.doc.end - BLOCK_CLOSE.length));
+    return {
+      name: prop.name,
+      required: !prop.optional,
+      ...(prop.type === undefined ? {} : { type: prop.type }),
+      ...(prop.def === undefined ? {} : { default: prop.def }),
+      ...(doc === undefined ? {} : { doc }),
+    };
+  });
 }
 
 /**
@@ -164,9 +172,10 @@ function markupOf(document: ComponentDocument): Contract {
       }
       if (el.name === 'style') for (const token of tokensRead(el)) tokens.add(token);
       for (const attribute of el.attributes) {
-        if (attribute.name !== 'part') continue;
+        if (attribute.name !== 'part' && attribute.name !== 'exportparts') continue;
         const value = literalOf(attribute);
         if (value === undefined) partsDynamic = true;
+        else if (attribute.name === 'exportparts') for (const name of exportedParts(value)) parts.add(name);
         else for (const word of value.split(/\s+/u)) if (word !== '') parts.add(word);
       }
     },

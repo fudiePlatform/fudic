@@ -41,13 +41,16 @@ import {
 } from './assets.js';
 import { rebaseSpec, type EarlyHint, type PageSheets, type SheetUse } from './page-sheets.js';
 import { compactStyleCss } from './css-compact.js';
+import type { PageIconMap } from './icons.js';
 import type { LocaleCompile } from '../i18n/localize.js';
 import { codeOf, diHelpers } from './oxc-code.js';
-import { propDefaults, restGroups } from './rest.js';
+import { localOf, propDefaults, restGroups } from './rest.js';
 import { cellSlots, childTargets, reactiveScope } from './state.js';
-import { bridgeIds, formAssociatedTags, hydratableTags, shadowOptions } from './level.js';
+import { bridgeIds, formAssociatedTags, hydratableTags, inducedTags, shadowOptions } from './level.js';
 import { planControls } from './controls.js';
 import { apiFields, apiImports } from './api-links.js';
+import { componentForms } from './page-forms.js';
+import { writeNeutral } from './parts.js';
 import {
   type ComponentSpecifier,
   type LayoutSpecifier,
@@ -202,6 +205,24 @@ export interface EmitOptions {
    * relative to the entry. The author's own `<link rel="icon">` wins.
    */
   readonly icon?: string;
+  /**
+   * The icons of the guide the entry's chain has, by name. The page carries the ones it uses.
+   * Absent, and no page carries any.
+   */
+  readonly icons?: PageIconMap;
+  /**
+   * Whether a page that is given an icon nobody can read off its code carries all of them, instead
+   * of lacking it: a page the host writes to mount one component, whose props are data. Nobody
+   * downloads those pages, so what they weigh does not matter.
+   */
+  readonly anyIcon?: boolean;
+  /**
+   * Where the sprite of a page is published, INJECTED: the host names it by its content. `href` is
+   * for the `<link>` of the `<head>` and `url` for a `<use>` anywhere in the page — a dev server
+   * may join its base onto the first and never onto the second. Absent, and the icons stay in the
+   * page whatever its marker says.
+   */
+  readonly iconSprite?: (svg: string) => { readonly href: string; readonly url: string };
 }
 
 /** A style guide as the emit receives it: its entry sheet, flattened by the host's reads. */
@@ -417,7 +438,9 @@ function buildComponentModule(
   // No host template — a file of bare markup, a host with none (`FUD0156`, `FUD0157`): there is
   // no component to emit, and the structure already said why. An empty module, never a throw.
   if (comp.doc.template === undefined) return { writer: new CodeWriter(), linker, diagnostics: [] };
-  const { props, signals, neutral, diagnostics, di } = codeOf(comp);
+  const code = codeOf(comp);
+  const { props, signals, neutral, diagnostics, di } = code;
+  const forms = componentForms(graph, code);
   const cells = cellSlots(comp, graph);
   const hydratable = hydratableTags(graph);
   const statics = new StaticTable();
@@ -439,6 +462,7 @@ function buildComponentModule(
     isFormAssociated: (t) => associated.has(t),
     field: apiFields(graph),
     template: comp.doc.template!,
+    typeOf: (name) => props.find((p) => localOf(p) === name)?.type,
   });
   const em = new MarkupEmitter({
     source: comp.source,
@@ -452,6 +476,7 @@ function buildComponentModule(
     signals: reactiveScope(comp),
     declared: childTargets(graph),
     hydratable,
+    asks: inducedTags(graph),
     ...(owns ? { ioc: '$own' } : {}),
     controls,
     formAssociated: associated,
@@ -487,8 +512,9 @@ function buildComponentModule(
   // What the `.fudapi` it links give the view, from their server variant (SDD-60 §3.14).
   const linked = apiImports(graph);
   for (const line of linked) w.line(line);
-  // The one function that decides a summary's list on both ends (BUG-42 §4.6).
-  if (em.summaries) w.line("import { summaryEntriesOf } from '@fudic/forms';");
+  const formCalls = [...em.forms, ...forms.calls];
+  if (formCalls.length > 0) w.line(`import { ${formCalls.join(', ')} } from '@fudic/forms';`);
+  for (const line of forms.imports) w.line(line);
   for (const tag of em.used) w.line(`import { render as ${renderName(tag)} } from ${specifier(tag)};`);
   for (const line of snippets.imports()) w.line(line);
   // The neutral zone's imports, hoisted — decision 33.c, which until SDD-34 was true of
@@ -509,6 +535,8 @@ function buildComponentModule(
   // page it lands in has DI, and forwarding a container it never names costs nothing.
   w.line('export function render($w, $host, props, $ioc) {');
   w.indent();
+  // The forms of THIS page: filled, they are its own.
+  forms.declare(w);
   if (props.length > 0) {
     // The keys a rest gathers are not named in the pattern: the `...rest` itself collects them,
     // exactly as the author wrote it.
@@ -598,12 +626,7 @@ function buildComponentModule(
   // where the server gets the form it renders the values of. A `provide` is here in full —
   // this is the side that owns the container — while the browser gets it from the route's
   // IoC module instead (SDD-38 §4.5).
-  for (const statement of neutral) {
-    // `mappedLine`, not `line`: this is the author's own code, verbatim, and the anchor is
-    // what lets a breakpoint in the `.fud` find it. Renders byte-identically.
-    if (!statement.hoisted)
-      w.mappedLine({ text: statement.text, src: statement.at, anchors: statement.anchors });
-  }
+  writeNeutral(w, code);
   w.appendWriter(bodyW); // carries the markup's source anchors, unlike a toString()/split copy
   w.dedent();
   w.line('}');

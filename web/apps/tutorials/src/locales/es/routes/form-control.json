@@ -192,9 +192,9 @@
       "where": "src/routes/form-control.fud",
       "at": 31
     },
-    "88ae0105": {
-      "source": "Lo que cuesta: un componente normal se hidrata en su primera interacción, y uno con <0>formassociated</0>, al cargar la página, porque sin su código no es un campo. En la pestaña Red, <1>myapp-input.js</1> se descarga antes de que toques nada. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <2><input></2> nativo.",
-      "translation": "Lo que cuesta: un componente normal se hidrata en su primera interacción, y uno con <0>formassociated</0>, al cargar la página, porque sin su código no es un campo. En la pestaña Red, <1>myapp-input.js</1> se descarga antes de que toques nada. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <2><input></2> nativo.",
+    "0919324e": {
+      "source": "Lo que cuesta: su <0><label></0> está fuera del componente, así que se hidrata al cargar la página, porque sin su código un lector de pantalla leería un campo sin nombre. En la pestaña Red, <1>myapp-input.js</1> se descarga antes de que toques nada. Con la etiqueta dentro del componente, esperaría a la primera interacción. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <2><input></2> nativo.",
+      "translation": "Lo que cuesta: su <0><label></0> está fuera del componente, así que se hidrata al cargar la página, porque sin su código un lector de pantalla leería un campo sin nombre. En la pestaña Red, <1>myapp-input.js</1> se descarga antes de que toques nada. Con la etiqueta dentro del componente, esperaría a la primera interacción. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <2><input></2> nativo.",
       "where": "src/routes/form-control.fud",
       "at": 32
     },

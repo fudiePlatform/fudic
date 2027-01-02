@@ -66,6 +66,12 @@ export interface CheckFs {
 /** Folders a `.fud` sweep must never walk into. */
 const SKIPPED = new Set(['node_modules', 'dist', '.git']);
 
+/**
+ * The pages of `/_guide`, which the dev server writes from the project's own files. They are not the
+ * author's: nothing in them is theirs to fix, so nothing in them may stop their build.
+ */
+const GUIDE_PAGES = /(?:^|\/)\.fudic\/guide$/u;
+
 /** The real filesystem, narrowed to what an index needs. */
 export function nodeFileSystem(): CheckFs {
   // One resolver per filesystem: `createRequire` caches what it learns.
@@ -151,6 +157,7 @@ function sweep(root: string, extension: string): readonly string[] {
     for (const entry of entries) {
       if (SKIPPED.has(entry.name)) continue;
       const relative = prefix === '' ? entry.name : `${prefix}/${entry.name}`;
+      if (GUIDE_PAGES.test(relative)) continue;
       if (entry.isDirectory()) visit(`${dir}/${entry.name}`, relative);
       else if (entry.name.endsWith(extension)) found.push(`${base}/${relative}`);
     }

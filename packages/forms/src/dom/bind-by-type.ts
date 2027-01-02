@@ -29,6 +29,7 @@
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
 import { bindText } from './bind-text.js';
+import { bindDate } from './bind-date.js';
 import { bindNumber } from './bind-number.js';
 import { bindCheckbox } from './bind-checkbox.js';
 import { bindRadio } from './bind-radio.js';
@@ -53,10 +54,12 @@ const TEXTUAL: ReadonlySet<string> = new Set([
   'tel',
   'password',
   'email',
-  'date',
   'time',
+  'week',
   'color',
 ]);
+
+const DATED: ReadonlySet<string> = new Set(['date', 'month', 'datetime-local']);
 
 const NUMERIC: ReadonlySet<string> = new Set(['number', 'range']);
 
@@ -80,6 +83,7 @@ export function bindByType(
   // test can reach and no reader can justify.
   const kind = type.toLowerCase();
   if (TEXTUAL.has(kind)) return bindText(el, control as Control<string>, slot);
+  if (DATED.has(kind)) return bindDate(el, control as Control<Date | null>, slot);
   if (NUMERIC.has(kind)) return bindNumber(el, control as Control<number | null>, slot);
   if (kind === 'checkbox') return bindCheckbox(el, control as Control<boolean>, slot);
   // A group of radios is N elements for ONE value, and a dynamic `type` names one element.

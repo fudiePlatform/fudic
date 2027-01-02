@@ -1,0 +1,112 @@
+{
+  "routes/reset.fud": {
+    "53339508": {
+      "source": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "translation": "<0>El formulario</0>: declararlo en su <1>.fudapi</1>, con sus reglas y sus textos.",
+      "where": "src/routes/reset.fud",
+      "at": 16
+    },
+    "1b55875d": {
+      "source": "Botón de vaciar · Componentes de Fudic",
+      "translation": "Botón de vaciar · Componentes de Fudic",
+      "where": "src/routes/reset.fud",
+      "at": 0
+    },
+    "f46738f2": {
+      "source": "El botón de vaciar de Fudic: devuelve cada campo del formulario a su valor inicial.",
+      "translation": "El botón de vaciar de Fudic: devuelve cada campo del formulario a su valor inicial.",
+      "where": "src/routes/reset.fud",
+      "at": 1
+    },
+    "602ec65f": {
+      "source": "Devuelve cada campo del formulario a su valor inicial.",
+      "translation": "Devuelve cada campo del formulario a su valor inicial.",
+      "where": "src/routes/reset.fud",
+      "at": 2
+    },
+    "27f5854f": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/reset.fud",
+      "at": 3
+    },
+    "56afbcda": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/reset.fud",
+      "at": 4
+    },
+    "fd29fbaf": {
+      "source": "Accesibilidad",
+      "translation": "Accesibilidad",
+      "where": "src/routes/reset.fud",
+      "at": 5
+    },
+    "731ca72a": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/reset.fud",
+      "at": 6
+    },
+    "a41448b0": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/reset.fud",
+      "at": 7
+    },
+    "1de17c75": {
+      "source": "Slots",
+      "translation": "Slots",
+      "where": "src/routes/reset.fud",
+      "at": 8
+    },
+    "32c396f9": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/reset.fud",
+      "at": 9
+    },
+    "791225a6": {
+      "source": "En la documentación",
+      "translation": "En la documentación",
+      "where": "src/routes/reset.fud",
+      "at": 10
+    },
+    "71a83f9b": {
+      "source": "Botón de vaciar",
+      "translation": "Botón de vaciar",
+      "where": "src/routes/reset.fud",
+      "at": 11
+    },
+    "0ce6c393": {
+      "source": "Devuelve cada campo del formulario en el que está a su valor inicial, y se ve igual que un <0>botón</0>.",
+      "translation": "Devuelve cada campo del formulario en el que está a su valor inicial, y se ve igual que un <0>botón</0>.",
+      "where": "src/routes/reset.fud",
+      "at": 12
+    },
+    "502794be": {
+      "source": "Es <0>secondary</0> si no dices otra cosa, para que no compita con el de enviar.",
+      "translation": "Es <0>secondary</0> si no dices otra cosa, para que no compita con el de enviar.",
+      "where": "src/routes/reset.fud",
+      "at": 13
+    },
+    "e480d02a": {
+      "source": "Borra lo escrito sin preguntar. Si perderlo es grave, pregunta antes con un <0>diálogo</0>.",
+      "translation": "Borra lo escrito sin preguntar. Si perderlo es grave, pregunta antes con un <0>diálogo</0>.",
+      "where": "src/routes/reset.fud",
+      "at": 14
+    },
+    "3cf900e0": {
+      "source": "Su código no frena la carga: se pide cuando el botón entra en pantalla.",
+      "translation": "Su código no frena la carga: se pide cuando el botón entra en pantalla.",
+      "where": "src/routes/reset.fud",
+      "at": 15
+    },
+    "a24d0e31": {
+      "source": "<0>Enlazar la vista</0>: <1>control</1>, <2>error</2> y <3>summary</3>.",
+      "translation": "<0>Enlazar la vista</0>: <1>control</1>, <2>error</2> y <3>summary</3>.",
+      "where": "src/routes/reset.fud",
+      "at": 17
+    }
+  }
+}

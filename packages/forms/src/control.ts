@@ -75,10 +75,12 @@ export function control<T>(
 }
 
 function build<T>(
-  initial: T,
+  declared: T,
   validators: readonly AnyValidator<T>[],
   options: ControlOptions,
 ): Control<T> {
+  /** What it starts with and a reset goes back to: its declaration's, or what the page came with. */
+  let initial = declared;
   const value = signal<T>(initial);
   const errors = signal<Errors | null>(null);
   const touched = signal(false);
@@ -119,6 +121,8 @@ function build<T>(
    * moved says nothing about the current one — a 422 counts until the field is edited.
    */
   let publishedAt = 0;
+  /** The epoch of the value somebody else, a server, found wrong. */
+  let refusedAt = -1;
   /** Which asynchronous rules have answered for which epoch. */
   const settle = verdicts();
   /** The rules that run on the client. The validity never runs the others. */
@@ -163,18 +167,26 @@ function build<T>(
    * asynchronous answer can find the value moved on, so that is the only place the epoch
    * has anything to say.
    */
-  const validateSubtree = (ctx: ValidateCtx): Promise<void> | undefined => {
+  const judge = (ctx: ValidateCtx, alone: boolean): Promise<void> | undefined => {
     const mine = epoch;
+    /**
+     * Alone, as when the field is left, finding nothing says nothing of what the server found wrong
+     * in this same value: it stays until the value moves, or the form is sent again.
+     */
+    const answer = (found: Errors | null): void => {
+      if (found !== null || !alone || refusedAt !== mine) record(found);
+    };
     const rules = settle.watch(ctx.server ? validators : clientRules, mine);
     const found = firstFailure(rules, untrack(value), ctx.root, ctx.ctx);
     if (!isPending(found)) {
-      record(found);
+      answer(found);
       return undefined;
     }
     return found.then((late) => {
-      if (mine === epoch) record(late);
+      if (mine === epoch) answer(late);
     });
   };
+  const validateSubtree = (ctx: ValidateCtx): Promise<void> | undefined => judge(ctx, false);
 
   /** The outermost form, which every rule receives as `root`. A template control has none. */
   const rootOf = (who: string): AnyForm => {
@@ -210,7 +222,14 @@ function build<T>(
 
   const internals: NodeInternals = {
     kind: 'control',
-    clone: () => build(initial, validators, options),
+    get declared() {
+      return initial;
+    },
+    clone: () => build(declared, validators, options),
+    start: (v) => {
+      initial = v as T;
+      rebase(initial);
+    },
     read: () => value(),
     // `$set` is a LOAD: the value comes from the other end, so it becomes the new
     // reference and the field is neither dirty nor touched.
@@ -232,6 +251,7 @@ function build<T>(
     publish: (e) => {
       record(e);
       if (e) {
+        refusedAt = epoch;
         // An error nobody can see is not an error: whatever arrives from outside
         // has already been "been through" as far as the user is concerned.
         touched.set(true);
@@ -257,10 +277,11 @@ function build<T>(
     touchAll: () => {
       touched.set(true);
     },
-    resetAll: () => {
-      reset();
+    resetAll: (loaded) => {
+      rebase(loaded === true ? baseline : initial);
     },
     clearAll: () => {
+      refusedAt = -1;
       errors.set(null);
     },
   };
@@ -277,7 +298,7 @@ function build<T>(
   };
   self.reset = reset;
   self.validate = async (opts = {}) => {
-    const late = validateSubtree(validation(rootOf('validate'), opts));
+    const late = judge(validation(rootOf('validate'), opts), true);
     // The summaries above speak at the moments their fields do (BUG-42 §0.6, §4.7).
     above();
     await late;

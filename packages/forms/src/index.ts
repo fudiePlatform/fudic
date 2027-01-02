@@ -29,6 +29,11 @@ export {
   type SummaryEntry,
 } from './summary-markup.js';
 
+// And the value a field is painted with before any script runs.
+export { declaredOf, shownOf } from './declared.js';
+// A page whose form arrives filled: with what `load` returned for it, or a `$set` of its `@code`.
+export { filledForms, fillForm, formIn } from './page-forms.js';
+
 export { DEFAULT_CATCHES } from './catches.js';
 
 export type {

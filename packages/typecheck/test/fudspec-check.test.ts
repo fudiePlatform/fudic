@@ -185,6 +185,27 @@ describe('the .fudspec of a project in check()', () => {
   });
 });
 
+describe('ProjectChecker.contract', () => {
+  it('has the types only the checker knows, the detail of an event among them; nothing for a file that is not there', () => {
+    const file = 'src/components/app-ping/app-ping.fud';
+    const root = project({
+      [file]:
+        '@code {\n  const { n } = props<{ /** How many. */ n: number }>();\n  import { emit } from "@fudic/dom";\n' +
+        '  function go() {\n    /** When pressed. */\n    emit("ping", n + 1);\n  }\n}\n' +
+        '<app-ping>\n  <template shadowrootmode="open"><button @click=@go>x</button></template>\n</app-ping>\n',
+    });
+    try {
+      const checker = createProjectChecker({ root });
+      const contract = checker.contract(`${root}/${file}`);
+      expect(contract?.props).toEqual([{ name: 'n', required: true, type: 'number', doc: 'How many.' }]);
+      expect(contract?.events).toEqual([{ name: 'ping', detail: 'number', doc: 'When pressed.' }]);
+      expect(checker.contract(`${root}/src/gone.fud`)).toBeUndefined();
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('ProjectChecker.languageService', () => {
   it('mounted on the first ask, with no check before (finding 152); the same program the check uses after it', () => {
     const root = project({});

@@ -1,0 +1,13 @@
+form visitForm
+  name  str = ""
+    required       "Write your name."
+  email  str = ""
+    required       "Write your email."
+    pattern email  "That does not look like an email."
+  day  str = ""
+    required       "Say which day you are coming."
+
+# Only the server knows which days are taken.
+post bookVisit
+  form visitForm
+  fails full 409 "We are full that day. Choose another one."

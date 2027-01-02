@@ -1,0 +1,18 @@
+{
+  "signupExample.email.pattern": {
+    "79005a61": {
+      "source": "That does not look like an email.",
+      "translation": "Eso no parece un correo.",
+      "where": "../../../packages/ui/src/examples/signup.fudapi",
+      "at": 1
+    }
+  },
+  "signupExample.email.required": {
+    "dfb63860": {
+      "source": "Write your email.",
+      "translation": "Escribe tu correo.",
+      "where": "../../../packages/ui/src/examples/signup.fudapi",
+      "at": 0
+    }
+  }
+}

@@ -80,6 +80,7 @@ import { typeScriptService } from './ts-service.js';
 import type { ApiFiles } from './href.js';
 import { contractFunctionsAt, linkedFunctions } from './contract-functions.js';
 import { styleClassNames } from './classes.js';
+import { iconItems, type IconSource } from './icons.js';
 import { scopeAt, snippetsAt } from './snippets.js';
 import { awaitedFieldAt, laterFields } from './await.js';
 import { handlerFacts } from './delegate.js';
@@ -241,7 +242,7 @@ function withoutRefactors(
  * are also used to answer hovers, definitions and diagnostics, and only the two halves named
  * here are being changed. A plugin that provides neither travels through untouched.
  */
-export function filterTypeScriptCompletions(plugins: readonly LanguageServicePlugin[], apis?: ApiFiles): LanguageServicePlugin[] {
+export function filterTypeScriptCompletions(plugins: readonly LanguageServicePlugin[], apis?: ApiFiles, icons?: IconSource): LanguageServicePlugin[] {
   // Shared by the wrappers of one call, which is what makes the collapse possible: the three
   // TypeScript plugins are created together and serve the same request, in order.
   const spoken = new Spoken();
@@ -257,7 +258,7 @@ export function filterTypeScriptCompletions(plugins: readonly LanguageServicePlu
         ...instance,
         async provideCompletionItems(document, position, completionContext, token) {
           const list = await inner(document, position, completionContext, token);
-          const narrowed = allowedItems(context, document, position, list?.items ?? [], apis);
+          const narrowed = allowedItems(context, document, position, list?.items ?? [], apis, icons);
           const kept =
             narrowed.at === undefined ? narrowed.items : spoken.fresh(narrowed, token);
 
@@ -370,6 +371,7 @@ function allowedItems(
   position: { line: number; character: number },
   reply: readonly CompletionItem[],
   apis?: ApiFiles,
+  icons?: IconSource,
 ): Narrowed {
   const source = fudSourceAt(context, document);
   // Not a `.fud` at all: a real `.ts` in the workspace is none of this package's business.
@@ -494,6 +496,15 @@ function allowedItems(
   if (args !== undefined) {
     const range = plainAnchor(document, position, args);
     return { items: [...visible, ...anchored(handlerArgumentItems(handlerFacts(source.cached, args.attribute).value), range)], at: offset };
+  }
+
+  // The literal value of a prop of type `Icon`: the icons there are, and beside them the names in
+  // scope while nothing is written. TypeScript knows the same names and says none here: a literal
+  // value is projected whole, with no place inside to ask at.
+  const drawn = icons === undefined ? undefined : iconItems(source.cached, offset, region, document, position, icons);
+  if (drawn !== undefined) {
+    const names = drawn.begun ? [] : openingItems(scopeWithFunctions(source.cached, offset, apis), false, { start: position, end: position });
+    return { items: [...drawn.items, ...names], at: offset };
   }
 
   // Right of the `=`, with nothing opened yet: `.name=|`, `@click=|`. The value of a prop or an

@@ -215,8 +215,8 @@ form personForm
   (`access.key`), literals, `== != < <= > >=`, `and or not`, `contains`, `valid f`, `empty f`,
   `length f` and parentheses, run on both sides; `when <expression>` groups `require`s. Options:
   `validate-on submit|blur|input`, `validity rules|interacted`, `catches` (default 400 409 422).
-- A form reaches the view of every `.fud` that links a `.fudapi` whose function uses it, by its
-  name: `<form control=@personForm form:=@create>`. Binding it is the topic view.
+- A form reaches the view of every `.fud` that links a `.fudapi` whose function uses it, or whose
+  `load` fills it (`form personForm` under `load`, topic pages), by its name: `<form control=@personForm form:=@create>`. Binding it is the topic view.
 
 ## Files
 

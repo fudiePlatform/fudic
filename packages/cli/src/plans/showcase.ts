@@ -12,6 +12,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { declaredIconProps, parseStructured } from '@fudic/compiler';
 import { COMPONENTS_DIR, LAYOUTS_DIR, ROUTES_DIR } from '@fudic/conventions';
 import { nodeReadIo, type ReadIo } from '../io.js';
 import { resolveLayout } from '../layout.js';
@@ -96,7 +97,7 @@ function filesIn(dir: string, cwd: string, io: ReadIo): [string, string][] {
 }
 
 /** A view of the disk with a plan's files already written: the app it creates, before it exists. */
-function overlay(io: ReadIo, cwd: string, changes: readonly FileChange[]): ReadIo {
+export function overlay(io: ReadIo, cwd: string, changes: readonly FileChange[]): ReadIo {
   // A binary file is there, and nothing here reads its bytes: it reads as empty text.
   const written = new Map(
     changes.map((change) => [toPosix(absolute(cwd, change.path)), 'bytes' in change ? '' : change.contents]),
@@ -188,7 +189,7 @@ export async function planShowcase(
   const hostsDir = joinPosix(app.path, COMPONENTS_DIR, HOSTS);
   const index = joinPosix(routesDir, 'index.fud');
   // Every page links a layout (SDD-88): an app with none to link gets no showcase (`FUD1582`).
-  const found = resolveLayout(index, undefined, { cwd, routesDir, layoutsDir: joinPosix(app.path, LAYOUTS_DIR), ...(opts.project !== undefined ? { project: opts.project } : {}) }, view);
+  const found = resolveLayout(index, undefined, { cwd, routesDir, layoutsDir: joinPosix(app.path, LAYOUTS_DIR) }, view);
   if (found.path === null) return refuse(found.errors);
   const layout = found.specifier ?? hrefBetween(index, absolute(cwd, found.path));
   const served = servedApps(findProjects(app.path, view), view)[0]!;
@@ -202,11 +203,13 @@ export async function planShowcase(
       .map((one) => {
         // What an ancestor provides it in the app: a case is shown in a host that provides it.
         const services = executed.services.get(one.fixture);
+        const source = io.read(one.fud);
         return {
           tag: one.tag,
           ...fromPage(one),
           fromHosts: fromHosts(one),
           cases: executed.fixtures.get(one.fixture)!,
+          iconProps: declaredIconProps(source, parseStructured(source).value),
           ...(services !== undefined ? { services } : {}),
           file: relativeTo(cwd, one.fixture),
         };

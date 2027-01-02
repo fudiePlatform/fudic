@@ -84,9 +84,9 @@
       "where": "src/routes/docs/cli/guide.fud",
       "at": 13
     },
-    "b3826796": {
-      "source": "Con <0>eject</0>, los nombres que enseña <1>fudic guide list</1>: una pieza como <2>input</2>, o <3>tokens</3>, <4>document</4>, <5>base</5> y <6>guide</6>. Sin nombres, en una terminal, enseña la lista para elegir.",
-      "translation": "With <0>eject</0>, the names that <1>fudic guide list</1> shows: a piece such as <2>input</2>, or <3>tokens</3>, <4>document</4>, <5>base</5> and <6>guide</6>. With no names, in a terminal, it shows the list to choose from.",
+    "42deee9c": {
+      "source": "Con <0>eject</0>, los nombres que enseña <1>fudic guide list</1>: una pieza como <2>input</2>, o <3>tokens</3>, <4>document</4>, <5>base</5> y <6>guide</6>. Un icono se nombra con su carpeta, <7>icons/close</7>. Sin nombres, en una terminal, enseña la lista para elegir.",
+      "translation": "With <0>eject</0>, the names that <1>fudic guide list</1> shows: a piece such as <2>input</2>, or <3>tokens</3>, <4>document</4>, <5>base</5> and <6>guide</6>. An icon is named with its folder, <7>icons/close</7>. With no names, in a terminal, it shows the list to choose from.",
       "where": "src/routes/docs/cli/guide.fud",
       "at": 14
     },

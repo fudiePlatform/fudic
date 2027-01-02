@@ -1,0 +1,74 @@
+@code {
+  /**
+   * An icon, in the colour of the text beside it and as big as that text. By its `name`, one of
+   * the icons of your guide; without it, the `<svg>` written between its tags. It is decoration,
+   * and a screen reader skips it, unless `label` says what it means.
+   */
+  const { name, size, label } = props<{
+    /** The icon of the guide to draw: a file of its `icons/` folder. Without it, what is between the tags. */
+    name?: Icon;
+    /** "sm" is 16 pixels, "md" 20 and "lg" 24. Without it, as big as the text beside it. */
+    size?: "sm" | "md" | "lg";
+    /** What the icon means, when no text beside it says so. Without it, screen readers skip the icon. */
+    label?: string;
+  }>();
+}
+
+<head>
+  <style>
+    :host {
+      display: inline-block;
+      vertical-align: -0.125em;
+    }
+    .box {
+      display: block;
+      inline-size: 1em;
+      block-size: 1em;
+    }
+    .sm {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+    .md {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+    }
+    .lg {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+    }
+    svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      fill: currentColor;
+    }
+    /* What is written inside is the page's, and a rule of the page wins over this one: the guide
+       makes every <svg> as big as its text. The size is this component's to say. */
+    ::slotted(svg) {
+      display: block !important;
+      inline-size: 100% !important;
+      block-size: 100% !important;
+    }
+  </style>
+</head>
+
+<fud-icon aria-hidden=@(label === undefined || label === "" ? "true" : undefined)>
+  <template shadowrootmode="open">
+    <span
+      class="box"
+      class:sm=@(size === "sm")
+      class:md=@(size === "md")
+      class:lg=@(size === "lg")
+      role=@(label !== undefined && label !== "" ? "img" : undefined)
+      aria-label=@(label !== "" ? label : undefined)>
+      @if (name !== undefined) {
+        <svg
+          style:background=@("var(--guide-icon-" + name + "--paint, none)")
+          style:mask=@("var(--guide-icon-" + name + "--mask, none)")><use href=@("fudic:icons#" + name)></use></svg>
+      } else {
+        <slot></slot>
+      }
+    </span>
+  </template>
+</fud-icon>

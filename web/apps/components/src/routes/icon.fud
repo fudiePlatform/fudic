@@ -1,0 +1,67 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="@fudic/ui/media/fud-icon.fud">
+<link rel="component" href="@fudic/ui/media/fud-icon.example.fud">
+
+<head>
+  <title>Icono · Componentes de Fudic</title>
+  <meta name="description" content="El icono de Fudic: por su nombre o con un SVG escrito dentro, del color y del tamaño del texto que tiene al lado.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Icono · Componentes de Fudic">
+  <meta property="og:description" content="Un icono de tu guía de estilos, por su nombre.">
+  <meta property="og:url" content="https://fudic.dev/components/icon">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("icon")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#colours">De varios colores</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Icono</h1>
+
+<p class="lede">Un <a href="/docs/styles/icons">icono de tu guía de estilos</a>, por su nombre. También vale un <code>&lt;svg&gt;</code> escrito dentro.</p>
+
+<h2 id="example">Ejemplo</h2>
+
+<div class="live"><fud-icon-example></fud-icon-example></div>
+
+<ui-code>@render fudIconCode()</ui-code>
+
+<h2 id="colours">De varios colores</h2>
+
+<p>Un icono de colores propios los conserva. El que usa <code>currentColor</code> toma el del texto.</p>
+
+<div class="live"><fud-icon .name="colours" .size="lg"></fud-icon></div>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Sin <code>.label</code> es un adorno, y los lectores de pantalla lo saltan. Es lo correcto junto a un texto que ya lo dice.</li>
+  <li>Un icono que va solo necesita <code>.label</code> con lo que significa.</li>
+  <li>Se ve también en el modo de alto contraste.</li>
+</ul>
+
+@render fudIconContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/styles/icons">Los iconos</a>: usar los de la guía y añadir los tuyos.</li>
+  <li><a href="/docs/styles/guide">La guía de estilos</a>: los tokens con los que se dibuja, y cómo hacerlos tuyos.</li>
+</ul>

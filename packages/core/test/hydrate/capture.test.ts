@@ -206,6 +206,36 @@ describe('SDD-47 §4.3 — what the user writes is not cancelled', () => {
     expect(event.defaultPrevented).toBe(true);
   });
 
+  it.each([
+    ['Tab', 'button'],
+    ['Enter', 'button'],
+    [' ', 'button'],
+    ['Enter', 'a'],
+    ['Enter', 'summary'],
+  ])('the key «%s» on a cold <%s> keeps what the browser does with it, and is still held', (key, tag) => {
+    const h = install();
+    const el = coldWith('cap-edit', 26, document.createElement(tag));
+    let heard = 0;
+    el.addEventListener('keydown', () => heard++);
+    expect(keydown(el, key).defaultPrevented).toBe(false);
+    expect(heard).toBe(0);
+    h.replay!();
+    expect(heard).toBe(1);
+  });
+
+  it('an arrow on a slider moves it', () => {
+    install();
+    expect(keydown(coldWith('cap-edit', 27, input('range')), 'ArrowRight').defaultPrevented).toBe(false);
+  });
+
+  it.each([
+    ['ArrowDown', 'button'],
+    ['Enter', 'div'],
+  ])('the key «%s» on a cold <%s>, which presses nothing, is cancelled', (key, tag) => {
+    install();
+    expect(keydown(coldWith('cap-edit', 28, document.createElement(tag)), key).defaultPrevented).toBe(true);
+  });
+
   it('not cancelling is not letting it through: the component still sees the gesture once', () => {
     const h = install();
     const field = coldWith('cap-edit', 24, input('text'));

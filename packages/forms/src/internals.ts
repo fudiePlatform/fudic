@@ -40,6 +40,13 @@ export type WriteMode = 'set' | 'patch';
 
 export interface NodeInternals {
   readonly kind: 'control' | 'form';
+  /**
+   * The value a control starts with, whatever it holds now: its declaration's, or the one `start`
+   * gave it. A form has none of its own.
+   */
+  readonly declared?: unknown;
+  /** From here on it is as if it had been declared with `v`. A control only. */
+  start?(v: unknown): void;
   /** A fresh, independent node with the same declaration. `form()` clones its schema. */
   clone(): AnyNode;
   /** TRACKED read. Reading a form walks its children, so `$value()` tracks all of them. */
@@ -88,6 +95,8 @@ export interface NodeInternals {
    * aborts them all (SDD-81 §3.6). A form only.
    */
   send?(): AbortSignal;
+  /** A send went well, of the values of this epoch. */
+  sent?(at: number): void;
   /** A child by name, for resolving a path. `undefined` when there is no such field. */
   child(name: string): AnyNode | undefined;
   /** Collects control errors into `out`, keyed by path. TRACKED. */
@@ -120,7 +129,8 @@ export interface NodeInternals {
    */
   progress?(p: Progress | null): void;
   touchAll(): void;
-  resetAll(): void;
+  /** Back to the declared values, or with `loaded` to the last ones loaded. Clears the errors. */
+  resetAll(loaded?: boolean): void;
   clearAll(): void;
 }
 

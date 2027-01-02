@@ -17,7 +17,7 @@ import type {
   TypeExpr,
   UseClause,
 } from '@fudic/api';
-import { PRIMITIVES } from '@fudic/api';
+import { PRIMITIVES, formsOf } from '@fudic/api';
 
 /** The names a type is written with that are no project type: the language's, and what a rule's `on` and parameters add. */
 const BUILT_IN: ReadonlySet<string> = new Set([...PRIMITIVES, '*', 'pattern']);
@@ -92,7 +92,7 @@ function walkRefs(file: ApiFile, index: ApiIndex): { readonly refs: readonly Api
     switch (d.kind) {
       case 'fn':
         middlewares(d.uses, d.skips);
-        if (d.form !== undefined) use(d.form.name, 'form');
+        for (const f of formsOf(d)) use(f.name, 'form');
         d.args.forEach((a) => {
           type(a.type);
           a.rules.forEach(rule);
@@ -101,6 +101,7 @@ function walkRefs(file: ApiFile, index: ApiIndex): { readonly refs: readonly Api
         break;
       case 'load':
         middlewares(d.uses, d.skips);
+        for (const f of formsOf(d)) use(f.name, 'form');
         d.fields.forEach((f) => type(f.type));
         break;
       case 'chain':

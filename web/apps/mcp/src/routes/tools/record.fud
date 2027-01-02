@@ -40,7 +40,7 @@
   </thead>
   <tbody>
     <tr><td><code>piece</code></td><td>texto</td><td>El <code>.fud</code> de un componente o de una ruta, o su carpeta.</td></tr>
-    <tr><td><code>event</code></td><td><code>approved</code>, <code>accepted</code>, <code>reopened</code>, <code>look</code>, <code>done</code></td><td><code>approved</code>, los criterios; <code>look</code>, el aspecto; <code>accepted</code>, que el cliente la aceptó; <code>reopened</code>, un cambio en su contrato; <code>done</code>, todas las fases terminadas.</td></tr>
+    <tr><td><code>event</code></td><td><code>approved</code>, <code>accepted</code>, <code>reopened</code>, <code>look</code>, <code>done</code>, <code>locked</code></td><td><code>approved</code>, los criterios; <code>look</code>, el aspecto; <code>accepted</code>, que el cliente la aceptó; <code>reopened</code>, un cambio en su contrato; <code>done</code>, todas las fases terminadas; <code>locked</code>, cerrada hasta que pidas reabrirla.</td></tr>
     <tr><td><code>text</code> <small>opcional</small></td><td>texto</td><td>Con <code>accepted</code> y <code>reopened</code>, lo que dijiste, con tus palabras.</td></tr>
   </tbody>
 </table>

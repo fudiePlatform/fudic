@@ -78,12 +78,13 @@ describe('the shape of a block (§6.1–§6.6)', () => {
     for (const member of [
       'key: undefined,',
       'c: () => {',
-      'h: ($c) => {',
+      'h: $go,',
+      't: $te,',
       'm: ($ref = $anchor) => {',
-      's: $s,',
-      'u: () => {',
-      'move: ($ref) => {',
-      'r: () => {',
+      's: ',
+      'u: ',
+      'move: ($ref) => $dom.move(',
+      'r: () => $dom.drop(',
     ]) {
       expect(blocks.split(member)).toHaveLength(3); // two occurrences ⇒ three pieces
     }
@@ -250,7 +251,8 @@ describe('@while and @for — the two loops the fixtures never write', () => {
     expect(src).toContain('const $b0 = ($parent, $anchor) => {');
     expect(src).toContain('const $i = $b0($n0, null);');
     expect(src).toContain('const $i = $b0($n0, null); $i.c(); $i.m(); $i.s(); $next.push($i);');
-    expect(src).toContain('u: () => { $a(); },');
+    // Its text is static: there is no value to apply, and nothing says so.
+    expect(src).toContain('u: () => {  },');
   });
 });
 
@@ -269,11 +271,11 @@ describe('a block whose body holds another block', () => {
     // registry is per ROW and not per component (§3.6).
     const outer = src.slice(src.indexOf('const $b0 ='));
     expect(outer.indexOf('let $k1 = [];')).toBeLessThan(outer.indexOf('const $b1 ='));
-    expect(src).toContain('$k1.forEach(($i) => $i.r());'); // the row retires its own blocks
+    expect(src).toContain('r: () => $dom.drop($r, $d, [$k1]),'); // the row retires its own blocks
   });
 
   it("reconciles the inner construct from the outer block's own u", () => {
-    expect(src).toContain('u: (...$p) => { [row] = $p; $a(); $u1(); },');
+    expect(src).toContain('u: (...$p) => { [row] = $p; $u1(); },');
   });
 
   it('mounts the inner block from the row’s m, ante the row’s own anchor', () => {
@@ -282,10 +284,8 @@ describe('a block whose body holds another block', () => {
     expect(src).toContain('for (const $i of $k1) $i.m($anchor);');
   });
 
-  it('unrolls the inner rows in move, because they are as much the row as its nodes', () => {
-    expect(src).toContain(
-      'for (let $j = $k1.length - 1; $j >= 0; $j -= 1) $ref = $k1[$j].move($ref);',
-    );
+  it('moves the inner rows with the row, in their place among its nodes', () => {
+    expect(src).toMatch(/move: \(\$ref\) => \$dom\.move\(\$parent, \$r, \$ref, \[(?:\$n\d+, )*\$k1(?:, \$n\d+)*\]\),/u);
   });
 });
 
@@ -340,7 +340,7 @@ describe('the comments that keep two texts apart (§3.4, SDD-85)', () => {
 
   it('finds the texts backwards, from the end of the level and across what the block painted', () => {
     const src = marked('<div><i></i>@a @if (on) { <b></b> } @b</div>');
-    const hydrate = src.slice(src.indexOf('h: () => {'), src.indexOf('u: ($p) => {'));
+    const hydrate = src.slice(src.indexOf('const $ad = '), src.indexOf('u: ($p) => {'));
     expect(hydrate).toContain('$n3 = $dom.lastChild($n0);');
     expect(hydrate).toContain('for (let $j = $k0.length - 1; $j >= 0; $j -= 1) $n8 = $k0[$j].t($n8);');
     expect(hydrate).toContain('$n8 = $n8 === null ? $dom.lastChild($n0) : $dom.previousSibling($n8);');
@@ -350,7 +350,7 @@ describe('the comments that keep two texts apart (§3.4, SDD-85)', () => {
   it('closes a body that ends with text when text may follow it, and the comment is a root', () => {
     const src = marked('<ul>@foreach (const r of [1]) key (r) {@a @if (on) { <b></b> } @b}</ul>');
     expect(src).toContain('$template` <!----> <!---->`');
-    expect(src).toMatch(/for \(const \$n of \[\$n\d+, \$n\d+, \$n\d+, \$n\d+\]\) \$mv\(\$anchor, \$n\);/u);
+    expect(src).toMatch(/\$dom\.mount\(\$parent, \$r, \$anchor, \[\$n\d+, \$n\d+, \$n\d+, \$n\d+\]\);/u);
   });
 
   it('writes none when the two runs are separated by an ELEMENT', () => {
@@ -441,8 +441,8 @@ describe('a child component built inside a block (§4.6)', () => {
     // Sparse inside a block too (BUG-18): a row is where most instances are, so a channel
     // that recomposed the whole tuple would be at its most expensive exactly here.
     expect(block).toContain('$d.push($sub(count, ($v) => { const $p = []; $p[2] = $v; $n2.u($p); }));');
-    // And retiring the row runs them: `r()` empties `$d` before it takes the nodes away.
-    expect(block).toContain('r: () => { $d.forEach(($f) => $f());');
+    // And retiring the row runs them: `drop` runs `$d` before it takes the nodes away.
+    expect(block).toContain('r: () => $dom.drop($r, $d, []),');
   });
 
   it('reaches the parent’s signal through the closure, not through the signature', () => {

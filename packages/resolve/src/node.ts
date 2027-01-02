@@ -14,6 +14,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'n
 import { createRequire } from 'node:module';
 import { dirname, resolve as resolvePath } from 'node:path';
 import { packageNameOf } from './specifier.js';
+import type { IconFs } from './guide-icons.js';
 import type { GuideFs } from './guide-pieces.js';
 import type { PackageFs } from './libraries.js';
 import type { PackageLookup, ResolveFs } from './resolve.js';
@@ -101,16 +102,20 @@ function isInstalled(name: string, fromPath: string): boolean {
   }
 }
 
-/** The real filesystem, narrowed to what reading a guide's pieces needs (SDD-89 §4.1). */
-export function nodeGuideFs(): GuideFs {
+/** The real filesystem, narrowed to what reading a guide's pieces and its icons needs (SDD-89 §4.1). */
+export function nodeGuideFs(): GuideFs & IconFs {
   return {
     ...nodePackageFs(),
-    cssFiles: (dir) =>
-      existsSync(dir) && statSync(dir).isDirectory()
-        ? readdirSync(dir, { withFileTypes: true })
-            .filter((entry) => entry.isFile() && entry.name.endsWith('.css'))
-            .map((entry) => entry.name)
-            .sort()
-        : undefined,
+    cssFiles: (dir) => filesIn(dir, '.css'),
+    svgFiles: (dir) => filesIn(dir, '.svg') ?? [],
   };
+}
+
+/** The names of the files directly inside `dir` that end in `extension`, sorted; `undefined` for no folder. */
+function filesIn(dir: string, extension: string): readonly string[] | undefined {
+  if (!existsSync(dir) || !statSync(dir).isDirectory()) return undefined;
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
+    .map((entry) => entry.name)
+    .sort();
 }

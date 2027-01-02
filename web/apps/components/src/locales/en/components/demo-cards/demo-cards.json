@@ -1,0 +1,238 @@
+{
+  "demo-cards": {
+    "f6d514bd": {
+      "source": "Basic",
+      "translation": "Basic",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 0
+    },
+    "3ffb2822": {
+      "source": "5 € a month",
+      "translation": "5 € a month",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 1
+    },
+    "4ea09170": {
+      "source": "For one person.",
+      "translation": "For one person.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 2
+    },
+    "448ebb38": {
+      "source": "Pro",
+      "translation": "Pro",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 3
+    },
+    "65f026ba": {
+      "source": "15 € a month",
+      "translation": "15 € a month",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 4
+    },
+    "4b112637": {
+      "source": "For a team of up to ten.",
+      "translation": "For a team of up to ten.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 5
+    },
+    "38e282ab": {
+      "source": "Company",
+      "translation": "Company",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 6
+    },
+    "89b03971": {
+      "source": "Ask us",
+      "translation": "Ask us",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 7
+    },
+    "10dfd104": {
+      "source": "As many as you are.",
+      "translation": "As many as you are.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 8
+    },
+    "faeb7166": {
+      "source": "Card",
+      "translation": "Card",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 9
+    },
+    "add902f3": {
+      "source": "You pay now.",
+      "translation": "You pay now.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 10
+    },
+    "e37aa4ab": {
+      "source": "Bank transfer",
+      "translation": "Bank transfer",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 11
+    },
+    "f1fb1757": {
+      "source": "It takes two days to arrive.",
+      "translation": "It takes two days to arrive.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 12
+    },
+    "5aceffc0": {
+      "source": "Breakfast",
+      "translation": "Breakfast",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 13
+    },
+    "904b01dd": {
+      "source": "Until eleven.",
+      "translation": "Until eleven.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 14
+    },
+    "a6e5cb92": {
+      "source": "Parking",
+      "translation": "Parking",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 15
+    },
+    "29037be1": {
+      "source": "Under the hotel.",
+      "translation": "Under the hotel.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 16
+    },
+    "ea7558c8": {
+      "source": "Leave later",
+      "translation": "Leave later",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 17
+    },
+    "830f344e": {
+      "source": "At four, and not at twelve.",
+      "translation": "At four, and not at twelve.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 18
+    },
+    "aa04ca4f": {
+      "source": "A cot",
+      "translation": "A cot",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 19
+    },
+    "a57ab6e4": {
+      "source": "Free",
+      "translation": "Free",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 20
+    },
+    "7e0fd58a": {
+      "source": "For a baby up to two years old.",
+      "translation": "For a baby up to two years old.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 21
+    },
+    "aa0bd150": {
+      "source": "Added: {list}.",
+      "translation": "Added: {list}.",
+      "holes": {
+        "list": "list.join(\", \")"
+      },
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 22
+    },
+    "f30ab887": {
+      "source": "Kept: {value}.",
+      "translation": "Kept: {value}.",
+      "holes": {
+        "value": "String(sent ?? \"-\")"
+      },
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 23
+    },
+    "c62d68ea": {
+      "source": "Fields with * are required.",
+      "translation": "Fields with * are required.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 24
+    },
+    "42a2eb28": {
+      "source": "Plan",
+      "translation": "Plan",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 25
+    },
+    "c3338474": {
+      "source": "You can change it whenever you want.",
+      "translation": "You can change it whenever you want.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 26
+    },
+    "92605c32": {
+      "source": "Send",
+      "translation": "Send",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 27
+    },
+    "5e51409c": {
+      "source": "Your plan is on.",
+      "translation": "Your plan is on.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 28
+    },
+    "3513bb3b": {
+      "source": "Extras",
+      "translation": "Extras",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 29
+    },
+    "b6ace63c": {
+      "source": "Up to three.",
+      "translation": "Up to three.",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 30
+    },
+    "ce528131": {
+      "source": "Add",
+      "translation": "Add",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 31
+    },
+    "5617ffba": {
+      "source": "How do you want to pay?",
+      "translation": "How do you want to pay?",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 32
+    },
+    "ba6dd225": {
+      "source": "Keep",
+      "translation": "Keep",
+      "where": "src/components/demo-cards/demo-cards.fud",
+      "at": 33
+    }
+  },
+  "planForm.plan.required": {
+    "ca3fdac7": {
+      "source": "Choose a plan.",
+      "translation": "Choose a plan.",
+      "where": "src/components/demo-cards/demo-cards.fudapi",
+      "at": 0
+    }
+  },
+  "roomForm.extras.max-length": {
+    "65883a71": {
+      "source": "Three at most.",
+      "translation": "Three at most.",
+      "where": "src/components/demo-cards/demo-cards.fudapi",
+      "at": 2
+    }
+  },
+  "roomForm.extras.required": {
+    "de3f31bc": {
+      "source": "Choose at least one.",
+      "translation": "Choose at least one.",
+      "where": "src/components/demo-cards/demo-cards.fudapi",
+      "at": 1
+    }
+  }
+}

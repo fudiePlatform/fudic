@@ -1,0 +1,23 @@
+@code {
+  import { fichaForm } from "fudic:forms/ficha";
+
+  interface Named {
+    readonly name: string;
+  }
+
+  const { person } = props<{
+    /** Who the form is of. */
+    person: Named;
+  }>();
+
+  fichaForm.$patch(person);
+}
+
+<x-ficha-of>
+  <template shadowrootmode="open">
+    <form control=@fichaForm>
+      <input aria-label="Name" control=@fichaForm.name>
+      <input aria-label="Tone" control=@fichaForm.tone>
+    </form>
+  </template>
+</x-ficha-of>

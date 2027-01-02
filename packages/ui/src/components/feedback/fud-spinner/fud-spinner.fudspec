@@ -1,0 +1,65 @@
+component fud-spinner
+
+# With no size it is as big as the text beside it: 16 pixels in a page that changes nothing.
+criterion is-as-big-as-the-text
+  given
+    props plain
+  then
+    min-width fud-spinner 16
+    min-height fud-spinner 16
+
+criterion small-is-16-pixels
+  given
+    props small
+  then
+    min-width fud-spinner 16
+    min-height fud-spinner 16
+
+criterion medium-is-20-pixels
+  given
+    props medium
+  then
+    min-width fud-spinner 20
+    min-height fud-spinner 20
+
+criterion large-is-24-pixels
+  given
+    props large
+  then
+    min-width fud-spinner 24
+    min-height fud-spinner 24
+
+# In a button that already says it is busy, a second voice is noise.
+criterion without-label-screen-readers-skip-it
+  given
+    props plain
+  then
+    visible fud-spinner
+    count role:progressbar 0
+
+criterion an-empty-label-is-no-label
+  given
+    props empty-label
+  then
+    visible fud-spinner
+    count role:progressbar 0
+
+criterion with-label-screen-readers-say-it
+  given
+    props labelled
+  then
+    visible role:progressbar/"Loading"
+
+# Nothing else moves, so the page does no work on each frame: what Lighthouse asks of an animation.
+criterion it-turns-and-the-page-does-no-work-for-it
+  given
+    props plain
+  then
+    animates fud-spinner "transform"
+
+criterion with-less-motion-it-fades-and-does-not-turn
+  given
+    media prefers-reduced-motion reduce
+    props plain
+  then
+    animates fud-spinner "opacity"

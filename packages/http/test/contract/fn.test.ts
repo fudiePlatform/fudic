@@ -712,3 +712,20 @@ describe('SDD-74 §3.2, criterion 4: ctx.catches is what the function declares',
     expect(catches).toEqual([[]]);
   });
 });
+
+describe('a function in two locales', () => {
+  const spec: FnSpec = { id: 'routes/two', name: 'send', method: 'POST', chain: [], wire: binWire };
+  const known = () => contractsOf('routes/two').get('send');
+
+  it('is the one of the first, whichever is loaded last', () => {
+    fn({ ...spec, second: true });
+    const again = fn({ ...spec, second: true });
+    expect(known()).toBe(again);
+    const first = fn(spec);
+    expect(known()).toBe(first);
+    fn({ ...spec, second: true });
+    expect(known()).toBe(first);
+    const reloaded = fn(spec);
+    expect(known()).toBe(reloaded);
+  });
+});

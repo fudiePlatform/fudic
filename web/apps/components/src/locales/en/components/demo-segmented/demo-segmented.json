@@ -1,0 +1,67 @@
+{
+  "demo-segmented": {
+    "59e88c24": {
+      "source": "Day",
+      "translation": "Day",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 0
+    },
+    "0158fd00": {
+      "source": "Week",
+      "translation": "Week",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 1
+    },
+    "81e74f8e": {
+      "source": "Month",
+      "translation": "Month",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 2
+    },
+    "38b350dc": {
+      "source": "Kept: {value}.",
+      "translation": "Kept: {value}.",
+      "holes": {
+        "value": "String(sent ?? \"-\")"
+      },
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 3
+    },
+    "f9ac8a8b": {
+      "source": "View",
+      "translation": "View",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 4
+    },
+    "633291c7": {
+      "source": "Your appointments of today.",
+      "translation": "Your appointments of today.",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 5
+    },
+    "09e69bc7": {
+      "source": "Your appointments of this week.",
+      "translation": "Your appointments of this week.",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 6
+    },
+    "3dfe9dfd": {
+      "source": "Your appointments of this month.",
+      "translation": "Your appointments of this month.",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 7
+    },
+    "ad05ae6f": {
+      "source": "Size",
+      "translation": "Size",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 8
+    },
+    "94ce873e": {
+      "source": "Keep",
+      "translation": "Keep",
+      "where": "src/components/demo-segmented/demo-segmented.fud",
+      "at": 9
+    }
+  }
+}

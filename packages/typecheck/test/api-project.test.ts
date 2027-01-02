@@ -3,7 +3,7 @@
  * for the build, the dev server and the check, and the `.d.ts` it writes before a check.
  */
 
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -54,6 +54,19 @@ describe('readApiProject', () => {
     ]);
     expect(files.libraries).toEqual([{ name: '@acme/ui', dir: `${root}/node_modules/@acme/ui`, server: 'server', browser: 'browser' }]);
     expect(files.byId.get('@acme/ui/cart')?.path).toBe(`${root}/node_modules/@acme/ui/fudapi/cart.fudapi`);
+  });
+
+  it('a library installed as a link: its .fudapi is found by its real path too, as its components name it', () => {
+    const root = project({
+      'package.json': JSON.stringify({ dependencies: { lib: '1.0.0' } }),
+      'node_modules/.keep': '',
+      'libs/lib/fudapi/a.fudapi': 'get a\n  -> i32\n',
+    });
+    symlinkSync(join(root, 'libs/lib'), join(root, 'node_modules/lib'), 'junction');
+    const { byPath } = readApiProject(root);
+    for (const path of [`${root}/node_modules/lib/fudapi/a.fudapi`, toPosix(realpathSync(join(root, 'libs/lib/fudapi/a.fudapi')))]) {
+      expect(byPath.get(path)?.id).toBe('lib/a');
+    }
   });
 
   it('a library whose fudic.json moves its folders', () => {

@@ -1,0 +1,10 @@
+{
+  "fud-checkbox": {
+    "14064de6": {
+      "source": "Check this box to go on.",
+      "translation": "Marca esta casilla para continuar.",
+      "where": "../../../packages/ui/src/components/forms/fud-checkbox/fud-checkbox.fud",
+      "at": 0
+    }
+  }
+}

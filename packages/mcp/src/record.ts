@@ -7,21 +7,21 @@
 import { existsSync, statSync } from 'node:fs';
 import { userInfo } from 'node:os';
 import { basename, relative } from 'node:path';
-import { FUD1401, FUD1404, FUD1407, FUD1410, FUD1426, FUD1427 } from '@fudic/diagnostics';
-import { git, nodeIo, record, unitState } from '@fudic/history';
+import { FUD1401, FUD1404, FUD1407, FUD1410, FUD1414, FUD1426, FUD1427 } from '@fudic/diagnostics';
+import { git, inputsHash, nodeIo, record, unitState } from '@fudic/history';
 import { toPosix } from '@fudic/typecheck';
 import { keepApproved } from './approved.js';
 import type { Checks } from './checks.js';
 import { locate } from './locate.js';
 import { looked } from './look.js';
 import { lookHashOf } from './look-hash.js';
-import { phasesOf } from './phases.js';
+import { isOpen, phasesOf } from './phases.js';
 import { stepOf } from './status.js';
 import { runPlan } from './plans.js';
 import { isFudicProject, projectOf, type Project } from './project.js';
 import type { Answer } from './respond.js';
 
-export const RECORD_EVENTS = ['approved', 'accepted', 'reopened', 'look', 'done'] as const;
+export const RECORD_EVENTS = ['approved', 'accepted', 'reopened', 'look', 'done', 'locked'] as const;
 export type RecordEvent = (typeof RECORD_EVENTS)[number];
 
 export interface RecordInput {
@@ -63,6 +63,9 @@ export async function recordEvent(project: Project, checks: Checks, input: Recor
 async function recorded(project: Project, checks: Checks, input: RecordInput, unit: string, shown: string): Promise<Answer> {
   const { root } = project;
   const text = input.text?.trim() ?? '';
+  if (input.event !== 'reopened' && (await unitState(unit, nodeIo(root))).locked !== 'none') {
+    return { body: { piece: shown }, diagnostics: [FUD1414({ file: shown })], failed: true };
+  }
   const { cli } = await checks.fudic();
 
   switch (input.event) {
@@ -83,6 +86,8 @@ async function recorded(project: Project, checks: Checks, input: RecordInput, un
       return look(project, checks, unit, shown);
     case 'done':
       return done(project, checks, unit, shown);
+    case 'locked':
+      return lock(project, checks, unit, shown);
   }
 }
 
@@ -111,6 +116,18 @@ async function done(project: Project, checks: Checks, unit: string, shown: strin
   await record(unit, { kind: 'done' }, io);
   recorded.push('done');
   return { body: { piece: shown, recorded } };
+}
+
+/** `locked by <person> hash <inputs>`: the user closed a finished piece. One with a phase left is not. */
+async function lock(project: Project, checks: Checks, unit: string, shown: string): Promise<Answer> {
+  const { root } = project;
+  const found = (await phasesOf(root, checks)).find((u) => u.piece === shown);
+  if (found === undefined) return { body: {}, diagnostics: [FUD1401({ file: shown, reason: 'missing' })], failed: true };
+  if (isOpen(found)) return { body: { piece: shown, phase: found.phase }, diagnostics: [FUD1407({ file: shown, phase: found.phase })], failed: true };
+  const io = nodeIo(root);
+  const hash = await inputsHash(unit, io);
+  await record(unit, { kind: 'locked', by: await personOf(root), hash }, io);
+  return { body: { piece: shown, recorded: ['locked'], hash } };
 }
 
 /** Who approves: the name git commits with, or the user of the system. */

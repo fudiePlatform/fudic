@@ -9,7 +9,7 @@
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { browserDom } from '@fudic/dom';
-import { installHydration } from '../../src/hydrate/install.js';
+import { installHydration } from './_install.js';
 import { readParts, PART_ATTR, PART_END } from '../../src/hydrate/parts.js';
 import { readPageMaps, type PartBlock } from '../../src/hydrate/maps.js';
 import { signal } from '../../src/signal.js';

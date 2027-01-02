@@ -144,7 +144,11 @@ describe('controlTarget — one function per shape of element (§4.2)', () => {
     ['<input type="radio" control="@c">', 'bindRadio'],
     // Not enumerated in the table, and text on purpose: the browser gives them a string
     // `value`, and an unknown `type` is `text` by HTML's own rule.
-    ['<input type="month" control="@c">', 'bindText'],
+    ['<input type="week" control="@c">', 'bindText'],
+    ['<input type="time" control="@c">', 'bindText'],
+    ['<input type="date" control="@c">', 'bindDate'],
+    ['<input type="month" control="@c">', 'bindDate'],
+    ['<input type="DateTime-Local" control="@c">', 'bindDate'],
     ['<input type="hidden" control="@c">', 'bindText'],
   ];
 
@@ -467,6 +471,11 @@ describe('FUD0599 — the runtime owns the marker’s text, and its id has to be
     expect(codes(component('<input control="@f.title"><p error="@f.title">Obligatorio</p>'))).toEqual([
       'FUD0599',
     ]);
+  });
+
+  it('takes one expression: what it says while there is no control', () => {
+    expect(codes(component('<input control="@f.title"><p error="@f.title"> @(1 + 1) </p>'))).toEqual([]);
+    expect(codes(component('<input control="@f.title"><p error="@f.title">No: @(1 + 1)</p>'))).toEqual(['FUD0599']);
   });
 
   it('reports an element inside it', () => {

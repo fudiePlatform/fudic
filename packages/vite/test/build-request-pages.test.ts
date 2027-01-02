@@ -112,6 +112,8 @@ load.handle(() => ({ title: 'Panel "de" <prueba>', items: ['a', 'b & c', '<d>'],
 function comparable(html: string): string {
   const preloads: string[] = [];
   const kept = html
+    // The listener of the gestures came later, and `@fudic/ssr` tests it.
+    .replace(/<script[^>]*>[^<]*fud:listen[^<]*<\/script>/u, '')
     .replace(/ nonce="[^"]*"/gu, ' nonce=""')
     .replace(/'nonce-[^']*'/gu, "'nonce-'")
     .replace(/-[0-9a-f]{8}(?=[./"-])/gu, '-HASH')

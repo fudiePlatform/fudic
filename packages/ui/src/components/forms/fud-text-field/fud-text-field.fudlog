@@ -1,0 +1,58 @@
+2026-12-29T12:03Z 31d6170 tests       pass 5/5  hash d08c06d21ab8  tests fd8f42afad83
+2026-12-29T12:04Z 31d6170 spec_run    pass 17/17  hash d08c06d21ab8
+2026-12-29T14:18Z bb51ff8 tests       pass 5/5  hash 0d06165d792f  tests fd8f42afad83
+2026-12-29T14:20Z bb51ff8 spec_run    pass 20/20  hash 0d06165d792f
+2026-12-29T14:20Z bb51ff8 approved    by Pedro-Hurtado  spec 20 hash 9144cfe601e2
+2026-12-29T14:20Z bb51ff8 look        by Pedro-Hurtado  hash b1b1f9923c25
+2026-12-29T14:20Z bb51ff8 documented  14/14
+2026-12-29T14:20Z bb51ff8 done
+2026-12-29T17:34Z 427d92b tests       pass 5/5  hash f82ec7597eba  tests fd8f42afad83
+2026-12-29T17:35Z 427d92b spec_run    pass 20/20  hash f82ec7597eba
+2026-12-29T17:37Z 427d92b approved    by Pedro-Hurtado  spec 20 hash 9144cfe601e2
+2026-12-29T17:37Z 427d92b look        by Pedro-Hurtado  hash 70f749756d03
+2026-12-29T18:11Z cb11a8a tests       pass 5/5  hash d29af59493ce  tests fd8f42afad83
+2026-12-29T18:12Z cb11a8a spec_run    pass 20/20  hash d29af59493ce
+2026-12-29T18:14Z cb11a8a look        by Pedro-Hurtado  hash 554219603b9e
+2026-12-29T18:31Z cb11a8a tests       pass 5/5  hash 636da4e76d95  tests fd8f42afad83
+2026-12-29T18:32Z cb11a8a spec_run    fail 17/20  hash 636da4e76d95  required-and-empty-it-stops-the-form-and-says-it the-field-says-it-in-the-words-of-the-page-and-not-of-the-browser when-the-error-comes-nothing-moves
+2026-12-29T18:35Z 69b3b65 tests       pass 5/5  hash 636da4e76d95  tests fd8f42afad83
+2026-12-29T18:36Z 69b3b65 spec_run    pass 20/20  hash 636da4e76d95
+2026-12-29T18:36Z 69b3b65 look        by Pedro-Hurtado  hash eb15e69d9569
+2026-12-29T19:05Z 30dbe82 tests       pass 5/5  hash b10135c7d850  tests fd8f42afad83
+2026-12-29T19:06Z 30dbe82 spec_run    fail 22/23  hash b10135c7d850  the-counter-follows-what-is-written-and-stops-nobody
+2026-12-29T19:07Z 30dbe82 tests       pass 5/5  hash 83d9f03492d6  tests fd8f42afad83
+2026-12-29T19:08Z 30dbe82 spec_run    fail 22/23  hash 83d9f03492d6  the-counter-follows-what-is-written-and-stops-nobody
+2026-12-29T19:12Z 71e5344 tests       pass 5/5  hash 8daa44bd3b4d  tests fd8f42afad83
+2026-12-29T19:13Z 71e5344 spec_run    fail 22/23  hash 8daa44bd3b4d  the-counter-follows-what-is-written-and-stops-nobody
+2026-12-29T19:14Z 71e5344 tests       pass 5/5  hash efa4ca4fee20  tests fd8f42afad83
+2026-12-29T19:15Z 71e5344 spec_run    pass 23/23  hash efa4ca4fee20
+2026-12-29T19:31Z 0ff7fa0 tests       pass 5/5  hash 378ac8ce81cc  tests fd8f42afad83
+2026-12-29T19:32Z 0ff7fa0 spec_run    pass 24/24  hash 378ac8ce81cc
+2026-12-29T19:37Z 7aab635 approved    by Pedro-Hurtado  spec 24 hash 355de8cb2c48
+2026-12-29T19:37Z 7aab635 look        by Pedro-Hurtado  hash f99109b785da
+2026-12-29T21:51Z 4745073 locked      by Pedro-Hurtado  hash 378ac8ce81cc
+2026-12-30T08:55Z b7c7dad reopened    by agent  "Has los 2 primeros y por supuesto reabres"
+2026-12-30T08:56Z b7c7dad tests       pass 5/5  hash 480db07ccd32  tests 631b71a20543
+2026-12-30T08:57Z b7c7dad spec_run    pass 24/24  hash 480db07ccd32
+2026-12-30T09:15Z 82156ec approved    by Pedro-Hurtado  spec 24 hash 355de8cb2c48
+2026-12-30T09:15Z 82156ec look        by Pedro-Hurtado  hash 07b9774896a6
+2026-12-30T09:15Z 82156ec documented  15/15
+2026-12-30T09:15Z 82156ec done
+2026-12-30T09:15Z 82156ec locked      by Pedro-Hurtado  hash 480db07ccd32
+2026-12-30T12:52Z 31f40a5 reopened    by agent  "No tenemos placeholder eso se nos ha pasado es agregar esa propiedad a los que lo necesiten"
+2026-12-30T13:02Z dabc4a2 approved    by Pedro-Hurtado  spec 25 hash 1cdf0e42c954
+2026-12-30T13:04Z dabc4a2 tests       pass 5/5  hash 87cf3a9792db  tests 631b71a20543
+2026-12-30T13:04Z dabc4a2 spec_run    pass 25/25  hash 87cf3a9792db
+2026-12-30T13:06Z dabc4a2 approved    by Pedro-Hurtado  spec 25 hash 1cdf0e42c954
+2026-12-30T13:07Z dabc4a2 look        by Pedro-Hurtado  hash bc754a86c237
+2026-12-30T13:07Z dabc4a2 documented  16/16
+2026-12-30T13:07Z dabc4a2 done
+2026-12-30T13:07Z dabc4a2 locked      by Pedro-Hurtado  hash 87cf3a9792db
+2026-12-30T15:19Z 5d25652 reopened    by agent  "Ya los he probado y los doy por buenos. Pues quita la frase"
+2026-12-30T15:21Z 5d25652 tests       pass 5/5  hash 0859dc2c49c0  tests 631b71a20543
+2026-12-30T15:22Z 5d25652 spec_run    pass 25/25  hash 0859dc2c49c0
+2026-12-30T15:22Z 5d25652 approved    by Pedro-Hurtado  spec 25 hash 1cdf0e42c954
+2026-12-30T15:22Z 5d25652 look        by Pedro-Hurtado  hash fe1b388a8969
+2026-12-30T15:22Z 5d25652 documented  16/16
+2026-12-30T15:22Z 5d25652 done
+2026-12-30T15:22Z 5d25652 locked      by Pedro-Hurtado  hash 0859dc2c49c0

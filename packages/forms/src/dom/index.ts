@@ -20,9 +20,18 @@ export type { Cleanup, ErrorSlot } from './types.js';
 export type { Messages } from '../messages.js';
 
 export { bindText } from './bind-text.js';
+export { bindDate } from './bind-date.js';
 export { bindNumber } from './bind-number.js';
 export { bindCheckbox } from './bind-checkbox.js';
 export { bindRadio } from './bind-radio.js';
+// The element around them, with `role="radiogroup"`: for the ones written in a loop.
+export { bindRadioGroup } from './bind-radio-group.js';
+// `<input type="range" data-ranges>`: a slider, or the two ends of a stretch, a list of two numbers.
+export { bindRanges } from './bind-ranges.js';
+// The options of a field that may be one or several, in the element marked with `data-choices`.
+export { bindChoices } from './bind-choices.js';
+// A text written one character in each input, in the element marked with `data-cells`.
+export { bindCells } from './bind-cells.js';
 export { bindSelect } from './bind-select.js';
 export { bindSelectMultiple } from './bind-select-multiple.js';
 // `<input type="file">`: a `file`, or with `multiple` a `file[]` (SDD-81 §3.7).
@@ -31,6 +40,9 @@ export { bindFile } from './bind-file.js';
 // above, so it is the one module that is NOT free — and it is only ever imported by the chunk
 // of a component that wrote a dynamic `type` (§4.2).
 export { bindByType } from './bind-by-type.js';
+
+// Around every form a browser module makes: with what the page came with, when it was filled.
+export { started } from './started.js';
 
 export { bindForm } from './bind-form.js';
 export { bindGroup } from './bind-group.js';

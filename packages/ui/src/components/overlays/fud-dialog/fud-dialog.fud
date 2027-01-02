@@ -1,0 +1,473 @@
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+<link rel="component" href="../../actions/fud-button/fud-button.fud">
+
+@code {
+  /**
+   * A dialog over the page: a question, a side panel or a bottom sheet, depending on where it opens.
+   * The browser keeps the focus inside, closes it with Escape, makes the page behind inert and gives
+   * the focus back to the button that opened it.
+   *
+   * Put the button that opens it in `slot="trigger"`, and the ones that answer in `slot="actions"`,
+   * each with its answer: `data-value="accept"`. Pressing one closes the dialog, unless the page calls
+   * `preventDefault()` on its `click`. Then the tag fires `close`, with the answer in `event.detail`;
+   * it is empty when nobody answered: Escape, the cross or a press outside.
+   *
+   * With a `<form>` inside, name it in the button that sends it: `<fud-submit slot="actions" .form="share">`.
+   * The dialog closes when the form is sent, and a form that is not valid is not.
+   *
+   * To open and close it from the page, give it a signal in `open`. Then sending the form leaves it
+   * open, and the page closes it once the server has said yes.
+   *
+   * Closed, its form is reset: it opens clean the next time. A message of the page goes away in the
+   * `@reset` of the form.
+   *
+   * On opening the focus goes to the element with `autofocus`, or to the first field of the form, or
+   * to the title.
+   */
+  import { subscribe, type Signal } from "@fudic/core";
+
+  const {
+    title,
+    open,
+    placement = "center",
+    size = "md",
+    edge = false,
+    alert = false,
+    closeLabel = "Close",
+  } = props<{
+    /** What the dialog is about: its visible title and its accessible name. */
+    title: string;
+    /**
+     * Whether it is open, as a signal of the page that starts at `false`. The page writes it to open or
+     * to close, and reads it: it follows the dialog, whoever opens or closes it.
+     */
+    open?: Signal<boolean>;
+    /** Where it opens. "start" is the left, and the right in a page written from right to left. */
+    placement?:
+      | "top-start"
+      | "top"
+      | "top-end"
+      | "start"
+      | "center"
+      | "end"
+      | "bottom-start"
+      | "bottom"
+      | "bottom-end";
+    /** How wide it is; against the top or the bottom edge, how high it can get. */
+    size?: "sm" | "md" | "lg" | "full";
+    /**
+     * Against its side of the window and as long as it: a side panel, or a bottom sheet. Pressing
+     * outside closes it, and the bottom one is dragged down too. The center and the corners have none.
+     */
+    edge?: boolean;
+    /**
+     * It warns before something that cannot be undone, like deleting. A screen reader announces it as an
+     * alert, and reads its text along with its title: keep it short.
+     */
+    alert?: boolean;
+    /** The accessible name of the button with the cross, in the language of the page. */
+    closeLabel?: string;
+  }>();
+
+  let dialog: HTMLDialogElement | null = null;
+  let heading: HTMLElement | null = null;
+  let body: HTMLElement | null = null;
+
+  const hostOf = (el: Element) => (el.getRootNode() as ShadowRoot).host;
+
+  // What takes the focus in a form and is not a field of it.
+  const PRESSED = "a, button, summary, fud-button, fud-link-button, fud-submit, fud-reset";
+
+  /** The focus, on the first field that takes it: a hidden or a disabled one does not. */
+  function focusField(form: HTMLFormElement | null) {
+    for (const el of form?.querySelectorAll<HTMLElement>(`:not(${PRESSED})`) ?? []) {
+      el.focus();
+      if (el.matches(":focus")) return true;
+    }
+    return false;
+  }
+
+  /** The answer of a form that was sent and waits for the page to close. */
+  let given = "";
+
+  /** Sent as it closed: what sends it may still be reading it, so it is emptied on opening. */
+  let leaving = false;
+
+  function empty(host: Element) {
+    leaving = false;
+    for (const form of host.querySelectorAll("form")) form.reset();
+  }
+
+  function show() {
+    if (dialog === null || heading === null || body === null || dialog.open) return;
+    const host = hostOf(dialog);
+    if (leaving) empty(host);
+    given = "";
+    dialog.returnValue = "";
+    dialog.showModal();
+    open?.set(true);
+    // The browser looks for `autofocus` among what is written inside the dialog, and what comes
+    // through a slot is written in the page.
+    const wanted = host.querySelector<HTMLElement>("[autofocus]");
+    if (wanted !== null) wanted.focus();
+    else if (!focusField(host.querySelector("form"))) heading.focus();
+    // A text longer than its room has to be read with the keyboard too.
+    if (body.scrollHeight > body.clientHeight) body.tabIndex = 0;
+    else body.removeAttribute("tabindex");
+  }
+
+  // Not an `effect`: with one, every dialog would download its code with the page, opened or not.
+  const stop =
+    open &&
+    subscribe(open, (wanted) => {
+      if (wanted) show();
+      else if (dialog?.open) dialog.close(given);
+    });
+  onDispose(() => stop?.());
+
+  function dismiss() {
+    dialog?.close();
+  }
+
+  const answerOf = (el: Element | null) =>
+    el?.closest<HTMLElement>("[data-value]")?.dataset["value"] ?? "";
+
+  /** Whether pressing it sends a form: then what closes the dialog is the form, once it is valid. */
+  const sends = (el: Element) =>
+    el.localName === "fud-submit" ||
+    (el instanceof HTMLButtonElement && el.type === "submit" && el.form !== null);
+
+  function answer(event: Event) {
+    const path = event.composedPath().filter((el) => el instanceof Element);
+    const button = path.find((el) => el.matches("button, a[href]"));
+    if (button === undefined || button.getAttribute("aria-disabled") === "true" || path.some(sends))
+      return;
+    const value = answerOf(event.target as Element);
+    // After everybody has heard the press: the page may listen further up, and cancel it there.
+    setTimeout(() => {
+      if (!event.defaultPrevented) dialog?.close(value);
+    });
+  }
+
+  /** Stopped by a rule that is not of the browser, as those of `@fudic/forms`. */
+  const refused = (event: SubmitEvent) =>
+    event.defaultPrevented &&
+    Array.from((event.target as HTMLFormElement).elements).some(
+      (el) =>
+        el.getAttribute("aria-invalid") === "true" ||
+        (el as HTMLInputElement).validity?.valid === false,
+    );
+
+  function sent(event: SubmitEvent) {
+    if (refused(event)) return;
+    given = answerOf(event.submitter);
+    // The page hears the form after this, and reads it the same: closing takes nothing out of it.
+    if (open) return;
+    leaving = true;
+    dialog?.close(given);
+  }
+
+  function closed() {
+    open?.set(false);
+    // The native one stays in the shadow root, so the tag says it to the page.
+    if (dialog === null) return;
+    const host = hostOf(dialog);
+    host.dispatchEvent(new CustomEvent("close", { detail: dialog.returnValue }));
+    if (!leaving) empty(host);
+  }
+
+  // A press outside is one that starts and ends there: selecting a text and letting go outside is not.
+  let outside = false;
+
+  function isOutside(event: MouseEvent) {
+    if (event.target !== event.currentTarget) return false;
+    const box = (event.currentTarget as Element).getBoundingClientRect();
+    return (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    );
+  }
+
+  function pressed(event: PointerEvent) {
+    outside = isOutside(event);
+  }
+
+  function released(event: MouseEvent) {
+    if (
+      event.currentTarget instanceof Element &&
+      event.currentTarget.hasAttribute("data-edge") &&
+      outside &&
+      isOutside(event)
+    )
+      dismiss();
+  }
+
+  // The sheet follows the finger from its header, and never above its place.
+  let from: number | null = null;
+  let moved = 0;
+
+  function grab(event: PointerEvent) {
+    if (!edge || placement !== "bottom" || (event.target as Element).closest("fud-button") !== null)
+      return;
+    from = event.clientY;
+    moved = 0;
+    (event.currentTarget as Element).setPointerCapture(event.pointerId);
+    dialog?.setAttribute("data-dragged", "");
+  }
+
+  function drag(event: PointerEvent) {
+    if (from === null || dialog === null) return;
+    moved = Math.max(0, event.clientY - from);
+    dialog.style.transform = `translateY(${moved}px)`;
+  }
+
+  function drop(event: PointerEvent) {
+    if (from === null || dialog === null) return;
+    from = null;
+    const far = moved > dialog.offsetHeight / 4;
+    dialog.removeAttribute("data-dragged");
+    dialog.style.removeProperty("transform");
+    if (far && event.type === "pointerup") dismiss();
+  }
+}
+
+<head>
+  <style>
+    :where(:host) {
+      display: inline-block;
+    }
+    :where(dialog) {
+      --gap: var(--guide-space-4);
+      --width: 32rem;
+      --height: 60dvh;
+      box-sizing: border-box;
+      position: fixed;
+      inset: 0;
+      inline-size: min(var(--width), 100% - 2 * var(--gap));
+      block-size: fit-content;
+      max-inline-size: none;
+      max-block-size: calc(100dvh - 2 * var(--gap));
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+    }
+    :where(dialog[open]) {
+      display: flex;
+      flex-direction: column;
+    }
+    :where(dialog[data-size="sm"]) {
+      --width: 20rem;
+      --height: 40dvh;
+    }
+    :where(dialog[data-size="lg"]) {
+      --width: 48rem;
+      --height: 85dvh;
+    }
+    :where(dialog[data-size="full"]) {
+      --width: 100%;
+      --height: 100dvh;
+    }
+
+    /* Where it floats. */
+    :where(dialog[data-placement^="top"]) {
+      margin-block: var(--gap) auto;
+    }
+    :where(dialog[data-placement^="bottom"]) {
+      margin-block: auto var(--gap);
+    }
+    :where(dialog[data-placement$="start"]) {
+      margin-inline: var(--gap) auto;
+    }
+    :where(dialog[data-placement$="end"]) {
+      margin-inline: auto var(--gap);
+    }
+
+    /* Against its side of the window. */
+    :where(dialog[data-edge]) {
+      --gap: 0px;
+    }
+    /* On a phone it leaves room at its side: to see the page, and to press it and close. */
+    :where(dialog[data-edge]:is([data-placement="start"], [data-placement="end"])) {
+      inline-size: min(var(--width), 100% - 3.5rem);
+      block-size: 100dvh;
+    }
+    :where(dialog[data-edge]:is([data-placement="top"], [data-placement="bottom"])) {
+      inline-size: 100%;
+      max-block-size: var(--height);
+    }
+    :where(dialog[data-edge][data-placement="start"]) {
+      --away: translateX(-100%);
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+    :where(dialog[data-edge][data-placement="end"]) {
+      --away: translateX(100%);
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+    :where(dialog[data-edge][data-placement="start"]:dir(rtl)) {
+      --away: translateX(100%);
+    }
+    :where(dialog[data-edge][data-placement="end"]:dir(rtl)) {
+      --away: translateX(-100%);
+    }
+    :where(dialog[data-edge][data-placement="top"]) {
+      --away: translateY(-100%);
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+    :where(dialog[data-edge][data-placement="bottom"]) {
+      --away: translateY(100%);
+      padding-block-end: env(safe-area-inset-bottom);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    :where(header) {
+      flex: none;
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--guide-space-4);
+      padding: var(--guide-space-4) var(--guide-space-5) var(--guide-space-2);
+    }
+    @supports (user-select: none) {
+      :where(dialog[data-edge][data-placement="bottom"] header) {
+        user-select: none;
+      }
+    }
+    /* What says it can be dragged. */
+    :where(dialog[data-edge][data-placement="bottom"] header) {
+      position: relative;
+      padding-block-start: var(--guide-space-5);
+      cursor: grab;
+      touch-action: none;
+    }
+    :where(dialog[data-edge][data-placement="bottom"] header)::before {
+      content: "";
+      position: absolute;
+      inset-block-start: var(--guide-space-2);
+      inset-inline: 0;
+      inline-size: 2.5rem;
+      margin-inline: auto;
+      border-block-start: 4px solid var(--guide-line);
+      border-radius: var(--guide-radius-full);
+    }
+    :where(.title) {
+      flex: 1;
+      min-inline-size: 0;
+      margin: 0;
+      padding-block: var(--guide-space-2);
+      font-size: var(--guide-text-xl);
+      font-weight: var(--guide-weight-bold);
+      line-height: var(--guide-leading-tight);
+      overflow-wrap: anywhere;
+    }
+    /* It has the focus to be read, and it is not something to press. */
+    :where(.title):focus-visible {
+      outline: none;
+    }
+    :where(.close) {
+      flex: none;
+      margin-inline-end: calc(-1 * var(--guide-space-3));
+    }
+    :where(.body) {
+      flex: 1 1 auto;
+      min-block-size: 0;
+      padding: 0 var(--guide-space-5) var(--guide-space-5);
+      overflow-y: auto;
+    }
+    @supports (overscroll-behavior: contain) {
+      :where(.body) {
+        overscroll-behavior: contain;
+      }
+    }
+    :where(.body):focus-visible {
+      outline: var(--guide-focus-width) solid var(--guide-focus);
+      outline-offset: calc(-1 * var(--guide-focus-width));
+    }
+    :where(footer) {
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: end;
+      gap: var(--guide-space-3);
+      padding: 0 var(--guide-space-5) var(--guide-space-5);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :where(dialog[open]) {
+        animation: come var(--guide-duration) var(--guide-easing);
+        transition: transform var(--guide-duration-fast) var(--guide-easing);
+      }
+      :where(dialog[open])::backdrop {
+        animation: fade var(--guide-duration, 200ms) ease-out;
+      }
+      :where(dialog[data-edge][open]) {
+        animation-name: slide;
+      }
+      :where(dialog[data-dragged]) {
+        transition: none;
+      }
+    }
+    @keyframes come {
+      from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+      }
+    }
+    @keyframes slide {
+      from {
+        transform: var(--away);
+      }
+    }
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<fud-dialog>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="dialog p">
+    <slot name="trigger" @click=@show></slot>
+    <dialog
+      ref=@dialog
+      part="dialog"
+      role=@(alert ? "alertdialog" : undefined)
+      aria-labelledby="title"
+      aria-describedby=@(alert ? "text" : undefined)
+      data-placement=@placement
+      data-size=@size
+      data-edge=@(edge && (placement === 'top' || placement === 'bottom' || placement === 'start' || placement === 'end') ? '' : undefined)
+      @close=@closed
+      @pointerdown=@pressed
+      @click=@released>
+      <header @pointerdown=@grab @pointermove=@drag @pointerup=@drop @pointercancel=@drop>
+        @* The page behind is inert, so the levels of its headings do not reach here. *@
+        <p
+          ref=@heading
+          id="title"
+          class="title"
+          part="title"
+          role="heading"
+          aria-level="2"
+          tabindex="-1">@title</p>
+        <fud-button
+          class="close"
+          exportparts="button: close"
+          .variant="ghost"
+          .round=@(true)
+          .label=@closeLabel
+          @click=@dismiss>
+          <fud-icon .name="close" .size="md"></fud-icon>
+        </fud-button>
+      </header>
+      <div ref=@body id="text" class="body" part="body"><slot @submit=@sent></slot></div>
+      <footer part="actions"><slot name="actions" @click=@answer></slot></footer>
+    </dialog>
+  </template>
+</fud-dialog>

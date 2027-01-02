@@ -40,7 +40,7 @@ function jsOf(input: SemanticInput): DelegationJs {
 export const delegation: Analyzer = {
   name: 'delegation',
   run(input, report) {
-    const plan = planDelegation(input.source, documentRoots(input.document), jsOf(input));
+    const plan = planDelegation(input.source, documentRoots(input.document), jsOf(input), input.components.fieldValue);
     for (const diagnostic of plan.diagnostics) report(diagnostic);
   },
 };

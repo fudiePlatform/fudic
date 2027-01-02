@@ -17,6 +17,8 @@
  *
  * - **A radio group is N elements and one node** (decision 110). One `bindRadio` call carries
  *   the list, and every radio of the group points at the same marker.
+ * - **`control` on a `role="radiogroup"` is the one of its radios**, in a loop or not: the group is
+ *   bound, and each radio is painted by the server as the one chosen or not.
  * - **Every id the compiler writes has to be the same on both branches.** When the author wrote
  *   none it is derived from the node's own path, not from a counter — a counter would depend on
  *   the two walks visiting in exactly the same order.
@@ -35,8 +37,10 @@ import {
   controlTarget,
   FORM_SEND_NAME,
   isRadio,
+  isRange,
   pairMarkers,
   staticId,
+  targetOfTypes,
   type ControlTarget,
   type MarkerKind,
   type MarkerName,
@@ -50,6 +54,10 @@ export interface ControlSite {
   readonly target: ControlTarget;
   /** The form node, sliced from the source: `f.seo.canonical`. */
   readonly node: string;
+  /** A radio of a bound `role="radiogroup"`, or the second of two sliders: what is wrong is not said on it. */
+  readonly inGroup?: true;
+  /** The group it is in, bound for all of them. */
+  readonly around?: ElementNode;
   /** The author's marker for this node in the same block, or `null` when they wrote none. */
   readonly marker: ElementNode | null;
   /**
@@ -104,6 +112,8 @@ export interface MarkerSite {
   readonly kind: MarkerKind;
   /** Which attribute made it a marker. */
   readonly attr: MarkerName;
+  /** Whether its author wrote what it says while there is no control. */
+  readonly own: boolean;
   /** The id the bound element points at. */
   readonly id: string;
   /** Whether the compiler writes that id — false when the author wrote their own. */
@@ -137,12 +147,23 @@ export interface ControlPlan {
    * links to (`fud-c-…`).
    */
   readonly ids: ReadonlyMap<ElementNode, string>;
+  /** The elements that go with what the field holds, `data-shown`, `data-count` or `data-off-at`: the node of that field, and the field. */
+  readonly shown: ReadonlyMap<ElementNode, { readonly node: string; readonly field: ElementNode }>;
   /** The id its author's `shadowrootreferencetarget` names on the root template, or `null`. */
   readonly field: string | null;
 }
 
+/** The id of the `error` marker of the field its author named as the target of the bridge. */
+export function messageOfField(plan: ControlPlan): string | null {
+  if (plan.field === null) return null;
+  for (const [el, site] of plan.sites) {
+    if (site.marker !== null && staticId(el) === plan.field) return plan.markers.get(site.marker)!.id;
+  }
+  return null;
+}
+
 /** A template with no form in it. */
-export const EMPTY_CONTROLS: ControlPlan = { sites: new Map(), markers: new Map(), ids: new Map(), field: null };
+export const EMPTY_CONTROLS: ControlPlan = { sites: new Map(), markers: new Map(), ids: new Map(), shown: new Map(), field: null };
 
 /**
  * The id a marker gets when the author wrote none, derived from the form node's own path.
@@ -167,6 +188,14 @@ export function issueIdOf(summary: string, path: string): string {
   return `${summary}-${path.replaceAll('.', '-')}`;
 }
 
+/**
+ * The node and the dot that reads it. One written as a bare name may be a prop nobody gave — a
+ * control-component used without `control=` — and then there is nothing to read.
+ */
+export function askOf(node: string): string {
+  return /^[\w$]+$/u.test(node.trim()) ? `${node}?.` : `${node}.`;
+}
+
 /** What the plan needs to know besides the markup. */
 export interface PlanContext {
   /** Whether a tag is a declared component — graph knowledge, injected. */
@@ -175,6 +204,8 @@ export interface PlanContext {
   readonly isFormAssociated: (tag: string) => boolean;
   /** The root `<template>` of the component, for its bridge; absent for a page. */
   readonly template?: ElementNode;
+  /** The source of the type a prop declares; absent when nothing is known of the props. */
+  readonly typeOf?: (prop: string) => string | undefined;
   /** The field a node names in a linked form (SDD-81 §3.7); absent when nothing is known. */
   readonly field?: FieldOf;
 }
@@ -203,7 +234,7 @@ export function planControls(
     for (const attr of el.attributes) {
       const binding = classifyAttribute(attr, source).value;
       if (binding.type !== 'control') continue;
-      const target = controlTarget(el, ctx.isComponent(el.name));
+      const target = narrowed(el, controlTarget(el, ctx.isComponent(el.name)), source, ctx);
       if (target.kind === 'unsupported') continue;
       found.push({ el, target, node: source.slice(binding.value.expr.start, binding.value.expr.end) });
     }
@@ -244,15 +275,28 @@ export function planControls(
       node: marker.node,
       kind: marker.kind,
       attr: marker.attr,
+      own: marker.own,
       id,
       writesId: marker.id === null,
       live: summary && !hasAttribute(el, 'aria-live'),
       links,
       // Touched, exactly as the client's effect asks: an untouched field is unfilled, not
       // wrong, and the two branches cannot disagree about that or the hydration would repaint.
-      text: summary ? '' : `(${marker.node}.touched() ? ${marker.node}.message() : '')`,
+      text: summary ? '' : `(${askOf(marker.node)}touched() ? ${marker.node}.message() : '')`,
       bind: marker.kind === 'crossing' ? 'bindMessage' : null,
     });
+  }
+
+  // A view that paints `$issues()` itself links to the fields too, so each one has an id to go to.
+  for (const form of found) {
+    if (form.target.kind !== 'form' || !paintsIssues(source, roots, form.node.trim())) continue;
+    const seen = new Set<string>();
+    for (const { el, node } of found) {
+      const path = node.trim();
+      if (!path.startsWith(`${form.node.trim()}.`) || seen.has(path)) continue;
+      seen.add(path); // the first radio of a group is where its link lands
+      if (staticId(el) === null && !ids.has(el)) ids.set(el, slotIdOf('fud-c-', path));
+    }
   }
 
   // Radios first: the group decides who emits the call, and that is about the group rather
@@ -279,7 +323,10 @@ export function planControls(
       target: one.target,
       node: one.node,
       marker,
-      describedBy: describedBy.join(' '),
+      // The author's own description first, a hint as a rule, and the error after it. Written
+      // again whole because the attribute the compiler writes replaces the author's. With nothing
+      // to add there is nothing to write, and theirs stays as it is.
+      describedBy: describedBy.length === 0 ? '' : [...new Set([...describedByAuthor(one.el), ...describedBy])].join(' '),
       noValidate: one.target.kind === 'form' && !hasAttribute(one.el, 'novalidate'),
       // One call for the group, from its LAST element. Not the first, and that is a fact about
       // the client walk rather than a preference: the call names every radio's node variable,
@@ -291,7 +338,52 @@ export function planControls(
       ...(accept !== undefined ? { accept } : {}),
     });
   }
-  return { sites, markers, ids, field: bridge?.id ?? null };
+  for (const { el, target, node } of found) {
+    if (target.kind !== 'value' || !['bindRadioGroup', 'bindChoices', 'bindCells'].includes(target.bind)) continue;
+    const many = target.bind !== 'bindRadioGroup';
+    walkElements(el.children, (radio) => {
+      if (!(many ? radio.name.toLowerCase() === 'input' : isRadio(radio)) || sites.has(radio)) return;
+      const bind = { kind: 'value', bind: many ? target.bind : 'bindRadio' } as const;
+      sites.set(radio, { target: bind, node, marker: null, describedBy: '', noValidate: false, bind: null, group: [], inGroup: true, around: el });
+    });
+  }
+  // The other end of a stretch goes beside the one that is bound, and is painted with it.
+  const ranges = found.filter(({ target }) => target.kind === 'value' && target.bind === 'bindRanges');
+  if (ranges.length > 0) {
+    walkElements(roots, (el) => {
+      const one = ranges.find((range) => el.children.includes(range.el));
+      const other = el.children.find((child) => child.type === 'element' && isRange(child) && !sites.has(child));
+      if (one === undefined || other === undefined) return;
+      sites.set(other as ElementNode, { target: one.target, node: one.node, marker: null, describedBy: '', noValidate: false, bind: null, group: [], inGroup: true });
+    });
+  }
+  // Whose field it is there is no doubt of when there is only one.
+  const shown = new Map<ElementNode, { readonly node: string; readonly field: ElementNode }>();
+  const fields = found.filter(({ target }) => target.kind === 'value');
+  const [only] = fields;
+  if (only !== undefined && fields.every(({ node }) => node === only.node)) {
+    walkElements(roots, (el) => {
+      if (SHOWN.some((name) => hasAttribute(el, name))) shown.set(el, { node: only.node, field: only.el });
+    });
+  }
+  return { sites, markers, ids, shown, field: bridge?.id ?? null };
+}
+
+/** The marks of an element that shows what a field says. */
+export const SHOWN = ['data-shown', 'data-count', 'data-off-at'] as const;
+
+/** Whether the template reads `form.$issues()`. */
+function paintsIssues(source: string, roots: readonly HtmlContent[], form: string): boolean {
+  return roots.some((root) => source.slice(root.span.start, root.span.end).includes(`${form}.$issues(`));
+}
+
+/** An `<input type=@t>` whose `t` is a prop of known types: the binding they all share, when they do. */
+function narrowed(el: ElementNode, target: ControlTarget, source: string, ctx: PlanContext): ControlTarget {
+  if (target.kind !== 'value' || target.dynamicType !== true) return target;
+  const type = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'type')!;
+  const [only, ...more] = type.value;
+  if (only?.type !== 'razor-expression' || more.length > 0) return target;
+  return targetOfTypes(ctx.typeOf?.(source.slice(only.expr.start, only.expr.end).trim())) ?? target;
 }
 
 /**
@@ -355,6 +447,13 @@ export function formSendDiagnostics(
 
 function hasAttribute(el: ElementNode, name: string): boolean {
   return el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === name);
+}
+
+/** The ids the author wrote as text in the `aria-describedby` of `el`. */
+function describedByAuthor(el: ElementNode): readonly string[] {
+  const attr = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'aria-describedby');
+  const text = (attr?.value ?? []).map((part) => (part.type === 'attribute-text' ? part.value : ' ')).join('');
+  return text.split(/\s+/u).filter((id) => id !== '');
 }
 
 /**

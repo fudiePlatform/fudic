@@ -216,9 +216,9 @@
       "where": "src/routes/file-upload.fud",
       "at": 35
     },
-    "5298fd89": {
-      "source": "Enviar al servidor",
-      "translation": "Submitting to the server",
+    "e3fb8514": {
+      "source": "Editar con el formulario relleno",
+      "translation": "Editing with the form filled",
       "where": "src/routes/file-upload.fud",
       "at": 36
     },

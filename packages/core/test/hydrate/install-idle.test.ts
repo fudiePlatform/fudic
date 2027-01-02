@@ -6,7 +6,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { browserDom } from '@fudic/dom';
-import { installHydration, type HydrationOptions } from '../../src/hydrate/install.js';
+import { installHydration, listenOn, type HydrationOptions } from './_install.js';
 import { READY_EVENT, startHydration } from '../../src/hydrate/start.js';
 import type { PartBlock } from '../../src/hydrate/maps.js';
 import type { PartsOptions } from '../../src/hydrate/parts.js';
@@ -441,6 +441,82 @@ describe('a form sent before what comes up at load is up (criterion 18)', () => 
   });
 });
 
+describe('an Enter before the button that sends the form is there', () => {
+  /** A form of two fields whose button comes with the code of `ins-send`, which the test holds. */
+  function form(parent: ParentNode): { field: HTMLInputElement; sent: () => number; arrive: () => void } {
+    const f = document.createElement('form');
+    f.innerHTML = '<input name="name"><input name="email">';
+    let sent = 0;
+    parent.appendChild(f);
+    return {
+      field: f.querySelector('input')!,
+      sent: () => sent,
+      arrive: () => {
+        const button = document.createElement('button');
+        button.type = 'submit';
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+          sent += 1;
+        });
+        f.appendChild(button);
+      },
+    };
+  }
+
+  function held(): { readonly until: Promise<void>; readonly release: () => void } {
+    let release!: () => void;
+    const until = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    return { until, release };
+  }
+
+  function enter(field: HTMLInputElement): void {
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, composed: true }));
+  }
+
+  it.each(['before', 'after'] as const)('in a form of the page, %s the rest is up', async (moment) => {
+    publish({ eager: ['ins-send'], state: [[0, 1], ['V']] });
+    app = document.createElement('div');
+    document.body.appendChild(app);
+    host('ins-send', 0, app);
+    const { field, sent, arrive } = form(app);
+    const { until, release } = held();
+    const { idle, open } = heldIdle();
+    const r = run({ idle }, { tag: 'ins-send', until });
+    if (moment === 'after') {
+      open();
+      await r.started;
+    }
+    enter(field);
+    await settle();
+    expect(sent()).toBe(0);
+    arrive();
+    release();
+    await settle();
+    expect(sent()).toBe(1);
+  });
+
+  it('in a form inside a component', async () => {
+    publish({ eager: ['ins-send'], state: [[0, 1, 2], ['F', 'V']], tree: { 'ins-form': ['ins-send'] } });
+    app = document.createElement('div');
+    document.body.appendChild(app);
+    const owner = host('ins-form', 0, app);
+    host('ins-send', 1, owner.shadowRoot!);
+    const { field, sent, arrive } = form(owner.shadowRoot!);
+    const { until, release } = held();
+    const { idle } = heldIdle();
+    run({ idle }, { tag: 'ins-send', until });
+    enter(field);
+    await settle();
+    expect(sent()).toBe(0);
+    arrive();
+    release();
+    await settle();
+    expect(sent()).toBe(1);
+  });
+});
+
 describe('the defaults', () => {
   it('the idle is requestIdleCallback with no timeout', async () => {
     const calls: unknown[][] = [];
@@ -479,4 +555,76 @@ describe('the defaults', () => {
     const { cells } = await started;
     expect(cells).toBeDefined();
   });
+});
+
+describe('a field used while the page loads', () => {
+  /** A component that listens to its field, and what it heard. */
+  function field(): { readonly input: HTMLInputElement; readonly heard: string[]; readonly importModule: (tag: string) => Promise<void>; readonly registry: TestRegistry } {
+    const heard: string[] = [];
+    const registry = new TestRegistry();
+    const input = document.createElement('input');
+    host('x-day', 1, app).shadowRoot!.append(input);
+    return {
+      input,
+      heard,
+      registry,
+      importModule: async (tag) => {
+        registry.define(
+          tag,
+          class extends HTMLElement {
+            h(): void {
+              for (const type of ['input', 'change']) input.addEventListener(type, () => heard.push(`${type} ${input.value}`));
+            }
+          },
+        );
+      },
+    };
+  }
+
+  function type(input: HTMLInputElement, value: string): void {
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  it('before the runtime arrives, is heard once its component is up', async () => {
+    listenOn(app);
+    const { input, heard, ...rest } = field();
+    type(input, 'a');
+    run(rest);
+    await settle();
+    expect(heard).toEqual(['input a', 'change a']);
+  });
+
+  it('while the second half is on its way, is heard once', async () => {
+    const { input, heard, ...rest } = field();
+    run({ ...rest, idle: () => undefined });
+    type(input, 'b');
+    await settle();
+    expect(heard).toEqual(['input b', 'change b']);
+    type(input, 'c');
+    expect(heard).toEqual(['input b', 'change b', 'input c', 'change c']);
+  });
+
+  it('a change that comes later is the browser’s own', async () => {
+    const { input, heard, ...rest } = field();
+    run({ ...rest, idle: () => undefined });
+    input.value = 'd';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await settle();
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(heard).toEqual(['input d', 'change d']);
+  });
+});
+
+it('a button pressed before the runtime arrives is pressed once, when its component is up', async () => {
+  listenOn(app);
+  publish({ state: [[0, 1], ['C']] });
+  document.body.appendChild(app);
+  const button = document.createElement('button');
+  host('ins-early', 0, app).shadowRoot!.appendChild(button);
+  expect(click(button).defaultPrevented).toBe(true);
+  const { trace } = run();
+  await settle();
+  expect(trace.filter((line) => line === 'handler:ins-early')).toHaveLength(1);
 });

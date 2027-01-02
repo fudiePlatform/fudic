@@ -28,9 +28,16 @@
  * So the base finds it there, by the shape of a `Control<T>`, and wires the internals to it.
  * That keeps the compiler out of a coupling it does not need: the emit crosses a value, and
  * what the child makes of it is the child's.
+ *
+ * **Without a control it is a native field**, and that is `FudicFieldElement` (`field-element.ts`):
+ * the emit extends it when the control is optional, and nobody else downloads it.
  */
 
 import { FudicElement, effect, type Cleanup } from '@fudic/core';
+import { chosenIn, isMany } from './choices.js';
+import { isCells, textIn } from './cells.js';
+import { fieldIn, isFieldTarget, sendOnEnter, type FieldTarget, type NativeField } from './field.js';
+import { placesOf, rangesOf } from './ranges.js';
 import { RELAYED, relay } from './relay.js';
 import type { Control } from './types.js';
 
@@ -79,7 +86,13 @@ export abstract class FudicControlElement extends FudicElement {
 
   #wiring: Cleanup | null = null;
 
-  /** Watches the host attributes the relay carries. */
+  /** Whether the field was disabled by its own component, before a `<fieldset>` disabled it too. */
+  #ownDisabled: boolean | null = null;
+
+  /** What it follows now: a field inside an `@if` goes away, and another one comes. */
+  #taken: FieldTarget | null = null;
+
+  /** Watches the host attributes the relay carries, and whether its field is still the same. */
   #watch: MutationObserver | null = null;
 
   constructor() {
@@ -102,19 +115,20 @@ export abstract class FudicControlElement extends FudicElement {
 
   override h(props: readonly unknown[]): void {
     super.h(props);
-    this.#wire(props);
+    this.#start(props);
     this.#follow();
   }
 
   override c(props: readonly unknown[]): void {
     super.c(props);
-    this.#wire(props);
+    this.#start(props);
     this.#follow();
   }
 
   /** Created at runtime, the host may only now be in the tree its labels and markers live in. */
   override connectedCallback(): void {
     super.connectedCallback();
+    this.#attach();
     this.#relay();
   }
 
@@ -127,8 +141,109 @@ export abstract class FudicControlElement extends FudicElement {
    * with no control in it is not a payload that cleared it.
    */
   override u(props: readonly unknown[]): void {
+    const crossed = props.some(isControl);
     super.u(props);
-    if (props.some(isControl)) this.#wire(props);
+    if (crossed) this.#wire(props);
+    else this.moved();
+  }
+
+  /** The value of its field, as a native one gives it. Of a group of radios, the one chosen; of two sliders, `20,80`; of several boxes, `a,b`; of a text in cells, all of it. */
+  get value(): string {
+    const field = this.field();
+    const target = this.target();
+    if (target !== null && isCells(target)) return textIn(target);
+    if (target !== null && isMany(target)) return chosenIn(target).join();
+    if (field?.type === 'range') return placesOf(field as HTMLInputElement).join();
+    return field === null || (field !== this.target() && !this.checked) ? '' : field.value;
+  }
+
+  /** Whether its box is ticked, as a native one says it. */
+  get checked(): boolean {
+    return (this.field() as Partial<HTMLInputElement> | null)?.checked === true;
+  }
+
+  /** The browser calls it when a `<fieldset>` around it, or its own attribute, disables it. */
+  formDisabledCallback(disabled: boolean): void {
+    const field = this.target();
+    if (field === null) return;
+    this.#ownDisabled ??= field.disabled;
+    field.disabled = disabled || this.#ownDisabled;
+    if (field.type === 'range') for (const range of rangesOf(field as HTMLInputElement)) range.disabled = field.disabled;
+    if (!disabled) this.#ownDisabled = null;
+    if (this.control === null) this.moved();
+  }
+
+  /** Follows its field, when nobody has crossed a control. Here nobody does: a control is required. */
+  protected followField(_target: FieldTarget): Cleanup | null {
+    return null;
+  }
+
+  /** Something other than the user has moved the field, and there is no control. */
+  protected moved(): void {}
+
+  /** What its author named as the target of the bridge: its field, the group of its radios, or `null`. */
+  protected target(): FieldTarget | null {
+    const id = this.#fieldId();
+    const target = id === null ? null : (this.shadowRoot?.getElementById(id) ?? null);
+    return isFieldTarget(target) ? target : null;
+  }
+
+  /** The native field inside: of a group of radios, the one that speaks for them. */
+  protected field(): NativeField | null {
+    const target = this.target();
+    return target === null ? null : fieldIn(target);
+  }
+
+  /** Another field has taken the place of the one it followed, or none has. */
+  protected retaken(): void {}
+
+  /** Follows its control, or without one its field; and tells the page of a `change`. */
+  #start(props: readonly unknown[]): void {
+    this.#wire(props);
+    this.#take();
+    this.#attach();
+  }
+
+  /** The field is not the one it followed: what was heard of that one is heard of this one. */
+  #retake(): void {
+    if (this.target() === this.#taken) return;
+    this.#take();
+    if (this.control === null) {
+      this.#unwire();
+      this.internals.setFormValue(null);
+      this.internals.setValidity({});
+      this.#attach();
+    }
+    this.retaken();
+    this.#relay();
+  }
+
+  #take(): void {
+    const field = this.target();
+    this.#taken = field;
+    if (field === null) return;
+    // It does not cross the shadow boundary, unlike `input`: the page would never hear it.
+    field.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })));
+    // Where there is no bridge, pressing a `<label for>` of the page presses the host and nothing in
+    // it. A field of text only needs the focus, that is delegated; a box has to be pressed.
+    // A group is not one box: its label names it and presses none of its radios.
+    if (/^(checkbox|radio)$/u.test(field.type)) {
+      this.addEventListener('click', (event) => {
+        if (event.composedPath()[0] === this && field === this.#taken) field.click();
+      });
+    }
+    sendOnEnter(this.internals, field);
+  }
+
+  /** Follows what there is to follow, once: a host that is moved leaves the page and comes back. */
+  #attach(): void {
+    if (this.#wiring !== null) return;
+    if (this.control !== null) {
+      this.#followControl(this.control);
+      return;
+    }
+    const target = this.target();
+    if (target !== null) this.#wiring = this.followField(target);
   }
 
   override disconnectedCallback(): void {
@@ -149,26 +264,27 @@ export abstract class FudicControlElement extends FudicElement {
   #follow(): void {
     this.#relay();
     if (this.#watch !== null) return;
-    this.#watch = new MutationObserver(() => {
-      this.#relay();
+    this.#watch = new MutationObserver((records) => {
+      if (records.some((record) => record.type === 'attributes')) this.#relay();
+      this.#retake();
     });
+    if (this.shadowRoot !== null) this.#watch.observe(this.shadowRoot, { childList: true, subtree: true });
     this.#watch.observe(this, { attributes: true, attributeFilter: [...RELAYED] });
   }
 
   /**
-   * What the host says, carried to the field (BUG-42 §4.8). Its labels only where the browser
-   * has no bridge: with one, the `<label for>` already reaches the field, and relaying it too
-   * would say the name twice. The day the bridge is everywhere, the `labels` argument goes.
+   * What the host says, carried to the field (BUG-42 §4.8). Its labels too, where the browser has a
+   * bridge as well: the name is said once, because a reference replaces the `<label>` instead of
+   * adding to it, and what checks a page (axe, Lighthouse) does not know of the bridge.
    */
   #relay(): void {
     const id = this.#fieldId();
     const field = id === null ? null : (this.shadowRoot?.getElementById(id) ?? null);
     if (field === null) return;
-    const bridged =
-      'referenceTarget' in ShadowRoot.prototype &&
-      Boolean((this.shadowRoot as ShadowRoot & { referenceTarget?: string | null }).referenceTarget);
-    // `labels` is typed as a list of nodes, and every node in it is a `<label>`.
-    relay(this, field, bridged ? null : ([...this.internals.labels] as Element[]));
+    // Typed as a list of nodes, and every node in it is a `<label>`. There is no list where the bridge
+    // goes to something no label can name, as a group.
+    const labels = this.internals.labels as Iterable<Node> | null;
+    relay(this, field, [...(labels ?? [])] as Element[]);
   }
 
   /**
@@ -202,6 +318,10 @@ export abstract class FudicControlElement extends FudicElement {
     if (control === undefined) return;
     this.#unwire();
     this.control = control;
+    this.#attach();
+  }
+
+  #followControl(control: Control<unknown>): void {
     const offValue = effect(() => {
       const value = control();
       this.internals.setFormValue(formValueOf(value, this.getAttribute('name')));

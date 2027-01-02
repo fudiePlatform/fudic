@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { installHydration } from '../../src/hydrate/install.js';
+import { installHydration } from './_install.js';
+import { installHydration as install } from '../../src/hydrate/install.js';
 import { HYDRATED_EVENT, READY_EVENT, type HydratedDetail } from '../../src/hydrate/start.js';
 import { browserDom } from '@fudic/dom';
 import { signal } from '../../src/signal.js';
@@ -422,31 +423,15 @@ describe('the runtime installed', () => {
     }
   });
 
-  it('SDD-47 §4.2 — listens, in the capture phase, to the ten gestures, the submit, and nothing else', () => {
-    const heard: [string, boolean][] = [];
-    const root = {
-      addEventListener: (type: string, _l: unknown, capture: boolean) => heard.push([type, capture]),
-    } as unknown as EventTarget;
-
+  it('listens to nothing itself: it asks the listener of the page for the gestures', () => {
+    const listens = vi.spyOn(app, 'addEventListener');
+    const asked = vi.fn();
+    app.addEventListener('fud:listen', asked);
+    listens.mockClear();
     // An idle that never comes: what is counted is what installing listens to, and nothing else.
-    installHydration({ root, document, registry: new TestRegistry(), resolveChunk: (tag) => tag, idle: () => undefined });
-
-    expect(heard).toEqual(
-      [
-        'click',
-        'dblclick',
-        'auxclick',
-        'contextmenu',
-        'keydown',
-        'keyup',
-        'beforeinput',
-        'input',
-        'focusin',
-        'focusout',
-        // SDD-93 §4.5: a document form sent before what comes up at load waits for it.
-        'submit',
-      ].map((type) => [type, true]),
-    );
+    install({ root: app, document, registry: new TestRegistry(), resolveChunk: (tag) => tag, idle: () => undefined });
+    expect(listens).not.toHaveBeenCalled();
+    expect(asked).toHaveBeenCalledTimes(1);
   });
 
   it('SDD-47 §4.4 — a focus that raises a component does not lose the click behind it', async () => {

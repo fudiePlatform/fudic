@@ -1,0 +1,99 @@
+{
+  "demo-checkbox": {
+    "43718079": {
+      "source": "Wednesday",
+      "translation": "Miércoles",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 12
+    },
+    "49368134": {
+      "source": "Read the <0>terms</0> before you order.",
+      "translation": "Lee las <0>condiciones</0> antes de pedir.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 2
+    },
+    "89cbb127": {
+      "source": "Kept: {days}.",
+      "translation": "Guardado: {days}.",
+      "holes": {
+        "days": "sent.join(\", \") || \"-\""
+      },
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 0
+    },
+    "3cd78005": {
+      "source": "Fields with * are required.",
+      "translation": "Los campos con * son obligatorios.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 1
+    },
+    "4c1bff4e": {
+      "source": "I accept the terms",
+      "translation": "Acepto las condiciones",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 3
+    },
+    "947e750f": {
+      "source": "Gift wrap",
+      "translation": "Envolver para regalo",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 4
+    },
+    "f1002508": {
+      "source": "With a card, if you write one.",
+      "translation": "Con una tarjeta, si la escribes.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 5
+    },
+    "2688c83a": {
+      "source": "Send",
+      "translation": "Enviar",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 6
+    },
+    "ed473d1a": {
+      "source": "Your order is on its way.",
+      "translation": "Tu pedido está en camino.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 7
+    },
+    "9ca23544": {
+      "source": "Days we can call you",
+      "translation": "Días en los que te podemos llamar",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 8
+    },
+    "8aa1e4e6": {
+      "source": "All the days",
+      "translation": "Todos los días",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 9
+    },
+    "e3017b71": {
+      "source": "Monday",
+      "translation": "Lunes",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 10
+    },
+    "0372606c": {
+      "source": "Tuesday",
+      "translation": "Martes",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 11
+    },
+    "603ea483": {
+      "source": "Keep",
+      "translation": "Guardar",
+      "where": "src/components/demo-checkbox/demo-checkbox.fud",
+      "at": 13
+    }
+  },
+  "orderForm.terms.accepted": {
+    "ffaa3b66": {
+      "source": "Accept the terms to go on.",
+      "translation": "Acepta las condiciones para continuar.",
+      "where": "src/components/demo-checkbox/demo-checkbox.fudapi",
+      "at": 0
+    }
+  }
+}

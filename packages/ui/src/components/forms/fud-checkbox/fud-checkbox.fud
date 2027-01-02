@@ -1,0 +1,151 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+
+@code {
+  /**
+   * Something to accept, or one of several things to choose. It is on or off, or neither when it
+   * stands for several and only some are on. For a setting that takes effect at once, a switch says it
+   * better.
+   *
+   * It is used as an `<input type="checkbox">`: the page listens to its `change`, and
+   * `$value` says whether it is on: `@change=@choose($value)`. To move it from the page, give
+   * `.checked` a signal: it follows the signal.
+   *
+   * With the forms of fudic, give it its field: `control=@signup.terms`. In any other form, write its
+   * `name` on the tag. Several with the same `name` send the `value` of each one that is on.
+   */
+  import type { Control } from "@fudic/forms";
+
+  const { ctrl, label, checked = false, indeterminate = false, value, help, error, required = false, disabled = false } = props<{
+    /** The field of a form of fudic. It is written `control=@signup.terms`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What it asks. Without it, write yours: `<label for="terms">`, with that `id` on the tag. */
+    label?: string;
+    /** Whether it starts on, and what a reset goes back to. With a control, the form says it. */
+    checked?: boolean;
+    /** Neither on nor off: it stands for several, and only some are on. It is only seen and heard: what is sent is `checked`. It goes away when the user presses it. */
+    indeterminate?: boolean;
+    /** What it sends when it is on, under its `name`: `on`, if you do not say it. Off, it sends nothing. */
+    value?: string;
+    /** A hint under the label, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user changes the checkbox. */
+    error?: string;
+    /** It has to be on for its form to be sent. Its label gets a `*`, and in one of yours you write it: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nobody changes it, and it is not sent. */
+    disabled?: boolean;
+  }>();
+}
+
+<head>
+  <style>
+    input {
+      position: relative;
+      appearance: none;
+      flex: none;
+      box-sizing: border-box;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      margin: 0.75rem 0;
+      padding: 0;
+      background: var(--guide-surface);
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-sm);
+      cursor: pointer;
+    }
+    /* The tick: two sides of a box, turned. */
+    input::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0.125rem;
+      left: 0.375rem;
+      box-sizing: border-box;
+      inline-size: 0.4375rem;
+      block-size: 0.75rem;
+      border: solid var(--guide-on-accent);
+      border-width: 0 2px 2px 0;
+      opacity: 0;
+      transform: rotate(45deg) scale(0.5);
+      transition: transform var(--guide-duration-fast) var(--guide-easing);
+    }
+    /* A finger has 44 by 44 pixels, though it is drawn smaller. */
+    input::after {
+      content: "";
+      position: absolute;
+      inset: -0.8125rem;
+    }
+    input:checked,
+    input[data-indeterminate] {
+      background: var(--guide-accent);
+      border-color: var(--guide-accent);
+    }
+    input:checked::before {
+      opacity: 1;
+      transform: rotate(45deg);
+    }
+    /* Neither on nor off: a line, and not a tick. */
+    input[data-indeterminate]::before {
+      inset-block-start: calc(50% - 1px);
+      left: 0.25rem;
+      inline-size: calc(100% - 0.5rem);
+      block-size: 2px;
+      border-width: 0 0 2px;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    input[aria-invalid="true"] {
+      border-color: var(--guide-danger);
+    }
+    input:disabled {
+      cursor: not-allowed;
+    }
+    /* Forced colours drop the backgrounds: the tick and the line are drawn with their border. */
+    @media (forced-colors: active) {
+      input::before {
+        border-color: ButtonText;
+      }
+      input:disabled::before {
+        border-color: GrayText;
+      }
+    }
+  </style>
+</head>
+
+<fud-checkbox>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input field choice">
+    <div class="row">
+      <input
+        id="field"
+        type="checkbox"
+        part="checkbox"
+        checked=@checked
+        data-indeterminate=@(indeterminate ? "" : undefined)
+        value=@value
+        required=@required
+        disabled=@disabled
+        aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+        aria-describedby="help said"
+        control=@ctrl>
+      <div class="text">
+        @if (label !== undefined) {
+          <label for="field" part="label">
+            @label
+            @if (required) {
+              <span class="required" aria-hidden="true">*</span>
+            }
+          </label>
+        }
+        <div class="room">
+          <span id="help" class="help" part="help">@help</span>
+          <fud-error id="said" part="error" data-value-missing=@t("Check this box to go on.") error=@ctrl>@error</fud-error>
+        </div>
+      </div>
+    </div>
+  </template>
+</fud-checkbox>

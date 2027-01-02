@@ -1,0 +1,22 @@
+2026-12-29T20:15Z e1b8b91 spec_run    error 24/25  hash eed37a7d33f4  without-a-label-the-one-of-the-page-names-it
+2026-12-29T20:16Z e1b8b91 tests       pass 3/3  hash 7853069a3a74  tests bb84f9b49650
+2026-12-29T20:18Z e1b8b91 spec_run    pass 25/25  hash 2a08c2b59664
+2026-12-29T20:46Z fa6bc09 tests       pass 3/3  hash 5fb4686c2c8d  tests b29ae4e483c7
+2026-12-29T20:47Z fa6bc09 spec_run    pass 25/25  hash 5fb4686c2c8d
+2026-12-29T21:20Z b814164 tests       pass 3/3  hash 79778b01610a  tests b29ae4e483c7
+2026-12-29T21:21Z b814164 spec_run    pass 23/23  hash 79778b01610a
+2026-12-29T21:28Z 77c9361 tests       pass 3/3  hash 79778b01610a  tests b29ae4e483c7
+2026-12-29T21:29Z 77c9361 spec_run    pass 23/23  hash 79778b01610a
+2026-12-29T21:43Z 60a3702 approved    by Pedro-Hurtado  spec 23 hash 61058f899da8
+2026-12-29T21:43Z 60a3702 look        by Pedro-Hurtado  hash e0f53f9fc14e
+2026-12-29T21:43Z 60a3702 documented  9/9
+2026-12-29T21:43Z 60a3702 done
+2026-12-29T21:51Z 4745073 locked      by Pedro-Hurtado  hash 79778b01610a
+2026-12-30T08:55Z b7c7dad reopened    by agent  "Has los 2 primeros y por supuesto reabres"
+2026-12-30T08:56Z b7c7dad tests       pass 3/3  hash 4894c629ffd7  tests 2bae35cb88dd
+2026-12-30T08:57Z b7c7dad spec_run    pass 23/23  hash 4894c629ffd7
+2026-12-30T09:15Z 82156ec approved    by Pedro-Hurtado  spec 23 hash 61058f899da8
+2026-12-30T09:15Z 82156ec look        by Pedro-Hurtado  hash e358b29451b3
+2026-12-30T09:15Z 82156ec documented  9/9
+2026-12-30T09:15Z 82156ec done
+2026-12-30T09:16Z 82156ec locked      by Pedro-Hurtado  hash 4894c629ffd7

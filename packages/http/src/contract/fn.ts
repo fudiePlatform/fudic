@@ -47,6 +47,8 @@ export interface FnSpec {
   /** `<id>` of its `.fudapi`: `routes/blog/[slug]`. */
   readonly id: string;
   readonly name: string;
+  /** The contract of a locale that is not the app's first: a call is answered by the first's. */
+  readonly second?: boolean;
   readonly method: Method;
   /** The pattern of the page when the file is a route's sibling: `/blog/:slug`. */
   readonly page?: string;
@@ -157,7 +159,10 @@ export function fn(spec: FnSpec): ServerContract {
   });
   const byName = contracts.get(spec.id) ?? new Map<string, ServerContract>();
   contracts.set(spec.id, byName);
-  byName.set(spec.name, contract as unknown as ServerContract);
+  // A page in another language brings a contract of its own, that maybe nobody fills: it never takes
+  // the place of the first locale's, which is the one the server implements.
+  const known = byName.get(spec.name);
+  if (spec.second !== true || known === undefined || known.spec.second === true) byName.set(spec.name, contract as unknown as ServerContract);
   return contract as unknown as ServerContract;
 }
 

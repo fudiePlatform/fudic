@@ -16,12 +16,20 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, posix, relative, resolve } from 'node:path';
 import { CONFIG_FILE } from '@fudic/config';
-import { chainGuide, dependencyChain, nodeGuideFs, nodePackageFs, nodeResolveFs, resolveHref, resolveHrefPath, type ResolveFs } from '@fudic/resolve';
+import { chainGuide, chainIcons, dependencyChain, nodeGuideFs, nodePackageFs, nodeResolveFs, resolveHref, resolveHrefPath, type ResolveFs } from '@fudic/resolve';
 import { analyzePage } from './analyze.js';
+import { catalogMarkup, catalogOf, fudText, writeCatalogPages, type CatalogEntry } from './catalog.js';
 import type { DiscoverResult, RouteBuild } from './discover.js';
+import { nodeLibraryFs } from './library.js';
 
 /** The URL of the page, under the app's base. */
 export const GUIDE_PATTERN = '/_guide';
+
+/** Whether a route is the guide's: its page, or the page of a component, `/_guide/ui-card`. */
+const isGuide = (pattern: string): boolean => pattern === GUIDE_PATTERN || pattern.startsWith(`${GUIDE_PATTERN}/`);
+
+/** The folder of the pages of the components, inside `GUIDE_DIR`. */
+const COMPONENTS_DIR = 'components';
 
 /** Where the page is written, inside the project: `.fudic/` is ignored by git. */
 export const GUIDE_DIR = '.fudic/guide';
@@ -47,11 +55,6 @@ export interface Brand {
 }
 
 const NO_BRAND: Brand = { links: [], sheets: [], files: [] };
-
-/** `@` written in `.fud` source as text: doubled. */
-function fudText(text: string): string {
-  return text.replace(/&/gu, '&amp;').replace(/</gu, '&lt;').replace(/>/gu, '&gt;').replace(/"/gu, '&quot;').replace(/@/gu, '@@');
-}
 
 /** The `<link>`s of the first `<head>` of a `.fud`, with their attributes. */
 export function headLinks(source: string): readonly Attributes[] {
@@ -191,6 +194,14 @@ export interface PieceOrigin {
   readonly extracted: boolean;
 }
 
+/** An icon of the project, drawn by its name, and the file it comes from. */
+export interface IconOrigin {
+  readonly name: string;
+  /** Under the package it is in, or relative to the project. */
+  readonly from: string;
+  readonly own: boolean;
+}
+
 /** What the page shows. Plain data, so the page is a pure function of it. */
 export interface GuideFacts {
   readonly project: string;
@@ -200,8 +211,12 @@ export interface GuideFacts {
   /** Which file each token's value comes from, relative to the project. */
   readonly tokenFrom: ReadonlyMap<string, string>;
   readonly pieces: readonly PieceOrigin[];
+  /** The icons, by name. */
+  readonly icons?: readonly IconOrigin[];
   /** The brand's files, relative to the project. */
   readonly brandFiles: readonly string[];
+  /** The components of the project and of its libraries, each with a page of its own. */
+  readonly components?: readonly CatalogEntry[];
 }
 
 /** One element per piece, to see it styled; the ones that need a script or a file are named only. */
@@ -314,6 +329,24 @@ export function guidePageSources(facts: GuideFacts): { readonly page: string; re
   const brandFiles = facts.brandFiles.length === 0 ? '' : `<ul class="g-files">${facts.brandFiles.map((f) => `<li><code>${fudText(f)}</code></li>`).join('')}</ul>`;
   const both = `<p>Text at the size of the body, with <a href="#modes">a link</a> and <mark>a mark</mark>.</p><p><button>Button</button></p>`;
 
+  const icons = facts.icons ?? [];
+  // Drawn as a component draws one: the name is the custom property, and the page brings it.
+  const iconCards = icons
+    .map((i) => html`<li class="g-card"><span class="g-icon" style="mask-image: var(--guide-icon-${i.name})"></span><code>${i.name}</code><span class="${i.own ? 'g-own' : 'g-meta'}">${fudText(i.from)}</span></li>`)
+    .join('\n');
+  const iconSection =
+    icons.length === 0
+      ? ''
+      : `\n<h2 id="icons">Icons</h2>\n<p class="g-meta">Each <code>.svg</code> of <code>icons/</code> in the guide, by the name a prop of type <code>Icon</code> takes and CSS reads as <code>var(--guide-icon-…)</code>. A page carries only the ones it uses.</p>\n<ul class="g-cards">\n${iconCards}\n</ul>\n`;
+  const iconLink = icons.length === 0 ? '' : '<li><a href="#icons">Icons</a></li>';
+
+  const components = facts.components ?? [];
+  const catalog =
+    components.length === 0
+      ? ''
+      : `\n<h2 id="components">Components</h2>\n<p class="g-meta">Yours and the ones your libraries export, by the folder each is in under <code>components/</code>. Each has a page: the component alive, its code, and what it takes.</p>\n${catalogMarkup(components)}\n`;
+  const catalogLink = components.length === 0 ? '' : '<li><a href="#components">Components</a></li>';
+
   const layout = `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -365,6 +398,8 @@ ${facts.brand.links.map((l) => `    ${l}`).join('\n')}
     .g-own { font-weight: var(--guide-weight-bold); color: var(--guide-accent); overflow-wrap: anywhere; }
     .g-specimen > :first-child { margin-block-start: 0; }
     .g-specimen > :last-child { margin-block-end: 0; }
+    .g-icon { inline-size: 2rem; block-size: 2rem; background: currentColor; mask: center / contain no-repeat; }
+    @media (forced-colors: active) { .g-icon { background: CanvasText; } }
     .g-figure { block-size: 4rem; background: var(--guide-raised); border-radius: var(--guide-radius-md); }
     @media (max-width: 40rem) {
       .g-row { grid-template-columns: minmax(0, 1fr); gap: var(--guide-space-1); }
@@ -374,7 +409,7 @@ ${facts.brand.links.map((l) => `    ${l}`).join('\n')}
 
 <h1>Style guide</h1>
 <p class="g-meta">${fudText(facts.project)}, as its pages receive it: the guide of <code>@@fudic/guide</code>, the brand over it, and the pieces you extracted. Only <code>fudic dev</code> serves this page; a build never publishes it. Change a file and it reloads.</p>
-<nav aria-label="Sections"><ul><li><a href="#brand">Brand</a></li><li><a href="#colours">Colours</a></li><li><a href="#contrast">Contrast</a></li><li><a href="#modes">Both modes</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space</a></li><li><a href="#shape">Shape</a></li><li><a href="#pieces">Pieces</a></li></ul></nav>
+<nav aria-label="Sections"><ul><li><a href="#brand">Brand</a></li><li><a href="#colours">Colours</a></li><li><a href="#contrast">Contrast</a></li><li><a href="#modes">Both modes</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space</a></li><li><a href="#shape">Shape</a></li><li><a href="#pieces">Pieces</a></li>${iconLink}${catalogLink}</ul></nav>
 
 <h2 id="brand">Brand</h2>
 ${favicon}
@@ -424,7 +459,7 @@ ${shapeList}
 <ul class="g-cards g-pieces">
 ${pieceCards}
 </ul>
-`;
+${iconSection}${catalog}`;
   return { page, layout };
 }
 
@@ -464,10 +499,16 @@ export function guideFacts(root: string, layout: LayoutSource | undefined, guide
     const tokensFile = guide.fileFor('tokens.css');
     if (tokensFile !== undefined) read(tokensFile.path, tokensFile.extracted ? rel(tokensFile.path) : `${base}/tokens.css`);
   }
+  // Under its real name, as the walk names every package.
+  const own = chain.at(-1)?.root;
+  const icons = [...chainIcons(chain, nodeGuideFs(), CONFIG_FILE).icons.values()].map(({ name, path, from }): IconOrigin => {
+    const inside = path.slice(from.root.length + 1);
+    return { name, from: from.root === own ? inside : `${from.name}/${inside}`, own: from.root === own };
+  });
   for (const sheet of brand.sheets) read(sheet, rel(sheet));
   const manifest = join(root, 'package.json');
   const project = (existsSync(manifest) ? (JSON.parse(readFileSync(manifest, 'utf8')) as { name?: string }).name : undefined) ?? basename(root);
-  return { project, brand, tokens, tokenFrom, pieces, brandFiles: brand.files.map(rel) };
+  return { project, brand, tokens, tokenFrom, pieces, icons, brandFiles: brand.files.map(rel) };
 }
 
 /**
@@ -475,9 +516,9 @@ export function guideFacts(root: string, layout: LayoutSource | undefined, guide
  * is written only when it changes: the dev server watches it, and an unchanged write would
  * reload every open page.
  */
-export function writeGuidePage(root: string, layout: LayoutSource | undefined): string {
+export function writeGuidePage(root: string, layout: LayoutSource | undefined, components: readonly CatalogEntry[] = []): string {
   const dir = resolve(root, GUIDE_DIR);
-  const sources = guidePageSources(guideFacts(root, layout, dir));
+  const sources = guidePageSources({ ...guideFacts(root, layout, dir), components });
   mkdirSync(dir, { recursive: true });
   const write = (file: string, text: string): void => {
     const path = join(dir, file);
@@ -491,8 +532,11 @@ export function writeGuidePage(root: string, layout: LayoutSource | undefined): 
 /**
  * The routes of `found` and `/_guide` (CLI-43): what the dev server serves. Its brand is the one
  * the root route's layout links, else the first route's that links one.
+ *
+ * In an app with two locales or more it is compiled for one, `locale`, as any page of it: what a
+ * component says goes in `t()`, that no module has until it is compiled for a language.
  */
-export function withGuidePage(found: DiscoverResult, root: string): DiscoverResult {
+export function withGuidePage(found: DiscoverResult, root: string, locale?: string): DiscoverResult {
   const routed = [...found.routes].sort((a, b) => Number(b.route.pattern === '/') - Number(a.route.pattern === '/'));
   const from = routed.find((rb) => rb.analysis.layoutHref !== undefined && rb.analysis.layoutHref !== '');
   let layout: LayoutSource | undefined;
@@ -500,14 +544,20 @@ export function withGuidePage(found: DiscoverResult, root: string): DiscoverResu
     const path = resolveHrefPath(from.absPath, from.analysis.layoutHref!, nodeResolveFs());
     if (existsSync(path)) layout = { path, source: readFileSync(path, 'utf8') };
   }
-  const absPath = writeGuidePage(root, layout);
-  const guide: RouteBuild = {
-    route: { file: GUIDE_FILE, pattern: GUIDE_PATTERN, params: [] },
+  const pagesDir = resolve(root, GUIDE_DIR, COMPONENTS_DIR);
+  const components = catalogOf(root, pagesDir, nodeLibraryFs());
+  const routeOf = (absPath: string, pattern: string): RouteBuild => ({
+    route: { file: basename(absPath), pattern, params: [] },
     absPath,
     analysis: analyzePage(readFileSync(absPath, 'utf8')),
     decision: { mode: 'ssr', prerender: false, enumerate: false, prerenderedHtml: false },
-  };
-  return { ...found, routes: [...found.routes.filter((rb) => rb.route.pattern !== GUIDE_PATTERN), guide] };
+    ...(locale === undefined ? {} : { locale }),
+  });
+  const guide = routeOf(writeGuidePage(root, layout, components), GUIDE_PATTERN);
+  const pages = [...writeCatalogPages(components, pagesDir, `../${LAYOUT_FILE}`)].map(([tag, path]) =>
+    routeOf(path, `${GUIDE_PATTERN}/${tag}`),
+  );
+  return { ...found, routes: [...appRoutes(found.routes), guide, ...pages] };
 }
 
 /**
@@ -515,5 +565,5 @@ export function withGuidePage(found: DiscoverResult, root: string): DiscoverResu
  * learns of it: not the manifest the Service Worker navigates by, nor the link pass that feeds it.
  */
 export function appRoutes(routes: readonly RouteBuild[]): readonly RouteBuild[] {
-  return routes.filter((rb) => rb.route.pattern !== GUIDE_PATTERN);
+  return routes.filter((rb) => !isGuide(rb.route.pattern));
 }

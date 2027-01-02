@@ -129,3 +129,20 @@ describe('the registry of the remote rules', () => {
     await expect(remoteRule('rules/people', 'nobody')!.ask('x', {}, {})).rejects.toThrow('nobody of rules/people has no implementation');
   });
 });
+
+describe('a remote rule in two locales', () => {
+  const asked = () => remoteRule('rules/two', 'alias-taken')!.implemented();
+  const two = (second?: true) => rule<string>(spec({ id: 'rules/two', ...(second === undefined ? {} : { second }) }));
+
+  it('is the one of the first, whichever is loaded last', () => {
+    two(true).check(() => true);
+    expect(asked()).toBe(true);
+    // Alone, the newest of the second one: a reload brings it again.
+    two(true);
+    expect(asked()).toBe(false);
+    two().check(() => true);
+    expect(asked()).toBe(true);
+    two(true);
+    expect(asked()).toBe(true);
+  });
+});

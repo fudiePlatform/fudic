@@ -1,0 +1,12 @@
+<link rel="layout" href="../../layouts/_layout.fud">
+<link rel="component" href="../../components/x-ficha.fud">
+<link rel="server" href="./partes.fudapi">
+
+<head>
+  <title>Partes</title>
+</head>
+
+@await data.late {
+  <p>@data.late</p>
+  <x-ficha></x-ficha>
+}

@@ -25,7 +25,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { createCascade, type Cascade } from '../../src/hydrate/cascade.js';
 import { createChunkLoader } from '../../src/hydrate/chunks.js';
 import { createCells, isCellMark } from '../../src/hydrate/cells.js';
-import { installHydration } from '../../src/hydrate/install.js';
+import { installHydration } from './_install.js';
 import { readPageMaps } from '../../src/hydrate/maps.js';
 import { idOf, instancesOf, instanceState } from '../../src/hydrate/registry.js';
 import { signal, type Signal } from '../../src/signal.js';

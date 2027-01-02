@@ -1,0 +1,183 @@
+component fud-radio
+
+criterion its-title-names-the-group-and-its-help-describes-it
+  given
+    props base
+  then
+    visible role:radiogroup/"Shipping"
+    described role:radiogroup/"Shipping" "You can change it later."
+
+criterion pressing-the-text-of-one-chooses-it
+  given
+    props plain
+  when
+    pressing-text fud-radio "At the shop"
+  then
+    checked role:radio/"At the shop"
+    unchecked role:radio/"At home"
+
+criterion the-arrows-go-from-one-to-the-next-and-choose-it
+  given
+    props on
+  when
+    focus role:radio/"At home"
+    press role:radio/"At home" "ArrowDown"
+  then
+    focused role:radio/"At the shop"
+    checked role:radio/"At the shop"
+    unchecked role:radio/"At home"
+
+criterion one-tab-goes-in-and-the-next-goes-out
+  given
+    props on
+  when
+    in-a-plain-form fud-radio
+    focus role:radio/"At home"
+    press role:radio/"At home" "Tab"
+  then
+    focused role:button/"Send"
+
+criterion the-page-hears-each-change-once
+  given
+    props plain
+  when
+    listening fud-radio "change"
+    pressing-text fud-radio "At home"
+    pressing-text fud-radio "By post"
+  then
+    text output "change 2: on"
+
+criterion in-a-form-without-fudic-with-none-chosen-it-sends-nothing
+  given
+    props plain
+  when
+    in-a-plain-form fud-radio
+    click role:button/"Send"
+  then
+    text output "nothing"
+
+criterion it-sends-the-one-chosen-whichever-it-is
+  given
+    props on
+  when
+    in-a-plain-form fud-radio
+    pressing-text fud-radio "By post"
+    click role:button/"Send"
+  then
+    text output "field=c"
+
+criterion untouched-it-sends-the-one-it-started-with
+  given
+    props on
+  when
+    in-a-plain-form fud-radio
+    click role:button/"Send"
+  then
+    text output "field=a"
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props on
+  when
+    in-a-plain-form fud-radio
+    pressing-text fud-radio "At the shop"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    checked role:radio/"At home"
+    text output "field=a"
+
+criterion required-with-none-chosen-it-stops-the-form-and-says-it-in-the-words-of-the-page
+  given
+    props required
+  when
+    in-a-plain-form fud-radio
+    measured fud-radio
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused role:radio/"At home"
+    attribute role:radiogroup/"Shipping" aria-invalid "true"
+    described role:radiogroup/"Shipping" "Choose one to go on."
+    as-tall fud-radio
+
+criterion the-error-goes-away-when-one-is-chosen
+  given
+    props required
+  when
+    in-a-plain-form fud-radio
+    click role:button/"Send"
+    pressing-text fud-radio "At the shop"
+  then
+    described role:radiogroup/"Shipping" ""
+    text output "not sent"
+
+criterion what-the-page-says-is-read-after-the-help
+  given
+    props error
+  then
+    attribute role:radiogroup/"Shipping" aria-invalid "true"
+    described role:radiogroup/"Shipping" "You can change it later. We do not have it."
+
+criterion what-the-page-says-goes-away-when-another-is-chosen
+  given
+    props error
+  when
+    pressing-text fud-radio "At the shop"
+  then
+    described role:radiogroup/"Shipping" "You can change it later."
+
+criterion when-the-error-comes-nothing-moves
+  given
+    props plain
+  when
+    measured fud-radio
+    refused fud-radio "We do not have it."
+  then
+    as-tall fud-radio
+
+criterion one-out-of-use-is-not-chosen-and-the-rest-are
+  given
+    props off
+  when
+    focus role:radio/"At home"
+    press role:radio/"At home" "ArrowDown"
+  then
+    disabled role:radio/"At the shop"
+    checked role:radio/"By post"
+
+criterion disabled-whole-it-is-not-sent
+  given
+    props disabled
+  when
+    in-a-plain-form fud-radio
+    click role:button/"Send"
+  then
+    disabled role:radio/"At home"
+    disabled role:radio/"By post"
+    text output "nothing"
+
+criterion a-finger-has-44-pixels-in-each-one
+  given
+    props plain
+  then
+    each-as-high fud-radio 44
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-radio
+
+criterion the-hint-of-each-one-is-read-with-it
+  given
+    props hints
+  then
+    visible role:radio/"At home In two days."
+
+criterion one-beside-another-when-asked
+  given
+    props inline
+  then
+    in-a-row fud-radio

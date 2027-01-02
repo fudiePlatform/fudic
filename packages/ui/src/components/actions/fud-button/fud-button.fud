@@ -1,0 +1,68 @@
+@code {
+  /**
+   * A button for an action on the page. It is a native `<button>`, and it downloads no code: the
+   * page listens to it with its own `@click`. What is written between its tags is its text and its
+   * accessible name; an icon alone needs `label`. To send or to empty a form there are `fud-submit`
+   * and `fud-reset`, which look the same.
+   */
+  const { variant = "primary", size = "md", disabled = false, loading = false, loadingLabel = "Loading", label, block = false, round = false } = props<{
+    /** How much it stands out: one "primary" per view, "danger" for what cannot be undone. */
+    variant?: "primary" | "secondary" | "ghost" | "danger";
+    /** "sm" is drawn 32 pixels high, "md" 44 and "lg" 52. A finger has 44 by 44 in all of them. */
+    size?: "sm" | "md" | "lg";
+    /** Takes the button out of use, and out of the tab order. */
+    disabled?: boolean;
+    /** What it started is on its way: the focus stays, and a screen reader is told. Put your spinner in `slot="start"`. A press still reaches the page, which knows what is running. */
+    loading?: boolean;
+    /** What a screen reader says while it is loading, in the language of the page. */
+    loadingLabel?: string;
+    /** The accessible name when it only shows an icon. */
+    label?: string;
+    /** As wide as the place it is in. */
+    block?: boolean;
+    /** Round ends; with an icon alone, a full circle. */
+    round?: boolean;
+  }>();
+}
+
+<head>
+  <style>
+    .loading {
+      cursor: progress;
+    }
+    .status {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<fud-button data-block=@(block ? "" : undefined)>
+  <template shadowrootmode="open" shadowrootdelegatesfocus shadowrootadoptedstylesheets="button press">
+    <button
+      type="button"
+      part="button"
+      class="press"
+      class:secondary=@(variant === "secondary")
+      class:ghost=@(variant === "ghost")
+      class:danger=@(variant === "danger")
+      class:sm=@(size === "sm")
+      class:lg=@(size === "lg")
+      class:icon=@(label !== undefined && label !== "")
+      class:round=@round
+      class:block=@block
+      class:loading=@loading
+      aria-label=@(label !== "" ? label : undefined)
+      aria-disabled=@(loading ? "true" : undefined)
+      disabled=@disabled>
+      <slot name="start"></slot>
+      <slot></slot>
+      <slot name="end"></slot>
+    </button>
+    <span class="status" role="status">@(loading ? loadingLabel : "")</span>
+  </template>
+</fud-button>

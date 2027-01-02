@@ -12,11 +12,12 @@ export const BENCH_LAYOUT_FILE = '_bench-layout.fud';
 
 /**
  * The layout every page of the bench links (SDD-88): the smallest document there is, so the body
- * of a page holds the mounted component and nothing else. Fixed, and not a route: it lies outside
+ * of a page holds the mounted component and nothing else. Its icons come in a sprite, which draws
+ * any of them as it is. Fixed, and not a route: it lies outside
  * `routes/`.
  */
 export const BENCH_LAYOUT =
-  '<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset="utf-8">\n    <script type="module" src="fudic:runtime"></script>\n    @RenderHead()\n  </head>\n  <body>\n@RenderBody()\n  </body>\n</html>\n';
+  '<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset="utf-8">\n    <link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">\n    <script type="module" src="fudic:runtime"></script>\n    @RenderHead()\n  </head>\n  <body>\n@RenderBody()\n  </body>\n</html>\n';
 
 /** An empty folder, whatever was there before, with the bench layout in it. */
 export function emptyBenchDir(dir: string): void {

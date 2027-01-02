@@ -252,197 +252,203 @@
       "where": "src/routes/docs/styles/guide.fud",
       "at": 41
     },
+    "85cf5f79": {
+      "source": "Cada <0>icono</0> dibujado, con su nombre y su fichero.",
+      "translation": "Cada <0>icono</0> dibujado, con su nombre y su fichero.",
+      "where": "src/routes/docs/styles/guide.fud",
+      "at": 42
+    },
     "c0e7d86e": {
       "source": "La página se escribe a partir de los ficheros del proyecto, así que al guardar un cambio en la marca o en una pieza, se recarga con él. Es útil tenerla abierta en una pestaña mientras revisas una página de la app en otra.",
       "translation": "La página se escribe a partir de los ficheros del proyecto, así que al guardar un cambio en la marca o en una pieza, se recarga con él. Es útil tenerla abierta en una pestaña mientras revisas una página de la app en otra.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 42
+      "at": 43
     },
     "be3ea4c6": {
       "source": "La página no es tuya: Fudic la vuelve a escribir cada vez, en la carpeta <0>.fudic/</0>, y no se edita. Solo la sirve <1>fudic dev</1>: el build no la publica, y no aparece en el manifiesto de rutas.",
       "translation": "La página no es tuya: Fudic la vuelve a escribir cada vez, en la carpeta <0>.fudic/</0>, y no se edita. Solo la sirve <1>fudic dev</1>: el build no la publica, y no aparece en el manifiesto de rutas.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 43
+      "at": 44
     },
     "d12b4c22": {
       "source": "<0>fudic guide eject</0> copia al proyecto las piezas que nombras:",
       "translation": "<0>fudic guide eject</0> copia al proyecto las piezas que nombras:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 44
+      "at": 45
     },
     "47b59415": {
       "source": "Desde ese momento, <0>src/guide/input.css</0> sustituye entero al <1>input.css</1> de <2>@fudic/guide</2>, en la página y en cada componente que adopta <3>input</3>. Las piezas que no copiaste siguen llegando del paquete, y se actualizan con él. En la lista, <4>from</4> dice ya <5>src/guide/input.css</5>.",
       "translation": "Desde ese momento, <0>src/guide/input.css</0> sustituye entero al <1>input.css</1> de <2>@fudic/guide</2>, en la página y en cada componente que adopta <3>input</3>. Las piezas que no copiaste siguen llegando del paquete, y se actualizan con él. En la lista, <4>from</4> dice ya <5>src/guide/input.css</5>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 45
+      "at": 46
     },
     "d1aae99b": {
       "source": "La carpeta la declara el campo <0>guide.pieces</0> de <1>fudic.json</1>, que el comando añade la primera vez:",
       "translation": "La carpeta la declara el campo <0>guide.pieces</0> de <1>fudic.json</1>, que el comando añade la primera vez:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 46
+      "at": 47
     },
     "9817ad70": {
       "source": "Sin nombres, en una terminal, <0>fudic guide eject</0> enseña la lista numerada, con las piezas que ya copiaste marcadas, y eliges por número o por nombre:",
       "translation": "Sin nombres, en una terminal, <0>fudic guide eject</0> enseña la lista numerada, con las piezas que ya copiaste marcadas, y eliges por número o por nombre:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 47
+      "at": 48
     },
     "491a3db0": {
       "source": "<0><1>--all</1></0> copia todos los ficheros de la guía. <2>fudic g guide</2> hace lo mismo. El proyecto sigue dependiendo de <3>@fudic/guide</3>, y la página se ve igual que antes de copiar.",
       "translation": "<0><1>--all</1></0> copia todos los ficheros de la guía. <2>fudic g guide</2> hace lo mismo. El proyecto sigue dependiendo de <3>@fudic/guide</3>, y la página se ve igual que antes de copiar.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 48
+      "at": 49
     },
     "5eab21ee": {
       "source": "<0><1>guide</1></0> copia <2>guide.css</2>, que es la lista de piezas. Quitar un <3>@import</3> quita la pieza; añadir <4>@import \"./tag.css\"</4> crea una pieza <5>tag</5> nueva, en la misma carpeta, que un componente puede adoptar.",
       "translation": "<0><1>guide</1></0> copia <2>guide.css</2>, que es la lista de piezas. Quitar un <3>@import</3> quita la pieza; añadir <4>@import \"./tag.css\"</4> crea una pieza <5>tag</5> nueva, en la misma carpeta, que un componente puede adoptar.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 49
+      "at": 50
     },
     "d26b50b1": {
       "source": "<0>Los iconos viajan con su pieza.</0> <1>select.css</1> dibuja su flecha con <2>url(./icons/arrow.svg)</2>, y <3>eject select</3> copia también <4>icons/arrow.svg</4>.",
       "translation": "<0>Los iconos viajan con su pieza.</0> <1>select.css</1> dibuja su flecha con <2>url(./icons/arrow.svg)</2>, y <3>eject select</3> copia también <4>icons/arrow.svg</4>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 50
+      "at": 51
     },
     "27d41a0d": {
       "source": "Todas las opciones están en <0><1>fudic guide</1></0>.",
       "translation": "Todas las opciones están en <0><1>fudic guide</1></0>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 51
+      "at": 52
     },
     "03b537ee": {
       "source": "Una página recibe siempre una sola guía: la de <0>@fudic/guide</0>, con las piezas copiadas encima. Si dos paquetes copian la misma pieza, gana el que depende del otro: la app gana a la librería, y la librería gana a <1>@fudic/guide</1>.",
       "translation": "Una página recibe siempre una sola guía: la de <0>@fudic/guide</0>, con las piezas copiadas encima. Si dos paquetes copian la misma pieza, gana el que depende del otro: la app gana a la librería, y la librería gana a <1>@fudic/guide</1>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 52
+      "at": 53
     },
     "0d6632a4": {
       "source": "En un workspace, la marca es la librería <0>libs/brand</0>, de la que dependen todas las apps y librerías. Por eso <1>fudic guide eject</1> copia ahí por defecto, y la pieza cambia en todo el workspace:",
       "translation": "En un workspace, la marca es la librería <0>libs/brand</0>, de la que dependen todas las apps y librerías. Por eso <1>fudic guide eject</1> copia ahí por defecto, y la pieza cambia en todo el workspace:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 53
+      "at": 54
     },
     "0275b780": {
       "source": "Con <0>--project web</0>, la pieza se copia solo a esa app, y gana a la de <1>libs/brand</1>.",
       "translation": "Con <0>--project web</0>, la pieza se copia solo a esa app, y gana a la de <1>libs/brand</1>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 54
+      "at": 55
     },
     "8c8ab0b0": {
       "source": "Un componente de una librería que adopta <0>input</0> recibe, en una página de la app, el <1>input</1> que ganó en esa app, igual que el resto de la página.",
       "translation": "Un componente de una librería que adopta <0>input</0> recibe, en una página de la app, el <1>input</1> que ganó en esa app, igual que el resto de la página.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 55
+      "at": 56
     },
     "01e55b6b": {
       "source": "La extensión de VS Code ofrece lo mismo como acciones de código (la bombilla, o Ctrl+.):",
       "translation": "La extensión de VS Code ofrece lo mismo como acciones de código (la bombilla, o Ctrl+.):",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 56
+      "at": 57
     },
     "59adec6d": {
       "source": "<0>En una pieza de la guía</0>, la que abre «Ir a la definición» desde un componente: <1>Extract input.css into src/guide/ of this project</1>. Hace lo mismo que <2>fudic guide eject input</2> y abre la copia.",
       "translation": "<0>En una pieza de la guía</0>, la que abre «Ir a la definición» desde un componente: <1>Extract input.css into src/guide/ of this project</1>. Hace lo mismo que <2>fudic guide eject input</2> y abre la copia.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 57
+      "at": 58
     },
     "14aca7ef": {
       "source": "<0>En una página o un layout</0>, sobre un elemento que pinta una pieza, como un <1><input></1>: <2>Copy the guide''s styles for <input> into this page</2>. Copia las reglas de la pieza al <3><style></3> de la página, y lo crea si no existe. La guía sigue llegando, y esa página la pisa.",
       "translation": "<0>En una página o un layout</0>, sobre un elemento que pinta una pieza, como un <1><input></1>: <2>Copy the guide''s styles for <input> into this page</2>. Copia las reglas de la pieza al <3><style></3> de la página, y lo crea si no existe. La guía sigue llegando, y esa página la pisa.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 58
+      "at": 59
     },
     "d1d38804": {
       "source": "<0>En un componente</0>, sobre un nombre de <1>shadowrootadoptedstylesheets</1>: <2>Copy the guide''s input into this component and stop adopting it</2>. Quita <3>input</3> del atributo y copia sus reglas al <4><style></4> del componente, delante de las suyas.",
       "translation": "<0>En un componente</0>, sobre un nombre de <1>shadowrootadoptedstylesheets</1>: <2>Copy the guide''s input into this component and stop adopting it</2>. Quita <3>input</3> del atributo y copia sus reglas al <4><style></4> del componente, delante de las suyas.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 59
+      "at": 60
     },
     "dab97130": {
       "source": "Las dos últimas acciones no sustituyen la pieza: suman reglas en un solo sitio. Para cambiarla en todo el proyecto, se copia el fichero con la primera.",
       "translation": "Las dos últimas acciones no sustituyen la pieza: suman reglas en un solo sitio. Para cambiarla en todo el proyecto, se copia el fichero con la primera.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 60
+      "at": 61
     },
     "78be32ba": {
       "source": "Lo que traerá <0>@sheet</0>",
       "translation": "Lo que traerá <0>@sheet</0>",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 61
+      "at": 62
     },
     "a51d5be4": {
       "source": "La guía es un fichero por elemento porque hoy el estándar no permite nombrar varias hojas dentro de un fichero. La propuesta <0><1>@sheet</1></0> lo permitiría:",
       "translation": "La guía es un fichero por elemento porque hoy el estándar no permite nombrar varias hojas dentro de un fichero. La propuesta <0><1>@sheet</1></0> lo permitiría:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 62
+      "at": 63
     },
     "c219835d": {
       "source": "<0>@sheet</0> aún no es estándar: el CSS Working Group acordó incorporarla en 2025 (<1>w3c/csswg-drafts#11509</1>), pero ningún navegador la implementa. Cuando llegue, la guía podrá ser un solo fichero.",
       "translation": "<0>@sheet</0> aún no es estándar: el CSS Working Group acordó incorporarla en 2025 (<1>w3c/csswg-drafts#11509</1>), pero ningún navegador la implementa. Cuando llegue, la guía podrá ser un solo fichero.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 63
+      "at": 64
     },
     "238231de": {
       "source": "Una pieza copiada no se actualiza con <0>@fudic/guide</0>: es tuya.",
       "translation": "Una pieza copiada no se actualiza con <0>@fudic/guide</0>: es tuya.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 64
+      "at": 65
     },
     "f142a0cc": {
       "source": "Un fichero de la carpeta de piezas que no sustituye a ninguno de la guía, ni lo importa un <0>guide.css</0> copiado, no llega a ninguna página (<1><2>FUD1590</2></1>).",
       "translation": "Un fichero de la carpeta de piezas que no sustituye a ninguno de la guía, ni lo importa un <0>guide.css</0> copiado, no llega a ninguna página (<1><2>FUD1590</2></1>).",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 65
+      "at": 66
     },
     "7faedcf4": {
       "source": "Dos librerías que copian la misma pieza, sin que una dependa de la otra, no tienen ganadora (<0><1>FUD1592</1></0>). Cópiala en la app que depende de las dos.",
       "translation": "Dos librerías que copian la misma pieza, sin que una dependa de la otra, no tienen ganadora (<0><1>FUD1592</1></0>). Cópiala en la app que depende de las dos.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 66
+      "at": 67
     },
     "8a384df7": {
       "source": "Una pieza que ya está en la carpeta no se sobrescribe sin <0>--force</0> (<1><2>FUD0443</2></1>).",
       "translation": "Una pieza que ya está en la carpeta no se sobrescribe sin <0>--force</0> (<1><2>FUD0443</2></1>).",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 67
+      "at": 68
     },
     "c7a34dd9": {
       "source": "Una librería con su propia guía completa declara <0>guide.sheet</0> en vez de <1>guide.pieces</1>. <2>fudic add</2> la instala y quita <3>@fudic/guide</3>, porque dos guías completas en la misma app chocan (<4><5>FUD0741</5></4>).",
       "translation": "Una librería con su propia guía completa declara <0>guide.sheet</0> en vez de <1>guide.pieces</1>. <2>fudic add</2> la instala y quita <3>@fudic/guide</3>, porque dos guías completas en la misma app chocan (<4><5>FUD0741</5></4>).",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 68
+      "at": 69
     },
     "6d837d73": {
       "source": "<0>La especificidad</0>: por qué la guía siempre pierde.",
       "translation": "<0>La especificidad</0>: por qué la guía siempre pierde.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 69
+      "at": 70
     },
     "53e18a8c": {
       "source": "<0><1>color-scheme</1></0>: el modo claro y el oscuro.",
       "translation": "<0><1>color-scheme</1></0>: el modo claro y el oscuro.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 70
+      "at": 71
     },
     "21903d08": {
       "source": "<0><1>@import</1></0>: cómo <2>guide.css</2> reúne sus piezas.",
       "translation": "<0><1>@import</1></0>: cómo <2>guide.css</2> reúne sus piezas.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 71
+      "at": 72
     },
     "253ec21a": {
       "source": "Hojas compartidas",
       "translation": "Hojas compartidas",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 72
-    },
-    "91d8032f": {
-      "source": "La marca",
-      "translation": "La marca",
-      "where": "src/routes/docs/styles/guide.fud",
       "at": 73
+    },
+    "b3551c0f": {
+      "source": "Los iconos",
+      "translation": "Los iconos",
+      "where": "src/routes/docs/styles/guide.fud",
+      "at": 74
     }
   }
 }

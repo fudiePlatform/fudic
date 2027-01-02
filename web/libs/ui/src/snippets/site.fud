@@ -6,32 +6,42 @@
 @snippet header() {
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="Fudic, inicio"><span class="at" aria-hidden="true">@@</span>fudic</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="/docs/getting-started">Documentación</a></li>
-        <li><a href="/tutorials/">Tutoriales</a></li>
-        <li><a href="/mcp/">MCP</a></li>
-        <li><a href="https://github.com/fudiePlatform/fudic" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </nav>
-    @* Each language named in the language of the page: English and Spanish on an English page,
-       inglés and español on a Spanish one. *@
-    <nav class="lang" aria-label="Idioma">
-      <ui-lang><a href="/en" hreflang="en">Inglés</a> <a href="/es" hreflang="es">Español</a></ui-lang>
-    </nav>
-    <ui-theme></ui-theme>
+    @* On a phone the links, the languages and the theme are a panel this button opens. The browser
+       does the rest: it tells whether it is open, closes it with Escape or a press outside, and
+       gives the focus back. On a wide screen the button goes, and they are in the header. *@
+    <button type="button" class="menu-button" popovertarget="site-menu" aria-label="Menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="when-closed" d="M4 7h16M4 12h16M4 17h16" /><path class="when-open" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <div id="site-menu" class="site-menu" popover>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="/docs/getting-started">Documentación</a></li>
+          <li><a href="/tutorials/">Tutoriales</a></li>
+          <li><a href="/components/">Componentes</a></li>
+          <li><a href="/mcp/">MCP</a></li>
+          <li><a href="https://github.com/fudiePlatform/fudic" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      @* Each language named in the language of the page: English and Spanish on an English page,
+         inglés and español on a Spanish one. *@
+      <nav class="lang" aria-label="Idioma">
+        <ui-lang><a href="/en" hreflang="en">Inglés</a> <a href="/es" hreflang="es">Español</a></ui-lang>
+      </nav>
+      <ui-theme></ui-theme>
+    </div>
   </header>
 }
 
 @* The close of every page: the line that sums Fudic up, what proves it, and the ways on. *@
 @snippet footer() {
   <footer class="site-footer">
-    <p class="motto"><span class="at" aria-hidden="true">@@</span>Lo que aprendes con Fudic es la web, no Fudic.</p>
-    <p class="facts">100 en Lighthouse, en móvil y escritorio · La seguridad del navegador, de serie · Solo estándares</p>
+    @* One paragraph: the motto is big, and it is no heading, since nothing goes under it. *@
+    <p><span class="motto"><span class="at" aria-hidden="true">@@</span>Lo que aprendes con Fudic es la web, no Fudic.</span> <span class="facts">100 en Lighthouse, en móvil y escritorio · La seguridad del navegador, de serie · Solo estándares</span></p>
     <nav aria-label="Pie de página">
       <ul>
         <li><a href="/docs/getting-started">Documentación</a></li>
         <li><a href="/tutorials/">Tutoriales</a></li>
+        <li><a href="/components/">Componentes</a></li>
         <li><a href="/mcp/">MCP</a></li>
         <li><a href="https://github.com/fudiePlatform/fudic" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://github.com/fudiePlatform/fudic/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>
@@ -108,12 +118,13 @@
         </details>
       </li>
       <li>
-        <details class="chapter" open=@(current === "styles" || current === "styles-shared" || current === "styles-guide" || current === "styles-brand" || current === "styles-delivery")>
+        <details class="chapter" open=@(current === "styles" || current === "styles-shared" || current === "styles-guide" || current === "styles-icons" || current === "styles-brand" || current === "styles-delivery")>
           <summary>Estilos</summary>
           <ol>
             <li><a href="/docs/styles" aria-current=@(current === "styles" ? "page" : null)>El CSS de un componente</a></li>
             <li><a href="/docs/styles/shared" aria-current=@(current === "styles-shared" ? "page" : null)>Hojas compartidas</a></li>
             <li><a href="/docs/styles/guide" aria-current=@(current === "styles-guide" ? "page" : null)>La guía de estilos</a></li>
+            <li><a href="/docs/styles/icons" aria-current=@(current === "styles-icons" ? "page" : null)>Los iconos</a></li>
             <li><a href="/docs/styles/brand" aria-current=@(current === "styles-brand" ? "page" : null)>La marca</a></li>
             <li><a href="/docs/styles/delivery" aria-current=@(current === "styles-delivery" ? "page" : null)>Cómo llega el CSS</a></li>
         </ol>

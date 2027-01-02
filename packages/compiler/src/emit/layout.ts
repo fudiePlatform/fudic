@@ -27,7 +27,8 @@ import { CodeWriter } from './writer.js';
 import { inParts, MarkupEmitter, renderName } from './markup.js';
 import { stampOption } from './source-locations.js';
 import { AssetLinker } from './assets.js';
-import { bridgeIds, entryHalf, formAssociatedTags, hydratableTags, shadowOptions } from './level.js';
+import { bridgeIds, entryHalf, formAssociatedTags, hydratableTags, inducedTags, shadowOptions } from './level.js';
+import { pageHydratableTags, stillTags } from './page-level.js';
 import { childTargets, entryCellSlots } from './state.js';
 import { hasDependencyInjection } from './di.js';
 import { needsRuntime, routeBlocksOf, writeBodyOpen, writeMapConstants, writeHydrationBlocks } from './maps.js';
@@ -44,7 +45,9 @@ import { layoutCodeOf, requiredLayoutProps, unresolvedLayoutProps } from './layo
 import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js';
 import { holeSlot } from './compose.js';
 import { apiFields, apiImports } from './api-links.js';
+import { routeForms, writeFilledForms } from './page-forms.js';
 import { guideOf, planPageSheets, type PageSheets } from './page-sheets.js';
+import { FUD1644 } from '@fudic/diagnostics';
 import type { Diagnostic } from '../types/index.js';
 import {
   deliveredSheet,
@@ -80,8 +83,7 @@ const OPEN = '$open';
 function layoutSpecifierOf(layout: ResolvedLayout, options: EmitOptions): string {
   const injected = options.layoutSpecifier;
   if (injected !== undefined) return quoteSpecifier(injected(layout));
-  const base = layout.path.split(/[\\/]/u).pop() ?? layout.path;
-  const stem = base.replace(/\.[^.]+$/u, '');
+  const stem = layout.path.replace(/^.*[\\/]/su, '').replace(/\.[^.]+$/u, '');
   return quoteSpecifier(`./${stem}${options.importExt ?? '.mjs'}`);
 }
 
@@ -157,6 +159,7 @@ function buildLayoutModule(
     anchors: true,
     snippets: { regions: snippetRegions(doc), table: snippets },
     hydratable: hydratableTags(graph),
+    asks: inducedTags(graph),
     formAssociated: formAssociatedTags(graph),
     bridges: bridgeIds(graph),
     shadowOptions: shadowOptions(graph),
@@ -210,12 +213,13 @@ function buildLayoutModule(
       // A layout is compiled once and shared, so the answer cannot be baked into the route.
       onRuntime: (form) => headW.line(`head += ${SLOTS}.runtime(${form === 'inline'});`),
       ...(sheet === undefined ? {} : { sheet }),
+      onIcons: () => headW.line(`head += ${SLOTS}.icons?.() ?? '';`),
       // The page's one stylesheet is the route's, and the guide goes in it.
       ...(cssForm === null
         ? {}
         : { onCss: () => headW.line(`head += ${SLOTS}.css?.(${devJoined?.expr ?? "''"}) ?? '';`) }),
       // The guide is the route's too: it is pruned for the page, and only the route knows it.
-      ...(cssForm === null && ((options.guides?.length ?? 0) > 0 || options.icon !== undefined)
+      ...(cssForm === null && ((options.guides?.length ?? 0) > 0 || options.icon !== undefined || (options.icons?.size ?? 0) > 0)
         ? { onGuide: () => headW.line(`head += ${SLOTS}.guide?.() ?? '';`) }
         : {}),
     },
@@ -333,6 +337,7 @@ function buildRouteModule(
   // runs on BOTH sides, and the names it declares have to EXIST here, or a `@count()` in the
   // markup is a `ReferenceError` that takes the whole prerender with it (§1.1).
   const code = codeOfDocument(source, route);
+  const pageForms = routeForms(graph, code);
   // Every sheet of the page, pruned (SDD-49 §4.6): the route's graph is the one that reaches
   // the whole page, so the route decides — for its own head, for its layout's and for the
   // project's guide. Before the linker's imports are flushed, like the guide below.
@@ -343,6 +348,7 @@ function buildRouteModule(
   const devJoined = cssForm !== null && sheets === null && route.head !== undefined ? joinedSheetsExpr(source, route.head, linker) : undefined;
   // The style guides and the icon, built now for the same reason as the project's sheets.
   const guide = guideOf(graph, options, linker, sheets);
+  const { icons } = guide;
   const guideExpr = guide.expr;
   // What this route puts in its page that the CSP has to let in (SDD-84 §3.4), as each writer
   // says: the sheets and the guide, its head contributions, the shared head and its runtime.
@@ -358,7 +364,7 @@ function buildRouteModule(
     : renderProjectStyles(sheets === null ? options.projectStyles : sheets.projectStyles, linker);
   const projectAdopt = projectAdoptOf(options.projectStyles, options.styleChains);
 
-  const hydratable = hydratableTags(graph);
+  const hydratable = pageHydratableTags(graph);
   const formAssociated = formAssociatedTags(graph);
   const bridges = bridgeIds(graph);
   const shadow = shadowOptions(graph);
@@ -471,6 +477,10 @@ function buildRouteModule(
             : devJoined === undefined
               ? {}
               : { sheet: (el: ElementNode) => (devJoined.joined.has(el) ? "''" : null) }),
+          // The page's own marker wins over its layout's; this one is written where it stands.
+          onIcons: () => {
+            if (icons.sprite !== undefined) headW.line(`head += ${JSON.stringify(icons.sprite.preload)};`);
+          },
         },
         headW,
       ),
@@ -520,9 +530,12 @@ function buildRouteModule(
   // component does, and both ends of the file need the binding.
   writeEntryImports(w, code);
   for (const line of apiImports(graph)) w.line(line); // what its `.fudapi` give the view (SDD-60 §3.14)
-  // A summary painted by the page itself, in its body or in a section — the same import a
+  // A form painted by the page itself, in its body or in a section — the same import a
   // component module adds (BUG-42 §4.6).
-  if (em.summaries || sectionEm.summaries) w.line("import { summaryEntriesOf } from '@fudic/forms';");
+  const forms = new Set([...em.forms, ...sectionEm.forms]);
+  const formCalls = [...forms, ...pageForms.calls];
+  if (formCalls.length > 0) w.line(`import { ${formCalls.join(', ')} } from '@fudic/forms';`);
+  for (const line of pageForms.imports) w.line(line);
   for (const line of snippetTable.imports()) w.line(line);
   w.line('');
   w.line(`const COMPONENTS = [${componentPairs(graph, moduled).join(', ')}];`);
@@ -535,7 +548,7 @@ function buildRouteModule(
   // route's. One map computed here would be missing half the page.
   // What the page says about its own client half (SDD-39 §4.2, §4.7). `FUD0621` comes out of
   // the same read: a `data` the client reads and no `load` ever filled is knowable here.
-  const routeDiagnostics: Diagnostic[] = [];
+  const routeDiagnostics: Diagnostic[] = icons.unfit.map((name) => FUD1644({ span: route.layoutLink.openSpan, name }));
   // The layout contract (SDD-40 §4.7): a prop the chain REQUIRES and this route does not
   // resolve, over the `<link rel="layout">` that declares the relation. The emit is where it
   // belongs and not the semantic pass, for the same reason the emit owns the chain at all —
@@ -576,22 +589,27 @@ function buildRouteModule(
   // And the author's own `@code`, BEFORE the slots that read it: every one of them — the
   // head, the body, each section — is a closure over this scope, and the layout calls them
   // from inside `layout(...)`, so a name declared here is in scope for all of them.
+  // Its forms first: filled, they are this page's own.
+  pageForms.declare(w);
   writeEntryCode(w, code);
   // A callback the page hands a child by reference lives where the server never evaluates it,
   // exactly as a component's does (BUG-24 §4.6), and the server needs only its identity: the
   // body hands it over and the route's state registers it. Stubbed as a component stubs it
   // (finding 8: `chosen is not defined` in the prerender).
-  const entry = entryHalf(graph);
-  for (const cell of entry === undefined ? [] : entryCellSlots(graph, entry)) {
+  // A route has one: `entryHalf` answers none for a component alone.
+  for (const cell of entryCellSlots(graph, entryHalf(graph)!)) {
     if (cell.kind === 'fn') w.line(`const ${cell.name} = () => {}; // inert callback (SSR)`);
   }
   if (parted) w.line(`let ${PARTS};`);
+  // Before anything is painted: every component of the page writes its icons with it.
+  if (icons.sprite !== undefined) w.line(`$w.sprite(${JSON.stringify(icons.sprite.url)});`);
   w.line('await layout($w, data, io, {');
   w.indent();
   w.line('head() {');
   w.indent();
   w.line("let head = '';");
   w.appendWriter(headW);
+  if (hydrates && pageForms.fills) writeFilledForms(w, graph);
   w.line('return head;');
   w.dedent();
   w.line('},');
@@ -600,6 +618,14 @@ function buildRouteModule(
     w.line('guide() {');
     w.indent();
     w.line(`return ${guideExpr};`);
+    w.dedent();
+    w.line('},');
+  }
+  // What the layout's `fudic:icons` marker becomes for THIS page: the preload of its sprite.
+  if (icons.sprite?.own === false) {
+    w.line('icons() {');
+    w.indent();
+    w.line(`return ${JSON.stringify(icons.sprite.preload)};`);
     w.dedent();
     w.line('},');
   }
@@ -646,6 +672,9 @@ function buildRouteModule(
   // parts starts them, before the layout writes a byte of its own.
   w.line(`open($w, $body) {`);
   w.indent();
+  // Before anything of the page paints: the components that could come up and here never will.
+  const still = stillTags(graph);
+  if (still.length > 0) w.line(`$w.keep(${JSON.stringify(still)});`);
   writeBodyOpen(w, maps, '$body', parted ? PARTS : undefined, hasDi ? '$root' : undefined, blocks);
   w.dedent();
   w.line('},');

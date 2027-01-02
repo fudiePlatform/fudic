@@ -25,6 +25,8 @@ export type HistoryEvent =
   | { readonly kind: 'look'; readonly by: string; readonly hash: string }
   | { readonly kind: 'reopened'; readonly by: string; readonly text: string }
   | { readonly kind: 'done' }
+  /** A person closed it: nobody changes it until they reopen it. The hash is the one of its files. */
+  | { readonly kind: 'locked'; readonly by: string; readonly hash: string }
   | { readonly kind: 'accepted'; readonly by: string; readonly text: string; readonly tag: string }
   | { readonly kind: 'connected'; readonly functions: readonly string[] };
 

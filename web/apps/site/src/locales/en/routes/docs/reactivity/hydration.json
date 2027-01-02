@@ -12,6 +12,12 @@
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 19
     },
+    "95962563": {
+      "source": "El runtime de Fudic no trabaja hasta que el navegador está libre. Mientras tanto, un script pequeño del <0><head></0> guarda los clics y las teclas, así que ninguno se pierde aunque llegue muy pronto. Después, el runtime lee la página, despierta lo que tiene que estar despierto al cargar y empieza a vigilar la pantalla cuando el navegador ya no tiene nada que hacer. La página ya está pintada, así que nadie espera por él.",
+      "translation": "Fudic''s runtime does no work until the browser is idle. In the meantime, a small script in the <0><head></0> keeps the clicks and the keys, so none is lost however early it comes. Then the runtime reads the page, wakes up what has to be awake on load, and starts watching the screen once the browser has nothing left to do. The page is already rendered, so nobody waits for it.",
+      "where": "src/routes/docs/reactivity/hydration.fud",
+      "at": 20
+    },
     "e60f7c24": {
       "source": "Hidratación · Fudic",
       "translation": "Hydration · Fudic",
@@ -114,17 +120,11 @@
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 17
     },
-    "88d59323": {
-      "source": "La excepción es el componente que tiene que estar escuchando desde el principio, como un reloj que avanza solo. Si tiene un <0>effect</0> en su <1>@code</1>, o un <2>beforeHydrate</2>, <3>afterHydrate</3> u <4>onConnect</4>, se hidrata al cargar la página.",
-      "translation": "The exception is a component that has to be listening from the start, such as a clock that ticks by itself. If it has an <0>effect</0> in its <1>@code</1>, or a <2>beforeHydrate</2>, <3>afterHydrate</3> or <4>onConnect</4>, it hydrates when the page loads.",
+    "dbb5022c": {
+      "source": "La excepción es el componente que tiene que estar escuchando desde el principio, como un reloj que avanza solo. Si tiene un <0>effect</0> en su <1>@code</1>, o un <2>beforeHydrate</2>, <3>afterHydrate</3> u <4>onConnect</4>, se hidrata al cargar la página. Un campo de formulario no es una excepción: despierta al tocarlo o al enviar su formulario. Lo explica <5>Controles form-associated</5>.",
+      "translation": "The exception is a component that has to be listening from the start, such as a clock that moves by itself. If it has an <0>effect</0> in its <1>@code</1>, or a <2>beforeHydrate</2>, <3>afterHydrate</3> or <4>onConnect</4>, it hydrates when the page loads. A form field is not an exception: it wakes up when it is touched or when its form is sent. <5>Form-associated controls</5> explains it.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 18
-    },
-    "dcc7f245": {
-      "source": "El runtime de Fudic no trabaja hasta que el navegador está libre. Al cargarse solo pone sus escuchadores de clics y teclas. Lee la página, despierta lo que tiene que estar despierto al cargar y empieza a vigilar la pantalla cuando el navegador ya no tiene nada que hacer. La página ya está pintada, así que nadie espera por él.",
-      "translation": "Fudic's runtime does no work until the browser is idle. When it loads, it only sets up its click and key listeners. It reads the page, wakes up what has to be awake on load, and starts watching the screen once the browser has nothing left to do. The page is already rendered, so nobody waits for it.",
-      "where": "src/routes/docs/reactivity/hydration.fud",
-      "at": 20
     },
     "06f3645c": {
       "source": "Un gesto que llega antes no espera a ese momento: arranca el runtime en el acto.",

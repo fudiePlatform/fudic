@@ -113,7 +113,7 @@ root. Es **CSS normal**:
 - sin `@import` (`FUD0855`); las llaves deben estar equilibradas (`FUD0131`).
 
 Lo que cambia con el estado va en el markup, nunca en el CSS: una clase que va y viene es
-`class:highlight=@(variant === 'highlight')`, una propiedad es `style:width=@width`. `class:` va
+`class:highlight=@(variant === 'highlight')`, una propiedad es `style:width=@width`. Las dos van
 en un elemento dentro de la plantilla, nunca en el tag host (`FUD0720`).
 
 Ninguna de las tres formas de cambiar una clase —`class:x=@cond`, `class=@expr` y la `class` de
@@ -331,3 +331,24 @@ crea una donde no la hay. Se nombra en `fudic.json`:
 - La guía se edita donde está: un token en `tokens.css`, un trozo en su fichero. Retocar una zona
   o un componente de la app es poner un token sobre él, en una hoja que enlaza el layout:
   `.promo { --guide-accent: #0f7b3f; }`.
+- **Los iconos son ficheros**: `icons/close.svg` en la guía es el icono `close`. Dibújalo con
+  `fud-icon`, de `@fudic/ui`: `<fud-icon .name="close"></fud-icon>`, sin CSS. Lo que en el dibujo es
+  `currentColor` toma el color del texto, y lo que tiene un color propio lo conserva.
+- La página lleva cada dibujo una vez, en su CSS. Para un sprite que el navegador descarga y guarda,
+  el `<head>` de la página, o el de su layout para todas las suyas, lleva
+  `<link rel="preload" as="image" type="image/svg+xml" href="fudic:icons">`. La página manda sobre su
+  layout; `fudic:icons?inline` deja dentro los iconos de una página. Un icono que mezcla
+  `currentColor` con colores propios necesita el sprite (`FUD1644`).
+- Solo donde no cabe un elemento (un `::before`), tu CSS lee el icono:
+
+```css
+.close { mask: var(--guide-icon-close) center / contain no-repeat; background: currentColor; }
+@media (forced-colors: active) { .close { background: CanvasText; } }
+```
+
+- Una prop que recibe uno es del tipo global `Icon`. Dale un nombre escrito en el código, un `? :`
+  entre nombres, o una entrada de `const ICONS: Record<string, Icon> = { … }` con el de cualquier otra
+  clave, `ICONS[state] ?? "error"`: una página lleva solo los iconos que fudic puede leer ahí, y
+  cualquier otro valor es `FUD1640`.
+- Qué iconos hay está en `fudic_symbols { kind: "tokens" }`. No inventes ninguno ni descargues una
+  colección: pide al usuario el `.svg`, que necesita un `viewBox`.

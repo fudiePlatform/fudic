@@ -30,7 +30,7 @@
   @render category("reactivity", @t("Reactividad"), @t("Signals, el ciclo de vida de un componente y la hidratación."), 7, true, true, true, "/tutorials/signals")
   @render category("styles", @t("Estilos"), @t("El CSS de un componente, el tema global y tu guía de estilos."), 3, true, true, false, "/tutorials/scoped-styles")
   @render category("routes", @t("Rutas y layouts"), @t("Páginas, rutas con parámetro, layouts y la página de error."), 8, true, true, true, "/tutorials/pages-and-layout")
-  @render category("forms", @t("Formularios"), @t("Binding, validación, envío, ficheros y controles propios."), 7, true, true, true, "/tutorials/first-form")
+  @render category("forms", @t("Formularios"), @t("Binding, validación, envío, ficheros y controles propios."), 8, true, true, true, "/tutorials/first-form")
   @render category("server", @t("Servidor"), @t("Funciones de servidor y task, una API, middlewares, pipes y sesión."), 9, false, true, true, "/tutorials/server-functions")
   @render category("dependency-injection", @t("Inyección de dependencias"), @t("Servicios inyectados, en el navegador y en el servidor."), 3, false, true, true, "/tutorials/services")
   @render category("i18n", @t("Internacionalización"), @t("Tu app en varios idiomas, con sus URLs, plurales y formatos."), 3, true, true, false, "/tutorials/two-languages")

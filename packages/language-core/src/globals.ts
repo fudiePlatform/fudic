@@ -137,6 +137,12 @@ interface $Pipe<in T> { readonly kind: string; format(value: T, locale: string):
 declare function $pipe<T>(value: NoInfer<T>, pipe: $Pipe<T>): string;
 declare function $attrs<T>(a: T & $GlobalAttrs): void;
 /**
+ * What HTML lets be written on a form-associated element: a component marked \`formassociated\`
+ * says it is one by exporting \`$formAttrs\`, and the tag that carries one of these asks its module.
+ */
+interface $FormAttrs { name?: $Scalar; form?: $Scalar; disabled?: $Scalar; readonly?: $Scalar }
+type $FormAttrsOf<M> = M extends { readonly $formAttrs: infer A } ? A : {};
+/**
  * The attributes of a component's OWN identity tag: HTML's, plus any name its author picks to
  * reflect a prop on the host. Only the value is held to a scalar.
  */
@@ -289,11 +295,13 @@ declare function $ref<E extends Element>(): E;
  * wants \`Control<boolean>\` is a fact about six bind functions, and stating it here would pull
  * \`@fudic/forms/dom\` into the projection of every file that opens an \`<input>\`.
  *
+ * \`undefined\` too: a control-component may be used without \`control=\`, and its prop is optional.
+ *
  * On a COMPONENT tag there is no call at all: the same binding is the \`ctrl\` prop
  * (decision 112), so it is checked inside the props literal, against the type the child
  * really declared.
  */
-declare function $control(node: $ControlNode): void;
+declare function $control(node: $ControlNode | null | undefined): void;
 
 /**
  * \`control\` on a \`<form>\`, or on any element that is neither a form nor a field: what binds
@@ -318,7 +326,7 @@ declare function $formSend(fn: (...args: never[]) => unknown): void;
  * pairing's to decide (\`FUD0600\`, \`FUD0601\`), once — checked here too, the editor would say it
  * twice.
  */
-declare function $errorOf(node: $ControlNode | $FormNode): void;
+declare function $errorOf(node: $ControlNode | $FormNode | null | undefined): void;
 
 /**
  * What a control looks like, structurally — the members of \`Control<T>\` that no other node has.

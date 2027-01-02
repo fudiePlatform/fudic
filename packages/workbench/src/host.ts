@@ -38,6 +38,8 @@ export interface HostInput {
   readonly forwarded: readonly string[];
   /** Props written down as JSON literals instead: a paint's, whose props go on top of the case. */
   readonly literals?: readonly { readonly prop: string; readonly literal: string }[];
+  /** Props of type `Icon`, as literals where they are given: the build reads there which icons a page needs. */
+  readonly icons?: ReadonlyMap<string, string>;
   /** Every prop in fixture order: the order of the attributes. */
   readonly order: readonly string[];
   /** The fixture's `$content`: the component's children. */
@@ -61,7 +63,7 @@ export function hostComponent(input: HostInput): string {
       : `  import fixtures from "${specifier}";\n${di}\n` + `  const { ${input.forwarded.join(', ')} } = ${fixtureOf(input.fixture.name)};\n\n`;
   const literals = (input.literals ?? []).map((l) => `  const ${l.prop} = ${l.literal};\n`).join('');
   const signals = literals + input.signals.map((s) => `  const ${s.prop} = signal(${s.literal});\n`).join('');
-  const attrs = propAttrs(input.order, (prop) => prop);
+  const attrs = propAttrs(input.order, (prop) => (input.icons?.has(prop) === true ? `(${input.icons.get(prop)!})` : prop));
   return (
     `<link rel="component" href="${input.component}">\n\n` +
     // One `@code`, browser code (SDD-60 §4.8): the signals the markup reads are the browser's.

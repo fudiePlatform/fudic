@@ -139,6 +139,13 @@ describe('SDD-15 §4.7 — what it must leave alone', () => {
     );
   });
 
+  it('lets the translation of a `t()` call what it imports, and nobody else', () => {
+    const plural = 'const say = (n) => $message(["", " days"], { n }, "en");';
+    expect(flagged(`    import { $message } from '@fudic/i18n';\n    ${plural}`)).toEqual([]);
+    expect(flagged(`    import { $message } from '@fudic/i18n';\n    ${plural}\n    const $mine = 1;`)).toEqual(['$mine']);
+    expect(flagged(`    ${plural}`)).toEqual(['$message']);
+  });
+
   it('covers the whole `@code`: all of it is the browser’s (SDD-60 §4.8)', () => {
     const source =
       '@code {\n  const $x = 1;\n}\n<m-el>\n  <template shadowrootmode="open"><span></span></template>\n</m-el>\n';

@@ -23,6 +23,16 @@ describe('ApiProject.linked — the fields of its forms (SDD-81)', () => {
 
     const linked = new ApiProject(root).linked(`${root}/src/routes/alta.fudapi`)!;
     expect(linked.forms).toEqual(['alta', 'ghost']);
+    expect(linked).not.toHaveProperty('fills');
     expect(linked.fields).toEqual({ alta: { name: { type: 'str' }, avatar: { type: 'file' }, docs: { type: 'file[]' } } });
+  });
+
+  it('the ones its load fills are forms of the view too', () => {
+    const root = mkdtempSync(join(tmpdir(), 'fudic-api-fills-')).replace(/\\/gu, '/');
+    mkdirSync(join(root, 'src/routes'), { recursive: true });
+    writeFileSync(join(root, 'package.json'), '{}');
+    writeFileSync(join(root, 'src/routes/edit.fudapi'), 'load ssr\n  form alta\n\nform alta\n  name  str = ""\n');
+    writeFileSync(join(root, 'src/routes/edit.fud'), '<p>x</p>');
+    expect(new ApiProject(root).linked(`${root}/src/routes/edit.fudapi`)).toMatchObject({ forms: ['alta'], fills: ['alta'], load: true });
   });
 });

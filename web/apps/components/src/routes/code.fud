@@ -1,0 +1,138 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-code/demo-code.fud">
+
+<head>
+  <title>Código de un solo uso · Componentes de Fudic</title>
+  <meta name="description" content="El campo de Fudic para el código que llega en un mensaje: una casilla por carácter, se pega entero y avisa al completarse.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Código de un solo uso · Componentes de Fudic">
+  <meta property="og:description" content="El código de un mensaje, con una casilla por carácter.">
+  <meta property="og:url" content="https://fudic.dev/components/code">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("code")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#example">Ejemplo</a></li>
+        <li><a href="#when">Cuándo usarlo</a></li>
+        <li><a href="#writing">Escribir, pegar y copiar</a></li>
+        <li><a href="#events">Cuándo avisa</a></li>
+        <li><a href="#letters">Letras</a></li>
+        <li><a href="#fudic">Con un formulario de fudic</a></li>
+        <li><a href="#native">Sin él</a></li>
+        <li><a href="#accessibility">Accesibilidad</a></li>
+        <li><a href="#code">JavaScript</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#docs">En la documentación</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Código de un solo uso</h1>
+
+<p class="lede">El código de un mensaje, con una casilla por carácter.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>El primero pregunta al servidor al rellenar la última casilla. El código bueno es 471100: prueba con otro para ver el error. El segundo es un vale con letras, en un formulario de fudic.</p>
+
+<div class="live"><demo-code></demo-code></div>
+
+<ui-code>@render fudCodeCode()</ui-code>
+
+<h2 id="when">Cuándo usarlo</h2>
+<ul>
+  <li>Para un código que llega por SMS o que da una aplicación de autenticación.</li>
+  <li>No para un teléfono ni para una tarjeta. Esos van en <a href="/components/text-field">un campo de texto</a>.</li>
+  <li>No para una contraseña.</li>
+</ul>
+
+<h2 id="writing">Escribir, pegar y copiar</h2>
+<ul>
+  <li>Al escribir un carácter, el foco pasa a la casilla siguiente.</li>
+  <li>El código se puede pegar en cualquier casilla. Se reparte entero, aunque traiga espacios o guiones.</li>
+  <li>Al copiar en una casilla se copia el código completo.</li>
+  <li>Borrar en una casilla vacía borra la anterior.</li>
+  <li>No se puede saltar a una casilla dejando huecos detrás.</li>
+  <li>Todas las casillas son un solo campo. Su valor es el código.</li>
+</ul>
+
+<h2 id="events">Cuándo avisa</h2>
+<ul>
+  <li><code>complete</code>: al rellenar la última casilla. <code>$value</code> es el código.</li>
+  <li><code>change</code>: una sola vez, al completarse o al salir del campo con un valor nuevo. No avisa en cada casilla.</li>
+</ul>
+
+<p>Lo normal es comprobarlo en cuanto está entero, sin botón. Una función pregunta al servidor, y lo que está mal va en <code>.error</code>:</p>
+
+<ui-code><pre translate="no"><code>@@code &#123;
+  const wrong = signal("");
+
+  async function check(code: string) &#123;
+    wrong.set("");
+    const right = await checkCode(&#123; code &#125;);
+    wrong.set(right ? "" : t("That is not the code."));
+  &#125;
+&#125;
+
+&lt;fud-code
+  .label="Code"
+  .error=@@wrong()
+  @@complete=@@check($value)&gt;&lt;/fud-code&gt;</code></pre></ui-code>
+
+<h2 id="letters">Letras</h2>
+<p>Sin nada, solo admite números. Con <code>.letters</code> admite letras también, y las escribe en mayúscula. <code>.length</code> dice cuántas casillas hay. En un móvil caben hasta ocho.</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-code
+  .label="Voucher"
+  .letters=true
+  .length=5&gt;&lt;/fud-code&gt;</code></pre></ui-code>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo recibe:</p>
+
+<ui-code .path="src/components/demo-code/demo-code.fudapi">@render codeForm()</ui-code>
+
+<p><code>known-voucher</code> es <a href="/docs/server/rules">una regla propia</a> que solo corre en el servidor. Si falla, su texto sale debajo del campo, como cualquier otro error.</p>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en <code>&lt;fud-code&gt;</code>, sin punto. El código viaja con el formulario, y <code>reset</code> lo devuelve al inicial.</li>
+  <li>Con <code>.required</code>, el navegador no deja enviarlo vacío. Tampoco deja enviarlo a medias.</li>
+  <li>Lo que diga tu página va en <code>.error</code>, y se quita en cuanto se edita.</li>
+  <li>Sin formulario, recoge el código en <code>complete</code>.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Es un grupo con su etiqueta. La ayuda y el error se leen con él.</li>
+  <li>Cada casilla dice cuál es: «Dígito 2 de 6».</li>
+  <li>El tabulador para una sola vez. Las flechas mueven de una casilla a otra.</li>
+  <li>El móvil puede rellenar el código desde el mensaje, con <code>autocomplete="one-time-code"</code>.</li>
+  <li>Pegar nunca se bloquea. Así cumple el criterio 3.3.8 de las WCAG: entrar sin memorizar ni copiar a mano.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor. Su código se ejecuta cuando alguien lo toca, <a href="/components/design#waiting">no al cargar la página</a>. Lo que se escriba o se pegue en la primera casilla antes de que llegue se guarda, y se reparte después.</p>
+
+@render fudCodeContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/server/functions">Funciones de servidor</a>: declararlas y llamarlas desde la página.</li>
+  <li><a href="/docs/forms">El formulario</a>: declararlo en su <code>.fudapi</code>, con sus reglas y sus textos.</li>
+  <li><a href="/docs/server/rules">Reglas</a>: las que vienen hechas, y las tuyas.</li>
+  <li><a href="/docs/forms/submitting">Enviar un formulario</a>: qué pasa en el servidor y dónde salen sus errores.</li>
+</ul>

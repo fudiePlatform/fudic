@@ -22,6 +22,7 @@ import {
   dataShape,
   framesShape,
   emitModule,
+  formsOf,
   type EmitModuleOptions,
   formFields,
   type ApiContext,
@@ -130,10 +131,11 @@ export class ApiProject {
     const fns = decls.flatMap((d) => (d.kind === 'fn' ? [d] : []));
     const forms = [
       ...decls.flatMap((d) => (d.kind === 'form' ? [d.name.text] : [])),
-      ...fns.flatMap((f) => (f.form === undefined ? [] : [f.form.name.text])),
+      ...decls.flatMap((d) => formsOf(d).map((f) => f.name.text)),
     ];
     const route = this.context(source).route === undefined ? undefined : `${path.slice(0, -API_EXTENSION.length)}.fud`;
     const data = dataShape(source, this.#read().index);
+    const fills = decls.flatMap((d) => (d.kind === 'load' ? formsOf(d).map((f) => f.name.text) : []));
     const later = decls.flatMap((d) => (d.kind === 'load' ? d.fields.filter((f) => f.later !== undefined) : []));
     // The fields of each form it gives, wherever the form is declared (SDD-81 §3.7).
     const index = this.#read().index;
@@ -152,6 +154,7 @@ export class ApiProject {
       forms: [...new Set(forms)],
       ...(route !== undefined ? { route } : {}),
       ...(data !== undefined ? { data } : {}),
+      ...(fills.length > 0 ? { fills } : {}),
       ...(later.length > 0 ? { later: later.map((f) => f.name.text) } : {}),
       ...(Object.keys(fields).length > 0 ? { fields } : {}),
     };

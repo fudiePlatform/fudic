@@ -1,0 +1,45 @@
+<link rel="component" href="./fud-submit.fud">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const said = signal("");
+
+  function sent(event: Event) {
+    event.preventDefault();
+    said.set(t("Sent."));
+  }
+}
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-4);
+      max-inline-size: 24rem;
+    }
+    label {
+      display: grid;
+      gap: var(--guide-space-1);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-3);
+    }
+  </style>
+</head>
+
+<fud-submit-example>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="label input p">
+    <form @submit=@sent>
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email"></label>
+      <div class="row">
+        <fud-submit>Send</fud-submit>
+      </div>
+      <p role="status">@said()</p>
+    </form>
+  </template>
+</fud-submit-example>

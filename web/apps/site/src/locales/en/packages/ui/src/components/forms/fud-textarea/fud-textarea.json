@@ -1,0 +1,25 @@
+{
+  "fud-textarea": {
+    "7afcb5cb": {
+      "source": "Fill in this field.",
+      "translation": "Fill in this field.",
+      "where": "../../../packages/ui/src/components/forms/fud-textarea/fud-textarea.fud",
+      "at": 0
+    },
+    "c9ab307b": {
+      "source": "It is too short. The minimum is {n}.",
+      "translation": "It is too short. The minimum is {n}.",
+      "holes": {
+        "n": "minlength"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-textarea/fud-textarea.fud",
+      "at": 1
+    },
+    "3793ff54": {
+      "source": "%n of %max characters",
+      "translation": "%n of %max characters",
+      "where": "../../../packages/ui/src/components/forms/fud-textarea/fud-textarea.fud",
+      "at": 2
+    }
+  }
+}
