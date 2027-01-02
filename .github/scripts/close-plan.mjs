@@ -26,8 +26,17 @@ const E2E_PARTS = {
   ),
 };
 
-/** The suites of criteria split across machines: how many parts each. Their specs are read from git, so a new one joins. */
-const SPEC_PARTS = { '@fudic/ui': 3 };
+/** The packages whose end-to-end suite is their criteria. Their specs are read from git, so a new one joins. */
+const SPEC_PACKAGES = new Set(['@fudic/ui']);
+
+/**
+ * How many criteria a machine runs, about three minutes of them: one more machine a browser for each so many.
+ * GitHub runs about twenty jobs at once, and any other waits: a machine too many delays everything else.
+ */
+const CRITERIA_PER_MACHINE = 500;
+
+/** The browsers the criteria run in: the runner's Chrome, and the two Playwright downloads. */
+const SPEC_BROWSERS = ['chrome', 'firefox', 'webkit'];
 
 /**
  * Changed files outside every package that run nothing: documents, the workflows, the agents' own
@@ -114,13 +123,15 @@ async function marks() {
 }
 
 /**
- * The end-to-end jobs of a package: what each one is called, the arguments of its suite, and for the
- * website its browser.
+ * The end-to-end jobs of a package: what each one is called, the arguments of its suite, and, for the
+ * website and the criteria, its browser.
  */
 function e2eParts(name, dir) {
-  if (SPEC_PARTS[name] !== undefined) {
-    const parts = specParts(dir, SPEC_PARTS[name]);
-    return parts.map((specs, at) => ({ args: specs.join(' '), browser: '', label: `${name} ${at + 1}/${parts.length}` }));
+  if (SPEC_PACKAGES.has(name)) {
+    const parts = specParts(dir);
+    return SPEC_BROWSERS.flatMap((browser) =>
+      parts.map((specs, at) => ({ args: `${specs.join(' ')} --browser ${browser}`, browser, label: `${name} ${browser} ${at + 1}/${parts.length}` })),
+    );
   }
   return (E2E_PARTS[name] ?? ['']).map((args) => ({
     args,
@@ -129,14 +140,15 @@ function e2eParts(name, dir) {
   }));
 }
 
-/** The `.fudspec` of a package in `count` groups with about as many criteria each: the longest first, to the group with fewest. */
-function specParts(dir, count) {
+/** The `.fudspec` of a package in groups with about as many criteria each: the longest first, to the group with fewest. */
+function specParts(dir) {
   const specs = git('ls-files', '--', `${dir}/*.fudspec`)
     .split('\n')
     .filter(Boolean)
     .map((file) => ({ file: file.slice(dir.length + 1), criteria: readFileSync(file, 'utf8').match(/^criterion /gmu)?.length ?? 0 }))
     .sort((a, b) => b.criteria - a.criteria);
-  const parts = Array.from({ length: Math.min(count, specs.length) }, () => ({ files: [], criteria: 0 }));
+  const count = Math.ceil(specs.reduce((sum, { criteria }) => sum + criteria, 0) / CRITERIA_PER_MACHINE);
+  const parts = Array.from({ length: count }, () => ({ files: [], criteria: 0 }));
   for (const { file, criteria } of specs) {
     const least = parts.reduce((a, b) => (b.criteria < a.criteria ? b : a));
     least.files.push(file);

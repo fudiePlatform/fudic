@@ -88,6 +88,7 @@
   grid-area: 1 / 1;
 }
 
-:where(.room:has(fud-error:not(:empty)) .help) {
+/* With `>`: inside :where(), Safari does not see a change under a :has() that looks deeper. */
+:where(.room:has(> fud-error:not(:empty)) > .help) {
   visibility: hidden;
 }

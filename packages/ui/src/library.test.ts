@@ -78,6 +78,27 @@ test.each(readdirSync(STYLES))('%s wins over no rule of the page', (sheet) => {
   expect(invasive(readFileSync(`${STYLES}/${sheet}`, 'utf8'))).toEqual([]);
 });
 
+/**
+ * The selectors Safari does not draw again: under `:where(x:has(y) z)`, only if `y` is a child of `x`, written
+ * `:has(> y)`. With any other, what changes while the page is open keeps the style it had.
+ */
+const staleInSafari = (css: string): string[] =>
+  selectorsOf(css).filter((selector) => /:has\((?!\s*>)(?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)[^\s,)]*\s+[^\s,]/u.test(selector));
+
+test('what counts as not drawn again in Safari', () => {
+  const css = (selector: string): string => `${selector} { color: red }`;
+  for (const drawn of [':where(.a:has(> b) .c)', ':where(.a:has(> b:not(:empty)) > .c)', ':where(.a:has(:is(b, c):disabled))']) {
+    expect(staleInSafari(css(drawn))).toEqual([]);
+  }
+  for (const stale of [':where(.a:has(:disabled) b)', ':where(.a:has(b:not(:empty)) .c)', ':where(.a:has(:is(b, c)) > d)']) {
+    expect(staleInSafari(css(stale))).toEqual([stale]);
+  }
+});
+
+test.each(readdirSync(STYLES))('%s is drawn again in Safari when something changes', (sheet) => {
+  expect(staleInSafari(readFileSync(`${STYLES}/${sheet}`, 'utf8'))).toEqual([]);
+});
+
 const read = ({ file }: { readonly file: string }) => {
   const source = readFileSync(file, 'utf8');
   return { source, contract: contractOf(source, parseFud(source).document) };
