@@ -9,11 +9,11 @@ export const meta = {
   describe: ({ target, expected }) => `copying in ${target} takes "${expected}"`,
 };
 
-/** Runs in the page. */
+/** Runs in the page. What was copied is read from the event: Firefox gives it a clipboard of its own, and not the one it is made with. */
 const copy = (element) => {
-  const clipboardData = new DataTransfer();
-  element.dispatchEvent(new ClipboardEvent('copy', { clipboardData, bubbles: true, composed: true, cancelable: true }));
-  return clipboardData.getData('text/plain');
+  const event = new ClipboardEvent('copy', { clipboardData: new DataTransfer(), bubbles: true, composed: true, cancelable: true });
+  element.dispatchEvent(event);
+  return event.clipboardData.getData('text/plain');
 };
 
 /** @type {import('@fudic/terms').Term['run']} */

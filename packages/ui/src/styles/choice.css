@@ -25,7 +25,8 @@
   cursor: pointer;
 }
 
-:where(.row:has(:disabled) label) {
+/* With `>`: inside :where(), Safari does not see a change under a :has() that looks deeper. */
+:where(.row:has(> :disabled) label) {
   color: var(--guide-muted);
   cursor: not-allowed;
 }

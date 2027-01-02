@@ -13,3 +13,11 @@
 2027-01-02T08:32Z 1b5cccd documented  12/12
 2027-01-02T08:32Z 1b5cccd done
 2027-01-02T08:32Z 1b5cccd locked      by Pedro-Hurtado  hash 17e656a45e2b
+2027-01-02T09:25Z fee34d8 reopened    by agent  "Pedro: in Safari the error was drawn over the help"
+2027-01-02T09:25Z fee34d8 approved    by Pedro-Hurtado  spec 18 hash 223c31f4200d
+2027-01-02T09:25Z fee34d8 look        by Pedro-Hurtado  hash 83ba003a5e1c
+2027-01-02T09:25Z fee34d8 tests       pass 4/4  hash 17e656a45e2b  tests 01c51ba3b3f3
+2027-01-02T09:26Z fee34d8 spec_run    pass 18/18  hash 17e656a45e2b
+2027-01-02T09:26Z fee34d8 documented  12/12
+2027-01-02T09:26Z fee34d8 done
+2027-01-02T09:26Z fee34d8 locked      by Pedro-Hurtado  hash 17e656a45e2b

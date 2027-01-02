@@ -17,5 +17,7 @@ export async function run(ctx, { target, px }) {
   if ((await element.count()) === 0) return { pass: false, evidence: { expected, actual: 'not there' } };
   const box = await element.boundingBox();
   if (box === null) return { pass: false, evidence: { expected, actual: 'not rendered' } };
-  return { pass: box.width >= Number(px), evidence: { expected, actual: `${box.width}px` } };
+  // Firefox measures a box of 16px as 15.999999: a hundredth of a pixel is nothing anybody sees.
+  const width = Math.round(box.width * 100) / 100;
+  return { pass: width >= Number(px), evidence: { expected, actual: `${width}px` } };
 }

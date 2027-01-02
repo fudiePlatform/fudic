@@ -156,4 +156,16 @@ describe('the Playwright adapter', () => {
       await page.close();
     }
   }, 30_000);
+
+  it('says at once that an element is not there: a criterion that moved it does not wait for its shot', async () => {
+    const page = await browser.newPage();
+    try {
+      await page.page.setContent('<form><p>a</p></form>');
+      const started = Date.now();
+      expect(await page.locate('body > p').box()).toBeNull();
+      expect(Date.now() - started).toBeLessThan(2000);
+    } finally {
+      await page.close();
+    }
+  }, 30_000);
 });

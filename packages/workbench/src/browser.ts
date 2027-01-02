@@ -40,7 +40,7 @@ export const VIEWPORT: Viewport = { width: 1280, height: 720, scale: 1 };
 export type PageScript = string;
 
 export interface LocatorLike {
-  /** Its box in the page, in pixels; null when it is not rendered. */
+  /** Its box in the page, in pixels; null when it is not rendered or not there, at once. */
   box(): Promise<{ readonly x: number; readonly y: number; readonly width: number; readonly height: number } | null>;
   evaluate<R>(script: PageScript, arg?: unknown): Promise<R>;
   /** A PNG of the element as the page shows it. */
@@ -322,7 +322,9 @@ function adaptPage(page: Page, closed: () => void): PageLike {
 
 function adaptLocator(locator: Locator): LocatorLike {
   return {
-    box: () => locator.boundingBox(),
+    // `boundingBox` waits for an element that is not there, and a criterion may have moved it elsewhere (into a
+    // form, for one): each of those would end with the whole time of a call gone.
+    box: async () => ((await locator.count()) === 0 ? null : locator.boundingBox()),
     evaluate: (script, arg) => locator.evaluate(inPage(script, 'element, arg') as never, arg),
     // A shot is no term's call: it waits for the host to be stable, which on a busy machine takes
     // what loading the page takes, and a look or a criterion without its shot says nothing.
