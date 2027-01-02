@@ -18,6 +18,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 |---|---|---|---|
 | `fud-icon` | aprobados (12) | aprobado | sí |
 | `fud-spinner` | aprobados (9) | aprobado | sí |
+| `fud-progress` | aprobados (18) | aprobado | sí |
 | `fud-button` | aprobados (17) | aprobado | sí |
 | `fud-submit` | aprobados (10) | aprobado, con la prop `form` | sí |
 | `fud-reset` | aprobados (6) | aprobado | sí |
@@ -106,11 +107,8 @@ Pedro, 2027-01-02. El PR 17 ya era demasiado grande, y quedan unos 60 componente
 
 Props y criterios aprobados por Pedro el 2027-01-02.
 
-**`fud-progress`** está hecho, en un commit de la rama y sin PR, con 18 criterios en verde en los tres navegadores. Falta:
-
-1. Pasar el cálculo de la vista (`@{ const done = … }`) a un `computed` en `@code`: a Pedro no le gusta el código en la vista. Necesita el PR 33.
-2. Su visto bueno al código. Props: `label`, `value`, `max` (sin valor por defecto: sin él no se conoce el total), `bare`, `size`.
-3. Con su página: un criterio de que nada se mueve al aparecer el porcentaje, el «25 %» en español, y Lighthouse por las animaciones.
+**`fud-progress`** está cerrado, con su página en `/components/progress`, comprobada en `fudic dev`. No se publica en fudic.dev (Pedro, 2027-01-02).
+Su cálculo se queda en la vista: un `computed` no pasaba sus pruebas, y Pedro dijo de dejarlo como estaba.
 
 **`fud-file`** está sin empezar. Un recuadro que es el `<input type="file">` del navegador, y debajo la lista: miniatura o icono, nombre, tamaño y quitar.
 Lleva dentro `fud-error`, `fud-button`, `fud-icon` y `fud-progress` (`bare`, `sm`). Faltan en la guía los iconos de documento y de subir.
@@ -513,7 +511,7 @@ Y lo que **no** hay que copiar, porque aquí lo hace el navegador o estropea la 
 | `fud-spinner` | `role="progressbar"` | cerrado |
 | Alerta | `role="alert"` o `role="status"` | según la urgencia |
 | Toast | `popover` y región viva, JS | con tiempo para leerlo, y sin robar el foco |
-| Progreso | `<progress>` | |
+| `fud-progress` | `<progress>` | cerrado |
 | Skeleton | CSS | respeta quien pide menos movimiento |
 | Estado vacío | texto, icono y acción | |
 | Banda de aviso | `role="status"` | arriba de la página, y se puede cerrar |
