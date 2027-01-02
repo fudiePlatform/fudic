@@ -3,10 +3,18 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '@fudic/testing';
 import * as XShare from './fixtures/x-share.fud';
 
+/** What its page may give it, and take away. */
+interface Share {
+  readonly value?: number | undefined;
+  readonly max?: number;
+  readonly unit: { readonly name: string };
+  readonly note?: string;
+}
+
 describe.each(['ssr', 'client'] as const)('a computed over props (%s)', (via) => {
   /** Alive: what the server painted wakes up with a first gesture. */
   const open = async () => {
-    const t = await mount(XShare, { via, props: { value: 25, unit: { name: 'km' } } });
+    const t = await mount<Share>(XShare, { via, props: { value: 25, unit: { name: 'km' } } });
     await t.click(t.query('.share')!);
     return t;
   };
