@@ -26,14 +26,14 @@ import { BlockEmitter, blockContext, newBodies, releaseCalls } from './block.js'
 import { Templates, writeTemplates } from './template-html.js';
 import { snippetRegions } from '../expand/index.js';
 import { AssetLinker } from './assets.js';
-import { codeOf, splicedOffset, type ClientStatement, type NeutralStatement, type Prop } from './oxc-code.js';
+import { codeOf, splicedOffset, type ClientStatement, type ExtractedCode, type NeutralStatement, type Prop, type Reactive } from './oxc-code.js';
 import { arrivesUndefined, localOf, missingProps, propDefaults, restAssignments, restGroups } from './rest.js';
 import { codeScope, hookupContext, newRebinding, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
 import { graphValue } from './component-value.js';
 import { messageOfField, planControls, type ControlPlan } from './controls.js';
 import { isFormAssociated, sendsForm, shadowOptionsOf } from '../binding/index.js';
-import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
+import { formAssociatedTags, memberSources, movingNames, readsAny, templateOf, viewLocals } from './level.js';
 import { mayStayTags } from './page-level.js';
 import { rootContext } from './display.js';
 import { cellSlots, childEmits, childTargets, reactiveScope, type CellSlot } from './state.js';
@@ -197,6 +197,37 @@ export function withCells(
   return edits.reduce((out, e) => out.slice(0, e.at) + e.text + out.slice(e.at), statement.text);
 }
 
+/**
+ * The `computed`s of a component that may read what its parent hands it by value: a prop, or a name
+ * of its `@code` that may read one.
+ *
+ * Such a prop is a `let` that `u` reassigns, and a `computed` only compares the sources it read: it
+ * would keep the first answer for ever. Those follow `$in`, a signal that `u` moves. By name and not
+ * by analysis, because following one too many only costs running it again.
+ */
+function derivedFromProps({ props, signals, declared }: ExtractedCode): readonly Reactive[] {
+  const byValue = props.filter((p) => p.channel === undefined);
+  if (byValue.length === 0) return [];
+  const sources = new Set(signals.map((s) => s.name));
+  const names = [...propNames(byValue), ...declared.filter((name) => !sources.has(name))];
+  return signals.filter((s) => s.kind === 'computed' && readsAny(s.init, names));
+}
+
+/** A statement of the `@code` with those `computed`s reading `$in` before anything else. */
+function withProps(statement: ClientStatement, derived: readonly Reactive[]): ClientStatement {
+  const end = statement.at + statement.text.length - statement.splices.reduce((sum, s) => sum + s.length, 0);
+  return derived.reduce((out, { arg }) => {
+    if (arg === undefined || arg.start < statement.at || arg.end > end) return out; // declared in another statement
+    const [from, to] = [splicedOffset(out, arg.start), splicedOffset(out, arg.end)];
+    const [open, close] = ['() => ($in(), (', ')())'];
+    return {
+      ...out,
+      text: out.text.slice(0, from) + open + out.text.slice(from, to) + close + out.text.slice(to),
+      splices: [...out.splices, { at: arg.start - statement.at, length: open.length }, { at: arg.end - statement.at, length: close.length }],
+    };
+  }, statement);
+}
+
 function buildComponentClientModule(
   graph: ComponentGraph,
   comp: ResolvedComponent,
@@ -209,6 +240,7 @@ function buildComponentClientModule(
   );
   const { props, signals, client, neutral, template, mutable, emitCalls, clientImports, tasks, diagnostics, di, hooks } =
     codeOf(comp);
+  const derived = derivedFromProps(codeOf(comp));
   const used = hooksUsed(hooks);
   // What runs in a browser: the whole `@code` (SDD-60 §4.8). A `provide` is not in the
   // list at all — the owning ancestor may be N1 and have no chunk, so its factory lives in
@@ -451,6 +483,8 @@ function buildComponentClientModule(
     ...(usage.creates ? ['live as $live'] : []),
     // Only a factory that runs code of its author has anything of its own to tear down.
     ...(owns ? ['owned as $owned'] : []),
+    // Only one that derives something from what it is given by value.
+    ...(derived.length > 0 ? ['signal as $signal'] : []),
     // Only a `@code` that registers a lifecycle hook.
     ...(used.size > 0 ? ['hooks as $hooks'] : []),
     // Where an instance with no node of the page's tree resolves its services from.
@@ -551,7 +585,8 @@ function buildComponentClientModule(
   // Anchored to the statement's own offsets even though `withCells` may have rewritten it:
   // what the author reads is the lines they wrote, not the cell plumbing spliced into them.
   // `withCells` splices within a line and never adds one, so line k still means line k.
-  for (const part of authorCode(neutral, client.body, (s) => withCells(s, signals, cells))) w.mappedLine(part);
+  if (derived.length > 0) w.line('const $in = $signal({});');
+  for (const part of authorCode(neutral, client.body, (s) => withCells(withProps(s, derived), signals, cells))) w.mappedLine(part);
   w.line('');
   // The blocks: one function per construct, plus the registry of what is alive (SDD-30
   // §3.1, §3.6). Declared HERE, so each one reads `$dom`, the props and the `@client` body
@@ -665,10 +700,11 @@ function buildComponentClientModule(
   // And, after the pass, the bindings of a crossed node — but only when THAT prop is the one
   // that moved. A rebind tears listeners down and puts them back, so doing it on every
   // update would charge every prop of the component for a node that did not change.
+  const moved = derived.length > 0 ? ' $in.set({});' : '';
   const rebound = rebinds ? ` ${rebindGuard(props, rebinding.names)}` : '';
   w.line(
     props.length > 0
-      ? `u: ($p) => { ${updateGuards(props)} ${pass}${rebound} },`
+      ? `u: ($p) => { ${updateGuards(props)}${moved} ${pass}${rebound} },`
       : `u: () => { ${pass} },`,
   );
   w.mappedLine(
@@ -731,12 +767,15 @@ export function authorCode(
 ): readonly MappedPart[] {
   const parts = [
     ...neutral
-      .filter((s) => !s.hoisted && !s.provides)
+      .filter(runsHere)
       .map((s): MappedPart => ({ text: s.text, src: s.at, anchors: s.anchors })),
     ...body.map((s): MappedPart => ({ text: clientText(s), src: s.at, anchors: s.anchors })),
   ];
   return parts.toSorted((a, b) => a.src - b.src);
 }
+
+/** Whether a line of the neutral zone runs in the browser too. */
+const runsHere = (s: Pick<NeutralStatement, 'hoisted' | 'provides' | 'half'>): boolean => !s.hoisted && !s.provides && s.half !== true;
 
 /**
  * Whether the factory runs code its author wrote: a neutral line that runs here, or a
@@ -744,10 +783,10 @@ export function authorCode(
  * stop with the component (SDD-68 §4.6) — the rest of the factory creates neither.
  */
 export function ownsCode(
-  neutral: readonly { readonly hoisted: boolean; readonly provides: boolean }[],
+  neutral: readonly Pick<NeutralStatement, 'hoisted' | 'provides' | 'half'>[],
   body: readonly unknown[],
 ): boolean {
-  return body.length > 0 || neutral.some((s) => !s.hoisted && !s.provides);
+  return body.length > 0 || neutral.some(runsHere);
 }
 
 /**

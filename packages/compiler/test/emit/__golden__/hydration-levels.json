@@ -1626,6 +1626,11 @@
     "tag": "x-pair",
     "hydrates": false
   },
+  "packages/testing/test/fixtures/x-share.fud": {
+    "kind": "component",
+    "tag": "x-share",
+    "hydrates": true
+  },
   "packages/testing/test/fixtures/x-shelf.fud": {
     "kind": "component",
     "tag": "x-shelf",

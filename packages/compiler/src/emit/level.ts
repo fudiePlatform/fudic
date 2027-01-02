@@ -252,15 +252,20 @@ export function viewLocals(code: ExtractedCode, source: string, roots: readonly 
   const signals = new Set(code.signals.flatMap((s) => (s.kind === 'signal' ? [s.name] : [])));
   // A `computed` over the file's own signals already repaints through them: only one that reads
   // something else of the file, or an import, is a source the emit cannot see.
-  const outside = [...code.declared, ...code.clientImports].filter((name) => !signals.has(name));
+  // A prop that is a text, a number or a yes or no holds no source, and `u` repaints when it comes.
+  const plain = new Set(code.props.flatMap((p) => (p.type !== undefined && PLAIN.test(p.type) ? [p.name] : [])));
+  const outside = [...code.declared, ...code.clientImports].filter((name) => !signals.has(name) && !plain.has(name));
   const derived = new Set(
     code.signals.flatMap((s) => (s.kind === 'computed' && !readsAny(s.init, outside) ? [s.name] : [])),
   );
   return code.declared.filter((name) => !own.has(name) && !derived.has(name) && viewReadsIn(source, roots, [name]));
 }
 
+/** A type with nothing but primitives and their literals in it. */
+const PLAIN = /^(?:\s|\||\b(?:string|number|boolean|null|undefined|true|false)\b|-?\b\d[\d.]*\b|"[^"]*"|'[^']*')+$/u;
+
 /** Whether `text` mentions one of `names` as an identifier of its own. */
-function readsAny(text: string, names: readonly string[]): boolean {
+export function readsAny(text: string, names: readonly string[]): boolean {
   return names.some((name) => new RegExp(`(?<![\\w$.])${name.replace(/\$/gu, '\\$')}(?![\\w$])`, 'u').test(text));
 }
 
