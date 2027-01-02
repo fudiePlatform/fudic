@@ -1,0 +1,38 @@
+@code {
+  import { computed, signal } from "@fudic/core";
+
+  const {
+    value,
+    max = 100,
+    unit,
+    ...rest
+  } = props<{
+    value?: number;
+    max?: number;
+    unit: { name: string };
+    note?: string;
+  }>();
+
+  const times = signal(1);
+  const ratio = () => (value ?? 0) / max;
+  const share = computed(() => ratio() * times());
+  const over = computed(() => share() >= 1);
+  const named = computed(() => `${value ?? "no"} ${unit.name}`);
+  const said = computed(() => rest.note ?? "nothing");
+
+  function double() {
+    times.set(2);
+  }
+}
+
+<x-share>
+  <template shadowrootmode="open">
+    <p class="share">@share()</p>
+    <p class="named">@named()</p>
+    <p class="said">@said()</p>
+    @if (over()) {
+      <b>Over</b>
+    }
+    <button type="button" @click=@double>Double</button>
+  </template>
+</x-share>

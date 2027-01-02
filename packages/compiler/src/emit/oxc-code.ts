@@ -133,6 +133,8 @@ export interface Reactive {
    * not know the difference.
    */
   readonly at: number;
+  /** Where its argument is in the `.fud`, for the client emit to wrap it. Absent without one. */
+  readonly arg?: Span;
   /**
    * The callee as the author wrote it — `signal` — when the initial value is exactly `now()`
    * (SDD-61 §3.12). Absent otherwise.
@@ -1887,6 +1889,7 @@ function readDeclarator(
       kind: called,
       span: span(map(decl.start), map(decl.end)),
       at: map(init.start),
+      ...(arg ? { arg: span(map(arg.start), map(arg.end)) } : {}),
       ...(called === 'signal' && isNowCall(arg) ? { now: source.slice(map(callee!.start), map(callee!.end)) } : {}),
       ...(called === 'signal' && readDataAccess(fieldArray(init, 'arguments'), map).kind !== 'none' ? { seeded: true as const } : {}),
     });

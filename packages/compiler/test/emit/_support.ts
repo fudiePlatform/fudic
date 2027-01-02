@@ -183,6 +183,6 @@ export function bareProps(props: readonly Prop[]): readonly Omit<Prop, 'at'>[] {
  */
 export function bareSignals(
   signals: readonly Reactive[],
-): readonly Omit<Reactive, 'at' | 'span'>[] {
-  return signals.map(({ at: _at, span: _span, ...rest }) => rest);
+): readonly Omit<Reactive, 'arg' | 'at' | 'span'>[] {
+  return signals.map(({ arg: _arg, at: _at, span: _span, ...rest }) => rest);
 }
