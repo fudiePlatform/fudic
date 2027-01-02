@@ -105,6 +105,16 @@ una spec aterrice.
 - **Oxc se invoca exactamente una vez por fichero.** Los fragmentos JS se acumulan en un
   buffer sintético con tabla de regiones; los spans de error se mapean de vuelta.
 
+## Un fallo que se ve, se arregla
+
+fudic está acabado: la web y los componentes existen para sacar los fallos que quedan. Todo fallo que aparezca en una
+sesión —tuyo, anterior, de otro paquete, de un solo navegador— se arregla en ella, con su causa, su prueba y su PR.
+
+- No se entrega una lista de «fallos que ya estaban». Ni «no lo he tocado», ni «lo arreglaría en otro PR»: se hace.
+- No se pide a Pedro que cierre, apruebe o fusione algo sabiendo que tiene un fallo.
+- No se le pregunta si se arregla. Solo se le pregunta si hay dos formas de arreglarlo que cambian el producto.
+- Un criterio que falla en un navegador es un fallo, aunque `close` no lo mire ahí.
+
 ## Convenciones
 
 - **Idioma.** El código (identificadores, comentarios, strings de mensajes de
@@ -116,6 +126,9 @@ una spec aterrice.
   como terminadores de línea inusuales. Si hay que nombrarlos (p. ej. en una tabla de
   regex), usa su escape `\u2028` / `\u2029`.
 - **Diseño.** **SOLID** estricto, con patrones de diseño donde de verdad apliquen.
+- **Formato antes de enseñar o commitear.** Todo `.fud`, `.fudspec` y `.fudapi` creado o cambiado se pasa por la CLI:
+  `node packages/cli/dist/bin.js fmt <ruta>`, y después sus pruebas. Solo lo que se toca: formatear un componente en
+  `locked` cambia su hash, y eso lo decide Pedro.
 - **Versiones exactas.** Ancla las dependencias exactas (sin `^`/`~`). Solo
   `engines.node` usa un rango `>=`.
 - **Códigos de diagnóstico.** Formato `FUD` + 4 dígitos (`FUD0001`). Cada SDD reserva su

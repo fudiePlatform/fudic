@@ -35,11 +35,12 @@ const NAVIGATING = /context was destroyed|navigat/iu;
 
 /**
  * Marks the document, and finds the nearest `[data-fud-id]` ancestor, crossing shadow roots
- * like the capturer does.
+ * like the capturer does. Of a `<label for>`, the one of what it names: pressing it is a gesture there.
  */
 const NEAREST_HOST: PageScript = `(element) => {
   globalThis.${ACTING} = true;
-  for (let node = element; node; node = node.parentNode ?? node.host) {
+  const named = element.localName === 'label' && element.htmlFor ? element.getRootNode().getElementById(element.htmlFor) : null;
+  for (let node = named ?? element; node; node = node.parentNode ?? node.host) {
     if (node.nodeType === Node.ELEMENT_NODE && node.hasAttribute('data-fud-id')) {
       return { id: node.getAttribute('data-fud-id'), defined: customElements.get(node.localName) !== undefined };
     }

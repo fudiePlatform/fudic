@@ -24,6 +24,7 @@ import { CALL_TIMEOUT, firstLine, type BrowserLike, type LocatorLike, type PageL
 import { chainContext, ExtensionError, setUp, type LoadedExtension, type TermHost } from './extension.js';
 import { AS, type PlannedCriterion, type PlannedStep } from './pages.js';
 import type { Box, Mark, StepResult, Verdict } from './protocol.js';
+import { NAMED } from './named.js';
 import { LOOK, QUIET, Unsettled, waitQuiet, type QuietProbe } from './quiet.js';
 import { OBSERVER, settled } from './settle.js';
 
@@ -384,6 +385,7 @@ async function runOnce(
     await page.silenceWebSockets((url) => !url.pathname.startsWith(BENCH_PATH));
     await page.addInitScript(OBSERVER);
     await page.addInitScript(QUIET);
+    await page.addInitScript(NAMED);
     page.onPageError((message) => pageErrors.push(message));
     if (app !== undefined) await page.addCookie(BENCH_COOKIE, id, app.origin);
     // One who comes after the clock stands where the criterion's clock stands now.

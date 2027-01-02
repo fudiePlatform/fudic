@@ -270,3 +270,21 @@ describe('ctx.locate: free calls neither count nor mark', () => {
     expect(Reflect.get(guarded, Symbol.iterator)).toBeUndefined();
   });
 });
+
+describe('ctx.locate: a field named by a label of the page, in a browser with no bridge', () => {
+  const FIELDS = '<input data-fudic-named="Phone (home)"><input aria-label="Email"><button data-fudic-named="Phone (home)">x</button>';
+
+  it('is found by that name, whole or in part, and by its role', async () => {
+    const browserType = () => ({ name: () => 'firefox' });
+    Object.assign(page.context(), { browser: () => ({ browserType }) });
+    await page.setContent(FIELDS);
+    for (const [ref, count] of [['role:textbox/"Phone (home)"', 1], ['role:textbox/~"phone"', 1], ['role:textbox/"Phone"', 0], ['role:textbox/"Email"', 1]] as const) {
+      expect(await ctx.locate(ref).count(), ref).toBe(count);
+    }
+  });
+
+  it('with the bridge, the browser says it and nothing else is looked at', async () => {
+    await page.setContent(FIELDS);
+    expect(await ctx.locate('role:textbox/"Phone (home)"').count()).toBe(0);
+  });
+});
