@@ -100,7 +100,7 @@ Pedro, 2027-01-02. El PR 17 ya era demasiado grande, y quedan unos 60 componente
 - **Por lotes, los pequeños** (Pedro, 2027-01-02): de 3 a 5 de la misma familia en un PR, con sus props y criterios en un solo mensaje y un commit
   por componente. Solos, los que tienen teclado, foco o capas propias.
 - **Una conversación por componente o por lote.** El 2027-01-02 se hizo todo en una: la barra costó unos 8 minutos, y los fallos ajenos que salieron de
-  ella, el resto del día. Un fallo ajeno va a `docs/fallos-abiertos.md` y lo arregla otra sesión; el componente no se cierra hasta entonces.
+  ella, el resto del día. Aun así, un fallo de fudic que sale se arregla en la misma sesión (Pedro, el mismo día).
 - **Los que faltan:** la barra de progreso y los ficheros, que van juntos (abajo); combobox y selección múltiple; calendario y rango de fechas.
 
 ### En marcha: `fud-progress` y `fud-file`, en la rama `fud-file`
