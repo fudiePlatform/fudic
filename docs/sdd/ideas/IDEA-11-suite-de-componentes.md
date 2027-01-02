@@ -2,8 +2,8 @@
 
 > **Estado:** en marcha. Cierre de la sesión del 2026-12-28.
 > **Para quién:** la sesión que siga. La primera parte es el relevo; la segunda, el mapa de la suite.
-> **Rama:** `worktree-fudic-ui`, en el worktree `.claude/worktrees/fudic-ui`. PR en borrador:
-> [#17](https://github.com/fudiePlatform/fudic/pull/17). Nada de esto está en `main` ni publicado.
+> **Dónde está:** en `main`, desde el PR [#17](https://github.com/fudiePlatform/fudic/pull/17). Sin publicar en npm.
+> Cada componente nuevo sale de `main` en su rama, siempre en la misma carpeta: `.claude/worktrees/fudic-ui`.
 
 ## Parte 1 — El relevo
 
@@ -80,12 +80,13 @@ Ningún paquete baja de cobertura respecto a `main`.
 
 ### Los PR, hasta que la suite esté terminada
 
-Pedro, 2026-12-30. El PR 17 ya era demasiado grande.
+Pedro, 2027-01-02. El PR 17 ya era demasiado grande, y quedan unos 60 componentes: se fusiona en `main` y se sigue desde ahí.
 
-- **Un PR pequeño por componente, o por familia como mucho,** desde `worktree-fudic-ui` y contra ella. `close` corre en cualquier PR y mide lo
-  que cambia respecto a la rama a la que va.
-- **A `main` no va nada hasta que estén todos.** Entonces, `close` completo sobre la 17, se fusiona una sola vez, y sale la 0.2.0.
-  Antes no se toca ninguna versión. `@fudic/ui` no existe aún en npm: la primera vez se publica a mano (`docs/publish/README.md`).
+- **Un PR pequeño por componente, o por familia como mucho,** desde `main` y contra `main`. `close` corre en cada push y prueba lo que cambia.
+- **Sin worktrees por componente:** crear uno hace perder mucho tiempo. Se cambia de rama en la misma carpeta, que conserva `node_modules` y
+  `dist`: `git fetch` y `git switch -c fud-… origin/main`.
+- **No se publica ninguna versión hasta que estén todos los componentes cerrados.** Entonces sale la 0.2.0. Antes no se toca ninguna versión.
+  `@fudic/ui` no existe aún en npm: la primera vez se publica a mano (`docs/publish/README.md`).
 - **El reparto:** Pedro y la sesión hablan las props; la sesión hace el componente; un agente hace su página, su demo y sus traducciones; menú, portada
   y `contracts.fud` los junta la sesión. Ella lo prueba en Chrome, Edge, Firefox y WebKit, y Pedro lo revisa en la web.
 - **Safari lo prueba Pedro** en su Mac. El iPhone tiene que pedirlo: será una sola sesión al final, con todo publicado en fudic.dev.
@@ -248,7 +249,7 @@ Comprobaciones propias de la librería, en `packages/ui/fudic/terms/`:
   un ejemplo o una prop, y después `fudic translate` en `components` y en `site`.
 - `fudic test` en `web/libs/ui` crea ficheros `.fudlog` que no van al repositorio: se borran.
 - Un `git push` dijo «Everything up-to-date» sin haber subido nada. Conviene comprobarlo con
-  `git ls-remote origin worktree-fudic-ui`.
+  `git ls-remote origin <rama>`.
 - La cifra de JavaScript crítico (2,44 KiB en la portada, el README y `web/discovery/llms.ts`) es la suma de
   los `modulepreload` de prioridad normal, con brotli de calidad 4, que es la de Cloudflare.
 
