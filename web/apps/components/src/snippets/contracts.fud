@@ -2029,15 +2029,41 @@
 &lt;demo-slider&gt;
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@filterForm form:=@@filterRooms @@fudic:result=@@done&gt;
-      &lt;fud-slider .label=@@t(&quot;Distance&quot;) .min=0 .max=@@(50) .unit=&quot;km&quot; .help=@@t(&quot;From the beach, up to 50 km.&quot;) control=@@filterForm.distance&gt;&lt;/fud-slider&gt;
-      &lt;fud-slider .label=@@t(&quot;Price&quot;) .range=@@(true) .max=@@(200) .step=@@(5) .value=@@(20) .end=@@(80) .unit=&quot;€&quot; .help=@@t(&quot;Each night, up to 200 €.&quot;) control=@@filterForm.price&gt;&lt;/fud-slider&gt;
+      &lt;fud-slider
+        .label=@@t('Distance')
+        .min=0
+        .max=@@(50)
+        .unit=&quot;km&quot;
+        .help=@@t('From the beach, up to 50 km.')
+        control=@@filterForm.distance
+      &gt;&lt;/fud-slider&gt;
+      &lt;fud-slider
+        .label=@@t('Price')
+        .range=@@(true)
+        .max=@@(200)
+        .step=@@(5)
+        .value=@@(20)
+        .end=@@(80)
+        .unit=&quot;€&quot;
+        .help=@@t('Each night, up to 200 €.')
+        control=@@filterForm.price
+      &gt;&lt;/fud-slider&gt;
       &lt;fud-submit&gt;Search&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@saved()&lt;/p&gt;
       &lt;fud-summary .issues=@@filterForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
 
     &lt;form @@submit=@@keep&gt;
-      &lt;fud-slider name=&quot;hours&quot; .label=@@t(&quot;Arrival&quot;) .range=@@(true) .min=@@(8) .max=@@(22) .value=@@(10) .end=@@(14) .unit=&quot;h&quot;&gt;&lt;/fud-slider&gt;
+      &lt;fud-slider
+        name=&quot;hours&quot;
+        .label=@@t('Arrival')
+        .range=@@(true)
+        .min=@@(8)
+        .max=@@(22)
+        .value=@@(10)
+        .end=@@(14)
+        .unit=&quot;h&quot;
+      &gt;&lt;/fud-slider&gt;
       &lt;fud-submit&gt;Keep&lt;/fud-submit&gt;
       &lt;p role=&quot;status&quot;&gt;@@kept()&lt;/p&gt;
     &lt;/form&gt;
@@ -2106,14 +2132,27 @@
   &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
     &lt;form control=@@visitForm form:=@@bookVisit @@fudic:result=@@visitForm.$reset()&gt;
       &lt;p&gt;Fields with * are required.&lt;/p&gt;
-      &lt;fud-text-field .label=@@t(&quot;Name&quot;) .autocomplete=&quot;name&quot; control=@@visitForm.name&gt;&lt;/fud-text-field&gt;
-      &lt;fud-text-field .label=@@t(&quot;Email&quot;) .type=&quot;email&quot; .autocomplete=&quot;email&quot; control=@@visitForm.email&gt;&lt;/fud-text-field&gt;
-      &lt;fud-text-field .label=@@t(&quot;Day&quot;) .help=@@t(&quot;Saturdays fill up soon.&quot;) control=@@visitForm.day&gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field
+        .label=@@t('Name')
+        .autocomplete=&quot;name&quot;
+        control=@@visitForm.name
+      &gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field
+        .label=@@t('Email')
+        .type=&quot;email&quot;
+        .autocomplete=&quot;email&quot;
+        control=@@visitForm.email
+      &gt;&lt;/fud-text-field&gt;
+      &lt;fud-text-field
+        .label=@@t('Day')
+        .help=@@t('Saturdays fill up soon.')
+        control=@@visitForm.day
+      &gt;&lt;/fud-text-field&gt;
       &lt;div class=&quot;send&quot;&gt;
         &lt;fud-submit&gt;Book&lt;/fud-submit&gt;
         &lt;p role=&quot;status&quot;&gt;@@(visitForm.$sent() ? &quot;Your visit is booked.&quot; : &quot;&quot;)&lt;/p&gt;
       &lt;/div&gt;
-      &lt;fud-summary .label=@@t(&quot;Check this:&quot;) .issues=@@visitForm.$issues()&gt;&lt;/fud-summary&gt;
+      &lt;fud-summary .label=@@t('Check this:') .issues=@@visitForm.$issues()&gt;&lt;/fud-summary&gt;
     &lt;/form&gt;
   &lt;/template&gt;
 &lt;/demo-summary&gt;</code></pre>
@@ -2686,18 +2725,18 @@ put saveSettings
 
 @snippet visitForm() {
   <pre translate="no"><code>form visitForm
-  name  str = &quot;&quot;
-    required       &quot;Write your name.&quot;
+  name   str = &quot;&quot;
+    required  &quot;Write your name.&quot;
   email  str = &quot;&quot;
     required       &quot;Write your email.&quot;
     pattern email  &quot;That does not look like an email.&quot;
-  day  str = &quot;&quot;
-    required       &quot;Say which day you are coming.&quot;
+  day    str = &quot;&quot;
+    required  &quot;Say which day you are coming.&quot;
 
 # Only the server knows which days are taken.
 post bookVisit
   form visitForm
-  fails full 409 &quot;We are full that day. Choose another one.&quot;</code></pre>
+  fails full 409  &quot;We are full that day. Choose another one.&quot;</code></pre>
 }
 
 @snippet contactForm() {
@@ -2844,9 +2883,8 @@ post orderBasket
 @snippet filterForm() {
   <pre translate="no"><code>form filterForm
   validate-on blur input
-
   distance  u16 = 20
-    min 2  &quot;There is nothing that near the beach.&quot;
+    min  2  &quot;There is nothing that near the beach.&quot;
   price     u16[]
 
 type Filter

@@ -2,17 +2,17 @@
   "brandExample.accent.pattern": {
     "3dd68434": {
       "source": "Write its code, as #a9472a.",
+      "translation": "Write its code, as #a9472a.",
       "where": "../../../packages/ui/src/examples/brand.fudapi",
-      "at": 1,
-      "translation": "Write its code, as #a9472a."
+      "at": 1
     }
   },
   "brandExample.accent.required": {
     "c8d10309": {
       "source": "Choose a colour.",
+      "translation": "Choose a colour.",
       "where": "../../../packages/ui/src/examples/brand.fudapi",
-      "at": 0,
-      "translation": "Choose a colour."
+      "at": 0
     }
   }
 }

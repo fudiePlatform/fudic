@@ -2,30 +2,30 @@
   "fud-color": {
     "5e3a6274": {
       "source": "Palette",
+      "translation": "Palette",
       "where": "../../../packages/ui/src/components/forms/fud-color/fud-color.fud",
-      "at": 0,
-      "translation": "Palette"
+      "at": 0
     },
     "4c8a513f": {
       "source": "Palette: {label}",
+      "translation": "Palette: {label}",
       "holes": {
         "label": "label"
       },
       "where": "../../../packages/ui/src/components/forms/fud-color/fud-color.fud",
-      "at": 1,
-      "translation": "Palette: {label}"
+      "at": 1
     },
     "9c767819": {
       "source": "Choose a colour.",
+      "translation": "Choose a colour.",
       "where": "../../../packages/ui/src/components/forms/fud-color/fud-color.fud",
-      "at": 2,
-      "translation": "Choose a colour."
+      "at": 2
     },
     "e13b73a5": {
       "source": "Write its code, as #a9472a.",
+      "translation": "Write its code, as #a9472a.",
       "where": "../../../packages/ui/src/components/forms/fud-color/fud-color.fud",
-      "at": 3,
-      "translation": "Write its code, as #a9472a."
+      "at": 3
     }
   }
 }

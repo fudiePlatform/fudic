@@ -220,6 +220,26 @@ criterion one-too-many-stays-with-its-error-and-it-goes-when-another-is-taken-ou
     described fud-file>input ""
     sends-files fud-file "b.txt, c.txt"
 
+criterion the-ones-too-many-say-how-many-they-are-and-it-follows-the-list
+  given
+    props three
+  when
+    chooses fud-file "a.txt 1, b.txt 2, c.txt 3, d.txt 4"
+    click role:button/"Take out d.txt"
+    chooses fud-file "e.txt 5, f.txt 6"
+    click role:button/"Take out a.txt"
+  then
+    text fud-file>ul "There are 2 too many: the limit is 2."
+
+criterion with-only-one-too-many-it-says-one
+  given
+    props three
+  when
+    chooses fud-file "a.txt 1, b.txt 2, c.txt 3, d.txt 4"
+    click role:button/"Take out d.txt"
+  then
+    text fud-file>ul "There is 1 too many: the limit is 2."
+
 criterion what-the-page-says-goes-away-when-the-files-change
   given
     props error

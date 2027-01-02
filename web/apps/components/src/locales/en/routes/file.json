@@ -2,9 +2,9 @@
   "routes/file.fud": {
     "68316540": {
       "source": "Sin él, <0>.accept</0> son los tipos, como en HTML: <1>image/*,.pdf</1>. <2>.maxSize</2> es lo que pesa cada uno como mucho, <3>5mb</3>, y <4>.max</4>, cuántos caben.",
+      "translation": "Without one, <0>.accept</0> is the types, as in HTML: <1>image/*,.pdf</1>. <2>.maxSize</2> is the most each one weighs, <3>5mb</3>, and <4>.max</4>, how many fit.",
       "where": "src/routes/file.fud",
-      "at": 23,
-      "translation": "Without one, <0>.accept</0> is the types, as in HTML: <1>image/*,.pdf</1>. <2>.maxSize</2> is the most each one weighs, <3>5mb</3>, and <4>.max</4>, how many fit."
+      "at": 23
     },
     "5c3f3aba": {
       "source": "Ficheros · Componentes de Fudic",
@@ -182,9 +182,9 @@
     },
     "62de4f55": {
       "source": "Sus reglas se escriben una vez. Las comprueban el navegador y el servidor, y el campo las usa para decir qué le pasa a cada fichero.",
+      "translation": "Its rules are written once. The browser and the server check them, and the field uses them to say what is wrong with each file.",
       "where": "src/routes/file.fud",
-      "at": 30,
-      "translation": "Its rules are written once. The browser and the server check them, and the field uses them to say what is wrong with each file."
+      "at": 30
     },
     "f22a1c98": {
       "source": "<0>$reset()</0> vacía también la lista.",
@@ -200,9 +200,9 @@
     },
     "a4a1be12": {
       "source": "Aquí los límites van en la etiqueta, y frenan el formulario ellos solos.",
+      "translation": "Here the limits go on the tag, and they stop the form by themselves.",
       "where": "src/routes/file.fud",
-      "at": 33,
-      "translation": "Here the limits go on the tag, and they stop the form by themselves."
+      "at": 33
     },
     "61796cf6": {
       "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto cambian los ficheros.",

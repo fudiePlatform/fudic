@@ -2,69 +2,69 @@
   "fud-select-example": {
     "1bc967dd": {
       "source": "Spain",
+      "translation": "Spain",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 0,
-      "translation": "Spain"
+      "at": 0
     },
     "daca7d3c": {
       "source": "Portugal",
+      "translation": "Portugal",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 1,
-      "translation": "Portugal"
+      "at": 1
     },
     "71c30ad3": {
       "source": "France",
+      "translation": "France",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 2,
-      "translation": "France"
+      "at": 2
     },
     "b0888967": {
       "source": "In the morning",
+      "translation": "In the morning",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 3,
-      "translation": "In the morning"
+      "at": 3
     },
     "18056acb": {
       "source": "In the afternoon",
+      "translation": "In the afternoon",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 4,
-      "translation": "In the afternoon"
+      "at": 4
     },
     "a6243bb6": {
       "source": "Country",
+      "translation": "Country",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 5,
-      "translation": "Country"
+      "at": 5
     },
     "0551e713": {
       "source": "Choose a country",
+      "translation": "Choose a country",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 6,
-      "translation": "Choose a country"
+      "at": 6
     },
     "ffd084da": {
       "source": "Where we send it.",
+      "translation": "Where we send it.",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 7,
-      "translation": "Where we send it."
+      "at": 7
     },
     "ead88060": {
       "source": "Time",
+      "translation": "Time",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 8,
-      "translation": "Time"
+      "at": 8
     },
     "d836755f": {
       "source": "Shop in",
+      "translation": "Shop in",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 9,
-      "translation": "Shop in"
+      "at": 9
     },
     "6d8b941a": {
       "source": "We do not go there yet.",
+      "translation": "We do not go there yet.",
       "where": "../../../packages/ui/src/components/forms/fud-select/fud-select.example.fud",
-      "at": 10,
-      "translation": "We do not go there yet."
+      "at": 10
     }
   }
 }

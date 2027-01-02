@@ -44,9 +44,9 @@
     },
     "430278a2": {
       "source": "Las reglas, una sola vez",
+      "translation": "The rules, only once",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 6,
-      "translation": "The rules, only once"
+      "at": 6
     },
     "67fbf4b7": {
       "source": "El label: shadowrootreferencetarget",
@@ -122,33 +122,33 @@
     },
     "ef40b141": {
       "source": "Si el componente declara una de estas props, el compilador le da lo que dice la regla del campo. La página no la repite:",
+      "translation": "If the component declares one of these props, the compiler gives it what the rule of the field says. The page does not repeat it:",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 20,
-      "translation": "If the component declares one of these props, the compiler gives it what the rule of the field says. The page does not repeat it:"
+      "at": 20
     },
     "2873900b": {
       "source": "<0>required</0>: la regla <1>required</1>, salvo en un <2>bool</2>.",
+      "translation": "<0>required</0>: the rule <1>required</1>, except in a <2>bool</2>.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 21,
-      "translation": "<0>required</0>: the rule <1>required</1>, except in a <2>bool</2>."
+      "at": 21
     },
     "5009483f": {
       "source": "<0>min</0> y <1>max</1>: las de un número. En un <2>str[]</2> o un <3>file[]</3>, <4>max</4> es cuántos caben, su <5>max-length</5>.",
+      "translation": "<0>min</0> and <1>max</1>: the ones of a number. In a <2>str[]</2> or a <3>file[]</3>, <4>max</4> is how many fit, its <5>max-length</5>.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 22,
-      "translation": "<0>min</0> and <1>max</1>: the ones of a number. In a <2>str[]</2> or a <3>file[]</3>, <4>max</4> is how many fit, its <5>max-length</5>."
+      "at": 22
     },
     "7115b67d": {
       "source": "<0>accept</0> y <1>maxSize</1>: las de un fichero. <2>maxSize</2> llega como se escribió, <3>10mb</3>.",
+      "translation": "<0>accept</0> and <1>maxSize</1>: the ones of a file. <2>maxSize</2> comes as it was written, <3>10mb</3>.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 23,
-      "translation": "<0>accept</0> and <1>maxSize</1>: the ones of a file. <2>maxSize</2> comes as it was written, <3>10mb</3>."
+      "at": 23
     },
     "452f582a": {
       "source": "Lo que la página escriba en la etiqueta manda sobre la regla. El formulario tiene que venir del <0>.fudapi</0> que enlaza ese fichero: si llega por una prop, el compilador no ve sus reglas.",
+      "translation": "What the page writes on the tag wins over the rule. The form has to come from the <0>.fudapi</0> that file links: if it comes in a prop, the compiler does not see its rules.",
       "where": "src/routes/docs/forms/form-associated.fud",
-      "at": 24,
-      "translation": "What the page writes on the tag wins over the rule. The form has to come from the <0>.fudapi</0> that file links: if it comes in a prop, the compiler does not see its rules."
+      "at": 24
     },
     "728f4323": {
       "source": "El label: <0>shadowrootreferencetarget</0>",

@@ -115,13 +115,19 @@
       });
   }
 
-  function wrongWith(file: File, at: number) {
+  /** `total` is how many there are: of the ones that do not fit, each says how many they are. */
+  function wrongWith(file: File, at: number, total: number) {
     if (!isAccepted(file)) return t("This type of file does not go here.");
     const limit = maxSize
       ? parseFloat(maxSize) * (BYTES[maxSize.slice(-2).toLowerCase() as keyof typeof BYTES] ?? 1)
       : Infinity;
     if (file.size > limit) return t("It is too big: the limit is {size}.", { size: sizeOf(limit) });
-    if (multiple && max && at >= max) return t("It is one too many: the limit is {n}.", { n: max });
+    if (multiple && max && at >= max) {
+      return t(
+        "{extra, plural, one {There is # too many} other {There are # too many}}: the limit is {n}.",
+        { extra: total - max, n: max },
+      );
+    }
     return "";
   }
 
@@ -137,7 +143,7 @@
         kind: /\.(\w{1,5})$/.exec(file.name)?.[1]?.toUpperCase() ?? "",
         bytes: file.size,
         before: weightOf(next.slice(0, at)),
-        wrong: wrongWith(file, at),
+        wrong: wrongWith(file, at, next.length),
       })),
     );
     weight.set(weightOf(next));

@@ -2,33 +2,33 @@
   "fud-slider": {
     "47d1f549": {
       "source": "From",
+      "translation": "From",
       "where": "../../../packages/ui/src/components/forms/fud-slider/fud-slider.fud",
-      "at": 0,
-      "translation": "From"
+      "at": 0
     },
     "f53b34a4": {
       "source": "From: {label}",
+      "translation": "From: {label}",
       "holes": {
         "label": "label"
       },
       "where": "../../../packages/ui/src/components/forms/fud-slider/fud-slider.fud",
-      "at": 1,
-      "translation": "From: {label}"
+      "at": 1
     },
     "48382a72": {
       "source": "To",
+      "translation": "To",
       "where": "../../../packages/ui/src/components/forms/fud-slider/fud-slider.fud",
-      "at": 2,
-      "translation": "To"
+      "at": 2
     },
     "8937c9b0": {
       "source": "To: {label}",
+      "translation": "To: {label}",
       "holes": {
         "label": "label"
       },
       "where": "../../../packages/ui/src/components/forms/fud-slider/fud-slider.fud",
-      "at": 3,
-      "translation": "To: {label}"
+      "at": 3
     }
   }
 }

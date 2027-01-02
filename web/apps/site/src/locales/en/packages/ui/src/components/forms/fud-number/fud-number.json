@@ -2,72 +2,72 @@
   "fud-number": {
     "8d22a4c0": {
       "source": "Less",
+      "translation": "Less",
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 0,
-      "translation": "Less"
+      "at": 0
     },
     "e2a06811": {
       "source": "Less: {label}",
+      "translation": "Less: {label}",
       "holes": {
         "label": "label"
       },
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 1,
-      "translation": "Less: {label}"
+      "at": 1
     },
     "f1204f55": {
       "source": "More",
+      "translation": "More",
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 2,
-      "translation": "More"
+      "at": 2
     },
     "553f003f": {
       "source": "More: {label}",
+      "translation": "More: {label}",
       "holes": {
         "label": "label"
       },
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 3,
-      "translation": "More: {label}"
+      "at": 3
     },
     "5603c95a": {
       "source": "Fill in this field.",
+      "translation": "Fill in this field.",
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 4,
-      "translation": "Fill in this field."
+      "at": 4
     },
     "3aefa553": {
       "source": "Write a number.",
+      "translation": "Write a number.",
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 5,
-      "translation": "Write a number."
+      "at": 5
     },
     "f1905228": {
       "source": "The minimum is {n}.",
+      "translation": "The minimum is {n}.",
       "holes": {
         "n": "min"
       },
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 6,
-      "translation": "The minimum is {n}."
+      "at": 6
     },
     "c28848bf": {
       "source": "The maximum is {n}.",
+      "translation": "The maximum is {n}.",
       "holes": {
         "n": "max"
       },
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 7,
-      "translation": "The maximum is {n}."
+      "at": 7
     },
     "3174551d": {
       "source": "It goes in steps of {n}.",
+      "translation": "It goes in steps of {n}.",
       "holes": {
         "n": "step"
       },
       "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
-      "at": 8,
-      "translation": "It goes in steps of {n}."
+      "at": 8
     }
   }
 }

@@ -2,12 +2,12 @@
   "fud-code-example": {
     "11c62cea": {
       "source": "The code is {code}.",
+      "translation": "The code is {code}.",
       "holes": {
         "code": "code"
       },
       "where": "../../../packages/ui/src/components/forms/fud-code/fud-code.example.fud",
-      "at": 0,
-      "translation": "The code is {code}."
+      "at": 0
     }
   }
 }

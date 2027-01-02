@@ -37,7 +37,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-fieldset` | aprobados (6) | aprobado | sí |
 | `fud-search` | aprobados (26) | aprobado | sí |
 | `fud-code` | aprobados (28) | aprobado | sí |
-| `fud-file` | aprobados (29) | aprobado | sí |
+| `fud-file` | aprobados (31) | aprobado | sí |
 
 **Resuelto, el formulario con datos de `load`** (PR 18, 2026-12-30): sale pintado con ellos del servidor, sin tocar los componentes. O `load` devuelve
 el formulario, o la página se lo da con `$set`. El ejemplo está en `examples/basic` (`/usuarios/1` y `/usuarios/1/datos`).

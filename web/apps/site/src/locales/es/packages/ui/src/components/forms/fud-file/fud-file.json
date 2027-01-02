@@ -15,10 +15,11 @@
       "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
       "at": 1
     },
-    "c2655cf8": {
-      "source": "It is one too many: the limit is {n}.",
-      "translation": "Sobra uno: el límite es {n}.",
+    "1ae31225": {
+      "source": "{extra, plural, one {There is # too many} other {There are # too many}}: the limit is {n}.",
+      "translation": "{extra, plural, one {Sobra #} other {Sobran #}}: el límite es {n}.",
       "holes": {
+        "extra": "total - max",
         "n": "max"
       },
       "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
