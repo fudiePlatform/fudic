@@ -15,6 +15,39 @@ describe('criterion 1 — idempotence', () => {
   });
 });
 
+describe('a comment of several lines', () => {
+  const STYLED = `<head>
+  <style>
+    /* The first line,
+       and the second under it. */
+    .a {
+      /* Inside a rule,
+         the same. */
+      color: red;
+    }
+    @media print {
+      .a {
+        /* And deeper,
+           too. */
+        color: black;
+      }
+    }
+  </style>
+</head>
+
+<ui-a>
+  <template shadowrootmode="open"><p>a</p></template>
+</ui-a>
+`;
+
+  it('in a style stays where it is, however many times it is saved', async () => {
+    const once = await format(STYLED);
+    expect(once.ok && once.text).toContain(STYLED.slice(STYLED.indexOf('    /* The'), STYLED.indexOf('  </style>')));
+    const twice = await format(once.ok ? once.text : '');
+    expect(twice.ok && twice.text).toBe(once.ok && once.text);
+  });
+});
+
 describe('criterion 4 — stability over an already formatted file', () => {
   it.each(corpus)('$name comes back unchanged once it is in canonical form', async (fixture) => {
     // This is what `fudic fmt --check` exits zero on: the second pass has nothing to say.

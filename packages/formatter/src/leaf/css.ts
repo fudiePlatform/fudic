@@ -10,6 +10,7 @@ import type { Diagnostic, Span, StyleNode } from '@fudic/compiler';
 import { FUD0480 } from '@fudic/diagnostics';
 import type { ResolvedOptions } from '../types.js';
 import type { LeafEngine } from './engine.js';
+import { dedent } from './js.js';
 
 /** The body, formatted or verbatim, plus the note that says which. */
 export interface CssLeafResult {
@@ -34,8 +35,10 @@ export async function formatStyleBody(
   const verbatim = source.slice(span.start, span.end);
   if (verbatim.trim() === '') return { text: verbatim };
 
+  // Dedented before, as a fragment of `@code` is: the engine copies the lines of a comment as they are,
+  // and with the indentation of the `<style>` still on them they would go further right on every save.
   const out = await engine.format(
-    { language: 'css', source: verbatim, indentColumns, singleQuote: false, singleLine: false },
+    { language: 'css', source: dedent(verbatim), indentColumns, singleQuote: false, singleLine: false },
     options,
   );
   if (!out.ok) return { text: verbatim, note: FUD0480({ span }) };
