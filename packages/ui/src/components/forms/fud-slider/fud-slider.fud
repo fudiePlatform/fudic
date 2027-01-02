@@ -81,15 +81,21 @@
     // Pressed before this code came, the browser is already moving that handle.
     if (event.composedPath()[0] !== track) return;
     event.preventDefault();
+    begin(event);
+  }
+
+  /** With the end that had it, or else the nearest. */
+  function begin(event: MouseEvent, had?: HTMLInputElement) {
+    if (track === null || low === null || high === null) return;
     const box = track.getBoundingClientRect();
     const to = under(event, box, track.matches(":dir(rtl)"));
     const from = Number(low.value);
     const until = Number(high.value);
-    const near = Math.abs(to - from) < Math.abs(to - until) ? low : high;
+    const near = had ?? (Math.abs(to - from) < Math.abs(to - until) ? low : high);
     const away = Number(near.value) - to;
     const finger = (22 / (box.width - 2 * HALF)) * (max - min);
-    gap = Math.abs(away) <= finger ? away : 0;
-    moving = from === until ? null : near;
+    gap = had === undefined && Math.abs(away) <= finger ? away : 0;
+    moving = had === undefined && from === until ? null : near;
     before = `${from} ${until}`;
     dragging = true;
     (moving ?? high).focus();
@@ -103,13 +109,37 @@
     if (dragging && track !== null) track.setPointerCapture(event.pointerId);
   }
 
-  /** A press made before this code came is heard only here, when it is over. */
+  /**
+   * A press made before this code came is heard only here, when it is over. It may be told late, with
+   * the next one already under way: that one goes on as if nothing had been said.
+   */
   function press(event: MouseEvent) {
-    if (!heard) {
-      take(event);
-      drop();
-    }
-    heard = false;
+    const known = event.isTrusted ? heard : dragging;
+    if (event.isTrusted) heard = false;
+    if (known) return;
+    take(event);
+    drop();
+  }
+
+  /**
+   * The press was made before this code came, and the browser has let go of the handle since: Firefox
+   * does when the pointer is no longer on it. It goes on with the one it had, that is still pressed.
+   */
+  function resume(event: PointerEvent) {
+    if (!range || heard || track === null || low === null || high === null || low.disabled) return;
+    if (event.buttons !== 1 || event.composedPath()[0] !== track || !track.matches(":active"))
+      return;
+    begin(
+      event,
+      [low, high].find((end) => end.matches(":active")),
+    );
+    heard = true;
+    track.setPointerCapture(event.pointerId);
+  }
+
+  function follow(event: PointerEvent) {
+    if (dragging) drag(event);
+    else resume(event);
   }
 
   function drag(event: MouseEvent) {
@@ -123,19 +153,22 @@
     const last = moving.value;
     // The browser leaves it in the nearest step, and inside its limits.
     moving.value = String(to);
-    if (moving.value !== last) moving.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    if (moving.value !== last)
+      moving.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
   }
 
   /** What is done in the second end is said by the first, that is the field: the form and the page hear one. */
   function tell(event: Event) {
     event.stopPropagation();
-    if (low !== null) low.dispatchEvent(new Event(event.type, { bubbles: true, composed: event.type === "input" }));
+    if (low !== null)
+      low.dispatchEvent(new Event(event.type, { bubbles: true, composed: event.type === "input" }));
   }
 
   function drop() {
     if (!dragging || low === null || high === null) return;
     dragging = false;
-    if (before !== `${low.value} ${high.value}`) (moving ?? high).dispatchEvent(new Event("change", { bubbles: true }));
+    if (before !== `${low.value} ${high.value}`)
+      (moving ?? high).dispatchEvent(new Event("change", { bubbles: true }));
   }
 }
 
@@ -217,7 +250,12 @@
       box-sizing: border-box;
       inline-size: 1.5rem;
       block-size: 1.5rem;
-      background: radial-gradient(closest-side, var(--guide-surface) 72%, var(--fill) 76% 96%, transparent);
+      background: radial-gradient(
+        closest-side,
+        var(--guide-surface) 72%,
+        var(--fill) 76% 96%,
+        transparent
+      );
       border: 0;
       border-radius: 0;
       border-image: var(--cover) 0 1 / 0.5625rem 100vw / 0 100vw;
@@ -226,7 +264,12 @@
       box-sizing: border-box;
       inline-size: 1.5rem;
       block-size: 1.5rem;
-      background: radial-gradient(closest-side, var(--guide-surface) 72%, var(--fill) 76% 96%, transparent);
+      background: radial-gradient(
+        closest-side,
+        var(--guide-surface) 72%,
+        var(--fill) 76% 96%,
+        transparent
+      );
       border: 0;
       border-radius: 0;
       border-image: var(--cover) 0 1 / 0.5625rem 100vw / 0 100vw;
@@ -241,10 +284,22 @@
     }
     /* The ring goes inside the handle: at the ends there is no room out of it. */
     input:focus-visible::-webkit-slider-thumb {
-      background: radial-gradient(closest-side, var(--fill) 46%, var(--guide-surface) 50% 66%, var(--guide-focus) 70% 96%, transparent);
+      background: radial-gradient(
+        closest-side,
+        var(--fill) 46%,
+        var(--guide-surface) 50% 66%,
+        var(--guide-focus) 70% 96%,
+        transparent
+      );
     }
     input:focus-visible::-moz-range-thumb {
-      background: radial-gradient(closest-side, var(--fill) 46%, var(--guide-surface) 50% 66%, var(--guide-focus) 70% 96%, transparent);
+      background: radial-gradient(
+        closest-side,
+        var(--fill) 46%,
+        var(--guide-surface) 50% 66%,
+        var(--guide-focus) 70% 96%,
+        transparent
+      );
     }
     /* With two, the bar takes the press and gives it to the nearest. */
     .both {
@@ -257,11 +312,12 @@
     .both input {
       pointer-events: none;
     }
-    /* Until its code comes, the browser moves the handles, and the one that has room to move is over the other. */
-    .both input:not([data-ready])::-webkit-slider-thumb {
+    /* Until its code comes, the browser moves the handles, and the one that has room to move is over the other.
+       It goes on with the one that is pressed when it comes: Firefox would leave it where it was. */
+    .both input:is(:not([data-ready]), :active)::-webkit-slider-thumb {
       pointer-events: auto;
     }
-    .both input:not([data-ready])::-moz-range-thumb {
+    .both input:is(:not([data-ready]), :active)::-moz-range-thumb {
       pointer-events: auto;
     }
     .front {
@@ -277,10 +333,49 @@
     input:disabled {
       cursor: not-allowed;
     }
+    /* High contrast takes away every picture of a background and leaves the colours of the system. What
+       is left is empty, between the two edges of the bar. */
     @media (forced-colors: active) {
       .track {
-        --rest: GrayText;
-        --fill: Highlight;
+        --rest: Canvas;
+        --ink: CanvasText;
+      }
+      .track:has(:disabled) {
+        --ink: GrayText;
+      }
+      .track::before {
+        box-sizing: border-box;
+        block-size: 0.5rem;
+        background: var(--ink);
+        border: solid var(--ink);
+        border-width: 1px 0;
+      }
+      input::-webkit-slider-thumb,
+      input:is(:hover, :active, :focus-visible)::-webkit-slider-thumb {
+        background: var(--ink);
+        border-radius: 50%;
+      }
+      input::-moz-range-thumb,
+      input:is(:hover, :active, :focus-visible)::-moz-range-thumb {
+        background: var(--ink);
+        border-radius: 50%;
+      }
+      /* Firefox takes away what covers the rest too, and has a part for what is filled: with two ends,
+         the first one empties what the second has filled before it. */
+      @supports selector(::-moz-range-progress) {
+        .track::before {
+          background: Canvas;
+        }
+        input::-moz-range-progress {
+          block-size: 0.375rem;
+          background: var(--ink);
+        }
+        .both .low {
+          z-index: 1;
+        }
+        .both .low::-moz-range-progress {
+          background: Canvas;
+        }
       }
     }
   </style>
@@ -297,23 +392,27 @@
       @if (label !== undefined) {
         <label id="name" for="field" class="name" part="label">@label</label>
       }
-      <data class="value" part="value" aria-hidden="true" data-shown=@unit>@(`${value}${unit === "" ? "" : ` ${unit}`}${range ? ` – ${end}${unit === "" ? "" : ` ${unit}`}` : ""}`)</data>
+      <data
+        class="value"
+        part="value"
+        aria-hidden="true"
+        data-shown=@unit>@(`${value}${unit === "" ? "" : ` ${unit}`}${range ? ` – ${end}${unit === "" ? "" : ` ${unit}`}` : ""}`)</data>
     </div>
     <div
       ref=@track
-      class=@(range ? "track both" : "track")
+      class=@(range ? 'track both' : 'track')
       part="track"
-      role=@(range ? "group" : undefined)
-      aria-labelledby=@(range && label !== undefined ? "name" : undefined)
+      role=@(range ? 'group' : undefined)
+      aria-labelledby=@(range && label !== undefined ? 'name' : undefined)
       @click=@press
       @pointerdown=@grab
-      @pointermove=@drag
+      @pointermove=@follow
       @pointerup=@drop
       @pointercancel=@drop>
       <input
         ref=@low
         id="field"
-        class=@(range && value - min > max - value ? "low front" : "low")
+        class=@(range && value - min > max - value ? 'low front' : 'low')
         part="input"
         type="range"
         data-ranges
@@ -322,9 +421,9 @@
         step=@step
         value=@value
         disabled=@disabled
-        aria-valuetext=@(ctrl !== undefined || unit === "" ? undefined : `${value} ${unit}`)
-        aria-label=@(!range ? undefined : label === undefined ? t("From") : t("From: {label}", { label }))
-        aria-invalid=@(error !== undefined && error !== "" ? "true" : undefined)
+        aria-valuetext=@(ctrl !== undefined || unit === '' ? undefined : `${value} ${unit}`)
+        aria-label=@(!range ? undefined : label === undefined ? t('From') : t('From: {label}', { label }))
+        aria-invalid=@(error !== undefined && error !== '' ? 'true' : undefined)
         aria-describedby="help said"
         control=@ctrl>
       <input
@@ -338,8 +437,8 @@
         step=@step
         value=@end
         disabled=@disabled
-        aria-valuetext=@(ctrl !== undefined || unit === "" ? undefined : `${end} ${unit}`)
-        aria-label=@(label === undefined ? t("To") : t("To: {label}", { label }))
+        aria-valuetext=@(ctrl !== undefined || unit === '' ? undefined : `${end} ${unit}`)
+        aria-label=@(label === undefined ? t('To') : t('To: {label}', { label }))
         aria-describedby="help said"
         @input=@tell
         @change=@tell

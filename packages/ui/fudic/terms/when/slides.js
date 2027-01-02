@@ -22,7 +22,7 @@ export async function run(ctx, { target, from, to }) {
   const box = await track.boundingBox();
   const at = (part) => box.x + HALF + Number(part) * (box.width - 2 * HALF);
   const y = box.y + box.height / 2;
-  await ctx.act(ctx.page.locator('body'), async () => {
+  await ctx.act(ctx.locate(String(target)), async () => {
     await mouse.move(at(from), y);
     await mouse.down();
     await mouse.move(at(to), y, { steps: 10 });
