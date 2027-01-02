@@ -35,6 +35,12 @@ const SPEC_PACKAGES = new Set(['@fudic/ui']);
  */
 const CRITERIA_PER_MACHINE = 500;
 
+/**
+ * How many criteria a machine runs at once. Two is for a person who waits for one; here the whole run
+ * counts, and on these machines it ends sooner with four, WebKit's by a third.
+ */
+const CRITERIA_AT_ONCE = 4;
+
 /** The browsers the criteria run in: the runner's Chrome, and the two Playwright downloads. */
 const SPEC_BROWSERS = ['chrome', 'firefox', 'webkit'];
 
@@ -130,7 +136,7 @@ function e2eParts(name, dir) {
   if (SPEC_PACKAGES.has(name)) {
     const parts = specParts(dir);
     return SPEC_BROWSERS.flatMap((browser) =>
-      parts.map((specs, at) => ({ args: `${specs.join(' ')} --browser ${browser}`, browser, label: `${name} ${browser} ${at + 1}/${parts.length}` })),
+      parts.map((specs, at) => ({ args: `${specs.join(' ')} --browser ${browser} --workers ${CRITERIA_AT_ONCE}`, browser, label: `${name} ${browser} ${at + 1}/${parts.length}` })),
     );
   }
   return (E2E_PARTS[name] ?? ['']).map((args) => ({
