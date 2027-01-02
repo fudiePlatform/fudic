@@ -1881,7 +1881,7 @@
 <ul><li><code>label</code></li><li><code>value</code></li><li><code>track</code></li><li><code>input</code></li><li><code>help</code></li><li><code>error</code></li></ul>
 
 <h2 id="tokens">Tokens</h2>
-<ul><li><code>--guide-line</code></li><li><code>--guide-accent</code></li><li><code>--guide-space-3</code></li><li><code>--guide-weight-bold</code></li><li><code>--fill</code></li><li><code>--rest</code></li><li><code>--guide-surface</code></li><li><code>--cover</code></li><li><code>--guide-focus</code></li><li><code>--guide-danger</code></li><li><code>--guide-muted</code></li></ul>
+<ul><li><code>--guide-line</code></li><li><code>--guide-accent</code></li><li><code>--guide-space-3</code></li><li><code>--guide-weight-bold</code></li><li><code>--fill</code></li><li><code>--rest</code></li><li><code>--guide-surface</code></li><li><code>--cover</code></li><li><code>--guide-focus</code></li><li><code>--guide-danger</code></li><li><code>--guide-muted</code></li><li><code>--ink</code></li></ul>
   </div>
 }
 

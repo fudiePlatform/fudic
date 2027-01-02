@@ -17,13 +17,46 @@
 <fud-slider-example>
   <template shadowrootmode="open">
     <form control=@searchExample>
-      <fud-slider .label="Distance" .max=@(50) .unit="km" .help="From where you are, up to 50 km." control=@searchExample.distance></fud-slider>
-      <fud-slider .label="Price" .range=@(true) .max=@(200) .step=@(5) .value=@(20) .end=@(80) .unit="€" .help="Of each night, up to 200 €." control=@searchExample.price></fud-slider>
+      <fud-slider
+        .label="Distance"
+        .max=@(50)
+        .unit="km"
+        .help="From where you are, up to 50 km."
+        control=@searchExample.distance
+      ></fud-slider>
+      <fud-slider
+        .label="Price"
+        .range=@(true)
+        .max=@(200)
+        .step=@(5)
+        .value=@(20)
+        .end=@(80)
+        .unit="€"
+        .help="Of each night, up to 200 €."
+        control=@searchExample.price
+      ></fud-slider>
     </form>
     <form>
       <fud-slider name="volume" .label="Volume" .value=@(40) .unit="%"></fud-slider>
-      <fud-slider name="hours" .label="Hours" .range=@(true) .min=@(8) .max=@(22) .step=@(0.5) .value=@(10) .end=@(14)></fud-slider>
-      <fud-slider name="budget" .label="Budget" .max=@(5000) .step=@(100) .value=@(1200) .unit="€" .error="We have nothing for that."></fud-slider>
+      <fud-slider
+        name="hours"
+        .label="Hours"
+        .range=@(true)
+        .min=@(8)
+        .max=@(22)
+        .step=@(0.5)
+        .value=@(10)
+        .end=@(14)
+      ></fud-slider>
+      <fud-slider
+        name="budget"
+        .label="Budget"
+        .max=@(5000)
+        .step=@(100)
+        .value=@(1200)
+        .unit="€"
+        .error="We have nothing for that."
+      ></fud-slider>
       <fud-slider .label="Brightness" .value=@(70) .unit="%" .disabled=@(true)></fud-slider>
     </form>
   </template>

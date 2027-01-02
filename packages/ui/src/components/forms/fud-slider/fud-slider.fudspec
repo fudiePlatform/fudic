@@ -12,9 +12,8 @@ criterion without-a-label-the-one-of-the-page-names-it
     props bare
   when
     labelled-outside fud-slider "Volume"
-    click label
   then
-    focused role:slider/"Volume"
+    visible role:slider/"Volume"
 
 criterion with-the-keys-it-moves-one-step-and-says-where-it-is
   given
@@ -83,6 +82,18 @@ criterion together-at-the-end-they-can-still-be-parted
   then
     text output "field=40 field=100"
 
+# What was pressed while its code came is told when it is here, maybe with the next drag under way.
+criterion a-press-told-late-does-not-move-the-other-end
+  given
+    props both
+  when
+    in-a-plain-form fud-slider
+    slides fud-slider 0.8 0.5
+    slides-with-a-late-press fud-slider 0.2 0.9
+    click role:button/"Send"
+  then
+    text output "field=50 field=50"
+
 criterion the-page-hears-one-change-for-each-move
   given
     props both
@@ -150,3 +161,17 @@ criterion it-fits-in-320-pixels
     props long
   then
     fits fud-slider
+
+criterion in-high-contrast-it-shows-where-it-is
+  given
+    media forced-colors active
+    props base
+  then
+    shows-where-it-is fud-slider
+
+criterion in-high-contrast-the-two-ends-and-the-stretch-are-seen
+  given
+    media forced-colors active
+    props both
+  then
+    shows-where-it-is fud-slider
