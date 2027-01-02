@@ -334,6 +334,13 @@ describe('§6.7.3 — then, with the evidence of SDD-64 §4.2', () => {
     expect(await run('then', name, { target: 'ui-b', px: 1 })).toEqual({ pass: false, evidence: ev('at least 1px', 'not rendered') });
   });
 
+  it.each(['min-height', 'min-width'] as const)('%s: what Firefox loses measuring is not a smaller element, and a tenth of a pixel is', async (name) => {
+    const { run: term } = await load('then', name);
+    const measured = (size: number) => ({ locate: () => ({ count: async () => 1, boundingBox: async () => ({ x: 0, y: 0, width: size, height: size }) }) }) as never;
+    expect(await term(measured(15.999999046325684), { target: 'ui-a', px: 16 })).toEqual({ pass: true, evidence: ev('at least 16px', '16px') });
+    expect(await term(measured(15.9), { target: 'ui-a', px: 16 })).toEqual({ pass: false, evidence: ev('at least 16px', '15.9px') });
+  });
+
   it.each(VOCABULARY.then)('%s answers Evidence of text, never a bare sentence (SDD-64 §3.3)', async (name) => {
     await page.setContent('<ui-a style="display:block;width:4px;height:4px">a</ui-a>');
     const args = { target: 'ui-a', expected: 'a', attribute: 'id', px: 1, slot: 'default', n: 1, code: 200, fn: 'save', times: 1, field: 'id', name: 'x', value: 'a' };
