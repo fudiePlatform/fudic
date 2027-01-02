@@ -263,6 +263,11 @@ export interface NeutralStatement {
    * module instead — which is fetched only when somebody on that route injects.
    */
   readonly provides: boolean;
+  /**
+   * The server's half of a line that declares a reactive beside something else, `const k = 2, n =
+   * signal(k)`: the browser has that line whole among its own statements, and does not run this one.
+   */
+  readonly half?: true;
 }
 
 /** `personForm.$set(data.person)` at the top level: what the server fills the form with to paint. */
@@ -672,6 +677,8 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
   // is spliced (`inject(` → `injectFrom($ioc, `), so it cannot be sliced before the pass that
   // finds those calls has run.
   const neutralKept: { readonly stmt: OxcNode; readonly remaining?: readonly OxcNode[] }[] = [];
+  /** The lines both sides have: see `NeutralStatement.half`. */
+  const halves = new Set<OxcNode>();
   // The `@code` is browser code, all of it (SDD-60 §4.8): what the markup reads goes to the
   // cut, which both sides evaluate; everything else to the client's. A layout has no cut: its
   // `@code` only declares props, and whatever else it holds is `FUD0700`'s to say.
@@ -712,6 +719,10 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
       if (zone === 'client') {
         clientStatements.push(stmt);
         continue;
+      }
+      if (sliced && signals.length > reactives) {
+        halves.add(stmt);
+        clientStatements.push(stmt);
       }
       neutralStatements.push(stmt);
       neutralKept.push(remaining === undefined ? { stmt } : { stmt, remaining });
@@ -767,7 +778,7 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
     const imports = importSources(allStatements);
     const scan = { bindings, imports, source, map, out: di };
     collectDiCalls(neutralStatements, { ...scan, zone: 'neutral' });
-    collectDiCalls(clientStatements, { ...scan, zone: 'client' });
+    collectDiCalls(clientStatements.filter((stmt) => !halves.has(stmt)), { ...scan, zone: 'client' });
     checkDuplicateProviders(di, own);
   }
   const diEdits = di.map(rewriteOf);
@@ -779,15 +790,16 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
     const one = neutralStatement(entry.stmt, entry.remaining, source, map, diEdits, rewritten);
     return one === undefined
       ? []
-      : [{ ...one, provides: holdsDi(entry.stmt, map, di, 'neutral', 'provide') }];
+      : [{ ...one, provides: holdsDi(entry.stmt, map, di, 'neutral', 'provide'), ...(halves.has(entry.stmt) ? { half: true as const } : {}) }];
   });
 
+  const propsEdits = clientStatements.flatMap((stmt) => withoutProps(stmt, map));
   for (const stmt of clientStatements) {
     // A `provide` the cut did not take (under another name, inside an `if`) is not part of
     // the chunk: it belongs to the IoC module like every other registration, and `$own` — the container it registers into —
     // does not exist on this side at all.
     if (holdsDi(stmt, map, di, 'client', 'provide')) continue;
-    readClientStatement(stmt, source, map, client, emitCalls, cellReads, [...diEdits, ...hookEdits]);
+    readClientStatement(stmt, source, map, client, emitCalls, cellReads, [...diEdits, ...hookEdits, ...propsEdits]);
   }
 
   return {
@@ -1253,6 +1265,19 @@ function readClientStatement(
   const { text, splices } = applyEdits(source.slice(start, end), start, edits);
   if (is(stmt, 'ImportDeclaration')) client.imports.push(text);
   else client.body.push({ text, at: start, anchors: anchorsOf(source, start, end, splices), splices });
+}
+
+/** Takes `{ … } = props<T>()` out of a line that declares more: the emit writes the props itself. */
+function withoutProps(stmt: OxcNode, map: MapOffset): readonly Edit[] {
+  if (stmt.type !== 'VariableDeclaration') return [];
+  const all = stmt['declarations'] as readonly OxcNode[];
+  return all.flatMap((decl, i) => {
+    if (!calls(decl['init'] as OxcNode | null, 'props')) return [];
+    // With the comma that follows it, or the one before when it is the last.
+    const next = all[i + 1];
+    const from = map(next === undefined && i > 0 ? all[i - 1]!.end : decl.start);
+    return [{ at: from, remove: map(next?.start ?? decl.end) - from, text: '' }];
+  });
 }
 
 /**

@@ -767,12 +767,15 @@ export function authorCode(
 ): readonly MappedPart[] {
   const parts = [
     ...neutral
-      .filter((s) => !s.hoisted && !s.provides)
+      .filter(runsHere)
       .map((s): MappedPart => ({ text: s.text, src: s.at, anchors: s.anchors })),
     ...body.map((s): MappedPart => ({ text: clientText(s), src: s.at, anchors: s.anchors })),
   ];
   return parts.toSorted((a, b) => a.src - b.src);
 }
+
+/** Whether a line of the neutral zone runs in the browser too. */
+const runsHere = (s: Pick<NeutralStatement, 'hoisted' | 'provides' | 'half'>): boolean => !s.hoisted && !s.provides && s.half !== true;
 
 /**
  * Whether the factory runs code its author wrote: a neutral line that runs here, or a
@@ -780,10 +783,10 @@ export function authorCode(
  * stop with the component (SDD-68 §4.6) — the rest of the factory creates neither.
  */
 export function ownsCode(
-  neutral: readonly { readonly hoisted: boolean; readonly provides: boolean }[],
+  neutral: readonly Pick<NeutralStatement, 'hoisted' | 'provides' | 'half'>[],
   body: readonly unknown[],
 ): boolean {
-  return body.length > 0 || neutral.some((s) => !s.hoisted && !s.provides);
+  return body.length > 0 || neutral.some(runsHere);
 }
 
 /**

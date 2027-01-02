@@ -97,3 +97,18 @@ describe('nobody else pays for it', () => {
     expect(emitted(code, view)).not.toContain('$in');
   });
 });
+
+describe('a declaration that shares its line', () => {
+  const INJECT = '  import { inject } from "@fudic/di";\n';
+  it.each([
+    ['with an injected service', `${INJECT}  const cart = inject(Cart), total = computed(() => cart.n() * 2);`, '@total()', ['cart = injectFrom($ioc, Cart)', 'total = computed(() => cart.n() * 2)']],
+    ['with a constant', '  const k = 2, n = signal(1), twice = computed(() => n() * k);', '@twice() @k', ['k = 2', 'n = signal(1)', 'twice = computed(() => n() * k)']],
+    ['with the props, first', '  const { a } = props<{ a: number }>(), twice = computed(() => a * 2);', '@twice()', ['twice = computed(() => ($in(), (() => a * 2)()))']],
+    ['with the props, last', '  const n = signal(1), { a } = props<{ a: number }>();', '@n() @a', ['n = signal(1)']],
+    ['with the props, in the middle', '  const k = 2, { a } = props<{ a: number }>(), n = signal(k);', '@n() @a', ['k = 2', 'n = signal(k)']],
+  ])('%s, is whole in the browser, and once', (_what, code, view, declared) => {
+    const js = emitted(code, `<p>${view}</p>`);
+    for (const one of declared) expect(js.split(one)).toHaveLength(2);
+    expect(js).not.toContain('props<');
+  });
+});
