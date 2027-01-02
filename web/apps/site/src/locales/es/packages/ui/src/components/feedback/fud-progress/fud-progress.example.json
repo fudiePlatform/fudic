@@ -1,0 +1,22 @@
+{
+  "fud-progress-example": {
+    "2af167c7": {
+      "source": "Uploading invoice.pdf",
+      "translation": "Subiendo factura.pdf",
+      "where": "../../../packages/ui/src/components/feedback/fud-progress/fud-progress.example.fud",
+      "at": 0
+    },
+    "03bc45d0": {
+      "source": "Preparing the report",
+      "translation": "Preparando el informe",
+      "where": "../../../packages/ui/src/components/feedback/fud-progress/fud-progress.example.fud",
+      "at": 1
+    },
+    "1866ca8e": {
+      "source": "Photos, 3 of 4",
+      "translation": "Fotos, 3 de 4",
+      "where": "../../../packages/ui/src/components/feedback/fud-progress/fud-progress.example.fud",
+      "at": 2
+    }
+  }
+}

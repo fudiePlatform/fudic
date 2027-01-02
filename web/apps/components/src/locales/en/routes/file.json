@@ -1,0 +1,262 @@
+{
+  "routes/file.fud": {
+    "68316540": {
+      "source": "Sin él, <0>.accept</0> son los tipos, como en HTML: <1>image/*,.pdf</1>. <2>.maxSize</2> es lo que pesa cada uno como mucho, <3>5mb</3>, y <4>.max</4>, cuántos caben.",
+      "translation": "Without one, <0>.accept</0> is the types, as in HTML: <1>image/*,.pdf</1>. <2>.maxSize</2> is the most each one weighs, <3>5mb</3>, and <4>.max</4>, how many fit.",
+      "where": "src/routes/file.fud",
+      "at": 23
+    },
+    "5c3f3aba": {
+      "source": "Ficheros · Componentes de Fudic",
+      "translation": "Files · Fudic components",
+      "where": "src/routes/file.fud",
+      "at": 0
+    },
+    "484444a6": {
+      "source": "El campo de ficheros de Fudic: se eligen o se sueltan encima, cada uno con su miniatura, su error si no vale y su barra mientras sube.",
+      "translation": "Fudic's file field: choose files or drop them on it, each with its picture, its error when it does not go, and its bar while it goes up.",
+      "where": "src/routes/file.fud",
+      "at": 1
+    },
+    "55aae77f": {
+      "source": "Uno o varios ficheros, con su miniatura y lo que llevan subido.",
+      "translation": "One file or several, with their pictures and how much of them has gone up.",
+      "where": "src/routes/file.fud",
+      "at": 2
+    },
+    "9e329220": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/file.fud",
+      "at": 3
+    },
+    "a6138718": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/file.fud",
+      "at": 4
+    },
+    "234f810e": {
+      "source": "Uno o varios",
+      "translation": "One or several",
+      "where": "src/routes/file.fud",
+      "at": 5
+    },
+    "d5b11952": {
+      "source": "Los límites",
+      "translation": "The limits",
+      "where": "src/routes/file.fud",
+      "at": 6
+    },
+    "35fc2574": {
+      "source": "Mientras suben",
+      "translation": "While they go up",
+      "where": "src/routes/file.fud",
+      "at": 7
+    },
+    "16e28569": {
+      "source": "Con un formulario de fudic",
+      "translation": "With a fudic form",
+      "where": "src/routes/file.fud",
+      "at": 8
+    },
+    "d09fa872": {
+      "source": "Sin él",
+      "translation": "Without one",
+      "where": "src/routes/file.fud",
+      "at": 9
+    },
+    "85008e10": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/file.fud",
+      "at": 10
+    },
+    "dac8fe97": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/file.fud",
+      "at": 11
+    },
+    "6a93b8ef": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/file.fud",
+      "at": 12
+    },
+    "2777daa5": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/file.fud",
+      "at": 13
+    },
+    "b8a90e36": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/file.fud",
+      "at": 14
+    },
+    "f2e376e0": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/file.fud",
+      "at": 15
+    },
+    "bc74605d": {
+      "source": "Ficheros",
+      "translation": "Files",
+      "where": "src/routes/file.fud",
+      "at": 16
+    },
+    "21cf6af3": {
+      "source": "Uno o varios, elegidos o soltados encima, con su miniatura y lo que llevan subido.",
+      "translation": "One or several, chosen or dropped on it, with their pictures and how much of them has gone up.",
+      "where": "src/routes/file.fud",
+      "at": 17
+    },
+    "0d4d0c78": {
+      "source": "Añade unas fotos y envíalas: cada una enseña su barra, y al llegar la lista se vacía. El servidor tarda un segundo a propósito, y no guarda nada.",
+      "translation": "Add some photos and send them: each one shows its bar, and when they arrive the list is emptied. The server takes a second on purpose, and it keeps nothing.",
+      "where": "src/routes/file.fud",
+      "at": 18
+    },
+    "02f016a4": {
+      "source": "Sin más, guarda uno: elegir otro lo sustituye.",
+      "translation": "By itself, it holds one: choosing another takes its place.",
+      "where": "src/routes/file.fud",
+      "at": 19
+    },
+    "9e3071e5": {
+      "source": "Con <0>.multiple=true</0>, elegir otra vez suma. El mismo fichero dos veces sale una.",
+      "translation": "With <0>.multiple=true</0>, choosing again adds to them. The same file twice is there once.",
+      "where": "src/routes/file.fud",
+      "at": 20
+    },
+    "fcddc401": {
+      "source": "Una imagen se ve entera. De lo demás se dice qué es: <0>PDF</0>, <1>DOCX</1>.",
+      "translation": "An image is seen whole. Anything else says what it is: <0>PDF</0>, <1>DOCX</1>.",
+      "where": "src/routes/file.fud",
+      "at": 21
+    },
+    "7804ff99": {
+      "source": "Con un formulario de fudic no se escriben aquí: son las reglas de <0>su <1>.fudapi</1></0>, y el campo las conoce.",
+      "translation": "With a fudic form they are not written here: they are the rules of <0>its <1>.fudapi</1></0>, and the field knows them.",
+      "where": "src/routes/file.fud",
+      "at": 22
+    },
+    "8aca32bd": {
+      "source": "El que no vale no desaparece: se queda en la lista con su motivo, y el campo dice cuál hay que quitar.",
+      "translation": "One that does not go does not disappear: it stays in the list with the reason, and the field says which one to take out.",
+      "where": "src/routes/file.fud",
+      "at": 24
+    },
+    "cb485ba7": {
+      "source": "Dilos también en <0>.help</0>, para que nadie tenga que equivocarse para saberlos.",
+      "translation": "Say them in <0>.help</0> too, so nobody has to get it wrong to know them.",
+      "where": "src/routes/file.fud",
+      "at": 25
+    },
+    "7def4c44": {
+      "source": "Quien los envía es tu página. Dale al campo lo que dice el formulario, o una <0>task</0>, y cada fichero enseña su barra. Se llenan en orden, como viajan:",
+      "translation": "Your page is the one that sends them. Give the field what the form says, or a <0>task</0>, and each file shows its bar. They fill in order, as they travel:",
+      "where": "src/routes/file.fud",
+      "at": 26
+    },
+    "bb277342": {
+      "source": "El sitio de la barra está reservado: nada se mueve cuando aparece.",
+      "translation": "The room of the bar is there from the start: nothing moves when it comes.",
+      "where": "src/routes/file.fud",
+      "at": 27
+    },
+    "1368fe2c": {
+      "source": "El formulario se <0>declara una vez</0>, con sus reglas y la función que lo recibe:",
+      "translation": "The form is <0>declared once</0>, with its rules and the function that receives it:",
+      "where": "src/routes/file.fud",
+      "at": 28
+    },
+    "2d0dad96": {
+      "source": "El campo es un <0>file</0>, o un <1>file[]</1> con <2>.multiple=true</2>.",
+      "translation": "The field is a <0>file</0>, or a <1>file[]</1> with <2>.multiple=true</2>.",
+      "where": "src/routes/file.fud",
+      "at": 29
+    },
+    "62de4f55": {
+      "source": "Sus reglas se escriben una vez. Las comprueban el navegador y el servidor, y el campo las usa para decir qué le pasa a cada fichero.",
+      "translation": "Its rules are written once. The browser and the server check them, and the field uses them to say what is wrong with each file.",
+      "where": "src/routes/file.fud",
+      "at": 30
+    },
+    "f22a1c98": {
+      "source": "<0>$reset()</0> vacía también la lista.",
+      "translation": "<0>$reset()</0> empties the list too.",
+      "where": "src/routes/file.fud",
+      "at": 31
+    },
+    "e0c8be90": {
+      "source": "Escribe su <0>name</0> en la etiqueta del componente, sin punto. Envía todos con ese nombre, como un <1><input type=\"file\"></1>.",
+      "translation": "Write its <0>name</0> on the tag of the component, without a dot. It sends them all under that name, as an <1><input type=\"file\"></1> does.",
+      "where": "src/routes/file.fud",
+      "at": 32
+    },
+    "a4a1be12": {
+      "source": "Aquí los límites van en la etiqueta, y frenan el formulario ellos solos.",
+      "translation": "Here the limits go on the tag, and they stop the form by themselves.",
+      "where": "src/routes/file.fud",
+      "at": 33
+    },
+    "61796cf6": {
+      "source": "Lo que diga tu servidor va en <0>.error</0>, y se quita en cuanto cambian los ficheros.",
+      "translation": "What your server says goes in <0>.error</0>, and it goes away as soon as the files change.",
+      "where": "src/routes/file.fud",
+      "at": 34
+    },
+    "c3cf38b1": {
+      "source": "Todo el recuadro es el <0><input type=\"file\"></0> del navegador: se llega con el tabulador y se abre con Intro o con la barra espaciadora.",
+      "translation": "The whole box is the browser's <0><input type=\"file\"></0>: the tab key reaches it, and Enter or the space bar opens it.",
+      "where": "src/routes/file.fud",
+      "at": 35
+    },
+    "94da35e3": {
+      "source": "Cada botón dice qué fichero quita. Al quitarlo, el foco va al siguiente o, si no quedan, al campo.",
+      "translation": "Each button says which file it takes out. Then the focus goes to the next one or, with none left, to the field.",
+      "where": "src/routes/file.fud",
+      "at": 36
+    },
+    "7fb4a739": {
+      "source": "El lector de pantalla oye lo que se añade y lo que se quita. Cada barra se llama como su fichero.",
+      "translation": "A screen reader hears what is added and what is taken out. Each bar is called as its file.",
+      "where": "src/routes/file.fud",
+      "at": 37
+    },
+    "a6ce03d8": {
+      "source": "El botón de quitar responde en 44 píxeles, aunque se dibuje menor.",
+      "translation": "The button that takes one out answers in 44 pixels, though it is drawn smaller.",
+      "where": "src/routes/file.fud",
+      "at": 38
+    },
+    "9ed53496": {
+      "source": "Se pinta entero en el servidor. Su código se ejecuta cuando alguien lo toca o cuando se envía el formulario, <0>no al cargar la página</0>.",
+      "translation": "It is painted whole on the server. Its code runs when somebody touches it or when the form is sent, <0>not when the page loads</0>.",
+      "where": "src/routes/file.fud",
+      "at": 39
+    },
+    "910ce93a": {
+      "source": "<0>Ficheros</0>: sus reglas, los límites del servidor y cómo se cancela una subida.",
+      "translation": "<0>Files</0>: their rules, the limits of the server and how an upload is cancelled.",
+      "where": "src/routes/file.fud",
+      "at": 40
+    },
+    "162d7bd9": {
+      "source": "<0>task</0>: una llamada con su espera, su progreso y cómo deshacerla.",
+      "translation": "<0>task</0>: a call with its wait, its progress and how to undo it.",
+      "where": "src/routes/file.fud",
+      "at": 41
+    },
+    "433b1842": {
+      "source": "<0>Resultado y error</0>: <1>fudic:result</1> y <2>fudic:error</2>.",
+      "translation": "<0>Result and error</0>: <1>fudic:result</1> and <2>fudic:error</2>.",
+      "where": "src/routes/file.fud",
+      "at": 42
+    }
+  }
+}

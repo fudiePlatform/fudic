@@ -166,6 +166,26 @@ export function replayer(event: Event, target: EventTarget): () => boolean {
       // `document.createEvent`. The gesture is worth more than its exact class.
       replay = new Event(type, init);
     }
-    return target.dispatchEvent(replay);
+    return type === 'click' ? press(target, replay) : target.dispatchEvent(replay);
   };
+}
+
+/**
+ * A repeated click on the text of a `<label>` presses its field, as the user's did. Firefox takes it for
+ * a selection of text and presses nothing: it remembers where the button went down, from the click that
+ * was held, and a click made by code is not there. So when it has not reached the field, the field is
+ * pressed. What is pressed inside the label by itself, as a link, is not the label's.
+ */
+function press(target: EventTarget, click: Event): boolean {
+  const label = (target as Partial<Element>).closest?.('a,button,input,select,textarea,label') as Partial<HTMLLabelElement> | null | undefined;
+  const field = label?.localName === 'label' ? label.control : undefined;
+  let reached = false;
+  const heard = (): void => {
+    reached = true;
+  };
+  field?.addEventListener('click', heard, true);
+  const allowed = target.dispatchEvent(click);
+  field?.removeEventListener('click', heard, true);
+  if (allowed && !reached) field?.click();
+  return allowed;
 }

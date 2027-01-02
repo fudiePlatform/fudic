@@ -7,6 +7,7 @@
  */
 
 import { beforeEach, describe, expect, it } from 'vitest';
+import { signal } from '@fudic/core';
 import { file, files, formOf } from '../../src/contract/index.js';
 import { bindFile } from '../../src/dom/index.js';
 import type { Control } from '../../src/types.js';
@@ -143,5 +144,43 @@ describe('several files, with multiple', () => {
     expect([...input.files!]).toEqual(two);
     f.$reset();
     expect(input.files!.length).toBe(0);
+  });
+});
+
+describe('`fudic:files`: the files have changed, and it was not the user', () => {
+  const heard = (input: HTMLInputElement): (() => number) => {
+    let times = 0;
+    input.addEventListener('fudic:files', () => (times += 1));
+    return () => times;
+  };
+
+  it('is said when the page sets the control, and when the form is emptied', () => {
+    const { f, input } = setup();
+    const times = heard(input);
+    f.avatar.set(png());
+    expect(times()).toBe(1);
+    f.$reset();
+    expect(times()).toBe(2);
+  });
+
+  it('what the one who hears it reads does not empty the field again', () => {
+    const { f, input } = setup();
+    const rows = signal(0);
+    input.addEventListener('fudic:files', () => void rows());
+    f.avatar.set(png());
+    f.$reset();
+    const transfer = new DataTransfer();
+    transfer.items.add(png());
+    input.files = transfer.files;
+    // A component writes what it shows before the form has read the field.
+    rows.set(1);
+    expect(input.files!.length).toBe(1);
+  });
+
+  it('is not said of what the user chooses', () => {
+    const { input } = setup();
+    const times = heard(input);
+    choose(input, [png()]);
+    expect(times()).toBe(0);
   });
 });

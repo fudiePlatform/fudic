@@ -49,9 +49,41 @@ function namesOf(clause: string, skipKeys: boolean): string[] {
   return out;
 }
 
+/** A brace that opens what a declaration or an import binds, and not a body: `const {`, `import a, {`. */
+const BINDS = /\b(?:const|let|var|import(?:\s+type)?(?:\s+[^\s{}();]+\s*,)?)\s*$/u;
+
+/** `text` with what is inside a body or a pair of parentheses blanked: what is left is the top level. */
+function topLevel(text: string): string {
+  const open = text.indexOf('{') + 1;
+  let out = text.slice(0, open);
+  let depth = 0;
+  let pattern = 0;
+  for (const char of text.slice(open)) {
+    const opens = char === '{' || char === '(';
+    const closes = char === '}' || char === ')';
+    if (opens && depth === 0 && (pattern > 0 || (char === '{' && BINDS.test(out)))) pattern += 1;
+    else if (closes && depth === 0 && pattern > 0) pattern -= 1;
+    else if (opens) depth += 1;
+    else if (closes) depth -= 1;
+    out += depth > 0 ? ' ' : char;
+  }
+  return out;
+}
+
 /** The names `block` imports or declares, read from `source`. */
 export function codeNames(source: string, block: CodeBlockNode): ReadonlySet<string> {
-  const text = blanked(source, block);
+  return namesIn(blanked(source, block));
+}
+
+/**
+ * The ones a handler of the view can see: what a function of the `@code` declares inside is its own,
+ * and clashes with nothing of the view.
+ */
+export function visibleNames(source: string, block: CodeBlockNode): ReadonlySet<string> {
+  return namesIn(topLevel(blanked(source, block)));
+}
+
+function namesIn(text: string): ReadonlySet<string> {
   const names = new Set<string>();
   for (const match of text.matchAll(DECLARATION)) names.add(match[1]!);
   for (const match of text.matchAll(PATTERN)) for (const name of namesOf(match[1]!, true)) names.add(name);

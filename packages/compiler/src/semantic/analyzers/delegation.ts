@@ -8,7 +8,7 @@
  */
 
 import { planDelegation, type DelegationJs } from '../delegation.js';
-import { codeNames } from '../../code/index.js';
+import { visibleNames } from '../../code/index.js';
 import type { OxcNode } from '../../oxc/index.js';
 import type { Node } from '../../types/index.js';
 import type { Analyzer, SemanticInput } from '../model.js';
@@ -33,7 +33,7 @@ function jsOf(input: SemanticInput): DelegationJs {
     headerAst: astOf,
     valueAst: astOf,
     spanOf: (node) => input.js.mapSpan(node.start, node.end),
-    scope: code === undefined ? new Set() : codeNames(input.source, code),
+    scope: code === undefined ? new Set() : visibleNames(input.source, code),
   };
 }
 

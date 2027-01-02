@@ -747,7 +747,7 @@ export class MarkupEmitter {
     // After what the child adds in its `render`: the layout's name for the hole goes last.
     if (slot !== undefined) this.#w.line(`${h}.last('slot', ${JSON.stringify(slot)});`);
     this.#w.line(
-      `${renderName(el.name)}($w, ${h}, ${componentPropsExpr(this.#source, el, this.#signals, this.#declared(el.name))}, ${this.#ioc});`,
+      `${renderName(el.name)}($w, ${h}, ${componentPropsExpr(this.#source, el, this.#signals, this.#declared(el.name), this.#controls.sites.get(el)?.limits)}, ${this.#ioc});`,
     );
     this.#depth++;
     // Its light DOM, projected by <slot>. A marker host's text goes there too, where the component's

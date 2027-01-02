@@ -180,9 +180,9 @@
       "where": "src/routes/cards.fud",
       "at": 29
     },
-    "a7773e9d": {
-      "source": "<0>.max</0> es el máximo. Al llegar, las demás se apagan hasta que se quite una. Dilo en <1>.help</1>, y ponlo también en tu formulario: el servidor no ve la página.",
-      "translation": "<0>.max</0> es el máximo. Al llegar, las demás se apagan hasta que se quite una. Dilo en <1>.help</1>, y ponlo también en tu formulario: el servidor no ve la página.",
+    "877cf24a": {
+      "source": "<0>.max</0> es el máximo. Al llegar, las demás se apagan hasta que se quite una. Dilo en <1>.help</1>. Con un formulario de fudic no se escribe aquí: es su <2>max-length</2>.",
+      "translation": "<0>.max</0> es el máximo. Al llegar, las demás se apagan hasta que se quite una. Dilo en <1>.help</1>. Con un formulario de fudic no se escribe aquí: es su <2>max-length</2>.",
       "where": "src/routes/cards.fud",
       "at": 30
     },
@@ -198,9 +198,9 @@
       "where": "src/routes/cards.fud",
       "at": 32
     },
-    "110df7c9": {
-      "source": "En la página, las tarjetas solo necesitan su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
-      "translation": "En la página, las tarjetas solo necesitan su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
+    "fddbf196": {
+      "source": "En la página, las tarjetas solo necesitan su <0>control</0>. Que es obligatorio y cuántas caben lo saben por las reglas.",
+      "translation": "En la página, las tarjetas solo necesitan su <0>control</0>. Que es obligatorio y cuántas caben lo saben por las reglas.",
       "where": "src/routes/cards.fud",
       "at": 33
     },

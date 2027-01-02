@@ -1,0 +1,73 @@
+{
+  "fud-number": {
+    "8d22a4c0": {
+      "source": "Less",
+      "translation": "Menos",
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 0
+    },
+    "e2a06811": {
+      "source": "Less: {label}",
+      "translation": "Menos: {label}",
+      "holes": {
+        "label": "label"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 1
+    },
+    "f1204f55": {
+      "source": "More",
+      "translation": "Más",
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 2
+    },
+    "553f003f": {
+      "source": "More: {label}",
+      "translation": "Más: {label}",
+      "holes": {
+        "label": "label"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 3
+    },
+    "5603c95a": {
+      "source": "Fill in this field.",
+      "translation": "Rellena este campo.",
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 4
+    },
+    "3aefa553": {
+      "source": "Write a number.",
+      "translation": "Escribe un número.",
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 5
+    },
+    "f1905228": {
+      "source": "The minimum is {n}.",
+      "translation": "El mínimo es {n}.",
+      "holes": {
+        "n": "min"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 6
+    },
+    "c28848bf": {
+      "source": "The maximum is {n}.",
+      "translation": "El máximo es {n}.",
+      "holes": {
+        "n": "max"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 7
+    },
+    "3174551d": {
+      "source": "It goes in steps of {n}.",
+      "translation": "Va de {n} en {n}.",
+      "holes": {
+        "n": "step"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-number/fud-number.fud",
+      "at": 8
+    }
+  }
+}

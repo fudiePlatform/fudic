@@ -665,7 +665,7 @@ describe('criterion 25: cancelling half-way', () => {
     await response.body!.cancel();
     expect(release).toHaveBeenCalledOnce();
 
-    // The browser goes away mid-upload: the body breaks, the call ends in a problem, and it is released.
+    // The browser goes away mid-upload: the body breaks, the call is a broken request, and it is released.
     release.mockClear();
     const broken = new ReadableStream<Uint8Array>({
       start(controller) {
@@ -674,7 +674,7 @@ describe('criterion 25: cancelling half-way', () => {
       },
     });
     const failed = (await handle(new Request(url, { method: 'PUT', body: broken, headers: { 'content-type': 'multipart/form-data; boundary=b' }, duplex: 'half' } as RequestInit)))!;
-    expect(failed.status).toBe(500);
+    expect(failed.status).toBe(400);
     await failed.arrayBuffer();
     expect(release).toHaveBeenCalledOnce();
   });

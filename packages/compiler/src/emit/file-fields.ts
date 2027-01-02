@@ -55,6 +55,12 @@ export function acceptOf(el: ElementNode, node: string, field: FieldOf): string 
   return attribute(el, 'accept') === undefined ? field(node)?.accept : undefined;
 }
 
+/** What the rules of the field at `node` say to a component that edits it, as code, or `undefined`. */
+export function limitsOf(node: string, field: FieldOf | undefined): Readonly<Record<string, string>> | undefined {
+  const limits = field?.(node)?.limits;
+  return limits === undefined ? undefined : Object.fromEntries(Object.entries(limits).map(([prop, value]) => [prop, JSON.stringify(value)]));
+}
+
 /** `FUD1484`–`FUD1486` over the `control` bindings of a template. */
 export function fileFieldDiagnostics(
   source: string,

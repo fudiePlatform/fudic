@@ -54,7 +54,7 @@
 
     <form control=@reviewForm form:=@sendReview>
       <p class="legend">Fields with * are required.</p>
-      <fud-rating .label=@t("The food") .required=@(true) control=@reviewForm.food></fud-rating>
+      <fud-rating .label=@t("The food") control=@reviewForm.food></fud-rating>
       <fud-submit>Send</fud-submit>
       <p role="status">@(reviewForm.$sent() ? "Thank you for your opinion." : "")</p>
       <fud-summary .issues=@reviewForm.$issues()></fud-summary>

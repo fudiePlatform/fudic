@@ -1,0 +1,15 @@
+form claimForm
+  catches 400 413 422
+  photos  file[]
+    required          "Add at least one photo."
+    accept "image/*"  "Only images go here."
+    max-length 8      "At most {n} photos."
+    max-size 10mb     "Each one, at most {n}."
+
+type Received
+  count  u32
+
+# Receives the photos, and answers how many have arrived.
+post sendPhotos
+  form claimForm
+  -> Received

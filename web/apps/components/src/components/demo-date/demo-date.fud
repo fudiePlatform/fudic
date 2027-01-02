@@ -62,8 +62,8 @@
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
     <form control=@bookingForm form:=@bookDay @fudic:result=@done>
       <p class="legend">Fields with * are required.</p>
-      <fud-date .label=@t("Day of the visit") .placeholder=@t("Choose a day") .help=@t("We come every day of the week.") .required=@(true) control=@bookingForm.day></fud-date>
-      <fud-date .label=@t("Hour") .type="time" .step=@(900) .required=@(true) control=@bookingForm.hour></fud-date>
+      <fud-date .label=@t("Day of the visit") .placeholder=@t("Choose a day") .help=@t("We come every day of the week.") control=@bookingForm.day></fud-date>
+      <fud-date .label=@t("Hour") .type="time" .step=@(900) control=@bookingForm.hour></fud-date>
       <fud-date .label=@t("When can we call you?") .type="datetime-local" .placeholder=@t("Choose a day and an hour") control=@bookingForm.call></fud-date>
       <fud-date .label=@t("Month of the bill") .type="month" .placeholder=@t("Choose a month") control=@bookingForm.month></fud-date>
       <fud-submit>Book</fud-submit>

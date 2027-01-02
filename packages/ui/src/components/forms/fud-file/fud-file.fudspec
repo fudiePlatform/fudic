@@ -1,0 +1,304 @@
+component fud-file
+
+criterion its-label-names-it-and-its-help-describes-it
+  given
+    props base
+  then
+    visible role:button/"Photos"
+    described fud-file>input "Up to 5 MB each."
+
+criterion without-a-label-the-one-of-the-page-names-it
+  given
+    props bare
+  when
+    labelled-outside fud-file "Your photo"
+  then
+    visible role:button/"Your photo"
+
+criterion once-chosen-its-name-and-its-size-are-seen
+  given
+    props base
+  when
+    chooses fud-file "notes.txt 2048"
+  then
+    text fud-file>li "notes.txt"
+    text fud-file>li "2 kB"
+
+criterion choosing-another-takes-the-place-of-the-one-there-was
+  given
+    props base
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "notes.txt 12"
+    chooses fud-file "report.pdf 300"
+  then
+    count fud-file>li 1
+    sends-files fud-file "report.pdf"
+
+criterion with-multiple-choosing-again-adds
+  given
+    props many
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "notes.txt 12"
+    chooses fud-file "report.pdf 300"
+  then
+    count fud-file>li 2
+    sends-files fud-file "notes.txt, report.pdf"
+
+criterion the-same-one-twice-is-one
+  given
+    props many
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "notes.txt 12"
+    chooses fud-file "notes.txt 12, report.pdf 300"
+  then
+    count fud-file>li 2
+    sends-files fud-file "notes.txt, report.pdf"
+
+criterion dropping-is-choosing
+  given
+    props many
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "notes.txt 12"
+    drops fud-file "report.pdf 300"
+  then
+    count fud-file>li 2
+    sends-files fud-file "notes.txt, report.pdf"
+
+criterion what-is-dropped-before-its-code-comes-is-not-lost
+  given
+    props many
+  when
+    in-a-plain-form fud-file
+    drops fud-file "report.pdf 300"
+  then
+    count fud-file>li 1
+    sends-files fud-file "report.pdf"
+
+criterion an-image-is-seen-and-anything-else-has-an-icon
+  given
+    props many
+  when
+    chooses fud-file "photo.png, broken.png 40, notes.txt 12"
+  then
+    pictured fud-file "picture, icon, icon"
+
+criterion each-button-says-what-it-takes-out-and-that-is-not-sent
+  given
+    props many
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "notes.txt 12, report.pdf 300"
+    click role:button/"Take out notes.txt"
+  then
+    count fud-file>li 1
+    sends-files fud-file "report.pdf"
+
+criterion the-focus-goes-to-the-next-one
+  given
+    props many
+  when
+    chooses fud-file "notes.txt 12, report.pdf 300"
+    click role:button/"Take out notes.txt"
+  then
+    focused role:button/"Take out report.pdf"
+
+criterion with-none-left-the-focus-goes-to-the-field
+  given
+    props many
+  when
+    chooses fud-file "notes.txt 12"
+    click role:button/"Take out notes.txt"
+  then
+    focused fud-file>input
+
+criterion choosing-says-change-once
+  given
+    props many
+  when
+    listening fud-file "change"
+    chooses fud-file "notes.txt 12, report.pdf 300"
+  then
+    text output "change 1:"
+
+criterion dropping-and-taking-out-say-change-once-each
+  given
+    props many
+  when
+    chooses fud-file "notes.txt 12"
+    listening fud-file "change"
+    drops fud-file "report.pdf 300"
+    click role:button/"Take out notes.txt"
+  then
+    text output "change 2:"
+
+criterion a-reset-empties-it
+  given
+    props many
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "notes.txt 12"
+    click role:button/"Reset"
+  then
+    count fud-file>li 0
+    sends-files fud-file ""
+
+criterion after-a-reset-what-there-was-does-not-come-back
+  given
+    props many
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "notes.txt 12"
+    click role:button/"Reset"
+    chooses fud-file "report.pdf 300"
+  then
+    sends-files fud-file "report.pdf"
+
+criterion disabled-it-is-not-sent-and-stops-nobody
+  given
+    props disabled
+  when
+    in-a-plain-form fud-file
+    click role:button/"Send"
+  then
+    disabled fud-file>input
+    text output "nothing"
+
+criterion required-and-empty-it-stops-the-form-and-says-it
+  given
+    props required
+  when
+    in-a-plain-form fud-file
+    click role:button/"Send"
+  then
+    text output "not sent"
+    focused fud-file>input
+    described fud-file>input "Choose a file."
+
+criterion a-type-that-does-not-go-stays-with-its-error
+  given
+    props images
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "report.pdf 300, notes.txt 2048"
+    click role:button/"Send"
+  then
+    count fud-file>li 2
+    text fud-file>ul "notes.txt 2 kB This type of file does not go here."
+    described fud-file>input "Take out notes.txt to go on."
+    text output "not sent"
+
+criterion dropped-it-is-the-same
+  given
+    props images
+  when
+    drops fud-file "notes.txt 12"
+  then
+    text fud-file>li "This type of file does not go here."
+
+criterion one-that-is-too-big-stays-with-its-error
+  given
+    props light
+  when
+    chooses fud-file "report.pdf 6000"
+  then
+    text fud-file>li "It is too big: the limit is 5 kB."
+    described fud-file>input "Take out report.pdf to go on."
+
+criterion one-too-many-stays-with-its-error-and-it-goes-when-another-is-taken-out
+  given
+    props three
+  when
+    in-a-plain-form fud-file
+    chooses fud-file "a.txt 1, b.txt 2, c.txt 3"
+    click role:button/"Send"
+    click role:button/"Take out a.txt"
+  then
+    described fud-file>input ""
+    sends-files fud-file "b.txt, c.txt"
+
+criterion the-ones-too-many-say-how-many-they-are-and-it-follows-the-list
+  given
+    props three
+  when
+    chooses fud-file "a.txt 1, b.txt 2, c.txt 3, d.txt 4"
+    click role:button/"Take out d.txt"
+    chooses fud-file "e.txt 5, f.txt 6"
+    click role:button/"Take out a.txt"
+  then
+    text fud-file>ul "There are 2 too many: the limit is 2."
+
+criterion with-only-one-too-many-it-says-one
+  given
+    props three
+  when
+    chooses fud-file "a.txt 1, b.txt 2, c.txt 3, d.txt 4"
+    click role:button/"Take out d.txt"
+  then
+    text fud-file>ul "There is 1 too many: the limit is 2."
+
+criterion what-the-page-says-goes-away-when-the-files-change
+  given
+    props error
+  when
+    chooses fud-file "notes.txt 12"
+  then
+    described fud-file>input ""
+
+criterion when-the-error-comes-nothing-moves
+  given
+    props required
+  when
+    in-a-plain-form fud-file
+    measured fud-file
+    click role:button/"Send"
+  then
+    says-what-is-wrong fud-file>input
+    as-tall fud-file
+
+criterion with-the-keyboard-it-is-reached-and-it-is-seen
+  given
+    props many
+  when
+    chooses fud-file "notes.txt 12, report.pdf 300"
+    focus fud-file>input
+    press fud-file>input "Tab"
+    press role:button/"Take out notes.txt" "Enter"
+  then
+    count fud-file>li 1
+    focused role:button/"Take out report.pdf"
+
+criterion the-box-is-easy-to-press
+  given
+    props base
+  then
+    min-height fud-file>input 44
+
+criterion the-button-is-easy-to-press
+  given
+    props base
+  when
+    chooses fud-file "notes.txt 12"
+  then
+    press-area fud-file>fud-button>button 44
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  when
+    chooses fud-file "photographs-of-the-kitchen-after-the-water-came-in-through-the-ceiling-2026-12-30.png 300000"
+  then
+    fits fud-file
+
+criterion with-progress-the-bars-fill-in-order
+  given
+    props half
+  when
+    chooses fud-file "a.txt 1024, b.txt 1024"
+  then
+    attribute role:progressbar/"a.txt, going up" value "1"
+    attribute role:progressbar/"b.txt, going up" value "0.5"

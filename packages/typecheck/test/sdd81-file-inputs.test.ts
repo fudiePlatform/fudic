@@ -36,7 +36,7 @@ describe('FudIndex.server — the fields of the forms it gives', () => {
   it('a form a function takes by name, found in another file of the app, its groups walked', () => {
     const index = indexOf(FORMS);
     expect(index.server(PATH, './up-load.fudapi')?.fields).toEqual({
-      upForm: { avatar: { type: 'file', accept: 'image/png' }, 'data.proof': { type: 'file[]' } },
+      upForm: { avatar: { type: 'file', accept: 'image/png', limits: { accept: 'image/png' } }, 'data.proof': { type: 'file[]' } },
     });
   });
 
@@ -58,7 +58,7 @@ describe('FudIndex.server — the fields of the forms it gives', () => {
 
   it('stops walking once every form wanted is found', () => {
     const index = indexOf({ ...FORMS, '/p/src/zz/late.fudapi': 'form upForm\n  avatar  str\n' });
-    expect(index.server(PATH, './up-load.fudapi')?.fields?.['upForm']?.['avatar']).toEqual({ type: 'file', accept: 'image/png' });
+    expect(index.server(PATH, './up-load.fudapi')?.fields?.['upForm']?.['avatar']).toEqual({ type: 'file', accept: 'image/png', limits: { accept: 'image/png' } });
   });
 });
 

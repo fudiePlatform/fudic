@@ -98,6 +98,20 @@ describe('a marked row hands over its own object (§6.13, §6.14)', () => {
   });
 });
 
+describe('a variable of a function with the name of the row', () => {
+  it('is its own: the press still hands over the row', () => {
+    const tag = 'x-own';
+    const source = MARKED(tag).replace('{ globalThis.__fudLog.push(day); }', '{ const log = globalThis.__fudLog; log.push(day); }\n  function other(x) { const day = x; return day; }');
+    const host = document.createElement(tag);
+    const shadow = host.attachShadow({ mode: 'open' });
+    document.body.append(host);
+    const row = day('a', 1);
+    controller(clientFactory(graphOf(tag, source), tag), browserDom, shadow, [[row]]).c();
+    click(shadow, '.edit');
+    expect(log()[0]).toBe(row);
+  });
+});
+
 describe('the getter, and not the value (§6.15)', () => {
   it('serves the row `u` brought, not the one the first turn saw', () => {
     const first = [day('a', 1), day('b', 2)];

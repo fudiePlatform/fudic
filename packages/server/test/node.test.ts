@@ -581,6 +581,33 @@ describe('nodeMiddleware', () => {
     expect((await run(nodeMiddleware(fakeServer(), { notFound: true }), nodeReq())).next).toEqual([]);
   });
 
+  it('a client that leaves half-way through its body is no error: next is not called', async () => {
+    const passed: unknown[] = [];
+    let fail: (error: unknown) => void;
+    const failed = new Promise<unknown>((resolve) => (fail = resolve));
+    const mw = nodeMiddleware(
+      fakeServer({
+        fetch: async (sent) => {
+          try {
+            return new Response(await sent.arrayBuffer());
+          } catch (error) {
+            fail(error);
+            throw error;
+          }
+        },
+      }),
+    );
+    const server = createHttpServer((req, res) => mw(req, res, (error) => passed.push(error)));
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const client = request({ host: '127.0.0.1', port: (server.address() as AddressInfo).port, method: 'POST', headers: { 'content-length': 1000 } });
+    client.on('error', () => undefined);
+    client.write('half', () => setTimeout(() => client.destroy(), 20));
+    expect(await failed).toMatchObject({ code: 'ECONNRESET' });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(passed).toEqual([]);
+    server.close();
+  });
+
   it('an error of the server itself goes to next(error)', async () => {
     const refused = new Error('the graph has errors');
     const { next } = await run(nodeMiddleware(fakeServer({ fetch: () => Promise.reject(refused) })), nodeReq());

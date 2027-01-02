@@ -107,7 +107,7 @@ fud-textarea::part(box) &#123;
 <h2 id="forms">Con y sin formularios de fudic</h2>
 <p>Los mismos campos valen para las dos cosas:</p>
 <ul>
-  <li><strong>Con <code>control</code></strong>, las reglas y los mensajes son los de <a href="/docs/forms">tu formulario</a>, y son los mismos en el navegador y en el servidor.</li>
+  <li><strong>Con <code>control</code></strong>, las reglas y los mensajes son los de <a href="/docs/forms">tu formulario</a>, y son los mismos en el navegador y en el servidor. El campo también las conoce: que es obligatorio, su mínimo, su máximo, sus tipos de fichero. No las repitas en su etiqueta.</li>
   <li><strong>Sin él</strong>, escribe su <code>name</code>. El campo se envía, se valida y se vacía como uno del navegador, en cualquier <code>&lt;form&gt;</code>.</li>
 </ul>
 

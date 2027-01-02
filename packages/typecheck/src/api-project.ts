@@ -142,14 +142,22 @@ export function apiContextOf(root: string, source: ApiSource): ApiContext {
  * Writes `.fudic/api/<id>.d.ts` for every `.fudapi` of the project, and only where the text
  * changed: an unchanged file keeps its date, so the TS server of the editor is not woken.
  * Answers the paths written. The check reads these types, so whoever checks writes them first.
+ *
+ * Somebody else writes them too, the editor of whoever has it open. With `known`, the text of each one
+ * as the caller saw it last, it answers the paths that are new to the caller, whoever wrote them.
  */
-export function writeApiDeclarations(root: string, files: ApiProjectFiles = readApiProject(root)): readonly string[] {
+export function writeApiDeclarations(root: string, files: ApiProjectFiles = readApiProject(root), known?: Map<string, string>): readonly string[] {
   const base = posix(root);
   const written: string[] = [];
   for (const source of files.sources) {
     const target = `${base}/${API_TYPES_DIR}/${source.id}.d.ts`;
     const text = emitDeclarations(source, files.index, apiContextOf(base, source));
-    if (existsSync(target) && readFileSync(target, 'utf8') === text) continue;
+    const unseen = known !== undefined && known.get(target) !== text;
+    known?.set(target, text);
+    if (existsSync(target) && readFileSync(target, 'utf8') === text) {
+      if (unseen) written.push(target);
+      continue;
+    }
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, text);
     written.push(target);

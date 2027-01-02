@@ -263,5 +263,9 @@ export function resetField(field: FieldTarget): void {
   const input = field as HTMLInputElement;
   if (input.type === 'range') for (const range of rangesOf(input)) range.value = range.defaultValue;
   else if (isTicked(input)) input.checked = input.defaultChecked;
-  else input.value = input.type === 'file' ? '' : input.defaultValue;
+  else if (input.type === 'file') {
+    input.value = '';
+    // As `bindFile` says it: the browser tells nobody that the field is empty.
+    input.dispatchEvent(new Event('fudic:files'));
+  } else input.value = input.defaultValue;
 }

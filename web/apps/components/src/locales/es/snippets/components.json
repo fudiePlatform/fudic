@@ -168,41 +168,47 @@
       "where": "src/snippets/components.fud",
       "at": 27
     },
+    "ef7475bd": {
+      "source": "Ficheros",
+      "translation": "Ficheros",
+      "where": "src/snippets/components.fud",
+      "at": 28
+    },
     "c15893ff": {
       "source": "Error de un campo",
       "translation": "Error de un campo",
       "where": "src/snippets/components.fud",
-      "at": 28
+      "at": 29
     },
     "b71d1aeb": {
       "source": "Resumen de errores",
       "translation": "Resumen de errores",
       "where": "src/snippets/components.fud",
-      "at": 29
+      "at": 30
     },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Imágenes",
       "where": "src/snippets/components.fud",
-      "at": 30
+      "at": 31
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icono",
       "where": "src/snippets/components.fud",
-      "at": 31
+      "at": 32
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Capas",
       "where": "src/snippets/components.fud",
-      "at": 32
+      "at": 33
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Diálogo",
       "where": "src/snippets/components.fud",
-      "at": 33
+      "at": 34
     }
   }
 }

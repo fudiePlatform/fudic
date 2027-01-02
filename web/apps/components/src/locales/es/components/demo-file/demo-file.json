@@ -1,0 +1,75 @@
+{
+  "claimForm.photos.accept": {
+    "f98abe44": {
+      "source": "Only images go here.",
+      "translation": "Aquí solo van imágenes.",
+      "where": "src/components/demo-file/demo-file.fudapi",
+      "at": 1
+    }
+  },
+  "claimForm.photos.max-length": {
+    "d251153c": {
+      "source": "At most {n} photos.",
+      "translation": "Como mucho {n} fotos.",
+      "holes": {
+        "n": "8"
+      },
+      "where": "src/components/demo-file/demo-file.fudapi",
+      "at": 2
+    }
+  },
+  "claimForm.photos.max-size": {
+    "4f0a61ca": {
+      "source": "Each one, at most {n}.",
+      "translation": "Cada una, como mucho {n}.",
+      "holes": {
+        "n": "10mb"
+      },
+      "where": "src/components/demo-file/demo-file.fudapi",
+      "at": 3
+    }
+  },
+  "claimForm.photos.required": {
+    "0486fee4": {
+      "source": "Add at least one photo.",
+      "translation": "Añade al menos una foto.",
+      "where": "src/components/demo-file/demo-file.fudapi",
+      "at": 0
+    }
+  },
+  "demo-file": {
+    "a3fff422": {
+      "source": "Photos received: {count}.",
+      "translation": "Fotos recibidas: {count}.",
+      "holes": {
+        "count": "count"
+      },
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 0
+    },
+    "19dfde50": {
+      "source": "Photos of the damage",
+      "translation": "Fotos de los daños",
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 1
+    },
+    "548a7173": {
+      "source": "Add photos",
+      "translation": "Añadir fotos",
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 2
+    },
+    "9b8c8240": {
+      "source": "Up to 8 images, of 10 MB at most.",
+      "translation": "Hasta 8 imágenes, de 10 MB como mucho.",
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 3
+    },
+    "bed344ce": {
+      "source": "Send",
+      "translation": "Enviar",
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 4
+    }
+  }
+}

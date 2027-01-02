@@ -58,15 +58,41 @@
 <demo-slider>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
     <form control=@filterForm form:=@filterRooms @fudic:result=@done>
-      <fud-slider .label=@t("Distance") .max=@(50) .unit="km" .help=@t("From the beach, up to 50 km.") control=@filterForm.distance></fud-slider>
-      <fud-slider .label=@t("Price") .range=@(true) .max=@(200) .step=@(5) .value=@(20) .end=@(80) .unit="€" .help=@t("Each night, up to 200 €.") control=@filterForm.price></fud-slider>
+      <fud-slider
+        .label=@t('Distance')
+        .min=0
+        .max=@(50)
+        .unit="km"
+        .help=@t('From the beach, up to 50 km.')
+        control=@filterForm.distance
+      ></fud-slider>
+      <fud-slider
+        .label=@t('Price')
+        .range=@(true)
+        .max=@(200)
+        .step=@(5)
+        .value=@(20)
+        .end=@(80)
+        .unit="€"
+        .help=@t('Each night, up to 200 €.')
+        control=@filterForm.price
+      ></fud-slider>
       <fud-submit>Search</fud-submit>
       <p role="status">@saved()</p>
       <fud-summary .issues=@filterForm.$issues()></fud-summary>
     </form>
 
     <form @submit=@keep>
-      <fud-slider name="hours" .label=@t("Arrival") .range=@(true) .min=@(8) .max=@(22) .value=@(10) .end=@(14) .unit="h"></fud-slider>
+      <fud-slider
+        name="hours"
+        .label=@t('Arrival')
+        .range=@(true)
+        .min=@(8)
+        .max=@(22)
+        .value=@(10)
+        .end=@(14)
+        .unit="h"
+      ></fud-slider>
       <fud-submit>Keep</fud-submit>
       <p role="status">@kept()</p>
     </form>

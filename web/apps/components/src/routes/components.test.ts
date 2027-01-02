@@ -24,6 +24,7 @@ const COMPONENTS = [
   ['date', 'Fecha y hora', 'demo-date'],
   ['slider', 'Deslizador', 'demo-slider'],
   ['color', 'Color', 'demo-color'],
+  ['file', 'Ficheros', 'demo-file'],
   ['error', 'Error de un campo', 'fud-error-example'],
   ['summary', 'Resumen de errores', 'demo-summary'],
   ['icon', 'Icono', 'fud-icon-example'],

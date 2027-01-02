@@ -110,8 +110,8 @@ una spec aterrice.
 fudic está acabado: la web y los componentes existen para sacar los fallos que quedan. Todo fallo que aparezca
 —tuyo, anterior, de otro paquete, de un solo navegador— se arregla, con su causa, su prueba y su PR.
 
-- **En su propia sesión, corta** (Pedro, 2027-01-02). Si no es de lo que se está haciendo, se apunta en
-  `docs/fallos-abiertos.md` con su causa y cómo provocarlo, y se sigue. Otra sesión lo arregla y borra su entrada.
+- **Lo arregla quien lo encuentra, en la misma sesión** (Pedro, 2027-01-02, «es la última vez que lo digo»), con su prueba y en su propio
+  commit. No se apunta para otra sesión ni se le cuenta como pendiente.
 - No se pide a Pedro que cierre, apruebe o fusione algo que tiene un fallo apuntado.
 - No se le pregunta si se arregla. Solo se le pregunta si hay dos formas de arreglarlo que cambian el producto.
 - Un criterio que falla en un navegador es un fallo, aunque `close` no lo mire ahí.

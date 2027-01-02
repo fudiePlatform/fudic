@@ -150,9 +150,9 @@
       "where": "src/routes/radio.fud",
       "at": 24
     },
-    "8f7b7a81": {
-      "source": "En la página, el radio solo necesita su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
-      "translation": "En la página, el radio solo necesita su <0>control</0>. <1>.required</1> pinta el asterisco y lo anuncia el lector de pantalla.",
+    "7531be2d": {
+      "source": "En la página, el radio solo necesita su <0>control</0>. Si la regla dice que es obligatorio, lleva su asterisco y lo anuncia el lector de pantalla.",
+      "translation": "En la página, el radio solo necesita su <0>control</0>. Si la regla dice que es obligatorio, lleva su asterisco y lo anuncia el lector de pantalla.",
       "where": "src/routes/radio.fud",
       "at": 25
     },

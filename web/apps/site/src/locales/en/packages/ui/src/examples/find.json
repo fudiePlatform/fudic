@@ -1,0 +1,10 @@
+{
+  "findExample.text.required": {
+    "79d488b7": {
+      "source": "Write what you are looking for.",
+      "translation": "Write what you are looking for.",
+      "where": "../../../packages/ui/src/examples/find.fudapi",
+      "at": 0
+    }
+  }
+}

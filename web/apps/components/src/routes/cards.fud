@@ -87,7 +87,7 @@
   <li>Su campo es una lista, <code>str[]</code>. Sin un formulario de fudic, envía su <code>name</code> una vez por cada elegida.</li>
   <li><code>.values</code> dice con cuáles empieza.</li>
   <li><code>.required</code> pide al menos una.</li>
-  <li><code>.max</code> es el máximo. Al llegar, las demás se apagan hasta que se quite una. Dilo en <code>.help</code>, y ponlo también en tu formulario: el servidor no ve la página.</li>
+  <li><code>.max</code> es el máximo. Al llegar, las demás se apagan hasta que se quite una. Dilo en <code>.help</code>. Con un formulario de fudic no se escribe aquí: es su <code>max-length</code>.</li>
 </ul>
 
 <h2 id="columns">Cuántas por fila</h2>
@@ -98,7 +98,7 @@
 
 <ui-code .path="src/components/demo-cards/demo-cards.fudapi">@render planForm()</ui-code>
 
-<p>En la página, las tarjetas solo necesitan su <code>control</code>. <code>.required</code> pinta el asterisco y lo anuncia el lector de pantalla.</p>
+<p>En la página, las tarjetas solo necesitan su <code>control</code>. Que es obligatorio y cuántas caben lo saben por las reglas.</p>
 
 <h2 id="native">Sin él</h2>
 <ul>

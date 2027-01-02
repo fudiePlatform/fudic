@@ -245,7 +245,11 @@ export function nodeMiddleware(server: FudicServer, options: NodeMiddlewareOptio
         if (req.httpVersionMajor === 1 && !req.complete && req.method !== 'GET' && req.method !== 'HEAD') lingerUnread(req, res);
         return sendResponse(res, response);
       })
-      .catch(next);
+      .catch((error: unknown) => {
+        // The client left half-way through its body, as an upload that is cancelled: nothing is wrong
+        // with the server, and there is nobody to answer.
+        if (error !== req.errored) next(error);
+      });
   };
 }
 

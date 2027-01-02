@@ -59,7 +59,7 @@
   <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
     <form control=@brandForm form:=@saveBrand @fudic:result=@done>
       <p class="legend">Fields with * are required.</p>
-      <fud-color .label=@t("Colour of the buttons") .placeholder="#a9472a" .help=@t("Choose it, or write its code.") .required=@(true) control=@brandForm.accent></fud-color>
+      <fud-color .label=@t("Colour of the buttons") .placeholder="#a9472a" .help=@t("Choose it, or write its code.") control=@brandForm.accent></fud-color>
       <fud-color .label=@t("Colour of the page") .placeholder="#faf9f5" .help=@t("Empty, it is white.") control=@brandForm.page></fud-color>
       <fud-submit>Save</fud-submit>
       <p role="status">@saved()</p>

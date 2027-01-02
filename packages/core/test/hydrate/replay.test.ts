@@ -40,6 +40,39 @@ describe('replaying the gesture that had nobody to handle it', () => {
   });
 });
 
+describe('a click on the text of a label', () => {
+  /** `html`, a click repeated on `#text`, and how many clicks its field heard. */
+  function pressed(html: string, { deaf = false, refused = false } = {}) {
+    document.body.innerHTML = html;
+    const field = document.querySelector('input')!;
+    const text = document.querySelector('#text')!;
+    let clicks = 0;
+    field.addEventListener('click', () => (clicks += 1));
+    // Firefox, after a real press that was held: the label presses nothing.
+    if (deaf) Object.defineProperty(text, 'dispatchEvent', { value: () => true });
+    if (refused) text.addEventListener('click', (event) => event.preventDefault());
+    const allowed = replayer(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }), text)();
+    return { clicks, checked: field.checked, allowed };
+  }
+
+  it('presses its field once', () => {
+    expect(pressed('<label><input type="checkbox"><span id="text">Yes</span></label>')).toEqual({ clicks: 1, checked: true, allowed: true });
+  });
+
+  it('where the browser does not, the field is pressed all the same', () => {
+    expect(pressed('<label><input type="checkbox"><span id="text">Yes</span></label>', { deaf: true })).toEqual({ clicks: 1, checked: true, allowed: true });
+    expect(pressed('<label for="f" id="text">Yes</label><input type="checkbox" id="f">', { deaf: true }).checked).toBe(true);
+  });
+
+  it('one the page cancels presses nothing', () => {
+    expect(pressed('<label><input type="checkbox"><span id="text">Yes</span></label>', { refused: true })).toEqual({ clicks: 0, checked: false, allowed: false });
+  });
+
+  it('a button inside the label is pressed by itself', () => {
+    expect(pressed('<label><input type="checkbox"><button type="button" id="text">?</button></label>', { deaf: true }).clicks).toBe(0);
+  });
+});
+
 describe('SDD-47 §4.3 — what the handler reads travels with the replay', () => {
   /** Replay `original` on a fresh target and hand back what a listener received. */
   function replayed<E extends Event>(original: E): E {

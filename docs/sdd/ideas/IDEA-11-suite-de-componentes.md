@@ -37,6 +37,7 @@ en accesibilidad. Se ve en `/_guide` de cada proyecto y en la web, en `/componen
 | `fud-fieldset` | aprobados (6) | aprobado | sí |
 | `fud-search` | aprobados (26) | aprobado | sí |
 | `fud-code` | aprobados (28) | aprobado | sí |
+| `fud-file` | aprobados (31) | aprobado | sí |
 
 **Resuelto, el formulario con datos de `load`** (PR 18, 2026-12-30): sale pintado con ellos del servidor, sin tocar los componentes. O `load` devuelve
 el formulario, o la página se lo da con `$set`. El ejemplo está en `examples/basic` (`/usuarios/1` y `/usuarios/1/datos`).
@@ -100,66 +101,21 @@ Pedro, 2027-01-02. El PR 17 ya era demasiado grande, y quedan unos 60 componente
 - **Por lotes, los pequeños** (Pedro, 2027-01-02): de 3 a 5 de la misma familia en un PR, con sus props y criterios en un solo mensaje y un commit
   por componente. Solos, los que tienen teclado, foco o capas propias.
 - **Una conversación por componente o por lote.** El 2027-01-02 se hizo todo en una: la barra costó unos 8 minutos, y los fallos ajenos que salieron de
-  ella, el resto del día. Un fallo ajeno va a `docs/fallos-abiertos.md` y lo arregla otra sesión; el componente no se cierra hasta entonces.
-- **Los que faltan:** la barra de progreso y los ficheros, que van juntos (abajo); combobox y selección múltiple; calendario y rango de fechas.
+  ella, el resto del día. Aun así, un fallo de fudic que sale se arregla en la misma sesión (Pedro, el mismo día).
+- **Los que faltan:** combobox y selección múltiple; calendario y rango de fechas.
 
-### En marcha: `fud-progress` y `fud-file`, en la rama `fud-file`
+### `fud-progress` y `fud-file`
 
-Props y criterios aprobados por Pedro el 2027-01-02.
+Cerrados los dos el 2027-01-02, con su página en `/components/progress` y `/components/file`. No se publican en fudic.dev (Pedro, 2027-01-02).
 
-**`fud-progress`** está cerrado, con su página en `/components/progress`, comprobada en `fudic dev`. No se publica en fudic.dev (Pedro, 2027-01-02).
-Su cálculo se queda en la vista: un `computed` no pasaba sus pruebas, y Pedro dijo de dejarlo como estaba.
+Lo que cambió de `fud-file` al hacerlo:
 
-**`fud-file`** está sin empezar. Un recuadro que es el `<input type="file">` del navegador, y debajo la lista: miniatura o icono, nombre, tamaño y quitar.
-Lleva dentro `fud-error`, `fud-button`, `fud-icon` y `fud-progress` (`bare`, `sm`). Faltan en la guía los iconos de documento y de subir.
-
-- Props: `ctrl`, `label`, `multiple`, `accept`, `maxSize` (`"5mb"`), `max`, `action`, `help`, `error`, `required`, `disabled`, `progress`, `uploads`.
-  Sin `value`: el navegador no deja rellenarlo. `library.test.ts` lo exige en todo campo, y ahí será la excepción.
-- Con `control` mandan las reglas del formulario; `accept`, `maxSize` y `max` son para uno sin fudic.
-- Lo que no vale se queda en la lista con su error. Las imágenes llevan siempre miniatura, en un `<canvas>` y no con `blob:`, que una CSP estricta
-  bloquea. El fichero que ya tenía el registro lo enseña la página.
-- `change` al elegir, soltar o quitar. Con `uploads`, además `add`, `retry` y `remove`.
-- **Dos formas de subir.** Al enviar: `.progress=@form.$progress()`, repartido entre los ficheros, que viajan en orden. Como Gmail: cada uno al
-  elegirlo, con una `task` por fichero en `.uploads=@uploads()`, lista de `{ file, task }`. Por comprobar: una `task` creada dentro de un evento.
-
-Criterios de `fud-file`:
-
-1. Su etiqueta le da nombre y su ayuda lo describe.
-2. Elegido uno, se ven su nombre y su tamaño, en el idioma de la página.
-3. Sin `multiple`, elegir otro sustituye.
-4. Con `multiple`, elegir otra vez suma.
-5. El mismo dos veces sale una.
-6. Soltarlo encima es elegirlo.
-7. Lo elegido antes de que llegue el código no se pierde.
-8. Una imagen enseña su miniatura; lo demás, o una que no se puede abrir, un icono.
-9. Cada botón dice qué quita.
-10. Lo quitado no se envía.
-11. Al quitar, el foco va al siguiente o, si no quedan, al campo.
-12. El lector de pantalla oye qué se añade y qué se quita.
-13. Sin fudic, envía todos con su `name`.
-14. Con `control`, el formulario recibe un `File`, o la lista.
-15. Elegir, soltar y quitar dan un solo `change`.
-16. El reset, el del navegador y el de fudic, lo vacía.
-17. Con `disabled` no se elige, no se quita, no se envía y no frena.
-18. Obligatorio y vacío, frena, lo dice y recibe el foco.
-19. Un tipo que no vale se queda con su error, que dice cuál es, también soltado.
-20. Igual uno que pesa demasiado.
-21. Igual si hay más de `max`.
-22. Al quitar el que sobra, el error se va.
-23. El `error` de la página se va al cambiar los ficheros.
-24. Cuando sale el error, nada se mueve.
-25. Todo con el teclado, y el foco se ve.
-26. El campo y los botones miden 44 × 44 al menos.
-27. Cabe en 320 píxeles, con un nombre larguísimo.
-28. Con `progress`, cada fichero enseña su barra, y se llenan en orden.
-29. Con `uploads`, elegir o soltar da `add` solo con los nuevos que valen; los demás salen con su error y no suben.
-30. Cada fila enseña su progreso, y varias avanzan a la vez.
-31. Cancelar corta esa subida, quita su fila y no toca las demás.
-32. Si una falla, su fila dice por qué, y «Reintentar» da `retry`.
-33. Quitar una ya subida da `remove`.
-34. Enviar con una a medias lo frena y lo dice.
-35. Cada barra tiene nombre, y se oye cuándo termina o falla, no cada porcentaje.
-36. Al aparecer o irse la barra, la fila no cambia de alto.
+- **Sin `uploads`.** Quien sube es la página, y lo que va subido lo sabe la `task` (Pedro). El campo recibe un solo `.progress`: `$progress()` del
+  formulario o `progress()` de la tarea, y reparte las barras en orden. No hay subida, cancelación ni reintento por fichero.
+- **La lista es una rejilla**, con la imagen entera y sin recortar. De lo demás se dice qué es (`PDF`). La barra va debajo de la imagen.
+- **Una señal con datos planos, y la vista solo la lee.** El primer intento recalculaba las filas con funciones llamadas desde la vista: 11 errores
+  de portabilidad que los criterios no ven, porque en el navegador ya no hay tipos. Antes que los criterios se miran los diagnósticos.
+- Un `<input>` no se entera de que lo vacían: para eso está ahora `@fudic:files`, de `@fudic/forms`.
 
 Para mirar en el Mac: copiar un código de `fud-code` en Safari, que el WebKit de Windows no deja escribir en el portapapeles.
 
@@ -241,6 +197,9 @@ un campo los conoce todos. Lo comprueba `library.test.ts` en cada componente:
 
 ### Reglas que ya han costado una corrección
 
+- **Una regla se escribe una vez, en el `.fudapi`** (Pedro, 2027-01-02). Con `control=`, la página no pone `.required`, `.min`, `.max`, `.accept` ni
+  `.maxSize`: el compilador se los da al componente, si los declara con ese nombre (`packages/api/src/form-fields.ts`). Esas props son para un formulario
+  sin fudic. Lo que se escriba en la etiqueta manda. La longitud de un texto no se pasa: cortaría lo que se escribe, y nadie leería el mensaje.
 - **En un bucle, `delegate:`** (`fud-code`, `fud-summary`): el evento va fuera y la función recibe la fila y el valor, `@input=@write(at, $value)`.
   Buscar la casilla en `event.target` trae estado y funciones de más. `$event`, solo para lo que no está en otro sitio.
 

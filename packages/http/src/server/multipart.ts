@@ -159,7 +159,10 @@ export async function* readParts(body: ReadableStream<Uint8Array>, boundary: str
   /** One more chunk into `buf`; `false` when the body has no more. */
   const more = async (): Promise<boolean> => {
     if (ended) return false;
-    const { done, value } = await reader.read();
+    // The client went away, as in an upload that is cancelled: it is the request that is broken.
+    const { done, value } = await reader.read().catch(() => {
+      throw malformed('the body was cut');
+    });
     if (done) {
       ended = true;
       return false;

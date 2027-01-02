@@ -154,6 +154,19 @@ describe('ApiProject', () => {
     expect([...api.writeDeclarations()].sort()).toEqual([`${root}/.fudic/api/components/c.d.ts`, `${root}/.fudic/api/routes/blog/[slug].d.ts`]);
   });
 
+  it('answers the types the editor wrote first, once', () => {
+    const own = tree({ 'src/routes/blog.fudapi': 'get posts\n  -> str[]\n' });
+    const dev = new ApiProject(own);
+    dev.writeDeclarations();
+    writeFileSync(`${own}/src/routes/blog.fudapi`, 'get posts\n  -> u32\n');
+    // The editor is a process of its own, and here the faster one.
+    const editor = new ApiProject(own).writeDeclarations();
+    dev.invalidate();
+    expect(editor).toEqual([`${own}/.fudic/api/routes/blog.d.ts`]);
+    expect(dev.writeDeclarations()).toEqual(editor);
+    expect(dev.writeDeclarations()).toEqual([]);
+  });
+
   it('a project without package.json, or with one that does not parse, has no libraries', () => {
     expect(new ApiProject(tree({ 'src/a.fudapi': 'get a\n' })).libraries).toEqual([]);
     expect(new ApiProject(tree({ 'package.json': '{', 'src/a.fudapi': 'get a\n' })).ids()).toEqual(['a']);
