@@ -220,11 +220,15 @@ export class ApiProject {
   /**
    * Writes `.fudic/api/<id>.d.ts` for every `.fudapi` of the project, and only where the text
    * changed: an unchanged file keeps its date, so the TS server of the editor is not woken.
-   * Answers the paths written.
+   * Answers the paths whose text is new since the last time, also when it was the editor, open on
+   * the same project, that wrote it first: the live check knows of them only by this.
    */
   writeDeclarations(): readonly string[] {
-    return writeApiDeclarations(this.#root, this.#read());
+    return writeApiDeclarations(this.#root, this.#read(), this.#declared);
   }
+
+  /** The text of each `.d.ts` the last time. */
+  readonly #declared = new Map<string, string>();
 
   #read(): ApiProjectFiles {
     this.#state ??= readApiProject(this.#root);
