@@ -9,7 +9,6 @@ import type { Cleanup } from '@fudic/core';
 import { cellsIn, flawOfCells, isCells, startCells, textIn } from './cells.js';
 import { chosenIn, isMany, isMissing } from './choices.js';
 import { fieldIn, radiosIn, type FieldTarget, type NativeField } from './field.js';
-import { tellFiles } from './files-event.js';
 import { placesOf, rangesOf } from './ranges.js';
 import type { PageError } from './page-error.js';
 
@@ -266,6 +265,7 @@ export function resetField(field: FieldTarget): void {
   else if (isTicked(input)) input.checked = input.defaultChecked;
   else if (input.type === 'file') {
     input.value = '';
-    tellFiles(input);
+    // As `bindFile` says it: the browser tells nobody that the field is empty.
+    input.dispatchEvent(new Event('fudic:files'));
   } else input.value = input.defaultValue;
 }

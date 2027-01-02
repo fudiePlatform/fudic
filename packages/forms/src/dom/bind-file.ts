@@ -10,12 +10,12 @@
  * input; a file is put into it through a `DataTransfer`, the one way the platform lets a script
  * fill a file input, and one all three engines have. Guarded like every other write: the files
  * the input already holds are not put back, or the browser would forget nothing and announce it.
+ * Each of those writes is told with `fudic:files`, that stays in the field: `@fudic:files=@show`.
  */
 
 import { effect, untrack } from '@fudic/core';
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
-import { tellFiles } from '../files-event.js';
 import { bindErrors, follow, undo, valueToPaint } from './wiring.js';
 
 /** What a file control holds: one file or nothing, or the list of a `multiple`. */
@@ -64,7 +64,9 @@ export function bindFile(el: HTMLInputElement, control: Control<FileValue>, slot
         for (const f of files) transfer.items.add(f);
         el.files = transfer.files;
       }
-      tellFiles(el);
+      // The browser says nothing of it, and a component that lists them has to know. Not followed:
+      // what whoever hears it reads is no business of this effect.
+      untrack(() => el.dispatchEvent(new Event('fudic:files')));
     }),
     bindErrors([el], control, slot),
   ]);
