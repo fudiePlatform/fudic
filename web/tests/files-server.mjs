@@ -88,7 +88,7 @@ const send = async (response, answer) => {
 };
 
 const port = Number(process.env.PORT ?? 4390);
-createServer(async (request, response) => {
+const server = createServer(async (request, response) => {
   const answer = await called(request);
   if (answer !== undefined) {
     await send(response, answer);
@@ -106,4 +106,8 @@ createServer(async (request, response) => {
   }
   response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
   createReadStream(file).pipe(response);
-}).listen(port, '127.0.0.1', () => console.log(`files on http://127.0.0.1:${port}/`));
+});
+// By default it closes a connection after five idle seconds, and a test that uses it again at that very
+// moment finds it cut.
+server.keepAliveTimeout = 0;
+server.listen(port, '127.0.0.1', () => console.log(`files on http://127.0.0.1:${port}/`));
