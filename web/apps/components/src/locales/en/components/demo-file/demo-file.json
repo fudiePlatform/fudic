@@ -1,0 +1,75 @@
+{
+  "claimForm.photos.accept": {
+    "f98abe44": {
+      "source": "Only images go here.",
+      "where": "src/components/demo-file/demo-file.fudapi",
+      "at": 1,
+      "translation": "Only images go here."
+    }
+  },
+  "claimForm.photos.max-length": {
+    "d251153c": {
+      "source": "At most {n} photos.",
+      "holes": {
+        "n": "8"
+      },
+      "where": "src/components/demo-file/demo-file.fudapi",
+      "at": 2,
+      "translation": "At most {n} photos."
+    }
+  },
+  "claimForm.photos.max-size": {
+    "4f0a61ca": {
+      "source": "Each one, at most {n}.",
+      "holes": {
+        "n": "10mb"
+      },
+      "where": "src/components/demo-file/demo-file.fudapi",
+      "at": 3,
+      "translation": "Each one, at most {n}."
+    }
+  },
+  "claimForm.photos.required": {
+    "0486fee4": {
+      "source": "Add at least one photo.",
+      "where": "src/components/demo-file/demo-file.fudapi",
+      "at": 0,
+      "translation": "Add at least one photo."
+    }
+  },
+  "demo-file": {
+    "a3fff422": {
+      "source": "Photos received: {count}.",
+      "holes": {
+        "count": "count"
+      },
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 0,
+      "translation": "Photos received: {count}."
+    },
+    "19dfde50": {
+      "source": "Photos of the damage",
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 1,
+      "translation": "Photos of the damage"
+    },
+    "548a7173": {
+      "source": "Add photos",
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 2,
+      "translation": "Add photos"
+    },
+    "9b8c8240": {
+      "source": "Up to 8 images, of 10 MB at most.",
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 3,
+      "translation": "Up to 8 images, of 10 MB at most."
+    },
+    "bed344ce": {
+      "source": "Send",
+      "where": "src/components/demo-file/demo-file.fud",
+      "at": 4,
+      "translation": "Send"
+    }
+  }
+}

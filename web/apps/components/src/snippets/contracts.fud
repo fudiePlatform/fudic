@@ -1156,6 +1156,96 @@
   </div>
 }
 
+@snippet fudFileCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-file.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-submit.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-file.fudapi&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+  import type { Received } from &quot;fudic:components/demo-file/demo-file&quot;;
+
+  const said = signal(&quot;&quot;);
+
+  function arrived({ count }: Received) {
+    said.set(t(&quot;Photos received: {count}.&quot;, { count }));
+    claimForm.$reset();
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-file&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;form control=@@claimForm form:=@@sendPhotos @@fudic:result=@@arrived&gt;
+      &lt;fud-file
+        .label=@@t('Photos of the damage')
+        .action=@@t('Add photos')
+        .help=@@t('Up to 8 images, of 10 MB at most.')
+        .multiple=true
+        .accept=&quot;image/*&quot;
+        .maxSize=&quot;10mb&quot;
+        .max=8
+        .required=true
+        .progress=@@claimForm.$progress()
+        control=@@claimForm.photos
+      &gt;&lt;/fud-file&gt;
+      &lt;fud-submit&gt;Send&lt;/fud-submit&gt;
+      &lt;p role=&quot;status&quot;&gt;@@said()&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/template&gt;
+&lt;/demo-file&gt;</code></pre>
+}
+
+@snippet fudFileContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>ctrl</code></th><td role="cell"><code>Control&lt;unknown&gt;</code></td><td role="cell"></td><td role="cell">The field of a form of fudic, a <code>file</code> or a <code>file[]</code>. It is written <code>control=@@claim.photos</code>, as on an <code>&lt;input&gt;</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What the files are. Without it, write yours outside: <code>&lt;label for=&quot;photos&quot;&gt;</code>, with that <code>id</code> on the tag.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>multiple</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">It takes several, and choosing again adds to them. Without it, choosing another takes the place of the one there was.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>accept</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The types it takes, as in HTML: <code>image/*,.pdf</code>. One of another type stays in the list, with its error. With a control, what stops the form is its rule.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>maxSize</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">The most each file weighs: <code>500kb</code>, <code>5mb</code>, <code>1gb</code>. With a control, what stops the form is its rule.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">The most files it takes, with <code>multiple</code>. With a control, what stops the form is its rule.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>action</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What is read in the box: <code>Add photos</code>. Without it, <code>Choose a file</code> or <code>Choose files</code>.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>help</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">A hint under the box, read after its name. Say here the types and the size it takes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>error</code></th><td role="cell"><code>string</code></td><td role="cell"></td><td role="cell">What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the files change.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>required</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">There has to be one. The label gets a <code>*</code>: say what it means once, at the top of the form.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>disabled</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Out of use: nothing is chosen nor taken out, and it is not sent.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>progress</code></th><td role="cell"><code>TaskProgress | null</code></td><td role="cell"><span class="contract-default"><code>null</code></span></td><td role="cell">How they go up: <code>progress()</code> of a task or <code>$progress()</code> of a form. Each file shows its bar, and they fill in order, as they travel.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>box</code></li><li><code>action</code></li><li><code>file</code></li><li><code>help</code></li><li><code>error</code></li><li><code>list</code></li><li><code>item</code></li><li><code>picture</code></li><li><code>progress-label</code></li><li><code>progress-value</code></li><li><code>track</code></li><li><code>fill</code></li><li><code>name</code></li><li><code>size</code></li><li><code>wrong</code></li><li><code>remove</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-3</code></li><li><code>--guide-raised</code></li><li><code>--guide-accent</code></li><li><code>--guide-muted</code></li><li><code>--guide-weight-medium</code></li><li><code>--guide-rule</code></li><li><code>--guide-radius-md</code></li><li><code>--guide-danger</code></li><li><code>--guide-space-1</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-weight-bold</code></li><li><code>--guide-leading-normal</code></li><li><code>--guide-surface</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-space-2</code></li></ul>
+  </div>
+}
+
 @snippet fudNumberCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-number.fud&quot;&gt;
 &lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/forms/fud-summary.fud&quot;&gt;
@@ -2795,6 +2885,24 @@ type Brand
 post saveBrand
   form brandForm
   -&gt; Brand</code></pre>
+}
+
+@snippet claimForm() {
+  <pre translate="no"><code>form claimForm
+  catches 400 413 422
+  photos  file[]
+    required          &quot;Add at least one photo.&quot;
+    accept &quot;image/*&quot;  &quot;Only images go here.&quot;
+    max-length 8      &quot;At most {n} photos.&quot;
+    max-size 10mb     &quot;Each one, at most {n}.&quot;
+
+type Received
+  count  u32
+
+# Receives the photos, and answers how many have arrived.
+post sendPhotos
+  form claimForm
+  -&gt; Received</code></pre>
 }
 
 @snippet findForm() {

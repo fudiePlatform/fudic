@@ -43,7 +43,7 @@ ${contractMarkup(contract)}
 });
 
 // The `.fudapi` of each demo: its form, its rules and the function that receives it.
-for (const [name, demo] of [['signupForm', 'demo-text-field'], ['settingsForm', 'demo-switch'], ['visitForm', 'demo-summary'], ['contactForm', 'demo-textarea'], ['orderForm', 'demo-checkbox'], ['shippingForm', 'demo-radio'], ['planForm', 'demo-cards'], ['reviewForm', 'demo-rating'], ['bookingForm', 'demo-date'], ['addressForm', 'demo-select'], ['tableForm', 'demo-number'], ['filterForm', 'demo-slider'], ['brandForm', 'demo-color'], ['findForm', 'demo-search'], ['codeForm', 'demo-code']]) {
+for (const [name, demo] of [['signupForm', 'demo-text-field'], ['settingsForm', 'demo-switch'], ['visitForm', 'demo-summary'], ['contactForm', 'demo-textarea'], ['orderForm', 'demo-checkbox'], ['shippingForm', 'demo-radio'], ['planForm', 'demo-cards'], ['reviewForm', 'demo-rating'], ['bookingForm', 'demo-date'], ['addressForm', 'demo-select'], ['tableForm', 'demo-number'], ['filterForm', 'demo-slider'], ['brandForm', 'demo-color'], ['claimForm', 'demo-file'], ['findForm', 'demo-search'], ['codeForm', 'demo-code']]) {
   const api = readFileSync(`${app}src/components/${demo}/${demo}.fudapi`, 'utf8').replaceAll('\r\n', '\n').trim();
   snippets.push(`@snippet ${name}() {\n  <pre translate="no"><code>${fudText(api)}</code></pre>\n}`);
 }

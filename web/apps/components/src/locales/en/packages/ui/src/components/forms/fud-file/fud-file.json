@@ -1,0 +1,118 @@
+{
+  "fud-file": {
+    "6834fe10": {
+      "source": "This type of file does not go here.",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 0,
+      "translation": "This type of file does not go here."
+    },
+    "8d8f9264": {
+      "source": "It is too big: the limit is {size}.",
+      "holes": {
+        "size": "sizeOf(limit)"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 1,
+      "translation": "It is too big: the limit is {size}."
+    },
+    "c2655cf8": {
+      "source": "It is one too many: the limit is {n}.",
+      "holes": {
+        "n": "max"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 2,
+      "translation": "It is one too many: the limit is {n}."
+    },
+    "d46e658f": {
+      "source": "Take out {name} to go on.",
+      "holes": {
+        "name": "wrong.name"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 3,
+      "translation": "Take out {name} to go on."
+    },
+    "fe9b0421": {
+      "source": "{name} added.",
+      "holes": {
+        "name": "added[0]!.name"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 4,
+      "translation": "{name} added."
+    },
+    "5a169a4a": {
+      "source": "{n} files added.",
+      "holes": {
+        "n": "added.length"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 5,
+      "translation": "{n} files added."
+    },
+    "9919d6ee": {
+      "source": "{name} taken out.",
+      "holes": {
+        "name": "row.name"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 6,
+      "translation": "{name} taken out."
+    },
+    "1a7e9747": {
+      "source": "Choose files",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 7,
+      "translation": "Choose files"
+    },
+    "c7b53d27": {
+      "source": "Choose a file",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 8,
+      "translation": "Choose a file"
+    },
+    "cab0409a": {
+      "source": "or drop them here",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 9,
+      "translation": "or drop them here"
+    },
+    "135548ca": {
+      "source": "or drop it here",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 10,
+      "translation": "or drop it here"
+    },
+    "f344c83b": {
+      "source": "Choose at least one file.",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 11,
+      "translation": "Choose at least one file."
+    },
+    "cfa1559c": {
+      "source": "Choose a file.",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 12,
+      "translation": "Choose a file."
+    },
+    "052f4ce2": {
+      "source": "{name}, going up",
+      "holes": {
+        "name": "row.name"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 13,
+      "translation": "{name}, going up"
+    },
+    "2114dd10": {
+      "source": "Take out {name}",
+      "holes": {
+        "name": "row.name"
+      },
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.fud",
+      "at": 14,
+      "translation": "Take out {name}"
+    }
+  }
+}

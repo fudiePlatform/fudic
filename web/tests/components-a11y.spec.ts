@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'design', 'textarea', 'search', 'search/results?q=shoes', 'code', 'select', 'number', 'date', 'slider', 'color', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'progress', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
+const PAGES = ['', 'design', 'textarea', 'search', 'search/results?q=shoes', 'code', 'select', 'number', 'date', 'slider', 'color', 'file', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'progress', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -898,6 +898,38 @@ test.describe('fud-progress', () => {
   test('in Spanish its percentage is written as in Spanish', async ({ page }) => {
     await page.goto('/components/es/progress');
     await expect(page.locator('demo-progress fud-progress').first().locator('.value')).toHaveText(/^\s*0\s%\s*$/u);
+  });
+});
+
+test.describe('fud-file', () => {
+  /** An image a browser opens, of one pixel. */
+  const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+  const photo = (name: string) => ({ name, mimeType: 'image/png', buffer: PIXEL });
+
+  test('the photos are sent, the list is emptied, and the next ones are there', async ({ page }) => {
+    await page.goto('/components/file');
+    const demo = page.locator('demo-file');
+    const field = demo.locator('input[type="file"]');
+    await field.setInputFiles([photo('kitchen.png'), photo('roof.png')]);
+    await expect(demo.locator('canvas[data-drawn]')).toHaveCount(2);
+    await demo.getByRole('button', { name: 'Send' }).click();
+    await expect(demo.getByRole('progressbar', { name: 'kitchen.png, going up' })).toBeVisible();
+    await expect(demo.getByText('Photos received: 2.')).toBeVisible();
+    await expect(demo.getByRole('listitem')).toHaveCount(0);
+    await field.setInputFiles([photo('door.png')]);
+    await expect(demo.locator('canvas[data-drawn]')).toHaveCount(1);
+    await demo.getByRole('button', { name: 'Take out door.png' }).click();
+    await expect(field).toBeFocused();
+  });
+
+  test('one that is not an image says it, in Spanish too, and is not sent', async ({ page }) => {
+    await page.goto('/components/es/file');
+    const demo = page.locator('demo-file');
+    await demo.locator('input[type="file"]').setInputFiles({ name: 'notas.txt', mimeType: 'text/plain', buffer: Buffer.from('hola') });
+    await expect(demo.getByText('Este tipo de fichero no va aquí.')).toBeVisible();
+    await demo.getByRole('button', { name: 'Enviar' }).click();
+    await expect(demo.getByText('Aquí solo van imágenes.')).toBeVisible();
+    await expect(demo.getByRole('listitem')).toHaveCount(1);
   });
 });
 

@@ -6,10 +6,14 @@
 
 <head>
   <title>Componentes de Fudic</title>
-  <meta name="description" content="La librería de componentes de Fudic: accesibles, dibujados con los tokens de tu guía de estilos y sobre los elementos del navegador.">
+  <meta
+    name="description"
+    content="La librería de componentes de Fudic: accesibles, dibujados con los tokens de tu guía de estilos y sobre los elementos del navegador.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Componentes de Fudic">
-  <meta property="og:description" content="Componentes accesibles, dibujados con los tokens de tu guía de estilos.">
+  <meta
+    property="og:description"
+    content="Componentes accesibles, dibujados con los tokens de tu guía de estilos.">
   <meta property="og:url" content="https://fudic.dev/components/">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -21,38 +25,41 @@
 @section toc {
   <ui-toc>
     <details class="toggle"><summary>En esta página</summary></details>
-      <ul>
-        <li><a href="#install">Instalarla</a></li>
-        <li><a href="#actions">Acciones</a></li>
-        <li><a href="#feedback">Avisos</a></li>
-        <li><a href="#forms">Formularios</a></li>
-        <li><a href="#media">Imágenes</a></li>
-        <li><a href="#overlays">Capas</a></li>
-      </ul>
+    <ul>
+      <li><a href="#install">Instalarla</a></li>
+      <li><a href="#actions">Acciones</a></li>
+      <li><a href="#feedback">Avisos</a></li>
+      <li><a href="#forms">Formularios</a></li>
+      <li><a href="#media">Imágenes</a></li>
+      <li><a href="#overlays">Capas</a></li>
+    </ul>
   </ui-toc>
 }
 
 <h1>Componentes</h1>
 
-<p class="lede">La librería de componentes de Fudic. Por debajo son los elementos del navegador, y se dibujan con los tokens de tu guía de estilos, en claro y en oscuro.</p>
+<p class="lede">La librería de componentes de Fudic. Por debajo son los elementos del navegador, y
+  se dibujan con los tokens de tu guía de estilos, en claro y en oscuro.</p>
 
 <h2 id="install">Instalarla</h2>
 
 <ui-code>
-<pre translate="no"><code>pnpm add @@fudic/ui</code></pre>
+  <pre translate="no"><code>pnpm add @@fudic/ui</code></pre>
 </ui-code>
 
 <p>Enlaza los que use cada página. El build se lleva esos y ninguno más:</p>
 
 <ui-code>
-<pre translate="no"><code>&lt;link rel="component" href="@@fudic/ui/actions/fud-button.fud"&gt;
+  <pre translate="no"><code>&lt;link rel="component" href="@@fudic/ui/actions/fud-button.fud"&gt;
 
 &lt;fud-button&gt;Guardar&lt;/fud-button&gt;</code></pre>
 </ui-code>
 
-<p>En tu proyecto, <code>fudic dev</code> sirve <code>/_guide</code> con estas mismas fichas, y con las de tus propios componentes.</p>
+<p>En tu proyecto, <code>fudic dev</code> sirve <code>/_guide</code> con estas mismas fichas, y con
+  las de tus propios componentes.</p>
 
-<p>Todos siguen las mismas reglas: los mismos nombres, el mismo comportamiento y la misma forma de cambiar su aspecto. Están en <a href="/components/design">Cómo son, y por qué</a>.</p>
+<p>Todos siguen las mismas reglas: los mismos nombres, el mismo comportamiento y la misma forma de
+  cambiar su aspecto. Están en <a href="/components/design">Cómo son, y por qué</a>.</p>
 
 <h2 id="actions">Acciones</h2>
 <ul>
@@ -64,30 +71,46 @@
 
 <h2 id="feedback">Avisos</h2>
 <ul>
-  <li><a href="/components/spinner">Indicador de espera</a>: algo está en camino, y no se sabe cuánto tarda.</li>
-  <li><a href="/components/progress">Barra de progreso</a>: cuánto lleva hecho algo, y cuánto le falta.</li>
+  <li><a href="/components/spinner">Indicador de espera</a>: algo está en camino, y no se sabe
+    cuánto tarda.</li>
+  <li><a href="/components/progress">Barra de progreso</a>: cuánto lleva hecho algo, y cuánto le
+    falta.</li>
 </ul>
 
 <h2 id="forms">Formularios</h2>
 <ul>
-  <li><a href="/components/checkbox">Casilla</a>: algo que se acepta, o una de varias cosas que se eligen.</li>
+  <li><a href="/components/checkbox">Casilla</a>: algo que se acepta, o una de varias cosas que se
+    eligen.</li>
   <li><a href="/components/radio">Radio</a>: elegir una de pocas cosas, con todas a la vista.</li>
-  <li><a href="/components/cards">Tarjetas para elegir</a>: comparar unas pocas opciones y quedarse con una.</li>
-  <li><a href="/components/segmented">Control segmentado</a>: elegir una de pocas palabras, en botones pegados.</li>
-  <li><a href="/components/rating">Valoración</a>: las estrellas, para dar una nota o para enseñarla.</li>
-  <li><a href="/components/fieldset">Grupo de campos</a>: un título, una ayuda y un error para varios campos.</li>
+  <li><a href="/components/cards">Tarjetas para elegir</a>: comparar unas pocas opciones y quedarse
+    con una.</li>
+  <li><a href="/components/segmented">Control segmentado</a>: elegir una de pocas palabras, en
+    botones pegados.</li>
+  <li><a href="/components/rating">Valoración</a>: las estrellas, para dar una nota o para
+    enseñarla.</li>
+  <li><a href="/components/fieldset">Grupo de campos</a>: un título, una ayuda y un error para
+    varios campos.</li>
   <li><a href="/components/switch">Interruptor</a>: un ajuste que está encendido o apagado.</li>
-  <li><a href="/components/text-field">Campo de texto</a>: una línea de texto, con su etiqueta, su ayuda y su error.</li>
-  <li><a href="/components/textarea">Área de texto</a>: varias líneas, en una caja que crece con lo escrito.</li>
-  <li><a href="/components/search">Búsqueda</a>: lo que se busca, con una cruz para borrarlo. También es el buscador de un sitio.</li>
-  <li><a href="/components/code">Código de un solo uso</a>: el que llega en un mensaje, con una casilla para cada cifra.</li>
+  <li><a href="/components/text-field">Campo de texto</a>: una línea de texto, con su etiqueta, su
+    ayuda y su error.</li>
+  <li><a href="/components/textarea">Área de texto</a>: varias líneas, en una caja que crece con lo
+    escrito.</li>
+  <li><a href="/components/search">Búsqueda</a>: lo que se busca, con una cruz para borrarlo.
+    También es el buscador de un sitio.</li>
+  <li><a href="/components/code">Código de un solo uso</a>: el que llega en un mensaje, con una
+    casilla para cada cifra.</li>
   <li><a href="/components/select">Lista</a>: elegir una de muchas cosas, en una lista que se abre.</li>
-  <li><a href="/components/number">Número</a>: una cantidad, que se escribe o se cambia con dos botones.</li>
+  <li><a href="/components/number">Número</a>: una cantidad, que se escribe o se cambia con dos
+    botones.</li>
   <li><a href="/components/date">Fecha y hora</a>: un día, una hora, las dos cosas o un mes.</li>
-  <li><a href="/components/slider">Deslizador</a>: una cantidad que se busca moviéndola, con un extremo o con dos.</li>
+  <li><a href="/components/slider">Deslizador</a>: una cantidad que se busca moviéndola, con un
+    extremo o con dos.</li>
   <li><a href="/components/color">Color</a>: de la paleta del navegador, o escrito con su código.</li>
+  <li><a href="/components/file">Ficheros</a>: uno o varios, elegidos o soltados encima, con su
+    miniatura y lo que llevan subido.</li>
   <li><a href="/components/error">Error de un campo</a>: lo que está mal, debajo del campo.</li>
-  <li><a href="/components/summary">Resumen de errores</a>: todo lo que está mal en un formulario, con un enlace a cada campo.</li>
+  <li><a href="/components/summary">Resumen de errores</a>: todo lo que está mal en un formulario,
+    con un enlace a cada campo.</li>
 </ul>
 
 <h2 id="media">Imágenes</h2>

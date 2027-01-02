@@ -1,0 +1,135 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-file/demo-file.fud">
+
+<head>
+  <title>Ficheros · Componentes de Fudic</title>
+  <meta
+    name="description"
+    content="El campo de ficheros de Fudic: se eligen o se sueltan encima, cada uno con su miniatura, su error si no vale y su barra mientras sube.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ficheros · Componentes de Fudic">
+  <meta
+    property="og:description"
+    content="Uno o varios ficheros, con su miniatura y lo que llevan subido.">
+  <meta property="og:url" content="https://fudic.dev/components/file">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("file")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+    <ul>
+      <li><a href="#example">Ejemplo</a></li>
+      <li><a href="#several">Uno o varios</a></li>
+      <li><a href="#limits">Los límites</a></li>
+      <li><a href="#progress">Mientras suben</a></li>
+      <li><a href="#fudic">Con un formulario de fudic</a></li>
+      <li><a href="#native">Sin él</a></li>
+      <li><a href="#accessibility">Accesibilidad</a></li>
+      <li><a href="#code">JavaScript</a></li>
+      <li><a href="#props">Props</a></li>
+      <li><a href="#parts">Parts</a></li>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#docs">En la documentación</a></li>
+    </ul>
+  </ui-toc>
+}
+
+<h1>Ficheros</h1>
+
+<p class="lede">Uno o varios, elegidos o soltados encima, con su miniatura y lo que llevan
+  subido.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>Añade unas fotos y envíalas: cada una enseña su barra, y al llegar la lista se vacía. El servidor
+  tarda un segundo a propósito, y no guarda nada.</p>
+
+<div class="live"><demo-file></demo-file></div>
+
+<ui-code>@render fudFileCode()</ui-code>
+
+<h2 id="several">Uno o varios</h2>
+<ul>
+  <li>Sin más, guarda uno: elegir otro lo sustituye.</li>
+  <li>Con <code>.multiple=true</code>, elegir otra vez suma. El mismo fichero dos veces sale una.</li>
+  <li>Una imagen se ve entera. De lo demás se dice qué es: <code>PDF</code>, <code>DOCX</code>.</li>
+</ul>
+
+<h2 id="limits">Los límites</h2>
+<ul>
+  <li><code>.accept</code> son los tipos, como en HTML: <code>image/*,.pdf</code>.
+    <code>.maxSize</code> es lo que pesa cada uno como mucho, <code>5mb</code>, y <code>.max</code>,
+    cuántos caben.</li>
+  <li>El que no vale no desaparece: se queda en la lista con su motivo, y el campo dice cuál hay que
+    quitar.</li>
+  <li>Dilos también en <code>.help</code>, para que nadie tenga que equivocarse para saberlos.</li>
+</ul>
+
+<h2 id="progress">Mientras suben</h2>
+<p>Quien los envía es tu página. Dale al campo lo que dice el formulario, o una
+  <code>task</code>, y cada fichero enseña su barra. Se llenan en orden, como viajan:</p>
+
+<ui-code><pre translate="no"><code>&lt;fud-file .progress=@@claimForm.$progress() control=@@claimForm.photos&gt;&lt;/fud-file&gt;
+
+&lt;fud-file .progress=@@send.progress()&gt;&lt;/fud-file&gt;</code></pre></ui-code>
+
+<p>El sitio de la barra está reservado: nada se mueve cuando aparece.</p>
+
+<h2 id="fudic">Con un formulario de fudic</h2>
+<p>El formulario se <a href="/docs/forms">declara una vez</a>, con sus reglas y la función que lo
+  recibe:</p>
+
+<ui-code .path="src/components/demo-file/demo-file.fudapi">@render claimForm()</ui-code>
+
+<ul>
+  <li>El campo es un <code>file</code>, o un <code>file[]</code> con <code>.multiple=true</code>.</li>
+  <li>Lo que frena el envío son sus reglas, y el servidor las comprueba otra vez. Pon en el campo
+    los
+    mismos límites: así cada fichero dice lo suyo.</li>
+  <li><code>$reset()</code> vacía también la lista.</li>
+</ul>
+
+<h2 id="native">Sin él</h2>
+<ul>
+  <li>Escribe su <code>name</code> en la etiqueta del componente, sin punto. Envía todos con ese
+    nombre, como un <code>&lt;input type="file"&gt;</code>.</li>
+  <li>Los límites frenan el formulario ellos solos.</li>
+  <li>Lo que diga tu servidor va en <code>.error</code>, y se quita en cuanto cambian los ficheros.</li>
+</ul>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Todo el recuadro es el <code>&lt;input type="file"&gt;</code> del navegador: se llega con el
+    tabulador y se abre con Intro o con la barra espaciadora.</li>
+  <li>Cada botón dice qué fichero quita. Al quitarlo, el foco va al siguiente o, si no quedan, al
+    campo.</li>
+  <li>El lector de pantalla oye lo que se añade y lo que se quita. Cada barra se llama como su
+    fichero.</li>
+  <li>El botón de quitar responde en 44 píxeles, aunque se dibuje menor.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entero en el servidor. Su código se ejecuta cuando alguien lo toca o cuando se envía el
+  formulario, <a href="/components/design#waiting">no al cargar la página</a>.</p>
+
+@render fudFileContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms/files">Ficheros</a>: sus reglas, los límites del servidor y cómo se
+    cancela
+    una subida.</li>
+  <li><a href="/docs/server/task">task</a>: una llamada con su espera, su progreso y cómo
+    deshacerla.</li>
+  <li><a href="/docs/forms/events">Resultado y error</a>: <code>fudic:result</code> y
+    <code>fudic:error</code>.</li>
+</ul>

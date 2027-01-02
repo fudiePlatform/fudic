@@ -1,0 +1,58 @@
+<link rel="component" href="@fudic/ui/forms/fud-file.fud">
+<link rel="component" href="@fudic/ui/actions/fud-submit.fud">
+<link rel="server" href="./demo-file.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+  import type { Received } from "fudic:components/demo-file/demo-file";
+
+  const said = signal("");
+
+  function arrived({ count }: Received) {
+    said.set(t("Photos received: {count}.", { count }));
+    claimForm.$reset();
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    fud-submit {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+  </style>
+</head>
+
+<demo-file>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <form control=@claimForm form:=@sendPhotos @fudic:result=@arrived>
+      <fud-file
+        .label=@t('Photos of the damage')
+        .action=@t('Add photos')
+        .help=@t('Up to 8 images, of 10 MB at most.')
+        .multiple=true
+        .accept="image/*"
+        .maxSize="10mb"
+        .max=8
+        .required=true
+        .progress=@claimForm.$progress()
+        control=@claimForm.photos
+      ></fud-file>
+      <fud-submit>Send</fud-submit>
+      <p role="status">@said()</p>
+    </form>
+  </template>
+</demo-file>

@@ -1,0 +1,58 @@
+{
+  "fud-file-example": {
+    "f6ef468d": {
+      "source": "Photos of the damage",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 0,
+      "translation": "Photos of the damage"
+    },
+    "d7fe8e99": {
+      "source": "Add photos",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 1,
+      "translation": "Add photos"
+    },
+    "1fcec3e8": {
+      "source": "Up to 4 images, of 5 MB at most.",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 2,
+      "translation": "Up to 4 images, of 5 MB at most."
+    },
+    "f8faa1df": {
+      "source": "Invoice",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 3,
+      "translation": "Invoice"
+    },
+    "f1f329f3": {
+      "source": "A PDF.",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 4,
+      "translation": "A PDF."
+    },
+    "248974f4": {
+      "source": "Contract",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 5,
+      "translation": "Contract"
+    },
+    "ed6bc3d1": {
+      "source": "It is not signed.",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 6,
+      "translation": "It is not signed."
+    },
+    "3b4984e0": {
+      "source": "Report",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 7,
+      "translation": "Report"
+    },
+    "a134da93": {
+      "source": "The expert sends it.",
+      "where": "../../../packages/ui/src/components/forms/fud-file/fud-file.example.fud",
+      "at": 8,
+      "translation": "The expert sends it."
+    }
+  }
+}
