@@ -179,6 +179,19 @@ describe('every malformed body is a 400 multipart body: …', () => {
     expect(await refusal(streamOf(utf8.encode(`--${B}\r\n${ARGS}\r\n\r\n{"unfinished`)))).toBe('multipart body: the body ends inside a part');
   });
 
+  it('a body the client stops sending half-way', async () => {
+    const first = utf8.encode(`--${B}\r\n${ARGS}\r\n\r\n{"unfinished`);
+    let sent = false;
+    const cut = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (sent) controller.error(new Error('aborted'));
+        else controller.enqueue(first);
+        sent = true;
+      },
+    });
+    expect(await refusal(cut)).toBe('multipart body: the body was cut');
+  });
+
   it('a header line without a colon, a part without content-disposition, one that is not form-data, one without a name', async () => {
     expect(await refusal(streamOf(body([['no colon here', 'x']])))).toBe('multipart body: a header line without a colon');
     expect(await refusal(streamOf(body([['content-type: text/plain', 'x']])))).toBe('multipart body: a part without content-disposition');

@@ -24,7 +24,14 @@ export async function bodyArgs(request: Request, wire: Wire, types: Readonly<Rec
 
 async function decoded(request: Request): Promise<Uint8Array> {
   const encoding = request.headers.get('content-encoding');
-  if (encoding === null) return new Uint8Array(await request.arrayBuffer());
+  if (encoding === null) {
+    try {
+      return new Uint8Array(await request.arrayBuffer());
+    } catch {
+      // The client went away before it had sent it all: nothing is wrong with the app.
+      throw badRequest('the body was cut');
+    }
+  }
   if (!ENCODINGS.has(encoding)) throw unsupported(`content-encoding "${encoding}"`);
   const stream = (request.body as ReadableStream<Uint8Array<ArrayBuffer>>).pipeThrough(
     new DecompressionStream(encoding as CompressionFormat),

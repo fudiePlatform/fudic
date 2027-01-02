@@ -390,6 +390,17 @@ describe('criterion 16 and the other answers of serve', () => {
     expect(response.status).toBe(405);
   });
 
+  it('a body the client stops sending half-way is a 400, and nobody is told of an error', async () => {
+    const server = fn(plain());
+    server.handle(record());
+    const onError = vi.fn();
+    const cut = new ReadableStream({ pull: (controller) => controller.error(new Error('aborted')) });
+    const request = new Request(put().url, { method: 'PUT', body: cut, duplex: 'half' } as RequestInit);
+    const response = await serve({ request, contract: server, page: {}, route: {} }, { onError });
+    expect(response.status).toBe(400);
+    expect(onError).not.toHaveBeenCalled();
+  });
+
   it('what is not an HttpError is told to onError and answered 500', async () => {
     const server = fn(plain());
     server.handle(() => {
