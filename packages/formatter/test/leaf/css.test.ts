@@ -41,11 +41,11 @@ describe('formatStyleBody', () => {
     expect(out.note?.message).toContain('does not parse as CSS');
   });
 
-  it('hands the body to the engine as it is, with nothing masked', async () => {
+  it('hands the body to the engine with nothing masked, without the indentation of its element', async () => {
     const source = '<style>\n  .A{color:red}\n</style>';
     const { style, span } = styleOf(source);
     const engine = new FakeEngine();
     await formatStyleBody(engine, source, style, span, 0, options());
-    expect(engine.requests[0]?.source).toBe('\n  .A{color:red}\n');
+    expect(engine.requests[0]?.source).toBe('.A{color:red}');
   });
 });
