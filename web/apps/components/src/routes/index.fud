@@ -65,6 +65,7 @@
 <h2 id="feedback">Avisos</h2>
 <ul>
   <li><a href="/components/spinner">Indicador de espera</a>: algo está en camino, y no se sabe cuánto tarda.</li>
+  <li><a href="/components/progress">Barra de progreso</a>: cuánto lleva hecho algo, y cuánto le falta.</li>
 </ul>
 
 <h2 id="forms">Formularios</h2>

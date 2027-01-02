@@ -1,0 +1,111 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/components.fud">
+<link rel="snippet" href="../snippets/contracts.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="component" href="../components/demo-progress/demo-progress.fud">
+
+<head>
+  <title>Barra de progreso · Componentes de Fudic</title>
+  <meta
+    name="description"
+    content="La barra de progreso de Fudic: cuánto lleva una subida o un trabajo largo, con su porcentaje, y una barra que se mueve mientras no se sabe el total.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Barra de progreso · Componentes de Fudic">
+  <meta property="og:description" content="Cuánto lleva hecho algo, y cuánto le falta.">
+  <meta property="og:url" content="https://fudic.dev/components/progress">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render componentsNav("progress")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+    <ul>
+      <li><a href="#example">Ejemplo</a></li>
+      <li><a href="#when">Cuándo usarla</a></li>
+      <li><a href="#value">Cuánto lleva</a></li>
+      <li><a href="#upload">Al subir un fichero</a></li>
+      <li><a href="#bare">Solo la barra</a></li>
+      <li><a href="#accessibility">Accesibilidad</a></li>
+      <li><a href="#code">JavaScript</a></li>
+      <li><a href="#props">Props</a></li>
+      <li><a href="#parts">Parts</a></li>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#docs">En la documentación</a></li>
+    </ul>
+  </ui-toc>
+}
+
+<h1>Barra de progreso</h1>
+
+<p class="lede">Cuánto lleva hecho algo, y cuánto le falta: un fichero que sube, los pasos de un
+  trabajo largo.</p>
+
+<h2 id="example">Ejemplo</h2>
+<p>El servidor prepara el informe mes a mes, y la barra avanza con cada uno. En este ejemplo tarda a
+  propósito, para que se vea.</p>
+
+<div class="live"><demo-progress></demo-progress></div>
+
+<ui-code>@render fudProgressCode()</ui-code>
+
+<h2 id="when">Cuándo usarla</h2>
+<ul>
+  <li>Cuando se sabe cuánto hay que hacer, o se va a saber enseguida.</li>
+  <li>Si no se va a saber nunca, usa <a href="/components/spinner">el indicador de espera</a>.</li>
+</ul>
+
+<h2 id="value">Cuánto lleva</h2>
+<ul>
+  <li><code>.value</code> es lo hecho y <code>.max</code> el total, en lo que tú cuentes: bytes,
+    ficheros o pasos.</li>
+  <li>Mientras falte uno de los dos, la barra se mueve y no dice ningún número.</li>
+  <li>El porcentaje no se redondea hacia arriba: dice 100 % solo cuando ha terminado.</li>
+  <li>El hueco del porcentaje está desde el principio, así que el texto no se mueve cuando aparece.</li>
+</ul>
+
+<h2 id="upload">Al subir un fichero</h2>
+<p>El formulario ya sabe cuánto lleva subido. Lo dice <code>$progress()</code>, y es
+  <code>null</code> cuando no se está enviando:</p>
+
+<ui-code><pre translate="no"><code>@@if (attachForm.$progress() !== null) &#123;
+  &lt;fud-progress
+    .label="Uploading"
+    .value=@@(attachForm.$progress()?.loaded)
+    .max=@@(attachForm.$progress()?.total)&gt;&lt;/fud-progress&gt;
+&#125;</code></pre></ui-code>
+
+<h2 id="bare">Solo la barra</h2>
+<p>Con <code>.bare</code> no se ven el texto ni el porcentaje. Es para un sitio que ya los dice,
+  como una fila de una lista. <code>.size="sm"</code> la hace más fina.</p>
+
+<h2 id="accessibility">Accesibilidad</h2>
+<ul>
+  <li>Por dentro es un <code>&lt;progress&gt;</code>, y se llama como diga <code>.label</code>,
+    también con <code>.bare</code>.</li>
+  <li>El lector de pantalla no interrumpe con cada porcentaje. Cuando termine, dilo tú en un
+    <code>role="status"</code>, como en el ejemplo.</li>
+  <li>Para quien pide menos movimiento en su sistema, la barra sin total no va de un lado a otro: se
+    atenúa y vuelve.</li>
+  <li>De derecha a izquierda, se llena desde la derecha.</li>
+</ul>
+
+<h2 id="code">JavaScript</h2>
+<p>Se pinta entera en el servidor. Si su valor no cambia, no descarga nada. Si cambia, descarga lo
+  justo para seguirlo.</p>
+
+@render fudProgressContract()
+
+<h2 id="docs">En la documentación</h2>
+<ul>
+  <li><a href="/docs/forms/files#progress">Ficheros</a>: el progreso de una subida, y cómo
+    cancelarla.</li>
+  <li><a href="/docs/server/task">task</a>: una llamada con su espera, su mensaje y cómo deshacerla.</li>
+  <li><a href="/docs/styles/guide">La guía de estilos</a>: los tokens con los que se dibuja, y cómo
+    hacerlos tuyos.</li>
+</ul>

@@ -1,0 +1,40 @@
+{
+  "demo-progress": {
+    "6712f2c6": {
+      "source": "Report of the first six months",
+      "translation": "Report of the first six months",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 0
+    },
+    "5a27c868": {
+      "source": "Preparing the report",
+      "translation": "Preparing the report",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 1
+    },
+    "ee0e0d42": {
+      "source": "Prepare the report",
+      "translation": "Prepare the report",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 2
+    },
+    "b949cf05": {
+      "source": "The report is ready.",
+      "translation": "The report is ready.",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 3
+    },
+    "36a13a07": {
+      "source": "Looking for your files",
+      "translation": "Looking for your files",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 4
+    },
+    "78668f9a": {
+      "source": "Photos, 3 of 4",
+      "translation": "Photos, 3 of 4",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 5
+    }
+  }
+}

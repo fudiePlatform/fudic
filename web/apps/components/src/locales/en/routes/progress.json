@@ -1,0 +1,208 @@
+{
+  "routes/progress.fud": {
+    "13145935": {
+      "source": "La barra de progreso de Fudic: cuánto lleva una subida o un trabajo largo, con su porcentaje, y una barra que se mueve mientras no se sabe el total.",
+      "translation": "Fudic's progress bar: how far an upload or a long job has got, with its percentage, and a bar that moves while the total is not known.",
+      "where": "src/routes/progress.fud",
+      "at": 1
+    },
+    "97d9ff27": {
+      "source": "Barra de progreso · Componentes de Fudic",
+      "translation": "Progress bar · Fudic components",
+      "where": "src/routes/progress.fud",
+      "at": 0
+    },
+    "bbb15984": {
+      "source": "Cuánto lleva hecho algo, y cuánto le falta.",
+      "translation": "How much of something is done, and how much is left.",
+      "where": "src/routes/progress.fud",
+      "at": 2
+    },
+    "27fbf272": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/progress.fud",
+      "at": 3
+    },
+    "9ff8a350": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/progress.fud",
+      "at": 4
+    },
+    "07c6482a": {
+      "source": "Cuándo usarla",
+      "translation": "When to use it",
+      "where": "src/routes/progress.fud",
+      "at": 5
+    },
+    "e75bd4d2": {
+      "source": "Cuánto lleva",
+      "translation": "How much is done",
+      "where": "src/routes/progress.fud",
+      "at": 6
+    },
+    "69c9c2e2": {
+      "source": "Al subir un fichero",
+      "translation": "Uploading a file",
+      "where": "src/routes/progress.fud",
+      "at": 7
+    },
+    "7567f10d": {
+      "source": "Solo la barra",
+      "translation": "Only the bar",
+      "where": "src/routes/progress.fud",
+      "at": 8
+    },
+    "1d88b62c": {
+      "source": "Accesibilidad",
+      "translation": "Accessibility",
+      "where": "src/routes/progress.fud",
+      "at": 9
+    },
+    "d9062209": {
+      "source": "JavaScript",
+      "translation": "JavaScript",
+      "where": "src/routes/progress.fud",
+      "at": 10
+    },
+    "eaecbf08": {
+      "source": "Props",
+      "translation": "Props",
+      "where": "src/routes/progress.fud",
+      "at": 11
+    },
+    "11434ea7": {
+      "source": "Parts",
+      "translation": "Parts",
+      "where": "src/routes/progress.fud",
+      "at": 12
+    },
+    "a8d216fa": {
+      "source": "Tokens",
+      "translation": "Tokens",
+      "where": "src/routes/progress.fud",
+      "at": 13
+    },
+    "5cc9a89f": {
+      "source": "En la documentación",
+      "translation": "In the documentation",
+      "where": "src/routes/progress.fud",
+      "at": 14
+    },
+    "2dd41d15": {
+      "source": "Barra de progreso",
+      "translation": "Progress bar",
+      "where": "src/routes/progress.fud",
+      "at": 15
+    },
+    "9ee75a01": {
+      "source": "Cuánto lleva hecho algo, y cuánto le falta: un fichero que sube, los pasos de un trabajo largo.",
+      "translation": "How much of something is done, and how much is left: a file going up, the steps of a long job.",
+      "where": "src/routes/progress.fud",
+      "at": 16
+    },
+    "fafe7d4d": {
+      "source": "El servidor prepara el informe mes a mes, y la barra avanza con cada uno. En este ejemplo tarda a propósito, para que se vea.",
+      "translation": "The server prepares the report month by month, and the bar moves on with each one. In this example it is slow on purpose, so that you can see it.",
+      "where": "src/routes/progress.fud",
+      "at": 17
+    },
+    "f196a974": {
+      "source": "Cuando se sabe cuánto hay que hacer, o se va a saber enseguida.",
+      "translation": "When you know how much there is to do, or will know it soon.",
+      "where": "src/routes/progress.fud",
+      "at": 18
+    },
+    "39d57614": {
+      "source": "Si no se va a saber nunca, usa <0>el indicador de espera</0>.",
+      "translation": "If it will never be known, use <0>the spinner</0>.",
+      "where": "src/routes/progress.fud",
+      "at": 19
+    },
+    "6975d7ec": {
+      "source": "<0>.value</0> es lo hecho y <1>.max</1> el total, en lo que tú cuentes: bytes, ficheros o pasos.",
+      "translation": "<0>.value</0> is what is done and <1>.max</1> the total, in whatever you count: bytes, files or steps.",
+      "where": "src/routes/progress.fud",
+      "at": 20
+    },
+    "4fab19b5": {
+      "source": "Mientras falte uno de los dos, la barra se mueve y no dice ningún número.",
+      "translation": "While either of the two is missing, the bar moves and gives no number.",
+      "where": "src/routes/progress.fud",
+      "at": 21
+    },
+    "47864d81": {
+      "source": "El porcentaje no se redondea hacia arriba: dice 100 % solo cuando ha terminado.",
+      "translation": "The percentage is never rounded up: it says 100% only when it is over.",
+      "where": "src/routes/progress.fud",
+      "at": 22
+    },
+    "efa67d5a": {
+      "source": "El hueco del porcentaje está desde el principio, así que el texto no se mueve cuando aparece.",
+      "translation": "The room for the percentage is there from the start, so the text does not move when it appears.",
+      "where": "src/routes/progress.fud",
+      "at": 23
+    },
+    "93e3eca1": {
+      "source": "El formulario ya sabe cuánto lleva subido. Lo dice <0>$progress()</0>, y es <1>null</1> cuando no se está enviando:",
+      "translation": "The form already knows how much has gone up. <0>$progress()</0> says it, and it is <1>null</1> when nothing is being sent:",
+      "where": "src/routes/progress.fud",
+      "at": 24
+    },
+    "d68fa78c": {
+      "source": "Con <0>.bare</0> no se ven el texto ni el porcentaje. Es para un sitio que ya los dice, como una fila de una lista. <1>.size=\"sm\"</1> la hace más fina.",
+      "translation": "With <0>.bare</0> neither the text nor the percentage is shown. It is for a place that already says them, such as a row of a list. <1>.size=\"sm\"</1> makes it thinner.",
+      "where": "src/routes/progress.fud",
+      "at": 25
+    },
+    "85360e22": {
+      "source": "Por dentro es un <0><progress></0>, y se llama como diga <1>.label</1>, también con <2>.bare</2>.",
+      "translation": "Inside it is a <0><progress></0>, named by <1>.label</1>, with <2>.bare</2> too.",
+      "where": "src/routes/progress.fud",
+      "at": 26
+    },
+    "0ea04be2": {
+      "source": "El lector de pantalla no interrumpe con cada porcentaje. Cuando termine, dilo tú en un <0>role=\"status\"</0>, como en el ejemplo.",
+      "translation": "A screen reader does not interrupt with each percentage. When it is over, say so yourself in a <0>role=\"status\"</0>, as in the example.",
+      "where": "src/routes/progress.fud",
+      "at": 27
+    },
+    "7b84b740": {
+      "source": "Para quien pide menos movimiento en su sistema, la barra sin total no va de un lado a otro: se atenúa y vuelve.",
+      "translation": "For whoever asks their system for less motion, the bar with no total does not go from side to side: it fades and comes back.",
+      "where": "src/routes/progress.fud",
+      "at": 28
+    },
+    "79182c38": {
+      "source": "De derecha a izquierda, se llena desde la derecha.",
+      "translation": "From right to left, it fills from the right.",
+      "where": "src/routes/progress.fud",
+      "at": 29
+    },
+    "75465fbd": {
+      "source": "Se pinta entera en el servidor. Si su valor no cambia, no descarga nada. Si cambia, descarga lo justo para seguirlo.",
+      "translation": "It is painted whole on the server. If its value does not change, it downloads nothing. If it does, it downloads just what it takes to follow it.",
+      "where": "src/routes/progress.fud",
+      "at": 30
+    },
+    "a91c6554": {
+      "source": "<0>Ficheros</0>: el progreso de una subida, y cómo cancelarla.",
+      "translation": "<0>Files</0>: the progress of an upload, and how to cancel it.",
+      "where": "src/routes/progress.fud",
+      "at": 31
+    },
+    "714b3625": {
+      "source": "<0>task</0>: una llamada con su espera, su mensaje y cómo deshacerla.",
+      "translation": "<0>task</0>: a call with its wait, its message and how to undo it.",
+      "where": "src/routes/progress.fud",
+      "at": 32
+    },
+    "88713b0e": {
+      "source": "<0>La guía de estilos</0>: los tokens con los que se dibuja, y cómo hacerlos tuyos.",
+      "translation": "<0>The style guide</0>: the tokens it is drawn with, and how to make them yours.",
+      "where": "src/routes/progress.fud",
+      "at": 33
+    }
+  }
+}

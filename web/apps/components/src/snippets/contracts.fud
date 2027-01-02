@@ -266,6 +266,111 @@
   </div>
 }
 
+@snippet fudProgressCode() {
+  <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/feedback/fud-progress.fud&quot;&gt;
+&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/actions/fud-button.fud&quot;&gt;
+&lt;link rel=&quot;server&quot; href=&quot;./demo-progress.fudapi&quot;&gt;
+
+@@code {
+  import { signal } from &quot;@@fudic/core&quot;;
+
+  const MONTHS = 6;
+  const ready = signal(0);
+  const working = signal(false);
+
+  // A press while it works still comes here: only the page knows what is running.
+  async function prepare() {
+    if (working()) return;
+    working.set(true);
+    ready.set(0);
+    try {
+      for (let month = 1; month &lt;= MONTHS; month += 1) {
+        await prepareMonth({ month });
+        ready.set(month);
+      }
+    } finally {
+      working.set(false);
+    }
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    :host {
+      display: block;
+    }
+    .stack {
+      display: grid;
+      gap: var(--guide-space-5);
+      max-inline-size: 26rem;
+    }
+    .part {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    fud-button {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role=&quot;status&quot;] {
+      min-block-size: 1lh;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;demo-progress&gt;
+  &lt;template shadowrootmode=&quot;open&quot; shadowrootadoptedstylesheets=&quot;p&quot;&gt;
+    &lt;div class=&quot;stack&quot;&gt;
+      &lt;div class=&quot;part&quot;&gt;
+        &lt;fud-progress
+          .label=@@t('Report of the first six months')
+          .value=@@ready()
+          .max=@@MONTHS
+        &gt;&lt;/fud-progress&gt;
+        &lt;fud-button
+          .loading=@@working()
+          .loadingLabel=@@t('Preparing the report')
+          @@click=@@prepare&gt;Prepare the report&lt;/fud-button&gt;
+        &lt;p role=&quot;status&quot;&gt;@@(ready() === MONTHS ? t(&quot;The report is ready.&quot;) : &quot;&quot;)&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;fud-progress .label=@@t('Looking for your files')&gt;&lt;/fud-progress&gt;
+      &lt;fud-progress
+        .label=@@t('Photos, 3 of 4')
+        .value=3
+        .max=4
+        .size=&quot;sm&quot;
+        .bare=true
+      &gt;&lt;/fud-progress&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/demo-progress&gt;</code></pre>
+}
+
+@snippet fudProgressContract() {
+  <div class="contract" lang="en" translate="no">
+<h2 id="props">Props</h2>
+<div class="contract-table"><table role="table" aria-label="Props">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Default</th><th role="columnheader" scope="col">What it is for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><code>label</code></th><td role="cell"><code>string</code></td><td role="cell">Required</td><td role="cell">What goes on: <code>Uploading invoice.pdf</code>. A screen reader says it, with <code>bare</code> too.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>value</code></th><td role="cell"><code>number</code></td><td role="cell"></td><td role="cell">How much is done, out of <code>max</code>. Without it, nobody knows yet: the bar moves and says no number.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>max</code></th><td role="cell"><code>number | null</code></td><td role="cell"></td><td role="cell">How much there is to do: bytes, files, steps, or 100 when <code>value</code> is a percentage. Without it, or with <code>null</code>, it is not known, and the bar moves.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>bare</code></th><td role="cell"><code>boolean</code></td><td role="cell"><span class="contract-default"><code>false</code></span></td><td role="cell">Only the bar, for a place that already says what goes on: a row of a list, for example.</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><code>size</code></th><td role="cell"><code>&quot;sm&quot; | &quot;md&quot;</code></td><td role="cell"><span class="contract-default"><code>&quot;md&quot;</code></span></td><td role="cell">How thick it is.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="parts">Parts</h2>
+<ul><li><code>label</code></li><li><code>value</code></li><li><code>track</code></li><li><code>fill</code></li></ul>
+
+<h2 id="tokens">Tokens</h2>
+<ul><li><code>--guide-space-3</code></li><li><code>--guide-space-2</code></li><li><code>--guide-text-sm</code></li><li><code>--guide-weight-medium</code></li><li><code>--guide-rule</code></li><li><code>--guide-line</code></li><li><code>--guide-radius-full</code></li><li><code>--guide-accent</code></li><li><code>--done</code></li><li><code>--side</code></li><li><code>--guide-duration</code></li><li><code>--guide-easing</code></li></ul>
+  </div>
+}
+
 @snippet fudSpinnerCode() {
   <pre translate="no"><code>&lt;link rel=&quot;component&quot; href=&quot;@@fudic/ui/feedback/fud-spinner.fud&quot;&gt;
 

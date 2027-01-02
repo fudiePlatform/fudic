@@ -1,0 +1,40 @@
+{
+  "demo-progress": {
+    "6712f2c6": {
+      "source": "Report of the first six months",
+      "translation": "Informe de los seis primeros meses",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 0
+    },
+    "5a27c868": {
+      "source": "Preparing the report",
+      "translation": "Preparando el informe",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 1
+    },
+    "ee0e0d42": {
+      "source": "Prepare the report",
+      "translation": "Preparar el informe",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 2
+    },
+    "b949cf05": {
+      "source": "The report is ready.",
+      "translation": "El informe está listo.",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 3
+    },
+    "36a13a07": {
+      "source": "Looking for your files",
+      "translation": "Buscando tus ficheros",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 4
+    },
+    "78668f9a": {
+      "source": "Photos, 3 of 4",
+      "translation": "Fotos, 3 de 4",
+      "where": "src/components/demo-progress/demo-progress.fud",
+      "at": 5
+    }
+  }
+}
