@@ -45,7 +45,7 @@ import {
   type MarkerKind,
   type MarkerName,
 } from '../binding/index.js';
-import { acceptOf, type FieldOf } from './file-fields.js';
+import { acceptOf, limitsOf, type FieldOf } from './file-fields.js';
 import { walkElements } from './level.js';
 
 /** What one element with a `control` binding turns into, on both branches. */
@@ -80,6 +80,11 @@ export interface ControlSite {
    * Absent everywhere else.
    */
   readonly accept?: string;
+  /**
+   * On a component: what the rules of its field say to it, by the prop that takes it, as code. Only
+   * the ones it declares and whose author did not write are given to it. Absent everywhere else.
+   */
+  readonly limits?: Readonly<Record<string, string>>;
   /**
    * The `@fudic/forms/dom` function THIS element calls, or `null` when it calls none.
    *
@@ -319,6 +324,7 @@ export function planControls(
     const fields = one.target.kind === 'form' ? fieldIdsOf(one.node, found, ids) : undefined;
     const isFile = one.target.kind === 'value' && one.target.bind === 'bindFile';
     const accept = isFile && ctx.field !== undefined ? acceptOf(one.el, one.node, ctx.field) : undefined;
+    const limits = ctx.isComponent(one.el.name) ? limitsOf(one.node, ctx.field) : undefined;
     sites.set(one.el, {
       target: one.target,
       node: one.node,
@@ -336,6 +342,7 @@ export function planControls(
       ...(send !== undefined ? { send } : {}),
       ...(fields !== undefined ? { fields } : {}),
       ...(accept !== undefined ? { accept } : {}),
+      ...(limits !== undefined ? { limits } : {}),
     });
   }
   for (const { el, target, node } of found) {

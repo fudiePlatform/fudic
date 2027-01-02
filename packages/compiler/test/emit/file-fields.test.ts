@@ -152,6 +152,51 @@ describe('criterion 30: accept written from the rule', () => {
   });
 });
 
+describe('a component is given the limits its field has', () => {
+  const RULED: LinkedApi = {
+    ...API,
+    fields: { alta: { docs: { type: 'file[]', accept: 'image/*', limits: { required: true, accept: 'image/*', maxSize: '10mb', max: 8 } }, name: { type: 'str' } } },
+  };
+  const FIELD = `@code {
+  const { ctrl, label, required = false, accept, max } = props<{ ctrl?: Control<unknown>; label?: string; required?: boolean; accept?: string; max?: number }>();
+}
+<x-files>
+  <template shadowrootmode="open" formassociated><p>@label @max</p></template>
+</x-files>`;
+
+  function given(tag: string): { server: string; client: string } {
+    const form = COMPONENT(tag).replace('<app-f>', '<link rel="component" href="./x-files.fud">\n<app-f>');
+    const io = { ...memoryIo({ '/f.fud': form, '/x-files.fud': FIELD }), api: (path: string) => (path === '/r.fudapi' ? RULED : undefined) };
+    const graph = resolveDocument('/f.fud', io).value;
+    const comp = entryComponent(graph)!;
+    return { server: emitComponentModule(graph, comp), client: emitComponentClientModule(graph, comp) };
+  }
+
+  it('on both branches, and only the ones it declares', () => {
+    const { server, client } = given('<x-files .label="Photos" control=@alta.docs></x-files>');
+    expect(server).toContain('"required": true, "accept": "image/*", "max": 8');
+    expect(server).not.toContain('10mb');
+    expect(client).toContain('[alta.docs, "Photos", true, "image/*", 8]');
+  });
+
+  it('what the author writes on the tag wins', () => {
+    const { server, client } = given('<x-files .max=3 .required=false control=@alta.docs></x-files>');
+    expect(server).toContain('"accept": "image/*"');
+    expect(server).not.toContain('"max": 8');
+    expect(client).toContain('[alta.docs, , (false), "image/*", (3)]');
+  });
+
+  it('what comes in a spread is the author too', () => {
+    const { server } = given('<x-files ...alta control=@alta.docs></x-files>');
+    expect(server).not.toContain('"max": 8');
+  });
+
+  it('a field with no rules, or of a form nobody knows, gives nothing', () => {
+    expect(given('<x-files control=@alta.name></x-files>').server).not.toContain('"required"');
+    expect(given('<x-files control=@other.docs></x-files>').server).not.toContain('"required"');
+  });
+});
+
 describe('fieldsOf', () => {
   it('resolves a path from a linked form, and nothing else', () => {
     const field = fieldsOf([{ api: API } as never, { api: undefined } as never]);

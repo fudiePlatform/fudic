@@ -74,6 +74,8 @@ export interface LinkedField {
   readonly type: string;
   /** The types of its `accept` rule: `image/png, image/jpeg`. */
   readonly accept?: string;
+  /** What its rules say to the component that edits it, by the prop that takes it: `{ required: true, max: 8 }`. */
+  readonly limits?: Readonly<Record<string, string | number | true>>;
 }
 
 /** A type of `data`: a primitive by its name, or one of the shapes around it (BUG-60 §3). */

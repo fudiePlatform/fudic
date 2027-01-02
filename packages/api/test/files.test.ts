@@ -340,8 +340,8 @@ describe('the fields of a form, for the compiler (SDD-81 §3.7)', () => {
     const form = parsed.value.declarations[0] as FormDecl;
     expect(formFields(form)).toEqual({
       name: { type: 'str' },
-      avatar: { type: 'file', accept: 'image/png, image/jpeg' },
-      docs: { type: 'file[]', accept: '.pdf' },
+      avatar: { type: 'file', accept: 'image/png, image/jpeg', limits: { accept: 'image/png, image/jpeg' } },
+      docs: { type: 'file[]', accept: '.pdf', limits: { accept: '.pdf' } },
       tags: { type: 'str[]' },
       'data.proof': { type: 'file' },
     });
@@ -356,6 +356,42 @@ describe('the fields of a form, for the compiler (SDD-81 §3.7)', () => {
   it('an accept with nothing written gives no types', () => {
     const parsed = parseApi(lines('form f', '  avatar  file', '    accept', ''));
     expect(formFields(parsed.value.declarations[0] as FormDecl)).toEqual({ avatar: { type: 'file' } });
+  });
+
+  it('says the limits of each field, by the prop of the component that edits it', () => {
+    const text = `form f
+  photos  file[]
+    required
+    accept "image/*"
+    max-length 8
+    max-size 10mb
+  one     file?
+    max-size 2048
+  guests  u8
+    min 1
+    max 10
+  extras  str[]
+    max-length 3
+  prices  u16[]
+    max-length 2
+  name    str
+    required "Write it."
+    max-length 40
+  terms   bool
+    required
+`;
+    const fields = formFields(parseApi(text).value.declarations[0] as FormDecl);
+    expect(Object.fromEntries(Object.entries(fields).map(([name, field]) => [name, field.limits]))).toEqual({
+      photos: { required: true, accept: 'image/*', max: 8, maxSize: '10mb' },
+      one: { maxSize: '2048' },
+      guests: { min: 1, max: 10 },
+      extras: { max: 3 },
+      // Of a list of numbers, `max` is how big each one is; and a text is not cut as it is written.
+      prices: undefined,
+      name: { required: true },
+      // `false` is a value: a box that must be ticked is another rule.
+      terms: undefined,
+    });
   });
 });
 

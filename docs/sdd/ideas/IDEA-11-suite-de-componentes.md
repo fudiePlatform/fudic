@@ -197,6 +197,9 @@ un campo los conoce todos. Lo comprueba `library.test.ts` en cada componente:
 
 ### Reglas que ya han costado una corrección
 
+- **Una regla se escribe una vez, en el `.fudapi`** (Pedro, 2027-01-02). Con `control=`, la página no pone `.required`, `.min`, `.max`, `.accept` ni
+  `.maxSize`: el compilador se los da al componente, si los declara con ese nombre (`packages/api/src/form-fields.ts`). Esas props son para un formulario
+  sin fudic. Lo que se escriba en la etiqueta manda. La longitud de un texto no se pasa: cortaría lo que se escribe, y nadie leería el mensaje.
 - **En un bucle, `delegate:`** (`fud-code`, `fud-summary`): el evento va fuera y la función recibe la fila y el valor, `@input=@write(at, $value)`.
   Buscar la casilla en `event.target` trae estado y funciones de más. `$event`, solo para lo que no está en otro sitio.
 

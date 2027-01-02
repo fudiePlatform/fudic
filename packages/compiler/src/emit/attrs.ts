@@ -417,6 +417,26 @@ export function hasHostAttrs(source: string, el: ElementNode): boolean {
 }
 
 /**
+ * What the rules of a field hand the component that edits it, `control=@claim.photos`: each limit the
+ * child declares as a prop and nobody has written on its tag. The rule is written once, in the
+ * `.fudapi`, and a `.prop` of the author still wins. They never move.
+ */
+export function ruledProps(
+  source: string,
+  el: ElementNode,
+  declared: PropTarget | undefined,
+  limits: Readonly<Record<string, string>> | undefined,
+): readonly { readonly name: string; readonly expr: string }[] {
+  if (limits === undefined || declared === undefined) return [];
+  const written = new Set(spreadProps(source, el, declared).map((p) => p.name));
+  for (const attr of el.attributes) {
+    const b = classifyAttribute(attr, source).value;
+    if (b.type === 'property') written.add(b.name);
+  }
+  return Object.entries(limits).flatMap(([name, expr]) => (declared(name) === undefined || written.has(name) ? [] : [{ name, expr }]));
+}
+
+/**
  * The props object literal a component host is rendered/created with: its `.prop` bindings,
  * and only those.
  *
@@ -429,10 +449,13 @@ export function componentPropsExpr(
   el: ElementNode,
   signals: ReadonlySet<string>,
   declared?: PropTarget,
+  limits?: Readonly<Record<string, string>>,
 ): string {
   const slice = (sp: Span): string => source.slice(sp.start, sp.end);
   // `...item` first: `spreadProps` already left out every key an explicit binding writes.
-  const entries: string[] = spreadProps(source, el, declared).map((p) => `${JSON.stringify(p.name)}: ${p.expr}`);
+  const entries: string[] = [...spreadProps(source, el, declared), ...ruledProps(source, el, declared, limits)].map(
+    (p) => `${JSON.stringify(p.name)}: ${p.expr}`,
+  );
   for (const attr of el.attributes) {
     const b = classifyAttribute(attr, source).value;
     // `control="@f.body"` on a component tag hands the child the NODE (decision 112). On the

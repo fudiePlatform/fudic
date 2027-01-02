@@ -58,6 +58,7 @@ import {
   hasHostBindings,
   readsMember,
   readsMoving,
+  ruledProps,
   spreadProps,
   spreadReadsMoving,
   valueReadsMember,
@@ -1865,6 +1866,7 @@ export class ClientMarkupEmitter {
       const row = !changes && this.#spreadRow(el);
       for (const p of spread) out.set(p.name, { expr: p.expr, changes, row });
     }
+    for (const p of ruledProps(this.#source, el, declared, this.#hookup.controls.sites.get(el)?.limits)) out.set(p.name, { expr: p.expr, changes: false });
     for (const attr of el.attributes) {
       const b = classifyAttribute(attr, this.#source).value;
       // `control="@f.body"` on a component tag: the REFERENCE crosses, under the `ctrl` prop
