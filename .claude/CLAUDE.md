@@ -119,6 +119,10 @@ fudic está acabado: la web y los componentes existen para sacar los fallos que 
 ## Gastar poco
 
 - **Una conversación, un trabajo.** Cada paso vuelve a leer todo lo anterior: una conversación larga es lo que más cuesta.
+- **Una carpeta, sin worktrees nuevos.** Se trabaja en la carpeta en que se abre la sesión, con `git switch -c <rama> origin/main`:
+  un worktree nuevo obliga a instalar y construir todo. Solo se crea si Pedro lo pide.
+- **La carpeta se deja limpia al acabar:** lo que está a medias, en un commit de su rama y empujado, sin PR. Si al empezar hay
+  ficheros sueltos, se guardan igual en la rama en que están, y se sigue en la misma carpeta.
 - **Mientras se hace, solo la prueba que se toca**, y en Chrome. Los tres navegadores, una vez, al final.
 - **Nada se sube sin tipos y pruebas en verde:** el push va detrás de ellas con `&&`, nunca en una línea aparte.
 - **Leer solo lo que hace falta:** la salida de un comando se filtra antes de imprimirla.
