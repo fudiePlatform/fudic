@@ -9,6 +9,7 @@ import type { Cleanup } from '@fudic/core';
 import { cellsIn, flawOfCells, isCells, startCells, textIn } from './cells.js';
 import { chosenIn, isMany, isMissing } from './choices.js';
 import { fieldIn, radiosIn, type FieldTarget, type NativeField } from './field.js';
+import { tellFiles } from './files-event.js';
 import { placesOf, rangesOf } from './ranges.js';
 import type { PageError } from './page-error.js';
 
@@ -263,5 +264,8 @@ export function resetField(field: FieldTarget): void {
   const input = field as HTMLInputElement;
   if (input.type === 'range') for (const range of rangesOf(input)) range.value = range.defaultValue;
   else if (isTicked(input)) input.checked = input.defaultChecked;
-  else input.value = input.type === 'file' ? '' : input.defaultValue;
+  else if (input.type === 'file') {
+    input.value = '';
+    tellFiles(input);
+  } else input.value = input.defaultValue;
 }

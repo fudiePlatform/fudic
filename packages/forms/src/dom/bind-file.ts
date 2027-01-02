@@ -15,6 +15,7 @@
 import { effect, untrack } from '@fudic/core';
 import type { Control } from '../types.js';
 import type { Cleanup, ErrorSlot } from './types.js';
+import { tellFiles } from '../files-event.js';
 import { bindErrors, follow, undo, valueToPaint } from './wiring.js';
 
 /** What a file control holds: one file or nothing, or the list of a `multiple`. */
@@ -57,13 +58,13 @@ export function bindFile(el: HTMLInputElement, control: Control<FileValue>, slot
     effect(() => {
       const files = listOf(valueToPaint(control));
       if (holds(el, files)) return;
-      if (files.length === 0) {
-        el.value = '';
-        return;
+      if (files.length === 0) el.value = '';
+      else {
+        const transfer = new DataTransfer();
+        for (const f of files) transfer.items.add(f);
+        el.files = transfer.files;
       }
-      const transfer = new DataTransfer();
-      for (const f of files) transfer.items.add(f);
-      el.files = transfer.files;
+      tellFiles(el);
     }),
     bindErrors([el], control, slot),
   ]);

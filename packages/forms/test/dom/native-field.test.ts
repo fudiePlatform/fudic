@@ -298,6 +298,14 @@ describe('a reset', () => {
     el.formResetCallback();
     expect(set).toHaveBeenCalledWith('');
   });
+
+  it('says that its files are gone', () => {
+    const { el, field } = host('<input id="f" type="file">');
+    const heard = vi.fn();
+    field.addEventListener('fudic:files', heard);
+    el.formResetCallback();
+    expect(heard).toHaveBeenCalledOnce();
+  });
 });
 
 describe('a field inside an `@if`', () => {
