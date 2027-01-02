@@ -1,0 +1,172 @@
+@code {
+  /**
+   * How much of something is done, when it is known: a file that goes up, the steps of a long job. For
+   * a wait nobody knows the length of there is `fud-spinner`.
+   *
+   * Give it what `$progress()` of a form, or `progress()` of a task, says: `.value=@p.loaded .max=@p.total`.
+   * While the total is not known, the bar moves and says no number.
+   */
+  import { percent } from "@fudic/core";
+
+  const {
+    label,
+    value,
+    max,
+    bare = false,
+    size = "md",
+  } = props<{
+    /** What goes on: `Uploading invoice.pdf`. A screen reader says it, with `bare` too. */
+    label: string;
+    /** How much is done, out of `max`. Without it, nobody knows yet: the bar moves and says no number. */
+    value?: number;
+    /** How much there is to do: bytes, files, steps, or 100 when `value` is a percentage. Without it, or with `null`, it is not known, and the bar moves. */
+    max?: number | null;
+    /** Only the bar, for a place that already says what goes on: a row of a list, for example. */
+    bare?: boolean;
+    /** How thick it is. */
+    size?: "sm" | "md";
+  }>();
+
+  /** Never rounded up: it says 100 % only when it is over. */
+  const share = percent({ roundingMode: "floor" });
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    .head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--guide-space-3);
+      margin-block-end: var(--guide-space-2);
+      font-size: var(--guide-text-sm);
+    }
+    .label {
+      flex: 1;
+      min-inline-size: 0;
+      font-weight: var(--guide-weight-medium);
+      overflow-wrap: anywhere;
+    }
+    /* Its room is there before it is known: the label does not break again when it comes. */
+    .value {
+      flex: none;
+      min-inline-size: 5ch;
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+    }
+    .track {
+      position: relative;
+      box-sizing: border-box;
+      block-size: 0.625rem;
+      overflow: hidden;
+      background-color: var(--guide-rule);
+      border: 1px solid var(--guide-line);
+      border-radius: var(--guide-radius-full);
+    }
+    .sm {
+      block-size: 0.375rem;
+    }
+    /* The one a screen reader reads. What is seen is drawn by `.fill`, the same in every browser. */
+    progress {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      margin: 0;
+      opacity: 0;
+    }
+    /* As long as the track, and out of it by what is left: only `transform` and `opacity` move. */
+    .fill {
+      --side: -1;
+      position: absolute;
+      inset: 0;
+      background-color: var(--guide-accent);
+      transform: translateX(calc((1 - var(--done)) * 100% * var(--side)));
+      transition: transform var(--guide-duration) var(--guide-easing);
+    }
+    .fill:dir(rtl) {
+      --side: 1;
+    }
+    /* From the left in any language: what changes is which way it goes. */
+    .unknown {
+      right: auto;
+      left: 0;
+      inline-size: 40%;
+      animation: pass 1.4s ease-in-out infinite;
+    }
+    .unknown:dir(rtl) {
+      animation-direction: reverse;
+    }
+    @keyframes pass {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(250%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .unknown {
+        inline-size: 100%;
+        transform: none;
+        animation: fade 1.6s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes fade {
+      to {
+        opacity: 0.35;
+      }
+    }
+    /* High contrast leaves the colours of the system as they are, and any other it takes away. */
+    @media (forced-colors: active) {
+      .track {
+        background-color: Canvas;
+        border-color: CanvasText;
+      }
+      .fill {
+        background-color: CanvasText;
+      }
+    }
+  </style>
+</head>
+
+<fud-progress>
+  <template shadowrootmode="open">
+    @* With nothing to do, as an empty file, it is over. *@
+    @{
+      const done =
+        value === undefined || max === undefined || max === null
+          ? undefined
+          : value >= max
+            ? 1
+            : value <= 0
+              ? 0
+              : value / max;
+    }
+    @if (!bare) {
+      <div class="head">
+        <span id="name" class="label" part="label">@label</span>
+        <data class="value" part="value" aria-hidden="true">
+          @if (done !== undefined) {
+            @(done | share)
+          }
+        </data>
+      </div>
+    }
+    <div class=@(size === 'sm' ? 'track sm' : 'track') part="track">
+      <progress
+        max="1"
+        value=@done
+        aria-label=@(bare ? label : undefined)
+        aria-labelledby=@(bare ? undefined : 'name')
+      ></progress>
+      <div
+        class=@(done === undefined ? 'fill unknown' : 'fill')
+        part="fill"
+        style:--done=@(done ?? 0)
+      ></div>
+    </div>
+  </template>
+</fud-progress>

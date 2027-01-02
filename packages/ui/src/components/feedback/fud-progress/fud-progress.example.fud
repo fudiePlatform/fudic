@@ -1,0 +1,31 @@
+<link rel="component" href="./fud-progress.fud">
+
+<head>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--guide-space-6);
+      max-inline-size: 26rem;
+    }
+  </style>
+</head>
+
+<fud-progress-example>
+  <template shadowrootmode="open">
+    <div class="stack">
+      <fud-progress
+        .label=@t('Uploading invoice.pdf')
+        .value=30
+        .max=120
+      ></fud-progress>
+      <fud-progress .label=@t('Preparing the report')></fud-progress>
+      <fud-progress
+        .label=@t('Photos, 3 of 4')
+        .value=3
+        .max=4
+        .size="sm"
+        .bare=true
+      ></fud-progress>
+    </div>
+  </template>
+</fud-progress-example>

@@ -1,0 +1,128 @@
+component fud-progress
+
+criterion it-is-a-progress-bar-with-its-label
+  given
+    props base
+  then
+    visible role:progressbar/"Uploading invoice.pdf"
+
+criterion it-says-what-goes-on-and-the-percentage
+  given
+    props base
+  then
+    text fud-progress>span "Uploading invoice.pdf"
+    text fud-progress>data "25%"
+    filled fud-progress 25 "left"
+
+# It is over only when it is over: 99.9 % is not 100 %.
+criterion it-is-never-rounded-up
+  given
+    props almost
+  then
+    text fud-progress>data "99%"
+
+criterion with-no-value-it-moves-and-says-no-number
+  given
+    props unknown
+  then
+    text fud-progress>data ""
+    animates fud-progress "transform"
+
+criterion it-moves-along-the-whole-bar
+  given
+    props unknown
+  then
+    crosses fud-progress
+
+criterion with-no-total-it-is-the-same
+  given
+    props noTotal
+  then
+    text fud-progress>data ""
+    animates fud-progress "transform"
+
+criterion more-than-the-total-is-all-of-it
+  given
+    props over
+  then
+    text fud-progress>data "100%"
+    filled fud-progress 100 "left"
+
+criterion less-than-nothing-is-nothing
+  given
+    props below
+  then
+    text fud-progress>data "0%"
+    filled fud-progress 0 "left"
+
+criterion with-nothing-to-do-it-is-over
+  given
+    props empty
+  then
+    text fud-progress>data "100%"
+    filled fud-progress 100 "left"
+
+criterion bare-it-is-only-the-bar-and-keeps-its-name
+  given
+    props bare
+  then
+    visible role:progressbar/"Uploading invoice.pdf"
+    count fud-progress>span 0
+    count fud-progress>data 0
+
+criterion with-less-motion-it-fades-and-does-not-move
+  given
+    media prefers-reduced-motion reduce
+    props unknown
+  then
+    animates fud-progress "opacity"
+
+criterion it-stands-out-in-light
+  given
+    media prefers-color-scheme light
+    props base
+  then
+    stands-out fud-progress 3
+
+criterion it-stands-out-in-dark
+  given
+    media prefers-color-scheme dark
+    props base
+  then
+    stands-out fud-progress 3
+
+criterion it-stands-out-in-high-contrast
+  given
+    media forced-colors active
+    props base
+  then
+    stands-out fud-progress 3
+
+criterion from-right-to-left-it-fills-from-the-right
+  given
+    props base
+  when
+    set-attribute fud-progress dir "rtl"
+  then
+    filled fud-progress 25 "right"
+
+criterion from-right-to-left-it-moves-along-the-whole-bar
+  given
+    props unknown
+  when
+    set-attribute fud-progress dir "rtl"
+  then
+    crosses fud-progress
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-progress
+
+criterion it-downloads-nothing
+  given
+    props base
+  then
+    needs-no-code fud-progress
