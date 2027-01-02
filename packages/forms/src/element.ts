@@ -128,6 +128,8 @@ export abstract class FudicControlElement extends FudicElement {
   /** Created at runtime, the host may only now be in the tree its labels and markers live in. */
   override connectedCallback(): void {
     super.connectedCallback();
+    // As in the base: connected before its upgrade runs the constructor, as a field inside another is.
+    if (!(#wiring in this)) return;
     this.#attach();
     this.#relay();
   }
@@ -248,7 +250,7 @@ export abstract class FudicControlElement extends FudicElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.#unwire();
+    if (#wiring in this) this.#unwire();
   }
 
   /**

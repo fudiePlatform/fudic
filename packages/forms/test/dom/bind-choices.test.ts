@@ -55,6 +55,29 @@ describe('bindChoices', () => {
   });
 });
 
+describe('fudic:choices', () => {
+  it('tells what is chosen each time its control says it, and nothing when there is none', () => {
+    const { el, press } = group('radio');
+    const told: unknown[] = [];
+    el.addEventListener('fudic:choices', (event) => told.push((event as CustomEvent).detail));
+    const { it: node } = form({ it: control('b') });
+    const off = bindChoices(el, node, null);
+    press(2, true);
+    node.set('');
+    off();
+    node.set('a');
+    expect(told).toEqual([['b'], ['c'], []]);
+  });
+
+  it('of several, it is the list, also of the ones that are not among the options', () => {
+    const { el } = group('checkbox');
+    const told: unknown[] = [];
+    el.addEventListener('fudic:choices', (event) => told.push((event as CustomEvent).detail));
+    bindChoices(el, form({ it: control<readonly string[]>(['b', 'z']) }).it, null)();
+    expect(told).toEqual([['b', 'z']]);
+  });
+});
+
 describe('bindNumber, with data-least', () => {
   it('holds that number when the form brings none', () => {
     document.body.innerHTML = '<input type="number" data-least="1">';

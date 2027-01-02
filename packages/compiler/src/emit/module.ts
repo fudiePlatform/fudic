@@ -46,8 +46,9 @@ import type { LocaleCompile } from '../i18n/localize.js';
 import { codeOf, diHelpers } from './oxc-code.js';
 import { localOf, propDefaults, restGroups } from './rest.js';
 import { cellSlots, childTargets, reactiveScope } from './state.js';
-import { bridgeIds, formAssociatedTags, hydratableTags, inducedTags, shadowOptions } from './level.js';
-import { planControls } from './controls.js';
+import { bridgeIds, formAssociatedTags, hydratableTags, inducedTags, shadowOptions, templateOf } from './level.js';
+import { CONTROL_PROP } from '../binding/index.js';
+import { planControls, showsChoices } from './controls.js';
 import { apiFields, apiImports } from './api-links.js';
 import { componentForms } from './page-forms.js';
 import { writeNeutral } from './parts.js';
@@ -512,7 +513,8 @@ function buildComponentModule(
   // What the `.fudapi` it links give the view, from their server variant (SDD-60 §3.14).
   const linked = apiImports(graph);
   for (const line of linked) w.line(line);
-  const formCalls = [...em.forms, ...forms.calls];
+  const choices = props.some((p) => p.name === CONTROL_PROP) && showsChoices(templateOf(comp), comp.source);
+  const formCalls = [...new Set([...em.forms, ...forms.calls, ...(choices ? ['declaredOf'] : [])])];
   if (formCalls.length > 0) w.line(`import { ${formCalls.join(', ')} } from '@fudic/forms';`);
   for (const line of forms.imports) w.line(line);
   for (const tag of em.used) w.line(`import { render as ${renderName(tag)} } from ${specifier(tag)};`);
@@ -547,7 +549,15 @@ function buildComponentModule(
     ].join(', ');
     // `let` when a default is assigned after the pattern: absent is `null` too (SDD-61 §4.4).
     const defaults = propDefaults(props);
-    w.line(`${defaults === '' ? 'const' : 'let'} { ${pattern} } = props ?? {};${defaults === '' ? '' : ` ${defaults}`}`);
+    if (choices) {
+      // What its control holds is what it starts with, and it travels: the control does not.
+      w.line(`let { ${pattern} } = props ?? {};`);
+      const start = named.filter((p) => p.name === 'value' || p.name === 'values').map((p) => `${p.name} = ${p.name === 'values' ? 'Array.isArray($c) ? $c : undefined' : 'Array.isArray($c) ? undefined : $c'};`);
+      w.line(`if (${CONTROL_PROP} != null) { const $c = declaredOf(${CONTROL_PROP}); ${start.join(' ')} }`);
+      w.line(defaults);
+    } else {
+      w.line(`${defaults === '' ? 'const' : 'let'} { ${pattern} } = props ?? {};${defaults === '' ? '' : ` ${defaults}`}`);
+    }
   }
   if (owns) {
     // Numbered and recorded in the same step, because the map the browser rebuilds the chain

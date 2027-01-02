@@ -250,6 +250,8 @@ export function resetField(field: FieldTarget): void {
   }
   if (field.localName === 'fieldset') {
     for (const radio of radiosIn(field)) radio.checked = radio.defaultChecked;
+    // As `bindChoices` says it, and with no list: its component knows the ones it started with.
+    field.dispatchEvent(new CustomEvent('fudic:choices'));
     return;
   }
   if (field.localName === 'select') {

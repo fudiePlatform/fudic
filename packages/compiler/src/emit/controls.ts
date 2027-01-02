@@ -376,6 +376,21 @@ export function planControls(
   return { sites, markers, ids, shown, field: bridge?.id ?? null };
 }
 
+/**
+ * Whether a component shows what its field holds in a view of its own: its `data-choices` listens to
+ * `@fudic:choices`. Its view is painted, and adopted, before the browser has the control.
+ */
+export function showsChoices(roots: readonly HtmlContent[], source: string): boolean {
+  let found = false;
+  walkElements(roots, (el) => {
+    found ||= hasAttribute(el, 'data-choices') && el.attributes.some((attr) => {
+      const b = classifyAttribute(attr, source).value;
+      return b.type === 'event' && b.name === 'fudic:choices';
+    });
+  });
+  return found;
+}
+
 /** The marks of an element that shows what a field says. */
 export const SHOWN = ['data-shown', 'data-count', 'data-off-at'] as const;
 

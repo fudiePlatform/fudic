@@ -59,12 +59,14 @@ export abstract class FudicFieldElement extends FudicControlElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
+    if (!(#count in this)) return;
     // Moved in the page, it leaves and comes back.
     if (this.#count !== null || this.#show !== null) this.#follow();
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    if (!(#count in this)) return;
     this.#counting?.();
     this.#counting = null;
   }

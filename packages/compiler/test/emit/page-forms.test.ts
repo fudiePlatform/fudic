@@ -147,6 +147,37 @@ describe('a component that fills a form with its props', () => {
     expect(personForm.active()).toBe(true);
     expect(emitComponentClientModule(graph, comp)).toContain('personForm.$set(person)');
   });
+
+  // What is inside comes up before the component that fills it, and has to find what it was painted with.
+  it('goes to the browser once, at the end of the body, whoever else fills it', async () => {
+    const block = 'id="fud-forms">{"personForm":["Ana",false,[null]]}<';
+    const alone = await paint(`${LINK}<x-f .person=@data.person></x-f>\n`, { person: ANA }, {}, child);
+    const both = await paint(`${LINK}${FIELDS}<x-f .person=@data.person></x-f>\n`, { person: ANA, personForm: ANA }, { fills: ['personForm'] }, child);
+    for (const html of [alone, both]) {
+      expect(html.split(block)).toHaveLength(2);
+      expect(html.indexOf(block)).toBeGreaterThan(html.indexOf('</x-f>'));
+    }
+  });
+});
+
+describe('a component that shows what is chosen in a view of its own', () => {
+  const module = (props: string, listens = ' @fudic:choices=@show'): string => {
+    const child = `@code {\n  const { ${props} } = props<P>();\n  function show() {}\n}\n<x-f><template shadowrootmode="open" formassociated shadowrootreferencetarget="f"><fieldset id="f" data-choices${listens} control=@ctrl><input type="radio" value="a"></fieldset></template></x-f>\n`;
+    const graph = graphOf(`${LINK}<x-f></x-f>\n`, {}, child);
+    return emitComponentModule(graph, graph.components.get('x-f')!);
+  };
+
+  it('starts with what its control holds, that travels with it: the control does not', () => {
+    const js = module('ctrl, value = "", values = []');
+    expect(js).toContain('value = Array.isArray($c) ? undefined : $c; values = Array.isArray($c) ? $c : undefined;');
+    expect(js.indexOf('declaredOf(ctrl)')).toBeLessThan(js.indexOf('$w.state('));
+    expect(module('ctrl, value')).not.toContain('values');
+  });
+
+  it('with no control of its own, or listening to nothing, its props are what its page gives', () => {
+    expect(module('value = "", values = []')).not.toContain('$c');
+    expect(module('ctrl, value = "", values = []', '')).not.toContain('$c');
+  });
 });
 
 describe('what the server is given to fill a form', () => {

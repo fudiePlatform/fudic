@@ -1059,6 +1059,15 @@ describe('a group where several can be chosen', () => {
     expect(sent(said().value)).toEqual(['a']);
   });
 
+  it('a reset is told in the group, once what it holds is back', () => {
+    const { el, field } = host(BOXES('', 'checked'));
+    press(boxes(el)[2]!);
+    const held: string[] = [];
+    field.addEventListener('fudic:choices', () => held.push(el.value));
+    el.formResetCallback();
+    expect(held).toEqual(['a']);
+  });
+
   it('asks for one at least, in the words of its author or in the ones of the browser', () => {
     const native = vi.spyOn(HTMLInputElement.prototype, 'validationMessage', 'get').mockReturnValue('Tick it');
     const { el, field, said } = host(BOXES('data-required'));
@@ -1104,5 +1113,15 @@ describe('what is of no use at a limit', () => {
     expect(off()).toEqual([false, true]);
     edit(() => (field.value = ''));
     expect(off()).toEqual([false, false]);
+  });
+});
+
+describe('a field inside another one', () => {
+  // happy-dom connects it before its upgrade runs the constructor.
+  it('connected or taken out before it is built, it does nothing', () => {
+    class Inner extends FudicFieldElement {}
+    const bare = Object.create(Inner.prototype) as Inner;
+    expect(() => Inner.prototype.connectedCallback.call(bare)).not.toThrow();
+    expect(() => Inner.prototype.disconnectedCallback.call(bare)).not.toThrow();
   });
 });
