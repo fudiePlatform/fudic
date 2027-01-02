@@ -1,0 +1,8 @@
+# What the examples of the combobox of @fudic/ui send.
+form travelExample
+  validate-on blur input
+  country  str
+    required  "Choose where you go."
+  cities   str[]
+    required  "Choose at least one."
+  tags     str[]

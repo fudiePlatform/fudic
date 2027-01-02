@@ -1,0 +1,115 @@
+<link rel="component" href="./fud-combobox.fud">
+<link rel="server" href="../../../examples/travel.fudapi">
+
+@code {
+  interface Option {
+    value: string;
+    label: string;
+    detail?: string;
+    disabled?: boolean;
+  }
+  interface Group {
+    label: string;
+    options: Option[];
+  }
+
+  interface Trip {
+    country: string;
+    cities: string[];
+    tags: string[];
+  }
+
+  const countries: Option[] = [
+    { value: "es", label: t("Spain") },
+    { value: "pt", label: t("Portugal") },
+    { value: "fr", label: t("France") },
+    { value: "pe", label: t("Peru") },
+    { value: "mx", label: t("Mexico") },
+  ];
+  const cities: Group[] = [
+    {
+      label: t("Spain"),
+      options: [
+        { value: "mad", label: "Madrid", detail: t("In the centre") },
+        { value: "vlc", label: "Valencia", detail: t("By the sea") },
+      ],
+    },
+    {
+      label: t("Portugal"),
+      options: [
+        { value: "lis", label: "Lisboa" },
+        { value: "opo", label: "Porto", disabled: true },
+      ],
+    },
+  ];
+  const tags: Option[] = [
+    { value: "beach", label: t("Beach") },
+    { value: "food", label: t("Food") },
+  ];
+  const { saved = { country: "pt", cities: ["mad", "lis"], tags: ["food", "quiet"] } } = props<{
+    /** What its user saved the last time, as a server would bring it. */
+    saved?: Trip;
+  }>();
+  travelExample.$set(saved);
+}
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-inline-size: 26rem;
+    }
+    form + form {
+      margin-block-start: var(--guide-space-5);
+    }
+  </style>
+</head>
+
+<fud-combobox-example>
+  <template shadowrootmode="open">
+    <form control=@travelExample>
+      <fud-combobox
+        .label=@t('Country')
+        .options=@countries
+        .help=@t('Where you start.')
+        control=@travelExample.country
+      ></fud-combobox>
+      <fud-combobox
+        .label=@t('Cities')
+        .multiple=true
+        .groups=@cities
+        control=@travelExample.cities
+      ></fud-combobox>
+      <fud-combobox
+        .label=@t('Tags')
+        .multiple=true
+        .free=true
+        .options=@tags
+        .help=@t('Write your own, too.')
+        control=@travelExample.tags
+      ></fud-combobox>
+    </form>
+    <form>
+      <fud-combobox
+        name="shop"
+        .label=@t('Country')
+        .options=@countries
+        .placeholder=@t('Choose a country')
+      ></fud-combobox>
+      <fud-combobox
+        name="from"
+        .label=@t('Country')
+        .options=@countries
+        .value="fr"
+        .error=@t('We do not go there yet.')
+      ></fud-combobox>
+      <fud-combobox
+        .label=@t('Country')
+        .options=@countries
+        .value="es"
+        .disabled=true
+      ></fud-combobox>
+    </form>
+  </template>
+</fud-combobox-example>

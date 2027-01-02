@@ -1,0 +1,764 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+<link rel="component" href="../fud-search/fud-search.fud">
+<link rel="component" href="../../actions/fud-button/fud-button.fud">
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+
+@code {
+  /**
+   * One of many things, or several with `.multiple`, in a list that opens and where the one that is
+   * wanted is found by writing. For a few, `fud-select` or `fud-cards`.
+   *
+   * It looks among its own options, whatever the accents and the capitals. When there are too many to
+   * send them all, give it `wait`: it fires `search` and your page brings others in `options`:
+   * `<fud-combobox .wait=300 .options=@cities() @search=@find($value)>`. The ones already chosen are kept.
+   *
+   * It is used as one field: the page listens to its `change`, and `$value` is the `value` of the option
+   * chosen. With several, they go together: `es,pt`.
+   *
+   * With the forms of fudic, give it its field: `control=@order.country`, a `str`, or a `str[]` with
+   * `.multiple`. In any other form, write its `name` on the tag: it sends it once for each one chosen.
+   *
+   * What goes in `slot="start"` takes the place of the magnifier, as in `fud-search`: your spinner, while
+   * the options are on their way.
+   */
+  import type { Control } from "@fudic/forms";
+  import { signal } from "@fudic/core";
+
+  /** One of the things to choose. */
+  interface ComboboxOption {
+    /** What is sent when it is chosen. */
+    value: string;
+    /** What it says, and what it is found by. */
+    label: string;
+    /** Something more about it, in small, and it is found by it too. */
+    detail?: string;
+    /** Nobody can choose it. */
+    disabled?: boolean;
+  }
+
+  /** Some of them, under a title nobody chooses. */
+  interface ComboboxGroup {
+    /** The title of the group. */
+    label: string;
+    /** What there is in it. */
+    options: readonly ComboboxOption[];
+  }
+
+  const {
+    ctrl,
+    label,
+    options = [],
+    groups = [],
+    multiple = false,
+    value = "",
+    values = [],
+    max,
+    wait,
+    loading = false,
+    free = false,
+    placeholder,
+    help,
+    error,
+    required = false,
+    disabled = false,
+  } = props<{
+    /** The field of a form of fudic: a `str`, or a `str[]` with `.multiple`. It is written `control=@order.country`, as on a `<select>`. */
+    ctrl?: Control<unknown>;
+    /** What is asked. Without it, name the field on the tag, with `aria-label` or `aria-labelledby`. */
+    label?: string;
+    /** What there is to choose, in its order. With `wait`, what has been found, and from the start the ones already chosen. */
+    options?: readonly ComboboxOption[];
+    /** What there is to choose, in groups with their title. With `options` too, those go first. */
+    groups?: readonly ComboboxGroup[];
+    /** Several can be chosen. Each one is seen outside the list, with a button that takes it out. */
+    multiple?: boolean;
+    /** The one it starts with, and the one a reset goes back to. Without it, none is chosen. With a control, the form says it. */
+    value?: string;
+    /** The ones it starts with, with `.multiple`, and the ones a reset goes back to. With a control, the form says it. */
+    values?: readonly string[];
+    /** The most that can be chosen, with `.multiple`. Once there are that many, the rest are out of use until one is taken out. Say it in `help`. */
+    max?: number;
+    /** Your page looks for the options: the milliseconds without writing after which it fires `search`, with what is written. Without it, it looks among the ones it has. */
+    wait?: number;
+    /** The options are on their way: the list says so, and not that there is none. */
+    loading?: boolean;
+    /** What is written can be chosen too, though it is not in the list: its `value` is its text. */
+    free?: boolean;
+    /** What it says while none is chosen: `Choose a country`. */
+    placeholder?: string;
+    /** A hint under the field, read after its name. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the user chooses. */
+    error?: string;
+    /** One has to be chosen, or at least one with `.multiple`, for its form to be sent. The label gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nobody changes it, and it is not sent. */
+    disabled?: boolean;
+  }>();
+
+  /** What is chosen: one, or several with `.multiple`. */
+  const only = signal(value);
+  const many = signal(values);
+  /** The options of the ones chosen, that the page may have changed for others, and the ones written. */
+  const kept = signal<readonly ComboboxOption[]>([]);
+  const typed = signal("");
+  /** How many of its own it has found, once something is written. */
+  const found = signal(0);
+  /** What is written is none of them, and can be added. */
+  const fresh = signal(false);
+
+  let field: HTMLElement | null = null;
+  let trigger: HTMLButtonElement | null = null;
+  let panel: HTMLElement | null = null;
+  let search: HTMLElement | null = null;
+  let box: HTMLElement | null = null;
+
+  const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+  const inputs = () => [...(panel?.querySelectorAll<HTMLInputElement>("input") ?? [])];
+  const reachable = () =>
+    inputs().filter((input) => !input.disabled && input.closest("[hidden]") === null);
+  const ticked = () =>
+    inputs()
+      .filter((input) => input.checked)
+      .map((input) => input.value);
+
+  /** Keeps what the chosen ones say, before the page brings other options. */
+  function remember() {
+    const known = [...options, ...groups.flatMap((group) => group.options), ...kept()];
+    kept.set(
+      ticked().map(
+        (chosen) =>
+          known.find((option) => option.value === chosen) ?? { value: chosen, label: chosen },
+      ),
+    );
+  }
+
+  /** Leaves in sight what goes with what is written. */
+  function sift() {
+    if (panel === null) return;
+    const looked = plain(typed());
+    let left = 0;
+    for (const row of panel.querySelectorAll<HTMLElement>(".option")) {
+      // What the page has brought is what it has found.
+      const fits =
+        (wait !== undefined && row.dataset.kept === undefined) ||
+        plain(row.textContent ?? "").includes(looked);
+      row.hidden = !fits;
+      if (fits) left += 1;
+    }
+    for (const group of panel.querySelectorAll<HTMLElement>(".group")) {
+      group.hidden = group.querySelector(".option:not([hidden])") === null;
+    }
+    found.set(left);
+    const names = [...panel.querySelectorAll(".name")].map((name) => plain(name.textContent ?? ""));
+    fresh.set(free && looked !== "" && !names.includes(looked));
+  }
+
+  /** The search says it on each key; the page hears it only when it is the one that looks. */
+  function look(text: string) {
+    typed.set(text);
+    if (wait === undefined) {
+      sift();
+      return;
+    }
+    remember();
+    sift();
+    if (field === null) return;
+    const { host } = field.getRootNode() as ShadowRoot;
+    host.dispatchEvent(new CustomEvent("search", { detail: text }));
+  }
+
+  /** Under the field, as wide as it is, and over it when there is more room there. */
+  function place() {
+    if (trigger === null || panel === null) return;
+    const box = trigger.parentElement!.getBoundingClientRect();
+    const below = innerHeight - box.bottom;
+    const up = below < 320 && box.top > below;
+    const { style } = panel;
+    style.inlineSize = `${box.width}px`;
+    style.left = `${box.left}px`;
+    style.top = up ? "auto" : `${box.bottom + 4}px`;
+    style.bottom = up ? `${innerHeight - box.top + 4}px` : "auto";
+    style.maxBlockSize = `${Math.min((up ? box.top : below) - 12, 384)}px`;
+  }
+
+  function opening(event: ToggleEvent) {
+    if (event.newState !== "open") return;
+    place();
+    sift();
+  }
+
+  function toggled(event: ToggleEvent) {
+    const open = event.newState === "open";
+    const follow = open ? addEventListener : removeEventListener;
+    follow("scroll", place, true);
+    follow("resize", place);
+    if (open) search?.focus();
+    else if (typed() !== "") clear();
+  }
+
+  /** Nothing is written in the search any more. */
+  function clear() {
+    (search as unknown as { shadowRoot: ShadowRoot }).shadowRoot.querySelector("input")!.value = "";
+    typed.set("");
+    sift();
+  }
+
+  function close() {
+    panel?.hidePopover();
+    trigger?.focus();
+  }
+
+  /** Enter in a field sends its form: here it opens the list, as the arrows do. */
+  function pressed(event: KeyboardEvent) {
+    if (!["Enter", "ArrowDown", "ArrowUp"].includes(event.key)) return;
+    event.preventDefault();
+    panel?.showPopover();
+  }
+
+  function key(event: KeyboardEvent) {
+    if (event.key === "Escape") {
+      // A browser may keep it to empty the search, and a dialog around would close with it.
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      return;
+    }
+    const from = event.composedPath()[0] as HTMLElement;
+    const open = reachable();
+    const at = open.indexOf(from as HTMLInputElement);
+    if (at === -1) {
+      // The cross of the search and the button that adds are pressed as any other.
+      if (from.localName === "input") write(event, from as HTMLInputElement, open);
+      return;
+    }
+    const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: open.length - 1 }[event.key];
+    if (to !== undefined) {
+      // A radio would be chosen by going through it.
+      event.preventDefault();
+      if (to < 0) search?.focus();
+      else open[Math.min(to, open.length - 1)]!.focus();
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      from.click();
+    } else if (
+      event.key.length === 1 &&
+      event.key !== " " &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey
+    ) {
+      // What is written goes on in the search.
+      search?.focus();
+    }
+  }
+
+  /** A key in the search. The one that chooses a word while it is composed has the code 229. */
+  function write(event: KeyboardEvent, from: HTMLInputElement, open: readonly HTMLInputElement[]) {
+    if (event.keyCode === 229) return;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      (open.find((input) => input.checked && !multiple) ?? open[0])?.focus();
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      if (from.value !== "" && open.length === 1) {
+        open[0]!.click();
+        // Ready for the next one.
+        if (multiple) clear();
+      } else if (fresh()) add();
+      else open[0]?.focus();
+    } else if (event.key === "Backspace" && from.value === "" && multiple) {
+      const last = ticked().at(-1);
+      if (last !== undefined) untick(last);
+    }
+  }
+
+  /** What is written, as one more, and chosen. */
+  function add() {
+    const text = typed().trim();
+    remember();
+    kept.set([...kept(), { value: text, label: text }]);
+    clear();
+    search?.focus();
+    inputs()
+      .find((input) => input.value === text)
+      ?.click();
+  }
+
+  /** A press on one: with only one to choose, there is nothing else to do there. */
+  function choose(event: Event) {
+    if (!multiple && (event.target as HTMLElement).localName === "input") close();
+  }
+
+  /** These are the ones chosen now. */
+  function keep(now: readonly string[]) {
+    only.set(now[0] ?? "");
+    many.set(now);
+    for (const input of inputs()) input.checked = now.includes(input.value);
+  }
+
+  /** The form says which ones, or has gone back to the ones it started with. */
+  function follow(event: CustomEvent<readonly string[] | null>) {
+    keep(event.detail ?? (multiple ? values : [value]));
+  }
+
+  function changed() {
+    keep(ticked());
+  }
+
+  /** As if the user had done it in the list: the form and the page hear it the same way. */
+  function untick(which?: string) {
+    const gone = inputs().filter(
+      (input) => input.checked && (which === undefined || input.value === which),
+    );
+    for (const input of gone) input.checked = false;
+    const list = panel?.querySelector(".options");
+    list?.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    list?.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function remove(which: string) {
+    const at = ticked().indexOf(which);
+    untick(which);
+    // The focus goes to the one that takes its place.
+    const buttons = box?.querySelectorAll<HTMLElement>("fud-button") ?? [];
+    (buttons[Math.min(at, buttons.length - 1)] ?? trigger)?.focus();
+  }
+
+  function wipe() {
+    untick();
+    trigger?.focus();
+  }
+
+  /** What is written in the search is not what the field holds. */
+  function hush(event: Event) {
+    event.stopPropagation();
+  }
+}
+
+@snippet row(which: string,
+name: string,
+detail: string | undefined,
+off: boolean,
+extra: boolean,) {
+  <label class="option" part="option" data-kept=@(extra ? '' : undefined)>
+    <input
+      type=@(multiple ? 'checkbox' : 'radio')
+      name="option"
+      value=@which
+      checked=@(multiple ? many().filter((one) => one === which).length > 0 : which === only())
+      required=@(required && !multiple)
+      disabled=@off>
+    <span class="text">
+      <span class="name" part="name">@name</span>
+      @if (detail !== undefined) {
+        <span class="detail" part="detail">@detail</span>
+      }
+    </span>
+    <fud-icon class="tick" .name="check" .size="md"></fud-icon>
+  </label>
+}
+
+@snippet named(which: string) {
+  @(kept()
+  .filter((option) => option.value === which)
+  .reduce(
+    (found, option) => option.label,
+    groups.reduce(
+      (last, group) =>
+        group.options
+          .filter((option) => option.value === which)
+          .reduce((found, option) => option.label, last),
+      options
+        .filter((option) => option.value === which)
+        .reduce((found, option) => option.label, which),
+    ),
+  ))
+}
+
+<head>
+  <style>
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    /* As the label of any other field. */
+    legend {
+      margin-block-end: var(--guide-space-2);
+      padding: 0;
+      font-size: var(--guide-text-sm);
+      font-weight: var(--guide-weight-medium);
+    }
+    .box {
+      flex-wrap: wrap;
+      gap: 0 var(--guide-space-2);
+    }
+    .box:has(button:focus-visible) {
+      outline: var(--guide-focus-width) solid var(--guide-focus);
+      outline-offset: 1px;
+    }
+    fieldset:disabled .box {
+      background: var(--guide-raised);
+    }
+    fieldset[aria-invalid="true"] .box {
+      border-color: var(--guide-danger);
+    }
+    .open {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--guide-space-2);
+      min-inline-size: 0;
+      min-block-size: 2.625rem;
+      padding: 0;
+      color: inherit;
+      font-weight: inherit;
+      text-align: start;
+      background: none;
+      border: 0;
+      outline: none;
+      filter: none;
+    }
+    .shown {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .none,
+    .open fud-icon,
+    .detail,
+    .title,
+    .status {
+      color: var(--guide-muted);
+    }
+    .open fud-icon {
+      flex: none;
+    }
+    .chips {
+      display: flex;
+      flex: 1 0 100%;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      flex-wrap: wrap;
+      gap: var(--guide-space-2);
+      margin: 0;
+      padding: var(--guide-space-2) 0 0;
+    }
+    .chips:not(:has(.chip)) {
+      display: none;
+    }
+    .chip {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      max-inline-size: 100%;
+      margin: 0;
+      padding-inline-start: var(--guide-space-3);
+      background: var(--guide-raised);
+      border: 1px solid var(--guide-rule);
+      border-radius: var(--guide-radius-full);
+      font-size: var(--guide-text-sm);
+    }
+    .chip-name {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .panel {
+      position: fixed;
+      inset: auto;
+      box-sizing: border-box;
+      min-inline-size: 15rem;
+      margin: 0;
+      padding: var(--guide-space-2);
+      overflow: hidden;
+    }
+    .panel:popover-open {
+      display: flex;
+      flex-direction: column;
+      gap: var(--guide-space-2);
+    }
+    /* There is never an error under this search: its room goes to the list. */
+    .search {
+      flex: none;
+      margin-block-end: calc(-1 * var(--guide-text-sm) * var(--guide-leading-normal));
+    }
+    .options {
+      position: relative;
+      min-block-size: 0;
+      overflow-y: auto;
+    }
+    .title {
+      padding: var(--guide-space-2) var(--guide-space-2) var(--guide-space-1);
+      font-size: var(--guide-text-sm);
+      font-weight: var(--guide-weight-bold);
+    }
+    .option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--guide-space-2);
+      box-sizing: border-box;
+      min-block-size: 2.75rem;
+      margin: 0;
+      padding: var(--guide-space-2);
+      font-weight: inherit;
+      border-radius: var(--guide-radius-sm);
+      cursor: pointer;
+    }
+    [hidden] {
+      display: none;
+    }
+    .option:hover {
+      background: var(--guide-raised);
+    }
+    .option:has(:checked) {
+      font-weight: var(--guide-weight-bold);
+    }
+    .option:has(:focus-visible) {
+      outline: var(--guide-focus-width) solid var(--guide-focus);
+      outline-offset: calc(-1 * var(--guide-focus-width));
+    }
+    .option:has(:disabled) {
+      color: var(--guide-muted);
+      cursor: not-allowed;
+    }
+    /* All of the row is pressed, and what is seen is its tick. */
+    .option input {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: inherit;
+    }
+    .tick {
+      flex: none;
+      color: var(--guide-accent);
+      visibility: hidden;
+    }
+    input:checked ~ .tick {
+      visibility: visible;
+    }
+    .text {
+      flex: 1;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    .name,
+    .detail {
+      display: block;
+    }
+    .detail {
+      font-size: var(--guide-text-sm);
+      font-weight: var(--guide-weight-normal);
+    }
+    .status {
+      display: block;
+      padding-inline: var(--guide-space-2);
+      font-size: var(--guide-text-sm);
+    }
+    .status:empty {
+      display: none;
+    }
+  </style>
+</head>
+
+<fud-combobox>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input button fieldset small popover field">
+    <fieldset
+      ref=@field
+      id="field"
+      part="group"
+      disabled=@disabled
+      data-choices
+      data-required=@(required && multiple)
+      data-most=@(multiple ? max : undefined)
+      aria-invalid=@(error !== undefined && error !== '' ? 'true' : undefined)
+      aria-describedby="help said"
+      @fudic:choices=@follow
+      control=@ctrl>
+      @if (label !== undefined) {
+        <legend part="label">
+          <span id="asked">@label</span>
+          @if (required) {
+            <span class="required" role="img" aria-label=@t('Required')>*</span>
+          }
+        </legend>
+      }
+      <div ref=@box class="box" part="box">
+        @if (multiple) {
+          <span class="chips" part="chips" role="list" @click=@remove(which)>
+            @foreach (const which of many()) key (which) {
+              @{
+                const name = kept()
+                  .filter((option) => option.value === which)
+                  .reduce(
+                    (found, option) => option.label,
+                    groups.reduce(
+                      (last, group) =>
+                        group.options
+                          .filter((option) => option.value === which)
+                          .reduce((found, option) => option.label, last),
+                      options
+                        .filter((option) => option.value === which)
+                        .reduce((found, option) => option.label, which),
+                    ),
+                  );
+              }
+              <span class="chip" part="chip" role="listitem">
+                <span class="chip-name">@name</span>
+                <fud-button
+                  delegate:which="click"
+                  exportparts="button: remove"
+                  .variant="ghost"
+                  .size="sm"
+                  .round=true
+                  .label=@t('Take out {name}', { name: name })
+                  .disabled=@disabled>
+                  <fud-icon .name="close" .size="sm"></fud-icon>
+                </fud-button>
+              </span>
+            }
+          </span>
+        }
+        <button
+          ref=@trigger
+          class="open"
+          part="button"
+          type="button"
+          popovertarget="panel"
+          aria-haspopup="dialog"
+          aria-labelledby="asked shown"
+          @keydown=@pressed>
+          <span id="shown" class="shown" part="value">
+            @if (multiple && many().length > 0) {
+              @t("{n} chosen", { n: many().length })
+            } else if (!multiple && only() !== "") {
+              @render named(@(only()))
+            } else {
+              <span class="none">@(placeholder ?? t("Choose"))</span>
+            }
+          </span>
+          <fud-icon .name="chevron-down" .size="md"></fud-icon>
+        </button>
+        @if (!multiple && !required && !disabled && only() !== "") {
+          <fud-button
+            exportparts="button: clear"
+            .variant="ghost"
+            .size="sm"
+            .label=@t('Clear')
+            @click=@wipe>
+            <fud-icon .name="close" .size="md"></fud-icon>
+          </fud-button>
+        }
+      </div>
+      <div
+        ref=@panel
+        id="panel"
+        class="panel"
+        part="panel"
+        popover
+        role="dialog"
+        aria-labelledby="asked"
+        @beforetoggle=@opening
+        @toggle=@toggled
+        @keydown=@key>
+        <div class="search" @input=@hush @change=@hush>
+          <fud-search
+            ref=@search
+            autofocus
+            exportparts="label: search-label, box: search-box, input: search-input, clear: search-clear, help: search-help, error: search-error"
+            .label=@t('Search')
+            .hideLabel=true
+            .wait=@(wait ?? 0)
+            .autocomplete="off"
+            @search=@look($value)>
+            <slot name="start" slot="start"><fud-icon .name="search" .size="md"></fud-icon></slot>
+          </fud-search>
+        </div>
+        <div class="options" part="options" @click=@choose @change=@changed>
+          @foreach (const option of options) key (option.value) {
+            @render row(@option.value, @option.label, @option.detail, @(option.disabled === true), @(false))
+          }
+          @foreach (const group of groups) key (group.label) {
+            <div class="group" role="group" aria-label=@group.label>
+              <span class="title" part="title" aria-hidden="true">@group.label</span>
+              @foreach (const option of group.options) key (option.value) {
+                @render row(@option.value, @option.label, @option.detail, @(option.disabled === true), @(false))
+              }
+            </div>
+          }
+          @foreach (const option of kept().filter(
+  (old) =>
+    options.filter((option) => option.value === old.value).length === 0 &&
+    groups.filter(
+      (group) => group.options.filter((option) => option.value === old.value).length > 0,
+    ).length === 0,
+)) key (option.value) {
+            @render row(@option.value, @option.label, @option.detail, @(false), @(true))
+          }
+          @foreach (const which of many().filter(
+  (which) =>
+    multiple &&
+    options.filter((option) => option.value === which).length === 0 &&
+    groups.filter(
+      (group) => group.options.filter((option) => option.value === which).length > 0,
+    ).length === 0 &&
+    kept().filter((old) => old.value === which).length === 0,
+)) key (which) {
+            @render row(@which, @which, @(undefined), @(false), @(true))
+          }
+          @if (only() !== "" &&
+!multiple &&
+options.filter((option) => option.value === only()).length === 0 &&
+groups.filter(
+  (group) => group.options.filter((option) => option.value === only()).length > 0,
+).length === 0 &&
+kept().filter((old) => old.value === only()).length === 0) {
+            @render row(@(only()), @(only()), @(undefined), @(false), @(true))
+          }
+        </div>
+        @if (fresh()) {
+          <fud-button exportparts="button: add" .variant="secondary" .block=true @click=@add>
+            <fud-icon slot="start" .name="plus" .size="md"></fud-icon>
+            @t("Add “{text}”", { text: typed() })
+          </fud-button>
+        }
+        <small class="status" part="status" role="status">
+          @if (loading) {
+            @t("Searching…")
+          } else if (typed() !== "") {
+            @t("{n, plural, =0 {There is none} one {There is #} other {There are #}}", {
+  n:
+    wait === undefined
+      ? found()
+      : options.length + groups.reduce((sum, group) => sum + group.options.length, 0),
+})
+          }
+        </small>
+      </div>
+      <div class="room">
+        <span id="help" class="help" part="help">@help</span>
+        <fud-error
+          id="said"
+          part="error"
+          data-value-missing=@(multiple ? t('Choose at least one to go on.') : t('Choose one to go on.'))
+          error=@ctrl>@error</fud-error>
+      </div>
+    </fieldset>
+  </template>
+</fud-combobox>

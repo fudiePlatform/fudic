@@ -1,0 +1,575 @@
+component fud-combobox
+
+criterion its-label-and-what-is-chosen-name-it-and-its-help-describes-it
+  given
+    props base
+  then
+    visible role:button/"Country Portugal"
+    described role:group/"Country" "Where we send it."
+
+criterion with-none-chosen-it-says-the-placeholder
+  given
+    props empty
+  then
+    visible role:button/"Country Choose a country"
+
+criterion it-opens-with-the-focus-in-the-search
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+  then
+    focused role:searchbox/"Search"
+    visible role:radio/"France"
+
+criterion the-arrow-opens-it
+  given
+    props plain
+  when
+    focus role:button/"Country Choose"
+    press role:button/"Country Choose" "ArrowDown"
+  then
+    focused role:searchbox/"Search"
+
+criterion enter-opens-it-and-does-not-send-the-form
+  given
+    props plain
+  when
+    in-a-plain-form fud-combobox
+    focus role:button/"Country Choose"
+    press role:button/"Country Choose" "Enter"
+  then
+    focused role:searchbox/"Search"
+    text output "not sent"
+
+criterion it-finds-by-what-is-written-whatever-the-accents-and-capitals
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "PERU"
+  then
+    visible role:radio/"Perú America"
+    hidden role:radio/"France"
+    text fud-combobox>small "There is 1"
+
+criterion it-finds-by-the-detail-too
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "amer"
+  then
+    visible role:radio/"Perú America"
+    hidden role:radio/"Spain"
+
+criterion with-none-found-it-says-so
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "zz"
+  then
+    text fud-combobox>small "There is none"
+
+criterion the-arrows-go-through-the-list-and-choose-nothing
+  given
+    props plain
+  when
+    listening fud-combobox "change"
+    click role:button/"Country Choose"
+    press role:searchbox/"Search" "ArrowDown"
+    press role:radio/"Spain" "ArrowDown"
+  then
+    focused role:radio/"Portugal"
+    text output "change 0"
+
+criterion the-arrow-up-from-the-first-goes-back-to-the-search
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    press role:searchbox/"Search" "ArrowDown"
+    press role:radio/"Spain" "ArrowUp"
+  then
+    focused role:searchbox/"Search"
+
+criterion writing-in-the-list-goes-on-in-the-search
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    press role:searchbox/"Search" "ArrowDown"
+    press role:radio/"Spain" "f"
+  then
+    focused role:searchbox/"Search"
+    value role:searchbox/"Search" "f"
+
+criterion enter-chooses-closes-and-goes-back
+  given
+    props plain
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Country Choose"
+    press role:searchbox/"Search" "ArrowDown"
+    press role:radio/"Spain" "Enter"
+  then
+    focused role:button/"Country Spain"
+    hidden role:searchbox/"Search"
+    text output "not sent"
+
+criterion the-space-chooses-too
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    press role:searchbox/"Search" "ArrowDown"
+    press role:radio/"Spain" "Space"
+  then
+    focused role:button/"Country Spain"
+    hidden role:searchbox/"Search"
+
+criterion with-only-one-left-enter-chooses-it
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Enter"
+  then
+    focused role:button/"Country France"
+
+criterion a-press-chooses-and-closes
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    click role:radio/"France"
+  then
+    visible role:button/"Country France"
+    hidden role:searchbox/"Search"
+
+criterion the-page-hears-each-change-once
+  given
+    props plain
+  when
+    listening fud-combobox "change"
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Enter"
+  then
+    text output "change 1: on"
+
+criterion escape-closes-it-and-nothing-changes
+  given
+    props base
+  when
+    click role:button/"Country Portugal"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Escape"
+  then
+    focused role:button/"Country Portugal"
+    hidden role:searchbox/"Search"
+
+criterion what-was-written-is-not-there-when-it-opens-again
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Escape"
+    click role:button/"Country Choose"
+  then
+    value role:searchbox/"Search" ""
+    visible role:radio/"Spain"
+
+criterion in-a-dialog-escape-closes-only-the-list
+  given
+    props plain
+  when
+    in-a-dialog fud-combobox
+    click role:button/"Country Choose"
+    press role:searchbox/"Search" "Escape"
+  then
+    visible role:dialog/"Around"
+    hidden role:searchbox/"Search"
+    focused role:button/"Country Choose"
+
+criterion its-button-takes-out-what-is-chosen
+  given
+    props base
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Clear"
+    click role:button/"Send"
+  then
+    visible role:button/"Country Choose"
+    text output "nothing"
+
+criterion in-a-form-without-fudic-it-sends-the-value-and-not-the-text
+  given
+    props base
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Country Portugal"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Enter"
+    click role:button/"Send"
+  then
+    text output "field=fr"
+
+criterion untouched-it-sends-the-one-it-started-with
+  given
+    props base
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Send"
+  then
+    text output "field=pt"
+
+criterion a-reset-goes-back-to-how-it-started
+  given
+    props base
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Country Portugal"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Enter"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    visible role:button/"Country Portugal"
+    text output "field=pt"
+
+criterion required-with-none-it-stops-the-form-and-says-it
+  given
+    props required
+  when
+    in-a-plain-form fud-combobox
+    measured fud-combobox
+    click role:button/"Send"
+  then
+    text output "not sent"
+    described role:group/"Country Required" "Choose one to go on."
+    as-tall fud-combobox
+
+criterion the-error-goes-away-when-one-is-chosen
+  given
+    props required
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Send"
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Enter"
+  then
+    described role:group/"Country Required" ""
+
+criterion what-the-page-says-stays-while-it-is-only-looked-for
+  given
+    props error
+  when
+    click role:button/"Country Portugal"
+    type role:searchbox/"Search" "fra"
+  then
+    described role:group/"Country" "Where we send it. We do not go there."
+
+criterion what-the-page-says-goes-away-when-another-is-chosen
+  given
+    props error
+  when
+    click role:button/"Country Portugal"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Enter"
+  then
+    described role:group/"Country" "Where we send it."
+
+criterion one-out-of-use-is-gone-past
+  given
+    props off
+  when
+    click role:button/"Country Choose"
+    press role:searchbox/"Search" "ArrowDown"
+    press role:radio/"Spain" "ArrowDown"
+  then
+    focused role:radio/"Perú America"
+    disabled role:radio/"Portugal"
+
+criterion disabled-it-does-not-open-and-is-not-sent
+  given
+    props disabled
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Send"
+  then
+    disabled role:button/"Country Portugal"
+    text output "nothing"
+
+criterion a-group-with-none-found-goes-away-with-its-title
+  given
+    props groups
+  when
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "mex"
+  then
+    visible role:group/"America"
+    hidden role:group/"Europe"
+    visible role:radio/"Mexico"
+
+criterion with-wait-the-page-looks-and-it-is-told-once
+  given
+    props waits
+  when
+    listening fud-combobox "search"
+    click role:button/"Country Portugal"
+    type role:searchbox/"Search" "fra"
+    wait 600
+  then
+    text output "search 1: fra"
+    visible role:radio/"Spain"
+
+criterion the-one-chosen-is-kept-when-the-page-brings-others
+  given
+    props waits
+  when
+    in-a-plain-form fud-combobox
+    brings fud-combobox "Cuba"
+    click role:button/"Country Portugal"
+    type role:searchbox/"Search" "cu"
+    wait 600
+    press role:searchbox/"Search" "Escape"
+    click role:button/"Send"
+  then
+    visible role:button/"Country Portugal"
+    text output "field=pt"
+
+criterion one-the-page-has-brought-is-chosen-as-any-other
+  given
+    props waits
+  when
+    in-a-plain-form fud-combobox
+    brings fud-combobox "Cuba"
+    click role:button/"Country Portugal"
+    type role:searchbox/"Search" "cu"
+    wait 600
+    press role:searchbox/"Search" "Enter"
+    click role:button/"Send"
+  then
+    visible role:button/"Country Cuba"
+    text output "field=cuba"
+
+criterion while-they-are-on-their-way-it-says-so
+  given
+    props loading
+  when
+    click role:button/"Country Choose"
+  then
+    text fud-combobox>small "Searching…"
+
+criterion several-are-seen-outside-each-with-its-button
+  given
+    props many
+  then
+    visible role:button/"Take out Spain"
+    visible role:button/"Take out Portugal"
+    visible role:button/"Country 2 chosen"
+
+criterion of-several-it-sends-each-one
+  given
+    props many
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Country 2 chosen"
+    type role:searchbox/"Search" "fra"
+    press role:searchbox/"Search" "Enter"
+    press role:searchbox/"Search" "Escape"
+    click role:button/"Send"
+  then
+    text output "field=es field=pt field=fr"
+
+criterion of-several-choosing-does-not-close
+  given
+    props manyEmpty
+  when
+    click role:button/"Country Choose"
+    press role:searchbox/"Search" "ArrowDown"
+    press role:checkbox/"Spain" "Space"
+    press role:checkbox/"Spain" "ArrowDown"
+    press role:checkbox/"Portugal" "Enter"
+  then
+    focused role:checkbox/"Portugal"
+    visible role:button/"Country 2 chosen"
+
+criterion its-button-takes-one-out-and-the-focus-goes-to-the-next
+  given
+    props many
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Take out Spain"
+  then
+    focused role:button/"Take out Portugal"
+    visible role:button/"Country 1 chosen"
+
+criterion with-none-left-the-focus-goes-to-the-field
+  given
+    props many
+  when
+    click role:button/"Take out Spain"
+    click role:button/"Take out Portugal"
+  then
+    focused role:button/"Country Choose"
+
+criterion taking-one-out-says-change-once
+  given
+    props many
+  when
+    listening fud-combobox "change"
+    click role:button/"Take out Spain"
+  then
+    text output "change 1: on"
+
+criterion of-several-backspace-with-nothing-written-takes-out-the-last
+  given
+    props many
+  when
+    click role:button/"Country 2 chosen"
+    press role:searchbox/"Search" "Backspace"
+  then
+    visible role:button/"Country 1 chosen"
+    hidden role:button/"Take out Portugal"
+
+criterion with-as-many-as-it-takes-the-rest-go-off
+  given
+    props manyMost
+  when
+    click role:button/"Country 1 chosen"
+    press role:searchbox/"Search" "ArrowDown"
+    press role:checkbox/"Spain" "ArrowDown"
+    press role:checkbox/"Portugal" "Space"
+  then
+    visible role:button/"Country 2 chosen"
+    disabled role:checkbox/"France"
+
+criterion of-several-with-none-it-stops-the-form-and-says-it
+  given
+    props manyRequired
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Send"
+  then
+    text output "not sent"
+    described role:group/"Country Required" "Choose at least one to go on."
+
+criterion of-several-a-reset-goes-back-to-how-it-started
+  given
+    props many
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Take out Spain"
+    click role:button/"Reset"
+    click role:button/"Send"
+  then
+    visible role:button/"Take out Spain"
+    text output "field=es field=pt"
+
+criterion of-several-disabled-it-is-not-sent
+  given
+    props manyDisabled
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Send"
+  then
+    disabled role:button/"Take out Spain"
+    text output "nothing"
+
+criterion what-is-not-in-the-list-can-be-added
+  given
+    props free
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Tags Choose"
+    type role:searchbox/"Search" "quiet"
+    click role:button/"Add “quiet”"
+    press role:searchbox/"Search" "Escape"
+    click role:button/"Send"
+  then
+    visible role:button/"Take out quiet"
+    text output "field=quiet"
+
+criterion enter-adds-it-too
+  given
+    props freeOne
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Tag Choose"
+    type role:searchbox/"Search" "quiet"
+    press role:searchbox/"Search" "Enter"
+    click role:button/"Send"
+  then
+    visible role:button/"Tag quiet"
+    text output "field=quiet"
+
+criterion one-that-is-in-the-list-is-not-added-again
+  given
+    props free
+  when
+    click role:button/"Tags Choose"
+    type role:searchbox/"Search" "spain"
+  then
+    hidden role:button/"Add “spain”"
+
+criterion added-ones-it-started-with-are-there
+  given
+    props freeStarted
+  when
+    in-a-plain-form fud-combobox
+    click role:button/"Send"
+  then
+    visible role:button/"Take out quiet"
+    text output "field=es field=quiet"
+
+criterion a-finger-has-44-pixels-in-each-one
+  given
+    props plain
+  when
+    click role:button/"Country Choose"
+  then
+    min-height role:button/"Country Choose" 42
+    min-height role:radio/"Spain" 44
+
+criterion it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  then
+    fits fud-combobox
+
+criterion open-it-fits-in-320-pixels
+  given
+    viewport 320 568
+    props long
+  when
+    click role:button/"The country where you want us to send you all of what you have bought 1 chosen"
+  then
+    fits fud-combobox
+    visible role:searchbox/"Search"
+
+criterion with-hundreds-it-finds-one
+  given
+    props lots
+  when
+    click role:button/"Country Choose"
+    type role:searchbox/"Search" "town 299"
+    press role:searchbox/"Search" "Enter"
+  then
+    visible role:button/"Country Town 299"
+
+criterion with-no-room-under-it-it-opens-over-it
+  given
+    viewport 800 600
+    props plain
+  when
+    at-the-bottom fud-combobox
+    click role:button/"Country Choose"
+  then
+    over fud-combobox>fud-search role:button/"Country Choose"
