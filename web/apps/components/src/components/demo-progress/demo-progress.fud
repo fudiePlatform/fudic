@@ -1,0 +1,80 @@
+<link rel="component" href="@fudic/ui/feedback/fud-progress.fud">
+<link rel="component" href="@fudic/ui/actions/fud-button.fud">
+<link rel="server" href="./demo-progress.fudapi">
+
+@code {
+  import { signal } from "@fudic/core";
+
+  const MONTHS = 6;
+  const ready = signal(0);
+  const working = signal(false);
+
+  // A press while it works still comes here: only the page knows what is running.
+  async function prepare() {
+    if (working()) return;
+    working.set(true);
+    ready.set(0);
+    try {
+      for (let month = 1; month <= MONTHS; month += 1) {
+        await prepareMonth({ month });
+        ready.set(month);
+      }
+    } finally {
+      working.set(false);
+    }
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+    .stack {
+      display: grid;
+      gap: var(--guide-space-5);
+      max-inline-size: 26rem;
+    }
+    .part {
+      display: grid;
+      gap: var(--guide-space-3);
+    }
+    fud-button {
+      justify-self: start;
+    }
+    p {
+      margin: 0;
+    }
+    /* Its room is there before it is said: nothing under it moves. */
+    [role="status"] {
+      min-block-size: 1lh;
+    }
+  </style>
+</head>
+
+<demo-progress>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <div class="stack">
+      <div class="part">
+        <fud-progress
+          .label=@t('Report of the first six months')
+          .value=@ready()
+          .max=@MONTHS
+        ></fud-progress>
+        <fud-button
+          .loading=@working()
+          .loadingLabel=@t('Preparing the report')
+          @click=@prepare>Prepare the report</fud-button>
+        <p role="status">@(ready() === MONTHS ? t("The report is ready.") : "")</p>
+      </div>
+      <fud-progress .label=@t('Looking for your files')></fud-progress>
+      <fud-progress
+        .label=@t('Photos, 3 of 4')
+        .value=3
+        .max=4
+        .size="sm"
+        .bare=true
+      ></fud-progress>
+    </div>
+  </template>
+</demo-progress>

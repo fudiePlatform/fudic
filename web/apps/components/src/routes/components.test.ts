@@ -7,6 +7,7 @@ const COMPONENTS = [
   ['reset', 'Botón de vaciar', 'fud-reset-example'],
   ['link-button', 'Enlace con aspecto de botón', 'fud-link-button-example'],
   ['spinner', 'Indicador de espera', 'fud-spinner-example'],
+  ['progress', 'Barra de progreso', 'demo-progress'],
   ['checkbox', 'Casilla', 'demo-checkbox'],
   ['radio', 'Radio', 'demo-radio'],
   ['cards', 'Tarjetas para elegir', 'demo-cards'],

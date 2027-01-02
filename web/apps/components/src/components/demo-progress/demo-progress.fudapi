@@ -1,0 +1,3 @@
+# Prepares one month of the report.
+post prepareMonth
+  month  u8

@@ -17,6 +17,7 @@
       <p class="nav-category">Avisos</p>
       <ul>
         <li><a href="/components/spinner" aria-current=@(current === "spinner" ? "page" : null)>Indicador de espera</a></li>
+        <li><a href="/components/progress" aria-current=@(current === "progress" ? "page" : null)>Barra de progreso</a></li>
       </ul>
     </li>
     <li>

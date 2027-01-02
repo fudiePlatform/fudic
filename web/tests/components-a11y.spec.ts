@@ -11,7 +11,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // axe is a script the policy of the pages does not list. The policy itself is static-pages.spec's.
 test.use({ bypassCSP: true });
 
-const PAGES = ['', 'design', 'textarea', 'search', 'search/results?q=shoes', 'code', 'select', 'number', 'date', 'slider', 'color', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
+const PAGES = ['', 'design', 'textarea', 'search', 'search/results?q=shoes', 'code', 'select', 'number', 'date', 'slider', 'color', 'checkbox', 'radio', 'cards', 'segmented', 'rating', 'fieldset', 'button', 'submit', 'reset', 'link-button', 'spinner', 'progress', 'switch', 'text-field', 'error', 'summary', 'icon', 'dialog'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page): Promise<void> {
@@ -876,6 +876,28 @@ test.describe('fud-spinner', () => {
     expect(new Set(await moving(page))).toEqual(new Set(['transform']));
     await page.emulateMedia({ reducedMotion: 'reduce' });
     expect(new Set(await moving(page))).toEqual(new Set(['opacity']));
+  });
+});
+
+test.describe('fud-progress', () => {
+  test('the bar goes on with each month, nothing moves under it, and its end is said', async ({ page }) => {
+    await page.goto('/components/progress');
+    const demo = page.locator('demo-progress');
+    const bar = demo.getByRole('progressbar', { name: 'Report of the first six months' });
+    const button = demo.getByRole('button', { name: 'Prepare the report' });
+    await expect(bar).toHaveAttribute('value', '0');
+    const before = await button.boundingBox();
+    await button.click();
+    await expect(bar).toHaveAttribute('value', '0.5');
+    await expect(demo.getByText('50%', { exact: true })).toBeVisible();
+    expect(await button.boundingBox()).toEqual(before);
+    await expect(demo.getByText('The report is ready.')).toBeVisible();
+    await expect(bar).toHaveAttribute('value', '1');
+  });
+
+  test('in Spanish its percentage is written as in Spanish', async ({ page }) => {
+    await page.goto('/components/es/progress');
+    await expect(page.locator('demo-progress fud-progress').first().locator('.value')).toHaveText(/^\s*0\s%\s*$/u);
   });
 });
 

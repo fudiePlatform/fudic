@@ -60,143 +60,149 @@
       "where": "src/snippets/components.fud",
       "at": 9
     },
+    "9501ef67": {
+      "source": "Barra de progreso",
+      "translation": "Progress bar",
+      "where": "src/snippets/components.fud",
+      "at": 10
+    },
     "a977980a": {
       "source": "Formularios",
       "translation": "Forms",
       "where": "src/snippets/components.fud",
-      "at": 10
+      "at": 11
     },
     "3c55d363": {
       "source": "Casilla",
       "translation": "Checkbox",
       "where": "src/snippets/components.fud",
-      "at": 11
+      "at": 12
     },
     "dad302f4": {
       "source": "Radio",
       "translation": "Radio",
       "where": "src/snippets/components.fud",
-      "at": 12
+      "at": 13
     },
     "5bccfeb5": {
       "source": "Tarjetas para elegir",
       "translation": "Cards to choose from",
       "where": "src/snippets/components.fud",
-      "at": 13
+      "at": 14
     },
     "17f4b17a": {
       "source": "Control segmentado",
       "translation": "Segmented control",
       "where": "src/snippets/components.fud",
-      "at": 14
+      "at": 15
     },
     "596ce665": {
       "source": "Valoración",
       "translation": "Rating",
       "where": "src/snippets/components.fud",
-      "at": 15
+      "at": 16
     },
     "d5020c19": {
       "source": "Grupo de campos",
       "translation": "Group of fields",
       "where": "src/snippets/components.fud",
-      "at": 16
+      "at": 17
     },
     "03c7e709": {
       "source": "Interruptor",
       "translation": "Switch",
       "where": "src/snippets/components.fud",
-      "at": 17
+      "at": 18
     },
     "f23999c3": {
       "source": "Campo de texto",
       "translation": "Text field",
       "where": "src/snippets/components.fud",
-      "at": 18
+      "at": 19
     },
     "69cb926b": {
       "source": "Área de texto",
       "translation": "Text area",
       "where": "src/snippets/components.fud",
-      "at": 19
+      "at": 20
     },
     "c0fad40e": {
       "source": "Búsqueda",
       "translation": "Search",
       "where": "src/snippets/components.fud",
-      "at": 20
+      "at": 21
     },
     "978d0aee": {
       "source": "Código de un solo uso",
       "translation": "One-time code",
       "where": "src/snippets/components.fud",
-      "at": 21
+      "at": 22
     },
     "64c3c046": {
       "source": "Lista",
       "translation": "Select",
       "where": "src/snippets/components.fud",
-      "at": 22
+      "at": 23
     },
     "babb091a": {
       "source": "Número",
       "translation": "Number",
       "where": "src/snippets/components.fud",
-      "at": 23
+      "at": 24
     },
     "1adf3a47": {
       "source": "Fecha y hora",
       "translation": "Date and time",
       "where": "src/snippets/components.fud",
-      "at": 24
+      "at": 25
     },
     "3e1918fa": {
       "source": "Deslizador",
       "translation": "Slider",
       "where": "src/snippets/components.fud",
-      "at": 25
+      "at": 26
     },
     "7e90649b": {
       "source": "Color",
       "translation": "Colour",
       "where": "src/snippets/components.fud",
-      "at": 26
+      "at": 27
     },
     "c15893ff": {
       "source": "Error de un campo",
       "translation": "Error of a field",
       "where": "src/snippets/components.fud",
-      "at": 27
+      "at": 28
     },
     "b71d1aeb": {
       "source": "Resumen de errores",
       "translation": "Error summary",
       "where": "src/snippets/components.fud",
-      "at": 28
+      "at": 29
     },
     "d18c7b62": {
       "source": "Imágenes",
       "translation": "Images",
       "where": "src/snippets/components.fud",
-      "at": 29
+      "at": 30
     },
     "e020bbf4": {
       "source": "Icono",
       "translation": "Icon",
       "where": "src/snippets/components.fud",
-      "at": 30
+      "at": 31
     },
     "05d29037": {
       "source": "Capas",
       "translation": "Overlays",
       "where": "src/snippets/components.fud",
-      "at": 31
+      "at": 32
     },
     "4bc13720": {
       "source": "Diálogo",
       "translation": "Dialog",
       "where": "src/snippets/components.fud",
-      "at": 32
+      "at": 33
     }
   }
 }
