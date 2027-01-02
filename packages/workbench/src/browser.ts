@@ -130,7 +130,8 @@ export async function launchBrowser(
   let reason = '';
   for (const name of tried) {
     try {
-      return adaptBrowser(name, await launchOf(name, launchers)());
+      const launch = launchOf(name, launchers);
+      return adaptBrowser(name, await launch(), launch);
     } catch (error) {
       reason = `${name}: ${firstLine(error)}`;
     }
@@ -150,9 +151,23 @@ export const SPARE_PAGES = 4;
  * Every criterion gets a page in a context of its own, so none inherits another's state. Opening
  * one costs a few hundred milliseconds, and several at once cost more each: so they are opened in
  * advance — at launch and whenever no criterion is running — and a run takes ones already open.
+ *
+ * Firefox has one pointer for all its pages: with two criteria at once, one takes it out of the other
+ * in the middle of a drag. There each page has a browser of its own, that the next one takes over.
  */
-function adaptBrowser(name: BrowserName, browser: Browser): BrowserLike {
+function adaptBrowser(name: BrowserName, first: Browser, launch: () => Promise<Browser>): BrowserLike {
+  const free = [first];
+  const all = [Promise.resolve(first)];
+  const browserOf = async (): Promise<Browser> => {
+    if (name !== 'firefox') return first;
+    const idle = free.pop();
+    if (idle !== undefined) return idle;
+    const own = launch();
+    all.push(own);
+    return own;
+  };
   const open = async (): Promise<Page> => {
+    const browser = await browserOf();
     const context = await browser.newContext({
       viewport: { width: VIEWPORT.width, height: VIEWPORT.height },
       deviceScaleFactor: VIEWPORT.scale,
@@ -185,9 +200,15 @@ function adaptBrowser(name: BrowserName, browser: Browser): BrowserLike {
         done();
         throw error;
       }
-      return adaptPage(page, done);
+      return adaptPage(page, () => {
+        if (name === 'firefox') free.push(page.context().browser()!);
+        done();
+      });
     },
-    close: () => browser.close(),
+    async close() {
+      // One that never started has nothing to close.
+      await Promise.all(all.map((one) => one.then((browser) => browser.close(), () => undefined)));
+    },
   };
 }
 

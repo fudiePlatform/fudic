@@ -117,3 +117,51 @@ describe('the spare pages', () => {
     await page.close();
   });
 });
+
+describe('Firefox, that has one pointer for all its pages', () => {
+  /** Browsers numbered as they start; `failing` says which do not. */
+  async function firefox(failing: (n: number) => boolean = () => false) {
+    const started: { pages: number; closed: number }[] = [];
+    const launch = async (): Promise<Browser> => {
+      const record = { pages: 0, closed: 0 };
+      const n = started.push(record);
+      if (failing(n)) throw new Error(`browser ${n} refused`);
+      const { launchers } = fakeBrowser();
+      const inner = await launchers.firefox.launch({ headless: true });
+      const browser = {
+        newContext: async (options: object) => {
+          const context = await inner.newContext(options);
+          record.pages += 1;
+          return Object.assign(context, { browser: () => browser });
+        },
+        close: async () => void record.closed++,
+      } as unknown as Browser;
+      return browser;
+    };
+    const never = { launch: () => Promise.reject(new Error('not asked')) };
+    const browser = await launchBrowser('firefox', { chromium: never, firefox: { launch }, webkit: never });
+    if (!('newPage' in browser)) throw new Error('expected a browser');
+    await settled();
+    return { browser, started };
+  }
+
+  it('each page has a browser of its own', async () => {
+    const { browser, started } = await firefox();
+    await browser.newPage();
+    await browser.newPage();
+    expect(started.map((one) => one.pages)).toEqual([1, 1, 1, 1]);
+  });
+
+  it('the next page takes over the browser of one that closed', async () => {
+    const { browser, started } = await firefox();
+    await (await browser.newPage()).close();
+    await settled();
+    expect(started.map((one) => one.pages)).toEqual([2, 1, 1, 1]);
+  });
+
+  it('closing it closes them all, and one that did not start is no trouble', async () => {
+    const { browser, started } = await firefox((n) => n === 3);
+    await browser.close();
+    expect(started.map((one) => one.closed)).toEqual([1, 1, 0, 1]);
+  });
+});
