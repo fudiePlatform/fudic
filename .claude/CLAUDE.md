@@ -107,13 +107,21 @@ una spec aterrice.
 
 ## Un fallo que se ve, se arregla
 
-fudic está acabado: la web y los componentes existen para sacar los fallos que quedan. Todo fallo que aparezca en una
-sesión —tuyo, anterior, de otro paquete, de un solo navegador— se arregla en ella, con su causa, su prueba y su PR.
+fudic está acabado: la web y los componentes existen para sacar los fallos que quedan. Todo fallo que aparezca
+—tuyo, anterior, de otro paquete, de un solo navegador— se arregla, con su causa, su prueba y su PR.
 
-- No se entrega una lista de «fallos que ya estaban». Ni «no lo he tocado», ni «lo arreglaría en otro PR»: se hace.
-- No se pide a Pedro que cierre, apruebe o fusione algo sabiendo que tiene un fallo.
+- **En su propia sesión, corta** (Pedro, 2027-01-02). Si no es de lo que se está haciendo, se apunta en
+  `docs/fallos-abiertos.md` con su causa y cómo provocarlo, y se sigue. Otra sesión lo arregla y borra su entrada.
+- No se pide a Pedro que cierre, apruebe o fusione algo que tiene un fallo apuntado.
 - No se le pregunta si se arregla. Solo se le pregunta si hay dos formas de arreglarlo que cambian el producto.
 - Un criterio que falla en un navegador es un fallo, aunque `close` no lo mire ahí.
+
+## Gastar poco
+
+- **Una conversación, un trabajo.** Cada paso vuelve a leer todo lo anterior: una conversación larga es lo que más cuesta.
+- **Mientras se hace, solo la prueba que se toca**, y en Chrome. Los tres navegadores, una vez, al final.
+- **Nada se sube sin tipos y pruebas en verde:** el push va detrás de ellas con `&&`, nunca en una línea aparte.
+- **Leer solo lo que hace falta:** la salida de un comando se filtra antes de imprimirla.
 
 ## Convenciones
 
