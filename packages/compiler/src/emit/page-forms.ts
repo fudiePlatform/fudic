@@ -8,7 +8,8 @@
  * function that paints, so nothing else of the emit knows there are two.
  *
  * The values go to the browser in the `<head>`, as `fud-forms`: they are there before any script
- * runs, and no node of the page moves.
+ * runs, and no node of the page moves. What a component fills is not known yet when the `<head>`
+ * goes out: a page with one of those writes the block at the end of its body, with the state.
  */
 
 import type { ElementNode, HtmlContent } from '../html/index.js';
@@ -99,11 +100,14 @@ export function writeFill(w: CodeWriter, fill: FillStatement): void {
   w.mappedLine({ text: `${fill.local} = ${fillCall(fill.name, fill.local, fill.text, fill.partial)};`, src: fill.at, anchors: [] });
 }
 
-/** `fud-forms`, in the `<head>` of a page that fills a form and has something to hydrate. */
-export function writeFilledForms(w: CodeWriter, graph: DocumentGraph): void {
+/** Whether a component of the page fills a form with its props. */
+export const componentsFill = (graph: DocumentGraph): boolean => [...graph.components.values()].some((comp) => codeOf(comp).fills.length > 0);
+
+/** `fud-forms`, where `add` puts it, of a page that fills a form and has something to hydrate. */
+export function writeFilledForms(w: CodeWriter, graph: DocumentGraph, add: (block: string) => string): void {
   const secrets = passwordFields(graph);
   w.line(`const $forms = filledForms($w${secrets.length === 0 ? '' : `, ${JSON.stringify(secrets)}`});`);
-  w.line(`if ($forms !== null) head += jsonScript('fud-forms', $forms);`);
+  w.line(`if ($forms !== null) ${add(`jsonScript('fud-forms', $forms)`)};`);
 }
 
 const CONTROL_PATH = /^\(?\s*([A-Za-z_][\w]*)((?:\.[A-Za-z_][\w]*)+)\s*\)?$/u;

@@ -45,7 +45,7 @@ import { layoutCodeOf, requiredLayoutProps, unresolvedLayoutProps } from './layo
 import { inlineSink, NO_SIGNALS, TAG_CALL, writeElementAttrs } from './attrs.js';
 import { holeSlot } from './compose.js';
 import { apiFields, apiImports } from './api-links.js';
-import { routeForms, writeFilledForms } from './page-forms.js';
+import { componentsFill, routeForms, writeFilledForms } from './page-forms.js';
 import { guideOf, planPageSheets, type PageSheets } from './page-sheets.js';
 import { FUD1644 } from '@fudic/diagnostics';
 import type { Diagnostic } from '../types/index.js';
@@ -533,7 +533,13 @@ function buildRouteModule(
   // A form painted by the page itself, in its body or in a section — the same import a
   // component module adds (BUG-42 §4.6).
   const forms = new Set([...em.forms, ...sectionEm.forms]);
-  const formCalls = [...forms, ...pageForms.calls];
+  // The route's answer to the layout's `fudic:runtime` marker (BUG-31 §T1): whether this page
+  // hydrates and whether it goes out in parts. The tags themselves are the renderer's, written
+  // once (SDD-95 §4.8); which form runs is the layout's argument (SDD-45 §3.6).
+  const hydrates = needsRuntime(hydratable, hasDi, blocks !== undefined);
+  // A page in parts sends its state as it goes, and has no end to wait for.
+  const formsLast = hydrates && !parted && componentsFill(graph);
+  const formCalls = [...new Set([...forms, ...pageForms.calls, ...(formsLast ? ['filledForms'] : [])])];
   if (formCalls.length > 0) w.line(`import { ${formCalls.join(', ')} } from '@fudic/forms';`);
   for (const line of pageForms.imports) w.line(line);
   for (const line of snippetTable.imports()) w.line(line);
@@ -567,10 +573,6 @@ function buildRouteModule(
   // The maps carry the route too — its entry in `fud-tree`, and its name in `fud-eager` when
   // it comes up without a gesture — under the name it publishes, never under a tag.
   const maps = writeMapConstants(w, graph, hydratable, blocks?.name);
-  // The route's answer to the layout's `fudic:runtime` marker (BUG-31 §T1): whether this page
-  // hydrates and whether it goes out in parts. The tags themselves are the renderer's, written
-  // once (SDD-95 §4.8); which form runs is the layout's argument (SDD-45 §3.6).
-  const hydrates = needsRuntime(hydratable, hasDi, blocks !== undefined);
   // Which of the two the page really carries is its layout's marker: the one this route records.
   needs.push(...runtimeNeeds(hydrates, runtimeFormOf(graph.layouts.map((l) => l.doc.head))));
   w.line('');
@@ -609,7 +611,7 @@ function buildRouteModule(
   w.indent();
   w.line("let head = '';");
   w.appendWriter(headW);
-  if (hydrates && pageForms.fills) writeFilledForms(w, graph);
+  if (hydrates && pageForms.fills && !formsLast) writeFilledForms(w, graph, (block) => `head += ${block}`);
   w.line('return head;');
   w.dedent();
   w.line('},');
@@ -694,7 +696,8 @@ function buildRouteModule(
   w.line(`close($w) {`);
   w.indent();
   if (parted) w.line(`${PARTS}.end();`);
-  else writeHydrationBlocks(w, maps, hasDi ? '$root' : undefined, blocks);
+  if (formsLast) writeFilledForms(w, graph, (block) => `$w.raw(${block})`);
+  if (!parted) writeHydrationBlocks(w, maps, hasDi ? '$root' : undefined, blocks);
   w.dedent();
   w.line('},');
   w.dedent();

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { painted } from '@fudic/core';
 import { afterEach, describe, expect, it } from 'vitest';
 import { arr, bool, control, date, file, form, group, str, u8 } from '../../src/contract/index.js';
 import { bindText, started } from '../../src/dom/index.js';
@@ -34,6 +35,15 @@ afterEach(() => {
 });
 
 describe('a form in the browser', () => {
+  // A view that asks which one is chosen walks the markup the server painted with these values.
+  it('answers, while the markup of the server is adopted, what the page came with', () => {
+    arrives(ANA);
+    const own = started('person', person());
+    own.name.set('Eva');
+    expect([painted(() => own.name()), painted(() => own.access.user()), own.name()]).toEqual(['Ana', 'ana', 'Eva']);
+    expect(painted(() => own.note.valid())).toBe(true);
+  });
+
   it('starts with what the page came with', () => {
     arrives(ANA);
     const own = started('person', person());

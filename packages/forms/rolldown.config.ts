@@ -242,7 +242,7 @@ const CORE_EXPORTS: Readonly<Record<string, readonly string[]>> = {
   effect: ['effect'],
   signal: ['signal'],
   computed: ['computed'],
-  tracking: ['untrack'],
+  tracking: ['untrack', 'isPainting'],
   element: ['FudicElement'],
 };
 

@@ -18,7 +18,7 @@
  * ago.
  */
 
-import { computed, signal, untrack } from '@fudic/core';
+import { computed, isPainting, signal, untrack } from '@fudic/core';
 import { attach, validation, type NodeInternals, type ValidateCtx } from './internals.js';
 import { messageOf } from './messages.js';
 import { firstFailure, holds, isPending } from './run-rule.js';
@@ -134,6 +134,9 @@ function build<T>(
     errors.set(e);
   };
 
+  /** Tracked. Adopting the server's markup, the value it painted: the one the page came with. */
+  const read = (): T => (isPainting() ? initial : value());
+
   const write = (v: T): void => {
     const next = (v === undefined ? null : v) as T;
     if (Object.is(next, untrack(value))) {
@@ -211,7 +214,7 @@ function build<T>(
   const valid = computed((): boolean => {
     if (!counts()) return true;
     const at = epoch;
-    if (!holds(clientRules, value(), rootOf('valid'), (rule) => settle.settled(rule, at))) {
+    if (!holds(clientRules, read(), rootOf('valid'), (rule) => settle.settled(rule, at))) {
       return false;
     }
     return errors() === null || publishedAt !== at;
@@ -230,7 +233,7 @@ function build<T>(
       initial = v as T;
       rebase(initial);
     },
-    read: () => value(),
+    read,
     // `$set` is a LOAD: the value comes from the other end, so it becomes the new
     // reference and the field is neither dirty nor touched.
     set: (v) => {
@@ -288,7 +291,7 @@ function build<T>(
 
   // Built as a callable and then given its properties: the cast is the only way
   // to say "this function is about to become a `Control`".
-  const self = (() => value()) as Mutable<T>;
+  const self = (() => read()) as Mutable<T>;
   self.set = write;
   self.errors = () => errors();
   self.touched = () => touched();
