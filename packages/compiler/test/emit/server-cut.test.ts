@@ -165,10 +165,10 @@ describe('a reactive the markup reads', () => {
     expect(out.signals.map((s) => s.name)).toEqual(['n']);
   });
 
-  it('beside a plain declarator the markup reads too, the line stays in the cut', () => {
+  it('beside a plain declarator the markup reads too, the server has its half and the browser the whole line', () => {
     const out = extract(component('  import { signal } from "@fudic/core";\n  const n = signal(1), k = 2;', '<p>@n() @k</p>'));
     expect(out.neutral.map((s) => s.text)).toContain('const k = 2;');
-    expect(out.client.body).toEqual([]);
+    expect(out.client.body.map((s) => s.text)).toEqual(['const n = signal(1), k = 2;']);
   });
 
   it('a prop is no reactive: it stays where the cut puts it', () => {
