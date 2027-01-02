@@ -91,7 +91,7 @@ Pedro, 2027-01-02. El PR 17 ya era demasiado grande, y quedan unos 60 componente
   y `contracts.fud` los junta la sesión. Ella lo prueba en Chrome, Edge, Firefox y WebKit, y Pedro lo revisa en la web.
 - **Safari lo prueba Pedro** en su Mac. El iPhone tiene que pedirlo: será una sola sesión al final, con todo publicado en fudic.dev.
 - **Dónde se trabaja:** en la carpeta de Pedro, `.claude/worktrees/fudic-ui`, en la rama del componente, y el `localhost:5173` sale de ella: lo que
-  lee es lo que se ejecuta. Los arreglos de fudic, aparte, en `.claude/worktrees/arreglo-…`.
+  lee es lo que se ejecuta. Los arreglos de fudic, en la misma carpeta, en su propia rama.
 - **La carpeta se deja siempre limpia:** lo que está a medias va en un commit de su rama, sin PR. Con ficheros sueltos, la sesión siguiente se
   va a otro worktree.
 - **Dos paradas:** el código del componente, en un commit de su rama y sin PR, cuando pasa sus criterios y antes de hacer su página; y la página, ya probada. Hasta su
