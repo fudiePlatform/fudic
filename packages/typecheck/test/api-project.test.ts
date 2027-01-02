@@ -183,6 +183,19 @@ describe('writeApiDeclarations', () => {
     expect(readFileSync(target, 'utf8')).toContain('name');
   });
 
+  it('with what the caller knew, answers what is new to it, whoever wrote it, once', () => {
+    const root = project({ 'src/routes/r.fudapi': 'load\n  n  i32\n', 'src/routes/r.fud': PAGE.replace('[id]', 'r') });
+    const target = `${root}/.fudic/api/routes/r.d.ts`;
+    const known = new Map<string, string>();
+    // The editor, first.
+    writeApiDeclarations(root);
+    expect(writeApiDeclarations(root, undefined, known)).toEqual([target]);
+    expect(writeApiDeclarations(root, undefined, known)).toEqual([]);
+
+    writeFileSync(join(root, 'src/routes/r.fudapi'), 'load\n  name  str\n');
+    expect(writeApiDeclarations(root, undefined, known)).toEqual([target]);
+  });
+
   it('a project without .fudapi writes nothing', () => {
     expect(writeApiDeclarations(project({}))).toEqual([]);
   });
