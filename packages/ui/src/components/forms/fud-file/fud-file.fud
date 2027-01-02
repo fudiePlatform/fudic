@@ -1,0 +1,463 @@
+<link rel="component" href="../fud-error/fud-error.fud">
+<link rel="component" href="../../actions/fud-button/fud-button.fud">
+<link rel="component" href="../../feedback/fud-progress/fud-progress.fud">
+<link rel="component" href="../../media/fud-icon/fud-icon.fud">
+
+@code {
+  /**
+   * One file or several, chosen in the window of the system or dropped on it, with the list of them under
+   * it: a picture of each image, its name, its size and a button to take it out.
+   *
+   * With the forms of fudic, give it its field, a `file` or, with `.multiple=true`, a `file[]`:
+   * `control=@claim.photos`. In any other form, write its `name` on the tag.
+   *
+   * The page sends them. To show how they go up, give it what its form says, `.progress=@claim.$progress()`,
+   * or its task, `.progress=@send.progress()`.
+   */
+  import { signal, type TaskProgress } from "@fudic/core";
+  import type { Control } from "@fudic/forms";
+
+  const {
+    ctrl,
+    label,
+    multiple = false,
+    accept,
+    maxSize,
+    max,
+    action,
+    help,
+    error,
+    required = false,
+    disabled = false,
+    progress = null,
+  } = props<{
+    /** The field of a form of fudic, a `file` or a `file[]`. It is written `control=@claim.photos`, as on an `<input>`. */
+    ctrl?: Control<unknown>;
+    /** What the files are. Without it, write yours outside: `<label for="photos">`, with that `id` on the tag. */
+    label?: string;
+    /** It takes several, and choosing again adds to them. Without it, choosing another takes the place of the one there was. */
+    multiple?: boolean;
+    /** The types it takes, as in HTML: `image/*,.pdf`. One of another type stays in the list, with its error. With a control, what stops the form is its rule. */
+    accept?: string;
+    /** The most each file weighs: `500kb`, `5mb`, `1gb`. With a control, what stops the form is its rule. */
+    maxSize?: string;
+    /** The most files it takes, with `multiple`. With a control, what stops the form is its rule. */
+    max?: number;
+    /** What is read in the box: `Add photos`. Without it, `Choose a file` or `Choose files`. */
+    action?: string;
+    /** A hint under the box, read after its name. Say here the types and the size it takes. */
+    help?: string;
+    /** What your page has found wrong with it, when there is no control: what the server answered, for example. It goes away as soon as the files change. */
+    error?: string;
+    /** There has to be one. The label gets a `*`: say what it means once, at the top of the form. */
+    required?: boolean;
+    /** Out of use: nothing is chosen nor taken out, and it is not sent. */
+    disabled?: boolean;
+    /** How they go up: `progress()` of a task or `$progress()` of a form. Each file shows its bar, and they fill in order, as they travel. */
+    progress?: TaskProgress | null;
+  }>();
+
+  interface Row {
+    readonly id: string;
+    readonly name: string;
+    /** As it is read: `2.4 MB`. */
+    readonly size: string;
+    /** What it is, by the end of its name: `PDF`. */
+    readonly kind: string;
+    readonly bytes: number;
+    /** The bytes of the files that go before it. */
+    readonly before: number;
+    /** What is wrong with it, or nothing. */
+    readonly wrong: string;
+  }
+
+  const BYTES: Record<string, number> = { kb: 1024, mb: 1024 ** 2, gb: 1024 ** 3 };
+
+  /** As wide as a picture is drawn, in pixels: twice what is seen, for the screens that have them. */
+  const WIDE = 480;
+
+  const rows = signal<readonly Row[]>([]);
+  /** What all of them weigh. */
+  const weight = signal(0);
+  const over = signal(false);
+  const said = signal("");
+
+  let field: HTMLInputElement | null = null;
+  let list: HTMLElement | null = null;
+  let files: readonly File[] = [];
+
+  /** The same file chosen twice is another object, with the same of all this. */
+  const idOf = (file: File) => `${file.name}/${file.size}/${file.lastModified}`;
+
+  const weightOf = (some: readonly File[]) => some.reduce((sum, file) => sum + file.size, 0);
+
+  function sizeOf(bytes: number) {
+    const unit =
+      bytes < 1024
+        ? "byte"
+        : bytes < 1024 ** 2
+          ? "kilobyte"
+          : bytes < 1024 ** 3
+            ? "megabyte"
+            : "gigabyte";
+    const by = { byte: 1, kilobyte: 1024, megabyte: 1024 ** 2, gigabyte: 1024 ** 3 }[unit];
+    return new Intl.NumberFormat(document.documentElement.lang || undefined, {
+      style: "unit",
+      unit,
+      maximumFractionDigits: 1,
+    }).format(bytes / by);
+  }
+
+  /** As the browser reads `accept`. It only follows it in its window, and a file can be dropped too. */
+  function isAccepted(file: File) {
+    if (!accept) return true;
+    const type = file.type.toLowerCase();
+    return accept
+      .toLowerCase()
+      .split(",")
+      .some((given) => {
+        const one = given.trim();
+        if (one.startsWith(".")) return file.name.toLowerCase().endsWith(one);
+        return one.endsWith("/*") ? type.startsWith(one.slice(0, -1)) : type === one;
+      });
+  }
+
+  function wrongWith(file: File, at: number) {
+    if (!isAccepted(file)) return t("This type of file does not go here.");
+    const limit = maxSize
+      ? parseFloat(maxSize) * (BYTES[maxSize.slice(-2).toLowerCase()] ?? 1)
+      : Infinity;
+    if (file.size > limit) return t("It is too big: the limit is {size}.", { size: sizeOf(limit) });
+    if (multiple && max && at >= max) return t("It is one too many: the limit is {n}.", { n: max });
+    return "";
+  }
+
+  /** These are the files now: in the list, and in the field, that sends them as its own. */
+  function keep(next: readonly File[]) {
+    if (field === null) return;
+    files = next;
+    rows.set(
+      next.map((file, at) => ({
+        id: idOf(file),
+        name: file.name,
+        size: sizeOf(file.size),
+        kind: /\.(\w{1,5})$/.exec(file.name)?.[1]?.toUpperCase() ?? "",
+        bytes: file.size,
+        before: weightOf(next.slice(0, at)),
+        wrong: wrongWith(file, at),
+      })),
+    );
+    weight.set(weightOf(next));
+    for (const file of next) if (file.type.startsWith("image/")) void draw(file);
+    const now = [...(field.files ?? [])];
+    if (now.length !== next.length || now.some((file, at) => file !== next[at])) {
+      const transfer = new DataTransfer();
+      for (const file of next) transfer.items.add(file);
+      field.files = transfer.files;
+    }
+    // With a control, the rules of its form say it.
+    const wrong = rows().find((row) => row.wrong !== "");
+    field.setCustomValidity(
+      wrong === undefined || ctrl ? "" : t("Take out {name} to go on.", { name: wrong.name }),
+    );
+  }
+
+  /** The browser leaves in the field only the last choice: with `multiple`, it goes after what there was. */
+  function add(chosen: readonly File[]) {
+    const before = multiple ? files : [];
+    const known = new Set(before.map(idOf));
+    const added = (multiple ? chosen : chosen.slice(0, 1)).filter((file) => !known.has(idOf(file)));
+    keep([...before, ...added]);
+    if (added.length === 1) said.set(t("{name} added.", { name: added[0]!.name }));
+    if (added.length > 1) said.set(t("{n} files added.", { n: added.length }));
+  }
+
+  /** The form has been emptied, or the page has put them there. */
+  function follow() {
+    keep([...(field?.files ?? [])]);
+  }
+
+  function choose() {
+    add([...(field?.files ?? [])]);
+  }
+
+  function drop(event: DragEvent) {
+    over.set(false);
+    const dropped = [...(event.dataTransfer?.files ?? [])];
+    if (dropped.length === 0) return;
+    event.preventDefault();
+    add(dropped);
+    tell();
+  }
+
+  function remove(row: Row) {
+    // A `<fieldset>` around may have put it out of use.
+    if (field === null || field.disabled) return;
+    const at = rows().findIndex((one) => one.id === row.id);
+    keep(files.filter((file) => idOf(file) !== row.id));
+    said.set(t("{name} taken out.", { name: row.name }));
+    tell();
+    // The focus goes to the one that takes its place.
+    const buttons = list?.querySelectorAll<HTMLElement>("fud-button") ?? [];
+    (buttons[Math.min(at, buttons.length - 1)] ?? field).focus();
+  }
+
+  /** As if the user had chosen them in the window: the form and the page hear it the same way. */
+  function tell() {
+    field?.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    field?.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  /**
+   * The picture of an image. In a `<canvas>`, because the security policy of a page may not let an
+   * `<img>` read a file of the user. One that does not open keeps its icon.
+   */
+  async function draw(file: File) {
+    const canvas = [...(list?.querySelectorAll("canvas") ?? [])].find(
+      (one) => one.dataset.id === idOf(file),
+    );
+    if (canvas === undefined || canvas.dataset.drawn !== undefined) return;
+    let image = await createImageBitmap(file).catch(() => null);
+    if (image === null) return;
+    // Made small by the browser at its best: drawn at once from a big photo, it breaks up.
+    if (image.width > WIDE)
+      image = await createImageBitmap(image, { resizeWidth: WIDE, resizeQuality: "high" });
+    canvas.width = image.width;
+    canvas.height = image.height;
+    canvas.getContext("2d")?.drawImage(image, 0, 0);
+    canvas.dataset.drawn = "";
+    image.close();
+  }
+}
+
+<head>
+  <style>
+    /* The field is all of the box: a press anywhere opens the window, and a file can be dropped anywhere. */
+    .box {
+      position: relative;
+      justify-content: center;
+      min-block-size: 5.5rem;
+      padding-block: var(--guide-space-3);
+      border-style: dashed;
+      text-align: center;
+    }
+    .over {
+      background: var(--guide-raised);
+      border-color: var(--guide-accent);
+      border-style: solid;
+    }
+    /* Never seen, out of use either: what is seen is the box. */
+    .box input {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .box input:disabled {
+      cursor: not-allowed;
+    }
+    .box:has(input:disabled) {
+      color: var(--guide-muted);
+    }
+    .action {
+      font-weight: var(--guide-weight-medium);
+    }
+    .drop {
+      color: var(--guide-muted);
+    }
+    /* With a finger there is nothing to drop. */
+    @media (pointer: coarse) {
+      .drop {
+        display: none;
+      }
+    }
+    /* One beside another, as many as fit. */
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+      gap: var(--guide-space-3);
+      margin: var(--guide-space-3) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    ul:empty {
+      display: none;
+    }
+    .file {
+      position: relative;
+      min-inline-size: 0;
+      margin: 0;
+    }
+    .picture {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      color: var(--guide-muted);
+      background: var(--guide-raised);
+      border: 1px solid var(--guide-rule);
+      border-radius: var(--guide-radius-md);
+    }
+    .bad .picture {
+      border-color: var(--guide-danger);
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: scale-down;
+    }
+    .kind {
+      display: grid;
+      justify-items: center;
+      gap: var(--guide-space-1);
+      font-size: var(--guide-text-sm);
+      font-weight: var(--guide-weight-bold);
+    }
+    .picture:has([data-drawn]) .kind {
+      visibility: hidden;
+    }
+    .text {
+      display: block;
+      font-size: var(--guide-text-sm);
+      line-height: var(--guide-leading-normal);
+    }
+    .name,
+    .size,
+    .wrong {
+      display: block;
+    }
+    /* On one line: the button that takes it out says it whole. */
+    .name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .size {
+      color: var(--guide-muted);
+    }
+    .wrong {
+      color: var(--guide-danger);
+    }
+    /* Over the corner of the picture, on a ground of its own: a photo can be of any colour. */
+    .file fud-button {
+      position: absolute;
+      inset-block-start: 0.375rem;
+      inset-inline-end: 0.375rem;
+      background: var(--guide-surface);
+      border-radius: var(--guide-radius-full);
+    }
+    /* Its room is there before it comes: nothing moves. */
+    .bar {
+      block-size: 0.375rem;
+      margin-block: var(--guide-space-2) var(--guide-space-1);
+    }
+    .status {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<fud-file>
+  <template
+    shadowrootmode="open"
+    shadowrootdelegatesfocus
+    formassociated
+    shadowrootreferencetarget="field"
+    shadowrootadoptedstylesheets="label input ul field">
+    @if (label !== undefined) {
+      <label for="field" part="label">
+        @label
+        @if (required) {
+          <span class="required" aria-hidden="true">*</span>
+        }
+      </label>
+    }
+    <div class="box" class:over=@over() part="box">
+      <fud-icon .name="upload" .size="md"></fud-icon>
+      <span>
+        <span
+          class="action"
+          part="action">@(action ?? (multiple ? t("Choose files") : t("Choose a file")))</span>
+        <span class="drop">@(multiple ? t("or drop them here") : t("or drop it here"))</span>
+      </span>
+      <input
+        ref=@field
+        id="field"
+        part="file"
+        type="file"
+        multiple=@multiple
+        accept=@accept
+        required=@required
+        disabled=@disabled
+        aria-invalid=@(error !== undefined && error !== '' ? 'true' : undefined)
+        aria-describedby="help said"
+        @input=@choose
+        @fudic:files=@follow
+        @dragenter=@over.set(true)
+        @dragleave=@over.set(false)
+        @drop=@drop
+        control=@ctrl>
+    </div>
+    <div class="room">
+      <span id="help" class="help" part="help">@help</span>
+      <fud-error
+        id="said"
+        part="error"
+        data-value-missing=@(multiple ? t('Choose at least one file.') : t('Choose a file.'))
+        error=@ctrl>@error</fud-error>
+    </div>
+    <ul ref=@list part="list" @click=@remove(row)>
+      @foreach (const row of rows()) key (row.id) {
+        <li class="file" class:bad=@(row.wrong !== '') part="item">
+          <span class="picture" part="picture">
+            <span class="kind" aria-hidden="true">
+              <fud-icon .name="file" .size="lg"></fud-icon>
+              @row.kind
+            </span>
+            <canvas aria-hidden="true" data-id=@row.id></canvas>
+          </span>
+          <div class="bar">
+            @if (progress !== null) {
+              <fud-progress
+                exportparts="label: progress-label, value: progress-value, track, fill"
+                .label=@t('{name}, going up', { name: row.name })
+                .value=@(progress.phase === 'down' ? row.bytes : progress.total === null ? 0 : progress.loaded - (progress.total - weight()) - row.before)
+                .max=@(progress.phase === 'up' && progress.total === null ? null : row.bytes)
+                .size="sm"
+                .bare=true
+              ></fud-progress>
+            }
+          </div>
+          <span class="text">
+            <span class="name" part="name" title=@row.name>@row.name</span>
+            <span class="size" part="size">@row.size</span>
+            @if (row.wrong !== "") {
+              <span class="wrong" part="wrong">@row.wrong</span>
+            }
+          </span>
+          <fud-button
+            delegate:row="click"
+            exportparts="button: remove"
+            .variant="ghost"
+            .size="sm"
+            .round=true
+            .label=@t('Take out {name}', { name: row.name })
+            .disabled=@disabled>
+            <fud-icon .name="close" .size="md"></fud-icon>
+          </fud-button>
+        </li>
+      }
+    </ul>
+    <span class="status" role="status">@said()</span>
+  </template>
+</fud-file>

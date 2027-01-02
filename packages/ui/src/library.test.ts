@@ -108,7 +108,9 @@ test('the fields are found', () => {
 
 test.each(fields)('$tag is used and styled as every other field', (one) => {
   const { source, contract } = read(one);
-  expect(contract.props.map(({ name }) => name)).toEqual(expect.arrayContaining(['ctrl', 'label', 'value', 'help', 'error', 'disabled']));
+  // A browser lets nobody fill in a field of files: it has no value to start with.
+  const value = one.tag === 'fud-file' ? [] : ['value'];
+  expect(contract.props.map(({ name }) => name)).toEqual(expect.arrayContaining(['ctrl', 'label', ...value, 'help', 'error', 'disabled']));
   expect(contract.parts).toEqual(expect.arrayContaining(['label', 'help', 'error']));
   expect(source).toMatch(/shadowrootadoptedstylesheets="[^"]*\bfield\b[^"]*"/u);
   expect(source).toContain('aria-describedby="help said"');

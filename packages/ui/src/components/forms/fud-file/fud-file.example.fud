@@ -1,0 +1,44 @@
+<link rel="component" href="./fud-file.fud">
+
+<head>
+  <style>
+    form {
+      display: grid;
+      gap: var(--guide-space-4);
+      max-inline-size: 26rem;
+    }
+  </style>
+</head>
+
+<fud-file-example>
+  <template shadowrootmode="open">
+    <form>
+      <fud-file
+        name="photos"
+        .label=@t('Photos of the damage')
+        .action=@t('Add photos')
+        .help=@t('Up to 4 images, of 5 MB at most.')
+        .multiple=true
+        .accept="image/*"
+        .maxSize="5mb"
+        .max=4
+        .required=true
+      ></fud-file>
+      <fud-file
+        name="invoice"
+        .label=@t('Invoice')
+        .help=@t('A PDF.')
+        .accept=".pdf"
+      ></fud-file>
+      <fud-file
+        .label=@t('Contract')
+        .error=@t('It is not signed.')
+      ></fud-file>
+      <fud-file
+        .label=@t('Report')
+        .help=@t('The expert sends it.')
+        .disabled=true
+      ></fud-file>
+    </form>
+  </template>
+</fud-file-example>
