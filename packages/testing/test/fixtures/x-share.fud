@@ -9,15 +9,14 @@
   } = props<{
     value?: number;
     max?: number;
-    unit: { name: string };
+    unit: Unit;
     note?: string;
   }>();
 
   const times = signal(1);
-  const ratio = () => (value ?? 0) / max;
-  const share = computed(() => ratio() * times());
+  const share = computed(() => ((value ?? 0) / max) * times());
   const over = computed(() => share() >= 1);
-  const named = computed(() => `${value ?? "no"} ${unit.name}`);
+  const named = computed(() => `${value ?? 0} ${unit.name}`);
   const said = computed(() => rest.note ?? "nothing");
 
   function double() {

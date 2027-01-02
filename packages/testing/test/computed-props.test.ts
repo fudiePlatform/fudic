@@ -28,7 +28,7 @@ describe.each(['ssr', 'client'] as const)('a computed over props (%s)', (via) =>
     expect(t.query('.named')).toHaveTextContent('50 miles');
   });
 
-  it('follows one it reads through a function, and the computed over it too', async () => {
+  it('follows two of them, and the computed over it does too', async () => {
     const t = await open();
     expect(t.query('.share')).toHaveTextContent('0.25');
     expect(t.query('b')).toBeNull();
