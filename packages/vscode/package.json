@@ -294,7 +294,7 @@
         "fudic.workbench.workers": {
           "type": "integer",
           "minimum": 1,
-          "default": 4,
+          "default": 2,
           "description": "How many criteria the workbench runs at once."
         }
       }

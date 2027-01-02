@@ -226,6 +226,11 @@ export async function startBenchServer(input: BenchServerInput): Promise<BenchSe
         entry.state = message;
       } else if (message.type === 'running') {
         entry.running = message;
+      } else if (message.type === 'cancelled' && entry.running !== undefined) {
+        // What was cancelled is not running: a late shell would wait for it for ever.
+        const ids = entry.running.ids.filter((id) => !message.ids.includes(id));
+        if (ids.length > 0) entry.running = { ...entry.running, ids };
+        else delete entry.running;
       }
       for (const socket of entry.clients) send(socket, message);
     },

@@ -124,6 +124,20 @@ describe('the bench server — criterion 21', () => {
     late.socket.close();
   });
 
+  it('what was cancelled is not running for a shell that connects later', async () => {
+    server = await startBenchServer({ port: 0 });
+    const cancelled = (ids: string[]): BenchMessage => ({ v: 2, type: 'cancelled', tag: 'app-card', ids });
+    server.publish(RUNNING);
+    server.publish(cancelled(['b']));
+    const one = await shell(server.origin);
+    await expect.poll(() => one.messages).toEqual([{ ...RUNNING, ids: ['a'] }]);
+    server.publish(cancelled(['a']));
+    server.publish(result('a', 'pass'));
+    const none = await shell(server.origin);
+    await expect.poll(() => none.messages).toEqual([result('a', 'pass')]);
+    for (const s of [one, none]) s.socket.close();
+  });
+
   it('a shell that connects before any session gets nothing until one comes', async () => {
     server = await startBenchServer({ port: 0 });
     const first = await shell(server.origin);

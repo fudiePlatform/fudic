@@ -465,7 +465,9 @@ function result(m) {
   results.set(m.id, m);
   const card = cards.get(m.id);
   if (!card) return;
-  card.running = false;
+  // Connected in the middle of a run, the shell gets the results of the last one too: of a criterion
+  // that runs again, that one does not end it.
+  if (!run || m.at === undefined || m.at >= run.start) card.running = false;
   paintEvidence(card, m);
   const notes = [m.error, ...m.pageErrors].filter(Boolean);
   card.note.hidden = notes.length === 0;
@@ -473,7 +475,10 @@ function result(m) {
   void paintShots(card);
   paint(card);
   if (liveId === m.id) loadLive(card.criterion.route);
-  if (run && !run.end && run.ids.every((id) => results.get(id) && !cards.get(id)?.running)) run.end = Date.now();
+  if (run && !run.end && run.ids.every((id) => results.get(id) && !cards.get(id)?.running)) {
+    // When the last one ended, not when this shell heard of it: it may have connected later.
+    run.end = Math.max(...run.ids.map((id) => results.get(id).at ?? Date.now()));
+  }
   reorder();
   count();
 }
@@ -555,7 +560,7 @@ function setMode(next) {
 }
 
 function running(m) {
-  run = { ids: m.ids, start: Date.now(), end: null, trigger: m.trigger };
+  run = { ids: m.ids, start: m.trigger.at, end: null, trigger: m.trigger };
   for (const id of m.ids) { const card = cards.get(id); if (card) { card.running = true; paint(card); } }
   count();
 }

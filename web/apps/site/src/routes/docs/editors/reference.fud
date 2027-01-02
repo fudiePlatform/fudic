@@ -123,7 +123,7 @@
     <tr><td><code>fudic.templateDiagnostics</code></td><td><code>true</code></td><td>Comprueba el markup contra sus tipos.</td></tr>
     <tr><td><code>fudic.format.enable</code></td><td><code>true</code></td><td>Deja que la extensión formatee los <code>.fud</code>.</td></tr>
     <tr><td><code>fudic.workbench.browser</code></td><td><code>auto</code></td><td>El navegador del workbench. <code>auto</code> prueba Chrome, después Edge y después el Chromium de Playwright.</td></tr>
-    <tr><td><code>fudic.workbench.workers</code></td><td><code>4</code></td><td>Cuántos criterios ejecuta a la vez.</td></tr>
+    <tr><td><code>fudic.workbench.workers</code></td><td><code>2</code></td><td>Cuántos criterios ejecuta a la vez.</td></tr>
     <tr><td><code>fudic.workbench.node</code></td><td><code>null</code></td><td>El Node que ejecuta el workbench. Vacío, el del <code>PATH</code>.</td></tr>
     <tr><td><code>fudic.trace.server</code></td><td><code>off</code></td><td>Registra el tráfico con el language server.</td></tr>
     <tr><td><code>fudic.server.path</code></td><td><code>null</code></td><td>Usa otro language server en vez del que trae la extensión.</td></tr>

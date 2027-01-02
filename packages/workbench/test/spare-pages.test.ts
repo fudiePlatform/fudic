@@ -57,7 +57,7 @@ async function launched(failing?: (n: number) => boolean): Promise<{ browser: Br
 describe('the spare pages', () => {
   it('opens SPARE_PAGES at launch, each in a context of its own at the fixed viewport, with the timeouts', async () => {
     const { opened } = await launched();
-    expect(SPARE_PAGES).toBe(4);
+    expect(SPARE_PAGES).toBe(2);
     expect(opened).toHaveLength(SPARE_PAGES);
     for (const context of opened) {
       expect(context.options).toEqual({ viewport: { width: VIEWPORT.width, height: VIEWPORT.height }, deviceScaleFactor: VIEWPORT.scale });
@@ -82,7 +82,7 @@ describe('the spare pages', () => {
     expect(opened).toHaveLength(SPARE_PAGES);
     await second.close();
     await settled();
-    // Two taken, two opened again: four waiting.
+    // Two taken, two opened again: two waiting.
     expect(opened).toHaveLength(SPARE_PAGES + 2);
   });
 
@@ -92,7 +92,7 @@ describe('the spare pages', () => {
     await Promise.all([page.close(), page.close()]);
     await page.close();
     // Its context closed once, and one spare opened in its place.
-    expect(opened.map((c) => c.closed)).toEqual([1, 0, 0, 0, 0]);
+    expect(opened.map((c) => c.closed)).toEqual([1, 0, 0]);
     // Counted once too: another page taken and closed still refills.
     const next = await browser.newPage();
     await next.close();
@@ -108,8 +108,8 @@ describe('the spare pages', () => {
   });
 
   it('when the fresh one cannot open either, the error goes up and the page does not count as in use', async () => {
-    const { browser, opened } = await launched((n) => n === 1 || n === 5);
-    await expect(browser.newPage()).rejects.toThrow('context 5 refused');
+    const { browser, opened } = await launched((n) => n === 1 || n === 3);
+    await expect(browser.newPage()).rejects.toThrow('context 3 refused');
     await settled();
     // Nothing in use: it refilled the one taken.
     expect(opened).toHaveLength(SPARE_PAGES + 2);
@@ -149,19 +149,19 @@ describe('Firefox, that has one pointer for all its pages', () => {
     const { browser, started } = await firefox();
     await browser.newPage();
     await browser.newPage();
-    expect(started.map((one) => one.pages)).toEqual([1, 1, 1, 1]);
+    expect(started.map((one) => one.pages)).toEqual([1, 1]);
   });
 
   it('the next page takes over the browser of one that closed', async () => {
     const { browser, started } = await firefox();
     await (await browser.newPage()).close();
     await settled();
-    expect(started.map((one) => one.pages)).toEqual([2, 1, 1, 1]);
+    expect(started.map((one) => one.pages)).toEqual([2, 1]);
   });
 
   it('closing it closes them all, and one that did not start is no trouble', async () => {
-    const { browser, started } = await firefox((n) => n === 3);
+    const { browser, started } = await firefox((n) => n === 2);
     await browser.close();
-    expect(started.map((one) => one.closed)).toEqual([1, 1, 0, 1]);
+    expect(started.map((one) => one.closed)).toEqual([1, 0]);
   });
 });

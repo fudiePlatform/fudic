@@ -92,7 +92,7 @@ export async function openBench(input: BenchInput): Promise<Bench> {
       if (shot === undefined) continue;
       refs[kind] = { url: input.shots.put(target.tag, id, kind, shot.png), width: shot.box.width, height: shot.box.height };
     }
-    input.publish({ v: 2, type: 'result', tag: target.tag, id, ...rest, ...(was !== undefined ? { was } : {}), shots: refs });
+    input.publish({ v: 2, type: 'result', tag: target.tag, id, ...rest, at: Date.now(), ...(was !== undefined ? { was } : {}), shots: refs });
   }
 
   async function run(trigger: string | null, ids: readonly string[] | undefined): Promise<void> {

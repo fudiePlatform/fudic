@@ -75,7 +75,7 @@ page in your browser.
 One process serves every component of a project: opening the second one starts nothing. Closing
 the last tab stops it, and the browser with it.
 
-Settings: `fudic.workbench.browser` (`auto`), `fudic.workbench.workers` (`4`),
+Settings: `fudic.workbench.browser` (`auto`), `fudic.workbench.workers` (`2`),
 `fudic.workbench.node` (the Node that runs it).
 
 When it does not open:

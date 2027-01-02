@@ -189,6 +189,28 @@ describe('the header — criterion 13', () => {
     expect(await text(p, '#summary')).not.toContain('after saving');
   }, 60_000);
 
+  it('connected after the run, it says how long the run took', async () => {
+    const p = await shell();
+    const at = Date.now() - 60_000;
+    await deliver(p, session(['a', 'b']));
+    await deliver(p, { v: 2, type: 'running', tag: 'app-card', ids: ['a', 'b'], trigger: { file: null, at } });
+    await deliver(p, result('a', 'pass', { at: at + 2_500 }));
+    await deliver(p, result('b', 'pass', { at: at + 1_200 }));
+    expect(await text(p, '#summary')).toMatch(/^2\.5 s · /u);
+  }, 60_000);
+
+  it('connected during a run, the result of the last one does not end it', async () => {
+    const p = await shell();
+    const at = Date.now();
+    await deliver(p, session(['a']));
+    await deliver(p, { v: 2, type: 'running', tag: 'app-card', ids: ['a'], trigger: { file: null, at } });
+    await deliver(p, result('a', 'pass', { at: at - 1 }));
+    expect(await text(p, '.card[data-id=a] .verdict')).toBe('running…');
+    await deliver(p, result('a', 'pass', { at: at + 300 }));
+    expect(await text(p, '.card[data-id=a] .verdict')).toBe('pass · 12 ms');
+    expect(await text(p, '#summary')).toMatch(/^0\.3 s · /u);
+  }, 60_000);
+
   it('the buttons and the keys send the commands of the tag; Pause turns Resume with what waits', async () => {
     const p = await shell();
     await deliver(p, session(['a', 'b']));

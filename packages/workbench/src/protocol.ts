@@ -128,6 +128,8 @@ export interface ResultMessage {
   readonly id: string;
   readonly verdict: Verdict;
   readonly ms: number;
+  /** When it ended, for a shell that connects later. Only from the open workbench, not from `run`. */
+  readonly at?: number;
   /** The criterion's previous verdict in this process, when it ran before. */
   readonly was?: Verdict;
   readonly steps: readonly StepResult[];
