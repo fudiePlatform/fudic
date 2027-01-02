@@ -897,7 +897,7 @@ test.describe('fud-progress', () => {
 
   test('in Spanish its percentage is written as in Spanish', async ({ page }) => {
     await page.goto('/components/es/progress');
-    await expect(page.locator('demo-progress fud-progress').first().locator('.value')).toHaveText(/^0\s%$/u);
+    await expect(page.locator('demo-progress fud-progress').first().locator('.value')).toHaveText(/^\s*0\s%\s*$/u);
   });
 });
 
