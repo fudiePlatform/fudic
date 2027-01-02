@@ -26,8 +26,14 @@ const E2E_PARTS = {
   ),
 };
 
-/** The suites of criteria split across machines: how many parts each. Their specs are read from git, so a new one joins. */
+/**
+ * The suites of criteria split across machines: how many parts each, in every browser. Their specs are
+ * read from git, so a new one joins.
+ */
 const SPEC_PARTS = { '@fudic/ui': 3 };
+
+/** The browsers the criteria run in: the runner's Chrome, and the two Playwright downloads. */
+const SPEC_BROWSERS = ['chrome', 'firefox', 'webkit'];
 
 /**
  * Changed files outside every package that run nothing: documents, the workflows, the agents' own
@@ -114,13 +120,15 @@ async function marks() {
 }
 
 /**
- * The end-to-end jobs of a package: what each one is called, the arguments of its suite, and for the
- * website its browser.
+ * The end-to-end jobs of a package: what each one is called, the arguments of its suite, and, for the
+ * website and the criteria, its browser.
  */
 function e2eParts(name, dir) {
   if (SPEC_PARTS[name] !== undefined) {
     const parts = specParts(dir, SPEC_PARTS[name]);
-    return parts.map((specs, at) => ({ args: specs.join(' '), browser: '', label: `${name} ${at + 1}/${parts.length}` }));
+    return SPEC_BROWSERS.flatMap((browser) =>
+      parts.map((specs, at) => ({ args: `${specs.join(' ')} --browser ${browser}`, browser, label: `${name} ${browser} ${at + 1}/${parts.length}` })),
+    );
   }
   return (E2E_PARTS[name] ?? ['']).map((args) => ({
     args,

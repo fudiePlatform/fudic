@@ -237,14 +237,15 @@ jobs:
       - run: tar -xzf "$RUNNER_TEMP/build.tgz"
       - if: env.CLOSE_REUSE == 'true'
         run: node .github/scripts/close-prune.mjs "${{ matrix.part.app }}"
-      # The website runs in Firefox too (SDD-92 criterion 5), and its components and its icons in
-      # WebKit: Playwright drives only its own builds of them. Chrome and Edge are the runner's.
+      # The website runs in Firefox too (SDD-92 criterion 5), its components and its icons in WebKit,
+      # and the criteria of the component library in both: Playwright drives only its own builds of
+      # them, the same for all. Chrome and Edge are the runner's.
       - if: matrix.part.browser == 'firefox' || matrix.part.browser == 'webkit'
         run: pnpm --filter web exec playwright install --with-deps ${{ matrix.part.browser }}
       - run: pnpm --filter "${{ matrix.part.app }}" test:e2e ${{ matrix.part.args }}
       # The website as deploy-web prepares it, all but the publishing: what Cloudflare would refuse
       # shows in the pull request, once. The bin of the CLI is linked now that it has a dist.
-      - if: matrix.part.browser == 'chrome' && contains(matrix.part.args, '--shard=1/')
+      - if: matrix.part.app == 'web' && matrix.part.browser == 'chrome' && contains(matrix.part.args, '--shard=1/')
         run: pnpm rebuild --filter web && pnpm --filter web exec fudic build
       - uses: actions/upload-artifact@v4
         if: failure()
