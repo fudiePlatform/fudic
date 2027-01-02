@@ -148,10 +148,10 @@ describe('settings', () => {
     ]);
   });
 
-  it('lets the workbench\'s browser and workers be chosen, auto and 4 by default (BUG-48 §3.5)', () => {
+  it('lets the workbench\'s browser and workers be chosen, auto and 2 by default (BUG-48 §3.5)', () => {
     expect(at(properties, 'fudic.workbench.browser', 'default')).toBe('auto');
     expect(at(properties, 'fudic.workbench.browser', 'enum')).toEqual(['auto', 'chrome', 'msedge', 'chromium', 'firefox', 'webkit']);
-    expect(at(properties, 'fudic.workbench.workers', 'default')).toBe(4);
+    expect(at(properties, 'fudic.workbench.workers', 'default')).toBe(2);
     expect(at(properties, 'fudic.workbench.workers', 'type')).toBe('integer');
     expect(at(properties, 'fudic.workbench.workers', 'minimum')).toBe(1);
   });

@@ -145,7 +145,7 @@ export function firstLine(error: unknown): string {
 }
 
 /** Pages kept open in advance: as many as criteria run at once by default. */
-export const SPARE_PAGES = 4;
+export const SPARE_PAGES = 2;
 
 /**
  * Every criterion gets a page in a context of its own, so none inherits another's state. Opening

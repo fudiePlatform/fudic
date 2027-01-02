@@ -8,8 +8,11 @@ import type { CriterionResult } from './engine.js';
 import type { PlannedCriterion } from './pages.js';
 import type { Verdict } from './protocol.js';
 
-/** How many criteria run at once by default. */
-export const DEFAULT_WORKERS = 4;
+/**
+ * How many criteria run at once by default. They share one process and its server: four at once end
+ * hardly sooner than two, and each takes twice as long, waiting for the others.
+ */
+export const DEFAULT_WORKERS = 2;
 
 /** The criteria whose last verdict was not `pass` (or that never ran) first, in `.fudspec` order. */
 export function runOrder(

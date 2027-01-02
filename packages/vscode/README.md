@@ -165,7 +165,7 @@ Each one is offered only where it fits: `@RenderBody` in a layout, `props` in a 
 | `fudic.templateDiagnostics` | `true` | Check the template against its types. |
 | `fudic.format.enable` | `true` | Let the extension format `.fud` files. |
 | `fudic.workbench.browser` | `auto` | The browser the workbench runs criteria in: Chrome, then Edge, then Playwright's Chromium. |
-| `fudic.workbench.workers` | `4` | How many criteria run at once. |
+| `fudic.workbench.workers` | `2` | How many criteria run at once. |
 | `fudic.workbench.node` | `null` | The Node that runs the workbench. Empty: the one on the `PATH`. |
 | `fudic.trace.server` | `off` | Trace the traffic with the language server. |
 | `fudic.server.path` | `null` | Run your own language server instead of the bundled one. |

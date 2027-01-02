@@ -56,8 +56,8 @@ describe('runOrder — criterion 7', () => {
 });
 
 describe('runPool — criterion 7', () => {
-  it('runs four by default', () => {
-    expect(DEFAULT_WORKERS).toBe(4);
+  it('runs two by default', () => {
+    expect(DEFAULT_WORKERS).toBe(2);
   });
 
   it('with two workers and four criteria, keeps at most two pages open, and hands over each as it ends', async () => {

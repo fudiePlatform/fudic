@@ -1,0 +1,58 @@
+# Firefox or WebKit as Playwright builds them, and the Ubuntu packages they need, out of the cache.
+# Ubuntu's server sometimes gives those packages at 150 kB a second, and one machine waiting
+# fifteen minutes for them makes the whole pull request wait.
+#
+# The cache is of one image of the runner and one version of Playwright: with the same image, what
+# is missing is the same, and it is installed without asking any server. Without it, both are
+# downloaded. Only the `browsers` workflow keeps it: what main keeps, every pull request reads, and
+# what a pull request keeps, no other does.
+name: browser
+description: Installs Firefox or WebKit for Playwright.
+inputs:
+  browser:
+    description: firefox or webkit.
+    required: true
+  keep:
+    description: Keeps in the cache what was downloaded.
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      run: |
+        version=$(node -p "require('./web/package.json').devDependencies['@playwright/test']")
+        echo "key=browser-${{ inputs.browser }}-$version-$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+    - id: cache
+      uses: actions/cache/restore@v4
+      with:
+        path: |
+          ~/.cache/ms-playwright
+          ~/.cache/browser-debs
+        key: ${{ steps.key.outputs.key }}
+    - if: steps.cache.outputs.cache-hit == 'true'
+      shell: bash
+      run: |
+        if sudo apt-get install -y --no-install-recommends ~/.cache/browser-debs/*.deb > "$RUNNER_TEMP/debs.log" 2>&1; then
+          pnpm --filter web exec playwright install ${{ inputs.browser }}
+        else
+          tail -20 "$RUNNER_TEMP/debs.log"
+          echo "::warning title=Browser::The kept packages did not install: they are downloaded."
+          pnpm --filter web exec playwright install --with-deps ${{ inputs.browser }}
+        fi
+    # apt leaves what it downloads where it is told to, and leaves it root's.
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        mkdir -p ~/.cache/browser-debs/partial
+        echo "Dir::Cache::archives \"$HOME/.cache/browser-debs/\";" | sudo tee /etc/apt/apt.conf.d/99browser-debs > /dev/null
+        pnpm --filter web exec playwright install --with-deps ${{ inputs.browser }}
+        sudo rm -rf ~/.cache/browser-debs/partial ~/.cache/browser-debs/lock /etc/apt/apt.conf.d/99browser-debs
+        sudo chown -R "$USER" ~/.cache/browser-debs
+    - if: inputs.keep == 'true' && steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: |
+          ~/.cache/ms-playwright
+          ~/.cache/browser-debs
+        key: ${{ steps.key.outputs.key }}

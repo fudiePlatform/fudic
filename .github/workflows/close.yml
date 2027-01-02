@@ -235,13 +235,16 @@ jobs:
           name: build
           path: ${{ runner.temp }}
       - run: tar -xzf "$RUNNER_TEMP/build.tgz"
-      - if: env.CLOSE_REUSE == 'true'
-        run: node .github/scripts/close-prune.mjs "${{ matrix.part.app }}"
+      # Before the prune, which takes away what the package does not read, this action too.
       # The website runs in Firefox too (SDD-92 criterion 5), its components and its icons in WebKit,
       # and the criteria of the component library in both: Playwright drives only its own builds of
       # them, the same for all. Chrome and Edge are the runner's.
       - if: matrix.part.browser == 'firefox' || matrix.part.browser == 'webkit'
-        run: pnpm --filter web exec playwright install --with-deps ${{ matrix.part.browser }}
+        uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.part.browser }}
+      - if: env.CLOSE_REUSE == 'true'
+        run: node .github/scripts/close-prune.mjs "${{ matrix.part.app }}"
       - run: pnpm --filter "${{ matrix.part.app }}" test:e2e ${{ matrix.part.args }}
       # The website as deploy-web prepares it, all but the publishing: what Cloudflare would refuse
       # shows in the pull request, once. The bin of the CLI is linked now that it has a dist.

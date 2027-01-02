@@ -132,5 +132,7 @@ jobs:
           path: ${{ runner.temp }}
       - run: tar -xzf "$RUNNER_TEMP/build.tgz"
       - if: matrix.part.browser == 'firefox' || matrix.part.browser == 'webkit'
-        run: pnpm --filter web exec playwright install --with-deps ${{ matrix.part.browser }}
+        uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.part.browser }}
       - run: pnpm --filter "${{ matrix.part.app }}" test:e2e ${{ matrix.part.args }}
