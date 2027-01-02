@@ -4,15 +4,15 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { codeNames, type CodeBlockNode } from '../../src/code/index.js';
+import { codeNames, visibleNames, type CodeBlockNode } from '../../src/code/index.js';
 import { atConstructs } from '../../src/constructs.js';
 import { parseDocument, type HtmlContent } from '../../src/html/index.js';
 
-function names(body: string): string[] {
+function names(body: string, read = codeNames): string[] {
   const source = `@code {\n${body}\n}\n`;
   const doc = parseDocument(source, { atConstructs }).value;
   const block = doc.children.find((c) => c.type === 'code') as CodeBlockNode;
-  return [...codeNames(source, block)].sort();
+  return [...read(source, block)].sort();
 }
 
 /** The source of every expression of `source`'s top level, in order. */
@@ -51,6 +51,24 @@ describe('codeNames', () => {
 
   it('is empty for a block that declares nothing', () => {
     expect(names("console.log('hi');")).toEqual([]);
+  });
+});
+
+describe('visibleNames', () => {
+  const visible = (body: string): string[] => names(body, visibleNames);
+
+  it('reads what the top level declares, and nothing a function declares inside', () => {
+    expect(
+      visible('const a = list.map((x) => { const row = x; return row; });\nfunction b() { let c; { var d; } }\nclass E { m() { const f = 1; } }'),
+    ).toEqual(['E', 'a', 'b']);
+  });
+
+  it('reads what comes after a function', () => {
+    expect(visible('function a() { const row = 1; }\nconst { b, c: { d } } = props<{ b: string }>();\nconst e = 2;')).toEqual(['a', 'b', 'd', 'e']);
+  });
+
+  it('reads every kind of import', () => {
+    expect(visible("import a, { b as c } from 'm';\nimport type { d } from 'n';\nimport { e } from 'o';")).toEqual(['a', 'c', 'd', 'e']);
   });
 });
 

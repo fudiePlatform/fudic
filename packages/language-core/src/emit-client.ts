@@ -17,7 +17,7 @@ import type {
   StructuredDocument,
   TextNode,
 } from '@fudic/compiler';
-import { codeNames, collectTemplateJs, planDelegation, span, unwrapParens } from '@fudic/compiler';
+import { visibleNames, collectTemplateJs, planDelegation, span, unwrapParens } from '@fudic/compiler';
 import { busReceivers, emitBusReceivers } from './bus-receivers.js';
 import { emitFormResults, formResults } from './form-results.js';
 import { codeChunks } from './code.js';
@@ -94,7 +94,7 @@ export function emitClientVirtual(
     // The read spans are the compiler emit's business, not the projection's: this side reads
     // the NAMES and the loop header, never an offset inside the batch's buffer.
     spanOf: (node) => span(node.start, node.end),
-    scope: doc.code === undefined ? new Set() : codeNames(source, doc.code),
+    scope: doc.code === undefined ? new Set() : visibleNames(source, doc.code),
     },
     registry.fieldValue,
   );

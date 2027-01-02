@@ -38,7 +38,7 @@ import type { TemplateJs } from './oxc-code.js';
 import { EMPTY_CONTROLS, type ControlPlan } from './controls.js';
 import type { DelegationJs, DelegationPlan, DelegationRead } from '../semantic/delegation.js';
 import { CodeWriter } from './writer.js';
-import { codeNames, type CodeBlockNode } from '../code/index.js';
+import { visibleNames, type CodeBlockNode } from '../code/index.js';
 import type { ValueReader } from '../binding/control.js';
 
 /**
@@ -161,7 +161,7 @@ export function templateDelegationJs(template: TemplateJs, scope: ReadonlySet<st
 
 /** What the `@code` of a document imports or declares, the scope a delegated row may clash with. */
 export function codeScope(source: string, code: CodeBlockNode | undefined): ReadonlySet<string> {
-  return code === undefined ? new Set() : codeNames(source, code);
+  return code === undefined ? new Set() : visibleNames(source, code);
 }
 
 /** A CALL whose callee arrived as a cell, with the read spliced in: `onSave(x)` → `onSave()(x)`. */
