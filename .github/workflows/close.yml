@@ -241,7 +241,9 @@ jobs:
       # and the criteria of the component library in both: Playwright drives only its own builds of
       # them, the same for all. Chrome and Edge are the runner's.
       - if: matrix.part.browser == 'firefox' || matrix.part.browser == 'webkit'
-        run: pnpm --filter web exec playwright install --with-deps ${{ matrix.part.browser }}
+        uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.part.browser }}
       - run: pnpm --filter "${{ matrix.part.app }}" test:e2e ${{ matrix.part.args }}
       # The website as deploy-web prepares it, all but the publishing: what Cloudflare would refuse
       # shows in the pull request, once. The bin of the CLI is linked now that it has a dist.

@@ -1,0 +1,38 @@
+# Keeps in the cache the browsers the tests download, for every pull request to read: see
+# .github/actions/browser. Each day, because GitHub renews the image of its machines every week or
+# so, and a new image needs its own; when it is already kept, this ends in seconds.
+name: browsers
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+    paths: ['web/package.json', '.github/actions/browser/**', '.github/workflows/browsers.yml']
+  pull_request:
+    paths: ['.github/actions/browser/**', '.github/workflows/browsers.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keep:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    name: keep ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.browser }}
+          keep: 'true'
